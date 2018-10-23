@@ -9,7 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using IP_Web.Service.BaseInterface;
-using IP_Web.Service.BaseModel;
+using IP_Web.ReportBase.ExecuteResult;
 
 namespace IP_Web.Service.Ulist
 {
@@ -18,8 +18,8 @@ namespace IP_Web.Service.Ulist
         public SchoolSystemService()
             : this(new SchoolSystem(), new SchoolSystemLog())
         {
-
         }
+
         public SchoolSystemService(SchoolSystem obj, SchoolSystemLog log)
             : base(obj, log)
         { }
