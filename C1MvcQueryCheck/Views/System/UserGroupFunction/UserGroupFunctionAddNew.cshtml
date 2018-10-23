@@ -1,0 +1,55 @@
+﻿@using IP_Web.Service.System.ViewModel
+@model SysUserGroupFunctionViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "AddNew";
+}
+@section MainContent
+{
+    <div class="panel panel-default">
+        <div class="panel-heading">
+
+            <h3 class="panel-title">新增</h3>
+        </div>
+        <div class="panel-body">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-horizontal">
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.USER_GROUP_KEY, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.DropDownListFor(model => model.USER_GROUP_KEY, ViewBag.UserGroupList as IEnumerable<SelectListItem>, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.USER_GROUP_KEY, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FUNCTION_KEY, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.DropDownListFor(model => model.FUNCTION_KEY, ViewBag.FunctionList as IEnumerable<SelectListItem>, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.FUNCTION_KEY, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-offset-2 col-md-10">
+                            <button class="btn btn-default">Create</button>
+                        </div>
+                    </div>
+                </div>
+            }
+
+
+        </div>
+        <div class="panel-footer">
+            <div>
+                @Html.ActionLink("回上頁", "Index")
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

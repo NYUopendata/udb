@@ -1,0 +1,1392 @@
+﻿@model IP_Web.Models.BrowseViewModels
+
+@{
+    ViewBag.Title = "Student55";
+    Layout = "~/Views/Shared/HeipSubPage.cshtml";
+}
+@section TitleContent
+{
+    @*<div class="SiteMap">
+        <a href="/Home/HEIPindex">首頁</a> <img src="../../Image/navigate-right.png" style="vertical-align:middle" />
+        <a href="/StatisticClass/Index">校務統計表冊</a>
+        <img src="../../Image/navigate-right.png" style="vertical-align:middle" />
+        @{
+            if (Model.TopSchoolClass)
+            {<a href="/StatisticClass/TopSchoolClass">頂大類</a>}
+            else
+            {<a href="/StatisticClass/StudentClass">學生類</a>}
+        }
+        <img src="../../Image/navigate-right.png" style="vertical-align:middle" />
+        @{
+            if (Model.TopSchoolClass)
+            {
+                @Html.ActionLink("2.各頂尖大學於23個學門之「博士班」總量內核定招生名額表(10月)", "TopSchoolIndex", new { SiteMapIndex = "Student54" })
+            }
+            else
+            { @Html.ActionLink("57.各頂尖大學於23個學門之「博士班」總量內核定招生名額表(10月)", "Student54") }
+        }
+
+
+    </div>*@
+}
+@section MainContent
+{
+    <div id="pContent" class="cleanBoth">
+        <div class="guild">
+            <a href="/Home/HEIPindex">首頁</a>〉
+            <a href="/StatisticClass/Index">校務統計表冊</a>
+            〉
+            @{
+                if (Model.TopSchoolClass)
+                {<a href="/StatisticClass/TopSchoolClass">頂大類</a>}
+                else
+                {<a href="/StatisticClass/StudentClass">學生類</a>}
+            }
+            〉
+            @{
+                if (Model.TopSchoolClass)
+                {
+                    @Html.ActionLink("2.各頂尖大學於23個學門之「博士班」總量內核定招生名額表(10月)", "TopSchoolIndex", new { SiteMapIndex = "Student54" })
+                }
+                else
+                { @Html.ActionLink("60.獲得頂尖大學「博士班」總量內核定招生名額表-以23個學門呈現", "Student54") }
+            }
+        </div>
+        <div class="formSearch">
+            <h3>查詢條件</h3>
+            <table class="data3">
+                <tr>
+                    <th>學年度：</th>
+                    <td>
+                        <span><input type="radio" value="103" name="UYear" checked="checked" />&nbsp;&nbsp;103</span>
+                        <span><input type="radio" value="104" name="UYear" />&nbsp;&nbsp;104</span>
+                        <span><input type="radio" value="105" name="UYear" />&nbsp;&nbsp;105</span>
+                    </td>
+                </tr>
+            </table>
+            <div class="btnArea">
+                <input id="btnType" type="button" name="查詢" value="查詢" class="button_search" onclick="ExeSearch()">
+            </div>
+            <div id="contents1">
+                <table class="data">
+                    <thead>
+                        <tr>
+                            <th style="vertical-align:middle;">學<br />年<br />度</th>
+                            <th style="vertical-align:middle;">三大類</th>
+                            <th style="vertical-align:middle;">學門<span style="font-size:20px">\</span>學校</th>
+                            <th style="vertical-align:middle;">國立政治大學</th>
+                            <th style="vertical-align:middle;">國立清華大學</th>
+                            <th style="vertical-align:middle;">國立臺灣大學</th>
+                            <th style="vertical-align:middle;">國立臺灣師範大學</th>                            
+                            <th style="vertical-align:middle;">國立成功大學</th>
+                            <th style="vertical-align:middle;">國立中興大學</th>
+                            <th style="vertical-align:middle;">國立交通大學</th>
+                            <th style="vertical-align:middle;">國立中央大學</th>
+                            <th style="vertical-align:middle;">國立中山大學</th>
+                            <th style="vertical-align:middle;">國立陽明大學</th>
+                            <th style="vertical-align:middle;">長庚大學</th>
+                            <th style="vertical-align:middle;">國立臺灣科技大學</th>
+                            <th style="vertical-align:middle;">小計</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td align="right" rowspan="24" style="vertical-align:middle;">103</td>
+                            <td rowspan="6" style="vertical-align:middle;">人文類</td>
+                            <td style="vertical-align:middle;">教育學門</td>
+                            <td align="right">19</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">148</td>
+                            <td align="right">5</td>
+                            <td align="right">0</td>
+                            <td align="right">6</td>
+                            <td align="right">17</td>
+                            <td align="right">10</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">3</td>
+                            <td align="right">208</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">藝術學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">5</td>
+                            <td align="right">26</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">6</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">37</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">人文學門</td>
+                            <td align="right">42</td>
+                            <td align="right">22</td>
+                            <td align="right">38</td>
+                            <td align="right">40</td>
+                            <td align="right">25</td>
+                            <td align="right">14</td>
+                            <td align="right">0</td>
+                            <td align="right">13</td>
+                            <td align="right">7</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">201</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">設計學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">3</td>
+                            <td align="right">25</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">11</td>
+                            <td align="right">39</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">軍警國防安全學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">其他學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="6" style="vertical-align:middle;">社會類</td>
+                            <td style="vertical-align:middle;">社會及行為科學學門</td>
+                            <td align="right">61</td>
+                            <td align="right">8</td>
+                            <td align="right">60</td>
+                            <td align="right">11</td>
+                            <td align="right">2</td>
+                            <td align="right">9</td>
+                            <td align="right">5</td>
+                            <td align="right">13</td>
+                            <td align="right">23</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">192</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">傳播學門</td>
+                            <td align="right">8</td>
+                            <td align="right">0</td>
+                            <td align="right">5</td>
+                            <td align="right">3</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">16</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">商業及管理學門</td>
+                            <td align="right">48</td>
+                            <td align="right">9</td>
+                            <td align="right">36</td>
+                            <td align="right">0</td>
+                            <td align="right">26</td>
+                            <td align="right">14</td>
+                            <td align="right">23</td>
+                            <td align="right">41</td>
+                            <td align="right">27</td>
+                            <td align="right">0</td>
+                            <td align="right">9</td>
+                            <td align="right">42</td>
+                            <td align="right">275</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">法律學門</td>
+                            <td align="right">10</td>
+                            <td align="right">0</td>
+                            <td align="right">10</td>
+                            <td align="right">0</td>
+                            <td align="right">3</td>
+                            <td align="right">0</td>
+                            <td align="right">3</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">26</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">社會服務學門</td>
+                            <td align="right">2</td>
+                            <td align="right">0</td>
+                            <td align="right">4</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">6</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">民生學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">5</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">5</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="11" style="vertical-align:middle;">科技類</td>
+                            <td style="vertical-align:middle;">生命科學學門</td>
+                            <td align="right">0</td>
+                            <td align="right">39</td>
+                            <td align="right">107</td>
+                            <td align="right">16</td>
+                            <td align="right">23</td>
+                            <td align="right">46</td>
+                            <td align="right">33</td>
+                            <td align="right">10</td>
+                            <td align="right">17</td>
+                            <td align="right">66</td>
+                            <td align="right">43</td>
+                            <td align="right">0</td>
+                            <td align="right">400</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">自然科學學門</td>
+                            <td align="right">0</td>
+                            <td align="right">46</td>
+                            <td align="right">86</td>
+                            <td align="right">32</td>
+                            <td align="right">31</td>
+                            <td align="right">11</td>
+                            <td align="right">53</td>
+                            <td align="right">33</td>
+                            <td align="right">41</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">21</td>
+                            <td align="right">354</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">數學及統計學門</td>
+                            <td align="right">8</td>
+                            <td align="right">10</td>
+                            <td align="right">9</td>
+                            <td align="right">7</td>
+                            <td align="right">7</td>
+                            <td align="right">7</td>
+                            <td align="right">9</td>
+                            <td align="right">6</td>
+                            <td align="right">3</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">66</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">電算機學門</td>
+                            <td align="right">12</td>
+                            <td align="right">5</td>
+                            <td align="right">20</td>
+                            <td align="right">0</td>
+                            <td align="right">8</td>
+                            <td align="right">0</td>
+                            <td align="right">6</td>
+                            <td align="right">5</td>
+                            <td align="right">3</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">19</td>
+                            <td align="right">78</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">工程學門</td>
+                            <td align="right">6</td>
+                            <td align="right">214</td>
+                            <td align="right">397</td>
+                            <td align="right">19</td>
+                            <td align="right">342</td>
+                            <td align="right">89</td>
+                            <td align="right">295</td>
+                            <td align="right">99</td>
+                            <td align="right">72</td>
+                            <td align="right">26</td>
+                            <td align="right">51</td>
+                            <td align="right">108</td>
+                            <td align="right">1,718</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">建築及都市規劃學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">8</td>
+                            <td align="right">0</td>
+                            <td align="right">26</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">19</td>
+                            <td align="right">53</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">農業科學學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">60</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">43</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">103</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">獸醫學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">8</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">17</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">25</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">醫藥衛生學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">155</td>
+                            <td align="right">0</td>
+                            <td align="right">82</td>
+                            <td align="right">14</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">186</td>
+                            <td align="right">40</td>
+                            <td align="right">0</td>
+                            <td align="right">477</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">運輸服務學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">3</td>
+                            <td align="right">0</td>
+                            <td align="right">6</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">9</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">環境保護學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;"></td>
+                            <td style="vertical-align:middle;">總計</td>
+                            <td align="right">216</td>
+                            <td align="right">353</td>
+                            <td align="right">1,008</td>
+                            <td align="right">310</td>
+                            <td align="right">608</td>
+                            <td align="right">264</td>
+                            <td align="right">445</td>
+                            <td align="right">237</td>
+                            <td align="right">207</td>
+                            <td align="right">278</td>
+                            <td align="right">143</td>
+                            <td align="right">223</td>
+                            <td align="right">4,288</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="contents2" style="display:none;">
+                <table class="data">
+                    <thead>
+                        <tr>
+                            <th style="vertical-align:middle;">學<br />年<br />度</th>
+                            <th style="vertical-align:middle;">三大類</th>
+                            <th style="vertical-align:middle;">學門<span style="font-size:20px">\</span>學校</th>
+                            <th style="vertical-align:middle;">國立政治大學</th>
+                            <th style="vertical-align:middle;">國立清華大學</th>
+                            <th style="vertical-align:middle;">國立臺灣大學</th>
+                            <th style="vertical-align:middle;">國立臺灣師範大學</th>                            
+                            <th style="vertical-align:middle;">國立成功大學</th>
+                            <th style="vertical-align:middle;">國立中興大學</th>
+                            <th style="vertical-align:middle;">國立交通大學</th>
+                            <th style="vertical-align:middle;">國立中央大學</th>
+                            <th style="vertical-align:middle;">國立中山大學</th>
+                            <th style="vertical-align:middle;">國立陽明大學</th>
+                            <th style="vertical-align:middle;">長庚大學</th>
+                            <th style="vertical-align:middle;">國立臺灣科技大學</th>
+                            <th style="vertical-align:middle;">小計</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td align="right" rowspan="24" style="vertical-align:middle;">104</td>
+                            <td rowspan="6" style="vertical-align:middle;">人文類</td>
+                            <td style="vertical-align:middle;">教育學門</td>
+                            <td align="right">19</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">134</td>
+                            <td align="right">5</td>
+                            <td align="right">0</td>
+                            <td align="right">6</td>
+                            <td align="right">14</td>
+                            <td align="right">9</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">5</td>
+                            <td align="right">192</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">藝術學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">8</td>
+                            <td align="right">26</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">6</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">40</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">人文學門</td>
+                            <td align="right">42</td>
+                            <td align="right">20</td>
+                            <td align="right">37</td>
+                            <td align="right">35</td>
+                            <td align="right">23</td>
+                            <td align="right">14</td>
+                            <td align="right">0</td>
+                            <td align="right">13</td>
+                            <td align="right">6</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">190</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">設計學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">4</td>
+                            <td align="right">25</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">10</td>
+                            <td align="right">39</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">軍警國防安全學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">其他學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="6" style="vertical-align:middle;">社會類</td>
+                            <td style="vertical-align:middle;">社會及行為科學學門</td>
+                            <td align="right">64</td>
+                            <td align="right">7</td>
+                            <td align="right">50</td>
+                            <td align="right">11</td>
+                            <td align="right">2</td>
+                            <td align="right">10</td>
+                            <td align="right">5</td>
+                            <td align="right">12</td>
+                            <td align="right">19</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">180</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">傳播學門</td>
+                            <td align="right">8</td>
+                            <td align="right">0</td>
+                            <td align="right">4</td>
+                            <td align="right">3</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">15</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">商業及管理學門</td>
+                            <td align="right">47</td>
+                            <td align="right">9</td>
+                            <td align="right">36</td>
+                            <td align="right">0</td>
+                            <td align="right">21</td>
+                            <td align="right">14</td>
+                            <td align="right">23</td>
+                            <td align="right">36</td>
+                            <td align="right">26</td>
+                            <td align="right">0</td>
+                            <td align="right">7</td>
+                            <td align="right">46</td>
+                            <td align="right">265</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">法律學門</td>
+                            <td align="right">8</td>
+                            <td align="right">3</td>
+                            <td align="right">10</td>
+                            <td align="right">0</td>
+                            <td align="right">3</td>
+                            <td align="right">0</td>
+                            <td align="right">3</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">27</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">社會服務學門</td>
+                            <td align="right">2</td>
+                            <td align="right">0</td>
+                            <td align="right">4</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">6</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">民生學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">5</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">5</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="11" style="vertical-align:middle;">科技類</td>
+                            <td style="vertical-align:middle;">生命科學學門</td>
+                            <td align="right">0</td>
+                            <td align="right">30</td>
+                            <td align="right">96</td>
+                            <td align="right">8</td>
+                            <td align="right">18</td>
+                            <td align="right">45</td>
+                            <td align="right">28</td>
+                            <td align="right">6</td>
+                            <td align="right">14</td>
+                            <td align="right">35</td>
+                            <td align="right">35</td>
+                            <td align="right">0</td>
+                            <td align="right">315</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">自然科學學門</td>
+                            <td align="right">0</td>
+                            <td align="right">38</td>
+                            <td align="right">81</td>
+                            <td align="right">25</td>
+                            <td align="right">27</td>
+                            <td align="right">11</td>
+                            <td align="right">46</td>
+                            <td align="right">24</td>
+                            <td align="right">29</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">21</td>
+                            <td align="right">302</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">數學及統計學門</td>
+                            <td align="right">7</td>
+                            <td align="right">6</td>
+                            <td align="right">6</td>
+                            <td align="right">5</td>
+                            <td align="right">6</td>
+                            <td align="right">7</td>
+                            <td align="right">8</td>
+                            <td align="right">4</td>
+                            <td align="right">2</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">51</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">電算機學門</td>
+                            <td align="right">14</td>
+                            <td align="right">4</td>
+                            <td align="right">20</td>
+                            <td align="right">0</td>
+                            <td align="right">7</td>
+                            <td align="right">0</td>
+                            <td align="right">6</td>
+                            <td align="right">5</td>
+                            <td align="right">3</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">15</td>
+                            <td align="right">74</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">工程學門</td>
+                            <td align="right"></td>
+                            <td align="right">166</td>
+                            <td align="right">342</td>
+                            <td align="right">15</td>
+                            <td align="right">283</td>
+                            <td align="right">89</td>
+                            <td align="right">274</td>
+                            <td align="right">88</td>
+                            <td align="right">59</td>
+                            <td align="right">16</td>
+                            <td align="right">47</td>
+                            <td align="right">104</td>
+                            <td align="right">1,488</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">建築及都市規劃學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">6</td>
+                            <td align="right">0</td>
+                            <td align="right">21</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">20</td>
+                            <td align="right">47</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">農業科學學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">58</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">43</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">101</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">獸醫學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">8</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">17</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">25</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">醫藥衛生學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">148</td>
+                            <td align="right">0</td>
+                            <td align="right">69</td>
+                            <td align="right">14</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">138</td>
+                            <td align="right">40</td>
+                            <td align="right">0</td>
+                            <td align="right">409</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">運輸服務學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">2</td>
+                            <td align="right">0</td>
+                            <td align="right">6</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">8</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">環境保護學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;"></td>
+                            <td style="vertical-align:middle;">總計</td>
+                            <td align="right">216</td>
+                            <td align="right">283</td>
+                            <td align="right">914</td>
+                            <td align="right">271</td>
+                            <td align="right">512</td>
+                            <td align="right">264</td>
+                            <td align="right">411</td>
+                            <td align="right">202</td>
+                            <td align="right">167</td>
+                            <td align="right">189</td>
+                            <td align="right">129</td>
+                            <td align="right">221</td>
+                            <td align="right">3,779</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="contents3" style="display:none;">
+                <table class="data">
+                    <thead>
+                        <tr>
+                            <th style="vertical-align:middle;">學<br />年<br />度</th>
+                            <th style="vertical-align:middle;">三大類</th>
+                            <th style="vertical-align:middle;">學門<span style="font-size:20px">\</span>學校</th>
+                            <th style="vertical-align:middle;">國立政治大學</th>
+                            <th style="vertical-align:middle;">國立清華大學</th>
+                            <th style="vertical-align:middle;">國立臺灣大學</th>
+                            <th style="vertical-align:middle;">國立臺灣師範大學</th>                            
+                            <th style="vertical-align:middle;">國立成功大學</th>
+                            <th style="vertical-align:middle;">國立中興大學</th>
+                            <th style="vertical-align:middle;">國立交通大學</th>
+                            <th style="vertical-align:middle;">國立中央大學</th>
+                            <th style="vertical-align:middle;">國立中山大學</th>
+                            <th style="vertical-align:middle;">國立陽明大學</th>
+                            <th style="vertical-align:middle;">長庚大學</th>
+                            <th style="vertical-align:middle;">國立臺灣科技大學</th>
+                            <th style="vertical-align:middle;">小計</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td align="right" rowspan="24" style="vertical-align:middle;">105</td>
+                            <td rowspan="6" style="vertical-align:middle;">人文類</td>
+                            <td style="vertical-align:middle;">教育學門</td>
+                            <td align="right">18</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">115</td>
+                            <td align="right">5</td>
+                            <td align="right">0</td>
+                            <td align="right">6</td>
+                            <td align="right">7</td>
+                            <td align="right">9</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">3</td>
+                            <td align="right">163</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">藝術學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">8</td>
+                            <td align="right">22</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">6</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">36</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">人文學門</td>
+                            <td align="right">36</td>
+                            <td align="right">17</td>
+                            <td align="right">31</td>
+                            <td align="right">30</td>
+                            <td align="right">18</td>
+                            <td align="right">15</td>
+                            <td align="right">0</td>
+                            <td align="right">8</td>
+                            <td align="right">5</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">160</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">設計學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">4</td>
+                            <td align="right">21</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">8</td>
+                            <td align="right">33</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">軍警國防安全學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">其他學門</td>
+                            <td align="right">0</td>
+                            <td align="right">10</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">10</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="6" style="vertical-align:middle;">社會類</td>
+                            <td style="vertical-align:middle;">社會及行為科學學門</td>
+                            <td align="right">51</td>
+                            <td align="right">6</td>
+                            <td align="right">42</td>
+                            <td align="right">9</td>
+                            <td align="right">2</td>
+                            <td align="right">10</td>
+                            <td align="right">5</td>
+                            <td align="right">10</td>
+                            <td align="right">19</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">154</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">傳播學門</td>
+                            <td align="right">8</td>
+                            <td align="right">0</td>
+                            <td align="right">5</td>
+                            <td align="right">3</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">16</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">商業及管理學門</td>
+                            <td align="right">38</td>
+                            <td align="right">8</td>
+                            <td align="right">29</td>
+                            <td align="right">0</td>
+                            <td align="right">19</td>
+                            <td align="right">10</td>
+                            <td align="right">23</td>
+                            <td align="right">27</td>
+                            <td align="right">25</td>
+                            <td align="right">0</td>
+                            <td align="right">7</td>
+                            <td align="right">37</td>
+                            <td align="right">223</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">法律學門</td>
+                            <td align="right">8</td>
+                            <td align="right">2</td>
+                            <td align="right">9</td>
+                            <td align="right">0</td>
+                            <td align="right">3</td>
+                            <td align="right">0</td>
+                            <td align="right">3</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">25</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">社會服務學門</td>
+                            <td align="right">3</td>
+                            <td align="right">0</td>
+                            <td align="right">3</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">6</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">民生學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">4</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">4</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="11" style="vertical-align:middle;">科技類</td>
+                            <td style="vertical-align:middle;">生命科學學門</td>
+                            <td align="right">0</td>
+                            <td align="right">25</td>
+                            <td align="right">74</td>
+                            <td align="right">7</td>
+                            <td align="right">15</td>
+                            <td align="right">37</td>
+                            <td align="right">26</td>
+                            <td align="right">4</td>
+                            <td align="right">12</td>
+                            <td align="right">29</td>
+                            <td align="right">21</td>
+                            <td align="right">0</td>
+                            <td align="right">250</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">自然科學學門</td>
+                            <td align="right">0</td>
+                            <td align="right">27</td>
+                            <td align="right">73</td>
+                            <td align="right">21</td>
+                            <td align="right">23</td>
+                            <td align="right">8</td>
+                            <td align="right">36</td>
+                            <td align="right">22</td>
+                            <td align="right">25</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">20</td>
+                            <td align="right">255</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">數學及統計學門</td>
+                            <td align="right">5</td>
+                            <td align="right">4</td>
+                            <td align="right">5</td>
+                            <td align="right">4</td>
+                            <td align="right">5</td>
+                            <td align="right">5</td>
+                            <td align="right">7</td>
+                            <td align="right">4</td>
+                            <td align="right">1</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">40</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">電算機學門</td>
+                            <td align="right">14</td>
+                            <td align="right">3</td>
+                            <td align="right">15</td>
+                            <td align="right">0</td>
+                            <td align="right">5</td>
+                            <td align="right">0</td>
+                            <td align="right">3</td>
+                            <td align="right">4</td>
+                            <td align="right">3</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">13</td>
+                            <td align="right">60</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">工程學門</td>
+                            <td align="right">3</td>
+                            <td align="right">124</td>
+                            <td align="right">289</td>
+                            <td align="right">12</td>
+                            <td align="right">243</td>
+                            <td align="right">72</td>
+                            <td align="right">229</td>
+                            <td align="right">86</td>
+                            <td align="right">46</td>
+                            <td align="right">12</td>
+                            <td align="right">27</td>
+                            <td align="right">88</td>
+                            <td align="right">1,231</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">建築及都市規劃學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">5</td>
+                            <td align="right">0</td>
+                            <td align="right">17</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">17</td>
+                            <td align="right">39</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">農業科學學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">43</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">36</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">79</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">獸醫學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">6</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">13</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">19</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">醫藥衛生學門</td>
+                            <td align="right">0</td>
+                            <td align="right">5</td>
+                            <td align="right">127</td>
+                            <td align="right">0</td>
+                            <td align="right">58</td>
+                            <td align="right">15</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">123</td>
+                            <td align="right">35</td>
+                            <td align="right">0</td>
+                            <td align="right">363</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">運輸服務學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">2</td>
+                            <td align="right">0</td>
+                            <td align="right">6</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">8</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;">環境保護學門</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                            <td align="right">0</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:middle;"></td>
+                            <td style="vertical-align:middle;">總計</td>
+                            <td align="right">184</td>
+                            <td align="right">231</td>
+                            <td align="right">764</td>
+                            <td align="right">231</td>
+                            <td align="right">436</td>
+                            <td align="right">221</td>
+                            <td align="right">350</td>
+                            <td align="right">172</td>
+                            <td align="right">145</td>
+                            <td align="right">164</td>
+                            <td align="right">90</td>
+                            <td align="right">186</td>
+                            <td align="right">3,174</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="explain">
+                <h4>統計說明：</h4>
+                <p class="line">1.	本表為統計教育部核定頂尖大學總量內博士生之招生名額，並區分為23學門統計人數。</p>
+                <p class="line">2.	資料統計時間：配合【大學校院校務資料庫】之「學24.大學學系、所、學位學程核定招生名額「總量內新生註冊率」統計表」及【技專校院校務資料庫】之「表2-1-2 各種招生管道外加名額資料表」、「表2-1-3 各種招生管道內含名額資料表」蒐集時間（每年10月15日）統計。</p>
+                <p class="line">3.	學校名稱依據統計處代碼排序，並分為高教、技職體系由左至右排列。</p>
+            </div>
+        </div>
+    </div>
+
+}
+@section HeadContent
+{
+    <link rel="stylesheet" type="text/css" href="../../Content/Table/Css/style.css" />
+    <link href="../../Content/PagerList/Css/Pager.css" rel="stylesheet" type="text/css" />
+    <link href="../../Content/FixRow/Css/FixRow.css" rel="stylesheet" type="text/css" />
+    <link type='text/css' href='../../Content/RoundPanel/Css/box36.css' rel='stylesheet' media='screen' />
+    <link href="../../Scripts/Button/jquery.ui.theme.css" rel="stylesheet" type="text/css" />
+    <link href="../../Scripts/Button/jquery.ui.button.css" rel="stylesheet" type="text/css" />
+    @*按鈕樣式*@
+    <script src="../../Scripts/Button/jquery.ui.widget.js" type="text/javascript" language="javascript"></script>
+    <script src="../../Scripts/Button/jquery.ui.core.js" type="text/javascript" language="javascript"></script>
+    <script src="../../Scripts/Button/jquery.ui.button.js" type="text/javascript" language="javascript"></script>
+    @*按鈕樣式*@
+}
+@section Scripts
+{
+    <script type="text/javascript" src="../../Scripts/scrollsaver.min.js" charset="utf-8"></script>
+    <script type="text/javascript" src="../../Scripts/jquery_checkbox.js"></script>
+    <script src="../../Scripts/Button/jquery.ui.core.js" type="text/javascript"></script>
+    <script src="../../Scripts/Button/jquery.ui.button.js" type="text/javascript"></script>
+    <script src="../../Scripts/Button/jquery.ui.widget.js" type="text/javascript"></script>
+    <script language="javascript" type="text/javascript">
+        //按鈕樣式
+        $(function () {
+            $("input:submit, a, button", ".demo").button();
+        });
+
+        function ExeSearch() {
+            var year;
+            var semester;
+            $('#contents1').hide();
+            $('#contents2').hide();
+            $('#contents3').hide();
+
+            $('#export_contents1').hide();
+            $('#export_contents2').hide();
+            $('#export_contents3').hide();
+
+
+            $('input:radio:checked[name="UYear"]').each(function (i) {
+                year = this.value;
+            });
+
+            switch (year) {
+                case '103':
+                    $('#contents1').show();
+                    $('#export_contents1').show();
+                    break;
+                case '104':
+                    $('#contents2').show();
+                    $('#export_contents2').show();
+                    break;
+                case '105':
+                    $('#contents3').show();
+                    $('#export_contents3').show();
+                    break;
+            }
+
+            //if (year == '103') {
+            //    $('#contents1').show();
+            //    $('#export_contents1').show();
+            //} else if (year == '104') {
+            //    $('#contents2').show();
+            //    $('#export_contents2').show();
+            //}
+        }
+    </script>
+}

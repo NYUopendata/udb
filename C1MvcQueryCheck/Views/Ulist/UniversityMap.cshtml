@@ -1,0 +1,82 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutUlist.cshtml";
+}
+
+
+@section MainContent
+{
+<div >
+
+</div>
+<div class="table-responsive">
+    <table class="data">
+        <tr>
+            <td colspan="10">全國大學校院校數 (資料統計時間：民國106年10月15日)</td>
+        </tr>
+        <tr>
+            <th colspan="5" class="bk">公立</th>
+            <th colspan="5" class="bk">私立</th>
+        </tr>
+        <tr>
+            <td>大學校院</td>
+            <td>技職校院</td>
+            <td>空中大學</td>
+            <td>軍警校院</td>
+            <td class="bk">小計</td>
+            <td>大學校院</td>
+            <td>技職校院</td>
+            <td>宗教研修學院</td>
+            <td>小計</td>
+            <td class="bk">總計</td>
+        </tr>
+        <tr>
+            <td>33</td>
+            <td>17</td>
+            <td>2</td>
+            <td>9</td>
+            <td class="bk">61</td>
+            <td>37</td>
+            <td>70</td>
+            <td>5</td>
+            <td>112</td>
+            <td class="bk">173</td>
+        </tr>
+    </table>
+</div>
+<div class="mapInfo col-md-12 col-md-offset-1">
+    請選縣市名稱瀏覽學校<br>
+    <a class="downloadImg" href="/Download/StartDownload?FileName=1060105UlistMap.pdf" title="分布圖下載">分布圖下載</a>
+    <div id="mapImg" class="table-responsive row">
+        <img id="Image-Maps-Com-image-maps-2015-12-22-013631" src="~/Content/Ulist/Images/schoolmap.jpg" border="0" width="770" height="860" orgwidth="770" orgheight="860" usemap="#image-maps-2015-12-22-013631" alt="台灣地區分布圖">
+        <map name="image-maps-2015-12-22-013631" id="ImageMapsCom-image-maps-2015-12-22-013631">
+            <area id="N1" class="openDialog" data_dialog_title="臺北市" alt="臺北市" title="" href="/Browse/UniversityList/N1?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="556,1,650,34" style="outline:none;" target="_self" />
+            <area id="N2" class="openDialog" data_dialog_title="基隆市" alt="基隆市" title="" href="/Browse/UniversityList/N2?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="679,58,766,89" style="outline:none;" target="_self" />
+            <area id="N3" class="openDialog" data_dialog_title="新北市" alt="新北市" title="" href="/Browse/UniversityList/N3?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="419,29,509,66" style="outline:none;" target="_self" />
+            <area id="N4" class="openDialog" data_dialog_title="桃園市" alt="桃園市" title="" href="/Browse/UniversityList/N4?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="347,73,443,106" style="outline:none;" target="_self" />
+            <area id="N5" class="openDialog" data_dialog_title="新竹縣" alt="新竹縣" title="" href="/Browse/UniversityList/N5?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="315,107,405,144" style="outline:none;" target="_self" />
+            <area id="N6" class="openDialog" data_dialog_title="新竹市" alt="新竹市" title="" href="/Browse/UniversityList/N6?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="281,147,371,181" style="outline:none;" target="_self" />
+            <area id="N7" class="openDialog" data_dialog_title="苗粟縣" alt="苗粟縣" title="" href="/Browse/UniversityList/N7?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="240,207,331,243" style="outline:none;" target="_self" />
+
+            <area id="M1" class="openDialog" data_dialog_title="臺中市" alt="臺中市" title="" href="/Browse/UniversityList/M1?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="219,269,310,305" style="outline:none;" target="_self" />
+            <area id="M2" class="openDialog" data_dialog_title="彰化縣" alt="彰化縣" title="" href="/Browse/UniversityList/M2?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="180,332,271,368" style="outline:none;" target="_self" />
+            <area id="M3" class="openDialog" data_dialog_title="南投縣" alt="南投縣" title="" href="/Browse/UniversityList/M3?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="643,408,734,444" style="outline:none;" target="_self" />
+            <area id="M4" class="openDialog" data_dialog_title="雲林縣" alt="雲林縣" title="" href="/Browse/UniversityList/M4?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="140,407,231,443" style="outline:none;" target="_self" />
+
+            <area id="S1" class="openDialog" data_dialog_title="嘉義縣" alt="嘉義縣" title="" href="/Browse/UniversityList/S1?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="123,486,214,517" style="outline:none;" target="_self" />
+            <area id="S2" class="openDialog" data_dialog_title="嘉義市" alt="嘉義市" title="" href="/Browse/UniversityList/S2?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="123,447,214,483" style="outline:none;" target="_self" />
+            <area id="S3" class="openDialog" data_dialog_title="臺南市" alt="臺南市" title="" href="/Browse/UniversityList/S3?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="116,559,207,595" style="outline:none;" target="_self" />
+            <area id="S4" class="openDialog" data_dialog_title="高雄市" alt="高雄市" title="" href="/Browse/UniversityList/S4?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="161,635,252,671" style="outline:none;" target="_self" />
+            <area id="S5" class="openDialog" data_dialog_title="屏東縣" alt="屏東縣" title="" href="/Browse/UniversityList/S5?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="278,767,365,798" style="outline:none;" target="_self" />
+
+            <area id="E1" class="openDialog" data_dialog_title="宜蘭縣" alt="宜蘭縣" title="" href="/Browse/UniversityList/E1?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="653,203,740,234" style="outline:none;" target="_self" />
+            <area id="E2" class="openDialog" data_dialog_title="花蓮縣" alt="花蓮縣" title="" href="/Browse/UniversityList/E2?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="616,328,703,362" style="outline:none;" target="_self" />
+            <area id="E4" class="openDialog" data_dialog_title="臺東縣" alt="臺東縣" title="" href="/Browse/UniversityList/E4?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="549,583,636,617" style="outline:none;" target="_self" />
+            <area id="O2" class="openDialog" data_dialog_title="金門縣" alt="金門縣" title="" href="/Browse/UniversityList/O2?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="44,211,131,245" style="outline:none;" target="_self" />
+            <area id="O1" class="openDialog" data_dialog_title="澎湖縣" alt="澎湖縣" title="" href="/Browse/UniversityList/O1?Pagesize=0&amp;Page=0&amp;Totalcount=0&amp;DepartmentId=0" shape="rect" coords="6,495,93,528" style="outline:none;" target="_self" />
+        </map>
+    </div>
+</div>
+
+
+
+}

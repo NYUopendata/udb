@@ -1,0 +1,47 @@
+﻿@model Int32
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="mainct clearfix">
+            您的請求出現錯誤。如下所示：<br />
+            <p style=" color: Red;">
+                @switch (Model)
+                {
+                    case 401:
+                        {
+                            <span>錯誤代碼401：未授權，登錄失敗。</span>
+                        }
+                        break;
+                    case 403:
+                        {
+                            <span>錯誤代碼403：禁止執行訪問。</span>
+                        }
+                        break;
+                    case 404:
+                        {
+                            <span>錯誤代碼404：Web 伺服器找不到您所請求的文件或腳本。請檢查URL 以確保路徑正確。 </span>
+                        }
+                        break;
+                    case 500:
+                        {
+                            <span>錯誤代碼500：伺服器的內部錯誤：Web 伺服器不能執行此請求。請稍後重試此請求。</span>
+                        }
+                        break;
+                    //and more cases for more error-codes...
+                    default:
+                        {
+                            <span>未知的錯誤!!!</span>
+                        }
+                        break;
+                }
+            </p>
+        </div>        
+    </div>
+    <div class="col-md-4">        
+    </div>
+</div>
+

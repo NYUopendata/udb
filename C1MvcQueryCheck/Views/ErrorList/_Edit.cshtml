@@ -1,0 +1,63 @@
+﻿@model C1MvcQueryCheck.Models.SYS_B_ERROR_LIST
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+    <h4 class="modal-title" id="myModalLabel">Edit ErrorList</h4>
+</div>
+
+
+@using (Html.BeginForm())
+{
+    <div class="modal-body">
+
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.ERROR_KEY)
+
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            @Html.HiddenFor(model => model.ERROR_KEY)
+            @Html.HiddenFor(model => model.TEACHER_QUERY_KEY)
+            @Html.HiddenFor(model => model.ACTIVE)
+            @Html.HiddenFor(model => model.TRX_USER_KEY)
+
+
+
+            @*<div class="form-group">
+                @Html.LabelFor(model => model.ERROR_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.DATA_ID, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                </div>
+            </div>*@
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.ERROR_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(model => model.ERROR_COLUMN, ViewBag.ERROR_COLUMN as SelectList, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.ERROR_COLUMN, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.ERROR_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(model => model.ERROR_ID, ViewBag.ERROR_ID as SelectList, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.ERROR_ID, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.COMMENT, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.COMMENT, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.COMMENT, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="modal-footer">
+        <button class="btn" type="button" data-dismiss="modal">Cancel</button>
+        <input class="btn btn-primary" type="submit" value="Save" />
+    </div>
+}
+
+

@@ -1,0 +1,111 @@
+﻿@model C1MvcQueryCheck.Models.SYS_SYSTEM_DET
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Edit";
+}
+
+@section MainContent
+{
+    <h2>修改</h2>
+    @using (Html.BeginForm())
+    {
+        
+        @Html.HiddenFor(model => model.SYSTEM_DET_KEY)
+        @Html.HiddenFor(model => model.SYSTEM_DET_SERIAL_KEY)
+        @*@Html.HiddenFor(model => model.UNIVERSITY_TYPE)
+        @Html.HiddenFor(model => model.SCHOOL_SYSTEM)
+        @Html.HiddenFor(model => model.SYSTEM_NAME)
+        @Html.HiddenFor(model => model.SYSTEM_TYPE)
+        @Html.HiddenFor(model => model.DATA_ID)
+        @Html.HiddenFor(model => model.STATIC_DNS)
+        @Html.HiddenFor(model => model.STATIC_LEVEL)
+        @Html.HiddenFor(model => model.DATABASE_DATA_CODE)*@
+        @*@Html.HiddenFor(model => model.SORTING)*@
+        @Html.HiddenFor(model => model.ACTIVE)
+        @Html.HiddenFor(model => model.TRX_DATE)
+        @Html.HiddenFor(model => model.TRX_USER_KEY)
+        @Html.HiddenFor(model => model.TRX_USER_SERIAL_KEY)
+        @Html.AntiForgeryToken()
+        <div class="form-horizontal">
+            <h4>學制</h4>
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <div class="form-group">
+                @Html.LabelFor(model => model.UNIVERSITY_TYPE, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.UNIVERSITY_TYPE, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.UNIVERSITY_TYPE, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.SCHOOL_SYSTEM, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.SCHOOL_SYSTEM, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.SCHOOL_SYSTEM, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.SYSTEM_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.SYSTEM_NAME, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.SYSTEM_NAME, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.SYSTEM_TYPE, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.SYSTEM_TYPE, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.SYSTEM_TYPE, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.DATA_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.DATA_ID, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.DATA_ID, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.STATIC_DNS, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.STATIC_DNS, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.STATIC_DNS, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.STATIC_LEVEL, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.STATIC_LEVEL, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.STATIC_LEVEL, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.DATABASE_DATA_CODE, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.DATABASE_DATA_CODE, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.DATABASE_DATA_CODE, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.SORTING, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.SORTING, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.SORTING, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <button class="btn btn-default">Save</button>
+                </div>
+            </div>
+        </div>
+    }
+
+    <p>@Html.ActionLink("回上頁", "Index")</p>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+}

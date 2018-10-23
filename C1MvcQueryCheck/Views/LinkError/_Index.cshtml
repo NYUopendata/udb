@@ -1,0 +1,88 @@
+﻿@using C1MvcQueryCheck.Helpers;
+@model IEnumerable<C1MvcQueryCheck.Models.SYS_LINK_ERROR_LIST>
+
+@Html.Partial("_Grid", Model)
+<script type="text/javascript">
+    
+
+
+    $(function () {
+        $.ajaxSetup({ cache: false });
+
+        $("a[data-modal]").on("click", function (e) {
+            // hide dropdown if any (this is used wehen invoking modal from link in bootstrap dropdown )
+            //$(e.target).closest('.btn-group').children('.dropdown-toggle').dropdown('toggle');
+
+            $('#myModalContent').load(this.href, function () {
+                $('#myModal').modal({
+                    /*backdrop: 'static',*/
+                    keyboard: true
+                }, 'show');
+                bindForm(this);
+            });
+            return false;
+        });
+    });
+
+    function bindForm(dialog) {
+        $('form', dialog).submit(function () {
+            $.ajax({
+                url: this.action,
+                type: this.method,
+                data: $(this).serialize(),
+                success: function (result) {
+                    if (result.success) {
+                        $('#myModal').modal('hide');
+                        $('#replacetarget').load(result.url); //  Load data from the server and place the returned HTML into the matched element
+                    } else {
+                        $('#myModalContent').html(result);
+                        bindForm(dialog);
+                    }
+                }
+            });
+            return false;
+        });
+    }
+
+    //分頁Ajax
+    function AjaxPaging(page) {
+        page = page.split("&");
+        var pageSize = $("#pageSize").val();
+        var Filter = $('#Filter').val();
+        $.ajax({
+            url: '@Url.Action("StaticPager", "LinkError")',
+            data: {
+                Filter: page[0],
+                Page: page[1],
+                PageSize: pageSize
+            },
+            type: "POST",
+            traditional: true,
+            async: true,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#grid').html(htmlVal);
+            }
+        });
+    }
+    //顯示筆數Ajax
+    function AjaxPageSize() {
+        var Filter = $('#Filter').val();
+        var pageSize = $("#pageSize").val();
+        $.ajax({
+            url: '@Url.Action("StaticPager", "LinkError")',
+            data: {
+                Filter: Filter,
+                PageSize: pageSize,
+                Page: 1
+            },
+            type: "POST",
+            traditional: true,
+            async: true,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#grid').html(htmlVal);
+            }
+        });
+    }
+</script>

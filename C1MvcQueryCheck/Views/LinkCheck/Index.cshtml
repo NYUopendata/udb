@@ -1,0 +1,112 @@
+﻿@using C1MvcQueryCheck.Helpers
+@model IEnumerable<C1MvcQueryCheck.Models.SYS_RPT_LINK_QUERY>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "學系網址檢核";
+}
+
+@section MainContent
+{
+    <ul class="nav nav-tabs">
+        <li class="active"><a data-toggle="tab" href="#home">Current</a></li>
+        @*<li><a data-toggle="tab" href="#menu1">Log</a></li>*@
+    </ul>
+    <div class="tab-content">
+        <div id="home" class="tab-pane fade in active">
+            <h2>學系網址檢核</h2>
+            @Html.Partial("_DepartmentLink", Model)
+            
+            
+        </div>
+        @*<div id="menu1" class="tab-pane fade">
+
+            </div>*@
+    </div>
+
+<script type="text/javascript">
+            //分頁Ajax
+            function AjaxPaging(page) {
+
+                page = page.split("&");
+                var pageSize = $("#pageSize").val();
+                var YN = $("#ddlYN").val();
+                var UNIVERSITY_ID = $("#ddlUniversity").val();
+                $.ajax({
+                    url: 'LinkCheck/StaticPager',
+                    data: {
+                        UNIVERSITY_ID: UNIVERSITY_ID,
+                        YN: YN,
+                        Page: page[1],
+                        PageSize: pageSize
+                    },
+                    type: "POST",
+                    traditional: true,
+                    async: true,
+                    success: function (htmlVal) {//執行成功的話
+                        //置換<div >裡的文字
+                        $('#grid').html(htmlVal);
+                    }
+                });
+            }
+            //顯示筆數Ajax
+            function AjaxPageSize() {
+                var tableEngName = $('#tableEngName').text();
+                var pageSize = $("#pageSize").val();
+                var UNIVERSITY_ID = $("#ddlUniversity").val();
+                var YN = $("#ddlYN").val();
+                $.ajax({
+                    url: 'LinkCheck/StaticPager',
+                    data: {
+                        UNIVERSITY_ID: UNIVERSITY_ID,
+                        YN: YN,
+                        PageSize: pageSize,
+                        Page: 1
+                    },
+                    type: "POST",
+                    traditional: true,
+                    async: true,
+                    success: function (htmlVal) {//執行成功的話
+                        //置換<div >裡的文字
+                        $('#grid').html(htmlVal);
+                    }
+                });
+            }
+
+            function AjaxQuery() {
+                var UNIVERSITY_ID = $("#ddlUniversity").val();
+                var YN = $("#ddlYN").val();
+                $.ajax({
+                    url: 'LinkCheck/AjaxQuery',
+                    data: {
+                        UNIVERSITY_ID: UNIVERSITY_ID,
+                        YN: YN
+                    },
+                    type: "POST",
+                    traditional: true,
+                    async: true,
+                    success: function (htmlVal) {//執行成功的話
+                        //置換<div >裡的文字
+                        $('#grid').html(htmlVal);
+                    }
+                });
+            }
+
+            function AjaxCorrect(LINK_QUERY_KEY, Page) {
+                $.ajax({
+                    url: 'LinkCheck/AjaxCorrect',
+                    data: {
+                        LINK_QUERY_KEY: LINK_QUERY_KEY,
+                        Page: Page,
+                    },
+                    type: "POST",
+                    traditional: true,
+                    async: true,
+                    success: function (htmlVal) {//執行成功的話
+                        //置換<div >裡的文字
+                        AjaxPaging('&' + htmlVal.Page);
+                        //alert("檢核完成");
+                    }
+                });
+            }
+</script>
+}

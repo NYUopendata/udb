@@ -1,0 +1,153 @@
+﻿@using IP_Web.HtmlHelp
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+    @Html.C1().Resources("default")
+    @Styles.Render("~/Content/bootstrap.css")
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    @*<meta http-equiv="content-language" content="en" />
+    <meta name="robots" content="all,follow" />
+    <meta name="author" lang="en" content="All: ... [www.url.com]; e-mail: info@url.com" />
+    <meta name="copyright" lang="en" content="Webdesign: Nuvio [www.nuvio.cz]; e-mail: ahoj@nuvio.cz" />
+    <meta name="description" content="..." />
+    <meta name="keywords" content="..." />*@
+    <link href="../../Content/style.css" rel="stylesheet" media="screen,projection,print" type="text/css">
+    @*<link rel="stylesheet" media="screen,projection,print" type="text/css" href="../../Content/Simplify/css/reset.css" />
+    <link rel="stylesheet" media="screen,projection,print" type="text/css" href="../../Content/Simplify/css/HEIPmain.css" />
+    <link rel="stylesheet" media="screen,projection,print" type="text/css" href="../../Content/Simplify/css/HEIPstyle.css" />
+    <link rel="stylesheet" media="screen,projection,print" type="text/css" href="../../Content/Menu/Css/HEIPMenu1.css" />*@
+    @*----公告專用---*@
+    @*<script src="@Url.Content("~/Scripts/jquery-1.8.2.js")" type="text/javascript" language="javascript"></script>
+    <script src="@Url.Content("~/Scripts/jquery-ui-1.9.0.custom.js")" type="text/javascript" language="javascript"></script>
+    <script src="@Url.Content("~/Scripts/jquery-ui-1.9.0.custom.min.js")" type="text/javascript" language="javascript"></script>*@
+    <script src="../../Scripts/jquery-3.1.0.min.js" type="text/javascript" language="javascript"></script>
+    <script src="../../Scripts/jquery-ui-1.12.1.js" type="text/javascript" language="javascript"></script>
+    <script src="../../Scripts/jquery-ui-1.12.1.min.js" type="text/javascript" language="javascript"></script>
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    @*<script src="@Url.Content("~/Scripts/jquery-1.9.0.min.js")" type="text/javascript" language="javascript"></script>*@
+@*<script src="@Url.Content("~/Scripts/jquery.validate.js")" type="text/javascript" language="javascript"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.js")" type="text/javascript" language="javascript"></script>
+<script src="@Url.Content("~/Scripts/jquery.unobtrusive-ajax.js")" type="text/javascript" language="javascript"></script>*@
+    @*------*@
+    @*<script src="https://heip.moe.edu.tw/Scripts/jquery-1.4.1.min.js" type="text/javascript"></script>
+    <script src="https://heip.moe.edu.tw/Scripts/jquery-ui-1.8.custom.min.js" type="text/javascript"></script>*@
+    <script type="text/javascript" language="javascript">
+        $(document).ready(function () {
+            $("#login-link").click(function () {
+                $("#login-panel").slideToggle(200);
+                $("#login-panel").css('left', function (index) {
+                    var panel = $('#login-link');
+                    return panel.position().left;
+                });
+            })
+
+        })
+        $(document).keydown(function (e) {
+            if (e.keyCode == 27) {
+                $("#login-panel").hide(0);
+            }
+        });
+    </script>
+    @RenderSection("HeadContent")
+    @RenderSection("Scripts")
+    <title>@ViewData["SiteTitle"]</title>
+    <style type="text/css" media="screen,projection,print">
+        #nav a
+        {
+            color:#0071bc
+        }
+    </style>
+    <style type="text/css" media="screen,projection,print">
+#demo-header{
+    /*width: 980px;
+    margin: 0 auto;*/
+    position: relative;
+    z-index:99999;
+}
+#login-link{
+    /*position: absolute;
+    top: 0px;
+    right: 0px;
+    display: block;
+    background: #2a2a2a;*/
+    padding: 5px 15px 5px 15px;
+    color: #FFF;
+}
+#login-panel{
+    position:fixed;
+    top: 50px;
+    right: 230px;
+    width: 190px;
+    padding: 10px 15px 5px 15px;
+    background: #FFFFFF;
+    font-size: 8pt;
+    font-weight: bold;
+    color: #000000;
+    display: none;
+    z-index:10;
+}
+label{
+    line-height: 1.8;
+}
+</style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div id="nav">
+            @Html.Partial("LogOnUserControl")
+            <span>|</span>
+            <a href="/Home/SiteMap" title="網站地圖">網站地圖</a>
+            <span>|</span>
+            <a href="/Home/HEIPindex" title="HOME">HOME</a>
+            <span>|</span>
+            <a href="/Home/About" title="關於整合平台">關於整合平台</a>
+            <span>|</span>
+            <a href="/Home/ContactUs" title="聯絡我們">聯絡我們</a>
+            <span>|</span>
+            <a href="/Account/ChangePassword" title="更改密碼">更改密碼</a>
+        </div>
+        <div class="cleanBoth"></div>
+        <!-- Banner -->
+        <div id="banner">
+            <a href="/Home/HEIPindex" title="回首頁"><img src="../images/banner.jpg" alt="高等教育校務整合平台"></a>
+        </div>
+        <!-- Menu -->
+        <div id="menu">
+            <ul>
+                <li><a href="/StatisticClass/Index" class="menuItem m1" title="校務統計表冊">校務統計表冊</a></li>
+                <li><a href="/Chart/ChartIndex" class="menuItem m2" title="圖表分析">圖表分析</a></li>
+                <li><a href="/Home/UniversityMap" class="menuItem m3" title="全國大專校院分佈圖">全國大專校院分佈圖</a></li>
+                <li><a href="/Home/Tutor" class="menuItem m4" title="系統操作敎學區">系統操作敎學區</a></li>
+            </ul>
+        </div>
+    </header>
+    <!-- Main -->
+    <div id="content" class="cleanBoth">
+        <div id="iLeft">
+            <!-- 統計資訊 -->
+
+            <section id="iCata">
+                <div class="title">
+                    <h2>統計資訊</h2>
+                    @*<a class="more" href="#" title="more">more</a>*@
+                </div>
+                @RenderSection("LeftContent")
+                @RenderSection("MainContent")
+            </section>
+        </div>
+
+        <div id="iRight">
+            @RenderSection("RightContent")
+        </div>
+    </div>
+    <!-- footer -->
+    <footer>
+        國立雲林科技大學&nbsp;教育部&nbsp;高等教育校務資訊整合平台&nbsp;資訊網 ©2016&nbsp;版權所有<br>
+        本系統請使用瀏覽器IE10.0以上版本&nbsp;建議解析度&nbsp;1024&nbsp;*&nbsp;768
+    </footer>
+</body>
+</html>

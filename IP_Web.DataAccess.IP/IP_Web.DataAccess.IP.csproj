@@ -1,0 +1,452 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{053B2458-BECF-45D1-91B1-09E28B183A70}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>IP_Web.DataAccess.IP</RootNamespace>
+    <AssemblyName>IP_Web.DataAccess.IP</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.Entity.Design" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DEPARTMENT_FILTER_BY_DISCIPLINE_Result.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="IP.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>IP.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="IP.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="IP.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>IP.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="IPEntities.cs" />
+    <Compile Include="ORAGAN_RELATION.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="QA_OPENDATA_STAT_AUDIT_FORM.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="QA_OPENDATA_STAT_AUDIT_FORM_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="QA_OPENDATA_STAT_AUDIT_RESULT.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="QA_OPENDATA_STAT_AUDIT_RESULT_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="QA_OPENDATA_STAT_AUDIT_SIGNATURE.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="QA_OPENDATA_STAT_FORM.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="QA_OPENDATA_STAT_FORM_CURRENT_STATUS.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="QA_OPENDATA_STAT_FORM_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="QCT_EXPERTISE_ERROR.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="QCT_EXPERTISE_ERROR_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="QC_TEACHER_EXPERTISE.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="QC_TEACHER_EXPERTISE_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SBRD_UNIVERSITY_MTL.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SBRD_UNIVERSITY_MTL_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SBRM_STEP.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SBRM_STEP_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SBRM_STEP_USER.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SBRM_STEP_USER_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SBR_IMPORT_ERROR.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SBR_IMPORT_ERROR_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SBR_REPORT_DISPLAY.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SBR_REPORT_DISPLAY_CONTACT.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SBR_REPORT_DISPLAY_CONTACT_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SBR_REPORT_DISPLAY_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SBR_REPORT_GROUP.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SBR_REPORT_GROUP_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SBR_REPORT_IMPORT.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SBR_REPORT_IMPORT_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SBR_REPORT_OPERATOR.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SBR_REPORT_OPERATOR_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SQCM_UNIVERSITY.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SQCM_UNIVERSITY_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SSYS_COMBOBOX_LIST.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SSYS_COMBOBOX_LIST_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SSYS_COMBOBOX_LIST_TYPE.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SSYS_COMBOBOX_LIST_TYPE_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="STAT_ISCED.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SWIP_ENTITY.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_COLLEGE.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_COLLEGE_GROUP.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_COLLEGE_GROUP_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_COLLEGE_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_COLLEGE_WRONG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_COL_TEA.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_COL_TEA_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_DEPARTMENT.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_DEPARTMENT_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_DEPARTMENT_WRONG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_DEP_DEP.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_DEP_DEP_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_DEP_DET.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_DEP_DET_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_DEP_DET_WRONG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_DEP_TEA.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_DEP_TEA_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_DOWLOAD_DET.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_DOWNLOAD.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_ERROR_LIST.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_FILE.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_FILE_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_FUNCTION.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_FUNCTION_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_IMPORT_ERROR.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_LEVENSHTEIN.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_LEVENSHTEIN_DET.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_NOTICE.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_NOTICE_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_NOTICE_READ_Result.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_PERIOD.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_PERIOD_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_POSTAL_CODE.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_TEACHER.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_TEACHER_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_TEACHER_WRONG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_UNIT.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_UNIT_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_UNIVERSITY.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_UNIVERSITY_AREA.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_UNIVERSITY_AREA_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_UNIVERSITY_DETAIL.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_UNIVERSITY_DETAIL_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_UNIVERSITY_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_UNI_TEA.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_UNI_TEA_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_UNI_UNIT.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_USER.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_USER_GROUP.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_USER_GROUP_FUNCTION.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_USER_GROUP_FUNCTION_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_USER_GROUP_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_USER_GROUP_MATCH.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_USER_GROUP_MATCH_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_B_USER_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_DEP_CODE.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_DEP_CODE_DET.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_DEP_TEACHER_WRONG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_LINK_ERROR_LIST.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_PAPER_ERROR_LIST.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_QUERY_EDU_SYSTEM.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_RPT_LINK_QUERY.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_RPT_MST.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_RPT_MST_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_RPT_TEACHER_QUERY.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_RPT_TEACHER_QUERY_TEMP.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_RPT_UNIVERSITY.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_SEQ.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_SYSTEM_DET.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SYS_SYSTEM_DET_LOG.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TEST.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <EntityDeploy Include="IP.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>IP.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="IP.edmx.diagram">
+      <DependentUpon>IP.edmx</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="IP.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>IP.Context.cs</LastGenOutput>
+      <DependentUpon>IP.edmx</DependentUpon>
+    </Content>
+    <Content Include="IP.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>IP.edmx</DependentUpon>
+      <LastGenOutput>IP.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="EntityFramework.zh-Hant">
+      <Version>6.2.0</Version>
+    </PackageReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>此專案參考這部電腦上所缺少的 NuGet 封裝。請啟用 NuGet 封裝還原，以下載該封裝。如需詳細資訊，請參閱 http://go.microsoft.com/fwlink/?LinkID=322105。缺少的檔案是 {0}。</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

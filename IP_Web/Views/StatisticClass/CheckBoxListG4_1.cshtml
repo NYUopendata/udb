@@ -1,0 +1,40 @@
+﻿@model IP_Web.Models.BrowseViewModels
+@using IP_Web.Models
+@using System.Web.Mvc
+
+<th >
+    @ViewData["CheckBoxG4Title"]
+</th>
+<td >
+    <div>                    
+        <div id="ddlCheckBoxG4" class="styled-select" >
+            <p id="inputCheckBoxG4">---請選擇---</p>
+        </div>
+        <div id="blanketCheckBoxG4" style="display: none;"></div>
+        <div id="CheckBoxG4popup" class="dropdownpopup" style="overflow: auto; display: none; z-index: 9999;">
+            <div id="divCheckBoxG4">
+                <ul class="box36" style="list-style-type: none;">
+                <li style="list-style-type: none;" class="subitem">
+                    <input style=" margin-left:25px" type="button" value="全選" /><input type="button" value="取消" />
+                    <table style="text-align: left;">
+                        <tr style="text-align: left">
+                            <td style="text-align: left; float: left; border-color: #ffffff">
+                                <ul style="list-style-type: none; text-align: left">
+                                    @{List<SelectListItem> e = (List<SelectListItem>)ViewData["CheckBoxG4"];          
+                                      foreach (SelectListItem subitem in e)
+                                     {                         
+                                        <li style= "vertical-align:middle;text-align:left;">
+                                        @MvcHtmlString.Create(Html.CustomCheckBox("CheckFilter4", subitem, "CountFilter4"))
+                                        </li>
+                                        }
+                                        }
+                                </ul>
+                            </td>
+                        </tr>
+                    </table>
+                </li>
+            </ul>
+                </div>
+        </div>
+    </div>
+</td>

@@ -1,0 +1,48 @@
+﻿@model IEnumerable<C1MvcQueryCheck.Models.SSYS_COMBOBOX_LIST>
+@using C1MvcQueryCheck.Helpers;
+
+@using (Ajax.BeginForm("StaticPager", new AjaxOptions { HttpMethod = "Post", UpdateTargetId = "grid", InsertionMode = InsertionMode.Replace }))
+{
+    <div class="container" id="grid" style="width:99%">
+        <div class="panel-group">
+            <div class="panel panel-default ">
+                <div class="panel-heading">查詢條件</div>
+                <div class="panel-body">
+                    @Html.DropDownList("pageSize", PagerExtension.PageSizeSelectList(), new { onchange = "AjaxPageSize()", @class = "form-control" })
+                    @Html.PagerHelper(ViewData["customPager"] as IPPager, "StaticPager", new RouteValueDictionary(new { pageSize = ViewData["pageSize"], Filter = ViewData["Filter"] }))
+
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading">清單項目</div>
+                <div class="panel-body table-wrapper">
+                    @*<div class="table-wrapper">*@
+                    
+                    @Html.Partial("_ComboBoxList", Model)
+                    @*</div>*@
+                </div>
+            </div>
+        </div>
+    </div>
+    @*<div class="panel-heading" id="grid">
+            <strong>清單項目</strong>
+            <div class="panel-body">
+
+                Panel Content
+                @Html.Partial("_ComboBoxList", Model)
+            </div>
+            <div class="panel-footer">
+
+                Panel Footer
+            </div>
+            <div class="form-horizontal">
+                <div class="form-group pull-right">
+                    <div>
+                        @Html.DropDownList("pageSize", PagerExtension.PageSizeSelectList(), new { onchange = "AjaxPageSize()", @class = "form-control" })
+                        @Html.PagerHelper(ViewData["customPager"] as IPPager, "StaticPager", new RouteValueDictionary(new { pageSize = ViewData["pageSize"], Filter = ViewData["DATA_TYPE"] }))
+                    </div>
+                </div>
+            </div>
+
+        </div>*@
+}

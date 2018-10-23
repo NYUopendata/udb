@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{0BC450FA-76F7-4206-8A9A-CD5FCAF55689}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>IP_Web.Domain.Student</RootNamespace>
+    <AssemblyName>IP_Web.Domain.Student</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Class1.cs" />
+    <Compile Include="Domain\Entities\RptStatStudent.cs" />
+    <Compile Include="Domain\Entities\RptStatStudentItem.cs" />
+    <Compile Include="OpenData\Interface\ISirdContinuingEducationAndExchangeStudent.cs" />
+    <Compile Include="OpenData\Interface\ISirdJointDualTransnationalDegree.cs" />
+    <Compile Include="OpenData\Interface\ISirdJointDualDegreeStudent.cs" />
+    <Compile Include="OpenData\Interface\ISirdJointDualDegreeCase.cs" />
+    <Compile Include="OpenData\Interface\ISirdProlongedStudyStudent.cs" />
+    <Compile Include="OpenData\Interface\ISirdStudySituationDoubleMajor.cs" />
+    <Compile Include="OpenData\Interface\ISirdStudySituationInterscholastic.cs" />
+    <Compile Include="OpenData\Interface\ISirdStudySituationMinor.cs" />
+    <Compile Include="OpenData\Interface\IStatDepartmentRegistrationRate.cs" />
+    <Compile Include="OpenData\Interface\IStatDropOutStudent.cs" />
+    <Compile Include="OpenData\Interface\IStatStudentOverseasHK.cs" />
+    <Compile Include="OpenData\Interface\IStatStudentChina.cs" />
+    <Compile Include="OpenData\Interface\IStatStudentForeign.cs" />
+    <Compile Include="OpenData\Interface\IStatForeignStudent.cs" />
+    <Compile Include="OpenData\Interface\IStatUniversityGraduateStudent.cs" />
+    <Compile Include="OpenData\Interface\IStatGraduateStudent.cs" />
+    <Compile Include="OpenData\Interface\IStatStudent.cs" />
+    <Compile Include="OpenData\Interface\IStatSuspendStudent.cs" />
+    <Compile Include="OpenData\Interface\IStatSystemRegistrationRate.cs" />
+    <Compile Include="OpenData\Interface\IStatUniversityDropOutStudent.cs" />
+    <Compile Include="OpenData\Interface\IStatUniversityRegistrationRate.cs" />
+    <Compile Include="OpenData\Interface\IStatUniversityStudent.cs" />
+    <Compile Include="OpenData\Interface\IStatUniversitySuspendStudent.cs" />
+    <Compile Include="OpenData\SirdContinuingEducationAndExchangeStudent.cs" />
+    <Compile Include="OpenData\SirdJointDualTransnationalDegree.cs" />
+    <Compile Include="OpenData\SirdJointDualDegreeStudent.cs" />
+    <Compile Include="OpenData\SirdJointDualDegreeCase.cs" />
+    <Compile Include="OpenData\SirdProlongedStudyStudent.cs" />
+    <Compile Include="OpenData\SirdStudySituationDoubleMajor.cs" />
+    <Compile Include="OpenData\SirdStudySituationInterscholastic.cs" />
+    <Compile Include="OpenData\SirdStudySituationMinor.cs" />
+    <Compile Include="OpenData\StatDepartmentRegistrationRate.cs" />
+    <Compile Include="OpenData\StatDropOutStudent.cs" />
+    <Compile Include="OpenData\StatStudentChina.cs" />
+    <Compile Include="OpenData\StatStudentOverseasHK.cs" />
+    <Compile Include="OpenData\StatStudentForeign.cs" />
+    <Compile Include="OpenData\StatForeignStudent.cs" />
+    <Compile Include="OpenData\StatGraduateStudent.cs" />
+    <Compile Include="OpenData\StatStudent.cs" />
+    <Compile Include="OpenData\StatSuspendStudent.cs" />
+    <Compile Include="OpenData\StatSystemRegistrationRate.cs" />
+    <Compile Include="OpenData\StatUniversityDropOutStudent.cs" />
+    <Compile Include="OpenData\StatUniversityGraduateStudent.cs" />
+    <Compile Include="OpenData\StatUniversityRegistrationRate.cs" />
+    <Compile Include="OpenData\StatUniversityStudent.cs" />
+    <Compile Include="OpenData\StatUniversitySuspendStudent.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">
+      <Project>{98c4bac8-a4cf-4cfb-8641-cc021fb997b4}</Project>
+      <Name>IP_Web.DataAccess.Heip</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
+      <Project>{a32342b1-dff9-4467-a2ef-f9801ea84f86}</Project>
+      <Name>IP_Web.DataAccess.Repository</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="EntityFramework">
+      <Version>6.2.0</Version>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

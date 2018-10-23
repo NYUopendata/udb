@@ -1,0 +1,39 @@
+﻿@model IP_Web.Models.BrowseViewModels
+@using IP_Web.Models
+@using System.Web.Mvc
+
+            <th >
+                學校名稱：
+            </th>
+            <td >            
+                <div>                    
+                    <div id="ddlSchool" class="styled-select" style="display:block;" >
+                        <p id="inputSchool">---請選擇學校---</p>
+                    </div>                    
+                    <div id="blanketSchool" style="display: none;"></div>
+                    <div id="Schoolpopup" class="dropdownpopup" style="overflow: auto; display: none; z-index: 9999;">
+                    @{CurrentUserMgr TabPageChartUser = new CurrentUserMgr();
+                      if (TabPageChartUser.IsHeipTeam("整合平台"))
+                      {
+                        <input style=" margin-left:25px" type="button" value="全選所有學校" /><input  type="button" value="取消全選學校" />
+                      }
+                      }
+                        <div id="divSchool">
+                            @Html.Partial("CheckBoxListSchool");
+                        </div>
+                    </div>
+
+                    <div id="ddlTopSchool" class="styled-select" style="display:none;" >
+                        <p id="inputTopSchool">--請選擇頂尖大學--</p>
+                    </div>                    
+                    <div id="blanketTopSchool" style="display: none;"></div>
+                    <div id="TopSchoolpopup" class="dropdownpopup" style="overflow: auto; display: none; z-index: 9999;">
+                    
+                        <div id="divTopSchool">
+                            @Html.Partial("CheckBoxListTopSchool")
+                        </div>
+                    </div>                                        
+                </div>                
+            </td>
+
+

@@ -1,0 +1,13 @@
+﻿@using IP_Web.HtmlHelp
+@using IP_Web.Models
+
+    @if (Request.IsAuthenticated) {
+        <b>
+        @{UPrincipal u = (User as UPrincipal);}
+                @u.UserData.Name
+        </b>
+        <span>[</span> @Html.ActionLink("登出", "LogOff", "Account")<span>]</span>
+    }
+    else {
+     <a id="login-link" href="#login" title="Login">登入</a>
+    }

@@ -1,0 +1,86 @@
+﻿@model C1MvcQueryCheck.Models.SYS_B_NOTICE
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Edit";
+}
+@section MainContent
+{
+    <h2>修改</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            <h4>公告</h4>
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            @Html.HiddenFor(model => model.NOTICE_KEY)
+            @Html.HiddenFor(model => model.NOTICE_SERIAL_KEY)
+            @Html.HiddenFor(model => model.ACTIVE)
+            @Html.HiddenFor(model => model.TRX_DATE)
+            @Html.HiddenFor(model => model.TRX_USER_KEY)
+            @Html.HiddenFor(model => model.TRX_USER_SERIAL_KEY)
+            <div class="form-group">
+                @Html.LabelFor(model => model.NOTICE_TITLE, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.NOTICE_TITLE, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.NOTICE_TITLE, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.CONTENT_TITLE, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.CONTENT_TITLE, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.CONTENT_TITLE, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.NOTICE_CONTENT, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.NOTICE_CONTENT, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.NOTICE_CONTENT, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.REGARDS, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.REGARDS, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.REGARDS, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.UNIT, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.UNIT, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
+                    @Html.ValidationMessageFor(model => model.UNIT, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <button class="btn btn-default">Save</button>
+                </div>
+            </div>
+        </div>
+    }
+
+
+    <!-- modal placeholder-->
+    <div id='myModal' class='modal fade in'>
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div id='myModalContent'></div>
+            </div>
+        </div>
+    </div>
+    <p>
+        @Html.ActionLink("回上頁", "Index")
+
+    </p>
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+}

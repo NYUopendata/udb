@@ -1,0 +1,152 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutUlist.cshtml";
+}
+@section MainContent
+{
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <h3 class="panel-title">進階查詢-查詢條件</h3>
+        <div class="form-horizontal">
+            <!-- Select Basic -->
+            <div class="form-group">
+                <label class="col-md-2 col-md-pull-0 control-label" for="radius">地區</label>
+                <div class="col-md-4">
+                    <select id="radius" name="radius" class="form-control">
+                        <option value="1">請選譯</option>
+                        <option value="2">Option two</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Select Basic -->
+            <div class="form-group">
+                <label class="col-md-2 col-md-pull-0 control-label" for="radius">縣市別</label>
+                <div class="col-md-4">
+                    <select id="radius" name="radius" class="form-control">
+                        <option value="1">請選譯</option>
+                        <option value="2">Option two</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Select Basic -->
+            <div class="form-group">
+                <label class="col-md-2 col-md-pull-0 control-label" for="radius">公私立</label>
+                <div class="col-md-4">
+                    <select id="radius" name="radius" class="form-control">
+                        <option value="1">請選譯</option>
+                        <option value="2">Option two</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Select Basic -->
+            <div class="form-group">
+                <label class="col-md-2 col-md-pull-0 control-label" for="radius">體制</label>
+                <div class="col-md-4">
+                    <select id="radius" name="radius" class="form-control">
+                        <option value="1">請選譯</option>
+                        <option value="2">Option two</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Select Basic -->
+            <div class="form-group">
+                <label class="col-md-2 col-md-pull-0 control-label" for="location">學校名稱</label>
+                <div class="col-md-4">
+                    <input id="location" name="location" type="text" placeholder="placeholder" class="form-control input-md">
+                    @*<span class="help-block">help</span>*@
+                </div>
+            </div>
+            <!-- Select Basic -->
+            <div class="form-group">
+                <label class="col-md-2 col-md-pull-0 control-label" for="location">學院名稱</label>
+                <div class="col-md-4">
+                    <input id="location" name="location" type="text" placeholder="placeholder" class="form-control input-md">
+                    @*<span class="help-block">help</span>*@
+                </div>
+            </div>
+            <!-- Select Basic -->
+            <div class="form-group">
+                <label class="col-md-2 col-md-pull-0 control-label" for="price_min">學門/學類</label>
+                <div class="col-md-2">
+                    <select id="price_min" name="price_min" class="form-control">
+                        <option value="1">請選譯</option>
+                        <option value="2">Option two</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Select Basic -->
+            <div class="form-group">
+                <label class="col-md-2 col-md-pull-0 control-label" for="location">系所名稱</label>
+                <div class="col-md-4">
+                    <input id="location" name="location" type="text" placeholder="placeholder" class="form-control input-md">
+                    @*<span class="help-block">help</span>*@
+                </div>
+            </div>
+            <!-- Select Basic -->
+            <div class="form-group">
+                <label class="col-md-2 col-md-pull-0 control-label" for="selectbasic">學位</label>
+                <div class="col-md-2">
+                    <select id="selectbasic" name="selectbasic" class="form-control">
+                        <option value="1">請選譯</option>
+                        <option value="2">Option two</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Button -->
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <button class="btn btn-primary">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+                <div class="widget stacked widget-table action-table">
+                    <div class="widget-content table-responsive">
+                        <table class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th id="table_id">
+                                        公私立
+                                    </th>
+                                    <th id="">
+                                        體制
+                                    </th>
+                                    <th id="">
+                                        學校名稱
+                                    </th>
+                                    <th id="">
+                                        網址
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>公立(含市立)</td>
+                                    <td>大學校院</td>
+                                    <td>國立政治大學</td>
+                                    <td>http://www.nccu.edu.tw</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div> <!-- /widget-content -->
+                    <div class="row">
+                        <div class="col-md-12">
+                            <ul class="pagination pagination-sm pull-left">
+                                <li class="disabled"><a href="javascript:void(0)">«</a></li>
+                                <li class="active"><a href="javascript:void(0)">1 <span class="sr-only">(current)</span></a></li>
+                                <li><a href="#">2</a></li>
+                                <li><a href="#">3</a></li>
+                                <li><a href="#">4</a></li>
+                                <li><a href="#">5</a></li>
+                                <li><a href="javascript:void(0)">»</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+        </div>
+    </div>
+</div>
+
+}

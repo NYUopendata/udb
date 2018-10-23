@@ -1,0 +1,145 @@
+﻿@{
+    ViewBag.Title = "AccountSchoolKindTypeTable1";
+    Layout = "~/Views/Shared/HeipSubPage.cshtml";
+}
+@section TitleContent
+{
+<div class="SiteMap">
+<a href="/Home/HEIPindex">首頁</a> <img src="../../Image/navigate-right.png" style="vertical-align:middle"/>
+<a href="/StatisticClass/Index">校務統計表冊</a>
+<img src="../../Image/navigate-right.png" style="vertical-align:middle"/>
+<a href="/StatisticClass/BasicClass">基本資料</a>
+<img src="../../Image/navigate-right.png" style="vertical-align:middle"/>
+@Html.ActionLink("28.大學校院「一般生及原住民生」休、退學學生統計表(3、10月)", "Student28")
+
+</div>
+}
+@section MainContent
+{
+    <h2></h2>
+    <table class="data" style="width:100%">
+                        <thead>                            
+                            <tr>
+                                <th rowspan="2" align="center">學年度</th>
+                                <th rowspan="2" align="center">休退學/學生人數</th>
+                                <th align="center">原住民</th>
+                                <th align="center">一般生</th>                                
+                            </tr>
+                            <tr>
+                                <th align="center">人數</th>
+                                <th align="center">人數</th>                                
+                            </tr>
+                        </thead>
+                        <tbody>
+                                <tr>
+                                    <td rowspan="3" style="text-align:center">100</td>                                    
+                                    <td style="text-align:right">學期內新辦理休學人數</td>
+                                    <td style="text-align:right">1,715</td>
+                                    <td style="text-align:right">80,083</td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align:center">學期內休學減少人數</td>
+                                    <td style="text-align:right">1,203</td>
+                                    <td style="text-align:right">63,473</td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align:center">至學期底總退學人數</td>
+                                    <td style="text-align:right">615</td>
+                                    <td style="text-align:right">29,479</td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align:right">學年度上學期</td>
+                                    <td style="text-align:right">在學學生人數</td>
+                                    <td style="text-align:right">26,019</td>
+                                    <td style="text-align:right">1,351,935</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="3" style="text-align:center">101</td>                                    
+                                    <td style="text-align:right">學期內新辦理休學人數</td>
+                                    <td style="text-align:right">1,944</td>
+                                    <td style="text-align:right">82,882</td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align:center">學期內休學減少人數</td>
+                                    <td style="text-align:right">1,504</td>
+                                    <td style="text-align:right">68,847</td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align:center">至學期底總退學人數</td>
+                                    <td style="text-align:right">828</td>
+                                    <td style="text-align:right">33,185</td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align:right">學年度上學期</td>
+                                    <td style="text-align:right">在學學生人數</td>
+                                    <td style="text-align:right">25,456</td>
+                                    <td style="text-align:right">1,338,271</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="3" style="text-align:center">102</td>                                    
+                                    <td style="text-align:right">學期內新辦理休學人數</td>
+                                    <td style="text-align:right">1,953</td>
+                                    <td style="text-align:right">79,088</td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align:center">學期內休學減少人數</td>
+                                    <td style="text-align:right">1,578</td>
+                                    <td style="text-align:right">72,185</td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align:center">至學期底總退學人數</td>
+                                    <td style="text-align:right">903</td>
+                                    <td style="text-align:right">37,659</td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align:right">學年度上學期</td>
+                                    <td style="text-align:right">在學學生人數</td>
+                                    <td style="text-align:right">53,854</td>
+                                    <td style="text-align:right">1,300,260</td>
+                                </tr>
+                        </tbody>
+                    </table>
+    <br />
+    <table class="one-column-emphasis">
+        <thead>
+            <tr>
+                <th style=" text-align:left">統計說明：</th>
+            </tr>
+        </thead>
+        <tbody>
+        <tr>            
+            <td>
+                <p style="margin-left:15px; text-indent:-15px;">1.	本表為統計各大學校院一般生及原住民學生休、退學學生人數：<br />
+                    (1)	學期內新辦理休學人數：依上學期及下學期之「學期內新增辦理休學人數」之加總。
+                    (2)	學期內休學減少人數：依上學期及下學期之「學期內休學減少人數」之加總。
+                    (3)	至學期底總退學人數：依上學期及下學期之「至學期底總退學人數」之加總(不包括死亡及開除學籍)。
+                    (4)	本表數據包括「特殊專班之休退學學生人數」。
+                    (5)	在學學生人數(依上學期在學學生人數為主)：
+                    A.	一般生：不具原住民身分之在學學生（以「學生類1.正式學籍在學學生人數統計表」扣除「學生類8.原住民學生人數統計表」原住民學生數），包括當年度轉學生、延畢生；不包括休學學生、退學學生、選讀生、學分班學生、無學籍學生及保留入學資格之學生。
+                    B.	原住民：具原住民身分之在學學生（以「學生類8.原住民學生人數統計表」釋出）。
+                    C.	依當學年度具備正式學籍之實際在學學生人數為主。
+                </p>
+                <p style="margin-left:15px; text-indent:-15px;">2.	資料統計時間：配合【大學校院校務資料庫】之「學1.一般生實際在學學生人數表」、「學3.原住民學生資料統計表」（每年3月15日、10月15日）、「學12.學生休學人數統計表」、「學13.學生退學人數統計表」（每年3月及10月統計前一學期資料）及【技專校院校務資料庫】之「表4-2.各年級實際在學學生人數」、「表4-2-1.原住民學生各年級實際在學學生人數」（每年3月15日、10月15日）、「表4-4-1.休、退學人數暨原因資料表」蒐集時間（每年3月及10月統計前一學期資料）統計；另本表100.10期不蒐集特殊專班資料。</p>                
+            </td>
+        </tr>
+        </tbody>
+    </table>
+}
+@section HeadContent
+{
+<link rel="stylesheet"  type="text/css" href="../../Content/Table/Css/style.css" />
+<link href="../../Content/PagerList/Css/Pager.css" rel="stylesheet" type="text/css" />
+<link href="../../Content/FixRow/Css/FixRow.css" rel="stylesheet" type="text/css" />
+<link type='text/css' href='../../Content/RoundPanel/Css/box36.css' rel='stylesheet' media='screen' />
+<link href="../../Scripts/Button/jquery.ui.theme.css" rel="stylesheet" type="text/css" />
+<link href="../../Scripts/Button/jquery.ui.button.css" rel="stylesheet" type="text/css" />
+} 
+@section Scripts
+{
+<script src="../../Scripts/Button/jquery.ui.core.js" type="text/javascript"></script>
+<script src="../../Scripts/Button/jquery.ui.button.js" type="text/javascript"></script>
+<script src="../../Scripts/Button/jquery.ui.widget.js" type="text/javascript"></script>
+<script type="text/javascript" src="../../Scripts/scrollsaver.min.js" charset="utf-8"></script>
+<script type="text/javascript" src="../../Scripts/jquery_checkbox.js"></script>
+}
+

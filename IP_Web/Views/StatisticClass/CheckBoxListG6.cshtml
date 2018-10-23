@@ -1,0 +1,10 @@
+﻿@model IP_Web.Models.BrowseViewModels
+@using IP_Web.Models
+@using System.Web.Mvc
+
+<th >
+    @ViewData["CheckBoxG6Title"]
+</th>            
+<td >
+    @MvcHtmlString.Create(Html.CheckBoxList("CheckFilter6", (System.Collections.Generic.List<SelectListItem>)ViewData["CheckBoxG6"], "0"))
+</td>

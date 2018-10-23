@@ -1,0 +1,105 @@
+﻿@using C1MvcQueryCheck.Models.Interface;
+@model IFormInfo
+@{
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "DetailIndex";
+}
+@using (Ajax.BeginForm("Read", new AjaxOptions { HttpMethod = "Post", UpdateTargetId = "replacetarget", InsertionMode = InsertionMode.Replace }))
+{
+    <div class="row" id="replacetarget">
+
+        @*@Html.Partial(string .Format("~/Views/ReportBase/{0}/{1}.cshtml",Model.ControllerName, Model.DisplayForm), Model)*@
+        @Html.Partial(Model.DisplayForm, Model)
+    </div>
+}
+<script type="text/javascript">
+    $(function() {
+        $.ajaxSetup({ cache: false });
+
+        handlebutton();
+    });
+    function handlebutton() {
+        $("a[data-modal]").on("click", function (e) {
+            // hide dropdown if any (this is used wehen invoking modal from link in bootstrap dropdown )
+            //$(e.target).closest('.btn-group').children('.dropdown-toggle').dropdown('toggle');
+
+            $('#myModalContent').load(this.href, function () {
+                $('#myModal').modal({
+                    /*backdrop: 'static',*/
+                    keyboard: true
+                }, 'show');
+                bindForm(this);
+
+            });
+            return false;
+        });
+    }
+    function bindForm(dialog) {
+        $('form', dialog).submit(function () {
+            $.ajax({
+                url: this.action,
+                type: this.method,
+                data: $(this).serialize(),
+                success: function (result) {
+                    if (result.success) {
+                        $('#myModal').modal('hide');
+                        $('#replacetarget').load(result.url);
+                        //  Load data from the server and place the returned HTML into the matched element
+                    } else {
+                        $('#myModalContent').html(result);
+                        bindForm(dialog);
+                    }
+                }
+            });
+            return false;
+        });
+    }
+
+    //分頁Ajax
+    function AjaxPaging(page) {
+        
+        page = page.split("&");
+        var key = $("#MasterFiled").val();
+        //var PageIndex = "";
+        //var key ="";
+        //var jsonConvertedData = JSON.stringify(formData);
+        $.ajax({
+            url: '@Url.Action("DetailRead", Model.ControllerName)',
+            data: {
+                //Filter: 1,
+                key: key,
+                PageIndex: page[1]
+               
+            },
+            type: "POST",
+            cache: true,
+            traditional: true,
+            async: true,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#replacetarget').html(htmlVal);
+                handlebutton();
+            }
+        });
+    }
+    //顯示筆數Ajax
+    function AjaxPageSize() {
+        var Filter = $('#Filter').val();
+        var pageSize = $("#pageSize").val();
+        $.ajax({
+            url: '@Url.Action("StaticPager", "ComboBoxList")',
+            data: {
+                Filter: Filter,
+                PageSize: pageSize,
+                Page: 1
+            },
+            type: "POST",
+            traditional: true,
+            async: true,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#grid').html(htmlVal);
+            }
+        });
+    }
+</script>

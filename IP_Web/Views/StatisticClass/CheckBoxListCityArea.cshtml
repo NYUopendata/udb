@@ -1,0 +1,147 @@
+﻿@model IP_Web.Models.BrowseViewModels
+@using IP_Web.Models
+@using System.Web.Mvc
+@using System.Collections.Generic
+
+    <ul class="box36"  style= "list-style-type:none;">
+        <li style= "list-style-type:none;" class="subitem">
+            <div class="guild">
+                <p style="font:12px;font-weight:bold">北部</p>
+            </div>
+            <hr>
+            <input style=" margin-left:25px" type="button" value="全選" /><input  type="button" value="取消" />
+            <table style=" text-align:left; ">
+                <tr style=" text-align:left">
+                    <td style=" text-align:left; float :left; border-color:#ffffff">
+                        <ul class="album-list" style= "list-style-type:none;text-align:left;" >
+                            @{ List<SelectListItem> e = (List<SelectListItem>)ViewData["CheckBoxG1"];           
+                                foreach (var nation in Model.Check_NArea_City)
+                                {
+                                    foreach (SelectListItem item in e){
+                                        if (nation.Value == item.Value)
+                                        {
+                                            <li style= "vertical-align:middle;text-align:left;width: 250px;">                                    
+                                            @MvcHtmlString.Create(Html.CustomCheckBox("CheckFilter1", item, "CountFilter1"))
+                                            </li>
+                                }}}}
+                        </ul> 
+                    </td>
+                </tr>
+            </table>
+        </li>
+    </ul>
+    <br />
+
+    <ul class="box36"  style= "list-style-type:none;">
+    <li style= "list-style-type:none;" class="subitem">
+        <div class="guild">
+            <p style="font:12px;font-weight:bold">中部</p>
+        </div>
+        <hr>
+        <input style=" margin-left:25px" type="button" value="全選" /><input type="button" value="取消" />
+        <table style=" text-align:left">
+            <tr style=" text-align:left">
+                <td style=" text-align:left; float :left; border-color:#ffffff">
+                    <ul class="album-list" style= "list-style-type:none;text-align:left">
+                        @foreach (var nation in Model.Check_MArea_City)
+                          {
+                            foreach (SelectListItem item in e){
+                                if (nation.Value == item.Value)
+                                {
+                                    <li style= "vertical-align:middle;text-align:left;width: 250px;">
+                                    @MvcHtmlString.Create(Html.CustomCheckBox("CheckFilter1", item, "CountFilter1"))
+                                    </li>
+                        }}}
+                    </ul>   
+                </td>
+            </tr>
+        </table>
+    </li>
+    </ul>
+    <br />
+
+    <ul class="box36"  style= "list-style-type:none;">
+    <li style= "list-style-type:none;" class="subitem">
+        <div class="guild">
+            <p style="font:12px;font-weight:bold">南部</p>
+        </div>
+        <hr>
+        <input style=" margin-left:25px" type="button" value="全選" /><input type="button" value="取消" />
+        <table style=" text-align:left">
+            <tr style=" text-align:left">
+                <td style=" text-align:left; float :left; border-color:#ffffff">
+                    <ul class="album-list" style= "list-style-type:none;text-align:left">
+                            @foreach (var nation in Model.Check_SArea_City)
+                            {
+                                foreach (SelectListItem item in e){
+                                    if (nation.Value == item.Value)
+                                    {
+                                        <li style= "vertical-align:middle;text-align:left;width: 250px;">
+                                        @MvcHtmlString.Create(Html.CustomCheckBox("CheckFilter1", item, "CountFilter1"))
+                                        </li>
+                            }}}
+                    </ul>   
+                </td>
+            </tr>
+        </table>
+    </li>
+    </ul>
+    <br />
+
+    <ul class="box36"  style= "list-style-type:none;">
+    <li style= "list-style-type:none;" class="subitem">
+        <div class="guild">
+            <p style="font:12px;font-weight:bold">東部</p>
+        </div>
+        <hr>
+        <input style=" margin-left:25px" type="button" value="全選" /><input type="button" value="取消" />
+        <table style=" text-align:left">
+            <tr style=" text-align:left">
+                <td style=" text-align:left; float :left; border-color:#ffffff">
+                    <ul class="album-list" style= "list-style-type:none;text-align:left">
+                        @foreach (var nation in Model.Check_EArea_City)
+                          {
+                            foreach (SelectListItem item in e)
+                            {
+                                if (nation.Value == item.Value)
+                                {
+                                    <li style= "vertical-align:middle;text-align:left;width: 250px;">
+                                    @MvcHtmlString.Create(Html.CustomCheckBox("CheckFilter1", item, "CountFilter1"))
+                                    </li>
+                                }}}
+                    </ul>   
+                </td>
+            </tr>
+        </table>
+    </li>
+    </ul>
+    <br />
+
+    <ul class="box36"  style= "list-style-type:none;">
+    <li style= "list-style-type:none;" class="subitem">
+        <div class="guild">
+            <p style="font:12px;font-weight:bold">離島</p>
+        </div>
+        <hr>
+        <input style=" margin-left:25px" type="button" value="全選" /><input type="button" value="取消" />
+        <table style=" text-align:left">
+            <tr style=" text-align:left">
+                <td style=" text-align:left; float :left; border-color:#ffffff">
+                    <ul class="album-list" style= "list-style-type:none;text-align:left">
+                        @foreach (var nation in Model.Check_OArea_City)
+                          {
+                            foreach (SelectListItem item in e)
+                            {
+                                if (nation.Value == item.Value)
+                                {
+                                    <li style= "vertical-align:middle;text-align:left;width: 250px;">
+                                    @MvcHtmlString.Create(Html.CustomCheckBox("CheckFilter1", item, "CountFilter1"))
+                                    </li>
+                                }}}
+                    </ul>   
+                </td>
+            </tr>
+        </table>
+    </li>
+    </ul>
+    <br />

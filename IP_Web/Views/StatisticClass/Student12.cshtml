@@ -1,0 +1,394 @@
+﻿@model IP_Web.Models.BrowseViewModels
+@using IP_Web.HtmlHelp
+@using IP_Web.Controllers
+<table  class="data">
+        <thead>          
+            <tr>
+                <th colspan="@Model.Form.HeaderColumnspan()-2"  style="text-align:left">
+                    @Model.TableChgName                    
+                </th>
+            </tr>
+             @switch (Model.Form.Formtype)
+             {
+                 case IP_Web.Models.FormType.Sum:
+                        <tr>
+                            <th rowspan="2" style="vertical-align:middle;">學年度</th>
+                            <th rowspan="2" style="vertical-align:middle;">學期</th>
+                            <th rowspan="2" style="vertical-align:middle;">體系</th>
+                            <th colspan="10" style="vertical-align:middle;">至學期底總休學人數</th>
+                        </tr>            
+                        <tr>               
+                            <th>因<br />病<br />因<br />素</th>
+                            <th>因<br />經<br />濟<br />困<br />難<br />因<br />素</th>
+                            <th>因<br />學<br />業<br />志<br />趣<br />因<br />素</th>
+                            <th>因<br />學<br />業<br />成<br />績<br />因<br />素</th>
+                            <th>因<br />志<br />趣<br />不<br />合<br />因<br />素</th>
+                            <th>因<br />工<br />作<br />需<br />求<br />因<br />素</th>
+                            <th>因<br />懷<br />孕<br />因<br />素</th>
+                            <th>因<br />育<br />嬰<br />因<br />素</th>
+                            <th>其<br />他<br />因<br />素</th>
+                            <th>小<br />計</th>
+                        </tr>   
+                     break;
+                 case IP_Web.Models.FormType.Detail:
+                     <tr>
+                        <th rowspan="2" style="vertical-align:middle;">學年度</th>
+                        <th rowspan="2" style="vertical-align:middle;">學期</th>
+                        <th rowspan="2" style="vertical-align:middle;">體系</th>
+                        <th colspan="10" style="vertical-align:middle;">學期內新辦理休學人數</th>
+                        <th colspan="5" style="vertical-align:middle;">學期內休學減少人數</th>
+                        <th colspan="10" style="vertical-align:middle;">至學期底總休學人數</th>
+                    </tr>            
+                    <tr>              
+                        <th>因病因素</th>
+                        <th>因經濟困難因素</th>
+                        <th>因學業志趣因素</th>                        
+                        <th>因學業成績因素</th>
+                        <th>因志趣不合因素</th>
+                        <th>因工作需求因素</th>
+                        <th>因懷孕因素</th>
+                        <th>因育嬰因素</th>
+                        <th>其他因素</th>
+                        <th>小計</th>
+                        <th>因辦理復學</th>
+                        <th>因懷孕因素消失復學</th>
+                        <th>因育嬰因素消失復學</th>
+                        <th>其他因素</th>
+                        <th>小計</th>
+                        <th>因病因素</th>
+                        <th>因經濟困難因素</th>
+                        <th>因學業志趣因素</th>
+                        <th>因學業成績因素</th>
+                        <th>因志趣不合因素</th>
+                        <th>因工作需求因素</th>
+                        <th>因懷孕因素</th>
+                        <th>因育嬰因素</th>
+                        <th>其他因素</th>
+                        <th>小計</th>
+                    </tr>
+                     break;
+             }
+        </thead>
+        <tbody>
+           @{ int i = 0;
+              foreach (var item in Model.SumResult)
+              {
+                  switch (Model.Form.Formtype)
+                  {
+                      case IP_Web.Models.FormType.Sum:
+                            <tr>
+                              <td style="width:auto;text-align:right;vertical-align:middle;" >@item.YEAR </td>
+                                    <td align="right"  style="width:auto;vertical-align:middle;">@item.SEMESTER </td>
+                                    <td style="width:auto;text-align:left;vertical-align:middle;">@item.D_1_COUNT</td>
+                                    <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_24_COUNT) </td>
+                                    <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_25_COUNT) </td>                                    
+                                    @{if (item.YEAR != "99" & item.YEAR != "100" & item.YEAR != "101" & item.YEAR != "102" & item.YEAR != "103" & item.YEAR != "104")
+{
+                                        <td align="right" style="width:auto;vertical-align:middle;">該期未蒐集</td> }
+                                    else
+                                    {
+                                        <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_26_COUNT) </td> }
+                                    }
+                                    @{if (item.YEAR == "99" || item.YEAR == "100" || item.YEAR == "101" || item.YEAR == "102" || item.YEAR == "103" || item.YEAR == "104")
+                                    {
+                                        <td align="right" style="width:auto;vertical-align:middle;">該期未蒐集</td> }
+                                    else
+                                    {
+                                        <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_27_COUNT) </td> }
+                                    }
+                                    @{if (item.YEAR == "99" || item.YEAR == "100" || item.YEAR == "101" || item.YEAR == "102" || item.YEAR == "103" || item.YEAR == "104")
+                                    {
+                                        <td align="right" style="width:auto;vertical-align:middle;">該期未蒐集</td> }
+                                    else
+                                    {
+                                        <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_28_COUNT) </td> }
+                                    }
+                                    <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_29_COUNT) </td>
+                                    <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_30_COUNT) </td>
+                                    <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_31_COUNT) </td>
+                                    <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_32_COUNT) </td>
+                                    <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_33_COUNT) </td>
+                              </tr>
+                                                                                           break;
+                      case IP_Web.Models.FormType.Detail:
+                          <tr>
+                            <td style="width:auto;text-align:right;vertical-align:middle;" >@item.YEAR </td>
+                            <td align="right"  style="width:auto;vertical-align:middle;">@item.SEMESTER </td>
+                            <td style="width:auto;text-align:left;vertical-align:middle;">@item.D_1_COUNT</td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_9_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_10_COUNT)</td>
+                            @{if (item.YEAR != "99" & item.YEAR != "100" & item.YEAR != "101" & item.YEAR != "102" & item.YEAR != "103" & item.YEAR != "104")
+                            {
+                                <td align="right" style="width:auto;vertical-align:middle;">該期未蒐集</td> }
+                                                        else
+                                                        {
+                                <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_11_COUNT) </td> }
+                            }
+                            @{if (item.YEAR == "99" || item.YEAR == "100" || item.YEAR == "101" || item.YEAR == "102" || item.YEAR == "103" || item.YEAR == "104")
+                            { <td align="right" style="width:auto;vertical-align:middle;">該期未蒐集</td> }
+                              else { <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_12_COUNT) </td> }                                
+                            }
+                            @{if (item.YEAR == "99" || item.YEAR == "100" || item.YEAR == "101" || item.YEAR == "102" || item.YEAR == "103" || item.YEAR == "104")
+                                {
+                                <td align="right" style="width:auto;vertical-align:middle;">該期未蒐集</td> }
+                                else
+                                {
+                                <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_13_COUNT) </td> }
+                            }
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_14_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_15_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_16_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_17_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_18_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_19_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_20_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_21_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_22_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_23_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_24_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_25_COUNT) </td>
+                            @{if (item.YEAR != "99" & item.YEAR != "100" & item.YEAR != "101" & item.YEAR != "102" & item.YEAR != "103" & item.YEAR != "104")
+{
+                                <td align="right" style="width:auto;vertical-align:middle;">該期未蒐集</td> }
+                            else
+                            {
+                                <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_26_COUNT) </td> }
+                            }
+                            @{if (item.YEAR == "99" || item.YEAR == "100" || item.YEAR == "101" || item.YEAR == "102" || item.YEAR == "103" || item.YEAR == "104")
+                                {
+                                    <td align="right" style="width:auto;vertical-align:middle;">該期未蒐集</td> }
+                                else
+                                {
+                                    <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_27_COUNT) </td> }
+                                }
+                              @{if (item.YEAR == "99" || item.YEAR == "100" || item.YEAR == "101" || item.YEAR == "102" || item.YEAR == "103" || item.YEAR == "104")
+{
+                                  <td align="right" style="width:auto;vertical-align:middle;">該期未蒐集</td> }
+                              else
+                              {
+                                  <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_28_COUNT) </td> }
+                              }
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_29_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_30_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_31_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_32_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_33_COUNT) </td>
+                        </tr>
+           break;
+                  }
+
+                  i++;
+              }
+              if (i == 0)
+              {<tr><td colspan="@Model.Form.HeaderColumnspan()-2" style="text-align: center"><p style="font-size:15px;"><b>無統計資料</b></p></td></tr>}  }
+                    </tbody>
+    </table>
+<br />
+    <table  class="data">
+        <thead>          
+            <tr><th colspan="@Model.Form.HeaderColumnspan()"  style="text-align:left">@Model.TableChgName</th></tr>
+            @switch (Model.Form.Formtype)
+            {
+                case IP_Web.Models.FormType.Sum:
+                    <tr>
+                        <th rowspan="2" style="vertical-align:middle;">學年度</th>
+                        <th rowspan="2" style="vertical-align:middle;">學期</th>
+                        <th colspan="3" style="vertical-align:middle;">學校</th>
+                        <th colspan="10" style="vertical-align:middle;">至學期底總休學人數</th>
+                    </tr>            
+                    <tr>
+                        <th style="vertical-align:middle;"> 
+										            類別</th>
+                                <th style="vertical-align:middle;"> 
+										            體系</th>
+                                <th style="vertical-align:middle;">
+										            名稱</th>                
+                        <th>因<br />病<br />因<br />素</th>
+                        <th>因<br />經<br />濟<br />困<br />難<br />因<br />素</th>
+                        <th>因<br />學<br />業<br />志<br />趣<br />因<br />素</th>
+                        <th>因<br />學<br />業<br />成<br />績<br />因<br />素</th>
+                        <th>因<br />志<br />趣<br />不<br />合<br />因<br />素</th>
+                        <th>因<br />工<br />作<br />需<br />求<br />因<br />素</th>
+                        <th>因<br />懷<br />孕<br />因<br />素</th>
+                        <th>因<br />育<br />嬰<br />因<br />素</th>
+                        <th>其<br />他<br />因<br />素</th>
+                        <th>小<br />計</th>
+                    </tr>   
+                          break;
+                case IP_Web.Models.FormType.Detail:
+                    <tr>
+                        <th rowspan="2" style="vertical-align:middle;">學年度</th>
+                        <th rowspan="2" style="vertical-align:middle;">學期</th>
+                        <th colspan="3" style="vertical-align:middle;">學校</th>
+                        <th rowspan="2" style="vertical-align:middle;">單位代碼</th>
+                        <th rowspan="2" style="vertical-align:middle;">單位名稱</th>
+                        <th rowspan="2" style="vertical-align:middle;">學制</th>                
+                        <th rowspan="2" style="vertical-align:middle;">性別</th>
+                        <th rowspan="2" style="vertical-align:middle;">身份類別</th>
+                        <th colspan="10" style="vertical-align:middle;">學期內新辦理休學人數</th>
+                        <th colspan="5" style="vertical-align:middle;">學期內休學減少人數</th>
+                        <th colspan="10" style="vertical-align:middle;">至學期底總休學人數</th>
+                    </tr>            
+                    <tr>
+                        <th style="vertical-align:middle;"> 
+										            類別</th>
+                                <th style="vertical-align:middle;"> 
+										            體系</th>
+                                <th style="vertical-align:middle;">
+										            名稱</th>                
+                        <th>因<br />病<br />因<br />素</th>
+                        <th>因<br />經<br />濟<br />困<br />難<br />因<br />素</th>
+                        <th>因<br />學<br />業<br />志<br />趣<br />因<br />素</th>
+                        <th>因<br />學<br />業<br />成<br />績<br />因<br />素</th>
+                        <th>因<br />志<br />趣<br />不<br />合<br />因<br />素</th>
+                        <th>因<br />工<br />作<br />需<br />求<br />因<br />素</th>
+                        <th>因<br />懷<br />孕<br />因<br />素</th>
+                        <th>因<br />育<br />嬰<br />因<br />素</th>
+                        <th>其<br />他<br />因<br />素</th>
+                        <th>小<br />計</th>
+                        <th>因<br />辦<br />理<br />復<br />學</th>
+                        <th>因<br />懷<br />孕<br />因<br />素<br />消<br />失<br />復<br />學</th>
+                        <th>因<br />育<br />嬰<br />因<br />素<br />消<br />失<br />復<br />學</th>
+                        <th>其<br />他<br />因<br />素</th>
+                        <th>小<br />計</th>
+                        <th>因<br />病<br />因<br />素</th>
+                        <th>因<br />經<br />濟<br />困<br />難<br />因<br />素</th>
+                        <th>因<br />學<br />業<br />志<br />趣<br />因<br />素</th>
+                        <th>因<br />學<br />業<br />成<br />績<br />因<br />素</th>
+                        <th>因<br />志<br />趣<br />不<br />合<br />因<br />素</th>
+                        <th>因<br />工<br />作<br />需<br />求<br />因<br />素</th>
+                        <th>因<br />懷<br />孕<br />因<br />素</th>
+                        <th>因<br />育<br />嬰<br />因<br />素</th>
+                        <th>其<br />他<br />因<br />素</th>
+                        <th>小<br />計</th>
+                    </tr>     
+                          break;
+            }
+         
+        </thead>
+        <tbody>            
+            @{int j = 0; foreach (var item in Model.PagerResult)
+              {
+                  switch (Model.Form.Formtype)
+                  {
+                      case IP_Web.Models.FormType.Sum:
+                            <tr>
+                                <td style="width:auto;text-align:right;vertical-align:middle;" >@item.YEAR </td>
+                                <td align="right"  style="width:auto;vertical-align:middle;">@item.SEMESTER </td>
+                                <td style="width:auto;text-align:left;vertical-align:middle;">@item.D_1_COUNT</td>
+                                <td style="width:auto;text-align:left;vertical-align:middle;">@item.D_2_COUNT</td>
+                                <td style="width:auto;text-align:left;vertical-align:middle;">@item.D_3_COUNT</td>
+                                <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_24_COUNT) </td>
+                                <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_25_COUNT) </td>
+                                @{if (item.YEAR != "99" & item.YEAR != "100" & item.YEAR != "101" & item.YEAR != "102" & item.YEAR != "103" & item.YEAR != "104")
+{
+                                    <td align="right" style="width:auto;vertical-align:middle;">該期未蒐集</td> }
+                                else
+                                {
+                                    <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_26_COUNT) </td> }
+                                }
+                                @{if (item.YEAR == "99" || item.YEAR == "100" || item.YEAR == "101" || item.YEAR == "102" || item.YEAR == "103" || item.YEAR == "104")
+{
+    <td align="right" style="width:auto;vertical-align:middle;">該期未蒐集</td> }
+else
+{
+    <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_27_COUNT) </td> }
+}
+@{if (item.YEAR == "99" || item.YEAR == "100" || item.YEAR == "101" || item.YEAR == "102" || item.YEAR == "103" || item.YEAR == "104")
+{
+    <td align="right" style="width:auto;vertical-align:middle;">該期未蒐集</td> }
+else
+{
+    <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_28_COUNT) </td> }
+}
+                                <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_29_COUNT) </td>
+                                <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_30_COUNT) </td>
+                                <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_31_COUNT) </td>
+                                <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_32_COUNT) </td>
+                                <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_33_COUNT) </td>
+                            </tr>
+                                                                                       break;
+                      case IP_Web.Models.FormType.Detail:
+                          <tr>
+                            <td style="width:auto;text-align:right;vertical-align:middle;" >@item.YEAR </td>
+                            <td align="right"  style="width:auto;vertical-align:middle;">@item.SEMESTER </td>
+                            <td style="width:auto;text-align:left;vertical-align:middle;">@item.D_1_COUNT</td>
+                            <td style="width:auto;text-align:left;vertical-align:middle;">@item.D_2_COUNT</td>
+                            <td style="width:auto;text-align:left;vertical-align:middle;">@item.D_3_COUNT</td>
+                              <td align="left" style="width:auto;vertical-align:middle;">@item.DEPARTMENT_ID</td>
+                            <td align="left" style="width:auto;vertical-align:middle;">@item.D_5_COUNT</td>                                               
+                            <td align="left" style="width:auto;vertical-align:middle;">@item.D_6_COUNT</td>                         
+                            <td align="left" style="width:auto;vertical-align:middle;">@item.D_7_COUNT</td>
+                            <td align="left" style="width:auto;vertical-align:middle;">@item.D_8_COUNT</td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_9_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_10_COUNT)</td>
+                            @{if (item.YEAR != "99" || item.YEAR != "100" || item.YEAR != "101" || item.YEAR != "102" || item.YEAR != "103" || item.YEAR != "104")
+{
+                                <td align="right" style="width:auto;vertical-align:middle;">該期未蒐集</td> }
+                            else
+                            {
+                                <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_11_COUNT) </td> }
+                            }
+                              @{if (item.YEAR == "99" || item.YEAR == "100" || item.YEAR == "101" || item.YEAR == "102" || item.YEAR == "103" || item.YEAR == "104")
+                                {
+                                    <td align="right" style="width:auto;vertical-align:middle;">該期未蒐集</td> }
+                                else
+                                {
+                                    <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_12_COUNT) </td> }
+                                }
+                                @{if (item.YEAR == "99" || item.YEAR == "100" || item.YEAR == "101" || item.YEAR == "102" || item.YEAR == "103" || item.YEAR == "104")
+                                {
+                                    <td align="right" style="width:auto;vertical-align:middle;">該期未蒐集</td> }
+                                else
+                                {
+                                    <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_13_COUNT) </td> }
+                                }
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_14_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_15_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_16_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_17_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_18_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_19_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_20_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_21_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_22_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_23_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_24_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_25_COUNT) </td>
+                            @{if (item.YEAR != "99" & item.YEAR != "100" & item.YEAR != "101" & item.YEAR != "102" & item.YEAR != "103" & item.YEAR != "104")
+{
+                                <td align="right" style="width:auto;vertical-align:middle;">該期未蒐集</td> }
+                            else
+                            {
+                                <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_26_COUNT) </td> }
+                            }
+                            @{if (item.YEAR == "99" || item.YEAR == "100" || item.YEAR == "101" || item.YEAR == "102" || item.YEAR == "103" || item.YEAR == "104")
+{
+    <td align="right" style="width:auto;vertical-align:middle;">該期未蒐集</td> }
+else
+{
+    <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_27_COUNT) </td> }
+}
+@{if (item.YEAR == "99" || item.YEAR == "100" || item.YEAR == "101" || item.YEAR == "102" || item.YEAR == "103" || item.YEAR == "104")
+{
+    <td align="right" style="width:auto;vertical-align:middle;">該期未蒐集</td> }
+else
+{
+    <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_28_COUNT) </td> }
+}
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_29_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_30_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_31_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_32_COUNT) </td>
+                            <td align="right" style="width:auto;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_33_COUNT) </td>
+                        </tr>
+                                                                                   break;
+                  }
+
+                  j++;
+              }
+              if (j == 0)
+              {<tr><td colspan="@Model.Form.HeaderColumnspan()" style="text-align: center"><p style="font-size:15px;"><b>無統計資料</b></p></td></tr>}
+                                                                                                                             }  
+        </tbody>
+    </table>

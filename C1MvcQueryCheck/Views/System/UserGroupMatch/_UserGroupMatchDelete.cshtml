@@ -1,0 +1,16 @@
+﻿@using C1MvcQueryCheck.Models.FormModel
+@using IP_Web.Service.System.ViewModel
+@model  FormModel<SysUserGroupMatchViewModel>
+<div>
+    <div class="form-horizontal">
+        @Html.HiddenFor(model => model.Entity.USER_GROUP_MATCH_KEY)
+        @Html.HiddenFor(model => model.Entity.USER_GROUP_KEY)
+        <div class="form-group">
+            @Html.LabelFor(model => model.Entity.USER_KEY, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Entity.USER_KEY, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+            </div>
+        </div>
+    </div>
+
+</div>

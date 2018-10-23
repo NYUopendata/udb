@@ -1,0 +1,2885 @@
+﻿@model IP_Web.Models.BrowseViewModels
+@using IP_Web.Models
+@using System.Web.Mvc
+<table class="data3">
+        @{
+            CurrentUserMgr IsHeipuser = new CurrentUserMgr();
+            if (IsHeipuser.IsHeipTeam("整合平台"))
+            {
+                //if (Model.TableEngName != "Teacher01_3-1" || Model.TableEngName != "Teacher01_3-2")
+                if (Model.TableEngName != "Teacher01_3-1" & Model.TableEngName != "Teacher01_3-2")
+                {
+                    <tr>
+                        <th >
+                            資料呈現方式：
+                        </th>
+                        <td>
+                            <span><input type="checkbox" value="Y" onclick="chkall('1')" name="CheckDataActive" />&nbsp;&nbsp;已檢核</span>
+                            <span><input type="checkbox" value="N" onclick="chkall('1')" name="CheckDataActive" />&nbsp;&nbsp;未檢核</span>
+                        </td>
+                    </tr>
+                }
+            }
+            if (Model.TableEngName != "Teacher01_3-1" & Model.TableEngName != "Teacher01_3-2" & Model.TableEngName != "Student01-1-4")
+            {
+                <tr>
+                    <th >
+                        頂尖大學：
+                    </th>
+                    <td>
+                        <span><input type="checkbox" value="Y" onclick="showTopSchool()" name="CheckTopSchool" />&nbsp;&nbsp;呈現頂尖大學</span>
+                    </td>
+                </tr>
+            }
+        }
+        @if (Model.TableEngName == "Composite01-1")
+        {
+            <tr>
+                @*<td><input type="checkbox" name="CheckBoxActive" value="1" disabled="disabled" checked="checked" style="display:none"></td>*@
+                @Html.Partial("CheckBoxListYear", Model)
+
+            </tr>
+        }
+        else
+        {
+            <tr>
+                @Html.Partial("CheckBoxListYear", Model)
+            </tr>
+        }
+
+        @switch (Model.TableEngName)
+        {
+            case "CountDepartment":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                              
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                                
+            </tr>            
+           break;
+        case "Student01-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                              
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                                
+            </tr>            
+           break;
+        case "Student01-1-2":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)              
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+           break;
+        case "Student01-1-3":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)              
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+           break;
+        case "Student01-1-4":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)              
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+           break;
+        case "Student01-2":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUGrade", Model)                
+            </tr>
+           break;
+        case "Student02-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Student02-2":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+           break;
+        case "Student03-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Student03-2":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+           break;
+        case "Student04-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Student04-2":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            @*<tr>
+                @Html.Partial("CheckBoxListUStaticDNS", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUStaticLevel", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUGrade", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListURace", Model)
+            </tr>
+           break;
+        case "Student05-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListG1", Model)                
+            </tr>
+            @*<tr>
+                @Html.Partial("CheckBoxListUNation", Model)
+            </tr>*@
+           break;
+        case "Student05-2":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUGrade", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListG1", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUNation", Model)
+            </tr>
+           break;
+        case "Student06-1":            
+            @*<tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>*@    
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+           break;
+        case "Student06-1-1":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListState", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUNation", Model)
+            </tr>
+           break;
+        case "Student06-2":
+            @*<tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>*@
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+            @*<tr>
+                @Html.Partial("CheckBoxListUStaticLevel", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUGrade", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListState", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUNation", Model)
+            </tr>
+           break;
+        case "Student07-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+           break;
+        case "Student07-1-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListState", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUNation", Model)
+            </tr>
+           break;
+        case "Student07-2":            
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUNation", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListG1_1", Model)
+            </tr>            
+           break;
+        case "Student08-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+           break;
+        case "Student08-1-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+           break;
+        case "Student08-2":            
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUNation", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListG1_1", Model)
+            </tr>            
+           break;
+        case "Student09-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+           break;
+        case "Student09-1-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListG1_1", Model)
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListState", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUNation", Model)
+            </tr>
+           break;
+        case "Student09-2":            
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUNation", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListG1_1", Model)
+            </tr>            
+           break;
+        case "Student10-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+           break;
+        case "Student10-2":            
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+           break;
+        case "Student11-1":
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+           break;
+        case "Student11-2":
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+           break;
+        case "Student12-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Student12-2":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+           break;
+        case "Student13-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Student13-2":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+           break;
+           case "Student13-3":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+           break;
+        case "Student14-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Student14-2":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUGrade", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+           break;
+        case "Student15-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+           break;
+        case "Student15-2":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>                        
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+           break;
+        case "Student16-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+           break;
+        case "Student16-2":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>                        
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+           break;
+           case "Student17-0-1":
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+           case "Student17-0-2":
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>            
+           break;
+        case "Student17-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+           break;
+        case "Student17-2":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>                        
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+           break;
+        case "Student18-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>            
+           break;
+        case "Student18-2":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>                        
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>            
+           break;
+           case "StudentContest01-2":
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>                        
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>            
+           break;
+        case "Student19-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Student19-2-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>                        
+            @*<tr>
+                @Html.Partial("CheckBoxListUStaticDNS", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUStaticLevel", Model)                
+            </tr>*@
+           break;
+        case "Student19-2-2":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>                        
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+           break;
+        case "Student19-2-3":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)
+            </tr>                                    
+            @*<tr>
+                @Html.Partial("CheckBoxListUStaticLevel", Model)                
+            </tr>*@            
+           break;
+        case "Student20-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Student21-0":
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)              
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListArea", Model)
+            </tr>
+           break;
+        case "Student21-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)              
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListArea", Model)
+            </tr>
+           break;
+        case "Student22-1-1":
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)              
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+            @*<tr>                
+                @Html.Partial("CheckBoxListG2", Model)                
+            </tr>*@
+            @*<tr>                
+                @Html.Partial("CheckBoxListG3_1", Model)                
+            </tr>*@            
+           break;
+        case "Student22-2-1":
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)              
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1_1", Model)              
+            </tr>            
+           break;
+           case "Student22-3-0":
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)              
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Student22-3":
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)              
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1_1", Model)              
+            </tr>            
+           break;
+        case "Student48":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Student48-0":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+           break;
+        case "Student48-1-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+           break;
+        case "Student48-1-2":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+           break;
+        case "Student53":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+           case "Student57":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+           break;
+        case "Student57-0":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+           break;
+        case "Student58":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Student59":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+           break;
+        case "Student61":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Student62":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+           break;
+        case "Student63":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            @*<tr>
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+           break;
+        case "StudentSchoolEngAbility01-1":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+            @*<tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>*@            
+           break;
+        case "StudentSchoolEngAbility01-2":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr> 
+            @*<tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+           break;
+        case "StudentDepartmentEngAbility01-1":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            @*<tr>
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            @*<tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>*@
+           break;
+           case "StudentDepartmentEngAbility01-2":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            @*<tr>
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            @*<tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListG3", Model)
+            </tr>
+           break;
+        case "Teacher01_3-1":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+           break;
+        case "Teacher01_3-2":
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2_1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG3_1", Model)
+            </tr>
+           break;
+        case "Teacher03-0":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Teacher03-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG3", Model)
+            </tr>
+           break;
+        case "Teacher04-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>
+                @Html.Partial("CheckBoxListUGateClass", Model)
+            </tr>*@
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG3", Model)
+            </tr>
+           break;
+        case "Teacher04-2":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG3", Model)
+            </tr>
+           break;
+        case "Teacher04-3":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG3", Model)
+            </tr>
+           break;
+        case "Teacher05-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+           break;
+           case "TeacherEng":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+           case "TeacherPartStatus01-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+           break;
+           case "TeacherPartStatus01-2":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+           break;
+           case "TeacherPartUnemploy01-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>                        
+           break;
+           case "TeacherPartUnemploy01-2":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>            
+           break;
+           case "Teacher06-1":
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>            
+           break;
+        case "Teacher06-2":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+           break;
+        case "Teacher07-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Teacher08-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Teacher09-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Teacher10-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Teacher10-2":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>            
+           break;
+        case "Teacher11-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1_1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+           break;
+        case "Teacher11-2":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUNation", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1_1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+           break;
+        case "Teacher18":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG3", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2_1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG4", Model)
+            </tr>
+           break;
+        case "Teacher19":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>            
+           break;
+        case "Teacher20":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>            
+           break;
+        case "Research01-1":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Research02-1":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Research03-1":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Research03-2":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@            
+           break;
+        case "Research04-0":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Research04-1":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListG1_1", Model)                
+            </tr>
+           break;
+        case "Research04-2":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListG1_1", Model)                
+            </tr>
+           break;
+        case "Research05-0-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)
+            </tr>
+           break;
+        case "Research05-0-2":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListG1_1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUNation", Model)
+            </tr>
+           break;        
+        case "Research05-2":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUNation", Model)
+            </tr>            
+           break;
+        case "Research06-0-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)
+            </tr>
+           break;
+        case "Research06-0-2":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListG1_1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUNation", Model)
+            </tr>
+           break;        
+        case "Research07-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)
+            </tr>            
+            @*<tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>*@            
+           break;
+        case "Research08-1":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>                        
+           break;
+        case "Research09-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Research10-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+           break;
+        case "Research11-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+           break;
+        case "Research12-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+           break;
+        case "Research13-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+           break;
+        case "Research14-1":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)                
+            </tr>
+           break;
+        case "Research14-2":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            @*<tr>
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUNation", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)                
+            </tr>
+           break;
+        case "Research15-1":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListG2_1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUNation", Model)
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+           break;
+        case "Research15-2":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListG2_1", Model)
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUNation", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+           break;
+        case "Research16-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG3", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG4", Model)
+            </tr>
+           break;
+        case "Research16-2":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)
+            </tr>
+            @*<tr>
+                @Html.Partial("CheckBoxListUGateClass", Model)
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG3", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG5", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG4", Model)
+            </tr>
+           break;
+        case "Research17-0-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)
+            </tr>
+           break;
+        case "Research17-0-2":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListG1_1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUNation", Model)
+            </tr>
+           break;
+        @*case "Research17-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUNation", Model)
+            </tr>
+           break;*@
+        case "Research17-2":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)
+            </tr>
+            @*<tr>
+                @Html.Partial("CheckBoxListUGateClass", Model)
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUNation", Model)
+            </tr>            
+           break;
+        case "Research31-1":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Research31-2":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Research32-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG3", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG4", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG5", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG6", Model)                
+            </tr>
+           break;
+        case "Research33-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "SchoolStuff01-1":            
+            <tr>               
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>               
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListArea", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2_1", Model)
+            </tr>
+           break;
+        case "SchoolStuff01-2":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListArea", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2_1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG3", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG4_1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG5_1", Model)
+            </tr>
+           break;
+        case "SchoolStuff02-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListArea", Model)
+            </tr>
+           break;
+        case "SchoolStuff02-2":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "SchoolStuff03-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListArea", Model)
+            </tr>
+           break;
+        case "SchoolStuff03-2":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListArea", Model)
+            </tr>            
+           break;
+        case "SchoolStuff04-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListArea", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>            
+           break;
+        case "SchoolStuff04-2":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>            
+           break;
+        case "SchoolStuff05-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListArea", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+           break;
+        case "SchoolStuff06-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "SchoolStuff06-2":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "SchoolStuff07-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "SchoolStuff08-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "SchoolStuff09-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "SchoolStuff10-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "SchoolStuff11-0":
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "SchoolStuff11-1":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1_1", Model)
+            </tr>
+           break;
+        case "SchoolStuff11-1-1":
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>                        
+           break;
+        case "SchoolStuff11-1-2":
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1_1", Model)
+            </tr>                        
+           break;
+        case "SchoolStuff11-2":
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1_1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2_1", Model)
+            </tr>            
+           break;
+        case "SchoolStuff12-1":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "SchoolStuffEngCourse01-1":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+           break;
+        case "SchoolStuffCourseCredits01-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)              
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            @*<tr>                
+                @Html.Partial("CheckBoxListUGateClass", Model)                
+            </tr>*@
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+           break;
+        case "SchoolStuffGraduateCreditStructure01-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)              
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+           break;
+        case "SchoolStuffAssistantFund01-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)              
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+           break;
+        case "SchoolStuffAssistantFundSource01-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)              
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+           break;           
+           case "SchoolStuffStipendImplementationEffect01-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)              
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG2", Model)
+            </tr>
+           break;
+           case "SchoolStuffAvgMonthlyExpensesOfAssistant01-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)              
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1_1", Model)
+            </tr>            
+           break;
+           case "SchoolStuffMonthlyOfQuotasForSpecialPersonnel01-1":            
+            <tr>
+                @Html.Partial("CheckBoxListUKind", Model)              
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>            
+            <tr>
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>                       
+           break;
+        case "Finance01-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Finance01-2":
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Finance02-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>                        
+           break;
+        case "Finance02-2":
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>            
+           break;
+        case "Finance03-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Finance03-2":
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListG1", Model)
+            </tr>
+           break;
+        case "Finance04-1":
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Finance04-2":
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Finance20":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Composite01-1":            
+            <tr>
+                @*<td style="text-align: right"><span>是否顯示此欄位:</span><input type="checkbox" name="CheckBoxActive" onclick="ActiveCheckBox()" value="0"></td>*@
+                @Html.Partial("CheckBoxListUKind", Model)       
+                         
+            </tr>
+            <tr>
+                @*<td style="text-align: right"><span>是否顯示此欄位:</span><input type="checkbox" name="CheckBoxActive" onclick="ActiveCheckBox()" value="0"></td>*@
+                @Html.Partial("CheckBoxListUType", Model)  
+                              
+            </tr>
+            <tr>
+                @*<td style="text-align: right" ><span>是否顯示此欄位:</span><input type="checkbox" name="CheckBoxActive" onclick="ActiveCheckBox()" value="0"></td>  *@
+                @Html.Partial("CheckBoxListUSchool", Model)      
+                        
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>
+           break;
+        case "Composite02-1":            
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>            
+           break;
+        case "Composite03-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+           break;
+        case "Composite04-1":
+            <tr>
+                @Html.Partial("CheckBoxListUSemester", Model)                
+            </tr>    
+            <tr>                
+                @Html.Partial("CheckBoxListUKind", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUType", Model)                
+            </tr>
+            <tr>                
+                @Html.Partial("CheckBoxListUSchool", Model)                
+            </tr>
+            <tr>
+                @Html.Partial("CheckBoxListUDepDet", Model)                
+            </tr>            
+           break;
+        }
+</table>
+

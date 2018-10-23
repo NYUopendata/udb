@@ -1,0 +1,61 @@
+﻿@model C1MvcQueryCheck.Models.SYS_B_NOTICE
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Details";
+}
+@section MainContent
+{
+    <h2>詳細資料</h2>
+    <div class="form-horizontal">
+        <h4>公告</h4>
+        <hr />
+        <div class="form-group">
+            @Html.LabelFor(model => model.NOTICE_TITLE, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.NOTICE_TITLE, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.CONTENT_TITLE, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.CONTENT_TITLE, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.NOTICE_CONTENT, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.NOTICE_CONTENT, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.REGARDS, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.REGARDS, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.UNIT, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.UNIT, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+            </div>
+        </div>
+        @*<div class="form-group">
+                @Html.LabelFor(model => model.LINE_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.LINE_ID, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                </div>
+            </div>*@
+        <dl class="dl-horizontal">
+            @*<dd>@{ Html.RenderAction("List", "Castle", new { USER_KEY = Model.USER_KEY }); }</dd>*@
+        </dl>
+    </div>
+    <p>
+        @Html.ActionLink("修改", "Edit", new { NOTICE_KEY = Model.NOTICE_KEY }) |
+        @Html.ActionLink("回上頁", "Index")
+    </p>
+
+}

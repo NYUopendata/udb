@@ -1,0 +1,33 @@
+﻿@using C1MvcQueryCheck.Models.FormModel
+@using IP_Web.Service.ReportBase.ViewModel
+@model  FormModel<RptGroupModel>
+<div>
+    <div class="form-horizontal">
+        @Html.HiddenFor(model => model.Entity.REPORT_GROUP_KEY)
+        <div class="form-group">
+            @Html.LabelFor(model => model.Entity.GROUP_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Entity.GROUP_ID, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Entity.GROUP_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Entity.GROUP_NAME, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Entity.GROUP_DESC, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Entity.GROUP_DESC, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Entity.GROUP_SEQ, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Entity.GROUP_SEQ, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+            </div>
+        </div>
+    </div>
+
+</div>

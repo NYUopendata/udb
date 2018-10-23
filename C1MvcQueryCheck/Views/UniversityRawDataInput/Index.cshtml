@@ -1,0 +1,973 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@section MainContent
+{
+
+
+<!-- tabs content -->
+
+<div class="panel panel-default">
+        <div class="panel-heading">
+            <h4>一覽表上傳作業</h4>
+            <div class="well">
+                
+            </div>
+        </div>
+    <div  class="panel-body">
+
+        <div class="row">
+            <ul class="pagination">
+                
+            </ul>
+            <ul class="nav nav-tabs">
+                @*<li>
+
+                </li>*@
+                <li class="previous"><a href="#">&larr; Previous</a></li>
+                <li class="active">
+                    <a href="#tab_1" data-toggle="tab">一覽表 - 學校基本資料 </a>
+                </li>
+                <li>
+                    <a href="#tab_2" data-toggle="tab">一覽表 - 學校沿革資料 </a>
+                </li>
+                <li>
+                    <a href="#tab_3" data-toggle="tab">一覽表 - 學校校區資料 </a>
+                </li>
+                <li>
+                    <a href="#tab_4" data-toggle="tab">一覽表 - 行政單位及各類中心資料</a>
+                </li>
+                <li>
+                    <a href="#tab_5" data-toggle="tab">一覽表 - 學院資料 </a>
+                </li>
+                <li>
+                    <a href="#tab_6" data-toggle="tab">一覽表 - 學系資料 </a>
+                </li>
+                <li>
+                    <a href="#tab_7" data-toggle="tab">一覽表 -  學制資料 </a>
+                </li>
+                @*<li>
+                    <a href="#tab_8" data-toggle="tab">一覽表 - 一級行政主管資料 </a>
+                </li>
+                <li>
+                    <a href="#tab_9" data-toggle="tab">一覽表 - 學院聘任主管資料 </a>
+                </li>
+                <li>
+                    <a href="#tab_10" data-toggle="tab">一覽表 - 學系聘任主管資料</a>
+                </li>*@
+                @*<li>
+                    <a href="#tab_11" data-toggle="tab">Question - 11 </a>
+                </li>
+                <li>
+                    <a href="#tab_12" data-toggle="tab">Question - 12 </a>
+                </li>
+                <li>
+                    <a href="#tab_13" data-toggle="tab">Question - 13 </a>
+                </li>*@
+                <li class="next"><a href="#" data-toggle="tab">Next &rarr;</a></li>
+                @*<li>
+                    <ul class="pagination">
+                        
+                    </ul>
+                </li>*@
+            </ul>
+
+        </div>
+        <div class="tab-content">
+                <div id="tab_1" class="tab-pane fade in active">
+                    <div class="margin top-buffer">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                學校基本資料
+                            </div>
+                            <div class="panel-body">
+                                <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+                                    <tr>
+                                        <th>
+                                            學年度
+                                        </th>
+                                        <th>
+                                            資料來源學校識別碼
+                                        </th>
+                                        <th>
+                                            學校統計處代碼
+                                        </th>
+                                        <th>
+                                            學校中文名稱
+                                        </th>
+                                        <th>
+                                            學校英文名稱
+                                        </th>
+                                        <th>
+                                            國私立
+                                        </th>
+                                        <th>
+                                            學校類別
+                                        </th>
+                                        <th>
+                                            學校網址
+                                        </th>
+                                        <th>
+                                            學校簡史
+                                        </th>
+                                        <th>
+                                            <div class="pull-right">
+                                                <button class="btn btn-primary" data-toggle="modal" data-target="#UploadModal">匯入</button>
+                                                <button class="btn btn-primary" id="ButtonExport" name="ButtonExport">匯出</button>
+                                            </div>
+                                        </th>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="tab_2" class="tab-pane fade">
+                    <div class="margin top-buffer">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                學校沿革資料
+                            </div>
+                            <div class="panel-body">
+                                <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+                                    <tr>
+                                        <th>
+                                            學年度
+                                        </th>
+                                        <th>
+                                            資料來源學校識別碼
+                                        </th>
+                                        <th>
+                                            學校統計處代碼
+                                        </th>
+                                        <th>
+                                            學校中文名稱
+                                        </th>
+                                        <th>
+                                            學校沿革
+                                        </th>
+                                        <th>
+                                            年月
+                                        </th>
+                                        <th>
+                                            備註
+                                        </th>
+                                        <th>
+                                            <div class="pull-right">
+                                                <button class="btn btn-primary" data-toggle="modal" data-target="#UploadModal">匯入</button>
+                                                <button class="btn btn-primary" id="ButtonExport" name="ButtonExport">匯出</button>
+                                            </div>
+                                        </th>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <div id="tab_3" class="tab-pane">
+                    <div class="margin top-buffer">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                學校校區資料
+                            </div>
+                            <div class="panel-body">
+                                <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+                                    <tr>
+                                        <th>
+                                            學年度
+                                        </th>
+                                        <th>
+                                            資料來源學校識別碼
+                                        </th>
+                                        <th>
+                                            學校中文名稱
+                                        </th>
+                                        <th>
+                                            資料來源校區識別碼
+                                        </th>
+                                        <th>
+                                            校區分類
+                                        </th>
+                                        <th>
+                                            校區名稱
+                                        </th>
+                                        <th>
+                                            縣市別代碼
+                                        </th>
+                                        <th>
+                                            縣市別名稱
+                                        </th>
+                                        <th>
+                                            縣市別代碼
+                                        </th>
+                                        <th>
+                                            第三級行政區
+                                        </th>
+                                        <th>
+                                            郵遞區號
+                                        </th>
+                                        <th>
+                                            地址
+                                        </th>
+                                        <th>
+                                            電話區碼
+                                        </th>
+                                        <th>
+                                            電話號碼
+                                        </th>
+                                        <th>
+                                            分機號碼
+                                        </th>
+                                        <th>
+                                            傳真區碼
+                                        </th>
+                                        <th>
+                                            傳真號碼
+                                        </th>
+                                        <th>
+                                            公函發送地
+                                        </th>
+                                        <th>
+                                            <div class="pull-right">
+                                                <button class="btn btn-primary" data-toggle="modal" data-target="#UploadModal">匯入</button>
+                                                <button class="btn btn-primary" id="ButtonExport" name="ButtonExport">匯出</button>
+                                            </div>
+                                        </th>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <div id="tab_4" class="tab-pane">
+                <div class="margin top-buffer">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            行政單位及各類中心資料
+                        </div>
+                        <div class="panel-body">
+                            <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+                                <tr>
+                                    <th>
+                                        學年度
+                                    </th>
+                                    <th>
+                                        資料來源學校識別碼
+                                    </th>
+                                    <th>
+                                        學校中文名稱
+                                    </th>
+                                    <th>
+                                        資料來源單位識別碼
+                                    </th>
+                                    <th>
+                                        單位名稱
+                                    </th>
+                                    <th>
+                                        單位類型
+                                    </th>
+                                    <th>
+                                        是否獨立聘任教師
+                                    </th>
+                                    <th>
+                                        是否有獨立研究成效者
+                                    </th>
+                                    <th>
+                                        電子郵件
+                                    </th>
+                                    <th>
+                                        電話區碼
+                                    </th>
+                                    <th>
+                                        電話號碼
+                                    </th>
+                                    <th>
+                                        分機號碼
+                                    </th>
+                                    <th>
+                                        傳真區碼
+                                    </th>
+                                    <th>
+                                        傳真號碼
+                                    </th>
+                                    <th>
+                                        網址
+                                    </th>
+                                    <th>
+                                        <div class="pull-right">
+                                            <button class="btn btn-primary" data-toggle="modal" data-target="#UploadModal">匯入</button>
+                                            <button class="btn btn-primary" id="ButtonExport" name="ButtonExport">匯出</button>
+                                        </div>
+                                    </th>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div  id="tab_5" class="tab-pane">
+                    <div class="margin top-buffer">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                學院資料
+                            </div>
+                            <div class="panel-body">
+                                <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+                                    <tr>
+                                        <th>
+                                            學年度
+                                        </th>
+                                        <th>
+                                            資料來源學校識別碼
+                                        </th>
+                                        <th>
+                                            學校中文名稱
+                                        </th>
+                                        <th>
+                                            資料來源學院識別碼
+                                        </th>
+                                        <th>
+                                            學院名稱
+                                        </th>
+                                        <th>
+                                            <div class="pull-right">
+                                                <button class="btn btn-primary" data-toggle="modal" data-target="#UploadModal">匯入</button>
+                                                <button class="btn btn-primary" id="ButtonExport" name="ButtonExport">匯出</button>
+                                            </div>
+                                        </th>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <div id="tab_6" class="tab-pane">
+                <div class="margin top-buffer">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            學系資料
+                        </div>
+                        <div class="panel-body">
+                            <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+                                <tr>
+                                    <th>
+                                        學年度
+                                    </th>
+                                    <th>
+                                        資料來源學校識別碼
+                                    </th>
+                                    <th>
+                                        學校中文名稱
+                                    </th>
+                                    <th>
+                                        資料來源學院識別碼
+                                    </th>
+                                    <th>
+                                        學院名稱
+                                    </th>
+                                    <th>
+                                        資料來源學系識別碼
+                                    </th>
+                                    <th>
+                                        學系統計處代碼
+                                    </th>
+                                    <th>
+                                        學系名稱
+                                    </th>
+                                    <th>
+                                        電子郵件
+                                    </th>
+                                    <th>
+                                        電話區碼
+                                    </th>
+                                    <th>
+                                        電話號碼
+                                    </th>
+                                    <th>
+                                        分機號碼
+                                    </th>
+                                    <th>
+                                        傳真區碼
+                                    </th>
+                                    <th>
+                                        傳真號碼
+                                    </th>
+                                    <th>
+                                        網址
+                                    </th>
+                                    <th>
+                                        <div class="pull-right">
+                                            <button class="btn btn-primary" data-toggle="modal" data-target="#UploadModal">匯入</button>
+                                            <button class="btn btn-primary" id="ButtonExport" name="ButtonExport">匯出</button>
+                                        </div>
+                                    </th>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="tab_7" class="tab-pane">
+                <div class="margin top-buffer">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            學制資料
+                        </div>
+                        <div class="panel-body">
+                            <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+                                <tr>
+                                    <th>
+                                        學年度
+                                    </th>
+                                    <th>
+                                        資料來源學校識別碼
+                                    </th>
+                                    <th>
+                                        學校中文名稱
+                                    </th>
+                                    <th>
+                                        資料來源學院識別碼
+                                    </th>
+                                    <th>
+                                        學院名稱
+                                    </th>
+                                    <th>
+                                        資料來源學系識別碼
+                                    </th>
+                                    <th>
+                                        學系統計處代碼
+                                    </th>
+                                    <th>
+                                        學系名稱
+                                    </th>
+                                    <th>
+                                        學制代碼
+                                    </th>
+                                    <th>
+                                        學制名稱
+                                    </th>
+                                    <th>
+                                        班別名稱
+                                    </th>
+                                    <th>
+                                        學位
+                                    </th>
+                                    <th>
+                                        畢業學分
+                                    </th>
+                                    <th>
+                                        一般修業年限
+                                    </th>
+                                    <th>
+                                        最高修業年限
+                                    </th>
+                                    <th>
+                                        學制狀態
+                                    </th>
+                                    <th>
+                                        補充說明
+                                    </th>
+                                    <th>
+                                        <div class="pull-right">
+                                            <button class="btn btn-primary" data-toggle="modal" data-target="#UploadModal">匯入</button>
+                                            <button class="btn btn-primary" id="ButtonExport" name="ButtonExport">匯出</button>
+                                        </div>
+                                    </th>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div id="tab_8" class="tab-pane">
+                <div class="margin top-buffer">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            一級行政主管資料
+                        </div>
+                        <div class="panel-body">
+                            <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+                                <tr>
+                                    <th>
+                                        學年度
+                                    </th>
+                                    <th>
+                                        資料來源學校識別碼
+                                    </th>
+                                    <th>
+                                        學校中文名稱
+                                    </th>
+                                    <th>
+                                        資料來源單位識別碼
+                                    </th>
+                                    <th>
+                                        單位名稱
+                                    </th>
+                                    <th>
+                                        資料來源教師識別碼
+                                    </th>
+                                    <th>
+                                        姓名
+                                    </th>
+                                    <th>
+                                        性別
+                                    </th>
+                                    <th>
+                                        職稱
+                                    </th>
+                                    <th>
+                                        電話區碼
+                                    </th>
+                                    <th>
+                                        電話號碼
+                                    </th>
+                                    <th>
+                                        分機號碼
+                                    </th>
+                                    <th>
+                                        傳真區碼
+                                    </th>
+                                    <th>
+                                        傳真號碼
+                                    </th>
+                                    <th>
+                                        電子郵件信箱
+                                    </th>
+                                    <th>
+                                        是否代理
+                                    </th>
+                                    <th>
+                                        代理人姓名
+                                    </th>
+                                    <th>
+                                        <div class="pull-right">
+                                            <button class="btn btn-primary" data-toggle="modal" data-target="#UploadModal">匯入</button>
+                                            <button class="btn btn-primary" id="ButtonExport" name="ButtonExport">匯出</button>
+                                        </div>
+                                    </th>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div id="tab_9" class="tab-pane">
+                <div class="margin top-buffer">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            學院聘任主管資料
+                        </div>
+                        <div class="panel-body">
+                            <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+                                <tr>
+                                    <th>
+                                        學年度
+                                    </th>
+                                    <th>
+                                        資料來源學校識別碼
+                                    </th>
+                                    <th>
+                                        學校中文名稱
+                                    </th>
+                                    <th>
+                                        資料來源學院識別碼
+                                    </th>
+                                    <th>
+                                        學院名稱
+                                    </th>
+                                    <th>
+                                        資料來源教師識別碼
+                                    </th>
+                                    <th>
+                                        姓名
+                                    </th>
+                                    <th>
+                                        性別
+                                    </th>
+                                    <th>
+                                        職稱
+                                    </th>
+                                    <th>
+                                        電話區碼
+                                    </th>
+                                    <th>
+                                        電話號碼
+                                    </th>
+                                    <th>
+                                        分機號碼
+                                    </th>
+                                    <th>
+                                        傳真區碼
+                                    </th>
+                                    <th>
+                                        傳真號碼
+                                    </th>
+                                    <th>
+                                        電子郵件信箱
+                                    </th>
+                                    <th>
+                                        是否代理
+                                    </th>
+                                    <th>
+                                        代理人姓名
+                                    </th>
+                                    <th>
+                                        <div class="pull-right">
+                                            <button class="btn btn-primary" data-toggle="modal" data-target="#UploadModal">匯入</button>
+                                            <button class="btn btn-primary" id="ButtonExport" name="ButtonExport">匯出</button>
+                                        </div>
+                                    </th>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div id="tab_10" class="tab-pane">
+                <div class="margin top-buffer">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            學系聘任主管資料
+                        </div>
+                        <div class="panel-body">
+                            <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+                                <tr>
+                                    <th>
+                                        學年度
+                                    </th>
+                                    <th>
+                                        資料來源學校識別碼
+                                    </th>
+                                    <th>
+                                        學校中文名稱
+                                    </th>
+                                    <th>
+                                        資料來源學院識別碼
+                                    </th>
+                                    <th>
+                                        學院名稱
+                                    </th>
+                                    <th>
+                                        資料來源學系識別碼
+                                    </th>
+                                    <th>
+                                        學系名稱
+                                    </th>
+                                    <th>
+                                        資料來源教師識別碼
+                                    </th>
+                                    <th>
+                                        姓名
+                                    </th>
+                                    <th>
+                                        性別
+                                    </th>
+                                    <th>
+                                        職稱
+                                    </th>
+                                    <th>
+                                        電話區碼
+                                    </th>
+                                    <th>
+                                        電話號碼
+                                    </th>
+                                    <th>
+                                        分機號碼
+                                    </th>
+                                    <th>
+                                        傳真區碼
+                                    </th>
+                                    <th>
+                                        傳真號碼
+                                    </th>
+                                    <th>
+                                        電子郵件信箱
+                                    </th>
+                                    <th>
+                                        是否代理
+                                    </th>
+                                    <th>
+                                        代理人姓名
+                                    </th>
+                                    <th>
+                                        <div class="pull-right">
+                                            <button class="btn btn-primary" data-toggle="modal" data-target="#UploadModal">匯入</button>
+                                            <button class="btn btn-primary" id="ButtonExport" name="ButtonExport">匯出</button>
+                                        </div>
+                                    </th>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="tab_11" class="tab-pane">
+                <div class="margin top-buffer">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            行政聘任教師
+                        </div>
+                        <div class="panel-body">
+                            <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+                                <tr>
+                                    <th>
+                                        學年度
+                                    </th>
+                                    <th>
+                                        資料來源學校識別碼
+                                    </th>
+                                    <th>
+                                        學校中文名稱
+                                    </th>
+                                    <th>
+                                        資料來源單位識別碼
+                                    </th>
+                                    <th>
+                                        單位名稱
+                                    </th>
+                                    <th>
+                                        資料來源教師識別碼
+                                    </th>
+                                    <th>
+                                        姓名
+                                    </th>
+                                    <th>
+                                        性別
+                                    </th>
+                                    <th>
+                                        職稱
+                                    </th>
+                                    <th>
+                                        聘書職級
+                                    </th>
+                                    <th>
+                                        專兼任
+                                    </th>
+                                    <th>
+                                        借調
+                                    </th>
+                                    <th>
+                                        任職狀態
+                                    </th>
+                                    <th>
+                                        最高學歷學校
+                                    </th>
+                                    <th>
+                                        最高學歷學系
+                                    </th>
+                                    <th>
+                                        最高學歷
+                                    </th>
+                                    <th>
+                                        學術專長及研究
+                                    </th>
+                                    <th>
+                                        <div class="pull-right">
+                                            <button class="btn btn-primary" data-toggle="modal" data-target="#UploadModal">匯入</button>
+                                            <button class="btn btn-primary" id="ButtonExport" name="ButtonExport">匯出</button>
+                                        </div>
+                                    </th>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div id="tab_12" class="tab-pane">
+                <div class="margin top-buffer">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            學院聘任教師
+                        </div>
+                        <div class="panel-body">
+                            <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+                                <tr>
+                                    <th>
+                                        學年度
+                                    </th>
+                                    <th>
+                                        資料來源學校識別碼
+                                    </th>
+                                    <th>
+                                        學校中文名稱
+                                    </th>
+                                    <th>
+                                        資料來源學院識別碼
+                                    </th>
+                                    <th>
+                                        學院名稱
+                                    </th>
+                                    <th>
+                                        資料來源教師識別碼
+                                    </th>
+                                    <th>
+                                        姓名
+                                    </th>
+                                    <th>
+                                        性別
+                                    </th>
+                                    <th>
+                                        職稱
+                                    </th>
+                                    <th>
+                                        聘書職級
+                                    </th>
+                                    <th>
+                                        專兼任
+                                    </th>
+                                    <th>
+                                        借調
+                                    </th>
+                                    <th>
+                                        任職狀態
+                                    </th>
+                                    <th>
+                                        最高學歷學校
+                                    </th>
+                                    <th>
+                                        最高學歷學系
+                                    </th>
+                                    <th>
+                                        最高學歷
+                                    </th>
+                                    <th>
+                                        學術專長及研究
+                                    </th>
+                                    <th>
+                                        <div class="pull-right">
+                                            <button class="btn btn-primary" data-toggle="modal" data-target="#UploadModal">匯入</button>
+                                            <button class="btn btn-primary" id="ButtonExport" name="ButtonExport">匯出</button>
+                                        </div>
+                                    </th>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div id="tab_13" class="tab-pane">
+                <div class="margin top-buffer">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            學系聘任教師
+                        </div>
+                        <div class="panel-body">
+                            <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+                                <tr>
+                                    <th>
+                                        學年度
+                                    </th>
+                                    <th>
+                                        資料來源學校識別碼
+                                    </th>
+                                    <th>
+                                        學校中文名稱
+                                    </th>
+                                    <th>
+                                        資料來源學院識別碼
+                                    </th>
+                                    <th>
+                                        學院名稱
+                                    </th>
+                                    <th>
+                                        資料來源學系識別碼
+                                    </th>
+                                    <th>
+                                        學系名稱
+                                    </th>
+                                    <th>
+                                        資料來源教師識別碼
+                                    </th>
+                                    <th>
+                                        姓名
+                                    </th>
+                                    <th>
+                                        性別
+                                    </th>
+                                    <th>
+                                        職稱
+                                    </th>
+                                    <th>
+                                        聘書職級
+                                    </th>
+                                    <th>
+                                        專兼任
+                                    </th>
+                                    <th>
+                                        借調
+                                    </th>
+                                    <th>
+                                        任職狀態
+                                    </th>
+                                    <th>
+                                        最高學歷學校
+                                    </th>
+                                    <th>
+                                        最高學歷學系
+                                    </th>
+                                    <th>
+                                        最高學歷
+                                    </th>
+                                    <th>
+                                        學術專長及研究
+                                    </th>
+                                    <th>
+                                        <div class="pull-right">
+                                            <button class="btn btn-primary" data-toggle="modal" data-target="#UploadModal">匯入</button>
+                                            <button class="btn btn-primary" id="ButtonExport" name="ButtonExport">匯出</button>
+                                        </div>
+                                    </th>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+</div>
+    <div class="panel-footer">
+
+    </div>
+</div>
+
+
+@Html.Partial("_UploadFile")
+}
+@section Scripts {
+<script src="~/Scripts/bootbox.js"></script>
+<script src="~/Scripts/jquery.form.js"></script>
+<script src="~/Scripts/project.js"></script>
+<script src="~/Scripts/project.extends.js"></script>
+<script src="~/Scripts/project.ZipCode.js"></script>
+<script type="text/javascript">
+        $(document).ready(function () {
+            var actionUrls = {
+                Upload: '@Url.Action("Upload", "ZipCode")',
+                Import: '@Url.Action("Import", "ZipCode")',
+                HasData: '@Url.Action("HasData", "ZipCode")',
+                ExportData: '@Url.Action("Export", "ZipCode")'
+            };
+            project.ZipCode.Initialize(actionUrls);
+        });
+</script>
+<script>
+    $('.next').click(function(){
+         $('.nav-tabs > .active').next('li').find('a').trigger('click');
+    });
+
+    $('.previous').click(function(){
+        $('.nav-tabs > .active').prev('li').find('a').trigger('click');
+    });
+</script>
+    }

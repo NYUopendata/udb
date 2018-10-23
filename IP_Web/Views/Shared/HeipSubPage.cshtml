@@ -1,0 +1,80 @@
+﻿@using IP_Web.HtmlHelp
+@using IP_Web.Models
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    @*<meta http-equiv="content-language" content="en" />
+    <meta name="robots" content="all,follow" />
+    <meta name="author" lang="en" content="All: ... [www.url.com]; e-mail: info@url.com" />
+    <meta name="copyright" lang="en" content="Webdesign: Nuvio [www.nuvio.cz]; e-mail: ahoj@nuvio.cz" />
+    <meta name="description" content="..." />
+    <meta name="keywords" content="..." />*@
+    <link href="../../Content/style.css" rel="stylesheet" media="screen,projection,print" type="text/css">
+    @*<link rel="stylesheet" media="screen,projection,print" type="text/css" href="https://heip.moe.edu.tw/Content/Simplify/css/reset.css" />
+        <link rel="stylesheet" media="screen,projection,print" type="text/css" href="https://heip.moe.edu.tw/Content/Simplify/css/HEIPmain.css" />*@
+    <!--[if lte IE 6]><link rel="stylesheet" media="screen,projection" type="text/css" href="css/main-ie6.css" /><![endif]-->
+    @*<link rel="stylesheet" media="screen,projection,print" type="text/css" href="https://heip.moe.edu.tw/Content/Simplify/css/HEIPstyle.css" />
+        <link rel="stylesheet" media="screen,projection,print" type="text/css" href="https://heip.moe.edu.tw/Content/Menu/Css/topmenu.css" />*@
+    @*<script type="text/javascript" language="javascript" src="https://heip.moe.edu.tw/Content/Simplify/js/jquery.innerfade.js"></script>*@
+        @*<script type="text/javascript" language="javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.3/jquery.min.js"></script>*@
+    @*<script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+        <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>*@
+    <script src="../../Scripts/jquery-3.1.0.min.js" type="text/javascript" language="javascript"></script>
+    <script src="../../Scripts/jquery-ui-1.12.1.js" type="text/javascript" language="javascript"></script>
+    <script src="../../Scripts/jquery-ui-1.12.1.min.js" type="text/javascript" language="javascript"></script>
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="../../Scripts/Uicontrol.js" type="text/javascript" language="javascript"></script>
+    @*<link rel="stylesheet" media="screen,projection,print" type="text/css" href="https://heip.moe.edu.tw/Content/HorizontalSubnav/Css/Style.css" />
+        <link rel="stylesheet" media="screen,projection,print" type="text/css" href="https://heip.moe.edu.tw/Content/Menu/Css/HEIPMenu1.css" />*@
+    @RenderSection("HeadContent")
+    @RenderSection("Scripts")
+    <title>@ViewData["SiteTitle"]</title>
+</head>
+<body>
+    <div id="main">
+
+        <!-- Header -->
+        <header>
+            <div id="nav">
+                @Html.Partial("LogOnUserControl")
+                <span>|</span>
+                <a href="/Home/SiteMap" title="網站地圖">網站地圖</a>
+                <span>|</span>
+                <a href="/Home/HEIPindex" title="HOME">HOME</a>
+                <span>|</span>
+                <a href="/Home/About" title="關於整合平台">關於整合平台</a>
+                <span>|</span>
+                <a href="/Home/ContactUs" title="聯絡我們">聯絡我們</a>
+                <span>|</span>
+                <a href="/Account/ChangePassword" title="更改密碼">更改密碼</a>
+            </div>
+            <div class="cleanBoth"></div>
+            <!-- Banner -->
+            <div id="banner">
+                <a href="/Home/HEIPindex" title="回首頁"><img src="../images/banner.jpg" alt="高等教育校務整合平台"></a>
+            </div>
+            <!-- Menu -->
+            <div id="menu">
+                <ul>
+                    <li><a href="/StatisticClass/Index" class="menuItem m1" title="校務統計表冊">校務統計表冊</a></li>
+                    <li><a href="/Chart/ChartIndex" class="menuItem m2" title="圖表分析">圖表分析</a></li>
+                    <li><a href="/Home/UniversityMap" class="menuItem m3" title="全國大專校院分佈圖">全國大專校院分佈圖</a></li>
+                    <li><a href="/Home/Tutor" class="menuItem m4" title="系統操作敎學區">系統操作敎學區</a></li>
+                </ul>
+            </div>
+        </header>
+
+        <!-- Main -->
+        <h1 id="title">@RenderSection("TitleContent")</h1>
+        <div id="content" class="cleanBoth">
+            @RenderSection("MainContent")
+        </div>
+        <!-- footer -->
+        <footer>
+            國立雲林科技大學&nbsp;教育部&nbsp;高等教育校務資訊整合平台&nbsp;資訊網 ©2016&nbsp;版權所有<br>
+            本系統請使用瀏覽器IE10.0以上版本&nbsp;建議解析度&nbsp;1024&nbsp;*&nbsp;768
+        </footer>
+    </div> <!-- /main -->
+</body>
+</html>

@@ -1,0 +1,613 @@
+﻿@{
+    ViewBag.Title = "AccountSchoolKindTypeTable2";
+    Layout = "~/Views/Shared/HeipSubPage.cshtml";
+}
+@section TitleContent
+{
+@*<div class="SiteMap">
+<a href="/Home/HEIPindex">首頁</a> <img src="../../Image/navigate-right.png" style="vertical-align:middle"/>
+<a href="/StatisticClass/Index">校務統計表冊</a>
+<img src="../../Image/navigate-right.png" style="vertical-align:middle"/>
+<a href="/StatisticClass/BasicClass">基本資料</a>
+<img src="../../Image/navigate-right.png" style="vertical-align:middle"/>
+@Html.ActionLink("2.大專校院校數統計表－按學校類型", "AccountSchoolKindTypeTable2")
+
+</div>*@
+}
+@section MainContent
+{
+<div id="pContent" class="cleanBoth">
+    <div class="guild">
+        <a href="@Url.Action("HEIPindex", "Home")" title="首頁">首頁</a>〉
+        <a href="@Url.Action("Index", "StatisticClass")" title="校務統計表冊">校務統計表冊</a>〉
+        <a href="@Url.Action("BasicClass", "StatisticClass")" title="基本資料">基本資料</a>〉
+        @Html.ActionLink("2.大專校院校數統計表－按學校類型", "AccountSchoolKindTypeTable2")
+    </div>
+    <div class="formSearch">
+        <table class="data" style="width:100%">
+            <thead>
+                <tr>
+                    <th rowspan="3" align="center">統計時間</th>
+                    <th rowspan="3" align="center">類別</th>
+                    <th colspan="7" align="center">大專校院</th>
+                    <th rowspan="3" align="center">宗教研修學院</th>
+                    @*<th rowspan="3" align="center">空中大學</th>*@
+                    <th rowspan="3" align="center">總計</th>
+                </tr>
+                <tr>
+                    <th align="center" colspan="2">一般校院</th>
+                    <th align="center" rowspan="2">師範/教育大學</th>
+                    <th align="center" rowspan="2">體育校院</th>
+                    <th align="center" colspan="2">技職校院</th>
+                    <th align="center" rowspan="2">專科</th>
+                </tr>
+                <tr>
+                    <th align="center">大學</th>
+                    <th align="center">學院</th>
+                    <th align="center">科大</th>
+                    <th align="center">學院</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="3" style="text-align:center;background-color:#E6EDF5;color:#4F76A3">106.10.15</td>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">公立</td>
+                    <td style="text-align:right">25</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">6</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">14</td>
+                    <td style="text-align:right">1</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">0</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">50</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">私立</td>
+                    <td style="text-align:right">33</td>
+                    <td style="text-align:right">4</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">49</td>
+                    <td style="text-align:right">10</td>
+                    <td style="text-align:right">11</td>
+                    <td style="text-align:right">5</td>
+                    @*<td style="text-align:right">0</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">112</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">總計</td>
+                    <td style="text-align:right">58</td>
+                    <td style="text-align:right">4</td>
+                    <td style="text-align:right">6</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">63</td>
+                    <td style="text-align:right">11</td>
+                    <td style="text-align:right">13</td>
+                    <td style="text-align:right">5</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">162</td>
+                </tr>
+                <tr>
+                    <td rowspan="3" style="text-align:center;background-color:#E6EDF5;color:#4F76A3">106.03.15</td>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">公立</td>
+                    <td style="text-align:right">25</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">6</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">14</td>
+                    <td style="text-align:right">1</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">0</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">50</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">私立</td>
+                    <td style="text-align:right">33</td>
+                    <td style="text-align:right">4</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">45</td>
+                    <td style="text-align:right">14</td>
+                    <td style="text-align:right">11</td>
+                    <td style="text-align:right">5</td>
+                    @*<td style="text-align:right">0</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">112</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">總計</td>
+                    <td style="text-align:right">58</td>
+                    <td style="text-align:right">4</td>
+                    <td style="text-align:right">6</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">59</td>
+                    <td style="text-align:right">15</td>
+                    <td style="text-align:right">13</td>
+                    <td style="text-align:right">5</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">162</td>
+                </tr>
+                <tr>
+                    <td rowspan="3" style="text-align:center;background-color:#E6EDF5;color:#4F76A3">105.10.15</td>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">公立</td>
+                    <td style="text-align:right">25</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">7</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">14</td>
+                    <td style="text-align:right">1</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">0</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">51</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">私立</td>
+                    <td style="text-align:right">33</td>
+                    <td style="text-align:right">4</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">45</td>
+                    <td style="text-align:right">14</td>
+                    <td style="text-align:right">11</td>
+                    <td style="text-align:right">5</td>
+                    @*<td style="text-align:right">0</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">112</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">總計</td>
+                    <td style="text-align:right">58</td>
+                    <td style="text-align:right">4</td>
+                    <td style="text-align:right">7</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">59</td>
+                    <td style="text-align:right">15</td>
+                    <td style="text-align:right">13</td>
+                    <td style="text-align:right">5</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">163</td>
+                </tr>
+                <tr>
+                    <td rowspan="3" style="text-align:center;background-color:#E6EDF5;color:#4F76A3">105.03.15</td>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">公立</td>
+                    <td style="text-align:right">25</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">7</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">14</td>
+                    <td style="text-align:right">1</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">0</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">51</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">私立</td>
+                    <td style="text-align:right">33</td>
+                    <td style="text-align:right">4</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">45</td>
+                    <td style="text-align:right">14</td>
+                    <td style="text-align:right">11</td>
+                    <td style="text-align:right">3</td>
+                    @*<td style="text-align:right">0</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">110</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">總計</td>
+                    <td style="text-align:right">58</td>
+                    <td style="text-align:right">4</td>
+                    <td style="text-align:right">7</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">59</td>
+                    <td style="text-align:right">15</td>
+                    <td style="text-align:right">13</td>
+                    <td style="text-align:right">3</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">161</td>
+                </tr>
+                <tr>
+                    <td rowspan="3" style="text-align:center;background-color:#E6EDF5;color:#4F76A3">104.10.15</td>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">公立</td>
+                    <td style="text-align:right">25</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">7</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">14</td>
+                    <td style="text-align:right">1</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">0</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">51</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">私立</td>
+                    <td style="text-align:right">33</td>
+                    <td style="text-align:right">4</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">45</td>
+                    <td style="text-align:right">14</td>
+                    <td style="text-align:right">11</td>
+                    <td style="text-align:right">3</td>
+                    @*<td style="text-align:right">0</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">110</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">總計</td>
+                    <td style="text-align:right">58</td>
+                    <td style="text-align:right">4</td>
+                    <td style="text-align:right">7</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">59</td>
+                    <td style="text-align:right">15</td>
+                    <td style="text-align:right">13</td>
+                    <td style="text-align:right">3</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">161</td>
+                </tr>
+                <tr>
+                    <td rowspan="3" style="text-align:center;background-color:#E6EDF5;color:#4F76A3">104.03.15</td>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">公立</td>
+                    <td style="text-align:right">25</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">7</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">14</td>
+                    <td style="text-align:right">1</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">0</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">51</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">私立</td>
+                    <td style="text-align:right">33</td>
+                    <td style="text-align:right">4</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">43</td>
+                    <td style="text-align:right">16</td>
+                    <td style="text-align:right">12</td>
+                    <td style="text-align:right">2</td>
+                    @*<td style="text-align:right">0</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">110</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">總計</td>
+                    <td style="text-align:right">58</td>
+                    <td style="text-align:right">4</td>
+                    <td style="text-align:right">7</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">57</td>
+                    <td style="text-align:right">17</td>
+                    <td style="text-align:right">14</td>
+                    <td style="text-align:right">2</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">161</td>
+                </tr>
+                <tr>
+                    <td rowspan="3" style="text-align:center;background-color:#E6EDF5;color:#4F76A3">103.10.15</td>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">公立</td>
+                    <td style="text-align:right">25</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">7</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">14</td>
+                    <td style="text-align:right">1</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">0</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">51</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">私立</td>
+                    <td style="text-align:right">33</td>
+                    <td style="text-align:right">4</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">43</td>
+                    <td style="text-align:right">16</td>
+                    <td style="text-align:right">12</td>
+                    <td style="text-align:right">2</td>
+                    @*<td style="text-align:right">0</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">110</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">總計</td>
+                    <td style="text-align:right">58</td>
+                    <td style="text-align:right">4</td>
+                    <td style="text-align:right">7</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">57</td>
+                    <td style="text-align:right">17</td>
+                    <td style="text-align:right">14</td>
+                    <td style="text-align:right">2</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">161</td>
+                </tr>
+                <tr>
+                    <td rowspan="3" style="text-align:center;background-color:#E6EDF5;color:#4F76A3">103.03.15</td>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">公立</td>
+                    <td style="text-align:right">25</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">7</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">13</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">0</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">52</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">私立</td>
+                    <td style="text-align:right">33</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">42</td>
+                    <td style="text-align:right">18</td>
+                    <td style="text-align:right">12</td>
+                    <td style="text-align:right">3</td>
+                    @*<td style="text-align:right">0</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">111</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">總計</td>
+                    <td style="text-align:right">58</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">7</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">55</td>
+                    <td style="text-align:right">21</td>
+                    <td style="text-align:right">14</td>
+                    <td style="text-align:right">3</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">163</td>
+                </tr>
+                <tr>
+                    <td rowspan="3" style="text-align:center;background-color:#E6EDF5;color:#4F76A3">102.10.15</td>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">公立</td>
+                    <td style="text-align:right">25</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">7</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">13</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">0</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">52</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">私立</td>
+                    <td style="text-align:right">33</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">42</td>
+                    <td style="text-align:right">19</td>
+                    <td style="text-align:right">12</td>
+                    <td style="text-align:right">3</td>
+                    @*<td style="text-align:right">0</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">112</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">總計</td>
+                    <td style="text-align:right">58</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">7</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">53</td>
+                    <td style="text-align:right">24</td>
+                    <td style="text-align:right">14</td>
+                    <td style="text-align:right">3</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">164</td>
+                </tr>
+                <tr>
+                    <td rowspan="3" style="text-align:center;background-color:#E6EDF5;color:#4F76A3">102.03.15</td>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">公立</td>
+                    <td style="text-align:right">24</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">8</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">13</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">0</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">53</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">私立</td>
+                    <td style="text-align:right">33</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">40</td>
+                    <td style="text-align:right">21</td>
+                    <td style="text-align:right">12</td>
+                    <td style="text-align:right">3</td>
+                    @*<td style="text-align:right">0</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">112</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">總計</td>
+                    <td style="text-align:right">57</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">8</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">53</td>
+                    <td style="text-align:right">24</td>
+                    <td style="text-align:right">14</td>
+                    <td style="text-align:right">3</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">165</td>
+                </tr>
+                <tr>
+                    <td rowspan="3" style="text-align:center;background-color:#E6EDF5;color:#4F76A3">101.10.15</td>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">公立</td>
+                    <td style="text-align:right">24</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">8</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">13</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">0</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">53</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">私立</td>
+                    <td style="text-align:right">33</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">40</td>
+                    <td style="text-align:right">21</td>
+                    <td style="text-align:right">12</td>
+                    <td style="text-align:right">3</td>
+                    @*<td style="text-align:right">0</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">112</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">總計</td>
+                    <td style="text-align:right">57</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">8</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">53</td>
+                    <td style="text-align:right">24</td>
+                    <td style="text-align:right">14</td>
+                    <td style="text-align:right">3</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">165</td>
+                </tr>
+                <tr>
+                    <td rowspan="3" style="text-align:center;background-color:#E6EDF5;color:#4F76A3">101.03.15</td>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">公立</td>
+                    <td style="text-align:right">24</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">8</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">13</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">2</td>
+                    <td style="text-align:right">0</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">53</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">私立</td>
+                    <td style="text-align:right">33</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">38</td>
+                    <td style="text-align:right">23</td>
+                    <td style="text-align:right">12</td>
+                    <td style="text-align:right">2</td>
+                    @*<td style="text-align:right">0</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">111</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">總計</td>
+                    <td style="text-align:right">57</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">8</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">51</td>
+                    <td style="text-align:right">26</td>
+                    <td style="text-align:right">14</td>
+                    <td style="text-align:right">2</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">164</td>
+                </tr>
+                <tr>
+                    <td rowspan="3" style="text-align:center;background-color:#E6EDF5;color:#4F76A3">100.10.15</td>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">公立</td>
+                    <td style="text-align:right">24</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">8</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">12</td>
+                    <td style="text-align:right">4</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">0</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">54</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">私立</td>
+                    <td style="text-align:right">33</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">0</td>
+                    <td style="text-align:right">37</td>
+                    <td style="text-align:right">24</td>
+                    <td style="text-align:right">12</td>
+                    <td style="text-align:right">2</td>
+                    @*<td style="text-align:right">0</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">111</td>
+                </tr>
+                <tr>
+                    <td style="text-align:center;background-color:#E6EDF5;color:#4F76A3">總計</td>
+                    <td style="text-align:right">57</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">8</td>
+                    <td style="text-align:right">3</td>
+                    <td style="text-align:right">49</td>
+                    <td style="text-align:right">28</td>
+                    <td style="text-align:right">15</td>
+                    <td style="text-align:right">2</td>
+                    @*<td style="text-align:right">2</td>*@
+                    <td style="text-align:right;background-color:#E6EDF5;color:#4F76A3">165</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="explain">
+            <h4>統計說明：</h4>
+            <p class="line">1.	本表校數統計時間，每年3月15日及10月15日。</p>
+            <p class="line">2.	資料來源：配合【大學校院校務資料庫】之「基1.學校基本資料表」及【技專校院校務資料庫】之「表13-1.學校基本資料表」。</p>
+            <p class="line">3.	有關101年2月1日之配合「國立臺中技術學院」及「國立臺中護理專科學校」合併，故調整校數統計。</p>
+            <p class="line">4.	有關101年2月1日之配合「北台灣科學技術學院」改名為「台北城市科技大學」，故調整校數統計。</p>
+            <p class="line">5.	有關101年8月1日之配合新設立「臺北基督學院」；「大華技術學院」改名為「大華科技大學」；「醒吾技術學院」改名為「醒吾科技大學」，故調整校數統計。</p>
+            <p class="line">6.  有關102年8月1日之配合「臺北市立教育大學」及「臺北市立體育學院」合併為「臺北市立大學」，故調整校數統計。</p>
+            <p class="line">7.	有關102年8月1日之配合「南榮技術學院」改名為「南榮學校財團法人南榮科技大學」；「文藻外語學院」改名為「文藻學校財團法人文藻外語大學」，故調整校數統計。</p>
+            <p class="line">8.	有關103年2月13日之配合「高鳳數位內容學院」停辦，故調整校數統計。</p>
+            <p class="line">9.	有關103年8月1日之配合「國立屏東教育大學」及「國立屏東商業技術學院」合併為「國立屏東大學」、「法鼓佛教學院」及「法鼓人文社會學院(103年5月13日立案)」合併為「法鼓文理學院」(由宗教研修學院歸為一般體系)；「國立臺北商業技術學院」改名為「國立臺北商業大學」；「華夏技術學院」改名為「華夏科技大學」；103年8月5日「永達技術學院」核准停辦，故調整校數統計。</p>
+            <p class="line">10.	有關104年5月25日之配合新設立「財團法人一貫道天皇基金會一貫道天皇學院」，故調整校數統計。</p>
+            <p class="line">11.	有關104年8月1日之配合「康寧大學」、「康寧醫護暨管理專科學校」正式合併(合併後康寧大學歸為一般體系)，故調整校數統計。</p>
+            <p class="line">12.	有關104年8月配合「慈濟技術學院」改名為「慈濟學校財團法人慈濟科技大學」；「致理技術學院」改名為「致理學校財團法人致理科技大學」，故調整校數統計。</p>
+            <p class="line">13.	有關105年8月1號之配合新設立「台灣神學研究學院」及「一貫道崇德學院」，故調整校數統計。</p>
+            <p class="line">14. 有關105年11月1日之配合「國立清華大學」及「國立新竹教育大學」合併為「國立清華大學」，故調整校數統計。</p>
+            <p class="line">15.	有關106年8月1日之配合「德霖技術學院」、「東方設計學院」、「崇右技術學院」、「台北海洋技術學院」改名為「宏國德霖科技大學」、「東方設計大學」、「崇右影藝科技大學」、「台北海洋科技大學」，故調整校數統計。</p>
+        </div>
+    </div>
+</div>
+
+}
+@section HeadContent
+{
+<link rel="stylesheet"  type="text/css" href="../../Content/Table/Css/style.css" />
+<link href="../../Content/PagerList/Css/Pager.css" rel="stylesheet" type="text/css" />
+<link href="../../Content/FixRow/Css/FixRow.css" rel="stylesheet" type="text/css" />
+<link type='text/css' href='../../Content/RoundPanel/Css/box36.css' rel='stylesheet' media='screen' />
+<link href="../../Scripts/Button/jquery.ui.theme.css" rel="stylesheet" type="text/css" />
+<link href="../../Scripts/Button/jquery.ui.button.css" rel="stylesheet" type="text/css" />
+} 
+@section Scripts
+{
+<script type="text/javascript" src="../../Scripts/scrollsaver.min.js" charset="utf-8"></script>
+<script type="text/javascript" src="../../Scripts/jquery_checkbox.js"></script>
+<script src="../../Scripts/Button/jquery.ui.widget.js" type="text/javascript"></script>
+<script src="../../Scripts/Button/jquery.ui.core.js" type="text/javascript"></script>
+<script src="../../Scripts/Button/jquery.ui.button.js" type="text/javascript"></script>
+}
+

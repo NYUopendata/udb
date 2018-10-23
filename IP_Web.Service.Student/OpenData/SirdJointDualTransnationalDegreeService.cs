@@ -1,0 +1,86 @@
+﻿using IP_Web.DataAccess.Heip;
+using IP_Web.DataAccess.Repository.DbContextFactory;
+using IP_Web.Domain.Student.OpenData;
+using IP_Web.Domain.Student.OpenData.Interface;
+using IP_Web.Service.Base.BaseModel;
+using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Service.Student.OpenData.Interface;
+using IP_Web.Service.Student.OpenData.ViewModel;
+using System;
+using System.Collections.Generic;
+using System.Data.Entity;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace IP_Web.Service.Student.OpenData
+{
+    public class SirdJointDualTransnationalDegreeService : ServiceBase<SirdJointDualTransnationalDegreeViewModel, OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW, SirdJointDualTransnationalDegree>, ISirdJointDualTransnationalDegreeService
+    {
+        public SirdJointDualTransnationalDegreeService()
+            : this(new SirdJointDualTransnationalDegree())
+        {
+
+        }
+        public SirdJointDualTransnationalDegreeService(SirdJointDualTransnationalDegree obj)
+            : base(obj)
+        { }
+
+        public override IResult Validation(SirdJointDualTransnationalDegreeViewModel entity)
+        {
+            Result result = new Result();
+            result.Success = true;
+            return result;
+        }
+
+        private List<SirdJointDualTransnationalDegreeViewModel> ReadData(Expression<Func<OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW, bool>> whereCondition)
+        {
+            List<SirdJointDualTransnationalDegreeViewModel> resultTable;
+            using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdJointDualDegreeCaseViewModel"))
+            {
+                var query = (from opendataStudent in db.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW.Where(whereCondition)
+                                 //where opendataStudent.ACTIVE.Equals("Y") 
+                             select new SirdJointDualTransnationalDegreeViewModel()
+                             {
+                                 YEAR = opendataStudent.YEAR,
+                                 UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
+                                 UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
+                                 BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
+                                 UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,                                
+                                 BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
+                                 UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
+                                 UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,                              
+                                 AREA_ID = opendataStudent.AREA_ID,
+                                 AREA=opendataStudent.AREA,
+                                 COOPERATION_SCHOOL = opendataStudent.COOPERATION_SCHOOL.Value,                                                                                      
+                                 ACTIVE = opendataStudent.ACTIVE,
+                                 //SORTING_CODE = opendataStudent.SORTING_CODE.Value,
+                             }).OrderBy(x => x.YEAR)
+                             .ThenBy(x => x.UNIVERSITY_ID)                            
+                            // .ThenBy(x => x.SORTING_CODE)
+                             .AsNoTracking();
+                resultTable = query.ToList();
+                db.Dispose();
+            }
+
+            return resultTable.ToList();
+        }
+
+        public override List<SirdJointDualTransnationalDegreeViewModel> GetAll()
+        {
+            return ReadData(x => x.ACTIVE.Equals("Y"));
+        }
+
+        public override List<SirdJointDualTransnationalDegreeViewModel> GetAll(Expression<Func<OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW, bool>> whereCondition)
+        {
+            return ReadData(whereCondition);
+        }
+
+        public override SirdJointDualTransnationalDegreeViewModel GetSingle(string pk)
+        {
+            SirdJointDualTransnationalDegreeViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
+            return model;
+        }
+    }
+}

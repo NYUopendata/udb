@@ -1,0 +1,281 @@
+﻿@model IP_Web.Models.ChartQueryViewModels
+   <div id="grid">
+   @{
+       if (Model.PagerResult != null)
+       {
+           switch (Model.TableEngName)
+           {
+               case "ChartStudent10_1":
+                <table  class="data">
+                    <thead>
+                        <tr>
+                            <th colspan="7"  style="text-align:center">
+                                @Model.LineChartTitle
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="vertical-align:middle;"><p style="white-space : nowrap">@Model.YearSemester</p></th>
+                            <th style="vertical-align:middle;">美洲</th>
+                            <th style="vertical-align:middle;">非洲</th>
+                            <th style="vertical-align:middle;">歐洲</th>
+                            <th style="vertical-align:middle;">亞洲</th>
+                            <th style="vertical-align:middle;">大洋洲</th>
+                            <th style="vertical-align:middle;">總計</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model.PagerResult)
+                    {
+                        <tr>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@item.YEAR</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_1_COUNT)</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_2_COUNT)</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_3_COUNT)</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_4_COUNT)</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_5_COUNT)</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_6_COUNT)</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+                    break;
+               case "ChartStudent11_1":
+                <table  class="data">
+                    <thead>
+                        <tr>
+                            <th colspan="4"  style="text-align:center">
+                                @Model.LineChartTitle
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="vertical-align:middle;"><p style="white-space : nowrap">@Model.YearSemester</p></th>
+                            <th style="vertical-align:middle;">修讀學生</th>
+                            <th style="vertical-align:middle;">已取得學位學生</th>
+                            <th style="vertical-align:middle;">總計</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model.PagerResult)
+                    {
+                        <tr>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@item.YEAR</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_1_COUNT)</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_2_COUNT)</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_3_COUNT)</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+                    break;
+               case "ChartStudent22_1":
+            <table  class="data">
+                <thead>
+                    <tr>
+                        <th colspan="4"  style="text-align:center">
+                            @Model.LineChartTitle
+                        </th>
+                    </tr>
+                    <tr>
+                        <th style="vertical-align:middle;"><p style="white-space : nowrap">@Model.YearSemester</p></th>
+                        <th style="vertical-align:middle;">畢業原住民</th>
+                        <th style="vertical-align:middle;">畢業僑生</th>
+                        <th style="vertical-align:middle;">畢業外國學生</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model.PagerResult)
+                {
+                    <tr>
+                        <td style="width:auto;text-align:center;vertical-align:middle;" >@item.YEAR</td>
+                        <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_1_COUNT)</td>
+                        <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_2_COUNT)</td>
+                        <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_3_COUNT)</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+                break;
+               case "ChartStudent16_1":
+            <table  class="data">
+                <thead>
+                    <tr>
+                        <th colspan="5"  style="text-align:center">
+                            @Model.LineChartTitle
+                        </th>
+                    </tr>
+                    <tr>
+                        <th style="vertical-align:middle;"><p style="white-space : nowrap">@Model.YearSemester</p></th>
+                        <th style="vertical-align:middle;">公職</th>
+                        <th style="vertical-align:middle;">英語類證照</th>
+                        <th style="vertical-align:middle;">非英語類證照</th>
+                        <th style="vertical-align:middle;">其他證照</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model.PagerResult)
+                {
+                    <tr>
+                        <td style="width:auto;text-align:center;vertical-align:middle;" >@item.YEAR</td>
+                        <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_1_COUNT)</td>
+                        <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_2_COUNT)</td>
+                        <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_3_COUNT)</td>
+                        <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_4_COUNT)</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+                break;
+               case "ChartSchoolStaff3_1":
+                <table  class="data">
+                    <thead>
+                        <tr>
+                            <th colspan="8"  style="text-align:center">
+                                @Model.LineChartTitle
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="vertical-align:middle;"><p style="white-space : nowrap">@Model.YearSemester</p></th>
+                            <th style="vertical-align:middle;">教授</th>
+                            <th style="vertical-align:middle;">副教授</th>
+                            <th style="vertical-align:middle;">助理教授</th>
+                            <th style="vertical-align:middle;">86年03月21日前之助教</th>
+                            <th style="vertical-align:middle;">講師</th>
+                            <th style="vertical-align:middle;">軍護教師</th>
+                            <th style="vertical-align:middle;">運動教練</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model.PagerResult)
+                    {
+                        <tr>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@item.YEAR</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_1_COUNT)</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_2_COUNT)</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_3_COUNT)</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_4_COUNT)</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_5_COUNT)</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_6_COUNT)</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_7_COUNT)</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+                    break;
+               case "ChartSchoolStaff4_1":
+                <table  class="data">
+                    <thead>
+                        <tr>
+                            <th colspan="6"  style="text-align:center">
+                                @Model.LineChartTitle
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="vertical-align:middle;"><p style="white-space : nowrap">@Model.YearSemester</p></th>
+                            <th style="vertical-align:middle;">博士</th>
+                            <th style="vertical-align:middle;">碩士</th>
+                            <th style="vertical-align:middle;">學士</th>
+                            <th style="vertical-align:middle;">專科</th>
+                            <th style="vertical-align:middle;">其他</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model.PagerResult)
+                    {
+                        <tr>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@item.YEAR</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_1_COUNT)</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_2_COUNT)</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_3_COUNT)</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_4_COUNT)</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_5_COUNT)</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+                    break;
+               case "ChartSchoolStaff5_1":
+                <table  class="data">
+                    <thead>
+                        <tr>
+                            <th colspan="6"  style="text-align:center">
+                                @Model.LineChartTitle
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="vertical-align:middle;"><p style="white-space : nowrap">@Model.YearSemester</p></th>
+                            <th style="vertical-align:middle;">專任</th>
+                            <th style="vertical-align:middle;">兼任</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model.PagerResult)
+                    {
+                        <tr>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@item.YEAR</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_1_COUNT)</td>
+                            <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_2_COUNT)</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+                    break;
+               default:
+            <table  class="data">
+                <thead>
+                    <tr>
+                        <th colspan="6"  style="text-align:center">
+                            @Model.LineChartTitle
+                        </th>
+                    </tr>
+                    <tr>
+                        <th style="vertical-align:middle;"><p style="white-space : nowrap">@Model.YearSemester</p></th>
+                        <th style="vertical-align:middle;">公立大學校院</th>
+                        <th style="vertical-align:middle;">私立大學校院</th>
+                        <th style="vertical-align:middle;">公立技專校院</th>
+                        <th style="vertical-align:middle;">私立技專校院</th>
+                        <th style="vertical-align:middle;">總計</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model.PagerResult)
+                {
+                    <tr>
+                        <td style="width:auto;text-align:center;vertical-align:middle;" >@item.YEAR</td>
+                        <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_1_COUNT)</td>
+                        <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_3_COUNT)</td>
+                        <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_2_COUNT)</td>
+                        <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_4_COUNT)</td>
+                        <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_5_COUNT)</td>
+                    </tr>
+                }
+                    <tr>
+                        <td style="width:auto;text-align:center;vertical-align:middle;" >公私立<br />總計</td>
+                        <td colspan="2" style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(Model.Sum1)</td>
+                        <td colspan="2" style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(Model.Sum2)</td>
+                        <td style="width:auto;text-align:center;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(Model.Sum3)</td>
+                    </tr>
+                </tbody>
+            </table>
+                                                                                    break;
+           }
+       }
+       if (Model.TableDefine != null)
+       {
+    <table class="one-column-emphasis">
+        <thead>
+            <tr>
+                <th style=" text-align:left">備註：</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var context in Model.TableDefine)
+            {
+                <tr>
+                    <td><p style="margin-left:15px; text-indent:-15px;">@context.ToString()</p></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+       }
+    }
+    </div>

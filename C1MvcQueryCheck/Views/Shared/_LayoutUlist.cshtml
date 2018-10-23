@@ -1,0 +1,236 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title</title>
+    @*<link href="~/Content/ModernBusiness.css" rel="stylesheet">*@
+
+    @Styles.Render("~/Content/css")
+    <link href="~/Content/Ulist/Query.css" rel="stylesheet">
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+</head>
+<body>
+    <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
+        <div class="container">
+            <!-- Brand and toggle get grouped for better mobile display -->
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/Ulist/Index">106學年度大專校院一覽表</a>
+            </div>
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <ul class="nav navbar-nav navbar-right">
+                    <li>@*<a accesskey="S" href="/Ulist/SiteMap" tabindex="1" titile="網站地圖">網站地圖</a>*@</li>
+                    @*<li><a accesskey="A" class="page-scroll" href="/Ulist/About" tabindex="2" titile="關於一覽表">關於一覽表</a></li>*@
+                    @*<li>
+                            <a accesskey="C"  class="page-scroll" href="#contact" tabindex="3" titile="聯絡我們">聯絡我們</a>
+                        </li>*@
+                    <li>
+                        <a href="/Ulist/SimpleQuery">簡易查詢</a>
+                    </li>
+                    <li>
+                        <a href="/Ulist/AdvenceQuery">進階查詢</a>
+                    </li>
+                    <li><a href="/Ulist/Query">教師查詢</a></li>
+                    <li><a href="@Url.Action("Index", "Filter", new { ViewName = "Discipline", Model = "DepartmentCode", Parameter = string.Empty })">以學門查詢</a></li>
+                    <li><a href="@Url.Action("Index", "Filter", new { ViewName = "Area", Model = "City", Parameter = string.Empty })">以地區查詢</a></li>
+                    @if (Request.IsAuthenticated)
+                    {
+                        <li><a href="@Url.Action("Index", "Home", new { })">高等教育校務資訊整合平台</a></li>
+                    }
+                    @if(Request.IsLocal || Request.UserHostAddress.Contains("140.125.235"))
+                    {
+                        @Html.Partial("_LoginPartial")
+                    }
+                    @*<li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">資料查詢<b class="caret"></b></a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a href="/Ulist/Query">快速查詢</a>
+                                </li>
+                                <li>
+                                    <a href="/Ulist/Query">進階查詢</a>
+                                </li>
+                                <li><a href="/Ulist/Query">教師查詢</a></li>
+                                <li><a href="/Ulist/Discipline">以學門查詢</a></li>
+                                <li><a href="/Ulist/Area">以地區查詢</a></li>
+                            </ul>
+                        </li>*@
+
+                        @*<li><a href="/Ulist/UniversityMap">大學校院分佈圖</a></li>
+                            <li><a href="/Ulist/Download">相關下載</a></li>*@
+                    </ul>
+                </div>
+                <!-- /.navbar-collapse -->
+            </div>
+            <!-- /.container -->
+        </nav>
+        <!-- Header Carousel -->
+        <header id="myCarousel" class="carousel slide">
+            <!-- Indicators -->
+            @*<ol class="carousel-indicators">
+                    <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+                </ol>*@
+            <!-- Wrapper for slides -->
+            <div class="carousel-inner">
+                <div class="item active">
+                    <img src="~/Content/Ulist/Images/banner.jpg" class="center-block img-responsive" alt="大學校院校務資訊公開" , tabindex=5>
+                </div>
+            </div>
+        </header>
+        <br />
+        <!-- Page Content -->
+        <div class="container">
+            <!-- Marketing Icons Section -->
+
+                    @RenderSection("MainContent",required:false)
+
+            
+            <div class="modal fade" id="myModal" role="dialog">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                            <h4 class="modal-title">Modal Header</h4>
+                        </div>
+                        <div class="modal-body">
+                            <p>This is a large modal.</p>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer -->
+        </div>
+        <br />
+        <br />
+        <br />
+        <div class="row">
+            <nav class="background-midnight col-md-12">
+                @*<div class="col-md-2 col-md-offset-2">
+                        <h3 class="page-header">出版品</h3>
+                        <div id="carousel" class="carousel slide" data-ride="carousel">
+                            <!-- Menu -->
+                            <ol class="carousel-indicators">
+                                <li data-target="#carousel" data-slide-to="0" class="active"></li>
+                                <li data-target="#carousel" data-slide-to="1"></li>
+                                <li data-target="#carousel" data-slide-to="2"></li>
+                                <li data-target="#carousel" data-slide-to="3"></li>
+                                <li data-target="#carousel" data-slide-to="4"></li>
+                                <li data-target="#carousel" data-slide-to="5"></li>
+                            </ol>
+
+                            <!-- Items -->
+                            <div class="carousel-inner">
+
+                                <div class="item active">
+                                    <img src="~/Content/Ulist/Images/105mini.jpg" alt="Chania">
+                                </div>
+                                <div class="item">
+                                    <img src="~/Content/Ulist/Images/104mini.jpg" alt="Chania">
+                                </div>
+                                <div class="item">
+                                    <img src="~/Content/Ulist/Images/103mini.jpg" alt="Flower">
+                                </div>
+                                <div class="item">
+                                    <img src="~/Content/Ulist/Images/102mini.jpg" alt="Flower">
+                                </div>
+                                <div class="item">
+                                    <img src="~/Content/Ulist/Images/101mini.jpg" alt="Flower">
+                                </div>
+                                <div class="item">
+                                    <img src="~/Content/Ulist/Images/100mini.jpg" alt="Flower">
+                                </div>
+                            </div>
+                            <a href="#carousel" class="left carousel-control" data-slide="prev">
+                                <span class="glyphicon glyphicon-chevron-left"></span>
+                            </a>
+                            <a href="#carousel" class="right carousel-control" data-slide="next">
+                                <span class="glyphicon glyphicon-chevron-right"></span>
+                            </a>
+                        </div>
+                    </div>*@
+                <div class="container">
+                    <div class="col-md-3">
+                        <h3 class="page-header">相關資源</h3>
+                        <ul class="text-info footertext">
+                            <li>
+                                <a accesskey="A" class="page-scroll" href="/Ulist/About" tabindex="2" titile="關於一覽表">關於一覽表</a>
+                            </li>
+                            <li>
+                                <a href="/Ulist/UniversityMap" class="linkItem1" title="大學校院分佈圖"><span></span>大學校院分佈圖</a>
+                            </li>
+                            <li>
+                                <a href="/Ulist/Download" title="相關下載"><span></span>相關下載</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div id="contact" class="col-md-6 footertext">
+                        <h3 class="page-header">聯絡我們</h3>
+                        <div class="row">
+                            <div class="info">
+                                <div class="title">相關人員</div>
+                                <div class="icon i01"></div>
+                                <div class="member">行政：程怡禎、吳芊儀<br>系統：石嘉揚、廖尉淙</div>
+                                @*<div class="cleanBoth"></div>*@
+                            </div>
+                            <div class="info">
+                                <div class="title">聯絡電話</div>
+                                <div class="icon i02"></div>
+                                <div class="member">電話：(05)534-2601<br>分機：5375</div>
+                                <div class="cleanBoth"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="info">
+                                <div class="title">電子信箱</div>
+                                <div class="icon i03"></div>
+                                <div class="member">信箱： <a href="mailto:heipuser@yuntech.edu.tw"><font color="blue">heipuser@yuntech.edu.tw</font></a></div>
+                                <div class="cleanBoth"></div>
+                            </div>
+                            <div class="info">
+                                <div class="title">備註</div>
+                                <div class="icon i04"></div>
+                                <div class="member">如對本計畫內容及服務項目有任何指教請洽教育部高教司蘇子倫小姐（電話：02-7736-5882）</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="page-header">相關連結</h3>
+                        <ul class="text-info footertext">
+                            <li><a href="http://depart.moe.edu.tw/ED2200/" target="_blank" class="linkItem1" title="教育部高教司"><span></span>教育部高教司</a></li>
+                            <li><a href="http://depart.moe.edu.tw/ED4500/" target="_blank" class="linkItem1" title="教育部統計處"><span></span>教育部統計處</a></li>
+                            <li><a href="http://depart.moe.edu.tw/ED4500/cp.aspx?n=77627C0EE4283293&s=85E1E406503C665B" target="_blank" class="linkItem1" title="教育部統計處-學科分類"><span></span>教育部統計處-學科分類</a></li>
+                            <li><a href="http://depart.moe.edu.tw/ED2300/" target="_blank" class="linkItem1" title="教育部技職司"><span></span>教育部技職司</a></li>
+                            <li><a href="http://tve.takming.edu.tw/" target="_blank" class="linkItem1" title="技專校院一覽表"><span></span>技專校院一覽表</a></li>
+                            <li><a href="http://www.edu.tw/" target="_blank" class="linkItem1" title="教育部"><span></span>教育部</a></li>
+                            <li><a href="https://udb.moe.edu.tw/" target="_blank" class="linkItem11" title="大專校院校務資訊公開平台"><span></span>大專校院校務資訊公開平台</a></li>
+                            <li><a href="http://data.gov.tw/" target="_blank" class="linkItem1" title="政府資料開放平臺"><span></span>政府資料開放平臺</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <br />
+                <footer class="background-midnight">
+                    <div class="row">
+                        <div class="col-md-4 col-md-offset-4">
+                            <p>國立雲林科技大學&nbsp;教育部&nbsp;106學年度大學校院一覽表&nbsp;資訊網&nbsp;2017&nbsp;版權所有<br>本系統請使用瀏覽器IE10.0以上版本&nbsp;建議解析度&nbsp;1024&nbsp;*&nbsp;768</p>
+                        </div>
+                    </div>
+                </footer>
+            </nav>
+        </div>
+        @RenderSection("scripts", required: false)
+    </body>
+</html>

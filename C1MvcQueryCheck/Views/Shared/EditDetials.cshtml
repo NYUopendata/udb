@@ -1,0 +1,43 @@
+﻿@using C1MvcQueryCheck.Models.Interface;
+@model IFormInfo
+@{
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "EditDetials";
+}
+@using (Html.BeginForm())
+{
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title" id="myModalLabel">修改</h4>
+    </div>
+    <div class="modal-body col-lg-12">
+        <div class="row">
+            <ul class="nav nav-tabs">
+                <li class="active"><a data-toggle="tab" href="#home">@Model.FormName</a></li>
+                <li><a data-toggle="tab" href="#menu1">清單項目</a></li>
+            </ul>
+            <div class="tab-content">
+                <div id="home" class="tab-pane fade in active">
+                    <div class="panel-body">
+                        @Html.AntiForgeryToken()
+                        @Html.Partial(Model.EditForm, Model)
+                    </div>
+
+                </div>
+                <div id="menu1" class="tab-pane fade">
+                    <div class="panel-body">
+                        <div  id="replacetarget">
+                            @{ Html.RenderAction("Index", "ComboBoxList", new { DATA_TYPE = "ACCOUNTING_ITEM" }); }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="modal-footer">
+        <button class="btn" type="button" data-dismiss="modal">Cancel</button>
+        <input class="btn btn-primary" type="submit" value="Save" />
+    </div>
+}

@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{FF5CC8F8-153F-4697-9B88-6ECBF5465F89}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>IP_Web.Domain.Research</RootNamespace>
+    <AssemblyName>IP_Web.Domain.Research</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Class1.cs" />
+    <Compile Include="OpenData\Interface\ISirdFullTeacherAndForeignExpertAcadExchange.cs" />
+    <Compile Include="OpenData\Interface\ISirdUniversityRegularTeacherActivities.cs" />
+    <Compile Include="OpenData\Interface\ISirdRegularTeacherActivities.cs" />
+    <Compile Include="OpenData\Interface\ISirdInternationalAndCorssStraitSeminar.cs" />
+    <Compile Include="OpenData\Interface\ISirdIndustryCooperativeResearchProjectCase.cs" />
+    <Compile Include="OpenData\Interface\ISirdRegularTeacherSurveyProjectFunds.cs" />
+    <Compile Include="OpenData\Interface\ISirdIndustryCooperativeResearchProjectRatio.cs" />
+    <Compile Include="OpenData\Interface\ISirdPatentAndAuthorizedCountRatio.cs" />
+    <Compile Include="OpenData\Interface\ISirdIntellectualPropertyUse.cs" />
+    <Compile Include="OpenData\Interface\ISirdIndustryCooperativeResearchProject.cs" />
+    <Compile Include="OpenData\SirdFullTeacherAndForeignExpertAcadExchange.cs" />
+    <Compile Include="OpenData\SirdUniversityRegularTeacherActivities.cs" />
+    <Compile Include="OpenData\SirdRegularTeacherActivities.cs" />
+    <Compile Include="OpenData\SirdInternationalAndCorssStraitSeminar.cs" />
+    <Compile Include="OpenData\SirdIndustryCooperativeResearchProjectCase.cs" />
+    <Compile Include="OpenData\SirdRegularTeacherSurveyProjectFunds.cs" />
+    <Compile Include="OpenData\SirdIndustryCooperativeResearchProjectRatio.cs" />
+    <Compile Include="OpenData\SirdPatentAndAuthorizedCountRatio.cs" />
+    <Compile Include="OpenData\SirdIntellectualPropertyUse.cs" />
+    <Compile Include="OpenData\SirdIndustryCooperativeResearchProject.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">
+      <Project>{98c4bac8-a4cf-4cfb-8641-cc021fb997b4}</Project>
+      <Name>IP_Web.DataAccess.Heip</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
+      <Project>{a32342b1-dff9-4467-a2ef-f9801ea84f86}</Project>
+      <Name>IP_Web.DataAccess.Repository</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="EntityFramework">
+      <Version>6.2.0</Version>
+    </PackageReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

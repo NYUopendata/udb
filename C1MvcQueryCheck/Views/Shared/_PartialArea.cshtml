@@ -1,0 +1,12 @@
+﻿@using IP_Web.Domain.Common.ViewModel
+@model IEnumerable<ComboBoxViewModel>
+
+@foreach (var item in Model.OrderBy(x => x.SORTING_CODE))
+{
+    @Html.ActionLink(item.DATA_NAME, "Index", "Filter", new { ViewName = "Area", Model = "City", Parameter = item.DATA_ID }, new { @class = "areaItem", title = item.DATA_NAME })
+}
+@*<a class="areaItem" href="/Query/Area/N" title="北">北</a>
+    <a class="areaItem" href="/Query/Area/M" title="中">中</a>
+    <a class="areaItem" href="/Query/Area/S" title="南">南</a>
+    <a class="areaItem" href="/Query/Area/E" title="東">東</a>
+    <a class="areaItem" href="/Query/Area/O" title="離島">離島</a>*@

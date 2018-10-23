@@ -1,0 +1,33 @@
+﻿@using IP_Web.Domain.Common.ViewModel
+@model IEnumerable<DepartmentCodeViewModel>
+@{
+    int j = 1;
+    for (int i = 0; i <= Model.Where(a => a.CLASS_ID != "9999").Select(d => new { d.AREA_ID, d.AREA_NAME }).Distinct().Count() / 3; i++)
+    {
+        <div class="box cleanBoth row">
+            @foreach (var item in Model.Where(a => a.CLASS_ID != "9999").Select(d => new { d.AREA_ID, d.AREA_NAME }).Distinct().Skip(i * 3).Take(3))
+            {
+            <div class="@string.Format("col-xs-4 cata0{0}",j)">
+                <h4><span></span>@item.AREA_NAME</h4>
+                <div class="itemBox">
+                    @foreach (var subitem in Model.Where(x => x.AREA_NAME == item.AREA_NAME).Select(x => new { x.DISCIPLINE_ID, x.DISCIPLINE_NAME }).Distinct())
+                    {
+                        if (ViewData.Count > 0)
+                        {
+                            if (ViewData["Generate"].ToString() == "Root")
+                            {
+                                <a href="#" onclick="@string.Format("SetRoot({0});return false;", subitem.DISCIPLINE_ID) " title="@subitem.DISCIPLINE_NAME.Replace("學門", "")">@subitem.DISCIPLINE_NAME.Replace("學門", "")</a>
+                            }
+                        }
+                        else
+                        {
+                            @Html.ActionLink(subitem.DISCIPLINE_NAME.Replace("學門", ""), "Index", "Filter", new { ViewName = "Discipline", Model = "DepartmentCode", Parameter = int.Parse(subitem.DISCIPLINE_ID) }, new { title = subitem.DISCIPLINE_NAME.Replace("學門", "") })
+                        }
+                    }
+                </div>
+            </div>
+                j++;
+            }
+        </div>
+    }
+}

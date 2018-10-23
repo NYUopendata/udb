@@ -1,0 +1,10 @@
+﻿@model IP_Web.Models.BrowseViewModels
+@using IP_Web.Models
+@using System.Web.Mvc
+
+<th>
+    學期：
+</th>
+<td>
+  @MvcHtmlString.Create(Html.CheckBoxList("CheckSEMESTER", (System.Collections.Generic.List<SelectListItem>)ViewData["SEMESTER"], "1"))
+</td>

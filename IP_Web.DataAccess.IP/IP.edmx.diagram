@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="19029acb02184ac8ae814b1cd1921b0f" Name="Diagram1">
+        <EntityTypeShape EntityType="IPModel.ORAGAN_RELATION" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SBR_IMPORT_ERROR" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SBR_IMPORT_ERROR_LOG" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SBR_REPORT_GROUP" Width="1.5" PointX="4.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SBR_REPORT_GROUP_LOG" Width="1.5" PointX="6.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SBR_REPORT_IMPORT" Width="1.5" PointX="6.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SBR_REPORT_IMPORT_LOG" Width="1.5" PointX="8.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SSYS_COMBOBOX_LIST" Width="1.5" PointX="8.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SSYS_COMBOBOX_LIST_LOG" Width="1.5" PointX="4.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SSYS_COMBOBOX_LIST_TYPE" Width="1.5" PointX="10.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SSYS_COMBOBOX_LIST_TYPE_LOG" Width="1.5" PointX="0.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_COL_TEA" Width="1.5" PointX="10.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_COL_TEA_LOG" Width="1.5" PointX="6.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_COLLEGE" Width="1.5" PointX="10.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_COLLEGE_GROUP" Width="1.5" PointX="12.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_COLLEGE_GROUP_LOG" Width="1.5" PointX="12.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_COLLEGE_LOG" Width="1.5" PointX="12.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_COLLEGE_WRONG" Width="1.5" PointX="8.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_DEP_DEP" Width="1.5" PointX="10.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_DEP_DEP_LOG" Width="1.5" PointX="12.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_DEP_DET" Width="1.5" PointX="14.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_DEP_DET_LOG" Width="1.5" PointX="2.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_DEP_DET_WRONG" Width="1.5" PointX="14.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_DEP_TEA" Width="1.5" PointX="14.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_DEP_TEA_LOG" Width="1.5" PointX="4.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_DEPARTMENT" Width="1.5" PointX="16.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_DEPARTMENT_LOG" Width="1.5" PointX="16.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_DEPARTMENT_WRONG" Width="1.5" PointX="6.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_DOWLOAD_DET" Width="1.5" PointX="16.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_DOWNLOAD" Width="1.5" PointX="14.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_ERROR_LIST" Width="1.5" PointX="16.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_FUNCTION" Width="1.5" PointX="8.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_FUNCTION_LOG" Width="1.5" PointX="10.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_IMPORT_ERROR" Width="1.5" PointX="18.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_LEVENSHTEIN" Width="1.5" PointX="18.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_LEVENSHTEIN_DET" Width="1.5" PointX="18.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_NOTICE" Width="1.5" PointX="18.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_NOTICE_LOG" Width="1.5" PointX="18.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_PERIOD" Width="1.5" PointX="20.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_PERIOD_LOG" Width="1.5" PointX="0.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_TEACHER" Width="1.5" PointX="2.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_TEACHER_LOG" Width="1.5" PointX="20.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_TEACHER_WRONG" Width="1.5" PointX="20.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_UNI_TEA" Width="1.5" PointX="12.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_UNI_TEA_LOG" Width="1.5" PointX="14.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_UNI_UNIT" Width="1.5" PointX="20.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_UNIT" Width="1.5" PointX="22.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_UNIT_LOG" Width="1.5" PointX="4.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_UNIVERSITY" Width="1.5" PointX="22.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_UNIVERSITY_AREA" Width="1.5" PointX="6.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_UNIVERSITY_AREA_LOG" Width="1.5" PointX="22.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_UNIVERSITY_DETAIL" Width="1.5" PointX="22.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_UNIVERSITY_DETAIL_LOG" Width="1.5" PointX="22.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_UNIVERSITY_LOG" Width="1.5" PointX="8.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_USER" Width="1.5" PointX="16.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_USER_GROUP" Width="1.5" PointX="24.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_USER_GROUP_FUNCTION" Width="1.5" PointX="24.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_USER_GROUP_FUNCTION_LOG" Width="1.5" PointX="24.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_USER_GROUP_LOG" Width="1.5" PointX="10.75" PointY="24.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_USER_GROUP_MATCH" Width="1.5" PointX="24.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_USER_GROUP_MATCH_LOG" Width="1.5" PointX="24.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_USER_LOG" Width="1.5" PointX="18.75" PointY="24.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_DEP_CODE" Width="1.5" PointX="24.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_DEP_CODE_DET" Width="1.5" PointX="12.75" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_DEP_TEACHER_WRONG" Width="1.5" PointX="24.75" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_LINK_ERROR_LIST" Width="1.5" PointX="26.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_PAPER_ERROR_LIST" Width="1.5" PointX="26.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_QUERY_EDU_SYSTEM" Width="1.5" PointX="26.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_RPT_LINK_QUERY" Width="1.5" PointX="26.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_RPT_MST" Width="1.5" PointX="26.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_RPT_MST_LOG" Width="1.5" PointX="26.75" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_RPT_TEACHER_QUERY" Width="1.5" PointX="26.75" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_RPT_TEACHER_QUERY_TEMP" Width="1.5" PointX="0.75" PointY="27.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_RPT_UNIVERSITY" Width="1.5" PointX="20.75" PointY="27.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_SEQ" Width="1.5" PointX="28.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.SYS_SYSTEM_DET_LOG" Width="1.5" PointX="28.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IPModel.QCT_EXPERTISE_ERROR" Width="1.5" PointX="29.375" PointY="9.75" />
+        <EntityTypeShape EntityType="IPModel.QCT_EXPERTISE_ERROR_LOG" Width="1.5" PointX="9.375" PointY="29.75" />
+        <EntityTypeShape EntityType="IPModel.SBRM_STEP" Width="1.5" PointX="29.375" PointY="18.75" />
+        <EntityTypeShape EntityType="IPModel.SBRM_STEP_LOG" Width="1.5" PointX="29.375" PointY="23.75" />
+        <EntityTypeShape EntityType="IPModel.SBRM_STEP_USER" Width="1.5" PointX="11.375" PointY="29.75" />
+        <EntityTypeShape EntityType="IPModel.SBRM_STEP_USER_LOG" Width="1.5" PointX="29.375" PointY="13.75" />
+        <EntityTypeShape EntityType="IPModel.SQCM_UNIVERSITY" Width="1.5" PointX="29.375" PointY="28.75" />
+        <EntityTypeShape EntityType="IPModel.SQCM_UNIVERSITY_LOG" Width="1.5" PointX="17.375" PointY="30.75" />
+        <EntityTypeShape EntityType="IPModel.SWIP_ENTITY" Width="1.5" PointX="31.375" PointY="0.75" />
+        <EntityTypeShape EntityType="IPModel.QC_TEACHER_EXPERTISE" Width="1.5" PointX="5.375" PointY="28.75" />
+        <EntityTypeShape EntityType="IPModel.QC_TEACHER_EXPERTISE_LOG" Width="1.5" PointX="13.375" PointY="29.75" />
+        <EntityTypeShape EntityType="IPModel.SBRD_UNIVERSITY_MTL" Width="1.5" PointX="31.375" PointY="5.75" />
+        <EntityTypeShape EntityType="IPModel.SBRD_UNIVERSITY_MTL_LOG" Width="1.5" PointX="31.375" PointY="10.75" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_POSTAL_CODE" Width="1.5" PointX="31.375" PointY="16.75" />
+        <EntityTypeShape EntityType="IPModel.STAT_ISCED" Width="1.5" PointX="31.375" PointY="20.75" />
+        <EntityTypeShape EntityType="IPModel.TEST" Width="1.5" PointX="31.375" PointY="26.75" />
+        <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_RESULT" Width="1.5" PointX="31.375" PointY="29.75" />
+        <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_RESULT_LOG" Width="1.5" PointX="19.375" PointY="32.75" />
+        <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_FORM" Width="1.5" PointX="21.375" PointY="32.75" />
+        <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_FORM_LOG" Width="1.5" PointX="23.375" PointY="32.75" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_FILE" Width="1.5" PointX="3.375" PointY="33.75" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_FILE_LOG" Width="1.5" PointX="33.375" PointY="5.75" />
+        <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_SIGNATURE" Width="1.5" PointX="25.375" PointY="32.75" />
+        <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG" Width="1.5" PointX="33.375" PointY="0.75" />
+        <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_FORM_CURRENT_STATUS" Width="1.5" PointX="5.375" PointY="33.75" />
+        <EntityTypeShape EntityType="IPModel.SBR_REPORT_DISPLAY_CONTACT" Width="1.5" PointX="33.375" PointY="10.75" />
+        <EntityTypeShape EntityType="IPModel.SBR_REPORT_DISPLAY_CONTACT_LOG" Width="1.5" PointX="33.375" PointY="14.75" />
+        <EntityTypeShape EntityType="IPModel.SBR_REPORT_DISPLAY_LOG" Width="1.5" PointX="33.75" PointY="19.75" />
+        <EntityTypeShape EntityType="IPModel.SBR_REPORT_OPERATOR" Width="1.5" PointX="33.375" PointY="24.75" />
+        <EntityTypeShape EntityType="IPModel.SBR_REPORT_OPERATOR_LOG" Width="1.5" PointX="33.375" PointY="28.75" />
+        <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_FORM" Width="1.5" PointX="31.375" PointY="33.75" />
+        <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_FORM_LOG" Width="1.5" PointX="33.375" PointY="33.75" />
+        <EntityTypeShape EntityType="IPModel.SBR_REPORT_DISPLAY" Width="1.5" PointX="0.75" PointY="5.75" />
+        <EntityTypeShape EntityType="IPModel.SYS_SYSTEM_DET" Width="1.5" PointX="0.75" PointY="34.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

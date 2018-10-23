@@ -1,0 +1,93 @@
+﻿@model IP_Web.Models.BrowseViewModels
+@using IP_Web.HtmlHelp
+@using IP_Web.Models
+@using IP_Web.Controllers
+
+<table class="data">
+    <thead>
+        <tr><th colspan="@Model.Form.HeaderColumnspan()" style="text-align:left">@Model.TableChgName</th></tr>
+        @switch (Model.Form.Formtype)
+                {
+                    case FormType.Sum:
+                    <tr>
+                        <th rowspan="2" style="vertical-align:middle;">學年度</th>
+                        <th rowspan="2" style="vertical-align:middle;">學期</th>
+                        <th colspan="3" style="vertical-align:middle;">學校</th>
+                        <th colspan="5" style="vertical-align:middle;">本學期兼任教師聘任情形</th>                        
+                    </tr>                    
+                    <tr>
+                        <th>類別</th>
+                        <th>體系</th>
+                        <th>名稱</th>
+                        <th style="vertical-align:middle;">是否具本職</th>
+                        <th style="vertical-align:middle;">再聘(D)</th>
+                        <th style="vertical-align:middle;">新聘(E)</th>
+                        <th style="vertical-align:middle;">小計(D+E)</th>                        
+                        <th style="vertical-align:middle;">不予再聘(G=A-D)</th>                        
+                    </tr>
+                        break;
+                    case FormType.Detail:
+                        <tr>
+                        <th rowspan="2" style="vertical-align:middle;">學年度</th>
+                        <th rowspan="2" style="vertical-align:middle;">學期</th>
+                        <th colspan="3" style="vertical-align:middle;">學校</th>
+                            <th rowspan="2" style="vertical-align:middle;">兼任教師類別</th>
+                            <th rowspan="2" style="vertical-align:middle;">上一學期(105-2)兼任教師聘任情形</th>
+                        <th colspan="4" style="vertical-align:middle;">本學期(106-1)兼任教師聘任情形</th>                        
+                    </tr>                    
+                    <tr>
+                        <th>類別</th>
+                        <th>體系</th>
+                        <th>名稱</th>                        
+                        <th style="vertical-align:middle;">再聘(D)</th>
+                        <th style="vertical-align:middle;">新聘(E)</th>
+                        <th style="vertical-align:middle;">小計(D+E)</th>                        
+                        <th style="vertical-align:middle;">不予再聘(G=A-D)</th>                        
+                    </tr>
+                        break;
+                }
+    </thead>
+    <tbody>
+        @{ int j = 0;
+                 foreach (var item in Model.PagerResult)
+                 {
+                     switch (Model.Form.Formtype)
+                     {
+                         case FormType.Sum:
+                            <tr>
+                                <td align="right" style="width:auto;text-align:center;vertical-align:middle;">@item.YEAR</td>
+                                <td align="right" style="width:auto;text-align:center;vertical-align:middle;">@item.SEMESTER</td>
+                                <td style="width:auto;text-align:left;vertical-align:middle;">@item.D_1_COUNT</td>
+                                <td style="width:auto;text-align:left;vertical-align:middle;">@item.D_2_COUNT</td>
+                                <td style="width:auto;text-align:left;vertical-align:middle;">@item.D_3_COUNT</td>                                
+                                <td style="width:auto; text-align:left; vertical-align:middle;">@item.D_4_COUNT</td>                                
+                                <td align="right" style="width:auto;text-align:right;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_5_COUNT)</td>
+                                <td align="right" style="width:auto;text-align:right;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_6_COUNT)</td>
+                                <td align="right" style="width:auto;text-align:right;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_7_COUNT)</td>
+                                <td align="right" style="width:auto;text-align:right;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_8_COUNT)</td>
+                            </tr>
+                             break;
+                         case FormType.Detail:
+                            <tr>
+                                <td align="right" style="width:auto;text-align:center;vertical-align:middle;">@item.YEAR</td>
+                                <td align="right" style="width:auto;text-align:center;vertical-align:middle;">@item.SEMESTER</td>
+                                <td style="width:auto;text-align:left;vertical-align:middle;">@item.D_1_COUNT</td>
+                                <td style="width:auto;text-align:left;vertical-align:middle;">@item.D_2_COUNT</td>
+                                <td style="width:auto;text-align:left;vertical-align:middle;">@item.D_3_COUNT</td>                                
+                                <td style="width:auto; text-align:left; vertical-align:middle;">@item.D_4_COUNT</td>                                
+                                <td align="right" style="width:auto;text-align:right;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_9_COUNT)</td>
+                                <td align="right" style="width:auto;text-align:right;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_5_COUNT)</td>
+                                <td align="right" style="width:auto;text-align:right;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_6_COUNT)</td>
+                                <td align="right" style="width:auto;text-align:right;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_7_COUNT)</td>
+                                <td align="right" style="width:auto;text-align:right;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_8_COUNT)</td>
+                            </tr>
+                             break;
+                     }
+
+                     j++;
+                 }
+                 if (j == 0)
+                 {
+                    <tr><td colspan="@Model.Form.HeaderColumnspan()" style="text-align: center"><p style="font-size:15px;"><b>無統計資料</b></p></td></tr>}  }
+    </tbody>
+</table>

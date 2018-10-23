@@ -1,0 +1,64 @@
+﻿@using C1MvcQueryCheck.Models.FormModel
+@using IP_Web.Service.System.ViewModel
+@model  FormModel<SysUserGroupViewModel>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section MainContent
+{
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <h3 class="panel-title">刪除</h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <div class="form-horizontal">
+                @Html.HiddenFor(model => model.Entity.USER_GROUP_KEY)
+                @Html.HiddenFor(model => model.Entity.USER_GROUP_ID)
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Entity.USER_GROUP_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Entity.USER_GROUP_ID, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Entity.USER_GROUP_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Entity.USER_GROUP_NAME, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Entity.USER_GROUP_DESC, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Entity.USER_GROUP_DESC, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                    </div>
+                </div>
+                @*<div class="form-group">
+                        <button class="btn" type="button" data-dismiss="modal">Cancel</button>
+                        <button class="btn btn-danger">Delete</button>
+                    </div>*@
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <button class="btn btn-danger">Delete</button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="panel-footer">
+        <div>
+            @Html.ActionLink("回上頁", "Index")
+        </div>
+    </div>
+</div>
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+
+
+

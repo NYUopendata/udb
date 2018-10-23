@@ -1,0 +1,20 @@
+﻿@model IP_Web.Models.BrowseViewModels
+
+@using IP_Web.Models
+@using System.Web.Mvc
+<table class="hor-minimalist-b">
+    <thead>
+        <tr>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="text-align: right; width: 90px;">
+                地區(中文)：
+            </td>            
+            <td>
+                @MvcHtmlString.Create(Html.CheckBoxList("CheckHKNation", (System.Collections.Generic.List<SelectListItem>)ViewData["HKNation"], "0"))
+            </td>
+        </tr>        
+    </tbody>
+</table>

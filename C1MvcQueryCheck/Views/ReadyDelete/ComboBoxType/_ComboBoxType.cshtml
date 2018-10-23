@@ -1,0 +1,61 @@
+﻿@model IEnumerable<C1MvcQueryCheck.Models.SSYS_COMBOBOX_LIST_TYPE>
+@using C1MvcQueryCheck.Helpers;
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.DATA_TYPE)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DATA_TYPE_NAME)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DATA_TYPE_DISPLAN)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DATA_LENGTH)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.RESERVE)
+        </th>
+        <th>
+            <div class="pull-right">
+                @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "Add new ComboBox", "Create", "ComboBoxType", routeValues: null, htmlAttributes: new { @class = "btn btn-primary" })
+            </div>
+        </th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.DATA_TYPE)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DATA_TYPE_NAME)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DATA_TYPE_DISPLAN)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DATA_LENGTH)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RESERVE)
+            </td>
+            @*<td>
+                    @Html.DisplayFor(modelItem => item.Castle.Count)
+                </td>*@
+            <td>
+                <div class="pull-right">
+                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", "ComboBoxType", routeValues: new { DATA_TYPE = item.DATA_TYPE }, htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
+                    &nbsp;
+                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-search'></span>", "Details", "Details", "ComboBoxType", routeValues: new { DATA_TYPE = item.DATA_TYPE }, htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
+                    &nbsp;
+                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete", "ComboBoxType", routeValues: new { DATA_TYPE = item.DATA_TYPE }, htmlAttributes: new { data_modal = "", @class = "btn btn-danger" })
+
+                </div>
+            </td>
+        </tr>
+    }
+
+</table>

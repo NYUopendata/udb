@@ -1,0 +1,135 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{8E03D1C5-09CD-4754-BA24-C2640ADD1ACE}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>IP_Web.Service.Finance</RootNamespace>
+    <AssemblyName>IP_Web.Service.Finance</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Class1.cs" />
+    <Compile Include="OpenData\AccountingPrivateBalanceOfPaymentsService.cs" />
+    <Compile Include="OpenData\AccountingPrivateFinancialStatusFollowUpService.cs" />
+    <Compile Include="OpenData\AccountingPrivateFinancialStatusService.cs" />
+    <Compile Include="OpenData\AccountingPublicFinancialStatusFollowUpService.cs" />
+    <Compile Include="OpenData\AccountingPublicFinancialStatusService.cs" />
+    <Compile Include="OpenData\AccountingPrivateCapitalExpendituresService.cs" />
+    <Compile Include="OpenData\AccountingPrivateCurrentExpenditureService.cs" />
+    <Compile Include="OpenData\AccountingPrivateIncomeService.cs" />
+    <Compile Include="OpenData\AccountingPrivateFinanceRatioService.cs" />
+    <Compile Include="OpenData\AccountingPublicFinanceRatioService.cs" />
+    <Compile Include="OpenData\AccountingFinanceUrlService.cs" />
+    <Compile Include="OpenData\AccountingBalanceSheetService.cs" />
+    <Compile Include="OpenData\AccountingCashFlowsStatementService.cs" />
+    <Compile Include="OpenData\AccountingTuitionsFeesIncomeService.cs" />
+    <Compile Include="OpenData\Interface\IAccountingPrivateBalanceOfPaymentsService.cs" />
+    <Compile Include="OpenData\Interface\IAccountingPrivateFinancialStatusFollowUpService.cs" />
+    <Compile Include="OpenData\Interface\IAccountingPrivateFinancialStatusService.cs" />
+    <Compile Include="OpenData\Interface\IAccountingPublicFinancialStatusFollowUpService.cs" />
+    <Compile Include="OpenData\Interface\IAccountingPublicFinancialStatusService.cs" />
+    <Compile Include="OpenData\Interface\IAccountingPrivateCapitalExpendituresService.cs" />
+    <Compile Include="OpenData\Interface\IAccountingPrivateCurrentExpenditureService.cs" />
+    <Compile Include="OpenData\Interface\IAccountingPrivateIncomeService.cs" />
+    <Compile Include="OpenData\Interface\IAccountingPrivateFinanceRatioService.cs" />
+    <Compile Include="OpenData\Interface\IAccountingPublicFinanceRatioService.cs" />
+    <Compile Include="OpenData\Interface\IAccountingFinanceUrlService.cs" />
+    <Compile Include="OpenData\Interface\IAccountingBalanceSheetService.cs" />
+    <Compile Include="OpenData\Interface\IAccountingCashFlowsStatementService.cs" />
+    <Compile Include="OpenData\Interface\IAccountingTuitionsFeesIncomeService.cs" />
+    <Compile Include="OpenData\ViewModel\AccountingPrivateBalanceOfPaymentsViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\AccountingPrivateFinancialStatusFollowUpViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\AccountingPrivateFinancialStatusViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\AccountingPublicFinancialStatusFollowUpViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\AccountingPublicFinancialStatusViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\AccountingPrivateCapitalExpendituresViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\AccountingPrivateCurrentExpenditureViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\AccountingPrivateIncomeViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\AccountingPrivateFinanceRatioViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\AccountingPublicFinanceRatioViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\AccountingFinanceUrlViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\AccountingBalanceSheetViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\AccountingCashFlowsStatementViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\AccountingTuitionsFeesIncomeViewModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">
+      <Project>{98c4bac8-a4cf-4cfb-8641-cc021fb997b4}</Project>
+      <Name>IP_Web.DataAccess.Heip</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
+      <Project>{a32342b1-dff9-4467-a2ef-f9801ea84f86}</Project>
+      <Name>IP_Web.DataAccess.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain.Finance\IP_Web.Domain.Finance.csproj">
+      <Project>{a8fed459-840f-4edb-9504-117a2eb6dfd9}</Project>
+      <Name>IP_Web.Domain.Finance</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Extension\IP_Web.Extension.csproj">
+      <Project>{2e87062f-f039-4fd2-bd84-257eb8bfbcb8}</Project>
+      <Name>IP_Web.Extension</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.ReportBase\IP_Web.ReportBase.csproj">
+      <Project>{D5257DAE-6D14-465D-9DA3-0433E0530EC5}</Project>
+      <Name>IP_Web.ReportBase</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Service.Base\IP_Web.Service.Base.csproj">
+      <Project>{bca79990-3e39-447d-823e-1a3ebd04ed45}</Project>
+      <Name>IP_Web.Service.Base</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="EntityFramework">
+      <Version>6.2.0</Version>
+    </PackageReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

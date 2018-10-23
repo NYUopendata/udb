@@ -1,0 +1,25 @@
+﻿@model C1MvcQueryCheck.Models.FormModel
+@using C1MvcQueryCheck.Helpers;
+
+@using (Ajax.BeginForm("StaticPager", new AjaxOptions { HttpMethod = "Post", UpdateTargetId = "grid", InsertionMode = InsertionMode.Replace }))
+{
+
+    <div id="grid">
+        <div class="product-search">
+
+            <form action="@Url.Action("products", "home")" method="get">
+                Search <input id="search" name="search" type="text" value="@ViewBag.Search" />
+                <input type="submit" value="Search" />
+            </form>
+
+        </div>
+        <table>
+            <tbody>
+                <tr><td>@*<p style=" font:12px;">學校名稱排序以【教育部統計處】學校代碼排列</p>*@</td></tr>
+                <tr><td><p style="float:right">@Html.DropDownList("pageSize", C1MvcQueryCheck.Controllers.ComboBoxTypeController.PageSizeSelectList(), new { onchange = "AjaxPageSize()" }) 筆</p></td></tr>
+                <tr><td><p style="float:right">@Html.PagerHelper(ViewData["customPager"] as IPPager, "StaticPager", new RouteValueDictionary(new { pageSize = ViewData["pageSize"], tableEngName = "" }))</p></td></tr>
+            </tbody>
+        </table>
+        @Html.Partial("_ComboBoxType", Model.DataList)
+    </div>
+}

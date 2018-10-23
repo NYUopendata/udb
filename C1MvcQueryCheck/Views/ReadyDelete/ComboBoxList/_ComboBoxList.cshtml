@@ -1,0 +1,163 @@
+﻿@model IEnumerable<C1MvcQueryCheck.Models.SSYS_COMBOBOX_LIST>
+@using C1MvcQueryCheck.Helpers;
+
+
+@*<div class="panel-heading">
+
+        <h3 class="panel-title">Users</h3>
+        <div class="pull-right">
+            <button class="btn btn-default btn-xs btn-filter"><span class="glyphicon glyphicon-filter"></span> Filter</button>
+        </div>
+    </div>*@
+
+@*<table class="table table-hover table-striped" id="example">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.DATA_TYPE)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DATA_ID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DATA_NAME)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SORTING_CODE)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DEFAULT_VALUE)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.RESERVE)
+        </th>
+        <th>
+            @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "Add", "Create", "ComboBoxList", routeValues: new { DATA_TYPE = ViewBag.DATA_TYPE }, htmlAttributes: new { data_modal = "", @class = "btn btn-primary pull-right" })
+        </th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.DATA_TYPE)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DATA_ID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DATA_NAME)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SORTING_CODE)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DEFAULT_VALUE)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RESERVE)
+            </td>
+            <td>
+                <div class="pull-right">
+                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", "ComboBoxList", routeValues: new { COMBOBOX_KEY = item.COMBOBOX_KEY }, htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
+                    &nbsp;
+                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete", "ComboBoxList", routeValues: new { COMBOBOX_KEY = item.COMBOBOX_KEY }, htmlAttributes: new { data_modal = "", @class = "btn btn-danger" })
+
+                </div>
+            </td>
+        </tr>
+    }
+</table>*@
+
+
+        <table class="table table-hover table-striped table-bordered">
+    @*<tr>
+
+            <th data-field="prenom" data-filter-control="input" data-sortable="true">
+                <input type="text" class="form-control" id="DATA_TYPE" onkeyup="myFunction()" autocomplete="off" placeholder="">
+            </th>
+            <th data-field="prenom" data-filter-control="input" data-sortable="true">
+                <input type="text" class="form-control" id="DATA_ID" onkeyup="myFunction()" autocomplete="off" placeholder="">
+            </th>
+            <th data-field="prenom" data-filter-control="input" data-sortable="true">
+                <input type="text" class="form-control" id="DATA_NAME" onkeyup="myFunction()" autocomplete="off" placeholder="">
+            </th>
+            <th data-field="prenom" data-filter-control="input" data-sortable="true">
+                <input type="text" class="form-control" id="SORTING_CODE" onkeyup="myFunction()" autocomplete="off" placeholder="">
+            </th>
+            <th data-field="prenom" data-filter-control="input" data-sortable="true">
+                <input type="text" class="form-control" id="DEFAULT_VALUE" onkeyup="myFunction()" autocomplete="off" placeholder="">
+            </th>
+            <th data-field="prenom" data-filter-control="input" data-sortable="true">
+                <input type="text" class="form-control" id="RESERVE" onkeyup="myFunction()" autocomplete="off" placeholder="">
+            </th>
+
+        </tr>*@
+
+    <tr>
+        <th class="first-col">
+            @Html.DisplayNameFor(model => model.DATA_TYPE)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DATA_ID)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DATA_NAME)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SORTING_CODE)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DEFAULT_VALUE)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.RESERVE)
+        </th>
+
+        <th>
+            @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "Add", "Create", "ComboBoxList", routeValues: new { DATA_TYPE = ViewBag.DATA_TYPE }, htmlAttributes: new { data_modal = "", @class = "btn btn-primary pull-right" })
+        </th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td class="first-col">
+                @Html.DisplayFor(modelItem => item.DATA_TYPE)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DATA_ID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DATA_NAME)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SORTING_CODE)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DEFAULT_VALUE)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RESERVE)
+            </td>
+            <td>
+                <div class="pull-right">
+                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", "ComboBoxList", routeValues: new { COMBOBOX_KEY = item.COMBOBOX_KEY }, htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
+                    &nbsp;
+                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete", "ComboBoxList", routeValues: new { COMBOBOX_KEY = item.COMBOBOX_KEY }, htmlAttributes: new { data_modal = "", @class = "btn btn-danger" })
+
+                </div>
+            </td>
+        </tr>
+    }
+</table>
+
+
+
+
+
+
+
+
+
+
+

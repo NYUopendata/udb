@@ -1,0 +1,272 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutUlist.cshtml";
+}
+@using C1MvcQueryCheck.Helpers
+@using IP_Web.Domain.Common
+@using IP_Web.Domain.Common.ViewModel
+@model DisplayLayoutModel
+@*@model IEnumerable<Notice>*@
+@section MainContent
+{
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-default">
+                <div id="iSearch" class="panel-heading ">
+                    @*<a class="pull-right searchMore" href="/Query/Discipline" tabindex="14" titile="more">進階查詢</a>*@
+                    <h6 class="h4Title"><i class="fa fa-fw fa-gift"></i> 快速搜尋</h6>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <label class="radio-inline lead">
+                                <input class="radio-inline" type="radio" name="optradio">學校名稱
+                            </label>
+                            <label class="radio-inline lead">
+                                <input class="radio-inline" type="radio" name="optradio">學系名稱
+                            </label>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group col-lg-12">
+                                <input autocomplete="off" class="form-control" data-val="true" data-val-required="帳號 欄位是必要項。" id="Email" name="Email" type="text" value="" />
+                            </div>
+                           
+                            @*<div class="col-lg-4">
+                                
+                                <span class="field-validation-valid text-danger" data-valmsg-for="Email" data-valmsg-replace="true"></span>
+                            </div>*@
+                               
+                                
+                        </div>
+                        <div class="col-sm-2">
+                            <a href="#" class="btn btn-default">查詢</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <a href="/Ulist/Query">
+                <div class="panel panel-default">
+                    <div class="panel-heading ">
+                        <h6 class="h4Title"><i class="fa fa-fw fa-compass"></i> 進階查詢</h6>
+                    </div>
+                    <div class="panel-body">
+                        <p>於地區、縣市別、公私立、學校分類、學校名稱、學院名稱、學系名稱或學位設定查詢條件。</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-6">
+            <a href="/Ulist/Query">
+                <div class="panel panel-default">
+                    <div class="panel-heading ">
+                        <h6 class="h4Title"><i class="fa fa-fw fa-compass"></i> 教師查詢</h6>
+                    </div>
+                    <div class="panel-body">
+                        <p>本網站教師資料查詢係以學校每年10月15日資料進行彙整，且不包括軍警校院之教師資訊。</p>
+                    </div>
+                </div>
+            </a>
+
+            @*<div class="col-md-6 " style="height:110px;">
+            <div class="panel panel-default btn btn-default">
+                <div class="panel-heading ">
+                    <h6 class="h4Title"><i class="fa fa-fw fa-compass"></i> 資料查詢</h6>
+                </div>
+                <div class="panel-body">
+                    <a class="" href="/Query/Discipline" tabindex="14" titile="more">進階查詢</a>
+                    <hr />
+                    <p></p>
+                </div>
+            </div>*@
+            @*<a class="" href="/Query/Discipline" tabindex="14" titile="more">進階查詢</a>*@
+            @*<a class="" href="/Query/Discipline" tabindex="14" titile="more">教師查詢</a>
+            <hr />
+            <p></p>*@
+            @*</div>
+            <div class="col-md-6 btn btn-default btn-lg" style="height:110px">
+                <a class="" href="/Query/Discipline" tabindex="14" titile="more">教師查詢</a>
+                <hr />
+                <p></p>
+            </div>*@
+        </div>
+    </div>
+    <div class="row">
+
+        <div class="col-md-8">
+            <div class="panel panel-default">
+                <div id="iCata" class="panel-heading">
+                    <a class="pull-right more" href="/Query/Discipline" tabindex="14" titile="more">More</a>
+                    <h4 class="h4Title"><i class="fa fa-fw fa-gift "></i> 以學門找學校</h4>
+                </div>
+                <div class="panel-body">
+                    @Html.Partial("_PartialDiscipline", Model.ViewList["DepartmentCode"])
+                    @*<div class="box cleanBoth row">
+                        <div class="col-xs-4 cata01">
+                            <h4><span></span>教育領域</h4>
+                            <div class="itemBox" onclick="SetRoot(1)">
+                                <a href="/Query/%23" onclick="SetRoot(14);return false;" title="教育">教育</a>
+                            </div>
+                        </div>
+                        <div class="col-md-4 cata02">
+                            <h4><span></span>人文及藝術領域</h4>
+                            <div class="itemBox" onclick="SetRoot(2)">
+                                <a href="/Query/%23" onclick="SetRoot(21);return false;" title="藝術">藝術</a><a href="/Query/%23" onclick="SetRoot(22);return false;" title="人文">人文</a><a href="/Query/%23" onclick="SetRoot(23);return false;" title="設計">設計</a>
+                            </div>
+                        </div>
+                        <div class="col-md-4 cata03">
+                            <h4><span></span>社會科學、商業及法律領域</h4>
+                            <div class="itemBox" onclick="SetRoot(3)">
+                                <a href="/Query/%23" onclick="SetRoot(31);return false;" title="社會及行為科學">社會及行為科學</a><a href="/Query/%23" onclick="SetRoot(32);return false;" title="傳播">傳播</a><a href="/Query/%23" onclick="SetRoot(34);return false;" title="商業及管理">商業及管理</a><a href="/Query/%23" onclick="SetRoot(38);return false;" title="法律">法律</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box cleanBoth row">
+                        <div class="col-md-4 cata04">
+                            <h4><span></span>科學領域</h4>
+                            <div class="itemBox">
+                                <a href="/Query/%23" onclick="SetRoot(42);return false;" title="生命科學">生命科學</a><a href="/Query/%23" onclick="SetRoot(44);return false;" title="自然科學">自然科學</a><a href="/Query/%23" onclick="SetRoot(46);return false;" title="數學及統計">數學及統計</a><a href="/Query/%23" onclick="SetRoot(48);return false;" title="電算機">電算機</a>
+                            </div>
+                        </div>
+                        <div class="col-md-4 cata05">
+                            <h4><span></span>工程、製造及營造領域</h4>
+                            <div class="itemBox">
+                                <a href="/Query/%23" onclick="SetRoot(52);return false;" title="工程">工程</a><a href="/Query/%23" onclick="SetRoot(58);return false;" title="建築及都市規劃">建築及都市規劃</a>
+                            </div>
+                        </div>
+                        <div class="col-md-4 cata06">
+                            <h4><span></span>農學領域</h4>
+                            <div class="itemBox">
+                                <a href="/Query/%23" onclick="SetRoot(62);return false;" title="農業科學">農業科學</a><a href="/Query/%23" onclick="SetRoot(64);return false;" title="獸醫">獸醫</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box cleanBoth row">
+                        <div class="col-md-4 cata07">
+                            <h4><span></span>醫藥衛生及社福領域</h4>
+                            <div class="itemBox">
+                                <a href="/Query/%23" onclick="SetRoot(72);return false;" title="醫藥衛生">醫藥衛生</a><a href="/Query/%23" onclick="SetRoot(76);return false;" title="社會服務">社會服務</a>
+                            </div>
+                        </div>
+                        <div class="col-md-4 cata08">
+                            <h4><span></span>服務領域</h4>
+                            <div class="itemBox">
+                                <a href="/Query/%23" onclick="SetRoot(81);return false;" title="民生">民生</a><a href="/Query/%23" onclick="SetRoot(84);return false;" title="運輸服務">運輸服務</a><a href="/Query/%23" onclick="SetRoot(85);return false;" title="環境保護">環境保護</a><a href="/Query/%23" onclick="SetRoot(86);return false;" title="軍警國防安全">軍警國防安全</a>
+                            </div>
+                        </div>
+                        <div class="col-md-4 cata09">
+                            <h4><span></span>其他領域</h4>
+                            <div class="itemBox">
+                                <a href="/Query/%23" onclick="SetRoot(99);return false;" title="其他">其他</a>
+                            </div>
+                        </div>
+                    </div>*@
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 ">
+            <div class="panel panel-default">
+                <div id="iArea" class="panel-heading ">
+                    <a href="#" class="pull-right more">More</a>
+                    <h4 class="h4Title"><i class="fa fa-fw fa-compass"></i> 以地區找學校</h4>
+                </div>
+                <div id="iArea" class="panel-body">
+                    <div class="areaBox">
+                        @Html.Partial("_PartialArea", Model.ViewList["Area"])
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="panel panel-default">
+                <div id="iNews" class="panel-heading">
+                    <h4 class="h4Title iNews"><i class="fa fa-fw fa-check"></i> 最新消息</h4>
+                </div>
+                <div class="panel-body">
+                    <div class="news">
+                        <table>
+                            @Html.Partial("_Notice", Model.ViewList["Notice"])
+                            @*@foreach (var item in Model.ViewList["Notice"].OrderByDescending(n => n.TRX_DATE).Take(5))
+                            {
+
+                                <tr>
+                                    <td>
+                                        @Html.ActionLink(item.NOTICE_TITLE, "GetNotice", "Home", new { key = item.NOTICE_KEY }, new { @class = "openDialog", data_toggle = "modal", data_target = "#myModal", data_dialog_id = "emailDialog", data_dialog_title = item.NOTICE_TITLE })
+                                    </td>
+                                    <td>
+                                        @item.TRX_DATE.Substring(0, 10)
+                                    </td>
+                                </tr>
+                            }*@
+                            @*<tr>
+                                <td>
+                                    @Html.ActionLink(@Model.NOTICE_TITLE, "GetNotice", "Home", new { key = @Model.NOTICE_KEY }, new { @class = "openDialog", data_dialog_id = "emailDialog", data_dialog_title = @Model.NOTICE_TITLE })
+                                </td>
+                                <td>
+                                    @Model.TRX_DATE.Substring(0, 10)
+                                </td>
+                            </tr>*@
+
+                            @*<tr>
+                                <td>
+                                    <a class="openDialog" data-toggle="modal" data-target="#myModal" data-dialog-id="emailDialog" data-dialog-title="105學年度一覽表線上查詢系統資料更新">105學年度一覽表線上查詢系統資料更新</a>
+                                </td>
+                                <td>
+                                    2017/01/10
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a class="openDialog" data-dialog-id="emailDialog" data-dialog-title="預計於106年1月10日更新線上查詢系統" href="/Home/GetNotice?key=00000069E1B2">預計於106年1月10日更新線上查詢系統</a>
+                                </td>
+                                <td>
+                                    2016/12/06
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a class="openDialog" data-dialog-id="emailDialog" data-dialog-title="12/3至12/4設備電力保養及維護" href="/Home/GetNotice?key=00000069E1B1">12/3至12/4設備電力保養及維護</a>
+                                </td>
+                                <td>
+                                    2016/12/02
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a class="openDialog" data-dialog-id="emailDialog" data-dialog-title="10/8至10/10設備電力保養及維護" href="/Home/GetNotice?key=00000069E1B0">10/8至10/10設備電力保養及維護</a>
+                                </td>
+                                <td>
+                                    2016/10/07
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a class="openDialog" data-dialog-id="emailDialog" data-dialog-title="資訊中心停機公告" href="/Home/GetNotice?key=00000069E1AF">資訊中心停機公告</a>
+                                </td>
+                                <td>
+                                    2016/07/01
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <a class="openDialog" data-dialog-id="emailDialog" data-dialog-title="資訊中心停機公告" href="/Home/GetNotice?key=00000069E1AF">資訊中心停機公告</a>
+                                </td>
+                                <td>
+                                    2016/07/01
+                                </td>
+                            </tr>*@
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+
+    </div>
+}

@@ -1,0 +1,60 @@
+﻿using IP_Web.Domain.Common.ViewModel;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace IP_Web.Service.ReportBase.ViewModel
+{
+    public class ReportDisplayContactViewModel : BaseViewModel
+    {
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public int RPT_SEQ { get; set; }
+        [Key]
+        public string DISPLAY_CONTACT_KEY { get; set; }
+        [Display(Name = "修改次數")]
+        public int DISPLAY_CONTACT_SERIAL_KEY { get; set; }
+
+        [Display(Name = "表冊對應識別碼")]
+        [DataType(DataType.Text)]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "表冊對應識別碼為必填欄位")]
+        public string REPORT_DISPLAY_KEY { get; set; }
+
+        [Display(Name = "表冊代碼")]
+        [DataType(DataType.Text)]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "表冊代碼為必填欄位")]
+        public string REPORT_ID { get; set; }
+        [Display(Name = "表冊名稱")]
+        [DataType(DataType.Text)]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "表冊名稱為必填欄位")]
+        public string REPORT_NAME { get; set; }
+        [Display(Name = "表冊描述")]
+        [DataType(DataType.Text)]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "表冊描述為必填欄位")]
+        public string REPORT_DESC { get; set; }
+
+        [Display(Name = "聯絡窗口")]
+        [DataType(DataType.Text)]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "聯絡窗口為必填欄位")]
+        public string CONTACT { get; set; }
+
+        [Display(Name = "聯絡電話")]
+        [DataType(DataType.Text)]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "聯絡電話為必填欄位")]
+        public string CONTACT_PHONE { get; set; }
+
+        [Display(Name = "資料來源")]
+        [DataType(DataType.Text)]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "資料來源為必填欄位")]
+        public string REPORT_SOURCE { get; set; }
+
+        [Display(Name = "表冊順序")]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "表冊順序為必填欄位")]
+        [RegularExpression("^\\+?[1-9][0-9]*$", ErrorMessage = "只能輸入非0的正整數 ")]
+        [DataType(DataType.Text)]
+        public int SEQ { get; set; }
+    }
+}

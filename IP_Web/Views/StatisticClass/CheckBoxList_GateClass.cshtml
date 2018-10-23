@@ -1,0 +1,92 @@
+﻿@model IP_Web.Models.BrowseViewModels
+@using IP_Web.Models
+@using System.Web.Mvc
+@using System.Collections.Generic
+
+@*<ul id="tree" class="box36"  style= "list-style-type:none;">
+    <BUTTON style=" margin-left:5px" name="btn" value="AAAA" onclick="TreeMenuSelect();">全選</BUTTON><BUTTON name="btn" value="BBBB" onclick="TreeMenuCancel();">取消</BUTTON>
+                @{  List<SelectListItem> e = (List<SelectListItem>)ViewData["treekind_list"];
+                    foreach (var item in Model.CheckBoxList_ThreeKind_Model)
+                           { 
+                            <li style= "list-style-type:none;" id="Li2">                                
+                                @MvcHtmlString.Create(Html.CustomCheckBox("CheckThreeKind", item, "0"))                              
+                                        <ul>
+                                           @foreach (var subitem in Model.CheckBoxList_dicDiscipline_Model)
+                                           {
+                                               foreach (var treekind_list in e)
+                                               {
+                                                   if (item.Text == treekind_list.Text && treekind_list.Value == subitem.Value)
+                                                   {                           
+                                                    <li style= "vertical-align:middle;text-align:left; white-space:nowrap;">
+                                                        @MvcHtmlString.Create(Html.CustomCheckBox("CheckDic", subitem, "0"))
+                                                        <ul>
+                                                            @foreach (var ClassName_subitem in Model.CheckBoxList_ClassName_Model)
+                                                            {
+                                                                if (subitem.Value == ClassName_subitem.Value.Substring(0, 2))
+                                                                {
+                                                                    <li style= "vertical-align:middle;text-align:left;; white-space:nowrap;">
+                                                                        @MvcHtmlString.Create(Html.CustomCheckBox("CheckClassName", ClassName_subitem, "3"))
+                                                                    </li>
+                                                                }
+                                                            }
+                                                        </ul>
+                                                    </li>
+                                                    <li style= "list-style-type:none;" id="Li1"></li>
+                                                   }
+                                               }
+                                           }
+                                        </ul>                                
+                            </li>                            
+                           } 
+                        }
+                          <li style= "list-style-type:none;" id="Li1"></li>                          
+</ul>*@
+@*新統計代碼*@
+<ul id="tree" class="box36" style="list-style-type:none;">
+    <button style=" margin-left:5px" name="btn" value="AAAA" onclick="TreeMenuSelect();">全選</button>
+    <button name="btn" value="BBBB" onclick="TreeMenuCancel();">取消</button>
+    @{  @*List<SelectListItem> e = (List<SelectListItem>)ViewData["IscedLevel1"];*@
+        foreach (var item in Model.CheckBoxList_IscedLevel1_Model)
+      {
+        <li style="list-style-type:none;" id="Li2">
+            @MvcHtmlString.Create(Html.CustomCheckBox("CheckIscedLevel1", item, "0"))
+            <ul>
+                @foreach (var subitem in Model.CheckBoxList_IscedLevel2_Model)
+                {
+                    if (item.Value == subitem.Value.Substring(0, 2))
+                    {
+                        <li style="vertical-align:middle;text-align:left; white-space:nowrap;">
+                            @MvcHtmlString.Create(Html.CustomCheckBox("CheckIscedLevel2", subitem, "0"))
+                            <ul>
+                                @foreach (var ClassName_subitem in Model.CheckBoxList_IscedLevel3_Model)
+                                {
+                                    if (subitem.Value == ClassName_subitem.Value.Substring(0, 3))
+                                    {
+                                        <li style="vertical-align:middle;text-align:left; white-space:nowrap;">
+                                            @MvcHtmlString.Create(Html.CustomCheckBox("CheckIscedLevel3", ClassName_subitem, "0"))
+                                            <ul>
+                                                @foreach (var SubClassName_subitem in Model.CheckBoxList_IscedLevel4_Model)
+                                                {
+                                                    if (ClassName_subitem.Value == SubClassName_subitem.Value.Substring(0, 4))
+                                                    {
+                                                        <li style="vertical-align:middle;text-align:left; white-space:nowrap;">
+                                                            @MvcHtmlString.Create(Html.CustomCheckBox("CheckIscedLevel4", SubClassName_subitem, "3"))
+                                                        </li>                                                    
+                                                    }
+                                                }
+                                            </ul>
+                                        </li>
+                                        <li style="list-style-type:none;" id="Li1"></li>
+                                    }
+                                }
+                            </ul>
+                        </li>
+                        <li style="list-style-type:none;" id="Li1"></li>
+                    }                    
+                }
+            </ul>
+        </li>
+      }
+    }
+    <li style="list-style-type:none;" id="Li1"></li>
+</ul>

@@ -1,0 +1,100 @@
+﻿@model IP_Web.Models.BrowseViewModels
+   <div id="grid">
+   @{
+       if (Model.PagerResult != null)
+       {
+           switch (Model.TableEngName)
+           {
+               case "Composite01-1":
+                    <table  class="data">
+                        <thead>                
+                            <tr>
+                                <th colspan="5"  style="text-align:center">@Model.TableChgName (以類型分類)</th>
+                            </tr>            
+                            <tr>                
+                                <th style="vertical-align:middle;"><p style="white-space : nowrap">學年度</p></th>
+                                <th style="vertical-align:middle;">類型</th>
+                                <th style="vertical-align:middle;">學士班新生人數</th>
+                                <th style="vertical-align:middle;">學士班總新生數</th>
+                                <th style="vertical-align:middle;">比率</th>                        
+                            </tr>                        
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model.PagerResult)
+                        {
+                            <tr>
+                                <td style="width:auto;text-align:right;vertical-align:middle;" >@item.YEAR</td>
+                                <td style="width:auto;text-align:left;vertical-align:middle;" >@item.D_1_COUNT</td>
+                                <td style="width:auto;text-align:right;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_2_COUNT)</td>
+                                <td style="width:auto;text-align:right;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_3_COUNT)</td>
+                                <td style="width:auto;text-align:right;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_10_COUNT)%</td>
+                            </tr>                    
+                        }                    
+                        </tbody>
+                    </table>
+                        break;
+               case "Composite03-1":
+                    <table  class="data">
+                        <thead>                
+                            <tr>
+                                <th colspan="5"  style="text-align:center">@Model.TableChgName (以類型分類)</th>
+                            </tr>            
+                            <tr>                
+                                <th style="vertical-align:middle;"><p style="white-space : nowrap">學年度</p></th>
+                                @*<th style="vertical-align:middle;"><p style="white-space : nowrap">學期</p></th>*@
+                                <th style="vertical-align:middle;">類型</th>
+                                <th style="vertical-align:middle;">延畢學生人數</th>
+                                <th style="vertical-align:middle;">總延畢生人數</th>
+                                <th style="vertical-align:middle;">比率</th>                        
+                            </tr>                        
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model.PagerResult)
+                        {
+                            <tr>
+                                <td style="width:auto;text-align:right;vertical-align:middle;" >@item.YEAR</td>
+                                @*<td style="width:auto;text-align:right;vertical-align:middle;" >@item.SEMESTER</td>*@
+                                <td style="width:auto;text-align:left;vertical-align:middle;" >@item.D_1_COUNT</td>
+                                <td style="width:auto;text-align:right;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_2_COUNT)</td>
+                                <td style="width:auto;text-align:right;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_3_COUNT)</td>
+                                <td style="width:auto;text-align:right;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_10_COUNT)%</td>
+                            </tr>                    
+                        }                    
+                        </tbody>
+                    </table>
+                        break;
+               case "Composite04-1":
+                    <table  class="data">
+                        <thead>                
+                            <tr>
+                                <th colspan="6"  style="text-align:center">@Model.TableChgName (以類型分類)</th>
+                            </tr>            
+                            <tr>                
+                                <th style="vertical-align:middle;"><p style="white-space : nowrap">學年度</p></th>
+                                @*<th style="vertical-align:middle;"><p style="white-space : nowrap">學期</p></th>*@
+                                <th style="vertical-align:middle;">類型</th>
+                                <th style="vertical-align:middle;">延修學生人數</th>
+                                <th style="vertical-align:middle;">總延修生人數</th>
+                                <th style="vertical-align:middle;">比率</th>                        
+                            </tr>                        
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model.PagerResult)
+                        {
+                            <tr>
+                                <td style="width:auto;text-align:right;vertical-align:middle;" >@item.YEAR</td>
+                                @*<td style="width:auto;text-align:right;vertical-align:middle;" >@item.SEMESTER</td>*@
+                                <td style="width:auto;text-align:left;vertical-align:middle;" >@item.D_1_COUNT</td>
+                                <td style="width:auto;text-align:right;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_2_COUNT)</td>
+                                <td style="width:auto;text-align:right;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_3_COUNT)</td>
+                                <td style="width:auto;text-align:right;vertical-align:middle;" >@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_10_COUNT)%</td>
+                            </tr>                    
+                        }                    
+                        </tbody>
+                    </table>
+                        break;
+           }
+
+       }
+       }
+    </div>

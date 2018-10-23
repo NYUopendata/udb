@@ -1,0 +1,24 @@
+﻿@using IP_Web.Domain.Common.ViewModel
+@model IEnumerable<DepartmentCodeViewModel>
+@{
+    foreach (var item in Model.Select(x => new { x.DISCIPLINE_ID, x.DISCIPLINE_NAME }).Distinct())
+    {
+        <div id="@item.DISCIPLINE_ID" class="panel panel-default ">
+            <div class="@string.Format("panel-heading cnt cataP0{0}", item.DISCIPLINE_ID.Substring(0, 1))">
+                <a class="top pull-right" href="#toplink" title="top">TOP</a>
+                <h4 class="h4Title"><a href="/Query/AjaxQuery/Discipline/14" title="@item.DISCIPLINE_NAME">@item.DISCIPLINE_NAME</a></h4>
+            </div>
+            <div id="pBQbox" class="panel-body ">
+                <ul>
+                    @foreach (var subitem in Model.Where(d => d.DISCIPLINE_ID == item.DISCIPLINE_ID).Select(c => new { c.CLASS_ID, c.CLASS_NAME, c.COMMENT }))
+                    {
+                        <li>
+                            <a class="Disciplineitem" data-toggle="tooltip" title="@subitem.COMMENT" href="@Url.Action("Index", "Filter", new { ViewName = "Discipline", Model = "DepartmentCode", Parameter=subitem.CLASS_ID })">@subitem.CLASS_NAME</a>
+                        </li>
+
+                    }
+                </ul>
+            </div>
+        </div>
+    }
+}

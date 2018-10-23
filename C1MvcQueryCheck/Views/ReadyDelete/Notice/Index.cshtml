@@ -1,0 +1,70 @@
+﻿@using C1MvcQueryCheck.Helpers;
+@model IEnumerable<C1MvcQueryCheck.Models.SYS_B_NOTICE>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Index";
+}
+@section MainContent
+{
+    <h2>公告設定</h2>
+
+    <table class="table">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NOTICE_TITLE)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CONTENT_TITLE)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NOTICE_CONTENT)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.REGARDS)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UNIT)
+            </th>
+            <th>
+                <div class="pull-right">
+                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "Add new User", "Create", "Notice", routeValues: null, htmlAttributes: new { @class = "btn btn-primary" })
+                </div>
+            </th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td style="max-width:100px">
+                    @Html.DisplayFor(modelItem => item.NOTICE_TITLE)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CONTENT_TITLE)
+                </td>
+                <td style="max-width:300px">
+                    @Html.DisplayFor(modelItem => item.NOTICE_CONTENT)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.REGARDS)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.UNIT)
+                </td>
+                @*<td>
+                        @Html.DisplayFor(modelItem => item.Castle.Count)
+                    </td>*@
+                <td>
+                    <div class="pull-right">
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", "Notice", routeValues: new { NOTICE_KEY = item.NOTICE_KEY }, htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
+                        &nbsp;
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-search'></span>", "Details", "Details", "Notice", routeValues: new { NOTICE_KEY = item.NOTICE_KEY }, htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
+                        &nbsp;
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete", "Notice", routeValues: new { NOTICE_KEY = item.NOTICE_KEY }, htmlAttributes: new { data_modal = "", @class = "btn btn-danger" })
+
+                    </div>
+                </td>
+            </tr>
+        }
+
+    </table>
+}

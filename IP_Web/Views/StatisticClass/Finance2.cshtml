@@ -1,0 +1,64 @@
+﻿@model IP_Web.Models.BrowseViewModels
+@using IP_Web.HtmlHelp
+@using IP_Web.Models
+@using IP_Web.Controllers
+    <table  class="data">
+        <thead>          
+            <tr>
+                <th colspan="15"  style="text-align:left">
+                    @Model.TableChgName                     
+                </th>
+            </tr>                        
+            <tr>
+                <th rowspan="2" style="vertical-align:middle;">學年度</th>
+                <th colspan="3" style="vertical-align:middle;">學校</th>
+                <th rowspan="2" style="vertical-align:middle;">預、決算</th>
+                <th colspan="10" style="vertical-align:middle;">收入經費</th>                
+            </tr>
+            <tr>
+                <th style="vertical-align:middle;">類別</th>
+                <th style="vertical-align:middle;">體系</th>
+                <th style="vertical-align:middle;">名稱</th>
+                <th style="vertical-align:middle;">1.學雜費收入</th>
+                <th style="vertical-align:middle;">減：學雜費減免</th>
+                <th style="vertical-align:middle;">2.產學(建教)合作收入</th>
+                <th style="vertical-align:middle;">3.推廣教育收入(包括其他教學活動)</th>
+                <th style="vertical-align:middle;">4.政府補助</th>
+                <th style="vertical-align:middle;">5.國內外團體或私人捐助</th>
+                <th style="vertical-align:middle;">6.財務收入</th>
+                <th style="vertical-align:middle;">7.其他(場地管理、服務、學生宿舍費收入…等)</th>
+                <th style="vertical-align:middle;">8.國立學校增撥基金及受贈公積</th>
+                <th style="vertical-align:middle;">小計</th>                
+            </tr>
+        </thead>
+        <tbody>            
+            @{int i=0;
+            foreach (var item in Model.PagerResult)
+            {
+                    <tr>
+                        <td style="width:auto;text-align:right;vertical-align:middle;" >@item.YEAR </td>                        
+                        <td  style="width:auto;text-align:left;vertical-align:middle;">@item.D_1_COUNT</td>
+                        <td  style="width:auto;text-align:left;vertical-align:middle;">@item.D_2_COUNT</td>
+                        <td  style="width:auto;text-align:left;vertical-align:middle;">@item.D_3_COUNT</td>
+                        <td  style="width:auto;text-align:left;vertical-align:middle;">@item.D_4_COUNT</td>                        
+                        <td align="right" style="width:auto;text-align:right;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_5_COUNT)</td>
+                        <td align="right" style="width:auto;text-align:right;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_6_COUNT)</td>
+                        <td align="right" style="width:auto;text-align:right;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_7_COUNT)</td>
+                        <td align="right" style="width:auto;text-align:right;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_8_COUNT)</td>
+                        <td align="right" style="width:auto;text-align:right;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_9_COUNT)</td>
+                        <td align="right" style="width:auto;text-align:right;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_10_COUNT)</td>
+                        <td align="right" style="width:auto;text-align:right;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_11_COUNT)</td>
+                        <td align="right" style="width:auto;text-align:right;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_12_COUNT)</td>
+                        <td align="right" style="width:auto;text-align:right;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_13_COUNT)</td>
+                        <td align="right" style="width:auto;text-align:right;vertical-align:middle;">@IP_Web.Controllers.StatisticClassController.GetIntFormater(item.D_14_COUNT)</td>
+                    </tr>
+                                                                                                i++;
+            }
+            if (i == 0)
+            {
+                <tr>
+                    <td colspan="14" style="text-align: center"><p style="font-size:15px;"><b>無統計資料</b></p></td>
+                </tr>
+            }}
+        </tbody>
+    </table>

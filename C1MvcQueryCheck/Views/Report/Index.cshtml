@@ -1,0 +1,237 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@*@model IP_Web.Domain.Common.RptTblViewModel*@
+@model IEnumerable<IP_Web.DataAccess.IP.SBR_REPORT_GROUP>
+@using C1.Web.Mvc.Grid
+@using C1MvcQueryCheck.Helpers;
+@section MainContent
+{
+@*@(Html.C1().FlexGrid()
+    .AutoGenerateColumns(false)
+    .AllowSorting(true)
+    .Bind(Url.Action("RemoteBind_Read"))
+    .CssClass("grid")
+    .SelectionMode(SelectionMode.Row)
+    .Columns(columns =>
+    {
+        columns.Add(column => column.Binding("REPORT_GROUP_KEY").Visible(false));
+        columns.Add(column => column.Binding("GROUP_ID").Header("群組代碼"));
+        columns.Add(column => column.Binding("GROUP_NAME").Header("群組名稱"));
+        columns.Add(column => column.Binding("GROUP_DESC").Header("群組描述"));
+        columns.Add(column => column.Binding("GROUP_SEQ").Format("c").Header("排列順序"));
+        columns.Add(column => column.Binding("TRX_DATE").Format("yyyy/MM/dd HH:mm:ss").Header("修改日期"));
+        //columns.Add(column => column.Binding("Discount").Format("p0"));
+    })
+)*@
+<div class="container" id="grid" style="width:99%">
+    <div class="panel-group">
+        <ul class="nav nav-tabs">
+            <li class="active"><a data-toggle="tab" href="#home">Current</a></li>
+            <li><a data-toggle="tab" href="#menu1">Log</a></li>
+        </ul>
+        <div class="tab-content">
+            <div id="home" class="tab-pane fade in active">
+                @*<h3>HOME</h3>*@
+                <div class="panel panel-default">
+                    
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="dt-buttons btn-group">
+                                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "Add new ComboBox", "Create", "ComboBoxType", routeValues: null, htmlAttributes: new { @class = "btn btn-primary" })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="pull-right">
+                                    <select class="form-control" name="color">
+                                        <option value="">每頁筆數</option>
+                                        <option value="black">Black</option>
+                                        <option value="green">Green</option>
+                                        <option value="red">Red</option>
+                                        <option value="yellow">Yellow</option>
+                                        <option value="white">White</option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <br />
+                        <div class="table-responsive">
+                            <table id="example" class="table table-hover table-striped table-bordered" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th>@Html.DisplayNameFor(model => model.REPORT_GROUP_KEY)</th>
+                                        <th>@Html.DisplayNameFor(model => model.GROUP_ID)</th>
+                                        <th>@Html.DisplayNameFor(model => model.GROUP_NAME)</th>
+                                        <th>@Html.DisplayNameFor(model => model.GROUP_DESC)</th>
+                                        <th>@Html.DisplayNameFor(model => model.GROUP_SEQ)</th>
+                                        <th>@Html.DisplayNameFor(model => model.TRX_DATE)</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr class="info">
+                                            <td>@Html.DisplayFor(modelItem => item.REPORT_GROUP_KEY)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.GROUP_ID)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.GROUP_NAME)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.GROUP_DESC)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.GROUP_SEQ)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.TRX_DATE)</td>
+                                            <td>
+                                                <div class="pull-right">
+                                                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", "ComboBoxType", routeValues: new { DATA_TYPE = item.REPORT_GROUP_KEY }, htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
+                                                    &nbsp;
+                                                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-search'></span>", "Details", "Details", "ComboBoxType", routeValues: new { DATA_TYPE = item.REPORT_GROUP_KEY }, htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
+                                                    &nbsp;
+                                                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete", "ComboBoxType", routeValues: new { DATA_TYPE = item.REPORT_GROUP_KEY }, htmlAttributes: new { data_modal = "", @class = "btn btn-danger" })
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="panel-footer">
+                        <div style="position: relative; width: 80%; background-color: #f5f5f5; margin: 0 auto; text-align: center; margin-top: 250px;">
+                            <ul class="pagination"></ul>
+                        </div>
+                        @*<div class="row">
+                            
+                            <div class="col-xs-4">
+                                <nav aria-label="...">
+                                    <ul class="pagination">
+                                        <li class="page-item disabled">
+                                            <a class="page-link" href="#" tabindex="-1">上一頁</a>
+                                        </li>
+                                        <li class="page-item"><a class="page-link" href="#">1</a></li>
+                                        <li class="page-item active">
+                                            <a class="page-link" href="#">2 <span class="sr-only">(current)</span></a>
+                                        </li>
+                                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                        <li class="page-item">
+                                            <a class="page-link" href="#">下一頁</a>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>*@
+                    </div>
+                </div>
+            </div>
+            <div id="menu1" class="tab-pane fade">
+                @*<h3>Menu 1</h3>*@
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                            </div>
+                                <div class="col-sm-6">
+                                    <div class="pull-right">
+                                        <select class="form-control" name="color">
+                                            <option value="">每頁筆數</option>
+                                            <option value="black">Black</option>
+                                            <option value="green">Green</option>
+                                            <option value="red">Red</option>
+                                            <option value="yellow">Yellow</option>
+                                            <option value="white">White</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        <br />
+                        <div class="table-responsive">
+                            <table id="example" class="table table-hover table-striped table-bordered" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th>@Html.DisplayNameFor(model => model.REPORT_GROUP_KEY)</th>
+                                        <th>@Html.DisplayNameFor(model => model.REPORT_GROUP_SERIAL_KEY)</th>
+                                        <th>@Html.DisplayNameFor(model => model.GROUP_ID)</th>
+                                        <th>@Html.DisplayNameFor(model => model.GROUP_NAME)</th>
+                                        <th>@Html.DisplayNameFor(model => model.GROUP_DESC)</th>
+                                        <th>@Html.DisplayNameFor(model => model.GROUP_SEQ)</th>
+                                        <th>@Html.DisplayNameFor(model => model.TRX_DATE)</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr class="info">
+                                            <td>@Html.DisplayFor(modelItem => item.REPORT_GROUP_KEY)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.REPORT_GROUP_SERIAL_KEY)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.GROUP_ID)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.GROUP_NAME)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.GROUP_DESC)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.GROUP_SEQ)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.TRX_DATE)</td>
+                                        </tr>
+                                    }
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="panel-footer">
+                        <div style="position: relative; width: 80%; background-color: #f5f5f5; margin: 0 auto; text-align: center; margin-top: 250px;">
+                            <ul class="pagination"></ul>
+                        </div>
+                        @*<nav aria-label="...">
+                            <ul class="pagination">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#" tabindex="-1">上一頁</a>
+                                </li>
+                                <li class="page-item"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item active">
+                                    <a class="page-link" href="#">2 <span class="sr-only">(current)</span></a>
+                                </li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">下一頁</a>
+                                </li>
+                            </ul>
+                        </nav>*@
+                    </div>
+                </div>   
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+        $(document).ready(function () {
+            $.fn.generateRandomPagination = function(options)
+            {
+                var content = '<li class="left-etc"><a href="#">&laquo;</a></li>';
+                for (var i = 1; i <= options.max_value; i++)
+                {
+                    if (i == options.selected_value)
+                        content += '<li class="active"><span>' + i + '</span></li>';
+                    else
+                        content += '<li><a href="">' + i + '</a></li>';
+                }
+                content += '<li><a href="#">&raquo;</a></li>';
+                $(this).html(content);
+            }
+
+            var i = 50;
+            $(".pagination").each(function(){
+                $(this).generateRandomPagination({
+                    max_value: 10,
+                    selected_value: i
+                });
+                i += 49;
+            });
+
+            $(".pagination").rPage();
+        });
+</script>
+}

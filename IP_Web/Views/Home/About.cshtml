@@ -1,0 +1,83 @@
+﻿@{
+    ViewBag.Title = "About";
+    Layout = "~/Views/Shared/HeipSubPage.cshtml";
+}
+@section TitleContent{
+
+}
+
+@section MainContent
+{
+    <div id="pContent" class="cleanBoth">
+        <div class="guild">
+            <a href="@Url.Action("HEIPindex", "Home")" title="首頁">首頁</a>〉關於整合平台
+        </div>
+        <div id="tabs">
+            <ul>
+                <li><a href="#tab1">計畫緣由</a></li>
+                <li><a href="#tab2">計畫目的</a></li>
+                <li><a href="#tab3">計畫實施方法</a></li>
+            </ul>
+            <div id="tab1" class="tab_content">
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 身處21世紀全球競爭環境下，培育優良人力為各國政府之首要任務。使人才無論在知識創新、研發技術及國際化等方面更上層樓，近十年皆不斷致力提昇高等教育與技職教育之教學品質
+                ，除了透過評鑑有效地推動外部評鑑機制，使各校藉由評鑑情境相互觀摩成長，社會大眾亦能了解各校辦學進步情形外，更透過發展國際一流大學及頂尖研究中心計畫、獎勵大學教學卓越計畫、獎勵私立大學校院校務發展計畫、獎勵大學校院推動國際化補助計畫及產學合作績效評量等各種計畫鼓勵學校提升自我研究能量及加強國際化觀點
+                ，進而提升我國高等教育人才之競爭力。
+
+                <br />
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 並隨著全國大專院校逐日增加，教育部為了解全國大專院校校務發展情形，於99年度委請國立雲林科技大學協助建置
+                「高等教育校務資訊整合平台」
+                ，透過「大學校院校務資料庫」及「全國技專校院校務基本資料庫」提供資料，蒐集並整合各應用單位行
+                政業務之執行需求及學校各項基本數據(如：學生、教師、職員、研究、校務、財務等)， 提供正確且完整之各校資訊。
+            </div>
+            <div id="tab2" class="tab_content">
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span>
+                    為提供教育部各應用單位完整校務資訊，以作為未來教育政策研議之參考依據。
+                    「高等教育校務資訊整合平台」收錄全國大專校院（包含公立一般大學、私立一般大學(含宗教研修學院)、
+                    公立技專校院、私立技專校院）之學校基本資料、學生類、教職類、研究類、校務類、財務類等數據資料，並定期請
+                    「大學校院校務資料庫」及「全國技專校院校務基本資料庫」匯入各校之校務資料，再經由系統轉換為教育部各應用單位所需之校務資訊，
+                    提供系統化數據，使用者可自行彙整、下載、分析資料，作為制定教育政策之參考依據。
+                </span>
+            </div>
+            <div id="tab3" class="tab_content">
+                <table>
+                    <thead>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding-left: 60px;">
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span>
+                                    本計畫主要任務係整合大學校院及技專校院長期且可累積之重點資訊，建立明確、公開且一致之指標，使教育部相關單位能依據學校校務發展，制定不同之各項決策，因應上述之需求，本整合平台實施方法及主要任務如下：
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr><td style="padding-left: 80px;"><p style="margin-left:15px; text-indent:-15px;">(1)	整合「大學校院校務資料庫」、「全國技專校院校務基本資料庫」及「教育部統計處」資料表冊，擬定<br />&nbsp; 一致性指標項目及定義，符合教育部各運用單位之需求。</p></td></tr>
+                        <tr><td style="padding-left: 80px"><p style="margin-left:15px; text-indent:-15px;">(2) 建置「基本資料、學生類、教職類、研究類、校務類、財務類」等表冊，並整合表冊指標及定義。</p></td></tr>
+                        <tr>
+                            <td style="padding-left: 80px;">
+                                <p style="margin-left:15px; text-indent:-15px;">
+                                    (3) 定期及定時請「大學校院校務資料庫」、「全國技專校院校務基本資料庫」及「教育部統計處」提供蒐<br />&nbsp; 集資訊匯入整合平台，並檢核數據是否有遺漏、重覆、亂碼之情形。
+                                </p>
+                            </td>
+                        </tr>
+                        <tr><td style="padding-left: 80px"><p style="margin-left:15px; text-indent:-15px;">(4) 持續維護「大學校院校務資料庫」、「全國技專校院校務基本資料庫」資料庫共同使用代碼，如：統計<br />&nbsp; 處代碼、國別地區、證照類型等資料庫代碼，統計處代碼又可分為：學校代碼、學門代碼、學類代碼、學<br />&nbsp; 系代碼等，以利提升資料匯入、匯出之正確性及效率性。</p></td></tr>
+                        <tr><td style="padding-left: 80px;"><p style="margin-left:15px; text-indent:-15px;">(5) 加強整合平台匯入系統之資料品質，且配合教育部資訊安全之要求，加強使用者權限功能、資料庫之安全<br />&nbsp; 機制及定時維護網站系統。</p></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+}
+@section HeadContent
+{
+}
+@section Scripts
+{
+    <script type="text/javascript">
+        $(function () {
+            $("#tabs").tabs();
+        });
+    </script>
+
+}

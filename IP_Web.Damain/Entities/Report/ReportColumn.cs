@@ -1,0 +1,25 @@
+﻿using IP_Web.Validation.Interface;
+using IP_Web.Validation.Validation;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace IP_Web.Damain.Entities.Report
+{
+    public class ReportColumn : ISelfValidation
+    {
+        public string ReportID { get; set; }
+        public string ColumnID { get; set; }
+        public string ColumnName { get; set; }
+        public string ColumnType { get; set; }
+        public int ColumnSeq { get; set; }
+
+        private List<ReportDefinition> efinitions = new List<ReportDefinition>();
+
+        public ValidationResult ValidationResult => throw new NotImplementedException();
+
+        public bool IsValid => throw new NotImplementedException();
+    }
+}
