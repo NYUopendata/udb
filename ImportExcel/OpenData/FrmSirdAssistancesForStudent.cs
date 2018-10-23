@@ -14,7 +14,6 @@ using NPOI.XSSF.UserModel;
 using System.IO;
 using System.Collections;
 using System.Globalization;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel.OpenData
@@ -28,8 +27,8 @@ namespace ImportExcel.OpenData
         public string TempUniName = string.Empty;
         public string DataSource = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmSirdAssistancesForStudent()
         {
@@ -56,14 +55,14 @@ namespace ImportExcel.OpenData
             //SysSeq api = new SysSeq();
             var MaleQuery = dataList.Select(x => new SIRD_ASSISTANCES_FOR_STUDENT
             {
-                DATA_SOURCE=x.DATA_SOURCE,
+                DATA_SOURCE = x.DATA_SOURCE,
                 RPT_MST_KEY = x.RPT_MST_KEY,
                 UNIVERSITY_KEY = x.UNIVERSITY_KEY,
                 MEASURES_KIND = x.MEASURES_KIND,
                 GENDER = Public.Gender.Male.ToString(),
-                COUNT=x.MALE_COUNT,
-                MOE_DOLLAR=x.MALE_MOE_DOLLAR,
-                SCHOOL_DOLLAR=x.MALE_SCHOOL_DOLLAR
+                COUNT = x.MALE_COUNT,
+                MOE_DOLLAR = x.MALE_MOE_DOLLAR,
+                SCHOOL_DOLLAR = x.MALE_SCHOOL_DOLLAR
             });
 
             string[] key = IPEntities.GetsysKey("SEQ_RPT", MaleQuery.Count());
@@ -124,7 +123,7 @@ key
 , obj.UNIVERSITY_KEY
 , obj.MEASURES_KIND
 , obj.GENDER
-, obj.COUNT 
+, obj.COUNT
 , obj.MOE_DOLLAR
 , obj.SCHOOL_DOLLAR
 , 'Y'
@@ -207,9 +206,11 @@ key
                             case "上":
                                 objRequirement.SEMESTER = "1";
                                 break;
+
                             case "下":
                                 objRequirement.SEMESTER = "2";
                                 break;
+
                             default:
                                 objRequirement.SEMESTER = cellValue;
                                 break;
@@ -225,20 +226,25 @@ key
                         switch (cellValue.Trim())
                         {
                             case "工讀助學金":
-                                objRequirement.MEASURES_KIND= "E";
+                                objRequirement.MEASURES_KIND = "E";
                                 break;
+
                             case "生活助學金":
                                 objRequirement.MEASURES_KIND = "B";
                                 break;
+
                             case "研究生獎助學金":
                                 objRequirement.MEASURES_KIND = "F";
                                 break;
+
                             case "緊急紓困助學金":
                                 objRequirement.MEASURES_KIND = "C";
                                 break;
+
                             case "住宿優惠":
                                 objRequirement.MEASURES_KIND = "D";
                                 break;
+
                             default:
                                 objRequirement.MEASURES_KIND = cellValue.Trim();
                                 break;
@@ -259,12 +265,11 @@ key
                         if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學校自籌經費(B)女"))
                             objRequirement.FEMALE_SCHOOL_DOLLAR = int.Parse(cellValue);
                     }
-                    catch(Exception ex)
+                    catch (Exception ex)
                     {
-
                     }
-
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);

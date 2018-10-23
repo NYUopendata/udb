@@ -9,7 +9,6 @@ using System.Windows.Forms;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System.Collections;
-using HEIP.Web.Api;
 
 namespace ImportExcel
 {
@@ -21,8 +20,9 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmRptStudentIdentityStatImport()
         {
             InitializeComponent();
@@ -63,7 +63,6 @@ namespace ImportExcel
             //{
             //    try
             //    {
-                    
             //        string Sql = string.Format(@"INSERT INTO SYS_RPT_STUDENT_IDENTITY_STAT({0})VALUES({1})"
             //            , string.Join(",", InsertColumns.ToArray())
             //            , string.Join(",", InsertValues.ToArray()));
@@ -92,10 +91,10 @@ namespace ImportExcel
 
         public bool UpdateDepartmentId()
         {
-            string SQL = string.Format(@"SELECT DISTINCT  T.UNIVERSITY_KEY,T.ISCED_ID,T.DEPARTMENT_KEY,S.DEPARTMENT_ID  
+            string SQL = string.Format(@"SELECT DISTINCT  T.UNIVERSITY_KEY,T.ISCED_ID,T.DEPARTMENT_KEY,S.DEPARTMENT_ID
   FROM SYS_RPT_STUDENT1 T
           INNER JOIN (
-          SELECT UNIVERSITY_KEY,DEPARTMENT_KEY,ISCED_ID,DEPARTMENT_ID FROM SYS_RPT_STUDENT1 
+          SELECT UNIVERSITY_KEY,DEPARTMENT_KEY,ISCED_ID,DEPARTMENT_ID FROM SYS_RPT_STUDENT1
           WHERE ACTIVE='N' AND DEPARTMENT_ID NOT IN ('','0')
           GROUP BY UNIVERSITY_KEY,DEPARTMENT_KEY,ISCED_ID,DEPARTMENT_ID
          ) S
@@ -108,15 +107,14 @@ namespace ImportExcel
             List<string> lstsql = new List<string>();
             foreach (DataRow dr in Targetdt.Rows)
             {
-                string UpdateSql = string.Format(@"UPDATE SYS_RPT_STUDENT1 SET DEPARTMENT_ID='{0}' 
-WHERE 
---UNIVERSITY_KEY='{1} AND 
+                string UpdateSql = string.Format(@"UPDATE SYS_RPT_STUDENT1 SET DEPARTMENT_ID='{0}'
+WHERE
+--UNIVERSITY_KEY='{1} AND
 --DEPARTMENT_KEY='{2}' AND
- ISCED_ID='{3}' 
-AND ACTIVE='N' 
+ ISCED_ID='{3}'
+AND ACTIVE='N'
 AND DEPARTMENT_ID=''", dr["DEPARTMENT_ID"], dr["DEPARTMENT_KEY"], dr["DEPARTMENT_KEY"], dr["ISCED_ID"]);
                 lstsql.Add(UpdateSql);
-               
             }
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);

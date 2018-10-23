@@ -9,7 +9,6 @@ using System.Windows.Forms;
 using NPOI.XSSF.UserModel;
 using System.IO;
 using NPOI.SS.UserModel;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -22,17 +21,20 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet sheet;
+        private XSSFWorkbook workbook;
+        private ISheet sheet;
+
         public FrmRptSchool4()
         {
             InitializeComponent();
         }
+
         public FrmRptSchool4(string strGet)
         {
             InitializeComponent();
             this.strAuto = strGet;
         }
+
         private void FrmRptSchool4_Load(object sender, EventArgs e)
         {
             if (strAuto != "Y") return;
@@ -75,7 +77,6 @@ namespace ImportExcel
                     {
                     }
                 }
-
 
                 workbook = null;
                 sheet = null;
@@ -147,14 +148,15 @@ namespace ImportExcel
                                 case "是":
                                     dr["IS_NOTARIZE"] = "Y";
                                     break;
+
                                 case "否":
                                     dr["IS_NOTARIZE"] = "N";
                                     break;
+
                                 default:
                                     dr["IS_NOTARIZE"] = crow.GetCell(j).ToString().Trim();
                                     break;
                             }
-                            
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "床位數(床)男")
                         {
@@ -174,13 +176,11 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "所有權狀面積")
                         {
-
                             decimal.TryParse(crow.GetCell(j).ToString().Trim().Replace("'", "''").Replace(",", "").Replace("_", "").Trim(), out AREA_TYPE_A);
                             dr["MUNIMENT_AREA"] = AREA_TYPE_A;
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "使用執照面積")
                         {
-
                             decimal.TryParse(crow.GetCell(j).ToString().Trim().Replace("'", "''").Replace(",", "").Replace("_", "").Trim(), out AREA_TYPE_A);
                             dr["LICENSE_NAME"] = AREA_TYPE_A;
                         }
@@ -217,12 +217,10 @@ namespace ImportExcel
                 return;
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), data.Rows[0]["SEMESTER"].ToString());
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)
             {
-
                 //string key = Agent_Conn.ActiveucClient.GetHexKey(Agent_Conn.ActiveucClient.GetSysKey("SEQ_RPT"));
                 string Sql = string.Format(@"
 INSERT INTO SYS_RPT_SCHOOL4
@@ -246,6 +244,7 @@ VALUES
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
+
         public DataTable Data()
         {
             DataTable obj = new DataTable();

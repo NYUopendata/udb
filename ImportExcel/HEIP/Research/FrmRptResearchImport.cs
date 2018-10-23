@@ -6,9 +6,9 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
+using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
-using HEIP.Web.Api;
 
 namespace ImportExcel
 {
@@ -20,8 +20,8 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmRptResearchImport()
         {
@@ -36,7 +36,6 @@ namespace ImportExcel
 
         private void FrmRptResearchImport_Load(object sender, EventArgs e)
         {
-
         }
 
         public bool ProcessSummary()
@@ -87,8 +86,7 @@ SELECT RPT_KEY, RPT_SERIAL_KEY, RPT_MST_KEY
 FROM SYS_RPT_RESEARCH9");
             DataTable Targetdt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
-            string[] key = api.GetSysKey("SEQ_RPT", Targetdt.Rows.Count);
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", Targetdt.Rows.Count);
             int i = 0;
             foreach (DataRow dr in Targetdt.Rows)
             {
@@ -103,8 +101,6 @@ FROM SYS_RPT_RESEARCH9");
                 //TRX_DATE
                 //TRX_USER_KEY
                 //TRX_USER_SERIAL_KEY
-
-
 
                 try
                 {
@@ -139,7 +135,6 @@ VALUES
                 catch (Exception ex)
                 {
                 }
-
             }
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);

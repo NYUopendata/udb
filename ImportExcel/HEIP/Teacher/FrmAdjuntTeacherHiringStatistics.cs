@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.ExternalInputModel;
+﻿using ImportExcel.ExternalInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -26,8 +25,9 @@ namespace ImportExcel.HEIP.Teacher
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmAdjuntTeacherHiringStatistics()
         {
             InitializeComponent();
@@ -80,9 +80,8 @@ namespace ImportExcel.HEIP.Teacher
         {
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
 
-
-            //                  
-            string[] headerList = {"上一學期兼任教師聘任情形", "再聘", "新聘","不予再聘"};
+            //
+            string[] headerList = { "上一學期兼任教師聘任情形", "再聘", "新聘", "不予再聘" };
             int headerIndex = 5;
             List<AdjuntTeacherHiringStatistics> requirementList = new List<AdjuntTeacherHiringStatistics>();
             foreach (string header in headerList)
@@ -96,7 +95,9 @@ namespace ImportExcel.HEIP.Teacher
                     if (row.RowNum.Equals(0))
                         continue;
                     if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+
                     #region Cell填值
+
                     AdjuntTeacherHiringStatistics objRequirement = new AdjuntTeacherHiringStatistics();
                     foreach (ICell cell in row.Cells)
                     {
@@ -112,9 +113,11 @@ namespace ImportExcel.HEIP.Teacher
                                 case "上":
                                     objRequirement.SEMESTER = "1";
                                     break;
+
                                 case "下":
                                     objRequirement.SEMESTER = "2";
                                     break;
+
                                 default:
                                     objRequirement.SEMESTER = cellValue.ToString();
                                     break;
@@ -132,12 +135,15 @@ namespace ImportExcel.HEIP.Teacher
                                 case "未具本職":
                                     objRequirement.QUALIFICATION = "N";
                                     break;
+
                                 case "具本職":
                                     objRequirement.QUALIFICATION = "Y";
                                     break;
+
                                 case "兼任教師總人數":
                                     objRequirement.QUALIFICATION = "TOTAL";
                                     break;
+
                                 default:
                                     objRequirement.QUALIFICATION = cellValue.ToString();
                                     break;
@@ -155,15 +161,19 @@ namespace ImportExcel.HEIP.Teacher
                                 case "上一學期兼任教師聘任情形":
                                     objRequirement.HIRE_TYPE = "HISTORY";
                                     break;
+
                                 case "再聘":
                                     objRequirement.HIRE_TYPE = "RECRUIT";
                                     break;
+
                                 case "新聘":
                                     objRequirement.HIRE_TYPE = "NEW";
                                     break;
+
                                 case "不予再聘":
                                     objRequirement.HIRE_TYPE = "DISMISS";
                                     break;
+
                                 default:
                                     objRequirement.HIRE_TYPE = cellValue;
                                     break;
@@ -173,7 +183,8 @@ namespace ImportExcel.HEIP.Teacher
                             break;
                         }
                     }
-                    #endregion
+
+                    #endregion Cell填值
 
                     requirementList.Add(objRequirement);
                     continue;
@@ -189,7 +200,6 @@ namespace ImportExcel.HEIP.Teacher
             List<string> lstsql = new List<string>();
             string Mstkey = Public.GetRptMstKey(requirementList.FirstOrDefault().YEAR, requirementList.FirstOrDefault().SEMESTER);
             requirementList.ForEach(x => x.RPT_MST_KEY = Mstkey);
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", requirementList.Count());
             int i = 0;
             foreach (AdjuntTeacherHiringStatistics obj in requirementList)

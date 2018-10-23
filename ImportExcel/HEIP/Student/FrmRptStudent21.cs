@@ -9,7 +9,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -124,12 +123,15 @@ namespace ImportExcel
                 case "其他因素":
                     Result = "7";
                     break;
+
                 case "因修讀教育學程(學分學程)因素":
                     Result = "8";
                     break;
+
                 case "因病因素":
                     Result = "9";
                     break;
+
                 case "因個人因素":
                     Result = "10";
                     break;
@@ -168,9 +170,8 @@ DEP_DET_ID='{3}' AND STATUS='{4}' AND DELAY_TIME='{5}' AND GENDER='{6}' AND FACT
                     newdr.ItemArray = dr.ItemArray;
                     dt.Rows.Add(newdr);
                 }
-
             }
-           
+
             //newdr.ItemArray = dr.ItemArray;
             //dt.Rows.Add(newdr);
         }
@@ -206,9 +207,11 @@ DEP_DET_ID='{3}' AND STATUS='{4}' AND DELAY_TIME='{5}' AND GENDER='{6}' AND FACT
                                 case "上":
                                     dr["SEMESTER"] = 1;
                                     break;
+
                                 case "下":
                                     dr["SEMESTER"] = 2;
                                     break;
+
                                 default:
                                     dr["SEMESTER"] = crow.GetCell(j).ToString();
                                     break;
@@ -240,9 +243,11 @@ DEP_DET_ID='{3}' AND STATUS='{4}' AND DELAY_TIME='{5}' AND GENDER='{6}' AND FACT
                                 case "男":
                                     dr["GENDER"] = "Male";
                                     break;
+
                                 case "女":
                                     dr["GENDER"] = "Female";
                                     break;
+
                                 default:
                                     dr["GENDER"] = crow.GetCell(j).ToString().Trim();
                                     break;
@@ -255,15 +260,17 @@ DEP_DET_ID='{3}' AND STATUS='{4}' AND DELAY_TIME='{5}' AND GENDER='{6}' AND FACT
                                 case "原住民族學生":
                                     dr["STATUS"] = "Y";
                                     break;
+
                                 case "非原住民族學生":
                                     dr["STATUS"] = "N";
                                     break;
+
                                 default:
                                     dr["STATUS"] = crow.GetCell(j).ToString().Trim();
                                     break;
                             }
                         }
-                            //dr["STATUS"] = crow.GetCell(j).ToString();
+                        //dr["STATUS"] = crow.GetCell(j).ToString();
                         if (headerRow.GetCell(j).ToString().Trim() == "延長修業學期數")
                             dr["DELAY_TIME"] = crow.GetCell(j).ToString();
 
@@ -300,7 +307,6 @@ DEP_DET_ID='{3}' AND STATUS='{4}' AND DELAY_TIME='{5}' AND GENDER='{6}' AND FACT
                 return;
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), data.Rows[0]["SEMESTER"].ToString());
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)

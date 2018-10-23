@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.ExternalInputModel;
+﻿using ImportExcel.ExternalInputModel;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
@@ -27,13 +26,13 @@ namespace ImportExcel
         public string TempUniName = string.Empty;
         public string DataSource = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmPartTimeAssistantExpenditureSourece()
         {
             InitializeComponent();
         }
-
 
         public FrmPartTimeAssistantExpenditureSourece(string strGet)
         {
@@ -96,7 +95,9 @@ namespace ImportExcel
                 if (row.RowNum.Equals(0))
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+
                 #region Cell填值
+
                 PartTimeAssistantExpenditureSourece objRequirement = new PartTimeAssistantExpenditureSourece();
                 foreach (ICell cell in row.Cells)
                 {
@@ -112,9 +113,11 @@ namespace ImportExcel
                             case "上":
                                 objRequirement.SEMESTER = "1";
                                 break;
+
                             case "下":
                                 objRequirement.SEMESTER = "2";
                                 break;
+
                             default:
                                 objRequirement.SEMESTER = cellValue.ToString();
                                 break;
@@ -134,21 +137,22 @@ namespace ImportExcel
                         objRequirement.SELF_FUND = int.Parse(cellValue.ToString());
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "其他政府機關補助經費總金額D")
                         objRequirement.OTHER_GOV_FUND = int.Parse(cellValue.ToString());
-
                 }
-                #endregion
+
+                #endregion Cell填值
+
                 requirementList.Add(objRequirement);
             }
             SqlobjExecute(requirementList);
             return true;
         }
+
         public void SqlobjExecute(List<PartTimeAssistantExpenditureSourece> requirementList)
         {
             List<string> lstsql = new List<string>();
 
             string Mstkey = Public.GetRptMstKey(requirementList.FirstOrDefault().YEAR, requirementList.FirstOrDefault().SEMESTER);
             requirementList.ForEach(x => x.RPT_MST_KEY = Mstkey);
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", requirementList.Count() * 4);
             int i = 0;
             foreach (PartTimeAssistantExpenditureSourece obj in requirementList)
@@ -165,6 +169,7 @@ namespace ImportExcel
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
+
         public string CreateSql(PartTimeAssistantExpenditureSourece obj, string key, string sourceOfFunding, int Count)
         {
             string Sql = string.Format(@"INSERT INTO SBR_PART_TIME_ASSISTANT_EXPENDITURE_SOURCE
@@ -191,6 +196,7 @@ key
 , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return Sql;
         }
+
         public void SqlExecute(DataTable data)
         {
             throw new NotImplementedException();

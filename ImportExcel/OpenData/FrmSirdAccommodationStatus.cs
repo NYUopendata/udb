@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.Interface;
+﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
@@ -28,8 +27,9 @@ namespace ImportExcel.OpenData
         public string TempUniName = string.Empty;
         public string DataSource = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmSirdAccommodationStatus()
         {
             InitializeComponent();
@@ -121,9 +121,11 @@ namespace ImportExcel.OpenData
                             case "上":
                                 objRequirement.SEMESTER = "1";
                                 break;
+
                             case "下":
                                 objRequirement.SEMESTER = "2";
                                 break;
+
                             default:
                                 objRequirement.SEMESTER = cellValue;
                                 break;
@@ -149,12 +151,15 @@ namespace ImportExcel.OpenData
                             case "一年級學生":
                                 objRequirement.RESIDENT_IDENTIFICATION = "Y";
                                 break;
+
                             case "非一年級學生":
                                 objRequirement.RESIDENT_IDENTIFICATION = "N";
                                 break;
+
                             case "其他":
                                 objRequirement.RESIDENT_IDENTIFICATION = "O";
                                 break;
+
                             default:
                                 objRequirement.RESIDENT_IDENTIFICATION = cellValue.Trim();
                                 break;
@@ -176,8 +181,8 @@ namespace ImportExcel.OpenData
                         objRequirement.D_MALE_COUNT = int.Parse(cellValue.Trim());
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("校外租屋學生數(女) "))
                         objRequirement.D_FEMALE_COUNT = int.Parse(cellValue.Trim());
-
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
@@ -197,7 +202,7 @@ namespace ImportExcel.OpenData
             int i = 0;
             foreach (var data in dataList)
             {
-                lstsql.Add(CreateSql(data, key[i].Replace('[', ' ').Replace(']', ' ').Trim(), "A",Public.Gender.Male.ToString(), data.A_MALE_COUNT));
+                lstsql.Add(CreateSql(data, key[i].Replace('[', ' ').Replace(']', ' ').Trim(), "A", Public.Gender.Male.ToString(), data.A_MALE_COUNT));
                 i++;
                 lstsql.Add(CreateSql(data, key[i].Replace('[', ' ').Replace(']', ' ').Trim(), "A", Public.Gender.Female.ToString(), data.A_FEMALE_COUNT));
                 i++;
@@ -221,7 +226,7 @@ namespace ImportExcel.OpenData
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
 
-        public string CreateSql(SIRD_ACCOMMODATION_STATUS obj, string key, string Type,string Gender, int Count)
+        public string CreateSql(SIRD_ACCOMMODATION_STATUS obj, string key, string Type, string Gender, int Count)
         {
             string ExecuteSql = string.Format(@"INSERT INTO SIRD_ACCOMMODATION_STATUS
 (

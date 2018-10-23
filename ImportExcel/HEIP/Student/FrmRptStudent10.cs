@@ -9,7 +9,6 @@ using System.Windows.Forms;
 using NPOI.XSSF.UserModel;
 using System.IO;
 using NPOI.SS.UserModel;
-using HEIP.Web.Api;
 using System.Collections;
 using System.Globalization;
 using IP_Web.DataAccess.IP;
@@ -24,17 +23,20 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmRptStudent10()
         {
             InitializeComponent();
         }
+
         public FrmRptStudent10(string strGet)
         {
             InitializeComponent();
             this.strAuto = strGet;
         }
+
         private void FrmRptStudent10_Load(object sender, EventArgs e)
         {
             if (strAuto != "Y") return;
@@ -78,7 +80,6 @@ namespace ImportExcel
                     }
                 }
 
-
                 workbook = null;
                 ISheet = null;
             }
@@ -111,7 +112,6 @@ namespace ImportExcel
 
             //    for (int i = 0; i < row.LastCellNum; i++)
             //    {
-
             //    }
             //}
             IRow iheaderRow = ISheet.GetRow(0);
@@ -123,7 +123,9 @@ namespace ImportExcel
                 if (row.RowNum.Equals(0))
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+
                 #region Cell填值
+
                 foreach (ICell cell in row.Cells)
                 {
                     if (cell.CellType.Equals(CellType.Blank))
@@ -138,9 +140,11 @@ namespace ImportExcel
                             case "上":
                                 dr["SEMESTER"] = 1;
                                 break;
+
                             case "下":
                                 dr["SEMESTER"] = 2;
                                 break;
+
                             default:
                                 dr["SEMESTER"] = value.ToString();
                                 break;
@@ -183,9 +187,11 @@ namespace ImportExcel
                             case "一般生":
                                 dr["STATUS"] = "N";
                                 break;
+
                             case "原住民":
                                 dr["STATUS"] = "Y";
                                 break;
+
                             default:
                                 dr["STATUS"] = value.Trim();
                                 break;
@@ -198,45 +204,47 @@ namespace ImportExcel
                             case "男":
                                 dr["GENDER"] = "Male";
                                 break;
+
                             case "女":
                                 dr["GENDER"] = "Female";
                                 break;
+
                             default:
                                 dr["GENDER"] = value.Trim();
                                 break;
                         }
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "因學業成績因素")
-                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() ,value, dr, ref dt);
+                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim(), value, dr, ref dt);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "因操行成績因素")
-                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() ,value, dr, ref dt);
+                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim(), value, dr, ref dt);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "因志趣不合因素")
-                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() ,value, dr, ref dt);
+                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim(), value, dr, ref dt);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "因逾期未註冊因素")
-                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() ,value, dr, ref dt);
+                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim(), value, dr, ref dt);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "因休學逾期未復學因素")
-                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() ,value, dr, ref dt);
+                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim(), value, dr, ref dt);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "因懷孕因素")
-                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() ,value, dr, ref dt);
+                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim(), value, dr, ref dt);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "因育嬰因素")
-                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() ,value, dr, ref dt);
+                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim(), value, dr, ref dt);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "因病因素")
-                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() ,value, dr, ref dt);
+                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim(), value, dr, ref dt);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "因工作需求因素")
-                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() ,value, dr, ref dt);
+                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim(), value, dr, ref dt);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "其他因素(不含死亡)")
                         InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim(), value, dr, ref dt);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "因經濟困難因素")
                         InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim(), value, dr, ref dt);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "因生涯規劃因素")
-                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() ,value, dr, ref dt);
+                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim(), value, dr, ref dt);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "因開除學籍因素")
-                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() ,value, dr, ref dt);
+                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim(), value, dr, ref dt);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "因死亡因素")
-                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() ,value, dr, ref dt);
-
+                        InsertDataRow(iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim(), value, dr, ref dt);
                 }
-                #endregion
+
+                #endregion Cell填值
             }
             SqlExecute(dt);
             return true;
@@ -253,54 +261,67 @@ namespace ImportExcel
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "001";
                     break;
+
                 case "因操行成績因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "002";
                     break;
+
                 case "因志趣不合因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "003";
                     break;
+
                 case "因逾期未註冊因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "004";
                     break;
+
                 case "因休學逾期未復學因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "005";
                     break;
+
                 case "因懷孕因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "006";
                     break;
+
                 case "因育嬰因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "007";
                     break;
+
                 case "因病因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "011";
                     break;
+
                 case "因工作需求因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "012";
                     break;
+
                 case "因經濟困難因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "013";
                     break;
+
                 case "因生涯規劃因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "014";
                     break;
+
                 case "其他因素(不含死亡)":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "008";
                     break;
+
                 case "因開除學籍因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "009";
                     break;
+
                 case "因死亡因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "010";
@@ -321,7 +342,6 @@ DEP_DET_ID='{2}' AND STATUS='{3}'  AND GENDER='{4}'  AND DEPARTMENT_NAME='{5}' A
                     newdr.ItemArray = dr.ItemArray;
                     dt.Rows.Add(newdr);
                 }
-
             }
         }
 
@@ -331,13 +351,11 @@ DEP_DET_ID='{2}' AND STATUS='{3}'  AND GENDER='{4}'  AND DEPARTMENT_NAME='{5}' A
                 return;
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), data.Rows[0]["SEMESTER"].ToString());
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)
             {
                 //string key = Agent_Conn.ActiveucClient.GetHexKey(Agent_Conn.ActiveucClient.GetSysKey("SEQ_RPT"));
-
 
                 string Sql = string.Format(@"
 INSERT INTO SYS_RPT_STUDENT10

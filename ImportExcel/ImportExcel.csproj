@@ -1641,10 +1641,6 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\HEIP.Web.Api\IP_Web.Service.Api.csproj">
-      <Project>{eb469f45-6a6e-46d4-a554-1a7f23f54dd2}</Project>
-      <Name>IP_Web.Service.Api</Name>
-    </ProjectReference>
     <ProjectReference Include="..\IP_Web.DataAccess.IP\IP_Web.DataAccess.IP.csproj">
       <Project>{053b2458-becf-45d1-91b1-09e28b183a70}</Project>
       <Name>IP_Web.DataAccess.IP</Name>
@@ -1668,6 +1664,10 @@
     <ProjectReference Include="..\IP_Web.Domain\IP_Web.Domain.Ulist.csproj">
       <Project>{d3e38e5e-a0c0-42e3-bf7a-ff283e5652d8}</Project>
       <Name>IP_Web.Domain.Ulist</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.ReportBase\IP_Web.ReportBase.csproj">
+      <Project>{D5257DAE-6D14-465D-9DA3-0433E0530EC5}</Project>
+      <Name>IP_Web.ReportBase</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Service.Base\IP_Web.Service.Base.csproj">
       <Project>{BCA79990-3E39-447D-823E-1A3EBD04ED45}</Project>

@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.Interface;
+﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
@@ -28,8 +27,9 @@ namespace ImportExcel.OpenData
         public string TempUniName = string.Empty;
         public string DataSource = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmSirdEmployMentCounselor()
         {
             InitializeComponent();
@@ -172,9 +172,11 @@ key
                             case "上":
                                 objRequirement.SEMESTER = "1";
                                 break;
+
                             case "下":
                                 objRequirement.SEMESTER = "2";
                                 break;
+
                             default:
                                 objRequirement.SEMESTER = cellValue;
                                 break;
@@ -201,8 +203,6 @@ key
                                 objRequirement.SERVICE_KIND = cellValue.Trim();
                                 break;
                         }
-
-
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("是否具有專業證照"))
                     {
@@ -225,7 +225,7 @@ key
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("輔導人員數"))
                     {
                         int count = 0;
-                        int.TryParse(cellValue.Trim(),out count);
+                        int.TryParse(cellValue.Trim(), out count);
                         objRequirement.COUNSELOR = count;
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("就業輔導人員數"))
@@ -235,6 +235,7 @@ key
                         objRequirement.EMPLOYMENT_COUNSELOR = count;
                     }
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
@@ -243,7 +244,4 @@ key
             return true;
         }
     }
-
-
-    
 }

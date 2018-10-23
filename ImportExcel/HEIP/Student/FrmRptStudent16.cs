@@ -9,7 +9,6 @@ using System.Windows.Forms;
 using NPOI.XSSF.UserModel;
 using System.IO;
 using NPOI.SS.UserModel;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -22,8 +21,8 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmRptStudent16()
         {
@@ -79,7 +78,6 @@ namespace ImportExcel
                     }
                 }
 
-
                 workbook = null;
                 ISheet = null;
             }
@@ -115,7 +113,6 @@ namespace ImportExcel
                             dr["SEMESTER"] = crow.GetCell(j).ToString();
                         if (headerRow.GetCell(j).ToString() == "學校代碼")
                         {
-
                             dr["UNIVERSITY_ID"] = crow.GetCell(j).ToString().PadLeft(4, '0');
                             dr["UNIVERSITY_KEY"] = Public.GetUniversityKey(dr["UNIVERSITY_ID"].ToString());
                         }
@@ -168,7 +165,6 @@ namespace ImportExcel
                             newdr.ItemArray = dr.ItemArray;
                             dt.Rows.Add(newdr);
                         }
-                      
                     }
                 }
                 //if (TempUniName == string.Empty)
@@ -180,18 +176,17 @@ namespace ImportExcel
                 //    dt.Rows.Clear();
                 //    TempUniName = UniName;
                 //}
-//                if (!string.IsNullOrEmpty(dr["UNIVERSITY_ID"].ToString().Trim()) && int.Parse(dr["COUNT"].ToString()) > 0)
-//                {
-//                    DataRow[] drold = dt.Select(string.Format(@"UNIVERSITY_ID='{0}'
-//AND DEP_DET_ID='{1}' AND  GENDER='{2}' AND COUNTY_ID='{3}' AND AREA='{4}'"
-//                        , dr["UNIVERSITY_ID"].ToString()
-//                        , dr["DEP_DET_ID"].ToString(), dr["GENDER"].ToString(), dr["COUNTY_ID"].ToString(), dr["AREA"].ToString()));
-//                    if (drold.Length > 0)
-//                        drold[0]["COUNT"] = int.Parse(drold[0]["COUNT"].ToString()) + int.Parse(dr["COUNT"].ToString());
-//                    else
-//                        dt.Rows.Add(dr);
-//                }
-
+                //                if (!string.IsNullOrEmpty(dr["UNIVERSITY_ID"].ToString().Trim()) && int.Parse(dr["COUNT"].ToString()) > 0)
+                //                {
+                //                    DataRow[] drold = dt.Select(string.Format(@"UNIVERSITY_ID='{0}'
+                //AND DEP_DET_ID='{1}' AND  GENDER='{2}' AND COUNTY_ID='{3}' AND AREA='{4}'"
+                //                        , dr["UNIVERSITY_ID"].ToString()
+                //                        , dr["DEP_DET_ID"].ToString(), dr["GENDER"].ToString(), dr["COUNTY_ID"].ToString(), dr["AREA"].ToString()));
+                //                    if (drold.Length > 0)
+                //                        drold[0]["COUNT"] = int.Parse(drold[0]["COUNT"].ToString()) + int.Parse(dr["COUNT"].ToString());
+                //                    else
+                //                        dt.Rows.Add(dr);
+                //                }
             }
             SqlExecute(dt);
             return true;
@@ -203,12 +198,10 @@ namespace ImportExcel
                 return;
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), data.Rows[0]["SEMESTER"].ToString());
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)
             {
-
                 //string key = Agent_Conn.ActiveucClient.GetHexKey(Agent_Conn.ActiveucClient.GetSysKey("SEQ_RPT"));
                 string Sql = string.Format(@"
 INSERT INTO SYS_RPT_STUDENT17

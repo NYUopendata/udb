@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.ExternalInputModel;
+﻿using ImportExcel.ExternalInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -26,14 +25,13 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmGraduateCreditStructure()
         {
             InitializeComponent();
         }
-
 
         public FrmGraduateCreditStructure(string strGet)
         {
@@ -92,7 +90,9 @@ namespace ImportExcel
                 if (row.RowNum.Equals(0))
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+
                 #region Cell填值
+
                 GraduateCreditStructure objRequirement = new GraduateCreditStructure();
                 foreach (ICell cell in row.Cells)
                 {
@@ -108,9 +108,11 @@ namespace ImportExcel
                             case "上":
                                 objRequirement.SEMESTER = "1";
                                 break;
+
                             case "下":
                                 objRequirement.SEMESTER = "2";
                                 break;
+
                             default:
                                 objRequirement.SEMESTER = cellValue.ToString();
                                 break;
@@ -181,9 +183,10 @@ namespace ImportExcel
                     {
                         objRequirement.TOTAL = decimal.Parse(cellValue.ToString());
                     }
-
                 }
-                #endregion
+
+                #endregion Cell填值
+
                 requirementList.Add(objRequirement);
             }
             SqlobjExecute(requirementList);
@@ -197,7 +200,6 @@ namespace ImportExcel
             {
                 string Mstkey = Public.GetRptMstKey(requirementList.FirstOrDefault().YEAR, requirementList.FirstOrDefault().SEMESTER);
                 requirementList.ForEach(x => x.RPT_MST_KEY = Mstkey);
-                SysSeq api = new SysSeq();
                 string[] key = IPEntities.GetsysKey("SEQ_RPT", requirementList.Count() * 10);
                 int i = 0;
                 foreach (GraduateCreditStructure obj in requirementList)
@@ -226,13 +228,12 @@ namespace ImportExcel
             }
             catch (Exception ex)
             {
-
             }
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
 
-        public string CreateSql(GraduateCreditStructure obj,string key, string classType, string subjectType,decimal Credits)
+        public string CreateSql(GraduateCreditStructure obj, string key, string classType, string subjectType, decimal Credits)
         {
             string Sql = string.Format(@"INSERT INTO SBR_GRADUATE_CREDIT_STRUCTURE
 (CREDIT_STRUCTURE_KEY
@@ -265,7 +266,7 @@ key
 , subjectType
 , Credits
 , "Y"
-, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1,obj.ISCED_ID);
+, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1, obj.ISCED_ID);
             return Sql;
         }
 

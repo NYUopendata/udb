@@ -9,7 +9,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -142,8 +141,6 @@ namespace ImportExcel
                                     dr["ORG"] = crow.GetCell(j).ToString().Trim();
                                     break;
                             }
-
-                            
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "是否支領彈性薪資")
                         {

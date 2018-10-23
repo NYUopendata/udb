@@ -9,30 +9,32 @@ using System.Windows.Forms;
 using NPOI.XSSF.UserModel;
 using System.IO;
 using NPOI.SS.UserModel;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
 {
     public partial class FrmRptSchool5 : BaseForm, ImportAction
     {
-          public string strYear = string.Empty;
+        public string strYear = string.Empty;
         public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmRptSchool5()
         {
             InitializeComponent();
         }
+
         public FrmRptSchool5(string strGet)
         {
             InitializeComponent();
             this.strAuto = strGet;
         }
+
         private void FrmRptSchool5_Load(object sender, EventArgs e)
         {
             if (strAuto != "Y") return;
@@ -75,7 +77,6 @@ namespace ImportExcel
                     {
                     }
                 }
-
 
                 workbook = null;
                 ISheet = null;
@@ -134,25 +135,27 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "學生類別")
                         {
-                            switch(crow.GetCell(j).ToString().Trim())
+                            switch (crow.GetCell(j).ToString().Trim())
                             {
                                 case "一年級學生":
                                     dr["RESIDENT_IDENTIFICATION"] = "Y";
                                     break;
+
                                 case "非一年級學生":
                                     dr["RESIDENT_IDENTIFICATION"] = "N";
                                     break;
+
                                 case "其他":
                                     dr["RESIDENT_IDENTIFICATION"] = "O";
                                     break;
+
                                 default:
                                     dr["RESIDENT_IDENTIFICATION"] = crow.GetCell(j).ToString().Trim();
                                     break;
                             }
-                            
                         }
                         string Gender = "女";
-                        if (headerRow.GetCell(j).ToString().Trim() == string.Format("申請學校宿舍人數({0})",Gender))
+                        if (headerRow.GetCell(j).ToString().Trim() == string.Format("申請學校宿舍人數({0})", Gender))
                         {
                             decimal.TryParse(crow.GetCell(j).ToString().Trim().Replace("'", "''").Replace(",", "").Replace("_", "").Trim(), out AREA_TYPE_A);
                             dr["COUNT"] = AREA_TYPE_A;
@@ -236,9 +239,8 @@ namespace ImportExcel
         {
             if (data.Rows.Count == 0)
                 return;
-            
+
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)
@@ -261,6 +263,7 @@ VALUES
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
+
         public DataTable Data()
         {
             DataTable obj = new DataTable();

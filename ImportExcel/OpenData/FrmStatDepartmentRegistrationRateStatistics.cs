@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.Interface;
+﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
@@ -30,8 +29,9 @@ namespace ImportExcel.OpenData
         public string StudentStatus = string.Empty;
         public string FileName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmStatDepartmentRegistrationRateStatistics()
         {
             InitializeComponent();
@@ -172,9 +172,10 @@ namespace ImportExcel.OpenData
 
                     if (HeaderValue.Trim() == "新生註冊率")
                     {
-                        objRequirement.REGISTER_PERCENT = Math.Round(decimal.Parse(cellValue.ToString()),4,MidpointRounding.AwayFromZero);
+                        objRequirement.REGISTER_PERCENT = Math.Round(decimal.Parse(cellValue.ToString()), 4, MidpointRounding.AwayFromZero);
                     }
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
@@ -182,6 +183,7 @@ namespace ImportExcel.OpenData
             Execute(requirementList);
             return true;
         }
+
         public string CreateSql(STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS obj, string key)
         {
             string ExecuteSql = string.Format(@"INSERT INTO STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS
@@ -231,6 +233,7 @@ key
 , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return ExecuteSql;
         }
+
         public void Execute(IEnumerable<STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS> dataList)
         {
             string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().YEAR, dataList.FirstOrDefault().SEMESTER);

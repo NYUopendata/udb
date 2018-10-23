@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.Interface;
+﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
@@ -30,8 +29,8 @@ namespace ImportExcel.OpenData
         public string StudentStatus = string.Empty;
         public string FileName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmSirdIndustryCooperativeResearchProject()
         {
@@ -146,10 +145,9 @@ namespace ImportExcel.OpenData
                     //政府部門資助其他計畫
                     if (HeaderValue.Trim() == "全校總經費")
                     {
-
                         decimal count = 0;
                         count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.DetailProject.Add(new ResearchProject { FUND_CATEGORY = "T", PROJECT_CATEGORY="N", NT = Math.Round(count, 0, MidpointRounding.AwayFromZero) });
+                        objRequirement.DetailProject.Add(new ResearchProject { FUND_CATEGORY = "T", PROJECT_CATEGORY = "N", NT = Math.Round(count, 0, MidpointRounding.AwayFromZero) });
                     }
                     if (HeaderValue.Trim() == "政府部門資助產學合作計畫")
                     {
@@ -226,6 +224,7 @@ namespace ImportExcel.OpenData
                         objRequirement.DetailProject.Add(new ResearchProject { FUND_CATEGORY = "O", PROJECT_CATEGORY = "D", NT = Math.Round(count, 0, MidpointRounding.AwayFromZero) });
                     }
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
@@ -283,7 +282,6 @@ key
                     lstsql.Add(CreateSql(data, project, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
                     i++;
                 }
-
             }
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);

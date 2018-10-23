@@ -9,7 +9,6 @@ using System.Windows.Forms;
 using NPOI.XSSF.UserModel;
 using System.IO;
 using NPOI.SS.UserModel;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -22,17 +21,20 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmRptSchool3()
         {
             InitializeComponent();
         }
+
         public FrmRptSchool3(string strGet)
         {
             InitializeComponent();
             this.strAuto = strGet;
         }
+
         private void FrmRptSchool3_Load(object sender, EventArgs e)
         {
             if (strAuto != "Y") return;
@@ -75,7 +77,6 @@ namespace ImportExcel
                     {
                     }
                 }
-
 
                 workbook = null;
                 ISheet = null;
@@ -130,7 +131,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "縣市別")
                         {
-                            dr["COUNTY"] =Public.GetCountID(crow.GetCell(j).ToString().Trim());
+                            dr["COUNTY"] = Public.GetCountID(crow.GetCell(j).ToString().Trim());
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "宿舍名稱")
                         {
@@ -150,15 +151,13 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "男生宿舍總面積")
                         {
-
                             decimal.TryParse(crow.GetCell(j).ToString().Trim().Replace("'", "''").Replace(",", "").Replace("_", "").Trim(), out AREA_TYPE_A);
                             dr["DORMITORY_AREA"] = AREA_TYPE_A;
-                            if(headerRow.GetCell(j).ToString().Trim().Contains("女"))
+                            if (headerRow.GetCell(j).ToString().Trim().Contains("女"))
                                 dr["GENDER"] = "Female";
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
                                 dr["GENDER"] = "Male";
                         }
-                        
                     }
                 }
                 if (!string.IsNullOrEmpty(dr["UNIVERSITY_ID"].ToString().Trim()))
@@ -177,18 +176,17 @@ namespace ImportExcel
             SqlExecute(dt);
             return true;
         }
+
         public void SqlExecute(DataTable data)
         {
             if (data.Rows.Count == 0)
-                return ;
+                return;
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), data.Rows[0]["SEMESTER"].ToString());
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)
             {
-
                 //string key = Agent_Conn.ActiveucClient.GetHexKey(Agent_Conn.ActiveucClient.GetSysKey("SEQ_RPT"));
                 string Sql = string.Format(@"
 INSERT INTO SYS_RPT_SCHOOL3
@@ -206,6 +204,7 @@ VALUES
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
+
         public DataTable Data()
         {
             DataTable obj = new DataTable();

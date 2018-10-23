@@ -8,7 +8,6 @@ using System.Text;
 using System.Windows.Forms;
 using NPOI.XSSF.UserModel;
 using System.IO;
-using HEIP.Web.Api;
 using NPOI.SS.UserModel;
 using IP_Web.DataAccess.IP;
 
@@ -22,17 +21,20 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmRptStudent9()
         {
             InitializeComponent();
         }
+
         public FrmRptStudent9(string strGet)
         {
             InitializeComponent();
             this.strAuto = strGet;
         }
+
         private void FrmRptStudent9_Load(object sender, EventArgs e)
         {
             if (strAuto != "Y") return;
@@ -69,7 +71,6 @@ namespace ImportExcel
                         continue;
                     StudentImport(ISheet, ref table);
                 }
-
 
                 workbook = null;
                 ISheet = null;
@@ -108,9 +109,11 @@ namespace ImportExcel
                                 case "上":
                                     dr["SEMESTER"] = 1;
                                     break;
+
                                 case "下":
                                     dr["SEMESTER"] = 2;
                                     break;
+
                                 default:
                                     dr["SEMESTER"] = crow.GetCell(j).ToString();
                                     break;
@@ -118,8 +121,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString() == "學校代碼")
                         {
-
-                            dr["UNIVERSITY_ID"] = crow.GetCell(j).ToString().PadLeft(4,'0');
+                            dr["UNIVERSITY_ID"] = crow.GetCell(j).ToString().PadLeft(4, '0');
                             dr["UNIVERSITY_KEY"] = Public.GetUniversityKey(dr["UNIVERSITY_ID"].ToString());
                         }
                         if (headerRow.GetCell(j).ToString() == "學校名稱")
@@ -154,9 +156,11 @@ namespace ImportExcel
                                 case "一般生":
                                     dr["STATUS"] = "N";
                                     break;
+
                                 case "原住民":
                                     dr["STATUS"] = "Y";
                                     break;
+
                                 default:
                                     dr["STATUS"] = crow.GetCell(j).ToString().Trim();
                                     break;
@@ -171,11 +175,13 @@ namespace ImportExcel
                             switch (crow.GetCell(j).ToString().Trim())
                             {
                                 case "男":
-                                    dr["GENDER"]="Male";
+                                    dr["GENDER"] = "Male";
                                     break;
+
                                 case "女":
                                     dr["GENDER"] = "Female";
                                     break;
+
                                 default:
                                     dr["GENDER"] = crow.GetCell(j).ToString().Trim();
                                     break;
@@ -262,17 +268,17 @@ namespace ImportExcel
                             InsertDataRow(headerRow.GetCell(j).ToString().Trim(), crow.GetCell(j).ToString(), dr, ref dt);
                     }
                 }
-//                if (!string.IsNullOrEmpty(dr["UNIVERSITY_ID"].ToString().Trim()) && int.Parse(dr["COUNT"].ToString()) > 0)
-//                {
-//                    DataRow[] drold = dt.Select(string.Format(@"UNIVERSITY_ID='{0}' AND DEPARTMENT_ID='{1}' AND
-//DEP_DET_ID='{2}' AND STATUS='{3}' AND TERM='{4}' AND FACTOR='{5}' AND GENDER='{6}' AND DEPARTMENT_NAME='{6}'"
-//                       , dr["UNIVERSITY_ID"].ToString(), dr["DEPARTMENT_ID"].ToString(), dr["DEP_DET_ID"].ToString()
-//                       , dr["STATUS"].ToString(), dr["TERM"].ToString(), dr["FACTOR"].ToString(), dr["GENDER"].ToString(), dr["DEPARTMENT_NAME"].ToString()));
-//                    if (drold.Length > 0)
-//                        drold[0]["COUNT"] = int.Parse(drold[0]["COUNT"].ToString()) + int.Parse(dr["COUNT"].ToString());
-//                    else
-//                        dt.Rows.Add(dr);
-//                }
+                //                if (!string.IsNullOrEmpty(dr["UNIVERSITY_ID"].ToString().Trim()) && int.Parse(dr["COUNT"].ToString()) > 0)
+                //                {
+                //                    DataRow[] drold = dt.Select(string.Format(@"UNIVERSITY_ID='{0}' AND DEPARTMENT_ID='{1}' AND
+                //DEP_DET_ID='{2}' AND STATUS='{3}' AND TERM='{4}' AND FACTOR='{5}' AND GENDER='{6}' AND DEPARTMENT_NAME='{6}'"
+                //                       , dr["UNIVERSITY_ID"].ToString(), dr["DEPARTMENT_ID"].ToString(), dr["DEP_DET_ID"].ToString()
+                //                       , dr["STATUS"].ToString(), dr["TERM"].ToString(), dr["FACTOR"].ToString(), dr["GENDER"].ToString(), dr["DEPARTMENT_NAME"].ToString()));
+                //                    if (drold.Length > 0)
+                //                        drold[0]["COUNT"] = int.Parse(drold[0]["COUNT"].ToString()) + int.Parse(dr["COUNT"].ToString());
+                //                    else
+                //                        dt.Rows.Add(dr);
+                //                }
                 //if (TempUniName == string.Empty)
                 //    TempUniName = UniName;
                 //else if (TempUniName != string.Empty && TempUniName != UniName)
@@ -291,168 +297,200 @@ namespace ImportExcel
             double Count = 0;
             double.TryParse(Cell.Replace(",", "").Replace("_", "").Trim(), out Count);
             dr["COUNT"] = Count;
-            switch(Header)
+            switch (Header)
             {
                 case "學期內新辦理休學人數因病因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "001";
                     dr["TERM"] = "NEW";
                     break;
+
                 case "學期內新辦理休學人數因經濟困難因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "002";
                     dr["TERM"] = "NEW";
                     break;
+
                 case "學期內新辦理休學人數因學業成績因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "010";
                     dr["TERM"] = "NEW";
                     break;
+
                 case "學期內新辦理休學人數因志趣不合因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "011";
                     dr["TERM"] = "NEW";
                     break;
+
                 case "學期內新辦理休學人數因工作需求因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "004";
                     dr["TERM"] = "NEW";
                     break;
+
                 case "學期內新辦理休學人數因懷孕因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "005";
                     dr["TERM"] = "NEW";
                     break;
+
                 case "學期內新辦理休學人數因育嬰因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "006";
                     dr["TERM"] = "NEW";
                     break;
+
                 case "學期內新辦理休學人數因兵役因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "012";
                     dr["TERM"] = "NEW";
                     break;
+
                 case "學期內新辦理休學人數因出國因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "013";
                     dr["TERM"] = "NEW";
                     break;
+
                 case "學期內新辦理休學人數因論文因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "014";
                     dr["TERM"] = "NEW";
                     break;
+
                 case "學期內新辦理休學人數因適應不良因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "015";
                     dr["TERM"] = "NEW";
                     break;
+
                 case "學期內新辦理休學人數因家人傷病因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "016";
                     dr["TERM"] = "NEW";
                     break;
+
                 case "學期內新辦理休學人數因考試訓練因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "017";
                     dr["TERM"] = "NEW";
                     break;
+
                 case "學期內新辦理休學人數其他因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "008";
                     dr["TERM"] = "NEW";
                     break;
+
                 case "學期內休學減少人數因辦理復學":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "009";
                     dr["TERM"] = "CHANGE";
                     break;
+
                 case "學期內休學減少人數因懷孕因素消失復學":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "005";
                     dr["TERM"] = "CHANGE";
                     break;
+
                 case "學期內休學減少人數因育嬰因素消失復學":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "006";
                     dr["TERM"] = "CHANGE";
                     break;
+
                 case "學期內休學減少人數因退學因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "018";
                     dr["TERM"] = "CHANGE";
                     break;
+
                 case "學期內休學減少人數其他因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "008";
                     dr["TERM"] = "CHANGE";
                     break;
+
                 case "至學期底總休學人數因病因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "001";
                     dr["TERM"] = "TOTAL";
                     break;
+
                 case "至學期底總休學人數因經濟困難因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "002";
                     dr["TERM"] = "TOTAL";
                     break;
+
                 case "至學期底總休學人數因學業成績因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "010";
                     dr["TERM"] = "TOTAL";
                     break;
+
                 case "至學期底總休學人數因志趣不合因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "011";
                     dr["TERM"] = "TOTAL";
                     break;
+
                 case "至學期底總休學人數因工作需求因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "004";
                     dr["TERM"] = "TOTAL";
                     break;
+
                 case "至學期底總休學人數因懷孕因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "005";
                     dr["TERM"] = "TOTAL";
                     break;
+
                 case "至學期底總休學人數因育嬰因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "006";
                     dr["TERM"] = "TOTAL";
                     break;
+
                 case "至學期底總休學人數因兵役因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "012";
                     dr["TERM"] = "TOTAL";
                     break;
+
                 case "至學期底總休學人數因出國因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "013";
                     dr["TERM"] = "TOTAL";
                     break;
+
                 case "至學期底總休學人數因論文因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "014";
                     dr["TERM"] = "TOTAL";
                     break;
+
                 case "至學期底總休學人數因適應不良因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "015";
                     dr["TERM"] = "TOTAL";
                     break;
+
                 case "至學期底總休學人數因家人傷病因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "016";
                     dr["TERM"] = "TOTAL";
                     break;
+
                 case "至學期底總休學人數因考試訓練因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "017";
                     dr["TERM"] = "TOTAL";
                     break;
+
                 case "至學期底總休學人數其他因素":
                     dr["COUNT"] = Count;
                     dr["FACTOR"] = "008";
@@ -474,7 +512,6 @@ DEP_DET_ID='{2}' AND STATUS='{3}'  AND GENDER='{4}'  AND DEPARTMENT_NAME='{5}' A
                     newdr.ItemArray = dr.ItemArray;
                     dt.Rows.Add(newdr);
                 }
-
             }
         }
 
@@ -484,7 +521,6 @@ DEP_DET_ID='{2}' AND STATUS='{3}'  AND GENDER='{4}'  AND DEPARTMENT_NAME='{5}' A
                 return;
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), data.Rows[0]["SEMESTER"].ToString());
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)

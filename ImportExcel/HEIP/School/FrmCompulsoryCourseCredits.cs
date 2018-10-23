@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.ExternalInputModel;
+﻿using ImportExcel.ExternalInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -26,13 +25,13 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmCompulsoryCourseCredits()
         {
             InitializeComponent();
         }
-
 
         public FrmCompulsoryCourseCredits(string strGet)
         {
@@ -91,7 +90,9 @@ namespace ImportExcel
                 if (row.RowNum.Equals(0))
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+
                 #region Cell填值
+
                 CompulsoryCourseCredits objRequirement = new CompulsoryCourseCredits();
                 foreach (ICell cell in row.Cells)
                 {
@@ -107,9 +108,11 @@ namespace ImportExcel
                             case "上":
                                 objRequirement.SEMESTER = "1";
                                 break;
+
                             case "下":
                                 objRequirement.SEMESTER = "2";
                                 break;
+
                             default:
                                 objRequirement.SEMESTER = cellValue.ToString();
                                 break;
@@ -149,9 +152,10 @@ namespace ImportExcel
                         objRequirement.ELECTIVE_CREDITS = decimal.Parse(cellValue.ToString());
                     }
                 }
-                #endregion
-                requirementList.Add(objRequirement);
 
+                #endregion Cell填值
+
+                requirementList.Add(objRequirement);
             }
             SqlobjExecute(requirementList);
             return true;
@@ -164,7 +168,6 @@ namespace ImportExcel
                 List<string> lstsql = new List<string>();
                 string Mstkey = Public.GetRptMstKey(requirementList.FirstOrDefault().YEAR, requirementList.FirstOrDefault().SEMESTER);
                 requirementList.ForEach(x => x.RPT_MST_KEY = Mstkey);
-                SysSeq api = new SysSeq();
                 string[] key = IPEntities.GetsysKey("SEQ_RPT", requirementList.Count());
                 int i = 0;
                 foreach (CompulsoryCourseCredits obj in requirementList)
@@ -189,19 +192,19 @@ namespace ImportExcel
                     VALUES
                     ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}','{12}','{13}','{14}','{15}')"
             , key[i].Replace('[', ' ').Replace(']', ' ').Trim(), 1
-            , obj.RPT_MST_KEY, obj.UNIVERSITY_KEY, obj.COLLAGE_NAME, obj.DEPARTMENT_ID==string.Empty?"N": obj.DEPARTMENT_ID, obj.DEPARTMENT_NAME, obj.DEP_DET_ID,obj.COMPULSORY_CREDITS,obj.ELECTIVE_CREDITS, "Y"
-            , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1,obj.ISCED_ID);
+            , obj.RPT_MST_KEY, obj.UNIVERSITY_KEY, obj.COLLAGE_NAME, obj.DEPARTMENT_ID == string.Empty ? "N" : obj.DEPARTMENT_ID, obj.DEPARTMENT_NAME, obj.DEP_DET_ID, obj.COMPULSORY_CREDITS, obj.ELECTIVE_CREDITS, "Y"
+            , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1, obj.ISCED_ID);
                     i++;
                     lstsql.Add(Sql);
+                }
+                string Error = string.Empty;
+                Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
             }
-            string Error = string.Empty;
-            Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
-            }
-            catch(Exception ex)
+            catch (Exception ex)
             {
-
             }
         }
+
         public void SqlExecute(DataTable data)
         {
             throw new NotImplementedException();

@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.Interface;
+﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
@@ -31,12 +30,14 @@ namespace ImportExcel.OpenData
         public string FileName = string.Empty;
         public string YearType = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmAccountingBalanceSheet()
         {
             InitializeComponent();
         }
+
         public FrmAccountingBalanceSheet(string strGet)
         {
             InitializeComponent();
@@ -160,6 +161,7 @@ namespace ImportExcel.OpenData
                         objRequirement.BALANCE_PERCENT = Math.Round(count * 100, 2, MidpointRounding.AwayFromZero);
                     }
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);

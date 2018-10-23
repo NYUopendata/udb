@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.ExternalInputModel;
+﻿using ImportExcel.ExternalInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -27,14 +26,13 @@ namespace ImportExcel
         public string TempUniName = string.Empty;
         public string DataSource = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmUniversityFundsManagmentCommittee()
         {
             InitializeComponent();
         }
-
 
         public FrmUniversityFundsManagmentCommittee(string strGet)
         {
@@ -97,7 +95,9 @@ namespace ImportExcel
                 if (row.RowNum.Equals(0))
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+
                 #region Cell填值
+
                 UniversityFundsManagmentCommittee objRequirement = new UniversityFundsManagmentCommittee();
                 foreach (ICell cell in row.Cells)
                 {
@@ -113,9 +113,11 @@ namespace ImportExcel
                             case "上":
                                 objRequirement.SEMESTER = "1";
                                 break;
+
                             case "下":
                                 objRequirement.SEMESTER = "2";
                                 break;
+
                             default:
                                 objRequirement.SEMESTER = cellValue.ToString();
                                 break;
@@ -134,9 +136,11 @@ namespace ImportExcel
                             case "男":
                                 objRequirement.GENDER = "Male";
                                 break;
+
                             case "女":
                                 objRequirement.GENDER = "Female";
                                 break;
+
                             default:
                                 objRequirement.GENDER = cellValue.ToString();
                                 break;
@@ -154,18 +158,23 @@ namespace ImportExcel
                             case "校長":
                                 objRequirement.DEPUTY = "Principal";
                                 break;
+
                             case "校內專業人士":
                                 objRequirement.DEPUTY = "Inter Professionals";
                                 break;
+
                             case "校外專業人士":
                                 objRequirement.DEPUTY = "External Professionals";
                                 break;
+
                             case "校內教職員":
                                 objRequirement.DEPUTY = "Staff";
                                 break;
+
                             case "其他":
                                 objRequirement.DEPUTY = "Other";
                                 break;
+
                             default:
                                 objRequirement.DEPUTY = cellValue.ToString();
                                 break;
@@ -179,18 +188,19 @@ namespace ImportExcel
                         objRequirement.FEMALE_COUNT = int.Parse(cellValue.ToString());
                 }
                 requirementList.Add(objRequirement);
-                #endregion
+
+                #endregion Cell填值
             }
             SqlobjExecute(requirementList);
             return true;
         }
+
         public void SqlobjExecute(List<UniversityFundsManagmentCommittee> requirementList)
         {
             List<string> lstsql = new List<string>();
 
             string Mstkey = Public.GetRptMstKey(requirementList.FirstOrDefault().YEAR, requirementList.FirstOrDefault().SEMESTER);
             requirementList.ForEach(x => x.RPT_MST_KEY = Mstkey);
-            SysSeq api = new SysSeq();
             if (DataSource.Equals("TVEDB"))
             {
                 string[] key = IPEntities.GetsysKey("SEQ_RPT", requirementList.Count() * 2);
@@ -201,39 +211,38 @@ namespace ImportExcel
                     i++;
                     lstsql.Add(CreateSql(obj, key[i].Replace('[', ' ').Replace(']', ' ').Trim(), "Female", obj.FEMALE_COUNT));
                     i++;
-
                 }
             }
             else if (DataSource.Equals("HEDB"))
             {
                 List<UniversityFundsManagmentCommittee> hedbQuery = (from hedb in requirementList
-                                                                               group hedb by new
-                                                                               {
-                                                                                   hedb.YEAR
-                                                                               ,
-                                                                                   hedb.SEMESTER
-                                                                               ,
-                                                                                   hedb.RPT_MST_KEY
-                                                                               ,
-                                                                                   hedb.UNIVERSITY_KEY
-                                                                               ,
-                                                                                   hedb.DEPUTY
-                                                                               ,
-                                                                                   hedb.PERIOD
-                                                                               ,
-                                                                                   hedb.GENDER
-                                                                               } into g
-                                                                               select new UniversityFundsManagmentCommittee()
-                                                                               {
-                                                                                   YEAR = g.Key.YEAR,
-                                                                                   SEMESTER = g.Key.SEMESTER,
-                                                                                   RPT_MST_KEY = g.Key.RPT_MST_KEY,
-                                                                                   UNIVERSITY_KEY = g.Key.UNIVERSITY_KEY,
-                                                                                   DEPUTY = g.Key.DEPUTY,
-                                                                                   PERIOD = g.Key.PERIOD,
-                                                                                   GENDER = g.Key.GENDER,
-                                                                                   COUNT = g.Count()
-                                                                               }).ToList();
+                                                                     group hedb by new
+                                                                     {
+                                                                         hedb.YEAR
+                                                                     ,
+                                                                         hedb.SEMESTER
+                                                                     ,
+                                                                         hedb.RPT_MST_KEY
+                                                                     ,
+                                                                         hedb.UNIVERSITY_KEY
+                                                                     ,
+                                                                         hedb.DEPUTY
+                                                                     ,
+                                                                         hedb.PERIOD
+                                                                     ,
+                                                                         hedb.GENDER
+                                                                     } into g
+                                                                     select new UniversityFundsManagmentCommittee()
+                                                                     {
+                                                                         YEAR = g.Key.YEAR,
+                                                                         SEMESTER = g.Key.SEMESTER,
+                                                                         RPT_MST_KEY = g.Key.RPT_MST_KEY,
+                                                                         UNIVERSITY_KEY = g.Key.UNIVERSITY_KEY,
+                                                                         DEPUTY = g.Key.DEPUTY,
+                                                                         PERIOD = g.Key.PERIOD,
+                                                                         GENDER = g.Key.GENDER,
+                                                                         COUNT = g.Count()
+                                                                     }).ToList();
                 string[] key = IPEntities.GetsysKey("SEQ_RPT", hedbQuery.Count());
                 int i = 0;
                 foreach (UniversityFundsManagmentCommittee obj in hedbQuery)

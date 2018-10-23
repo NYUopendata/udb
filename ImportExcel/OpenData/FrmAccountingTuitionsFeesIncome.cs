@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.Interface;
+﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
@@ -31,13 +30,14 @@ namespace ImportExcel.OpenData
         public string FileName = string.Empty;
         public string YearType = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmAccountingTuitionsFeesIncome()
         {
             InitializeComponent();
         }
+
         public FrmAccountingTuitionsFeesIncome(string strGet)
         {
             InitializeComponent();
@@ -144,7 +144,6 @@ namespace ImportExcel.OpenData
 
                     if (HeaderValue.Trim() == "學雜費收入")
                     {
-
                         try
                         {
                             decimal count = 0;
@@ -152,11 +151,9 @@ namespace ImportExcel.OpenData
                             count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
                             objRequirement.TUITION_INCOME = count;
                         }
-                        catch(Exception ex)
+                        catch (Exception ex)
                         {
-
                         }
-
                     }
                     if (HeaderValue.Trim() == "總收入")
                     {
@@ -169,17 +166,16 @@ namespace ImportExcel.OpenData
                         }
                         catch (Exception ex)
                         {
-
                         }
-
                     }
                     if (HeaderValue.Trim() == "學雜費收入占總收入比率")
                     {
                         decimal count = 0;
                         count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.INCOME_PERCENT = Math.Round(count*100, 2, MidpointRounding.AwayFromZero);
+                        objRequirement.INCOME_PERCENT = Math.Round(count * 100, 2, MidpointRounding.AwayFromZero);
                     }
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
@@ -187,6 +183,7 @@ namespace ImportExcel.OpenData
             Execute(requirementList);
             return true;
         }
+
         public string CreateSql(ACCOUNTING_TUITIONS_FEES_INCOME obj, string key)
         {
             string ExecuteSql = string.Format(@"INSERT INTO ACCOUNTING_TUITIONS_FEES_INCOME
@@ -222,20 +219,20 @@ key
 , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return ExecuteSql;
         }
+
         public void Execute(IEnumerable<ACCOUNTING_TUITIONS_FEES_INCOME> dataList)
         {
             //string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().YEAR, dataList.FirstOrDefault().SEMESTER);
             dataList.ToList().ForEach(x => x.YEAR_TYPE = YearType);
             dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             //int.Parse(dataList.Select(x => new { Count = x.DetialStudentList.Count() }).SingleOrDefault().ToString());
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count());
             int i = 0;
             foreach (var data in dataList)
             {
-                    lstsql.Add(CreateSql(data, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
-                    i++;
+                lstsql.Add(CreateSql(data, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
+                i++;
             }
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);

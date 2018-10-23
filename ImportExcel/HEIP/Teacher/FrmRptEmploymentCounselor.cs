@@ -9,7 +9,6 @@ using System.Windows.Forms;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System.IO;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -24,6 +23,7 @@ namespace ImportExcel
         public Dictionary<string, string> DynamicArgList;
         private XSSFWorkbook workbook;
         private ISheet ISheet;
+
         public FrmRptEmploymentCounselor()
         {
             InitializeComponent();
@@ -90,7 +90,6 @@ namespace ImportExcel
         {
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), data.Rows[0]["SEMESTER"].ToString());
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)
@@ -152,9 +151,11 @@ VALUES
                                 case "上":
                                     dr["SEMESTER"] = 1;
                                     break;
+
                                 case "下":
                                     dr["SEMESTER"] = 2;
                                     break;
+
                                 default:
                                     dr["SEMESTER"] = crow.GetCell(j).ToString();
                                     break;
@@ -168,9 +169,6 @@ VALUES
                         }
                         ///專兼任	    是否具有專業證照	輔導人員數	就業輔導人員數
                         ///SERVICE_KIND HAVE_LICENSE        COUNSELOR   EMPLOYMENT_COUNSELOR
-
-
-
 
                         if (headerRow.GetCell(j).ToString().Trim() == "專兼任")
                         {
@@ -188,8 +186,6 @@ VALUES
                                     dr["SERVICE_KIND"] = crow.GetCell(j).ToString().Trim();
                                     break;
                             }
-
-
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "是否具有專業證照")
                         {

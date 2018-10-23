@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using IP_Web.DataAccess.IP;
+﻿using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
@@ -52,7 +51,6 @@ namespace ImportExcel
             }
 
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", Targetdt.Rows.Count);
             int num = 0;
             foreach (DataRow dr in Targetdt.Rows)

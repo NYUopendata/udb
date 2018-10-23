@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using NPOI.XSSF.UserModel;
+﻿using NPOI.XSSF.UserModel;
 using NPOI.SS.UserModel;
 using System;
 using System.Collections.Generic;
@@ -22,8 +21,9 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet sheet;
+        private XSSFWorkbook workbook;
+        private ISheet sheet;
+
         public FrmRptStudent20()
         {
             InitializeComponent();
@@ -78,7 +78,6 @@ namespace ImportExcel
                     }
                 }
 
-
                 workbook = null;
                 sheet = null;
             }
@@ -111,7 +110,6 @@ namespace ImportExcel
                             dr["SEMESTER"] = crow.GetCell(j).ToString();
                         if (headerRow.GetCell(j).ToString() == "學校代碼")
                         {
-
                             dr["UNIVERSITY_ID"] = crow.GetCell(j).ToString().PadLeft(4, '0');
                             dr["UNIVERSITY_KEY"] = Public.GetUniversityKey(dr["UNIVERSITY_ID"].ToString());
                         }
@@ -149,12 +147,15 @@ namespace ImportExcel
                                     case "新生招生名額":
                                         dr["KIND"] = "A";
                                         break;
+
                                     case "報名人數":
                                         dr["KIND"] = "B";
                                         break;
+
                                     case "錄取人數":
                                         dr["KIND"] = "C";
                                         break;
+
                                     case "實際註冊人數":
                                         dr["KIND"] = "D";
                                         break;
@@ -173,7 +174,6 @@ namespace ImportExcel
                                     newdr.ItemArray = dr.ItemArray;
                                     dt.Rows.Add(newdr);
                                 }
-                                    
                             }
                             else
                             {
@@ -188,9 +188,7 @@ namespace ImportExcel
                                     newdr.ItemArray = dr.ItemArray;
                                     dt.Rows.Add(newdr);
                                 }
-                                    
                             }
-                            
                         }
                     }
                 }
@@ -198,7 +196,6 @@ namespace ImportExcel
                 //{
                 //    dt.Rows.Add(dr);
                 //}
-
             }
             SqlExecute(dt);
             return true;
@@ -210,12 +207,10 @@ namespace ImportExcel
                 return;
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), data.Rows[0]["SEMESTER"].ToString());
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)
             {
-
                 //SysSeq api = new SysSeq();
                 //string key = api.GetSysKey("SEQ_RPT");
                 string Sql = string.Format(@"
@@ -247,7 +242,7 @@ VALUES
             obj.Columns.Add("UNIVERSITY_NAME");
             obj.Columns.Add("COLLEGE_NAME");
             obj.Columns.Add("ISCED_ID");
-            
+
             obj.Columns.Add("DEPARTMENT_ID");
             obj.Columns.Add("DEPARTMENT_NAME");
             obj.Columns.Add("DEP_DET_ID");

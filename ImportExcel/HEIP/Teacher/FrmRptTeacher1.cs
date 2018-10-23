@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using IP_Web.DataAccess.IP;
+﻿using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
@@ -49,7 +48,6 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-
             OpenFileDialog openFileDialog = new OpenFileDialog();
             openFileDialog.InitialDirectory = "c:\\";
             openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
@@ -139,9 +137,11 @@ namespace ImportExcel
                             case "上":
                                 dr["SEMESTER"] = 1;
                                 break;
+
                             case "下":
                                 dr["SEMESTER"] = 2;
                                 break;
+
                             default:
                                 dr["SEMESTER"] = cellValue.ToString();
                                 break;
@@ -165,7 +165,7 @@ namespace ImportExcel
                         dr["NAME"] = cellValue.ToString().Replace("'", "''");
                         continue;
                     }
-                        
+
                     if (HeaderValue.Trim() == "性別")
                     {
                         switch (cellValue.ToString().Trim())
@@ -214,13 +214,13 @@ namespace ImportExcel
                         dr["NATION"] = Public.GetNationid(cellValue.ToString().Trim());
                         continue;
                     }
-                        
+
                     if (HeaderValue.Trim() == "國籍代碼")
                     {
                         dr["NATION"] = cellValue.ToString().Trim();
                         continue;
                     }
-                       
+
                     if (HeaderValue.Trim() == "專兼任")
                     {
                         switch (cellValue.ToString().Trim())
@@ -244,7 +244,7 @@ namespace ImportExcel
                         dr["HOST_HIRES"] = cellValue.ToString().Trim().Replace("'", "''");
                         continue;
                     }
-                        
+
                     if (HeaderValue.Trim() == "主聘單位代碼")
                     {
                         dr["HOST_HIRES_ID"] = cellValue.ToString().Trim().Replace("'", "''");
@@ -260,25 +260,25 @@ namespace ImportExcel
                         dr["GATHERS_HIRES"] = cellValue.ToString().Trim().Replace("'", "''");
                         continue;
                     }
-                        
+
                     if (HeaderValue.Trim() == "合聘單位代碼")
                     {
                         dr["GATHERS_HIRES_ID"] = cellValue.ToString().Trim().Replace("'", "''");
                         continue;
                     }
-                        
+
                     if (HeaderValue.Trim() == "教師分類")
                     {
                         dr["TEACHER_KIND"] = cellValue.ToString().Trim().Replace("'", "''");
                         continue;
                     }
-                        
+
                     if (HeaderValue.Trim() == "聘書職級")
                     {
                         dr["CONTRACT_RANK"] = cellValue.ToString().Trim().Replace("'", "''");
                         continue;
                     }
-                        
+
                     if (HeaderValue.Trim() == "證書職級")
                     {
                         switch (cellValue.ToString().Trim())
@@ -290,18 +290,23 @@ namespace ImportExcel
                             case "2":
                                 dr["EDU_RANK"] = "副教授";
                                 break;
+
                             case "3":
                                 dr["EDU_RANK"] = "助理教授";
                                 break;
+
                             case "4":
                                 dr["EDU_RANK"] = "講師";
                                 break;
+
                             case "5":
                                 dr["EDU_RANK"] = "86年03月21日前之助教";
                                 break;
+
                             case "0":
                                 dr["EDU_RANK"] = "無";
                                 break;
+
                             default:
                                 dr["EDU_RANK"] = cellValue.ToString().Trim();
                                 break;
@@ -314,25 +319,25 @@ namespace ImportExcel
                         dr["CONTRACT_ID"] = cellValue.ToString().Trim().Replace("'", "''");
                         continue;
                     }
-                        
+
                     if (HeaderValue.Trim() == "最高學歷學校")
                     {
                         dr["HIGHEST_BACKGROUND"] = cellValue.ToString().Trim().Replace("'", "''");
                         continue;
                     }
-                        
+
                     if (HeaderValue.Trim() == "最高學歷學系")
                     {
                         dr["HIGHEST_DEPARTMENT"] = cellValue.ToString().Trim().Replace("'", "''");
                         continue;
                     }
-                        
+
                     if (HeaderValue.Trim() == "最高學位")
                     {
                         dr["HIGHEST_DEGREE"] = cellValue.ToString().Trim();
                         continue;
                     }
-                        
+
                     if (HeaderValue.Trim() == "每周授課時數")
                     {
                         Decimal Hours = 0;
@@ -363,13 +368,13 @@ namespace ImportExcel
                         dr["TEMPORARILY"] = cellValue.ToString().Trim();
                         continue;
                     }
-                        
+
                     if (HeaderValue.Trim() == "教師證書資格審定別")
                     {
                         dr["QUALIFY"] = cellValue.ToString().Trim();
                         continue;
                     }
-                        
+
                     if (HeaderValue.Trim() == "專任教師是否擔任產學合作計畫或委訓計畫主持人")
                     {
                         dr["IS_MANAGER"] = cellValue.ToString().Trim();
@@ -518,12 +523,15 @@ namespace ImportExcel
                             case "設計類":
                                 dr["SUBJECT_CLASSIFICATION"] = "Design";
                                 break;
+
                             case "運動競技類":
                                 dr["SUBJECT_CLASSIFICATION"] = "Sports";
                                 break;
+
                             case "其他":
                                 dr["SUBJECT_CLASSIFICATION"] = "Other";
                                 break;
+
                             default:
                                 dr["SUBJECT_CLASSIFICATION"] = cellValue.ToString().Trim();
                                 break;
@@ -560,16 +568,18 @@ namespace ImportExcel
                             case "英語":
                                 dr["LANGUAGE_OF_TEACHING"] = "E";
                                 break;
+
                             case "中文及英語":
                                 dr["LANGUAGE_OF_TEACHING"] = "C&E";
                                 break;
+
                             case "其他外語":
                                 dr["LANGUAGE_OF_TEACHING"] = "O";
                                 break;
+
                             default:
                                 dr["LANGUAGE_OF_TEACHING"] = cellValue.ToString().Trim();
                                 break;
-
                         }
                         continue;
                     }
@@ -598,7 +608,9 @@ namespace ImportExcel
                     dt.Rows.Add(dr);
                 }
             }
+
             #region 舊程式碼
+
             //for (int i = startRowCnt; i < ISheet.LastRowNum + 1; i++)
             //{
             //    DataRow dr = dt.NewRow();
@@ -746,7 +758,7 @@ namespace ImportExcel
             //                }
             //                //dr["EDU_RANK"] = crow.GetCell(j).ToString().Trim().Replace("'", "''");
             //            }
-                            
+
             //            if (headerRow.GetCell(j).ToString().Trim() == "聘書字號")
             //                dr["CONTRACT_ID"] = crow.GetCell(j).ToString().Trim().Replace("'", "''");
             //            if (headerRow.GetCell(j).ToString().Trim() == "最高學歷學校")
@@ -916,16 +928,18 @@ namespace ImportExcel
             //    {
             //        dt.Rows.Add(dr);
             //    }
-                //if (TempUniName == string.Empty)
-                //    TempUniName = UniName;
-                //else if (TempUniName != string.Empty && TempUniName != UniName)
-                //{
-                //    SqlExecute(dt);
-                //    dt.Rows.Clear();
-                //    TempUniName = UniName;
-                //}
+            //if (TempUniName == string.Empty)
+            //    TempUniName = UniName;
+            //else if (TempUniName != string.Empty && TempUniName != UniName)
+            //{
+            //    SqlExecute(dt);
+            //    dt.Rows.Clear();
+            //    TempUniName = UniName;
             //}
-            #endregion
+            //}
+
+            #endregion 舊程式碼
+
             SqlExecute(dt);
             return true;
         }
@@ -934,7 +948,6 @@ namespace ImportExcel
         {
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), data.Rows[0]["SEMESTER"].ToString());
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)

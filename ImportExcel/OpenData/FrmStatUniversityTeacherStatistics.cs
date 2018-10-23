@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.Interface;
+﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
@@ -32,8 +31,8 @@ namespace ImportExcel.OpenData
         public string FileName = string.Empty;
         public string Regular = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmStatUniversityTeacherStatistics()
         {
@@ -156,10 +155,10 @@ namespace ImportExcel.OpenData
                     {
                         objRequirement.COUNTY_ID = Public.GetCountID(Regex.Replace(cellValue, @"[\d-]", string.Empty).ToString().Trim());
                     }
-                    //教授男 教授女 
-                    //副教授男 副教授女    
-                    //助理教授男 助理教授女  
-                    //講師男 講師女 
+                    //教授男 教授女
+                    //副教授男 副教授女
+                    //助理教授男 助理教授女
+                    //講師男 講師女
 
                     if (HeaderValue.Trim() == "教授男")
                     {
@@ -193,10 +192,10 @@ namespace ImportExcel.OpenData
                     {
                         objRequirement.TeacherList.Add(new DetialTeacher { CONTRACT_RANK = "講師", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
-                    //教官男 教官女 
-                    //護理教師男 護理教師女   
-                    //護理臨床指導教師男 護理臨床指導教師女   
-                    //運動教練男 運動教練女   
+                    //教官男 教官女
+                    //護理教師男 護理教師女
+                    //護理臨床指導教師男 護理臨床指導教師女
+                    //運動教練男 運動教練女
                     //助教男 助教女
 
                     if (HeaderValue.Trim() == "教官男")
@@ -247,8 +246,8 @@ namespace ImportExcel.OpenData
                     {
                         objRequirement.TeacherList.Add(new DetialTeacher { CONTRACT_RANK = "其他教師", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
-
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);

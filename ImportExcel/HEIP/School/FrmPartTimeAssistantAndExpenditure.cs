@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.ExternalInputModel;
+﻿using ImportExcel.ExternalInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -26,13 +25,13 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmPartTimeAssistantAndExpenditure()
         {
             InitializeComponent();
         }
-
 
         public FrmPartTimeAssistantAndExpenditure(string strGet)
         {
@@ -91,7 +90,9 @@ namespace ImportExcel
                 if (row.RowNum.Equals(0))
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+
                 #region Cell填值
+
                 PartTimeAssistantAndExpenditure objForeignLanguage = new PartTimeAssistantAndExpenditure();
                 foreach (ICell cell in row.Cells)
                 {
@@ -107,9 +108,11 @@ namespace ImportExcel
                             case "上":
                                 objForeignLanguage.SEMESTER = "1";
                                 break;
+
                             case "下":
                                 objForeignLanguage.SEMESTER = "2";
                                 break;
+
                             default:
                                 objForeignLanguage.SEMESTER = cellValue.ToString();
                                 break;
@@ -125,14 +128,17 @@ namespace ImportExcel
                         switch (cellValue.ToString())
                         {
                             case "研究助理":
-                                objForeignLanguage.POSITION  = "Research";
+                                objForeignLanguage.POSITION = "Research";
                                 break;
+
                             case "工讀/附服務負擔":
                                 objForeignLanguage.POSITION = "PartTime";
                                 break;
+
                             case "教學助理":
                                 objForeignLanguage.POSITION = "Teaching";
                                 break;
+
                             default:
                                 objForeignLanguage.POSITION = cellValue.ToString();
                                 break;
@@ -164,7 +170,8 @@ namespace ImportExcel
                     }
                 }
                 ForeignLanguageList.Add(objForeignLanguage);
-                #endregion
+
+                #endregion Cell填值
             }
             SqlobjExecute(ForeignLanguageList);
             return true;
@@ -175,8 +182,7 @@ namespace ImportExcel
             List<string> lstsql = new List<string>();
             string Mstkey = Public.GetRptMstKey(requirementList.FirstOrDefault().YEAR, requirementList.FirstOrDefault().SEMESTER);
             requirementList.ForEach(x => x.RPT_MST_KEY = Mstkey);
-            SysSeq api = new SysSeq();
-            string[] key = IPEntities.GetsysKey("SEQ_RPT", requirementList.Count()*6);
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", requirementList.Count() * 6);
             int i = 0;
             foreach (PartTimeAssistantAndExpenditure obj in requirementList)
             {
@@ -186,22 +192,20 @@ namespace ImportExcel
                 i++;
                 lstsql.Add(CreateMstSql(obj, key[i].Replace('[', ' ').Replace(']', ' ').Trim(), "Employment", "Special", obj.EMPLOYED_SPECIAL_PART_TIME_COUNT));
                 i++;
-                lstsql.Add(CreateSubSql(obj, key[i].Replace('[', ' ').Replace(']', ' ').Trim(), "LABOR",  obj.LABOR));
+                lstsql.Add(CreateSubSql(obj, key[i].Replace('[', ' ').Replace(']', ' ').Trim(), "LABOR", obj.LABOR));
                 i++;
-                lstsql.Add(CreateSubSql(obj, key[i].Replace('[', ' ').Replace(']', ' ').Trim(), "HEALTH",obj.HEALTH));
+                lstsql.Add(CreateSubSql(obj, key[i].Replace('[', ' ').Replace(']', ' ').Trim(), "HEALTH", obj.HEALTH));
                 i++;
-                lstsql.Add(CreateSubSql(obj, key[i].Replace('[', ' ').Replace(']', ' ').Trim(), "RETIRED",  obj.RETIRED));
+                lstsql.Add(CreateSubSql(obj, key[i].Replace('[', ' ').Replace(']', ' ').Trim(), "RETIRED", obj.RETIRED));
                 i++;
-
             }
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
-
         }
 
-        public string CreateMstSql(PartTimeAssistantAndExpenditure obj, string key,string Contract, string identity, int Count)
+        public string CreateMstSql(PartTimeAssistantAndExpenditure obj, string key, string Contract, string identity, int Count)
         {
-            string PART_TIME_ASSISTANT_AND_EXPENDITURESql = string.Format(@"INSERT INTO 
+            string PART_TIME_ASSISTANT_AND_EXPENDITURESql = string.Format(@"INSERT INTO
 SBR_PART_TIME_ASSISTANT_AND_EXPENDITURE
 (ASSISTANT_EXPENDITURE_KEY
 ,ASSISTANT_EXPENDITURE_SERIAL_KEY
@@ -220,7 +224,7 @@ VALUES
 ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}','{12}')",
 key
 , 1
-,obj.RPT_MST_KEY
+, obj.RPT_MST_KEY
 , obj.UNIVERSITY_KEY
 , obj.POSITION
 , Contract
@@ -233,7 +237,7 @@ key
 
         public string CreateSubSql(PartTimeAssistantAndExpenditure obj, string key, string insurance, int Count)
         {
-            string SubYMaleQuerySql = string.Format(@"INSERT INTO 
+            string SubYMaleQuerySql = string.Format(@"INSERT INTO
 SBR_PART_TIME_ASSISTANT_INSURANCE
 (ASSISTANT_INSURANCE_KEY
 ,ASSISTANT_INSURANCE_SERIAL_KEY

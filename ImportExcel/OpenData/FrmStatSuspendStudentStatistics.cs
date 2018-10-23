@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.Interface;
+﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
@@ -30,8 +29,8 @@ namespace ImportExcel.OpenData
         public string StudentStatus = string.Empty;
         public string FileName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmStatSuspendStudentStatistics()
         {
@@ -152,14 +151,16 @@ namespace ImportExcel.OpenData
                     }
                     if (HeaderValue.Trim() == "性別")
                     {
-                        switch(cellValue)
+                        switch (cellValue)
                         {
                             case "男":
                                 objRequirement.GENDER = Public.Gender.Male.ToString();
                                 break;
+
                             case "女":
                                 objRequirement.GENDER = Public.Gender.Female.ToString();
                                 break;
+
                             default:
                                 objRequirement.GENDER = cellValue.ToString();
                                 break;
@@ -169,18 +170,18 @@ namespace ImportExcel.OpenData
                     {
                         objRequirement.CLASS = cellValue.ToString();
                     }
-                    //因病學期內新辦理休學人數 因經濟困難學期內新辦理休學人數 因學業成績學期內新辦理休學人數 
-                    //因志趣不合學期內新辦理休學人數 因工作需求學期內新辦理休學人數 
+                    //因病學期內新辦理休學人數 因經濟困難學期內新辦理休學人數 因學業成績學期內新辦理休學人數
+                    //因志趣不合學期內新辦理休學人數 因工作需求學期內新辦理休學人數
                     //因懷孕學期內新辦理休學人數   因育嬰學期內新辦理休學人數 其他學期內新辦理休學人數
                     if (HeaderValue.Trim() == "學生總人數")
                     {
-                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS= "Normal", TERM = "-", FACTOR = "-", COUNT = int.Parse(cellValue) });
+                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Normal", TERM = "-", FACTOR = "-", COUNT = int.Parse(cellValue) });
                     }
 
                     if (HeaderValue.Trim() == "因病學期內新辦理休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "001", COUNT = int.Parse(cellValue) });
-                        }
+                    }
                     if (HeaderValue.Trim() == "因經濟困難學期內新辦理休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "002", COUNT = int.Parse(cellValue) });
@@ -188,31 +189,30 @@ namespace ImportExcel.OpenData
                     if (HeaderValue.Trim() == "因學業成績學期內新辦理休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "010", COUNT = int.Parse(cellValue) });
-                        }
+                    }
                     if (HeaderValue.Trim() == "因志趣不合學期內新辦理休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "011", COUNT = int.Parse(cellValue) });
-                        }
+                    }
                     if (HeaderValue.Trim() == "因工作需求學期內新辦理休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "004", COUNT = int.Parse(cellValue) });
-                        }
+                    }
                     if (HeaderValue.Trim() == "因懷孕學期內新辦理休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "005", COUNT = int.Parse(cellValue) });
-                        }
+                    }
                     if (HeaderValue.Trim() == "因育嬰學期內新辦理休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "006", COUNT = int.Parse(cellValue) });
-                        }
+                    }
                     if (HeaderValue.Trim() == "其他學期內新辦理休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "008", COUNT = int.Parse(cellValue) });
-                        }
-                    //因病至學期底總休學人數 因經濟困難至學期底總休學人數  因學業成績至學期底總休學人數 
-                    //因志趣不合至學期底總休學人數  因工作需求至學期底總休學人數 
+                    }
+                    //因病至學期底總休學人數 因經濟困難至學期底總休學人數  因學業成績至學期底總休學人數
+                    //因志趣不合至學期底總休學人數  因工作需求至學期底總休學人數
                     //因懷孕至學期底總休學人數    因育嬰至學期底總休學人數 其他至學期底總休學人數
-
 
                     if (HeaderValue.Trim() == "因病至學期底總休學人數")
                     {
@@ -225,29 +225,29 @@ namespace ImportExcel.OpenData
                     if (HeaderValue.Trim() == "因學業成績至學期底總休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "010", COUNT = int.Parse(cellValue) });
-                        }
+                    }
                     if (HeaderValue.Trim() == "因志趣不合至學期底總休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "011", COUNT = int.Parse(cellValue) });
-                        }
+                    }
                     if (HeaderValue.Trim() == "因工作需求至學期底總休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "004", COUNT = int.Parse(cellValue) });
-                        }
+                    }
                     if (HeaderValue.Trim() == "因懷孕至學期底總休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "005", COUNT = int.Parse(cellValue) });
-                        }
+                    }
                     if (HeaderValue.Trim() == "因育嬰至學期底總休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "006", COUNT = int.Parse(cellValue) });
-                        }
+                    }
                     if (HeaderValue.Trim() == "其他至學期底總休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "008", COUNT = int.Parse(cellValue) });
-                        }
-
+                    }
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
@@ -255,6 +255,7 @@ namespace ImportExcel.OpenData
             Execute(requirementList);
             return true;
         }
+
         public string CreateSql(STAT_SUSPEND_STUDENT_STATISTICS obj, FactorCount detail, string key)
         {
             string ExecuteSql = string.Format(@"INSERT INTO STAT_SUSPEND_STUDENT_STATISTICS
@@ -299,6 +300,7 @@ key
 , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return ExecuteSql;
         }
+
         public void Execute(IEnumerable<STAT_SUSPEND_STUDENT_STATISTICS> dataList)
         {
             string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().YEAR, dataList.FirstOrDefault().SEMESTER);
@@ -315,7 +317,6 @@ key
             {
                 foreach (var student in data.DetailFactor)
                 {
-                   
                     DataRow dr = insertDataTable.NewRow();
                     dr["SUSPEND_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
                     dr["SUSPEND_SERIAL_KEY"] = 1;
@@ -375,6 +376,4 @@ key
             return obj;
         }
     }
-
-
 }

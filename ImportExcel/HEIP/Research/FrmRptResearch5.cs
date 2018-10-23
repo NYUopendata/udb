@@ -9,7 +9,6 @@ using System.Windows.Forms;
 using NPOI.XSSF.UserModel;
 using System.IO;
 using NPOI.SS.UserModel;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -22,8 +21,9 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet sheet;
+        private XSSFWorkbook workbook;
+        private ISheet sheet;
+
         public FrmRptResearch5()
         {
             InitializeComponent();
@@ -34,6 +34,7 @@ namespace ImportExcel
             InitializeComponent();
             this.strAuto = strGet;
         }
+
         private void FrmRptResearch5_Load(object sender, EventArgs e)
         {
             if (strAuto != "Y") return;
@@ -76,7 +77,6 @@ namespace ImportExcel
                     {
                     }
                 }
-
 
                 workbook = null;
                 sheet = null;
@@ -132,9 +132,11 @@ namespace ImportExcel
                                 case "學校主辦":
                                     dr["EXHIBITION_MODE"] = "A";
                                     break;
+
                                 case "學校協辦":
                                     dr["EXHIBITION_MODE"] = "B";
                                     break;
+
                                 default:
                                     dr["EXHIBITION_MODE"] = crow.GetCell(j).ToString().Trim();
                                     break;
@@ -152,9 +154,8 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "開始日期")
                         {
-
                             DateTime Date = new DateTime();
-                             DateTime.TryParse(crow.GetCell(j).ToString().Trim(),out Date );
+                            DateTime.TryParse(crow.GetCell(j).ToString().Trim(), out Date);
                             dr["BEGIN_DATE"] = Date.ToString("yyyy/MM/dd");
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "結束日期")
@@ -186,12 +187,10 @@ namespace ImportExcel
         {
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), "0");
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)
             {
-
                 //string key = Agent_Conn.ActiveucClient.GetHexKey(Agent_Conn.ActiveucClient.GetSysKey("SEQ_RPT"));
                 string Sql = string.Format(@"
 INSERT INTO SYS_RPT_RESEARCH5
@@ -209,6 +208,7 @@ VALUES
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
+
         public DataTable Data()
         {
             DataTable obj = new DataTable();

@@ -9,7 +9,6 @@ using System.Windows.Forms;
 using NPOI.XSSF.UserModel;
 using System.IO;
 using NPOI.SS.UserModel;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -22,17 +21,20 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet sheet;
+        private XSSFWorkbook workbook;
+        private ISheet sheet;
+
         public FrmRptStudent15()
         {
             InitializeComponent();
         }
+
         public FrmRptStudent15(string strGet)
         {
             InitializeComponent();
             this.strAuto = strGet;
         }
+
         private void FrmRptStudent15_Load(object sender, EventArgs e)
         {
             if (strAuto != "Y") return;
@@ -76,7 +78,6 @@ namespace ImportExcel
                     }
                 }
 
-
                 workbook = null;
                 sheet = null;
             }
@@ -115,9 +116,11 @@ namespace ImportExcel
                                 case "上":
                                     dr["SEMESTER"] = 1;
                                     break;
+
                                 case "下":
                                     dr["SEMESTER"] = 2;
                                     break;
+
                                 default:
                                     dr["SEMESTER"] = crow.GetCell(j).ToString();
                                     break;
@@ -125,7 +128,6 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString() == "學校代碼")
                         {
-
                             dr["UNIVERSITY_ID"] = crow.GetCell(j).ToString().PadLeft(4, '0');
                             dr["UNIVERSITY_KEY"] = Public.GetUniversityKey(dr["UNIVERSITY_ID"].ToString());
                         }
@@ -199,27 +201,26 @@ DEP_DET_ID='{2}'  AND GENDER='{3}'  AND DEPARTMENT_NAME='{4}'"
                         }
                     }
                 }
-//                if (TempUniName == string.Empty)
-//                    TempUniName = UniName;
-//                else if (TempUniName != string.Empty && TempUniName != UniName)
-//                {
-//                    if (dt.Rows.Count > 0)
-//                        SqlExecute(dt);
-//                    dt.Rows.Clear();
-//                    TempUniName = UniName;
-//                }
-//                if (!string.IsNullOrEmpty(dr["UNIVERSITY_ID"].ToString().Trim()) && int.Parse(dr["COUNT"].ToString()) > 0)
-//                {
-//                    DataRow[] drold = dt.Select(string.Format(@"UNIVERSITY_ID='{0}' AND DEPARTMENT_NAME='{1}'
-//AND DEP_DET_ID='{2}' AND  GENDER='{3}'"
-//                        , dr["UNIVERSITY_ID"].ToString(), dr["DEPARTMENT_NAME"].ToString()
-//                        , dr["DEP_DET_ID"].ToString(), dr["GENDER"].ToString()));
-//                    if (drold.Length > 0)
-//                        drold[0]["COUNT"] = int.Parse(drold[0]["COUNT"].ToString()) + int.Parse(dr["COUNT"].ToString());
-//                    else
-//                        dt.Rows.Add(dr);
-//                }
-
+                //                if (TempUniName == string.Empty)
+                //                    TempUniName = UniName;
+                //                else if (TempUniName != string.Empty && TempUniName != UniName)
+                //                {
+                //                    if (dt.Rows.Count > 0)
+                //                        SqlExecute(dt);
+                //                    dt.Rows.Clear();
+                //                    TempUniName = UniName;
+                //                }
+                //                if (!string.IsNullOrEmpty(dr["UNIVERSITY_ID"].ToString().Trim()) && int.Parse(dr["COUNT"].ToString()) > 0)
+                //                {
+                //                    DataRow[] drold = dt.Select(string.Format(@"UNIVERSITY_ID='{0}' AND DEPARTMENT_NAME='{1}'
+                //AND DEP_DET_ID='{2}' AND  GENDER='{3}'"
+                //                        , dr["UNIVERSITY_ID"].ToString(), dr["DEPARTMENT_NAME"].ToString()
+                //                        , dr["DEP_DET_ID"].ToString(), dr["GENDER"].ToString()));
+                //                    if (drold.Length > 0)
+                //                        drold[0]["COUNT"] = int.Parse(drold[0]["COUNT"].ToString()) + int.Parse(dr["COUNT"].ToString());
+                //                    else
+                //                        dt.Rows.Add(dr);
+                //                }
             }
             SqlExecute(dt);
             return true;
@@ -231,12 +232,10 @@ DEP_DET_ID='{2}'  AND GENDER='{3}'  AND DEPARTMENT_NAME='{4}'"
                 return;
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), data.Rows[0]["SEMESTER"].ToString());
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)
             {
-
                 //string key = Agent_Conn.ActiveucClient.GetHexKey(Agent_Conn.ActiveucClient.GetSysKey("SEQ_RPT"));
                 string Sql = string.Format(@"
 INSERT INTO SYS_RPT_STUDENT15

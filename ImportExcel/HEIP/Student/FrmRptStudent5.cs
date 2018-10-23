@@ -9,7 +9,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -138,9 +137,11 @@ namespace ImportExcel
                                 case "上":
                                     dr["SEMESTER"] = 1;
                                     break;
+
                                 case "下":
                                     dr["SEMESTER"] = 2;
                                     break;
+
                                 default:
                                     dr["SEMESTER"] = crow.GetCell(j).ToString();
                                     break;
@@ -221,7 +222,7 @@ namespace ImportExcel
                 if (!string.IsNullOrEmpty(dr["UNIVERSITY_ID"].ToString().Trim()))
                 {
                     DataRow[] drold = dt.Select(string.Format(@"UNIVERSITY_ID='{0}'
-AND DEPARTMENT_ID='{1}' 
+AND DEPARTMENT_ID='{1}'
 AND COLLEGE_NAME='{2}'
 AND DEP_DET_ID='{3}'  AND GENDER='{4}'  AND DEPARTMENT_NAME='{5}' AND AREA='{6}' AND DEGREE='{7}' AND COOPERATION_NAME='{8}' AND COOPERATION_E_NAME='{9}'"
                                   , dr["UNIVERSITY_ID"].ToString(), dr["DEPARTMENT_ID"].ToString(), dr["COLLEGE_NAME"].ToString(), dr["DEP_DET_ID"].ToString()
@@ -241,7 +242,6 @@ AND DEP_DET_ID='{3}'  AND GENDER='{4}'  AND DEPARTMENT_NAME='{5}' AND AREA='{6}'
         public void SqlExecute(DataTable data)
         {
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)

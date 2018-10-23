@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.ExternalInputModel;
+﻿using ImportExcel.ExternalInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -27,13 +26,14 @@ namespace ImportExcel
         public string TempUniName = string.Empty;
         public string DataSource = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmStudentParticipateResult()
         {
             InitializeComponent();
         }
+
         public FrmStudentParticipateResult(string strGet)
         {
             InitializeComponent();
@@ -95,7 +95,9 @@ namespace ImportExcel
                 if (row.RowNum.Equals(0))
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+
                 #region Cell填值
+
                 StudentParticipateResult objRequirement = new StudentParticipateResult();
                 foreach (ICell cell in row.Cells)
                 {
@@ -111,9 +113,11 @@ namespace ImportExcel
                             case "上":
                                 objRequirement.SEMESTER = "1";
                                 break;
+
                             case "下":
                                 objRequirement.SEMESTER = "2";
                                 break;
+
                             default:
                                 objRequirement.SEMESTER = cellValue.ToString();
                                 break;
@@ -148,9 +152,11 @@ namespace ImportExcel
                             case "在學學生":
                                 objRequirement.IN_SCHOOL = "INSTUDY";
                                 break;
+
                             case "當學年度畢業生":
                                 objRequirement.IN_SCHOOL = "GRADUATE";
                                 break;
+
                             default:
                                 objRequirement.IN_SCHOOL = cellValue;
                                 break;
@@ -190,7 +196,8 @@ namespace ImportExcel
                     }
                 }
                 requirementList.Add(objRequirement);
-                #endregion
+
+                #endregion Cell填值
             }
             SqlobjExecute(requirementList);
             return true;
@@ -205,15 +212,13 @@ namespace ImportExcel
             var UniversityList = requirementList.Select(x => new
             {
                 UNIVERSITY_KEY = x.UNIVERSITY_KEY,
-                ISCED_ID=x.ISCED_ID,
+                ISCED_ID = x.ISCED_ID,
                 DEPARTMENT_ID = x.DEPARTMENT_ID,
                 DEPARTMENT_NAME = x.DEPARTMENT_NAME,
                 DEP_DET_ID = x.DEP_DET_ID,
                 IN_SCHOOL = x.IN_SCHOOL
-
             }).Distinct().ToList();
 
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", UniversityList.Count());
             int i = 0;
             foreach (var uniKey in UniversityList)
@@ -268,7 +273,7 @@ VALUES
 ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}','{12}')"
                     , obj.STUDENT_PARTICIPATE_KEY, obj.STUDENT_PARTICIPATE_SERIAL_KEY
                     , obj.RPT_MST_KEY, obj.UNIVERSITY_KEY, obj.DEPARTMENT_ID, obj.DEPARTMENT_NAME, obj.DEP_DET_ID, obj.IN_SCHOOL
-                    , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1,obj.ISCED_ID);
+                    , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1, obj.ISCED_ID);
                 lstsql.Add(Sql);
 
                 var DetailQuery = requirementList.Where(
@@ -304,16 +309,16 @@ VALUES
                         intDetailQuery++;
                         lstsql.Add(CreateConferenceSql(Detailobj, DetailQuerykey[intDetailQuery].Replace('[', ' ').Replace(']', ' ').Trim(), "OTHER", Detailobj.OTHER_INTERNATIONAL_CONFERENCE_NUMBER));
                         intDetailQuery++;
-
                     }
                 }
             }
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
+
         public string CreateCompetitionSql(StudentParticipateResult obj, string key, string Area, int Count)
         {
-            string SubYMaleQuerySql = string.Format(@"INSERT INTO 
+            string SubYMaleQuerySql = string.Format(@"INSERT INTO
 PARTICIPATE_COMPETITION_RESULT
 (COMPETITION_RESULT_KEY
 ,COMPETITION_RESULT_SERIAL_KEY
@@ -339,7 +344,7 @@ key
 
         public string CreateThesisSql(StudentParticipateResult obj, string key, string Articles, int Count)
         {
-            string SubYMaleQuerySql = string.Format(@"INSERT INTO 
+            string SubYMaleQuerySql = string.Format(@"INSERT INTO
 PARTICIPATE_THESIS_RESULT
 (THESIS_RESULT_KEY
 ,THESIS_RESULT_SERIAL_KEY
@@ -365,7 +370,7 @@ key
 
         public string CreateConferenceSql(StudentParticipateResult obj, string key, string Area, int NumberOfVisited)
         {
-            string SubYMaleQuerySql = string.Format(@"INSERT INTO 
+            string SubYMaleQuerySql = string.Format(@"INSERT INTO
 PARTICIPATE_INTERNATIONAL_CONFERENCE_RESULT
 (CONFERENCE_RESULT_KEY
 ,CONFERENCE_RESULT_SERIAL_KEY
@@ -388,6 +393,7 @@ key
 , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return SubYMaleQuerySql;
         }
+
         public void SqlExecute(DataTable data)
         {
             throw new NotImplementedException();

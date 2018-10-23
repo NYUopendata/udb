@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.Interface;
+﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
@@ -31,13 +30,14 @@ namespace ImportExcel.OpenData
         public string FileName = string.Empty;
         public string YearType = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmAccountingCashFlowsStatement()
         {
             InitializeComponent();
         }
+
         public FrmAccountingCashFlowsStatement(string strGet)
         {
             InitializeComponent();
@@ -138,14 +138,13 @@ namespace ImportExcel.OpenData
                     }
                     ///學校可用資金	業務活動之淨現金流入(出)	投資活動之淨現金流入(出)	融資活動之淨現金流入(出)
 
-//                    學校可用資金：AVAILABLE_FUNDS
-//業務活動之淨現金流入：BUSINESS
-//投資活動之淨現金流入：INVESTMENT
-//融資活動之淨現金流入：FINANCING
-//合計：TOTAL
+                    //                    學校可用資金：AVAILABLE_FUNDS
+                    //業務活動之淨現金流入：BUSINESS
+                    //投資活動之淨現金流入：INVESTMENT
+                    //融資活動之淨現金流入：FINANCING
+                    //合計：TOTAL
                     if (HeaderValue.Trim() == "學校可用資金")
                     {
-
                         decimal count = 0;
                         count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
                         objRequirement.AVAILABLE_FUNDS = count;
@@ -160,22 +159,23 @@ namespace ImportExcel.OpenData
                     if (HeaderValue.Trim() == "投資活動之淨現金流入(出)")
                     {
                         decimal count = 0;
-                        count=decimal.Parse(cellValue.ToString(),NumberStyles.AllowParentheses| NumberStyles.AllowThousands| NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
+                        count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
                         objRequirement.INVESTMENT = count;
                     }
                     if (HeaderValue.Trim() == "融資活動之淨現金流入(出)")
                     {
                         decimal count = 0;
                         count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.FINANCING= count;
+                        objRequirement.FINANCING = count;
                     }
                     if (HeaderValue.Trim() == "合計")
                     {
                         decimal count = 0;
-                        count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint| NumberStyles.AllowLeadingSign);
-                        objRequirement.TOTAL= count;
+                        count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
+                        objRequirement.TOTAL = count;
                     }
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
@@ -183,6 +183,7 @@ namespace ImportExcel.OpenData
             Execute(requirementList);
             return true;
         }
+
         public string CreateSql(ACCOUNTING_CASH_FLOWS_STATEMENT obj, string key)
         {
             string ExecuteSql = string.Format(@"INSERT INTO ACCOUNTING_CASH_FLOWS_STATEMENT
@@ -234,8 +235,8 @@ key
             int i = 0;
             foreach (var data in dataList)
             {
-                    lstsql.Add(CreateSql(data, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
-                    i++;            
+                lstsql.Add(CreateSql(data, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
+                i++;
             }
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);

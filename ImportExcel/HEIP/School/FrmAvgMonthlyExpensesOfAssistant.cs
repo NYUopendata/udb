@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.ExternalInputModel;
+﻿using ImportExcel.ExternalInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -26,13 +25,13 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmAvgMonthlyExpensesOfAssistant()
         {
             InitializeComponent();
         }
-
 
         public FrmAvgMonthlyExpensesOfAssistant(string strGet)
         {
@@ -91,7 +90,9 @@ namespace ImportExcel
                 if (row.RowNum.Equals(0))
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+
                 #region Cell填值
+
                 AvgMonthlyExpensesOfAssistant objRequirement = new AvgMonthlyExpensesOfAssistant();
                 foreach (ICell cell in row.Cells)
                 {
@@ -107,9 +108,11 @@ namespace ImportExcel
                             case "上":
                                 objRequirement.SEMESTER = "1";
                                 break;
+
                             case "下":
                                 objRequirement.SEMESTER = "2";
                                 break;
+
                             default:
                                 objRequirement.SEMESTER = cellValue.ToString();
                                 break;
@@ -147,20 +150,21 @@ namespace ImportExcel
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "勞僱型兼任助理人數月領21,010元以上")
                         objRequirement.EMPLOYMENT_SALARY_LEVEL_21010 = int.Parse(cellValue.ToString());
                 }
-                #endregion
-                requirementList.Add(objRequirement);
 
+                #endregion Cell填值
+
+                requirementList.Add(objRequirement);
             }
             SqlobjExecute(requirementList);
             return true;
         }
+
         public void SqlobjExecute(List<AvgMonthlyExpensesOfAssistant> requirementList)
         {
             List<string> lstsql = new List<string>();
             string Mstkey = Public.GetRptMstKey(requirementList.FirstOrDefault().YEAR, requirementList.FirstOrDefault().SEMESTER);
             requirementList.ForEach(x => x.RPT_MST_KEY = Mstkey);
-            SysSeq api = new SysSeq();
-            string[] key = IPEntities.GetsysKey("SEQ_RPT", requirementList.Count()*144);
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", requirementList.Count() * 144);
             int i = 0;
             foreach (AvgMonthlyExpensesOfAssistant obj in requirementList)
             {
@@ -192,9 +196,10 @@ namespace ImportExcel
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
+
         public string CreateSql(AvgMonthlyExpensesOfAssistant obj, string key, string contract, string salaryLevel, int count)
         {
-            string Sql = string.Format(@"INSERT INTO 
+            string Sql = string.Format(@"INSERT INTO
 SBR_AVG_MONTHLY_EXPENSES_OF_ASSISTANT
 (AVG_MONTHLY_KEY
 ,AVG_MONTHLY_SERIAL_KEY
@@ -223,6 +228,7 @@ key
 , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return Sql;
         }
+
         public void SqlExecute(DataTable data)
         {
             throw new NotImplementedException();

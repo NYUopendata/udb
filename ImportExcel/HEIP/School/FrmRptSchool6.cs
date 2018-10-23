@@ -9,30 +9,32 @@ using System.Windows.Forms;
 using System.IO;
 using NPOI.XSSF.UserModel;
 using NPOI.SS.UserModel;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
 {
     public partial class FrmRptSchool6 : BaseForm, ImportAction
     {
-         public string strYear = string.Empty;
+        public string strYear = string.Empty;
         public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmRptSchool6()
         {
             InitializeComponent();
         }
+
         public FrmRptSchool6(string strGet)
         {
             InitializeComponent();
             this.strAuto = strGet;
         }
+
         private void FrmRptSchool6_Load(object sender, EventArgs e)
         {
             if (strAuto != "Y") return;
@@ -75,7 +77,6 @@ namespace ImportExcel
                     {
                     }
                 }
-
 
                 workbook = null;
                 ISheet = null;
@@ -126,7 +127,6 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "總類")
                         {
-
                             decimal.TryParse(crow.GetCell(j).ToString().Trim().Replace("'", "''").Replace(",", "").Replace("_", "").Trim(), out AREA_TYPE_A);
                             dr["COUNT"] = AREA_TYPE_A;
                             dr["MIDEA"] = "C1";
@@ -206,7 +206,7 @@ namespace ImportExcel
                             newdr.ItemArray = dr.ItemArray;
                             dt.Rows.Add(newdr);
                         }
-                        
+
                         if (headerRow.GetCell(j).ToString().Trim() == "外文圖書")
                         {
                             decimal.TryParse(crow.GetCell(j).ToString().Trim().Replace("'", "''").Replace(",", "").Replace("_", "").Trim(), out AREA_TYPE_A);
@@ -349,12 +349,10 @@ namespace ImportExcel
                 return;
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), "0");
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)
             {
-
                 //string key = Agent_Conn.ActiveucClient.GetHexKey(Agent_Conn.ActiveucClient.GetSysKey("SEQ_RPT"));
                 string Sql = string.Format(@"
 INSERT INTO SYS_RPT_SCHOOL6
@@ -371,6 +369,7 @@ VALUES
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
+
         public DataTable Data()
         {
             DataTable obj = new DataTable();

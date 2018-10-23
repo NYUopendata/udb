@@ -1,7 +1,8 @@
-﻿using HEIP.Web.Api;
-using NPOI.XSSF.UserModel;
+﻿using NPOI.XSSF.UserModel;
 using NPOI.SS.UserModel;
+
 using NPOI.XSSF.UserModel;
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -42,7 +43,6 @@ namespace ImportExcel
             if (strAuto != "Y") return;
             try
             {
-                
                 ProcessSummary();
             }
             catch (Exception ex)
@@ -114,7 +114,6 @@ DEP_DET_ID='{2}' AND STATUS='{3}' AND GRADE='{4}' AND GENDER='{5}'  AND DEPARTME
                     newdr.ItemArray = dr.ItemArray;
                     dt.Rows.Add(newdr);
                 }
-                   
             }
 
             //newdr.ItemArray = dr.ItemArray;
@@ -149,25 +148,26 @@ DEP_DET_ID='{2}' AND STATUS='{3}' AND GRADE='{4}' AND GENDER='{5}'  AND DEPARTME
                             dr["YEAR"] = crow.GetCell(j).ToString();
                         if (headerRow.GetCell(j).ToString() == "學期")
                         {
-                            switch(crow.GetCell(j).ToString())
+                            switch (crow.GetCell(j).ToString())
                             {
                                 case "上":
                                     dr["SEMESTER"] = 1;
                                     break;
+
                                 case "下":
                                     dr["SEMESTER"] = 2;
                                     break;
+
                                 default:
                                     dr["SEMESTER"] = crow.GetCell(j).ToString();
                                     break;
                             }
                         }
-                            
+
                         if (headerRow.GetCell(j).ToString() == "學校代碼")
                         {
                             dr["UNIVERSITY_ID"] = crow.GetCell(j).ToString().PadLeft(4, '0');
                             dr["UNIVERSITY_KEY"] = Public.GetUniversityKey(dr["UNIVERSITY_ID"].ToString());
-                            
                         }
                         if (headerRow.GetCell(j).ToString() == "學校名稱")
                         {
@@ -248,23 +248,21 @@ DEP_DET_ID='{2}' AND STATUS='{3}' AND GRADE='{4}' AND GENDER='{5}'  AND DEPARTME
                         //    }
                         //}
                     }
-                    
                 }
-                
+
                 if (string.IsNullOrEmpty(dr["UNIVERSITY_KEY"].ToString()))
                 {
-                  
-//                     if (!string.IsNullOrEmpty(dr["UNIVERSITY_ID"].ToString().Trim()) && int.Parse(dr["COUNT"].ToString()) > 0)
-//                    {
-//                        DataRow[] drold = dt.Select(string.Format(@"UNIVERSITY_ID='{0}' AND DEPARTMENT_ID='{1}' AND
-//DEP_DET_ID='{2}' AND STATUS='{3}' AND GRADE='{4}' AND GENDER='{5}'  AND DEPARTMENT_NAME='{6}'"
-//                           , dr["UNIVERSITY_ID"].ToString(), dr["DEPARTMENT_ID"].ToString(), dr["DEP_DET_ID"].ToString()
-//                           , dr["STATUS"].ToString(), dr["GRADE"].ToString(), dr["GENDER"].ToString(), dr["DEPARTMENT_NAME"].ToString()));
-//                        if (drold.Length > 0)
-//                            drold[0]["COUNT"] = int.Parse(drold[0]["COUNT"].ToString()) + int.Parse(dr["COUNT"].ToString());
-//                        else
-//                            dt.Rows.Add(dr);
-//                    }
+                    //                     if (!string.IsNullOrEmpty(dr["UNIVERSITY_ID"].ToString().Trim()) && int.Parse(dr["COUNT"].ToString()) > 0)
+                    //                    {
+                    //                        DataRow[] drold = dt.Select(string.Format(@"UNIVERSITY_ID='{0}' AND DEPARTMENT_ID='{1}' AND
+                    //DEP_DET_ID='{2}' AND STATUS='{3}' AND GRADE='{4}' AND GENDER='{5}'  AND DEPARTMENT_NAME='{6}'"
+                    //                           , dr["UNIVERSITY_ID"].ToString(), dr["DEPARTMENT_ID"].ToString(), dr["DEP_DET_ID"].ToString()
+                    //                           , dr["STATUS"].ToString(), dr["GRADE"].ToString(), dr["GENDER"].ToString(), dr["DEPARTMENT_NAME"].ToString()));
+                    //                        if (drold.Length > 0)
+                    //                            drold[0]["COUNT"] = int.Parse(drold[0]["COUNT"].ToString()) + int.Parse(dr["COUNT"].ToString());
+                    //                        else
+                    //                            dt.Rows.Add(dr);
+                    //                    }
                     if (!inputErrorUniversityList.Contains(dr["UNIVERSITY_ID"].ToString()))
                     {
                         inputErrorUniversityList.Add(dr["UNIVERSITY_ID"].ToString());
@@ -300,8 +298,6 @@ DEP_DET_ID='{2}' AND STATUS='{3}' AND GRADE='{4}' AND GENDER='{5}'  AND DEPARTME
             int i = 0;
             foreach (DataRow dr in data.Rows)
             {
-                
-                
                 string Sql = string.Format(@"
 INSERT INTO SYS_RPT_STUDENT1
 (RPT_KEY,RPT_SERIAL_KEY,RPT_MST_KEY,SEMESTER
@@ -310,7 +306,7 @@ INSERT INTO SYS_RPT_STUDENT1
 VALUES
 ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}','{12}','{13}','{14}','{15}','{16}')"
                     , key[i].Replace('[', ' ').Replace(']', ' ').Trim(), 1, Mstkey, dr["SEMESTER"], dr["UNIVERSITY_KEY"], dr["DEPARTMENT_ID"], dr["DEPARTMENT_NAME"], dr["DEP_DET_ID"], dr["STATUS"]
-                    , dr["GRADE"], dr["GENDER"], dr["COUNT"], 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "0000001", 1,dr["ISCED_ID"].ToString());
+                    , dr["GRADE"], dr["GENDER"], dr["COUNT"], 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "0000001", 1, dr["ISCED_ID"].ToString());
                 lstsql.Add(Sql);
                 i++;
             }
