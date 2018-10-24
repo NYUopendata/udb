@@ -1,4 +1,5 @@
 ﻿using IP_Web.DataAccess.IP;
+using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.BaseInterface;
 using System.Linq;
 

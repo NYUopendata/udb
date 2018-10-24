@@ -1,20 +1,6 @@
-﻿using AutoMapper;
-using IP_Web.DataAccess.IP;
-using IP_Web.DataAccess.Repository.Interface;
-using IP_Web.DataAccess.Repository.Repository;
-using IP_Web.Service.BaseInterface;
-using IP_Web.Service.BaseModel;
-using IP_Web.Service.Common.Interface;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Expressions;
-
-namespace IP_Web.Service.Common
+﻿namespace IP_Web.Service.Common
 {
-
-
-    //public abstract class ServiceBase<T> : LoggerBase, IService<T> 
+    //public abstract class ServiceBase<T> : LoggerBase, IService<T>
     // T table Name
     //M Model class
     // E repository type class of table
@@ -22,8 +8,8 @@ namespace IP_Web.Service.Common
     public interface ServiceAction
     {
         void AddNew(string Parameter);
-
     }
+
     //public class RptGeoupService : IRptGroupService
     //{
     //    private readonly IBaseRepository<SBR_REPORT_GROUP> _repository;
