@@ -54,8 +54,8 @@
     <Compile Include="Entities\Users\AuthorizedFunction.cs" />
     <Compile Include="Entities\Users\Organ.cs" />
     <Compile Include="Entities\Report\Contact.cs" />
-    <Compile Include="Entities\Report\ReportColumn.cs" />
-    <Compile Include="Entities\Report\ReportDefinition.cs" />
+    <Compile Include="Entities\ReportColumn\ReportColumn.cs" />
+    <Compile Include="Entities\ReportColumn\ReportDefinition.cs" />
     <Compile Include="Entities\Report\ReportSource.cs" />
     <Compile Include="Entities\Report\StatisticsReport.cs" />
     <Compile Include="Entities\Users\User.cs" />
