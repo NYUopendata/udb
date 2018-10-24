@@ -1,0 +1,116 @@
+﻿@{
+    ViewBag.Title = "簡易查詢";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using WijmoMvcQuery.Models
+@model LayoutModel
+@section MainContent
+{
+<div id="pContent" class="cleanBoth">
+    <div id="qSearch" class="cleanBoth">
+        <div class="searchRadio">
+@using (Html.BeginForm("AjaxQuery", "Query", new { QUERYITEM = string.Empty, KeyWord = string.Empty }))
+{
+    @Html.AntiForgeryToken()
+    @Html.Hidden("QueryForm", @Model.DataModel)
+    foreach (var radiobutton in Model.FormFilter["QUERYITEM"].Data)
+    {
+        if (radiobutton.Value == "UNINAME")
+        {
+                    @Html.RadioButton("QUERYITEM", radiobutton.Value, true, new { id = radiobutton.Value })<label for=@radiobutton.Value>@radiobutton.Text </label>
+        }
+        else
+        {
+                    @Html.RadioButton("QUERYITEM", radiobutton.Value, false, new { id = radiobutton.Value })<label for=@radiobutton.Value>@radiobutton.Text</label>
+        }
+    }
+    <div class="searchBox">
+        @Html.TextBox("KeyWord", "", new { @class = "css-input", id = "KeyWord", name = "KeyWord", size = "30", @maxlength = "30", autocomplete = "off" })
+        <input type="submit" value="Search" class="btnSearch">
+            </div>
+}
+        </div>
+        <div class="searchMore">
+            @Html.ActionLink("進階查詢", "Index", "Query", new { ModelName = "ComplexQuery" }, new { @titile = "進階查詢", @class = "menuItem" })
+        </div>
+        
+    </div>
+    <!-- 學校查詢 -->
+    <section id="pSQ">
+        <table class="data">
+            <tr>
+                <td colspan="12">全國大專校院校數 (資料統計時間：民國106年10月15日)</td>
+            </tr>
+            <tr>
+                <th colspan="6" class="bk">公立</th>
+                <th colspan="6" class="bk">私立</th>
+            </tr>
+            <tr>
+                <td>大學校院</td>
+                <td>技職校院</td>
+                <td>專科學校</td>
+                <td>空中大學</td>
+                <td>軍警校院</td>
+                <td class="bk">小計</td>
+                <td>大學校院</td>
+                <td>技職校院</td>
+                <td>專科學校</td>
+                <td>宗教研修學院</td>
+                <td>小計</td>
+                <td class="bk">總計</td>
+            </tr>
+            <tr>
+                <td>33</td>
+                <td>15</td>
+                <td>2</td>
+                <td>2</td>
+                <td>9</td>
+                <td class="bk">61</td>
+                <td>37</td>
+                <td>59</td>
+                <td>11</td>
+                <td>5</td>
+                <td>112</td>
+                <td class="bk">173</td>
+            </tr>
+        </table>
+        <div class="line"></div>
+        @Html.Partial("_Note", Model)
+    </section>
+
+</div>
+}
+@section LeftContent
+{
+
+}
+@section RightContent
+{
+
+}
+@section Scripts
+{
+@*<script>
+    $(function () {
+        $('.btnSearch').click(function () {
+            @foreach(QueryItem q in Model.QueryForm.QueryConditionList.Values)
+            {
+                <text>
+            var ipvalue;
+            var form = $('#@q.id');
+            var inputType=form.find('input[name=@q.Key]').attr('type');
+            if (inputType == "radio") {
+                ipvalue = form.find('input[name=@q.Key]:checked').val();
+                this.href = this.href.replace("@q.Value", ipvalue);
+            }
+            if (inputType == "text") {
+                ipvalue = $("#@q.Key").val();
+                this.href = this.href.replace("@q.Value", ipvalue);
+            }
+            </text>
+            }
+
+        });
+    });
+</script>*@
+}

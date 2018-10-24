@@ -1,0 +1,169 @@
+﻿@{
+    ViewBag.Title = "以學門找學校";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using WijmoMvcQuery.Models
+@model LayoutModel
+@section MainContent
+{
+<div id="pContent" class="cleanBoth">
+    <a name="toplink"></a>
+    <!-- 以學門找學校 -->
+    <section id="pBQ">
+        <h2>以學門找學校-快速尋找(本項查詢功能不包括軍警校院之系所資訊)</h2>
+        <div class="box cleanBoth">
+            @{
+                int i = 1;
+                int j = 3;
+                int k = 6;
+                int l = 9;
+                int classcnt = 1;
+            }
+            @foreach (var item in (Model.OtherData["DEP_CODE"] as IEnumerable<STAT_ISCED>).OrderBy(d => d.ISCED_ID).Where(d => d.ISCED_LEVEL == "1").Skip(0).Take(3))
+            {
+
+                <div class="@string.Format("cataP0{0}", i)">
+                    <h3><span></span>@item.CHT_NAME.ToString()</h3>
+                    <div class="itemBox" onclick="SetRoot(@item.ISCED_ID)">
+                        @foreach (var displine in (Model.OtherData["DEP_CODE"] as IEnumerable<STAT_ISCED>).Where(d => d.ISCED_ID.StartsWith(item.ISCED_ID) && d.ISCED_LEVEL == "2"))
+                        {
+                            @Html.ActionLink(displine.CHT_NAME, "#", null, new { title = displine.CHT_NAME, onclick = string.Format("SetRoot('{0}');return false;", displine.ISCED_ID) })
+                        }
+                    </div>
+                </div>
+                        i++;
+            }
+        </div>
+        <div class="box cleanBoth">
+            @foreach (var item in (Model.OtherData["DEP_CODE"] as IEnumerable<STAT_ISCED>).OrderBy(d => d.ISCED_ID).Where(d => d.ISCED_LEVEL == "1").Skip(j).Take(3))
+            {
+
+                <div class="@string.Format("cataP0{0}", i)">
+                    <h3><span></span>@item.CHT_NAME.ToString()</h3>
+                    <div class="itemBox">
+                        @foreach (var displine in (Model.OtherData["DEP_CODE"] as IEnumerable<STAT_ISCED>).Where(d => d.ISCED_ID.StartsWith(item.ISCED_ID) && d.ISCED_LEVEL == "2"))
+                        {
+                            @Html.ActionLink(displine.CHT_NAME, "#", null, new { title = displine.CHT_NAME, onclick = string.Format("SetRoot('{0}');return false;", displine.ISCED_ID) })
+                        }
+                    </div>
+                </div>
+                i++;
+            }
+        </div>
+        <div class ="box cleanBoth">
+            @foreach (var item in (Model.OtherData["DEP_CODE"] as IEnumerable<STAT_ISCED>).OrderBy(d => d.ISCED_ID).Where(d => d.ISCED_LEVEL == "1").Skip(k).Take(3))
+            {
+
+                <div class="@string.Format("cataP0{0}", i)">
+                    <h3><span></span>@item.CHT_NAME.ToString()</h3>
+                    <div class="itemBox">
+                        @foreach (var displine in (Model.OtherData["DEP_CODE"] as IEnumerable<STAT_ISCED>).Where(d => d.ISCED_ID.StartsWith(item.ISCED_ID) && d.ISCED_LEVEL == "2"))
+                        {
+                            @Html.ActionLink(displine.CHT_NAME, "#", null, new { title = displine.CHT_NAME, onclick = string.Format("SetRoot('{0}');return false;", displine.ISCED_ID) })
+                        }
+                    </div>
+                </div>
+                i++;
+            }
+        </div>
+        <div class="box cleanBoth">
+            @foreach (var item in (Model.OtherData["DEP_CODE"] as IEnumerable<STAT_ISCED>).OrderBy(d => d.ISCED_ID).Where(d => d.ISCED_LEVEL == "1").Skip(l).Take(2))
+            {
+
+                <div class="@string.Format("cataP0{0}", i)">
+                    <h3><span></span>@item.CHT_NAME.ToString()</h3>
+                    <div class="itemBox">
+                        @foreach (var displine in (Model.OtherData["DEP_CODE"] as IEnumerable<STAT_ISCED>).Where(d => d.ISCED_ID.StartsWith(item.ISCED_ID) && d.ISCED_LEVEL == "2"))
+                        {
+                            @Html.ActionLink(displine.CHT_NAME, "#", null, new { title = displine.CHT_NAME, onclick = string.Format("SetRoot('{0}');return false;", displine.ISCED_ID) })
+                        }
+                    </div>
+                </div>
+                        i++;
+            }
+        </div>
+    </section>
+    <section id="pBQbox">
+        @foreach (var item in (Model.OtherData["DEP_CODE"] as IEnumerable<STAT_ISCED>).OrderBy(d => d.ISCED_ID).Where(d => d.ISCED_LEVEL == "2"))
+        {
+            int CssFormat = 1;
+            switch (item.ISCED_ID.Substring(0,2))
+            {
+                case "01":
+                    CssFormat = 1;
+                    break;
+                case "02":
+                    CssFormat = 2;
+                    break;
+                case "03":
+                    CssFormat = 3;
+                    break;
+                case "04":
+                    CssFormat = 4;
+                    break;
+                case "05":
+                    CssFormat = 5;
+                    break;
+                case "06":
+                    CssFormat = 6;
+                    break;
+                case "07":
+                    CssFormat = 7;
+                    break;
+                case "08":
+                    CssFormat = 8;
+                    break;
+                case "09":
+                    CssFormat = 9;
+                    break;
+                case "10":
+                    CssFormat = 10;
+                    break;
+                case "99":
+                    CssFormat = 11;
+                    break;
+            }
+            <div id="@string.Format("{0}", item.ISCED_ID)" class="@string.Format(@"cataP0{0} qBox", CssFormat)">
+                <div class="top"></div>
+                <div class="cnt">
+                    <h3>@Html.ActionLink(item.CHT_NAME + "學門", "AjaxQuery", "Query", new { QueryForm = Model.DisplayView, DepartmentId = int.Parse(item.ISCED_ID) }, new { title = item.CHT_NAME })</h3>
+                    <a class="top" href="#toplink" title="top">TOP</a>
+                    <ul>
+                        @foreach (STAT_ISCED objclass in (Model.OtherData["DEP_CODE"] as IEnumerable<STAT_ISCED>).Where(c => c.ISCED_ID.StartsWith(item.ISCED_ID) && c.ISCED_LEVEL == "3"))
+                        {
+                            <li>
+                                @Html.ActionLink(objclass.CHT_NAME, "AjaxQuery", "Query", new { QueryForm = Model.DataModel, DepartmentId = objclass.ISCED_ID.ToString() }, new { title = objclass.CHT_NAME, data_tooltip = objclass.COMMENT })
+                            </li>
+                        }
+                    </ul>
+                </div>
+                <div class="bot"></div>
+            </div>
+            classcnt++;
+        }
+    </section>
+</div>
+}
+@section LeftContent
+{
+
+}
+@section RightContent
+{
+
+}
+@section Scripts
+{
+<script language="javascript" type="text/javascript">
+    $(function () {
+        $('.cnt ul li a').darkTooltip();
+    });
+    function SetRoot(id) {        
+        var $body = (window.opera) ? (document.compatMode == "CSS1Compat" ? $('html') : $('body')) : $('html,body');
+        $body.animate({
+            scrollTop: $('#' + id).offset().top - 250
+        }, 600);
+        return false;
+    }
+</script>
+}

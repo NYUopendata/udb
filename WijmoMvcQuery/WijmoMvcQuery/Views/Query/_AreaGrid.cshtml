@@ -1,0 +1,29 @@
+﻿@using WijmoMvcQuery.Models
+@using WijmoMvcQuery.Helpers
+@model IEnumerable<BaseTable>
+
+<table id="grid" class="dataResult">
+    <thead>
+        <tr>
+            <th class="kiketable-th">公私立</th>
+            <th class="kiketable-th">體系</th>
+            <th class="kiketable-th">學校名稱</th>
+            <th class="kiketable-th">學校地址</th>
+            <th class="kiketable-th">學校網址</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (NormalView item in Model)
+        {
+            <tr>
+                <td style="text-align:left">@item.University_Kind</td>
+                <td style="text-align:left">@item.University_Type</td>
+                <td style="text-align:left">
+                    @Html.ActionLink(item.University_Name, "UniversityDetail", "Browse", new { UniversityKey = item.University_Key }, new { target = "_blank" })
+                </td>
+                <td style="text-align:left">@item.Address</td>
+                <td style="text-align:left"><a class="Normallink" href="@item.Web_Address" target="_blank">@item.Web_Address</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,119 @@
+﻿@{
+    ViewBag.Title = "學系詳細資料";
+    Layout = "~/Views/Shared/_Layout.Mobile.cshtml";
+}
+@using WijmoMvcQuery.Models
+@using WijmoMvcQuery.Helpers
+@model ResultModel
+@section MainContent
+{
+    <h2 id="0" style="font-size:20px;font-weight:bold;margin-top:20px; margin-bottom:20px">@Model.Department[0].UniversityName-@Model.Department[0].DepartmentName</h2>
+    <div data-role="tabs" id="tabs">
+        <div data-role="navbar">
+            <ul>
+                <li><a href="#tabs-1" data-ajax="true" >學系基本資料</a></li>
+                <li><a href="#tabs-2" data-ajax="true">學制</a></li>
+                <li><a href="#tabs-3" data-ajax="true">師資</a></li>
+            </ul>
+        </div>
+        <div id="tabs-1" class="ui-body-d tablist-content">
+            <table id="one-column-emphasis">
+                <colgroup>
+                    <col class="oce-first" />
+                </colgroup>
+                <thead>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>學   院：</td>
+                        <td>@Model.Department[0].CollegeName</td>
+                    </tr>
+                    <tr>
+                        <td>學   門：</td>
+                        <td>@Model.Department[0].DisciplineName</td>
+                    </tr>
+                    <tr>
+                        <td>學   類：</td>
+                        <td>@Model.Department[0].ClassName</td>
+                    </tr>
+                    <tr>
+                        <td>領   域：</td>
+                        <td>@Model.Department[0].AreaName</td>
+                    </tr>
+                    <tr>
+                        <td>電   話：</td>
+                        <td>@Model.Department[0].Phone</td>
+                    </tr>
+                    <tr>
+                        <td>分   機：</td>
+                        <td>@Model.Department[0].Extension</td>
+                    </tr>
+                    <tr>
+                        <td>傳   真：</td>
+                        <td>@Model.Department[0].Fax</td>
+                    </tr>
+                    <tr>
+                        <td>電子郵件：</td>
+                        <td>@Model.Department[0].Email</td>
+                    </tr>
+                    <tr>
+                        <td>系所網址：</td>
+
+                        @if (Model.Department[0].Webdress.Contains("無"))
+                        {
+                            <td>@Model.Department[0].Webdress</td>}
+                        else
+                        {
+                            <td>
+                                @if (!@Model.Department[0].Webdress.Contains("http") || !@Model.Department[0].Webdress.Contains("https"))
+                                {
+                                    <a href="@string.Format("http://{0}",Model.Department[0].Webdress)" class="link" title="@Model.Department[0].Webdress" target="_blank">@Model.Department[0].Webdress</a>
+                                }
+
+                                else
+                                {
+                                    <a href="@Model.Department[0].Webdress" class="link" title="@Model.Department[0].Webdress" target="_blank">@Model.Department[0].Webdress</a>
+                                }
+                            </td>
+                        }
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="tabs-2">
+            <ul data-role="listview" data-inset="true">
+                <li data-role="list-divider">資料筆數<span class="ui-li-count">@Model.Department.Count()</span></li>
+                @foreach (var item in Model.Department)
+                {
+                <li>
+                        <h2>學制名稱：@item.DepDetName</h2>
+                        <p>日間/夜間：@item.SystemType</p>
+                        <p>學位：@WijmoMvcQuery.Helpers.ConvertParamModelHelper.ConvertChEn(item.degree, "DEP_DET_NAME")</p>
+                        <p>畢業學分：@item.RequiredCredit</p>
+                        <p>一般修業年限：@item.RequiredYear</p>
+                        <p>最高修業年限：@item.MaxRequiredYear</p>
+                </li>
+                }
+            </ul>
+        </div>
+        <div id="tabs-3">
+            <ul data-role="listview" data-inset="true">
+                <li data-role="list-divider">資料筆數<span class="ui-li-count">@Model.Teacher.Count()</span></li>
+                @foreach (var tea in Model.Teacher)
+                {
+                    <li>
+                        <h2>姓名：@tea.Name</h2>
+                        <p>專兼任：@tea.is_Regular</p>
+                        <p>學術專長：@tea.Expertise</p>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+
+}
+
+@section Scripts
+{
+
+}

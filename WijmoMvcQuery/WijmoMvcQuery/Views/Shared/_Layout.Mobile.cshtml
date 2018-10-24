@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>104學年度大學校院一覽表</title>
+    <meta name="keywords" content="104學年度大學校院一覽表">
+    <meta name="description" content="104學年度大學校院一覽表">
+    @*<meta name="viewport" content="width=device-width" />*@
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    @Styles.Render("~/Content/Mobile/Css")
+</head>
+<body>
+    <div data-role="page" id="b">
+        <div data-role="header" data-position="fixed" data-theme="a">
+            <h1 style="float:left">104學年度大學校院一覽表</h1>
+            <a href="#outside" data-icon="bars" data-iconpos="notext">Menu</a>
+            <div data-role="navbar">
+                <ul>
+                    @*<li><a href="@Url.Action("Index", "Query", new { ModelName = "TeacherQuery" })">教師查詢</a></li>
+                    <li><a href="@Url.Action("Index", "Query", new { ModelName = "SimpleQuery" })">學校查詢</a></li>*@
+                    <li><a href="@Url.Action("Index", "Query", new { ModelName = "Discipline" })">學門查詢</a></li>
+                    <li><a href="@Url.Action("Index", "Query", new { ModelName = "Area" })">地區查詢</a></li>
+                </ul>
+            </div>
+        </div><!-- /header -->
+        <div role="main" class="ui-content">
+            @RenderSection("MainContent")
+        </div><!-- /content -->
+        <div data-role="footer" data-position="fixed">
+            <div data-role="navbar">
+                <ul>
+                    @*<li><a href="@Url.Action("Index", "Query", new { ModelName = "TeacherQuery" })">教師查詢</a></li>
+                    <li><a href="@Url.Action("Index", "Query", new { ModelName = "SimpleQuery" })">學校查詢</a></li>*@
+                    <li><a href="@Url.Action("Index", "Query", new { ModelName = "Discipline" })">學門查詢</a></li>
+                    <li><a href="@Url.Action("Index", "Query", new { ModelName = "Area" })">地區查詢</a></li>
+                </ul>
+            </div>
+        </div><!-- /header -->
+        <div data-role="panel" id="outside" data-theme="b">
+            <ul data-role="listview">
+                <li data-icon="back"><a href="#" data-rel="close">Close</a></li>
+                <li><a href="@Url.Action("Index", "Home")">首頁</a></li>
+                <li><a href="@Url.Action("About", "Home")">關於一覽表</a></li>
+                @*<li><a href="@Url.Action("Index", "Query", new { ModelName = "TeacherQuery" })">教師查詢</a></li>
+                <li><a href="@Url.Action("Index", "Query", new { ModelName = "SimpleQuery" })">學校查詢</a></li>*@
+                <li><a href="@Url.Action("Index", "Query", new { ModelName = "Discipline" })">學門查詢</a></li>
+                <li><a href="@Url.Action("Index", "Query", new { ModelName = "Area" })">地區查詢</a></li>
+                @*<li><a href="@Url.Action("FileDownload", "Download")">下載專區</a></li>*@
+                <li><a href="@Url.Action("Contact", "Home")">聯絡我們</a></li>
+            </ul>
+        </div>
+    </div><!-- /page -->
+
+    @Scripts.Render("~/bundles/Mobile/jquery")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,16 @@
+﻿@using WijmoMvcQuery.Models
+@using WijmoMvcQuery.Helpers
+@model IEnumerable<BaseTable>
+
+@foreach (NormalView item in Model)
+{
+    <div data-role="collapsible">
+        <h3>@item.University_Name</h3>
+
+        <p>公私立：@item.University_Kind</p>
+        <p>體制：@item.University_Type</p>
+        <p>住址：@item.Address</p>
+        <p>網址：<a href="@item.Web_Address">@item.Web_Address</a></p>
+        <a style="color:blue" href="@Url.Action("universitydetail", "Browse" , new { universitykey=item.University_Key})" data-transition="slidefade" class="ui-btn ui-shadow ui-corner-all ui-btn-icon-left ui-icon-action">更多資訊</a>
+    </div>
+}

@@ -1,0 +1,23 @@
+﻿@using WijmoMvcQuery.Models
+@model IEnumerable<SYS_B_NOTICE>
+<div class="news">
+    <table>
+        @foreach (var item in Model.OrderByDescending(n => n.TRX_DATE).Take(5))
+        {
+
+            <tr>
+                <td>
+                    @Html.ActionLink(item.NOTICE_TITLE, "GetNotice", "Home", new { key = item.NOTICE_KEY }, new { @class = "openDialog", data_dialog_id = "emailDialog", data_dialog_title = item.NOTICE_TITLE })
+                </td>
+                <td>
+                    @item.TRX_DATE.Substring(0,10)
+                </td>
+            </tr>
+
+            @*<a href="/Home/GetNotice?key=@item.NOTICE_KEY" class="newsbox cleanBoth" data_dialog_id="emailDialog" data_dialog_title="@item.NOTICE_TITLE">
+                <div class="date">@item.TRX_DATE.Substring(0, 8)</div>
+                <div class="txt">@item.NOTICE_TITLE </div>
+            </a>*@
+        }
+    </table>
+</div>

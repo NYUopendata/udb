@@ -1,0 +1,7 @@
+﻿@using WijmoMvcQuery.Models
+@model IEnumerable<STAT_ISCED>
+@*@foreach (var item in Model.Select(d => new { d.DISCIPLINE_ID, d.DISCIPLINE_NAME }).Distinct())*@
+@foreach (var item in Model.Where(d => d.ISCED_LEVEL == "2"))
+{
+        @Html.ActionLink(item.CHT_NAME, "AjaxQuery", "Query", new { QueryForm = "Discipline", DepartmentId = item.ISCED_ID }, new { title = item.CHT_NAME })
+}

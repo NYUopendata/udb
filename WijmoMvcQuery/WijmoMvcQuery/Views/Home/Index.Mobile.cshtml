@@ -1,0 +1,9 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.Mobile.cshtml";
+}
+@using WijmoMvcQuery.Models
+@model LayoutModel
+@section MainContent
+{
+@Html.Partial("_Notice", Model.OtherData["NOTICE"])
+}

@@ -1,0 +1,193 @@
+﻿@using WijmoMvcQuery.Models
+@model IEnumerable<BaseTable>
+
+    @{
+        string city = string.Empty;
+        foreach (NormalView school in Model)
+        {
+            city = school.County;
+        }
+    }
+    <section id="pSQresult" style="width:600px">
+        <table class="dataResult">
+            <thead>
+                <tr>
+                    <th colspan="3">@string.Format("{0}所屬學校",city.ToString())</th>
+                </tr>
+                <tr>
+                    <th>學校類別</th>
+                    <th>學校名稱</th>
+                    <th>校數</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                int i= 0;
+                int j = 0;
+                int k = 0;
+                int l = 0;
+                int m = 0;
+                int n = 0;
+                int o = 0;
+                <tr style="line-height:18px">
+                    <td>公立大學(含市立)</td>
+                    <td>
+                        <ul style="list-style-type:none;text-align:left;line-height: 18px;">
+                            @foreach (NormalView school in Model)
+                            {
+                                if (school.University_Type == "大學校院" && school.University_Kind == "公立(含市立)")
+                                {
+                                    <li style="line-height: 18px;vertical-align:middle;text-align:left;">
+                                        @Html.ActionLink(school.University_Name, "UniversityDetail", "Browse", new { UniversityKey = school.University_Key}, new { target = "_blank" })
+                                    </li>
+                                    i++;
+                                }
+                            }
+                            @if (i == 0)
+                            {
+                                <li style="line-height: 18px;vertical-align:middle;text-align:left;">無</li>
+                            }
+                        </ul>
+                    </td>
+                    <td>@i.ToString()</td>
+                </tr>
+                    <tr style="line-height:18px">
+                        <td>私立大學</td>
+                        <td>
+                            <ul style="list-style-type:none;text-align:left">
+                                @foreach (NormalView school in Model)
+                            {
+                                if (school.University_Type == "大學校院" && school.University_Kind == "私立")
+                                {
+                                    <li style="line-height: 18px;vertical-align:middle;text-align:left;">
+                                        @Html.ActionLink(school.University_Name, "UniversityDetail", "Browse", new { UniversityKey = school.University_Key }, new { target = "_blank" })
+                                    </li>
+                                    j++;
+                                }
+                            }
+                                @if (j == 0)
+                            {
+                                    <li style="line-height: 18px;vertical-align:middle;text-align:left;">無</li>
+                            }
+                            </ul>
+                        </td>
+                        <td>@j.ToString()</td>
+                    </tr>
+    <tr style="line-height:18px">
+        <td>宗教研修學院</td>
+        <td>
+            <ul style="list-style-type:none;text-align:left">
+                @foreach (NormalView school in Model)
+                            {
+                                if (school.University_Type == "宗教研修學院" && school.University_Kind == "私立")
+                                {
+                                <li style="line-height: 18px;vertical-align:middle;text-align:left;">
+                                    @Html.ActionLink(school.University_Name, "UniversityDetail", "Browse", new { UniversityKey = school.University_Key }, new { target = "_blank" })
+                                </li>
+                                    k++;
+                                }
+                            }
+                @if (k == 0)
+                            {
+                                <li style="line-height: 18px;vertical-align:middle;text-align:left;">無</li>
+                            }
+            </ul>
+        </td>
+        <td>@k.ToString()</td>
+    </tr>
+    <tr style="line-height:18px">
+        <td>公立技職</td>
+        <td>
+            <ul style="list-style-type:none;text-align:left">
+                @foreach (NormalView school in Model)
+                            {
+                                if (school.University_Type == "技職校院" && school.University_Kind == "公立(含市立)")
+                                {
+                                <li style="line-height: 18px;vertical-align:middle;text-align:left;">
+                                    @Html.ActionLink(school.University_Name, "UniversityDetail", "Browse", new { UniversityKey = school.University_Key}, new { target = "_blank" })
+                                </li>
+                                    l++;
+                                }
+                            }
+                @if (l == 0)
+                            {
+                                <li style="line-height: 18px;vertical-align:middle;text-align:left;">無</li>
+                            }
+            </ul>
+        </td>
+        <td>@l.ToString()</td>
+    </tr>
+    <tr style="line-height:18px">
+        <td>私立技職</td>
+        <td>
+            <ul style="list-style-type:none;text-align:left">
+                @foreach (NormalView school in Model)
+                            {
+                                if (school.University_Type == "技職校院" && school.University_Kind == "私立")
+                                {
+                                <li style="line-height: 18px;vertical-align:middle;text-align:left;">
+                                    @Html.ActionLink(school.University_Name, "UniversityDetail", "Browse", new { UniversityKey = school.University_Key }, new { target = "_blank" })
+                                </li>
+                                    m++;
+                                }
+                            }
+                @if (m == 0)
+                            {
+                                <li style="line-height: 18px;vertical-align:middle;text-align:left;">無</li>
+                            }
+            </ul>
+        </td>
+        <td>@m.ToString()</td>
+    </tr>
+    <tr style="line-height:18px">
+        <td>空中大學</td>
+        <td>
+            <ul style="list-style-type:none;text-align:left">
+                @foreach (NormalView school in Model)
+                            {
+                                if (school.University_Type == "空中大學" && school.University_Kind == "公立(含市立)")
+                                {
+                                <li style="line-height: 18px;vertical-align:middle;text-align:left;">
+                                    @Html.ActionLink(school.University_Name, "UniversityDetail", "Browse", new { UniversityKey = school.University_Key }, new { target = "_blank" })
+                                </li>
+                                    n++;
+                                }
+                            }
+                @if (n == 0)
+                            {
+                                <li style="line-height: 18px;vertical-align:middle;text-align:left;">無</li>
+                            }
+            </ul>
+        </td>
+        <td>@n.ToString()</td>
+    </tr>
+    <tr style="line-height:18px">
+        <td>軍警校院</td>
+        <td>
+            <ul style="list-style-type:none;text-align:left">
+                @foreach (NormalView school in Model)
+                            {
+                                if (school.University_Type == "軍警校院" && school.University_Kind == "公立(含市立)")
+                                {
+                                <li style="line-height: 18px;vertical-align:middle;text-align:left;">
+                                    @Html.ActionLink(school.University_Name, "UniversityDetail", "Browse", new { UniversityKey = school.University_Key }, new { target = "_blank" })
+                                </li>
+                                    o++;
+                                }
+                            }
+                @if (o == 0)
+                            {
+                                <li style="line-height: 18px;vertical-align:middle;text-align:left;">無</li>
+                            }
+            </ul>
+        </td>
+        <td>@o.ToString()</td>
+    </tr>
+    <tr style="line-height:18px">
+        <td colspan="2">總數</td>
+        <td>@(i + j + k + l + m + n + o)</td>
+    </tr>
+}
+            </tbody>
+        </table>
+    </section>

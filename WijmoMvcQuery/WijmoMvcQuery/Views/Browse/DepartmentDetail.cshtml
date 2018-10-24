@@ -1,0 +1,204 @@
+﻿@{
+    ViewBag.Title = "學系詳細資料";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using WijmoMvcQuery.Models
+@using WijmoMvcQuery.Helpers
+@model ResultModel
+@section MainContent
+{
+<div id="0" style=" margin-left:20px">
+
+    <div id="tabs" style=" font-size:17px">
+        <ul>
+            <li><a href="#tabs-1">@Model.Department[0].UniversityName-@Model.Department[0].DepartmentName</a></li>
+            <li><a href="#tabs-2">師資</a></li>
+        </ul>
+        <div id="tabs-1">
+            @*<h3 id="SimpleQuery">@ViewData["UNIVERSITY_NAME"]-@ViewData["DEPARTMENT_NAME"]</h3>*@
+            <table id="one-column-emphasis">
+                <colgroup>
+                    <col class="oce-first" />
+                </colgroup>
+                <thead>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>學   院：</td>
+                        <td>@Model.Department[0].CollegeName</td>
+                    </tr>
+                    <tr>
+                        <td>領   域：</td>
+                        @{if(Model.Department[0].AreaName == "學校未填報"){ <td>學校未填報</td>}else{<td>@(Model.Department[0].AreaName)領域</td>}}
+                    </tr>
+                    <tr>
+                        <td>學   門：</td>
+                        @{if (Model.Department[0].DisciplineName == "學校未填報"){<td>學校未填報</td>}else{<td>@(Model.Department[0].DisciplineName)學門</td>}}                        
+                    </tr>
+                    <tr>
+                        <td>學   類：</td>
+                        @{if (Model.Department[0].ClassName == "學校未填報"){<td>學校未填報</td>}else{<td>@(Model.Department[0].ClassName)學類</td>}}                        
+                    </tr>
+                    <tr>
+                        <td>細學類：</td>
+                        @{if (Model.Department[0].ClassDetailName == "學校未填報"){<td>學校未填報</td>}else{<td>@(Model.Department[0].ClassDetailName)細學類</td>}}                        
+                    </tr>
+                    <tr>
+                        <td>電   話：</td>
+                        <td>@Model.Department[0].Phone</td>
+                    </tr>
+                    <tr>
+                        <td>分   機：</td>
+                        <td>@Model.Department[0].Extension</td>
+                    </tr>
+                    <tr>
+                        <td>傳   真：</td>
+                        <td>@Model.Department[0].Fax</td>
+                    </tr>
+                    <tr>
+                        <td>電子郵件：</td>
+                        <td>@Model.Department[0].Email</td>
+                    </tr>
+                    <tr>
+                        <td>系所網址：</td>
+
+                        @if (Model.Department[0].Webdress.Contains("無"))
+                        {
+                            <td>@Model.Department[0].Webdress</td>}
+                        else
+                        {
+                            <td>
+                                @if (!@Model.Department[0].Webdress.Contains("http") && !@Model.Department[0].Webdress.Contains("https"))
+                                {
+                                    <a href="@string.Format("http://{0}",Model.Department[0].Webdress)" class="link" title="@Model.Department[0].Webdress" target="_blank">@Model.Department[0].Webdress</a>
+                                }
+
+                                else
+                                {
+                                    <a href="@Model.Department[0].Webdress" class="link" title="@Model.Department[0].Webdress" target="_blank">@Model.Department[0].Webdress</a>
+                                }
+                            </td>
+                        }
+                    </tr>
+                </tbody>
+            </table>
+            <p style="color: Red; margin-bottom: 10px;margin-top:10px">畢業學分:畢業學分資料是填報當學年度資料，若畢業學分顯示為0，表示為不分系招生系所。</p>
+            <table id="systemdata" class="Resultdata">
+                <thead>
+                    <tr>
+                        <th>日間/進修部</th>
+                        <th>學制</th>
+                        <th>學位</th>
+                        <th>畢業學分</th>
+                        <th>一般修業年限</th>
+                        <th>最高修業年限</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Department)
+                    {
+
+                        <tr class="odd">
+                            <td>@item.SystemType </td>
+                            <td>@item.DepDetName</td>
+                            <td>  @WijmoMvcQuery.Helpers.ConvertParamModelHelper.ConvertChEn(item.degree, "DEP_DET_NAME")</td>
+                            <td style=" text-align:right">@item.RequiredCredit</td>
+                            <td style=" text-align:right">@item.RequiredYear</td>
+                            <td style=" text-align:right">@item.MaxRequiredYear</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            @*@Html.Hidden("UNIVERSITY_KEY")
+                @Html.Hidden("COLLEGE_KEY")
+                @Html.Hidden("DEPARTMENT_KEY")
+                @Html.Hidden("DEP_DET_KEY")
+                <input id="UNIVERSITY_KEY" type="hidden" name="UNIVERSITY_KEY" value="@ViewData["UNIVERSITY_KEY"]" />
+                <input id="COLLEGE_KEY" type="hidden" name="COLLEGE_KEY" value="@ViewData["COLLEGE_KEY"]" />
+                <input id="DEPARTMENT_KEY" type="hidden" name="DEPARTMENT_KEY" value="@ViewData["DEPARTMENT_KEY"]" />
+                <input id="DEP_DET_KEY" type="hidden" name="DEP_DET_KEY" value="@ViewData["DEP_DET_KEY"]" />*@
+        </div>
+
+        <div id="tabs-2">
+            <dl>
+                <dd style="letter-spacing: 5px;line-height: 20px;text-align: justify;text-justify:inter-ideograph;font-weight: bold;font-size:17px;">*表格欄寬皆可用滑鼠調整*</dd>
+            </dl>
+            <table id="teacherdata" class="Resultdata">
+                <thead>
+                    <tr>
+                        <th>系所名稱</th>
+                        <th>職稱</th>
+                        <th>專兼任</th>
+                        <th>姓名</th>
+                        <th>學術專長及研究</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Teacher)
+                    {
+
+                        <tr>
+                            <td>@item.DepartmentName</td>
+                            <td>@item.Jobtitle</td>
+                            <td>@item.is_Regular</td>
+                            <td>@item.Name</td>
+                            <td>@item.Expertise</td>
+                        </tr>
+
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <br />
+    <a class="top" href="#toplink" title="top" onclick="SetRoot(0)" style=" cursor:pointer; float:right ">TOP</a>
+    <dl>
+        <dt style="margin-top: 20px;font-size:14px">資料擷取日期：2017年10月15日。</dt>
+        <br />
+        <dd style="text-indent: 2em; letter-spacing: 3px;line-height: 20px;　text-align: justify;text-justify:inter-ideograph;margin-bottom:20px;font-size:15px">收錄資料範圍係依公私立大學校院組織規程所列之一級行政單位、學術單位及各類中心主管公務聯絡資訊以及校內學院、系所、學位學程之學制等資料，系統查詢結果僅為概況基本資料，如需細部詳細資訊（例如組織及教學單位設置狀況等），建請參照各校網站或逕洽學校詢問。</dd>
+    </dl>
+</div>
+
+}
+@section LeftContent
+{
+
+}
+@section RightContent
+{
+
+}
+@section Scripts
+{
+<script language="javascript" type="text/javascript">
+    function SetRoot(id) {
+        var $body = (window.opera) ? (document.compatMode == "CSS1Compat" ? $('html') : $('body')) : $('html,body');
+        $body.animate({
+            scrollTop: $('#' + id).offset().top - 150
+        }, 600);
+        return false;
+    }
+
+    $(document).ready(function () {
+        $("#tabs").wijtabs({
+            ajaxOptions: {
+                error: function (xhr, status, index, anchor) {
+                    $(anchor.hash).html(
+                            "Couldn't load this tab. We'll try to fix this as soon as possible. " +
+                            "If this wouldn't be a demo.");
+                }
+            }
+        });
+        $("#systemdata").wijgrid({
+            highlightOnHover: false, selectionMode: "none",
+            columns: [{}, {}, {}, { dataType: "number", dataFormatString: "n0" }, { dataType: "number", dataFormatString: "n0" }, { dataType: "number", dataFormatString: "n0" }]
+        })
+        $("#teacherdata").wijgrid({
+            highlightOnHover: false, selectionMode: "none", allowColSizing: true,
+            columns: [{ width: 200, ensurePxWidth: true }, { width: 80, ensurePxWidth: true }, { width: 90, ensurePxWidth: true }, { width: 100, ensurePxWidth: true }, {}]
+        })
+    });
+</script>
+}

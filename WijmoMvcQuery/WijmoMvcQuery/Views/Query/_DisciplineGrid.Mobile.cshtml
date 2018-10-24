@@ -1,0 +1,18 @@
+﻿@using WijmoMvcQuery.Models
+@using WijmoMvcQuery.Helpers
+@model IEnumerable<BaseTable>
+
+<ul data-role="listview" data-inset="true">
+    <li data-role="list-divider">查詢結果筆數<span class="ui-li-count">@Model.Count()</span></li>
+    @foreach (NormalView item in Model)
+    {
+        <li>
+            <a href="@Url.Action("DepartmentDetail", "Browse", new { UniversityKey = item.University_Key, DepartmentKey = item.Department_Key })">
+                <h2>@item.Department_Name</h2>
+                <p>學校：@item.University_Name</p>
+                <p>學院：@item.CollegeName</p>
+                <p>學制：@item.Department_Det</p>
+            </a>
+        </li>
+    }
+</ul>

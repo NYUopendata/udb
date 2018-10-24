@@ -1,0 +1,48 @@
+﻿@{
+    ViewBag.Title = "以地區找學校";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using WijmoMvcQuery.Models
+@model LayoutModel
+@section MainContent
+{
+<div id="pContent" class="cleanBoth">
+    <div class="h20"></div>
+    <section id="pBQbox">
+
+        @foreach (var area in Model.FormFilter["AREA"].Data)
+        {
+            <div class="cataArea qBox">
+                <div class="top"></div>
+                <div class="cnt">
+                    <h3> @Html.ActionLink(@area.Text, "AjaxQuery", "Query", new { QueryForm = Model.DisplayView, Area = area.Value }, new { title = @area.Text })</h3>
+                    <ul>
+                        @foreach (var item in Model.FormFilter["CITY"].Data)
+                        {
+                            if (item.Value.Contains(area.Value))
+                            {
+                                <li>
+                                    @Html.ActionLink(item.Text, "AjaxQuery", "Query", new { QueryForm = Model.DataModel, Area = item.Value }, new { title = item.Text })
+                                </li>
+                            }
+                        }
+                    </ul>
+                </div>
+                <div class="bot"></div>
+            </div>
+        }
+    </section>
+</div>
+}
+@section LeftContent
+{
+
+}
+@section RightContent
+{
+
+}
+@section Scripts
+{
+
+}

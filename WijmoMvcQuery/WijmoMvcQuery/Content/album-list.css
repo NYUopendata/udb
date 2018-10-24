@@ -1,0 +1,63 @@
+﻿    ul#album-list, ul#album-list
+    {
+	    list-style: none;
+	    margin-left: 0px;
+    }
+
+    ul#album-list li, ul#album-list1 li
+    {
+	    height: 20px;
+	    width: 200px;
+	    float: left;
+	    margin: 5px;
+	    vertical-align:bottom;
+    }
+
+    ul#album-list li a, ul#album-list li .button, ul#album-list1 li a, ul#album-list1 li .button
+    {
+        vertical-align:bottom;
+	    font-size: 14px;
+	    float: left;
+    }
+
+    ul#album-list li a span, ul#album-list1 li a span
+    {
+	    color: #9b9993;
+    }
+    ul#album-list li a:visited
+    {
+        color:Blue;
+    }
+
+        .album-list, .album-list
+    {
+	    list-style: none;
+	    margin-left: 0px;
+    }
+
+    .album-list li, .album-list1 li
+    {
+	    height: 18px;
+	    width: 180px;
+	    float: left;
+	    margin: 10px;
+	    vertical-align:bottom;
+	    text-align:left;
+    }
+
+    .album-list li a, .album-list li .button, .album-list1 li a, .album-list1 li .button
+    {
+        vertical-align:bottom;
+	    font-size: 14px;
+	    float: left;
+	    text-align:left;
+    }
+
+    .album-list li a span, .album-list1 li a span
+    {
+	    color: #9b9993;
+    }
+    .album-list li a:visited
+    {
+        color:Blue;
+    }

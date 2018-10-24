@@ -1,0 +1,203 @@
+﻿@{
+    ViewBag.Title = "簡易查詢";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using WijmoMvcQuery.Models
+@model LayoutModel
+@section MainContent
+{
+
+    <div id="pContent" class="cleanBoth" defaultbutton="btnConfirm">
+        @Html.Hidden("QueryForm", @Model.DataModel)
+        @Html.Hidden("Collection")
+        <!-- 教師查詢 -->
+        @Html.AntiForgeryToken()
+        <section id="pTQ">
+            <h2>查詢條件</h2>
+            <div class="pBox">
+                <div class="top"></div>
+                <div id="tSearch" class="cnt">
+                    <form>
+                        @Html.Partial("_FilterCollection", Model)
+                        <input id="btnConfirm" type="button" value="" class="formSearch" onclick='@Model.QueryFunction' accesskey="[Enter]">
+                    </form>
+                    @Html.Partial("_Note", Model)
+                </div>
+                <div class="bot"></div>
+            </div>
+        </section>
+        <section id="pSQresult">
+            @*@Html.Partial("_QueryResult", Model)*@
+        </section>
+    </div>
+
+}
+@section LeftContent
+{
+
+}
+@section RightContent
+{
+
+}
+@section Scripts
+{
+    @Scripts.Render("~/bundles/PageAction")
+    @Scripts.Render("~/bundles/FilterCollection")
+    @Scripts.Render("~/bundles/QueryAction")
+    <script>
+        $(document).keypress(function (e) {
+            if (e.which == 13) {
+                jQuery(this).blur();
+                jQuery('#btnConfirm').focus().click();
+                return false;
+            }            
+        });
+
+        function TeacherQuery() {
+            $('#loading-pane').show();
+            SelTreeView();
+
+            var cbxKind = [];
+            var cbxType = [];
+            var cbxSchool = [];
+            var cbxClass = [];
+            var cbxPosition = [];
+            var cbxRank = [];
+            var output;
+            var i = 0;
+            var headers = {};
+
+            $('input:checkbox:checked[name="BUILD_TYPE"]').each(function (i) {
+                    cbxKind[i] = this.value;
+            });
+            $('input:checkbox:checked[name="UNIVERSITY_TYPE"]').each(function (i) {
+                    cbxType[i] = this.value;
+            });
+            $('input:checkbox:checked[name="CheckSchool"]').each(function (i) {
+                    cbxSchool[i] = this.value;
+            });            
+            output = $("#tree").wijtree("getCheckedNodes");
+            $.each(output, function (index, elem) {
+                if ($(elem).val() != 0) {
+                    if ($(elem).val().toString().length < 4)
+                    { cbxClass[i] = '0' + $(elem).val().toString(); }
+                    else
+                    { cbxClass[i] = $(elem).val().toString(); }
+
+                    i++;
+                }
+            });
+            $('input:checkbox:checked[name="WORK_TYPE"]').each(function (i) {
+                    cbxPosition[i] = this.value;
+            });
+            $('input:checkbox:checked[name="RANK"]').each(function (i) {
+                    cbxRank[i] = this.value;
+            });
+            var collection = {
+                QueryForm: $("#QueryForm").val(),
+
+                BUILD_TYPE: cbxKind,
+                UNIVERSITY_TYPE: cbxType,
+                UNIVERSITY: cbxSchool,
+                DEP_CODE: cbxClass,
+                WORK_TYPE: cbxPosition,
+                RANK: cbxRank,
+                TeacherName: $("#TeacherName").val()
+            };
+
+            var token = $('input[name="__RequestVerificationToken"]').val();
+
+            var headers = {};
+
+            headers['__RequestVerificationToken'] = token;
+
+            $.ajax({
+                url: '@Url.Action("AjaxQuery", "Query")',
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify(collection),
+                //headers: headers,
+                type: "POST",
+                headers: { 'RequestVerificationToken': '@CommonRazorFunctions.GetAntiForgeryToken()' },
+                cache: false,
+                traditional: true,
+                async: false,
+                success: function (htmlVal) {//執行成功的話
+                    //置換<div >裡的文字
+                    //$('#Filter').val(JSON.stringify(collection));
+                    $('#pSQresult').html(htmlVal);
+                    var $hidInput = $("#Collection");
+                    $hidInput.val(JSON.stringify(collection));
+                    //$('#loading-pane').hide();
+                    ////套用wij主題
+                    //$("#TeacherQueryResult").wijgrid({
+                    //    highlightOnHover: false, selectionMode: "none", allowColSizing: true,
+                    //    columns: [{}, {}, {}, {}, {}, {}, {}, {}, { width: 200, ensurePxWidth: true }, { width: 200, ensurePxWidth: true }]
+                    //});
+                    //$("#pageSize").wijcombobox();
+                }
+            });
+        }
+
+        function ComplexQuery() {
+            $('#loading-pane').show();
+            SelTreeView();
+            var cbxArea;
+            var cbxCITY;
+            var cbxKind = [];
+            var cbxType = [];
+            var cbxSchool = [];
+            var cbxClass = [];
+
+            var output;
+            var i = 0;
+
+            cbxArea = $('#Area').val();
+            cbxCITY = $('#CITY').val();
+            $('input:checkbox:checked[name="BUILD_TYPE"]').each(function (i) {
+                cbxKind[i] = this.value;
+            });
+            $('input:checkbox:checked[name="UNIVERSITY_TYPE"]').each(function (i) {
+                cbxType[i] = this.value;
+            });
+            output = $("#tree").wijtree("getCheckedNodes");
+            $.each(output, function (index, elem) {                
+                if ($(elem).val() != 0) {                    
+                    if($(elem).val().toString().length < 4)
+                    {cbxClass[i] = '0' + $(elem).val().toString();}
+                    else
+                    {cbxClass[i] = $(elem).val().toString();}
+
+                    i++;
+                }
+            });
+            var collection = {
+                QueryForm: $("#QueryForm").val(),
+                Area: cbxArea,
+                CITY: cbxCITY,
+                BUILD_TYPE: cbxKind,
+                UNIVERSITY_TYPE: cbxType,
+                UNIVERSITY_NAME: $("#UNIVERSITY_NAME").val(),
+                COLLEGE_NAME: $("#COLLEGE_NAME").val(),
+                DEP_CODE: cbxClass,
+                DEPARTMENT_NAME: $("#DEPARTMENT_NAME").val(),
+                LEVEL: $("#LEVEL").val()
+            };
+            $.ajax({
+                url: '@Url.Action("AjaxQuery", "Query")',
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify(collection),
+                headers: { 'RequestVerificationToken': '@CommonRazorFunctions.GetAntiForgeryToken()' },
+                type: "POST",
+                traditional: true,
+                async: false,
+                success: function (htmlVal) {//執行成功的話
+                    //置換<div >裡的文字
+                    $('#pSQresult').html(htmlVal);
+                    var $hidInput = $("#Collection");
+                    $hidInput.val(JSON.stringify(collection));
+                }
+            });
+        }
+</script>
+}
