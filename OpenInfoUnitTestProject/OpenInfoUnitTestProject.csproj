@@ -69,7 +69,7 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\OpenInfo\slnOpenInfo\OpenInfo.csproj">
+    <ProjectReference Include="..\slnOpenInfo\OpenInfo.csproj">
       <Project>{49b762c1-ffe6-43e1-9a2a-a38b5939bde5}</Project>
       <Name>OpenInfo</Name>
     </ProjectReference>
@@ -133,7 +133,7 @@
       <Project>{bca79990-3e39-447d-823e-1a3ebd04ed45}</Project>
       <Name>IP_Web.Service.Base</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Service.Finance\IP_Web.Service.Finance.csproj">
+    <ProjectReference Include="..\IP_Web.Service.Finance\IP_Web.Service.Finance.csproj">
       <Project>{8e03d1c5-09cd-4754-ba24-c2640add1ace}</Project>
       <Name>IP_Web.Service.Finance</Name>
     </ProjectReference>
@@ -149,11 +149,11 @@
       <Project>{c7e261ac-7d43-48ae-bd13-c0766318a2f2}</Project>
       <Name>IP_Web.Service.Research</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Service.School\IP_Web.Service.School.csproj">
+    <ProjectReference Include="..\IP_Web.Service.School\IP_Web.Service.School.csproj">
       <Project>{7f0c1ac6-617d-45b3-81c4-2505e8cc1b7a}</Project>
       <Name>IP_Web.Service.School</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Service.Student\IP_Web.Service.Student.csproj">
+    <ProjectReference Include="..\IP_Web.Service.Student\IP_Web.Service.Student.csproj">
       <Project>{0fbb0e87-940f-4ebd-a6cd-bb4d2efc9e40}</Project>
       <Name>IP_Web.Service.Student</Name>
     </ProjectReference>
@@ -161,7 +161,7 @@
       <Project>{4746898b-e2aa-4486-906e-239c4017e4c0}</Project>
       <Name>IP_Web.Service.System</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Service.Teacher\IP_Web.Service.Teacher.csproj">
+    <ProjectReference Include="..\IP_Web.Service.Teacher\IP_Web.Service.Teacher.csproj">
       <Project>{3bd9fa92-7b62-4ef5-b598-559904e704df}</Project>
       <Name>IP_Web.Service.Teacher</Name>
     </ProjectReference>
@@ -170,9 +170,6 @@
     <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="EntityFramework">
-      <Version>6.2.0</Version>
-    </PackageReference>
     <PackageReference Include="EntityFramework.zh-Hant">
       <Version>6.2.0</Version>
     </PackageReference>

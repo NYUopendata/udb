@@ -61,12 +61,10 @@
       <HintPath>E:\01_Code\OpenInfo_sln-20180123\OpenInfo\slnOpenInfo\bin\AutoMapper.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\..\IP_Web\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
-      <Private>True</Private>
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\..\IP_Web\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
-      <Private>True</Private>
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="GemBox.Spreadsheet, Version=41.3.30.1173, Culture=neutral, PublicKeyToken=b1b72c69714d4847, processorArchitecture=MSIL">
       <HintPath>..\packages\GemBox.Spreadsheet.41.3.30.1173\lib\net30\GemBox.Spreadsheet.dll</HintPath>
@@ -2818,83 +2816,83 @@
     </COMReference>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">
+    <ProjectReference Include="..\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">
       <Project>{98c4bac8-a4cf-4cfb-8641-cc021fb997b4}</Project>
       <Name>IP_Web.DataAccess.Heip</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.DataAccess.IP\IP_Web.DataAccess.IP.csproj">
+    <ProjectReference Include="..\IP_Web.DataAccess.IP\IP_Web.DataAccess.IP.csproj">
       <Project>{053b2458-becf-45d1-91b1-09e28b183a70}</Project>
       <Name>IP_Web.DataAccess.IP</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
+    <ProjectReference Include="..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
       <Project>{a32342b1-dff9-4467-a2ef-f9801ea84f86}</Project>
       <Name>IP_Web.DataAccess.Repository</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Domain.ReportBase\IP_Web.Domain.ReportBase.csproj">
+    <ProjectReference Include="..\IP_Web.Domain.ReportBase\IP_Web.Domain.ReportBase.csproj">
       <Project>{d6d53b91-8476-4536-871a-7e0279a8c07f}</Project>
       <Name>IP_Web.Domain.ReportBase</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Domain.ReportVerification\IP_Web.Domain.ReportVerification.csproj">
+    <ProjectReference Include="..\IP_Web.Domain.ReportVerification\IP_Web.Domain.ReportVerification.csproj">
       <Project>{761bd119-d31f-4c43-8841-07c9b2230baf}</Project>
       <Name>IP_Web.Domain.ReportVerification</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Domain.Research\IP_Web.Domain.Research.csproj">
+    <ProjectReference Include="..\IP_Web.Domain.Research\IP_Web.Domain.Research.csproj">
       <Project>{ff5cc8f8-153f-4697-9b88-6ecbf5465f89}</Project>
       <Name>IP_Web.Domain.Research</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Domain.School\IP_Web.Domain.School.csproj">
+    <ProjectReference Include="..\IP_Web.Domain.School\IP_Web.Domain.School.csproj">
       <Project>{1b89ab9e-653c-472c-ac93-995aa566fb10}</Project>
       <Name>IP_Web.Domain.School</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Domain.System\IP_Web.Domain.System.csproj">
+    <ProjectReference Include="..\IP_Web.Domain.System\IP_Web.Domain.System.csproj">
       <Project>{be47fb33-f35c-47fd-81b4-c0771b100d53}</Project>
       <Name>IP_Web.Domain.System</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Domain.Teacher\IP_Web.Domain.Teacher.csproj">
+    <ProjectReference Include="..\IP_Web.Domain.Teacher\IP_Web.Domain.Teacher.csproj">
       <Project>{03e62058-9db5-4fc5-ab98-aa1973a8308a}</Project>
       <Name>IP_Web.Domain.Teacher</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Extension\IP_Web.Extension.csproj">
+    <ProjectReference Include="..\IP_Web.Extension\IP_Web.Extension.csproj">
       <Project>{2E87062F-F039-4FD2-BD84-257EB8BFBCB8}</Project>
       <Name>IP_Web.Extension</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.ReportBase\IP_Web.ReportBase.csproj">
+    <ProjectReference Include="..\IP_Web.ReportBase\IP_Web.ReportBase.csproj">
       <Project>{d5257dae-6d14-465d-9da3-0433e0530ec5}</Project>
       <Name>IP_Web.ReportBase</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Service.Base\IP_Web.Service.Base.csproj">
+    <ProjectReference Include="..\IP_Web.Service.Base\IP_Web.Service.Base.csproj">
       <Project>{bca79990-3e39-447d-823e-1a3ebd04ed45}</Project>
       <Name>IP_Web.Service.Base</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Service.Finance\IP_Web.Service.Finance.csproj">
+    <ProjectReference Include="..\IP_Web.Service.Finance\IP_Web.Service.Finance.csproj">
       <Project>{8e03d1c5-09cd-4754-ba24-c2640add1ace}</Project>
       <Name>IP_Web.Service.Finance</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Service.ReportBase\IP_Web.Service.ReportBase.csproj">
+    <ProjectReference Include="..\IP_Web.Service.ReportBase\IP_Web.Service.ReportBase.csproj">
       <Project>{87e5c060-8968-44e1-8117-40f646558157}</Project>
       <Name>IP_Web.Service.ReportBase</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Service.ReportVerification\IP_Web.Service.ReportVerification.csproj">
+    <ProjectReference Include="..\IP_Web.Service.ReportVerification\IP_Web.Service.ReportVerification.csproj">
       <Project>{d3e3edd7-43f6-4164-a647-c2d2226e3682}</Project>
       <Name>IP_Web.Service.ReportVerification</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Service.Research\IP_Web.Service.Research.csproj">
+    <ProjectReference Include="..\IP_Web.Service.Research\IP_Web.Service.Research.csproj">
       <Project>{c7e261ac-7d43-48ae-bd13-c0766318a2f2}</Project>
       <Name>IP_Web.Service.Research</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Service.School\IP_Web.Service.School.csproj">
+    <ProjectReference Include="..\IP_Web.Service.School\IP_Web.Service.School.csproj">
       <Project>{7f0c1ac6-617d-45b3-81c4-2505e8cc1b7a}</Project>
       <Name>IP_Web.Service.School</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Service.Student\IP_Web.Service.Student.csproj">
+    <ProjectReference Include="..\IP_Web.Service.Student\IP_Web.Service.Student.csproj">
       <Project>{0fbb0e87-940f-4ebd-a6cd-bb4d2efc9e40}</Project>
       <Name>IP_Web.Service.Student</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Service.System\IP_Web.Service.System.csproj">
+    <ProjectReference Include="..\IP_Web.Service.System\IP_Web.Service.System.csproj">
       <Project>{4746898b-e2aa-4486-906e-239c4017e4c0}</Project>
       <Name>IP_Web.Service.System</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\IP_Web\IP_Web.Service.Teacher\IP_Web.Service.Teacher.csproj">
+    <ProjectReference Include="..\IP_Web.Service.Teacher\IP_Web.Service.Teacher.csproj">
       <Project>{3bd9fa92-7b62-4ef5-b598-559904e704df}</Project>
       <Name>IP_Web.Service.Teacher</Name>
     </ProjectReference>
