@@ -1,0 +1,123 @@
+﻿@model OpenData.Models.StaticsForm
+
+@*顯示查詢結果*@
+@using OpenData.Helpers
+
+@{
+//DataExist 如果是Y,表示有資料, 反之則沒有
+//DataExist使用在JQuery時,判斷使用
+    @Html.Hidden("DataExist", ViewData["DataExist"])
+}
+
+@using (Ajax.BeginForm("Data_Result", "Form", null
+                                  , new AjaxOptions
+                                  { HttpMethod = "Post",
+                                    UpdateTargetId = "grid",
+                                    InsertionMode = InsertionMode.Replace
+                                  }, new { id = "Query_Result_Anti_CSRF" }))
+{
+
+    @*//防禦CSRF攻擊(AntiForgeryToken)
+        @Html.AntiForgeryToken()*@   
+
+    //<div id="grid">這層是用來改變以下內容時使用.ex:不同分頁,一頁顯示幾筆,01_Form_JQuery必須更新下面內容
+    <div id="grid">
+
+        <div class="DataPanel col-sm-12">
+            @if (Model.FilterForm != null || Model.FilterForm2 != null)
+                            {
+                                string sView_Name = Model.TableEngName;
+
+                @*顯示XLS,CSV按鈕*@
+                <div class="row">
+
+                    @*<div class="col-sm-10 downloadfile" style="padding-left: 0;">*@
+                    <div class="FilterDownLoad col-sm-10">
+                        @*大專月薪報表,不提供xls and csv下載*@
+                        @if (sView_Name != "Student_19_1" && sView_Name != "Student_19_2")
+                                {
+                                    <button type="button" class="btn btn-success" onclick="funExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式]  @sView_Name .xlsx"> <i class="fa fa-download" aria-hidden="true"></i> .xlsx</button>
+                                    <button type="button" class="btn btn-warning" onclick="funExportFile('csv')" title="[下載 匯出為CSV通用檔案格式]  @sView_Name .csv"> <i class="fa fa-download" aria-hidden="true"></i> .csv</button>
+                                    <button type="button" class="btn btn-primary" onclick="funExportFile('ods')" title="[下載 匯出為ODF檔案格式]  @sView_Name .ods"> <i class="fa fa-download" aria-hidden="true"></i> .ods</button>
+                                }
+                    </div>
+
+                    @*每頁筆數：10,50,100 *@
+                    <div class="FilterPageSize col-sm-2">
+
+                        每頁筆數：
+                        @Html.DropDownList("pageSize"
+                                        , OpenData.Controllers.FormController.PageSizeSelectList()
+                                        , new { onchange = "funSetPageSize()", @class = "dropdown" })
+                        @*<span class="">
+
+                                @Html.DropDownList("pageSize"
+                                              , OpenData.Controllers.FormController.PageSizeSelectList()
+                                              , new { onchange = "funSetPageSize()", @class = "dropdown" })
+                            </span>*@
+                    </div>
+
+                </div>
+
+                //=====================================================
+                //顯示[上層分頁]:1,2..n頁
+                @Html.PagerHelper(ViewData["customPager"] as clsPager)
+
+                //==================================
+                //顯示[加總表格]
+                @Html.Partial("I_03_DataSum", Model);
+
+                //====================================
+                //顯示[報表資料]
+                if (Model.TableEngName == "")
+                {
+                    //顯示該報表資料
+                    //FilterForm2的父類別是BASE_FORM_2
+                    @Html.Partial("_" + sView_Name, Model.FilterForm2);
+                }
+                else
+                {
+                    try
+                    {
+                        //顯示該報表資料
+                        //FilterForm的父類別是BASE_FORM
+                        @Html.Partial("_" + sView_Name, Model.FilterForm);
+                    }
+                    catch (Exception exception)
+                    {  //catch可以抓到Partial回傳的錯誤
+                        <p>@exception.Message;</p>
+                    }
+                }
+
+
+                //===========================================
+                //顯示[下層分頁]:1,2..n頁               
+                @Html.PagerHelper(ViewData["customPager"] as clsPager)
+
+                @*@Html.PagerHelper(ViewData["customPager"] as clsPager
+                    , "StaticPager"
+                    , new RouteValueDictionary(new { pageSize = ViewData["pageSize"], tableEngName = "" }))*@
+
+
+
+            }   @*//if (Model.FilterForm != null || Model.FilterForm2 != null)*@
+
+           
+        </div> 
+
+        <div class="StatisticPanel col-md-12">
+            @*顯示[統計說明]*@
+            @Html.Partial("I_04_StaticNote", Model)
+        </div>
+
+        
+    </div>
+
+
+  
+
+} @*//Ajax.BeginForm*@  
+
+
+
+

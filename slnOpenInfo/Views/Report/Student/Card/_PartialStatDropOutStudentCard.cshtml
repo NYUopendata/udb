@@ -1,0 +1,91 @@
+﻿@using OpenData.Models.PageParameter
+@using OpenData.Models.CardModel.Student
+@model List<StatDropOutStudentCardModel>
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
+            @if (Model == null||Model.Count()==0)
+            {
+                <strong>退學人數</strong>
+                <br />
+                <span style="font-size:24px"> 無相關數據</span>
+            }
+            else
+            {
+                <strong>總退學人數</strong>
+            <br />
+                foreach (var data in Model)
+                {
+                    <span style="font-size:24px">@string.Format("{0}學期 總計：", data.Semester)@String.Format("{0:#,##0.#####}", double.Parse(data.Total.ToString())) 人</span><br />
+                }
+            }
+        </h2>
+        <p align="justify">
+            <strong>說明：</strong>
+            <br />
+            @*@Model.Definition*@
+            係指學校該學期自請退學及勒令退學之退學人數。
+        </p>
+        @*<p align="justify">
+            <strong> 退學因素如下：</strong>
+            <br />
+        </p>
+        <p align="justify">
+            <strong>(1)	因學業成績：</strong>
+            <br />
+            係指學業成績不及格達退學標準、曠課逾規定時間、延長修業期限屆滿等原因。
+        </p>
+        <p align="justify">
+            <strong> (2)	因操行成績：</strong>
+            <br />
+            係指考試作弊、賭博、犯法、操行不及格等原因。
+        </p>
+        <p align="justify">
+            <strong> (3)	因志趣不合：</strong>
+            <br />
+            係指重考、轉學等原因而辦理退學。
+        </p>
+        <p align="justify">
+            <strong>    (4)	因逾期未註冊。</strong>
+            <br />
+        </p>
+        <p align="justify">
+            <strong>     (5)	因休學逾期未復學。</strong>
+            <br />
+        </p>
+        <p align="justify">
+            <strong>      (6)	因懷孕：</strong>
+            <br />
+            係指女性因懷孕而辦理退學。
+        </p>
+        <p align="justify">
+            <strong> (7)	因育嬰。</strong>
+            <br />
+            係指女性因懷孕而辦理退學。
+        </p>
+        <p align="justify">
+            <strong> (8)	因病：</strong>
+            <br />
+            係指因為身心狀況不佳而辦理退學者（106年3月開始增蒐）。
+        </p>
+        <p align="justify">
+            <strong>(9)	因工作需求：</strong>
+            <br />
+            係指因工作而辦理退學者（106年3月開始增蒐）。
+        </p>
+        <p align="justify">
+            <strong> (10)	其他：</strong>
+            <br />
+            係指非屬上述原因者歸之。
+        </p>*@
+    </div>
+    @if (Model != null&&Model.Count()>0)
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.FirstOrDefault().ActionName, Model.FirstOrDefault().ControllerName,new {Parameter=Model.FirstOrDefault().ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>
+
+
+

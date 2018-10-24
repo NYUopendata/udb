@@ -1,0 +1,250 @@
+﻿@using IP_Web.ReportBase.FormModel;
+@using IP_Web.Service.ReportVerification.ViewModel;
+@using IP_Web.Service.Student.OpenData;
+@using IP_Web.Service.Student.OpenData.ViewModel;
+@using OpenData.Models.PageParameter;
+@using Newtonsoft.Json;
+@using IP_Web.Extension.Pagination
+@using IP_Web.DataAccess.Repository.DbContextFactory;
+@using OpenData.Models;
+@model  FormModel<QaOpenDataStatFormAuditViewModel>
+@{
+    Layout = "~/Areas/Backend/Views/Shared/AdminLayout.cshtml";
+}
+@section MainContent
+{
+    <div class="panel-group">
+        <div class="panel panel-default margin">
+            <div class="panel-heading">
+                <h3 class="panel-title">@Model.Entity.REPORT_NAME</h3>
+            </div>
+            <div class="panel-body">
+                @*<ul class="nav nav-tabs">
+                        <li class="active"><a data-toggle="tab" href="#home">@Model.FormName</a></li>
+                        <li ><a class="tbs" data-toggle="tab" aria-expanded="true" data-info="stdlist" href="#menu1">表冊聯絡窗口</a></li>
+                    </ul>*@
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="form-horizontal">
+                        @Html.HiddenFor(model => model.Entity.RPT_SEQ)
+                        @Html.HiddenFor(model => model.Entity.QA_OPENDATA_STAT_KEY)
+                        @Html.HiddenFor(model => model.Entity.QA_OPENDATA_STAT_SERIAL_KEY)
+                        @Html.HiddenFor(model => model.Entity.PERIOD_KEY)
+                        @Html.HiddenFor(model => model.Entity.FORM_KEY, new { @id = "MasterFiled" })
+                        @Html.HiddenFor(model => model.Entity.SECTION)
+                        @Html.HiddenFor(model => model.Entity.ACTIVE)
+                        @Html.HiddenFor(model => model.Entity.TRX_DATE)
+                        @Html.HiddenFor(model => model.Entity.TRX_USER_KEY)
+                        @Html.HiddenFor(model => model.Entity.TRX_USER_SERIAL_KEY)
+                        @*<div class="form-group">
+                                @Html.LabelFor(model => model.Entity.REPORT_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
+                                <div class="col-md-8">
+                                    @Html.EditorFor(model => model.Entity.REPORT_NAME, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly", @autocomplete = "off" } })
+                                    @Html.ValidationMessageFor(model => model.Entity.REPORT_NAME, "", new { @class = "text-danger" })
+                                </div>
+                            </div>*@
+                        @*<div class="form-group">
+                                <label class="control-label col-md-2" for="Entity_COMMENT">檢核備註說明(限200字內),若檢核無誤，直接點選確認送出即可</label>
+                                <div class="col-md-8">
+                                    @Html.EditorFor(model => model.Entity.COMMENT, new { htmlAttributes = new { @class = "form-control", @autocomplete = "off" } })
+                                    @Html.ValidationMessageFor(model => model.Entity.COMMENT, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="col-md-offset-2 col-md-10">
+                                    <button class="btn btn-default">確認</button>
+                                </div>
+                            </div>*@
+                        @Html.Action("Index", "QaOpenDataStatAuditResult", new { PrimaryKey = Model.Entity.QA_OPENDATA_STAT_KEY })
+                    </div>
+                }
+            </div>
+            <div class="panel-footer">
+                <div>
+                    @Html.ActionLink("回上頁", "Index", new { PageNumber = Model.PageNumber, PageSize = Model.PageSize })
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    @Html.HiddenFor(p => Model.PageSize, new { id = "PageSize" })
+    @Html.HiddenFor(p => Model.PageNumber, new { id = "PageNumber" })
+    @{
+        TourParameterRequest Param = new TourParameterRequest();
+        Param.UniversityKey = User.GetUserGroupUniversity();
+        Model.DetialPrimaryKey = Param.UniversityKey;
+        Param.PageNumber = 1;
+        Param.PageSize = 10;
+        //Param.AuditStatus = "N";
+        string jsonParameter = JsonConvert.SerializeObject(Param);
+
+    }
+    <div class="row margin" id="replacetarget">
+        @{Html.RenderAction("Read", Model.Entity.REPORT_ID, new { Area = "", FilterParameters = jsonParameter });}
+    </div>
+
+    <div id="DataProcessModal" class="modal fade" role="dialog">
+        <div class="modal-dialog modal-sm">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+
+                    <h4 class="modal-title">資料處理中，請稍待…</h4>
+                </div>
+                <div class="modal-body">
+
+                    <div class="loader" style="margin:0px auto;"></div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <!-- Modal(處理匯出時無資料的情形) -->
+    <div id="ExportNoData" class="modal fade" role="dialog">
+        <div class="modal-dialog modal-sm">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">提醒！</h4>
+                </div>
+                <div class="modal-body">
+                    <p>所匯出的檔案，無相關統計資料…</p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+}
+
+@section Scripts {
+
+
+    <script type="text/javascript">
+        $(function () {
+            $.ajaxSetup({ cache: false });
+            handledropdown();
+            //handlebutton();
+        });
+        function GetFilterValue(pagenumber) {
+            var UniversityKey ="@Model.DetialPrimaryKey";
+            var UniversityId ="@Model.Entity.UNIVERSITY_ID";
+            var pageSize = $("#PageSize").val();
+            parameters = JSON.stringify({
+                UniversityKey: UniversityKey
+                , UniversityId: UniversityId
+                , PageSize: pageSize
+                , PageNumber: pagenumber
+            });
+            return parameters;
+        }
+
+        function handledropdown() {
+            $(".dropdown-menu li a").click(function () {
+                ///暫時解，因會影響mutiselect ，同樣參考dropdown-menu css樣式
+                if ($(this).data('value') == 10 || $(this).data('value') == 50 || $(this).data('value') == 100) {
+                    $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
+                    $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
+                    $('#PageSize').val($(this).data('value'));
+
+                    AjaxPageSize();
+                }
+            });
+
+            $("#replacetarget .pagination a").on("click", function (e) {
+            e.preventDefault(); /* prevent form submiting here */
+            var pageindex = $(this).attr("value");
+            AjaxPaging("&"+pageindex);
+        });
+        }
+
+        function AjaxPaging(page) {
+        page = page.split("&");
+            var pageSize = $("#PageSize").val();
+            $.ajax({
+                //url:'/DetailReportList/學生類/StatStudent/Page',
+            url: '@Url.Action("Read",Model.Entity.REPORT_ID, new { Area = "" })',
+            data: {
+                PageNumber: page[1],
+                PageSize: pageSize,
+                FilterParameters: GetFilterValue(page[1])
+            },
+            type: "POST",
+            cache: true,
+            traditional: true,
+            async: false,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#replacetarget').html(htmlVal);
+                handledropdown();
+            }
+        });
+    }
+    //顯示筆數Ajax
+    function AjaxPageSize() {
+        var PageSize = $("#PageSize").val();
+        $.ajax({
+            url: '@Url.Action("Read" , Model.Entity.REPORT_ID, new { Area = "" })',
+            data: {
+                //Filter: Filter,
+                PageSize: PageSize,
+                PageNumber: 1,
+                FilterParameters: GetFilterValue(1)
+            },
+            type: "POST",
+            traditional: true,
+            async: true,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#replacetarget').html(htmlVal);
+                handledropdown();
+            }
+        });
+        }
+
+         //匯出
+    function ExportFile(exportType) {
+        $('#DataProcessModal').modal('show');
+
+        $.ajax({
+            url: '@Url.Action("Export", Model.Entity.REPORT_ID, new { Area = "" })',
+            data: {
+                FileType: exportType,
+                Parameter: GetFilterValue(1)
+            },
+            type: "POST",
+            traditional: true,
+            async: true,
+            success: function (data) {
+                //執行
+                if (data.handle != "") {
+                    if (data.fileResult == false)
+                        $('#ExportNoData').modal('show');
+                    //use window.location.href for redirect to download action for download the file
+                    window.location.href = "@Url.RouteUrl(new
+                                       { Controller = Model.Entity.REPORT_ID, Action = "Download", Area = "" })/?fileGuid=" + data.handle + "&filename=" + data.fileName;
+
+                }
+                //+ '&filename=' + response.FileName;
+                //成功的話
+                $('#DataProcessModal').modal('hide');
+            },
+            error: function (jqXHR, exception) {
+                $('#DataProcessModal').modal('hide');
+                $('#ErrorData').modal('show');
+            }
+        });
+    }
+    </script>
+    @Scripts.Render("~/bundles/jqueryval")
+}

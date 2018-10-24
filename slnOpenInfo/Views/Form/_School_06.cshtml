@@ -1,0 +1,120 @@
+﻿@model IEnumerable<OpenData.Models.Tbl_School_06>
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_NoData = "NoData";
+    string sWCAG_Year = "Year";
+    string sWCAG_Sch = "School";
+    string sWCAG_Sysname = "System_Name";
+    string sWCAG_StuCount = "Student_Count";
+    string sWCAG_Unkind = "University_Kind";
+    string sWCAG_Untype = "University_Type";
+    string sWCAG_Unname = "University_Name";
+    string sWCAG_Semester = "Semester";
+
+    //school_06
+    string sWCAG_Leave = "Leave";
+    string sWCAG_Leave_Total = "Leave_Total";
+    string sWCAG_Leave_Male = "Leave_Male";
+    string sWCAG_Leave_Female = "Leave_Female";
+    }
+<section id="pListForm">
+    <div class="formTitle cleanBoth" style="overflow:auto">
+        <table id="dbContent">
+            <thead>
+                <tr>
+                    <th id="@sWCAG_Year" rowspan="2" style="vertical-align:middle;text-align:center">@Html.DisplayNameFor(model => model.Year)</th>
+                    <th id="@sWCAG_Semester" rowspan="2" style="vertical-align:middle;text-align:center">@Html.DisplayNameFor(model => model.Semester)</th>
+                    <th id="@sWCAG_Sch" colspan="3" style="vertical-align:middle;text-align:center">學校</th>
+
+                    <th id="@sWCAG_Sysname" rowspan="2" style="vertical-align:middle;text-align:center">
+                        @Html.DisplayNameFor(model => model.System_Name)
+                    </th>
+                    <th id="@sWCAG_StuCount" rowspan="2" style="vertical-align:middle;text-align:center">
+                        @Html.DisplayNameFor(model => model.Student_Total)
+                    </th>
+                    <th id="@sWCAG_Leave" colspan="3" style="vertical-align:middle;text-align:center">學生學期內退學人數</th>
+                    @*<th rowspan="2" style="vertical-align:middle;text-align:center">退學率((2)/(1)*100)</th>*@
+                </tr>
+                <tr>
+                    <th headers="@sWCAG_Sch" id="@sWCAG_Unkind" style="vertical-align:middle;text-align:center">
+                        @Html.DisplayNameFor(model => model.University_Kind)
+                    </th>
+                    <th headers="@sWCAG_Sch" id="@sWCAG_Untype" style="vertical-align:middle;text-align:center">
+                        @Html.DisplayNameFor(model => model.University_Type)
+                    </th>
+                    <th headers="@sWCAG_Sch" id="@sWCAG_Unname" style="vertical-align:middle;text-align:center">
+                        @Html.DisplayNameFor(model => model.University_Name)
+                    </th>
+
+                    <th headers="@sWCAG_Leave" id="@sWCAG_Leave_Total" style="vertical-align:middle;text-align:center">
+                        總計
+                    </th>
+                    <th headers="@sWCAG_Leave" id="@sWCAG_Leave_Male" style="vertical-align:middle;text-align:center">
+                        男
+                    </th>
+                    <th headers="@sWCAG_Leave" id="@sWCAG_Leave_Female" style="vertical-align:middle;text-align:center">
+                        女
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.Count() > 0)
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td headers="@sWCAG_Year" style="vertical-align:middle;text-align:right">
+                                @Html.DisplayFor(model => item.Year)
+                            </td>
+                            <td headers="@sWCAG_Semester" style="vertical-align:middle;text-align:right">
+                                @Html.DisplayFor(model => item.Semester)
+                            </td>
+                            <td headers="@sWCAG_Sch @sWCAG_Unkind" style="vertical-align:middle;text-align:center">
+                                @Html.DisplayFor(model => item.University_Kind)
+                            </td>
+                            <td headers="@sWCAG_Sch @sWCAG_Untype" style="vertical-align:middle;text-align:center">
+                                @Html.DisplayFor(model => item.University_Type)
+                            </td>
+                            <td headers="@sWCAG_Sch @sWCAG_Unname" style="vertical-align:middle;text-align:left">
+                                @Html.DisplayFor(model => item.University_Name)
+                            </td>
+                            <td headers="@sWCAG_Sysname" style="vertical-align:middle;text-align:left">
+                                @Html.DisplayFor(model => item.System_Name)
+                            </td>
+                            <td headers="@sWCAG_StuCount" style="vertical-align:middle;text-align:right">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Student_Total.ToString())
+                                @*@Html.DisplayFor(model => item.Student_Total)*@
+                            </td>
+                            <td headers="@sWCAG_Leave @sWCAG_Leave_Total" style="vertical-align:middle;text-align:right">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.LEAVE_Total.ToString())
+                                @*@Html.DisplayFor(model => item.LEAVE_Total)*@
+                            </td>
+                            <td headers="@sWCAG_Leave @sWCAG_Leave_Male" style="vertical-align:middle;text-align:right">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.LEAVE_Male.ToString())
+                                @*@Html.DisplayFor(model => item.LEAVE_Male)*@
+                            </td>
+                            <td headers="@sWCAG_Leave @sWCAG_Leave_Female" style="vertical-align:middle;text-align:right">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.LEAVE_Female.ToString())
+                                @*@Html.DisplayFor(model => item.LEAVE_Female)*@
+                            </td>
+                            @*<td style="vertical-align:middle;text-align:right">
+                                    @Html.DisplayFor(model => item.Percent)
+                                    @item.Percent.ToString("f2")
+                                </td>*@
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="11" headers="@sWCAG_NoData">本表無資料</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div id="resultData">
+        <!-- 第一筆 -->
+
+    </div>
+</section>

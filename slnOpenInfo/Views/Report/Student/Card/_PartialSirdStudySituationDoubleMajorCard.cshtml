@@ -1,0 +1,105 @@
+﻿@using OpenData.Models.PageParameter
+@using OpenData.Models.CardModel.Student
+@using IP_Web.Service.Student.OpenData
+@using Newtonsoft.Json;
+@using IP_Web.DataAccess.Heip;
+@using IP_Web.DataAccess.Repository.DbContextFactory;
+
+@model SirdStudySituationDoubleMajorCardModel
+
+
+@{
+    int total;
+
+    TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Model.ParameterRequest);
+    //SirdStudySituationDoubleMajorService MinorService = new SirdStudySituationDoubleMajorService();
+    //int total = MinorService.GetTourCardTotal(Param.UniversityKey, Param.IscedId, Param.EduSystemId);
+
+    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdStudySituationDoubleMajorStatisticsReportViewModel"))
+    //using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectSet(new OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW(), ContextManager.DataAccessHeip))
+    {
+
+        var FilterCard = (from opendataStudent in db.OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW
+                              //where opendataStudent.ACTIVE.Equals("Y") 
+                          select new
+                          {
+                              YEAR = opendataStudent.YEAR,
+                              SEMESTER = opendataStudent.SEMESTER,
+                              UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
+                              UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
+                              BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
+                              UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
+                              BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
+                              UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
+                              UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
+                              ISCED_ID= opendataStudent.ISCED_ID,
+                              D_6_COUNT = opendataStudent.D_6_COUNT.Value,
+                              HEIP_SYSTEM_ID=opendataStudent.HEIP_SYSTEM_ID,
+                              ACTIVE = opendataStudent.ACTIVE
+                          }).OrderBy(x => x.YEAR)
+                           .ThenBy(x => x.UNIVERSITY_ID)
+                           .ThenBy(x => x.SEMESTER).AsEnumerable();
+
+
+
+
+        //var FilterCard = ContextManager.GetObjectSet(new OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW(), ContextManager.DataAccessHeip).Where(a => a.ACTIVE.Equals("Y")).ToList();
+        if (Param.UniversityKey != null && Param.UniversityKey.Length > 0)
+        {
+            FilterCard = FilterCard.Where(a => a.UNIVERSITY_KEY.Equals(Param.UniversityKey)).ToList();
+        }
+        if (Param.IscedId != null && Param.IscedId.Length > 0 && Param.IscedId != "N")
+        {
+            FilterCard = FilterCard.Where(a => a.ISCED_ID.Equals(Param.IscedId)).ToList();
+        }
+        if (Param.EduSystemId != null && Param.EduSystemId.Length > 0 && Param.EduSystemId != "N")
+        {
+            FilterCard = FilterCard.Where(a => a.HEIP_SYSTEM_ID.Equals(Param.EduSystemId)).ToList();
+        }
+        var card = (from filterdata in FilterCard.Where(a => a.SEMESTER.Equals(2))
+                    group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, }
+                 into TourCard
+                    select new
+                    {
+                        Total = TourCard.Sum(a => a.D_6_COUNT),
+                    }).SingleOrDefault();
+
+        total = card.Total;
+        db.Dispose();
+    }
+
+}
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
+            @if (Model == null)
+            {
+                <strong> 修讀雙主修人次 </strong>
+                < br />
+                <span style="font-size:24px"> 無相關數據 </span>
+            }
+            else
+            {
+                <strong>修讀雙主修人次</strong>
+                <br />
+                @*<span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", double.Parse(Model.Total.ToString())) 人</span>*@
+                <span style="font-size:24px"> 總計：@String.Format("{0:#,##0.#####}", double.Parse(total.ToString())) 人</span>
+            }
+        </h2>
+        <p align="justify">
+            <strong> 說明：</strong>
+            <br />
+            @*@Model.Definition*@
+            係指學生經行政單位或系所登記確認為具修讀雙主修之【男、女】身份者，包括在學學生以前申請通過者(未達修業期滿)及新申請通過者之人次，但不包括中途放棄及已取得資格者。
+        </p>
+    </div>
+    @if (Model != null)
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>
+
+
+

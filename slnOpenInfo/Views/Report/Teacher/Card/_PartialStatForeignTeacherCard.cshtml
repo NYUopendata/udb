@@ -1,0 +1,37 @@
+﻿@using OpenData.Models.PageParameter
+@using OpenData.Models.CardModel.Teacher
+@model StatForeignTeacherCardModel
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
+            @if (Model == null)
+            {
+                <strong>外籍專任教師數</strong>
+                <br />
+                <span style="font-size:24px"> 無相關數據</span>
+            }
+            else
+            {
+                <strong>外籍專任教師數</strong>
+                <br />
+                <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Total)人</span>
+            }
+        </h2>
+        <p align="justify">
+            <strong>說明：</strong>
+            <br />
+            係指經過正式人事提聘程序聘用者；並具有行政院勞動部之外國人聘僱許可證；若有中華民國國籍之雙重國籍身分教師
+            ，亦需有行政院勞動部之外國人聘僱許可證者，始計入外籍教師。若外籍教師符合就業服務法第48條規定，與中華民國
+            境內設有戶籍之國民結婚且獲居留者，則不論有無工作證均可計入。
+        </p>
+    </div>
+    @if (Model != null)
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>
+
+
+

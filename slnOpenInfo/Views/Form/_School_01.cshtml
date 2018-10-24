@@ -1,0 +1,137 @@
+﻿
+@model IEnumerable<OpenData.Models.Tbl_School_01>
+@using OpenData.Helpers
+
+@{ 
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_NoData = "NoData";
+    string sWCAG_Year = "Year";
+    string sWCAG_Sch = "School";
+    string sWCAG_Unkind = "University_Kind";
+    string sWCAG_Untype = "University_Type";
+    string sWCAG_Unname = "University_Name";
+
+    //school_01
+    string sWCAG_Bunk = "Bunk";
+    string sWCAG_Rent = "Rent";
+
+    string sWCAG_Bunk_Subtotal = "Bunk_Subtotal";
+    string sWCAG_Bunk_Male = "Bunk_Male";
+    string sWCAG_Bunk_Female = "Bunk_Female";
+
+    string sWCAG_Rent_Subtotal = "Rent_Subtotal";
+    string sWCAG_Rent_Male = "Rent_Male";
+    string sWCAG_Rent_Female = "Rent_Female";
+    string sWCAG_County = "County";
+    string sWCAG_KIND = "KIND";
+}
+
+<section id="pListForm">
+    <div class="formTitle cleanBoth" style="overflow:auto">
+        <table id="dbContent">
+            <thead>
+                <tr>
+                    <th id="@sWCAG_Year" rowspan="2" style="vertical-align:middle;text-align:center">@Html.DisplayNameFor(model => model.Year)</th>
+                    <th id="@sWCAG_Sch" colspan="3" style="vertical-align:middle;text-align:center">學校</th>
+
+                    <th id="@sWCAG_County" rowspan="2" style="vertical-align:middle;text-align:center">
+                        @Html.DisplayNameFor(model => model.County)
+                    </th>
+                    <th id="@sWCAG_KIND" rowspan="2" style="vertical-align:middle;text-align:center" >
+                        @Html.DisplayNameFor(model => model.KIND)
+                    </th>
+                    <th id="@sWCAG_Bunk" colspan="3" style="vertical-align:middle;text-align:center">自有宿舍床位數(床)</th>
+                    <th id="@sWCAG_Rent" colspan="3" style="vertical-align:middle;text-align:center">租賃合約4年以上宿舍床位數(床)</th>
+                </tr>
+                <tr>
+                    <th headers="@sWCAG_Sch" id="@sWCAG_Unkind" style="vertical-align:middle;text-align:center">
+                        @Html.DisplayNameFor(model => model.University_Kind)
+                    </th>
+                    <th headers="@sWCAG_Sch" id="@sWCAG_Untype" style="vertical-align:middle;text-align:center">
+                        @Html.DisplayNameFor(model => model.University_Type)
+                    </th>
+                    <th headers="@sWCAG_Sch" id="@sWCAG_Unname" style="vertical-align:middle;text-align:center">
+                        @Html.DisplayNameFor(model => model.University_Name)
+                    </th>
+                    
+                    <th headers="@sWCAG_Bunk" id="@sWCAG_Bunk_Subtotal" style="vertical-align:middle;text-align:center">
+                        @Html.DisplayNameFor(model => model.Bunk_Total)
+                    </th>
+                    <th headers="@sWCAG_Bunk" id="@sWCAG_Bunk_Male"style="vertical-align:middle;text-align:center">
+                        @Html.DisplayNameFor(model => model.Bunk_Male)
+                    </th>
+                    <th headers="@sWCAG_Bunk" id="@sWCAG_Bunk_Female" style="vertical-align:middle;text-align:center">
+                        @Html.DisplayNameFor(model => model.Bunk_Female)
+                    </th>
+                    <th headers="@sWCAG_Rent" id="@sWCAG_Rent_Subtotal" style="vertical-align:middle;text-align:center">
+                        @Html.DisplayNameFor(model => model.Rent_Total)
+                    </th>
+                    <th headers="@sWCAG_Rent" id="@sWCAG_Rent_Male" style="vertical-align:middle;text-align:center">
+                        @Html.DisplayNameFor(model => model.Rent_Male)
+                    </th>
+                    <th headers="@sWCAG_Rent" id="@sWCAG_Rent_Female" style="vertical-align:middle;text-align:center">
+                        @Html.DisplayNameFor(model => model.Rent_Female)
+                    </th>
+
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.Count() > 0)
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td headers="@sWCAG_Year" style="vertical-align:middle;text-align:left">
+                                @Html.DisplayFor(model => item.Year)
+                            </td>
+                            <td headers="@sWCAG_Sch @sWCAG_Unkind" style="vertical-align:middle;text-align:left">
+                                @Html.DisplayFor(model => item.University_Kind)
+                            </td>
+                            <td headers="@sWCAG_Sch @sWCAG_Untype" style="vertical-align:middle;text-align:left">
+                                @Html.DisplayFor(model => item.University_Type)
+                            </td>
+                            <td headers="@sWCAG_Sch @sWCAG_Unname" style="vertical-align:middle;text-align:left">
+                                @Html.DisplayFor(model => item.University_Name)
+                            </td>
+                            <td headers="@sWCAG_County" style="vertical-align:middle;text-align:left">
+                                @Html.DisplayFor(model => item.County)
+                            </td>
+                            <td headers="@sWCAG_KIND" style="vertical-align:middle;text-align:left">
+                                @Html.DisplayFor(model => item.KIND)
+                            </td>
+                            <td headers="@sWCAG_Bunk @sWCAG_Bunk_Subtotal" style="vertical-align:middle;text-align:right">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Bunk_Total.ToString())
+                                @*@Html.DisplayFor(model => item.Bunk_Total)*@
+                            </td>
+                            <td headers="@sWCAG_Bunk @sWCAG_Bunk_Male" style="vertical-align:middle;text-align:right">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Bunk_Male.ToString())
+                                @*@Html.DisplayFor(model => item.Bunk_Male)*@
+                            </td>
+                            <td headers="@sWCAG_Bunk @sWCAG_Bunk_Female" style="vertical-align:middle;text-align:right">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Bunk_Female.ToString())
+                                @*@Html.DisplayFor(model => item.Bunk_Female)*@
+                            </td>
+                            <td headers="@sWCAG_Rent @sWCAG_Rent_Subtotal"  style="vertical-align:middle;text-align:right">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Rent_Total.ToString())
+                                @*@Html.DisplayFor(model => item.Rent_Total)*@
+                            </td>
+                            <td headers="@sWCAG_Rent @sWCAG_Rent_Male" style="vertical-align:middle;text-align:right">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Rent_Male.ToString())
+                                @*@Html.DisplayFor(model => item.Rent_Male)*@
+                            </td>
+                            <td headers="@sWCAG_Rent @sWCAG_Rent_Female" style="vertical-align:middle;text-align:right">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Rent_Female.ToString())
+                                @*@Html.DisplayFor(model => item.Rent_Female)*@
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="11" headers="@sWCAG_NoData">本表無資料</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>    
+</section>

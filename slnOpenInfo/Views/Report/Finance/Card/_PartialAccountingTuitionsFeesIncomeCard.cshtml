@@ -1,0 +1,38 @@
+﻿@using OpenData.Models.PageParameter
+@using OpenData.Models.CardModel.Finance
+@model AccountingTuitionsFeesIncomeCardModel
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
+            @if (Model == null)
+            {
+                <strong>學雜費收入占總收入之比率</strong>
+                <br />
+                <span style="font-size:24px"> 無相關數據</span>
+            }
+            else
+            {
+                <strong>學雜費收入占總收入之比率</strong>
+                <br />
+                <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.TuitionsRatio.ToString()) %</span>
+            }
+    
+        </h2>
+        <p align="justify">
+            <strong>說明：</strong>
+            <br />            
+            係指學校【學雜費收入占總收入比率】，其比率愈高，將顯示學校越容易受學生招生情形，影響學校整體收入。
+        </p>
+    </div>
+    @if (Model != null)
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>
+
+
+
+
+

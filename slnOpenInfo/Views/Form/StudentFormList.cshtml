@@ -1,0 +1,404 @@
+﻿@{
+    ViewBag.Title = "校務資訊";
+
+    string sRptType = ViewBag.RptType;
+
+    
+}
+
+
+@section MainContent
+{
+    @Html.Hidden("HideRptType")
+
+    @*<div class="container">
+        <div class="path">
+            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+                :::
+            </a>
+            網站尋覽列：            
+            <a href="/Query"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            <a href="/Form/AllFormList?RptType=教學面"><i class="fa fa-graduation-cap" aria-hidden="true"></i> 校務資訊</a>
+            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            <a href="/Form/StudentFormList?RptType=@sRptType"><i class="fa fa-graduation-cap" aria-hidden="true"></i> 學生類</a>          
+        </div>
+    </div>*@
+
+    <article>
+        <div class="container">
+            <div class="tab-content">
+                <div id="Student_List" class="tab-pane fade in active">
+                    <table class="table table-striped">
+                        <thead>
+                           
+                        </thead>
+
+                        <tbody>
+                            <tr>                                                          
+                                <td>
+                                    <a href="/Form/Rpt/Student_01" title="">
+                                        1.學生數
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_02" title="">
+                                        <i aria-hidden="true"></i>
+                                        2.畢業生數
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_03" title="">
+                                        <i aria-hidden="true"></i>
+                                        3.學士班以下延修生數
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_04" title="">
+                                        <i aria-hidden="true"></i>
+                                        4.外國學生數
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/New_Student_03_1" title="">
+                                        <i aria-hidden="true"></i>
+                                        學3-1.境外學位生數
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/New_Student_03_2" title="">
+                                        <i aria-hidden="true"></i>
+                                        學3-2.外國學生數及其在學比例-以「校、系」統計(每年10月)
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/New_Student_03_3" title="">
+                                        <i aria-hidden="true"></i>
+                                        學3-3.僑生、港澳生數及其在學比例-以「校、系」統計(每年10月)
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/New_Student_08" title="">
+                                        <i aria-hidden="true"></i>
+                                        學3-4.大陸學位生數及其在學比例-以「校、系」統計(每年10月)
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/New_Student_04" title="">
+                                        <i aria-hidden="true"></i>
+                                        學4.日間學士班以下申請延長修業年限之延修生數-以「校、系」統計
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/New_Student_05" title="">
+                                        <i aria-hidden="true"></i>
+                                        學5.本國學生出國進修交流數-以「校、系」統計(每年3月、10月)
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/New_Student_06" title="">
+                                        <i aria-hidden="true"></i>
+                                        學6.日間學制本國學生出國進修交流「至少1學期以上」人數及其比例-以「校、系」統計(每年3月、10月)
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/New_Student_08" title="">
+                                        <i aria-hidden="true"></i>
+                                        學8.修讀輔系人次-以「校、系」統計(每年3月、10月)
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/New_Student_09" title="">
+                                        <i aria-hidden="true"></i>
+                                        學9.修讀雙主修人次-以「校、系」統計(每年3月、10月)
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/New_Student_10" title="">
+                                        <i aria-hidden="true"></i>
+                                        學10.雙聯合作案件數-以「校、系」統計
+                                    </a>
+                                </td>
+                            </tr>
+                        
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/New_Student_11" title="">
+                                        <i aria-hidden="true"></i>
+                                        學11.日間學制修讀雙聯學制學生數及其比例-以「校、系」統計(每年3月、10月)
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_05" title="">
+                                        <i aria-hidden="true"></i>
+                                        5.僑生、港澳生數
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_06" title="">
+                                        <i aria-hidden="true"></i>
+                                        6.大陸學位生數
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_07" title="">
+                                        <i aria-hidden="true"></i>
+                                        7.本國學生出國進修交流
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_08" title="">
+                                        <i aria-hidden="true"></i>
+                                        8.修讀校際選課人次
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_09" title="">
+                                        <i aria-hidden="true"></i>
+                                        9.修讀輔系人次
+                                    </a>
+                                </td>
+                            </tr>   
+                            
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_10" title="">
+                                        <i aria-hidden="true"></i>
+                                        10.修讀雙主修人次
+                                    </a>
+                                </td>
+                            </tr>   
+                            
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_11" title="">
+                                        <i aria-hidden="true"></i>
+                                        11.學校建立跨國學位合作（雙聯學制）之校數
+                                    </a>
+                                </td>
+                            </tr>    
+                            
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_12" title="">
+                                        <i aria-hidden="true"></i>
+                                        12.圖書館統計
+                                    </a>
+                                </td>
+                            </tr>  
+                            
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_13" title="">
+                                        <i aria-hidden="true"></i>
+                                        13.校舍及校地面積
+                                    </a>
+                                </td>
+                            </tr>    
+                            
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_14" title="">
+                                        <i aria-hidden="true"></i>
+                                        14.生師比
+                                    </a>
+                                </td>
+                            </tr>                           
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_15_1" title="">
+                                        <i aria-hidden="true"></i>
+                                        15-1.專任教師數
+                                    </a>
+                                </td>
+                            </tr>  
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_15_2" title="">
+                                        <i aria-hidden="true"></i>
+                                        15-2.專任教師數增減比率
+                                    </a>
+                                </td>
+                            </tr>  
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_16" title="">
+                                        <i aria-hidden="true"></i>
+                                        16.外籍專任教師數
+                                    </a>
+                                </td>
+                            </tr>  
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_17_1" title="">
+                                        <i aria-hidden="true"></i>
+                                        17-1.新生註冊率(依系所)
+                                    </a>
+                                </td>
+                            </tr>  
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_17_2" title="">
+                                        <i aria-hidden="true"></i>
+                                        17-2.新生註冊率(依學制)
+                                    </a>
+                                </td>
+                            </tr>  
+
+                            <tr>                               
+                                <td>
+                                    @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                    @*sFileCode = 主檔名,編號,副檔名*@
+                                    <a class="" title="[下載] Student_RPT_18_1.pdf"
+                                       href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N180100_E04" })">
+                                        18-1.課程資訊-一般大學(PDF下載)
+                                    </a>
+                                </td>                               
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                    @*sFileCode = 主檔名,編號,副檔名*@
+                                    <a class="" title="[下載] Student_RPT_18_2.pdf"
+                                       href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N180200_E04" })">
+                                        18-2.課程資訊-技專校院(PDF下載)
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_19_1" title="">
+                                        <i aria-hidden="true"></i>
+                                        19-1.畢業生流向與薪資概況(依學門、學類)
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <a href="/Form/Rpt/Student_19_2" title="">
+                                        <i aria-hidden="true"></i>
+                                        19-2.畢業生流向與薪資概況(依學校)
+                                    </a>
+                                </td>
+                            </tr> 
+                            
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+        </div>       
+    </article>
+
+}
+
+
+@section scripts
+{
+    <script language="javascript" type="text/javascript">
+
+        $(document).ready(function ()
+        {
+            //無障礙2.0分頁名稱
+            //更改title名稱以符合EV1080200　提供網頁的描述性標題
+            $('#Head_Title').text("教育部大專校院校務資訊公開-校務資訊");
+
+            //當使用者查詢完,按上一步時,可以回到原頁面
+            var strHideRptType = $("#HideRptType").val();
+
+            //設定活動的Tab    
+            funSetActiveTab(strHideRptType)
+
+            //if(HideRptType == "教學面")
+            //{                
+            //    ShowStudent();                
+            //}
+
+            //if (HideRptType == "學務面")
+            //{
+            //    ShowSchool();               
+            //}
+
+            //if (HideRptType == "財務面")
+            //{              
+            //    ShowFinance();                
+            //}
+
+            //=======================================
+            //點擊時,觸動切換Tab時
+            $(".nav-tabs a").click(function () {
+
+                $(this).tab('show');
+                alert($(this).text());
+                //當Tab改變,改變HideRptType Lable值
+                $("#HideRptType").val($(this).text());
+            });
+
+        });
+
+    </script>
+
+}

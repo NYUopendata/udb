@@ -1,0 +1,34 @@
+﻿@{
+    ViewBag.Title = "資訊查詢-" + Model.RptType;
+    Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
+}
+@using OpenData.Models.ViewModel
+@model DetailReportListViewModel
+@section MainContent
+{
+<div class="container">
+    <div class="path">
+        <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+            :::
+        </a>
+        網站尋覽列：
+        <a href="@Url.Action("Index","OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+        <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+        <a href="/ReportCategories">資訊查詢</a>
+        <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+        <a href="@Url.Action("DetailReportList","Report" ,new {RptType=@Model.RptType })">@Model.RptType</a>
+    </div>
+</div>
+<div class="panel  panel-info">
+    <div class="panel-heading">@Model.RptType</div>
+    <div class="panel-body">
+        @Html.Partial(Model.partialReportListPage@*,Model.ReportList*@)
+    </div>
+</div>
+
+}
+
+@section scripts
+{
+
+}

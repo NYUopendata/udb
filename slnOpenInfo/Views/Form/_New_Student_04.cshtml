@@ -1,0 +1,168 @@
+﻿@*IEnumerable<裡面Model有分大小寫>*@
+@model IEnumerable<OpenData.Models.New_Tbl_Student_04>
+    @using OpenData.Helpers
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_NoData = "NoData";
+    string sWCAG_Year = "Year";
+    string sWCAG_Sch = "School";
+    string sWCAG_Dname = "Department_Name";
+    string sWCAG_Sysname = "System_Name";
+    string sWCAG_Stucount = "Student_Count";
+    string sWCAG_Unkind = "University_Kind";
+    string sWCAG_Untype = "University_Type";
+    string sWCAG_Unname = "University_Name";
+
+    string sWCAG_Minor = "Minor";
+    string sWCAG_Totalcount = "Total_Count";
+    string sWCAG_Male = "Male";
+    string sWCAG_Female = "Female";
+    string sWCAG_Semester = "Semester";
+
+    string sWCAG_Gender = "Gender";
+    string sWCAG_Factor_Person = "Factor_Person";
+    string sWCAG_Factor1 = "Factor1";
+    string sWCAG_Factor2 = "Factor2";
+    string sWCAG_Factor3 = "Factor3";
+    string sWCAG_Factor4 = "Factor4";
+    string sWCAG_Factor5 = "Factor5";
+    string sWCAG_Factor6 = "Factor6";
+    string sWCAG_Factor7 = "Factor7";
+    string sWCAG_Factor_count = "Factor_count";
+
+}
+
+    <section id="pListForm">
+        <div class="formTitle cleanBoth" style="overflow:auto">
+            <table id="dbContent">
+                <thead>
+                    <tr>
+                        <th id="@sWCAG_Year" rowspan="2" style="vertical-align:middle;text-align:center">@Html.DisplayNameFor(model => model.Year)</th>
+                        <th id="@sWCAG_Semester" rowspan="2" style="vertical-align:middle;text-align:center">@Html.DisplayNameFor(model => model.Semester)</th>
+                        <th id="@sWCAG_Sch" colspan="3" style="vertical-align:middle;text-align:center">學校</th>
+
+                        <th id="@sWCAG_Dname" rowspan="2" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.Department_Name)
+                        </th>
+                        <th id="@sWCAG_Sysname" rowspan="2" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.System_Name)
+                        </th>
+                        <th id="@sWCAG_Gender" rowspan="2" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.Gender)
+                        </th>
+
+
+                        @*<th id="@sWCAG_Stucount" rowspan="2" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.Total_Count)
+                        </th>*@
+                        <th id="@sWCAG_Factor_Person" colspan="8" style="vertical-align:middle;text-align:center">修讀雙主修人次</th>
+
+
+                    </tr>
+                    <tr>
+                        <th headers="@sWCAG_Sch" id="@sWCAG_Unkind" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.University_Kind)
+                        </th>
+                        <th headers="@sWCAG_Sch" id="@sWCAG_Untype" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.University_Type)
+                        </th>
+                        <th headers="@sWCAG_Sch" id="@sWCAG_Unname" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.University_Name)
+                        </th>
+                        <th headers="@sWCAG_Factor_Person" id="@sWCAG_Factor1" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.Factor1)
+                        </th>
+                        <th headers="@sWCAG_Factor_Person" id="@sWCAG_Factor2" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.Factor2)
+                        </th>
+                        <th headers="@sWCAG_Factor_Person" id="@sWCAG_Factor3" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.Factor3)
+                        </th>
+                        <th headers="@sWCAG_Factor_Person" id="@sWCAG_Factor4" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.Factor4)
+                        </th>
+                        <th headers="@sWCAG_Factor_Person" id="@sWCAG_Factor5" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.Factor5)
+                        </th>
+                        <th headers="@sWCAG_Factor_Person" id="@sWCAG_Factor6" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.Factor6)
+                        </th>
+                        <th headers="@sWCAG_Factor_Person" id="@sWCAG_Factor7" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.Factor7)
+                        </th>
+                        <th headers="@sWCAG_Factor_Person" id="@sWCAG_Factor_count" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.Factor_count)
+                        </th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Count() > 0)
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td headers="@sWCAG_Year" style="vertical-align:middle;text-align:left">
+                                    @Html.DisplayFor(model => item.Year)
+                                </td>
+                                <td headers="@sWCAG_Semester" style="vertical-align:middle;text-align:left">
+                                    @Html.DisplayFor(model => item.Semester)
+                                </td>
+                                <td headers="@sWCAG_Sch @sWCAG_Unkind " style="vertical-align:middle;text-align:left">
+                                    @Html.DisplayFor(model => item.University_Kind)
+                                </td>
+                                <td headers="@sWCAG_Sch @sWCAG_Untype " style="vertical-align:middle;text-align:left">
+                                    @Html.DisplayFor(model => item.University_Type)
+                                </td>
+                                <td headers="@sWCAG_Sch @sWCAG_Unname " style="vertical-align:middle;text-align:left">
+                                    @Html.DisplayFor(model => item.University_Name)
+                                </td>
+                                <td headers="@sWCAG_Dname" style="vertical-align:middle;text-align:left">
+                                    @Html.DisplayFor(model => item.Department_Name)
+                                </td>
+                                <td headers="@sWCAG_Sysname" style="vertical-align:middle;text-align:left">
+                                    @Html.DisplayFor(model => item.System_Name)
+                                </td>
+                                <td headers="@sWCAG_Gender" style="vertical-align:middle;text-align:left">
+                                    @Html.DisplayFor(model => item.Gender)
+                                </td>
+                                <td headers="@sWCAG_Factor_Person @sWCAG_Factor1" style="vertical-align:middle;text-align:right">
+                                    @Html.DisplayFor(model => item.Factor1)
+                                </td>
+                                <td headers="@sWCAG_Factor_Person @sWCAG_Factor2" style="vertical-align:middle;text-align:right">
+                                    @Html.DisplayFor(model => item.Factor2)
+                                </td>
+                                <td headers="@sWCAG_Factor_Person @sWCAG_Factor3" style="vertical-align:middle;text-align:right">
+                                    @Html.DisplayFor(model => item.Factor3)
+                                </td>
+                                <td headers="@sWCAG_Factor_Person @sWCAG_Factor4" style="vertical-align:middle;text-align:right">
+                                    @Html.DisplayFor(model => item.Factor4)
+                                </td>
+                                <td headers="@sWCAG_Factor_Person @sWCAG_Factor5" style="vertical-align:middle;text-align:right">
+                                    @Html.DisplayFor(model => item.Factor5)
+                                </td>
+                                <td headers="@sWCAG_Factor_Person @sWCAG_Factor6" style="vertical-align:middle;text-align:right">
+                                    @Html.DisplayFor(model => item.Factor6)
+                                </td>
+                                <td headers="@sWCAG_Factor_Person @sWCAG_Factor7" style="vertical-align:middle;text-align:right">
+                                    @Html.DisplayFor(model => item.Factor7)
+                                </td>
+                                <td headers="@sWCAG_Factor_Person @sWCAG_Factor_count" style="vertical-align:middle;text-align:right">
+                                    @Html.DisplayFor(model => item.Factor_count)
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="8" headers="@sWCAG_NoData">本表無資料</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @*<div id="resultData">*@
+        <!-- 第一筆 -->
+        @*<table></table>
+            </div>*@
+    </section>

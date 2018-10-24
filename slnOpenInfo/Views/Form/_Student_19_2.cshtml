@@ -1,0 +1,137 @@
+﻿@model IEnumerable<OpenData.Models.Tbl_Student_19_2>
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_NoData = "NoData";
+    string sWCAG_Year = "Year";
+    string sWCAG_Sysname = "System_Name";
+    string sWCAG_Unkind = "University_Kind";
+    string sWCAG_Untype = "University_Type";
+    string sWCAG_UnID = "University_ID";
+    string sWCAG_Unname = "University_Name";
+
+    //student_19_1
+    string sWCAG_Salary_Year = "Salary_Year";
+    string sWCAG_Grade = "Grade";
+    string sWCAG_Job_Rate = "Job_Rate";
+
+}
+    <section id="pListForm">
+        <div class="formTitle cleanBoth" style="overflow:auto">
+            <table id="dbContent">
+                <thead>
+                    <tr>
+                        <th id="@sWCAG_Year" rowspan="2" style="vertical-align:middle;text-align:center">畢業<br>學年</th>
+                        <th id="@sWCAG_Salary_Year" rowspan="2" style="vertical-align:middle;text-align:center">薪資年</th>
+                        <th id="@sWCAG_Unkind" rowspan="2" style="vertical-align:middle;text-align:center">設立別</th>
+                        <th id="@sWCAG_Untype" rowspan="2" style="vertical-align:middle;text-align:center">學校<br>類別</th>
+                        <th id="@sWCAG_UnID" rowspan="2" style="vertical-align:middle;text-align:center">學校<br>代碼</th>
+                        <th id="@sWCAG_Unname" rowspan="2" style="vertical-align:middle;text-align:center">學校<br>名稱</th>
+                        <th id="@sWCAG_Grade" rowspan="2" style="vertical-align:middle;text-align:center">等級別</th>
+                        <th id="@sWCAG_Sysname" rowspan="2" style="vertical-align:middle;text-align:center">學制別</th>
+                        <th id="@sWCAG_Job_Rate" rowspan="2" style="vertical-align:middle;text-align:center">已投入<br>職場比率(%)</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Count() > 0)
+                    {
+                        //所得人數小於30(不含30),則顯示星號(*)
+                        string sUniversity_Name = "";
+
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                @*item裡的屬性,有分大小寫*@
+                                <td headers="@sWCAG_Year" style="vertical-align: middle; text-align: left">
+                                    @Html.DisplayFor(model => item.Year)
+                                </td>
+
+                                <td headers="@sWCAG_Salary_Year" style="vertical-align: middle; text-align: left">
+                                    @Html.DisplayFor(model => item.Salary_Year)
+                                </td>
+
+                                <td headers="@sWCAG_Unkind" style="vertical-align: middle; text-align: left">
+                                    @Html.DisplayFor(model => item.University_Kind)
+                                </td>
+
+                                <td headers="@sWCAG_Untype" style="vertical-align: middle; text-align: left">
+                                    @Html.DisplayFor(model => item.University_Type)
+                                </td>
+
+                                <td headers="@sWCAG_UnID" style="vertical-align: middle; text-align: left">
+                                    @Html.DisplayFor(model => item.University_ID)
+                                </td>
+
+                                @{
+                            sUniversity_Name = item.University_Name;
+                                }
+
+                                @*取得學校*@
+                                @if (item.Income_Num < 30)
+                                {
+                                    <td headers="@sWCAG_Unname" style="vertical-align: middle; text-align: left">
+                                        <font color="red">*</font>@sUniversity_Name
+                                    </td>
+                                }
+                                else
+                                {
+                                    <td headers="@sWCAG_Unname" style="vertical-align: middle; text-align: left">
+                                        @sUniversity_Name
+                                    </td>
+                                }
+
+                                <td headers="@sWCAG_Grade" style="vertical-align: middle; text-align: left">
+                                    @Html.DisplayFor(model => item.Grade)
+                                </td>
+
+                                <td headers="@sWCAG_Sysname" style="vertical-align:middle;text-align:left">
+                                    @Html.DisplayFor(model => item.System_Name)
+                                </td>
+
+                                <td headers="@sWCAG_Job_Rate" style="vertical-align: middle; text-align: right">
+                                    @Html.DisplayFor(model => item.Job_Rate)
+                                </td>
+
+                                @*<td style="vertical-align:middle;text-align:center">
+                                        @Html.DisplayFor(model => item.Graduate_Num)
+                                    </td>
+
+                                    <td style="vertical-align:middle;text-align:center">
+                                        @Html.DisplayFor(model => item.No_Job_Num)
+                                    </td>
+
+                                    <td style="vertical-align:middle;text-align:center">
+                                        @Html.DisplayFor(model => item.Avail_Job_Num)
+                                    </td>
+
+                                    <td style="vertical-align:middle;text-align:center">
+                                        @Html.DisplayFor(model => item.Income_Num)
+                                    </td>
+
+                                    <td style="vertical-align:middle;text-align:center">
+                                        @Html.DisplayFor(model => item.Income_Rate)
+                                    </td>*@
+
+                                @*<td style="vertical-align:middle;text-align:center">
+                                        @Html.DisplayFor(model => item.Avg_Salary)
+                                    </td>*@
+
+
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="14" headers="@sWCAG_NoData">本表無資料</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div id="resultData">
+            <!-- 第一筆 -->
+
+        </div>
+    </section>

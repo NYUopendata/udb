@@ -1,0 +1,211 @@
+﻿@{
+    Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
+}
+@using OpenData.Helpers.UI.Pagination
+@using IP_Web.ReportBase.FormModel
+@using IP_Web.Service.School.OpenData.ViewModel
+@model FormModel<SirdIRWebsiteListViewModel>
+
+@*@section FormheadingContent
+    {
+        <h3 class="panel-title">@Model.FormName</h3>
+    }*@
+
+
+
+@section ResultheadingContent
+{
+    <h3 class="panel-title">查詢結果</h3>
+}
+
+@section FilterDownLoadContent
+{
+<div class="FilterDownLoad">
+    <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+    <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+    <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+    @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+    <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+    <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})"  title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+</div>
+    }
+
+@section ResultBodyContent
+{
+<div class="table-responsive">
+    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+        <thead>
+            <tr role="row">
+                <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.YEAR)
+                </th>               
+                <th class="text-center"  style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                </th>
+                <th class="text-center"  style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                </th>
+                <th class="text-center"  style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                </th>
+
+                <th class="text-center"  style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_5_COUNT)
+
+                </th>
+                <th class="text-center col-sm-1"  style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_6_COUNT)
+                </th>
+                <th class="text-center col-sm-1" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_7_COUNT)
+                </th>              
+            </tr>
+                             
+           
+        </thead>
+        <tbody>
+            @if (Model.DataList != null)
+{
+    if (Model.DataList.Count() == 0)
+    {
+            <tr role="row">
+                <td class="text-center" colspan="7">查無相關統計資料</td>
+            </tr>
+    }
+    else
+    {
+        foreach (var item in Model.DataList.ToList())
+        {
+            <tr role="row">
+                <td class="text-right">
+                    @Html.DisplayFor(modelItem => item.YEAR)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                </td>               
+
+                <td class="text-right">
+                  @if (item.D_5_COUNT.IndexOf("*") != -1)
+                    {
+                        <a href="@Html.DisplayFor(modelItem => item.D_5_COUNT.Split('*')[0])" target="_blank" style="word-break:break-all;width:50px">網站連結1 </a>
+                        <a>、</a>
+                        <a href="@Html.DisplayFor(modelItem => item.D_5_COUNT.Split('*')[1])" target="_blank" style="word-break:break-all;width:50px">網站連結2</a>
+                    }
+                    else
+                    {
+                        <a href="@Html.DisplayFor(modelItem => item.D_5_COUNT)" target="_blank" style="word-break:break-all;width:50px">網站連結</a>
+                    }      
+                </td>
+                <td class="text-right">
+                      @if (item.D_6_COUNT.IndexOf("*") != -1)
+                    {
+                        <a href="@Html.DisplayFor(modelItem => item.D_6_COUNT.Split('*')[0])" target="_blank" style="word-break:break-all;width:50px">網站連結1 </a>
+                        <a>、</a>
+                        <a href="@Html.DisplayFor(modelItem => item.D_6_COUNT.Split('*')[1])" target="_blank" style="word-break:break-all;width:50px">網站連結2</a>
+                    }
+                    else
+                    {
+                        <a href="@Html.DisplayFor(modelItem => item.D_6_COUNT)" target="_blank" style="word-break:break-all;width:50px">網站連結</a>
+                    }                  
+                </td>
+                <td class="text-right">
+                     @if (item.D_7_COUNT.IndexOf("*") != -1)
+                    {
+                        <a href="@Html.DisplayFor(modelItem => item.D_7_COUNT.Split('*')[0])" target="_blank" style="word-break:break-all;width:50px">網站連結1 </a>
+                        <a>、</a>
+                        <a href="@Html.DisplayFor(modelItem => item.D_7_COUNT.Split('*')[1])" target="_blank" style="word-break:break-all;width:50px">網站連結2</a>
+                    }
+                    else
+                    {
+                        <a href="@Html.DisplayFor(modelItem => item.D_7_COUNT)" target="_blank" style="word-break:break-all;width:50px">網站連結</a>
+                    } 
+                </td>
+            </tr>
+        }
+    }
+
+}
+        </tbody>
+    </table>
+</div>
+}
+@section ResultFooterContent
+{
+    @if (Model.DataList != null)
+    {
+        @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageNumber")
+    }
+}
+@section ScriptContent
+{
+
+}
+@section DefinitionContent
+{
+    <h2>統計說明：</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><p>學年度</p></td>
+                <td><p>係指【學年度】為篩選條件。</p></td>
+            </tr>          
+            <tr>
+                <td><p>設立別</p></td>
+                <td><p>係指【公立、私立】大學校院等分類。</p></td>
+            </tr>
+            <tr>
+                <td><p>學校類別</p></td>
+                <td><p>係指【一般大學、技專校院】等。</p></td>
+            </tr>
+            <tr>
+                <td><p>學校名稱</p></td>
+                <td><p>係指【學校校名】。</p></td>
+            </tr>
+
+            <tr>
+                <td><p>課程資訊公開網址</p></td>
+                <td>
+                    <p>係指學校【課程資訊公開】之網址。</p>
+                </td>
+            </tr>
+            <tr>
+                <td><p>採購案件公告網址</p></td>
+                <td>
+                    <p>係指學校【採購案件公告】之網址。 </p>
+
+                </td>
+            </tr>
+            <tr>
+                <td><p>學校資訊公開網址</p></td>
+                <td>
+                    <p>係指學校【校務資訊公開】之網址。</p>
+                </td>
+            </tr>
+          
+            <tr>
+                <td><p>資料來源</p></td>
+                <td>
+                    <p>資料由【教育部高教司大學校院校務資料庫】之「校26.學校課程、採購及校務資訊公開網址」、【教育部技職司技專校院校務資料庫】之「表13-1.學校基本資料表」提供，以每年10月15日為統計基準日。</p>
+                </td>
+            </tr>
+            @*<tr>
+                <td><p>備註</p></td>
+                <td>
+                    <p>本表之各項金額數據以新臺幣「元」為統計單位。</p>
+                </td>
+            </tr>*@
+        </tbody>
+    </table>
+}

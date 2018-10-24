@@ -1,0 +1,163 @@
+﻿@using OpenData.Helpers
+
+@model OpenData.Models.SelectModel
+
+@{
+    //sRptType(教學面,學務面,財務面)
+    string sRptType = @Model.Form.TableType;
+}
+
+@section MainContent
+{
+
+    @Html.Hidden("Hide_Year")
+    @Html.Hidden("Hide_University")
+    @Html.Hidden("Hide_Department")
+
+    @Html.Hidden("Hide_Stu17_Static_DNS")
+    @Html.Hidden("Hide_Stu17_System_Name")
+
+    @Html.Hidden("Hide_Rpt_Name")
+    @Html.Hidden("Hide_Rpt_Model")
+    @Html.Hidden("Message")
+    @Html.Hidden("ShowFilter")
+    @Html.Hidden("RptType")
+
+    @*@Html.Hidden("Hide_Area")
+    @Html.Hidden("Hide_Edu_Discipline")
+    @Html.Hidden("Hide_Edu_Class")*@
+
+    @*@Html.Hidden("DataExist")*@
+
+    @using (Ajax.BeginForm("Query_Data", "Form", null
+                              , new AjaxOptions
+                              {
+                                  HttpMethod = "Post"
+                              ,
+                                  UpdateTargetId = "QueryResult"
+                              ,
+                                  InsertionMode = InsertionMode.ReplaceWith
+                              }
+                              , new { id = "Query_Data_Anti_CSRF" }))
+    {
+
+        //Ajax.BeginForm("Index", "Controller", null, new AjaxOptions { OnFailure = "error", OnSuccess = string.Format("success(data, '{0}')", formId) }, new { id = formId }))
+        //防禦CSRF攻擊(AntiForgeryToken)
+        @Html.AntiForgeryToken()
+
+        <div class="container">
+            <div class="path">
+                <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+                    :::
+                </a>
+                網站尋覽列：
+                @*<a href="/Home/Index">*@
+                <a href="/Query">
+                    <i class="fa fa-home" aria-hidden="true"></i> 首頁
+                </a>
+
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="/Form/AllFormList?RptType=">
+                    <i class="fa fa-graduation-cap" aria-hidden="true"></i> 校務資訊
+                </a>
+
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="/Form/AllFormList?RptType=@sRptType">
+                    <i class="fa fa-database" aria-hidden="true"></i> @sRptType
+                </a>
+
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="#">
+                    <i class="fa fa-table" aria-hidden="true"></i>@Model.Form.TableChgName
+                </a>
+            </div>
+
+            @if (Model.Form.TableEngName == "Test")
+            {
+                //顯示開發中,空白頁面
+                @Html.Partial("Work")
+            }
+            else
+            {
+                @*顯示輸入條件畫面*@
+                @Html.Partial("I_01_Filter", Model)
+            }
+
+            @*顯示查詢結果*@
+            <div id="QueryResult" class="QueryResultArea">
+                @if (Model.BaseForm != null)
+                {
+                    @Html.Partial("I_02_DataArea", Model.Form)
+                   
+                }
+            </div>        
+
+        </div>
+
+    }
+
+    @*Form\Index.cshtml載入OpenDataJQuery(下拉選單連動功能) *@
+    @*載入自訂的 OpenInfo_JQuery.js *@
+    @Scripts.Render("~/bundles/OpenInfo_JQuery")
+
+
+}
+
+
+@section scripts
+{
+<script>
+        $(document).ready(function()
+        {
+            //取得現在日期
+            var dtCurTime = new Date();
+
+            //日期做為版本控制
+            var strCur_Ver = "?ver<%=" + dtCurTime + "%>";
+
+            var strNew_Attr_Value_Value = "";
+
+            //自動強制更新JS
+            //找出所有script元素
+            $("script").each(function () {                             
+                               
+                //強制更新 01_Form_JQuery.js
+                if ($(this).attr("src") != undefined && $(this).attr("src").indexOf("01_Form_JQuery") != -1)
+                {
+                    //script = src + CurVer
+                    strNew_Attr_Value = $(this).attr("src") + strCur_Ver;
+
+                    //script加上日期版本
+                    $(this).attr("src", strNew_Attr_Value)
+
+                    //alert($(this).attr("src"));
+                }
+                ////undefined和google不處理
+                //if ($(this).attr("src") != undefined && $(this).attr("src").indexOf("google") == -1)
+                //{
+                //    //script = src + CurVer
+                //    strNew_Attr_Value = $(this).attr("src") + strCur_Ver;
+
+                //    //script加上日期版本
+                //    $(this).attr("src", strNew_Attr_Value)
+                //}
+
+            });
+
+            //自動強制更新CSS
+            //$("link").each(function () {
+
+            //    //undefined和google不處理
+            //    if ($(this).attr("href") != undefined && $(this).attr("href").indexOf("google") == -1)
+            //    {
+            //        strNew_Attr_Value = $(this).attr("href") + strCur_Ver;
+
+            //        $(this).attr("href", strNew_Attr_Value)
+            //    }
+
+            //});
+        });
+</script>
+    
+}
+

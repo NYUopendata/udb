@@ -1,0 +1,140 @@
+﻿@{
+    ViewBag.Title = "校務資訊";
+
+    string sRptType = ViewBag.RptType;
+
+
+}
+
+
+@section MainContent
+{
+    @Html.Hidden("HideRptType")
+
+    @*<div class="container">
+        <div class="path">
+            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+                :::
+            </a>
+            網站尋覽列：            
+            <a href="/Query"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            <a href="/Form/AllFormList?RptType=教學面"><i class="fa fa-graduation-cap" aria-hidden="true"></i> 校務資訊</a>
+            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            <a href="/Form/ResearchFormList?RptType=@sRptType"><i class="fa fa-graduation-cap" aria-hidden="true"></i> 研究類</a>
+        </div>
+    </div>*@
+
+    <article>
+    <div class="container">
+        <div class="tab-content">
+            <div id="Survey_List" class="">
+                <table class="table table-striped">
+                    <thead>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>
+                                <a href="/Form/Rpt/New_Survey_01" title="">
+                                    <i aria-hidden="true"></i>
+                                    研1.學校承接各單位資助「各類計畫經費」及其相關金額比例-以「校」統計
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <a href="/Form/Rpt/New_Survey_02" title="">
+                                    <i aria-hidden="true"></i>
+                                    研2.學校承接各單位資助「產學合作」計畫經費及其每師平均承接金額比例-以「校」統計
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <a href="/Form/Rpt/New_Survey_03" title="">
+                                    <i aria-hidden="true"></i>
+                                    研3.學校申請專利、新品種及授權件數及其每師平均件數比例-以「校」統計
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <a href="/Form/Rpt/New_Survey_04" title="">
+                                    <i aria-hidden="true"></i>
+                                    研4.學校各種智慧財產權衍生運用總金額及其每師平均比例-以「校」統計
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <a href="/Form/Rpt/New_Survey_05" title="">
+                                    <i aria-hidden="true"></i>
+                                    研5.專任教師獲資助「學術研究」計畫經費及其每師平均承接金額比例-以「校」統計
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+</article>
+
+}
+
+
+@section scripts
+{
+    <script language="javascript" type="text/javascript">
+
+        $(document).ready(function ()
+        {
+            //無障礙2.0分頁名稱
+            //更改title名稱以符合EV1080200　提供網頁的描述性標題
+            $('#Head_Title').text("教育部大專校院校務資訊公開-校務資訊");
+
+            //當使用者查詢完,按上一步時,可以回到原頁面
+            var strHideRptType = $("#HideRptType").val();
+
+            //設定活動的Tab
+            funSetActiveTab(strHideRptType)
+
+            //if(HideRptType == "教學面")
+            //{
+            //    ShowStudent();
+            //}
+
+            //if (HideRptType == "學務面")
+            //{
+            //    ShowSchool();
+            //}
+
+            //if (HideRptType == "財務面")
+            //{
+            //    ShowFinance();
+            //}
+
+            //=======================================
+            //點擊時,觸動切換Tab時
+            $(".nav-tabs a").click(function () {
+
+                $(this).tab('show');
+                alert($(this).text());
+                //當Tab改變,改變HideRptType Lable值
+                $("#HideRptType").val($(this).text());
+            });
+
+        });
+
+    </script>
+
+}

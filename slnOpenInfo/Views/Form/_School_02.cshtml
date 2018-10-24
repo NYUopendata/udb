@@ -1,0 +1,141 @@
+﻿@model IEnumerable<OpenData.Models.Tbl_School_02>
+@using OpenData.Helpers
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_NoData = "NoData";
+    string sWCAG_Year = "Year";
+    string sWCAG_Sch = "School";
+
+    //school_02
+    string sWCAG_BD_Tuition = "BachelorDegree_Tuition";
+    string sWCAG_AD_Tuition = "AssociateDegree_Tuition";
+
+    //sWCAG_BD_Tuition
+    string sWCAG_Med_Dept = "Med_Dept";
+    string sWCAG_Den = "Den";
+    string sWCAG_Med = "Med";
+    string sWCAG_Eng = "Eng";
+    string sWCAG_Sci_Agri = "Sci_Agri";
+    string sWCAG_Biz = "Biz";
+    string sWCAG_Art_Law = "Art_Law";
+    string sWCAG_BD_Other = "BD_Other";
+    string sWCAG_Eng_Class = "Eng_Class";
+    string sWCAG_Biz_Class = "Biz_Class";
+    string sWCAG_Med_Class = "Med_Class";
+    string sWCAG_AD_Other = "AD_Other";
+
+}
+
+
+
+<section id="pListForm">
+    <div class="formTitle cleanBoth" style="overflow:auto">
+        <table id="dbContent">
+            <thead>
+                <tr>
+                    <th id="@sWCAG_Year" rowspan="2" style="vertical-align:middle;text-align:center">學年度</th>
+                    <th id="@sWCAG_Sch" rowspan="2" style="vertical-align:middle;text-align:center">學校</th>
+                    <th id="@sWCAG_BD_Tuition" colspan="8" style="vertical-align:middle;text-align:center">日間學制學士班學雜費收費基準</th>
+                    <th id="@sWCAG_AD_Tuition" colspan="8" style="vertical-align:middle;text-align:center">日間學制副學士班<br>學雜費收費基準<br>(五專後2年、二專)</th>
+                </tr>
+
+                <tr>
+                    <th headers="@sWCAG_BD_Tuition" id="@sWCAG_Med_Dept" style="vertical-align:middle;text-align:center">醫學系</th>
+                    <th headers="@sWCAG_BD_Tuition" id="@sWCAG_Den" style="vertical-align:middle;text-align:center">牙醫<br>學系</th>
+                    <th headers="@sWCAG_BD_Tuition" id="@sWCAG_Med" style="vertical-align:middle;text-align:center">醫學院</th>
+                    <th headers="@sWCAG_BD_Tuition" id="@sWCAG_Eng" style="vertical-align:middle;text-align:center">工學院</th>
+                    <th headers="@sWCAG_BD_Tuition" id="@sWCAG_Sci_Agri" style="vertical-align:middle;text-align:center">理農<br>學院</th>
+                    <th headers="@sWCAG_BD_Tuition" id="@sWCAG_Biz" style="vertical-align:middle;text-align:center">商學院</th>
+                    <th headers="@sWCAG_BD_Tuition" id="@sWCAG_Art_Law" style="vertical-align:middle;text-align:center">文法<br>學院</th>
+                    <th headers="@sWCAG_BD_Tuition" id="@sWCAG_BD_Other" style="vertical-align:middle;text-align:center">其他</th>
+                                                    
+                    <th headers="@sWCAG_AD_Tuition" id="@sWCAG_Eng_Class" style="vertical-align:middle;text-align:center">工學類</th>
+                    <th headers="@sWCAG_AD_Tuition" id="@sWCAG_Biz_Class" style="vertical-align:middle;text-align:center">其他<br>學類</th>
+                    <th headers="@sWCAG_AD_Tuition" id="@sWCAG_Med_Class" style="vertical-align:middle;text-align:center">醫護<br>學類</th>
+                    <th headers="@sWCAG_AD_Tuition" id="@sWCAG_AD_Other" style="vertical-align:middle;text-align:center">其他</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.Count() > 0)
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td headers="@sWCAG_Year" style="vertical-align:middle;text-align:left;width:6%">
+                                @Html.DisplayFor(model => item.Year)
+                            </td>
+
+                            <td headers="@sWCAG_Sch" style="vertical-align:middle;text-align:left;width:10%">
+                                @Html.DisplayFor(model => item.University_Name)
+                            </td>
+
+                            <td headers="@sWCAG_BD_Tuition @sWCAG_Med_Dept" style="vertical-align:middle;text-align:right;width:6%">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Med_Dept.ToString())
+                            </td>
+
+                            <td headers="@sWCAG_BD_Tuition @sWCAG_Den"  style="vertical-align:middle;text-align:right;width:6%">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Den.ToString())
+                            </td>
+
+                            <td headers="@sWCAG_BD_Tuition @sWCAG_Med"  style="vertical-align:middle;text-align:right;width:6%">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Med.ToString())
+                            </td>
+
+                            <td headers="@sWCAG_BD_Tuition @sWCAG_Eng"  style="vertical-align:middle;text-align:right;width:6%">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Eng.ToString())
+                            </td>
+
+                            <td headers="@sWCAG_BD_Tuition @sWCAG_Sci_Agri"  style="vertical-align:middle;text-align:right;width:6%">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Sci_Agri.ToString())
+                            </td>
+
+                            <td headers="@sWCAG_BD_Tuition @sWCAG_Biz"  style="vertical-align:middle;text-align:right;width:6%">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Biz.ToString())
+                            </td>
+
+                            <td headers="@sWCAG_BD_Tuition @sWCAG_Art_Law"  style="vertical-align:middle;text-align:right;width:6%">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Art_Law.ToString())
+                            </td>
+
+                            <td headers="@sWCAG_BD_Tuition @sWCAG_BD_Other"  style="vertical-align:middle;text-align:right;width:6%">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.BD_Other.ToString())
+                            </td>
+
+                            <td headers="@sWCAG_AD_Tuition @sWCAG_Eng_Class"  style="vertical-align:middle;text-align:right;width:6%">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Eng_Class.ToString())
+                            </td>
+
+                            <td headers="@sWCAG_AD_Tuition @sWCAG_Biz_Class"  style="vertical-align:middle;text-align:right;width:6%">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Biz_Class.ToString())
+                            </td>
+
+                            <td headers="@sWCAG_AD_Tuition @sWCAG_Med_Class"  style="vertical-align:middle;text-align:right;width:6%">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Med_Class.ToString())
+                            </td>
+
+                            <td headers="@sWCAG_AD_Tuition @sWCAG_AD_Other"  style="vertical-align:middle;text-align:right;width:6%">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.AD_Other.ToString())
+                            </td>
+
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="14" headers="@sWCAG_NoData">本表無資料</td></tr>
+                }
+            </tbody>
+
+
+        </table>
+    </div>
+</section>
+
+
+
+
+
+

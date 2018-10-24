@@ -1,0 +1,71 @@
+﻿@using OpenData.Helpers
+@using OpenData.Helpers.UI.Pagination
+@using IP_Web.Extension.Pagination
+@using IP_Web.ReportBase.FormModel
+@using IP_Web.Service.ReportVerification.ViewModel
+@using IP_Web.ReportBase.DataRequest
+@model QaOpendataStatAuditSignatureViewModel
+@{
+    Layout = "~/Areas/Backend/Views/Shared/AdminLayout.cshtml";
+    ViewBag.Title = "AddNew";
+}
+
+@section MainContent
+{
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">新增</h3>
+        </div>
+        <div class="panel-body">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PERIOD_KEY, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(model => model.PERIOD_KEY, ViewBag.ComboPeriod as SelectList, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.PERIOD_KEY, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.UNIVERSITY_KEY, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(model => model.UNIVERSITY_KEY, ViewBag.comboUniversity as SelectList, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.UNIVERSITY_KEY, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.HAVE_FILE, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.HAVE_FILE, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.HAVE_FILE, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <button class="btn btn-default">新增</button>
+                    </div>
+                </div>
+            </div>
+            }
+
+
+        </div>
+        <div class="panel-footer">
+            <div>
+                @Html.ActionLink("回上頁", "Index")
+            </div>
+        </div>
+    </div>
+
+
+
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

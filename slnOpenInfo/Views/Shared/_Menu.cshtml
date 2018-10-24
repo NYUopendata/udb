@@ -1,0 +1,10 @@
+﻿@using OpenData.Helpers.UI.Menu
+@using IP_Web.Extension.UI.MenuList
+@model IEnumerable<MenuList>
+
+@{@MvcHtmlString.Create(Html.Menu()
+                      .CssClass("sidebar-menu")
+                      .AddRange(Model as System.Collections.Generic.List<MenuList>)
+                      .Render())}
+
+

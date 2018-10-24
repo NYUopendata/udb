@@ -1,0 +1,327 @@
+﻿<div class="table-responsive">
+    <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+        <thead>
+            <tr>
+                <th class="text-center">表冊名稱</th>
+                <th class="text-center">收集時間</th>
+                <th class="text-center">.xlsx</th>
+                <th class="text-center">.ods</th>
+                <th class="text-center">.csv (UTF-8)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="@Url.Action("Index", "StatRegularTeacher")">教1-1.專任教師數-以「系(所)」統計</a></td>
+                <td>(每年10月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "StatRegularTeacher",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "StatRegularTeacher",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "StatRegularTeacher",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "StatRegularTeacher",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "StatRegularTeacher",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "StatRegularTeacher",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+
+            <tr>
+                <td><a href="@Url.Action("Index", "StatUniversityRegularTeacher")">教1-2.專任教師數-以「校」統計</a></td>
+                <td>(每年10月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "StatUniversityRegularTeacher",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "StatRegularTeacher",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "StatUniversityRegularTeacher",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "StatRegularTeacher",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "StatUniversityRegularTeacher",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "StatRegularTeacher",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+
+            <tr>
+                <td><a href="@Url.Action("Index", "StatPartTimeTeacher")">教2-1.兼任教師數-以「系(所)」統計</a></td>
+                <td>(每年10月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "StatPartTimeTeacher",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "StatPartTimeTeacher",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "StatPartTimeTeacher",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "StatPartTimeTeacher",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "StatPartTimeTeacher",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "StatPartTimeTeacher",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+            <tr>
+                <td><a href="@Url.Action("Index", "StatUniversityPartTimeTeacher")">教2-2.兼任教師數-以「校」統計</a></td>
+                <td>(每年10月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "StatUniversityPartTimeTeacher",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "StatPartTimeTeacher",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "StatUniversityPartTimeTeacher",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "StatPartTimeTeacher",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "StatUniversityPartTimeTeacher",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "StatPartTimeTeacher",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+
+            <tr>
+                <td><a href="@Url.Action("Index", "StatForeignTeacher")">教3-1.外籍專任教師數-以「系(所)」統計</a></td>
+                <td>(每年10月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "StatForeignTeacher",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "StatPartTimeTeacher",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "StatForeignTeacher",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "StatPartTimeTeacher",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "StatForeignTeacher",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "StatPartTimeTeacher",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+            <tr>
+                <td><a href="@Url.Action("Index", "StatForeignTeacherUniversity")">教3-2.外籍專任教師數-以「校」統計</a></td>
+                <td>(每年10月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "StatForeignTeacherUniversity",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "StatPartTimeTeacher",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "StatForeignTeacherUniversity",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "StatPartTimeTeacher",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "StatForeignTeacherUniversity",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "StatPartTimeTeacher",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+
+            <tr>
+                <td><a href="@Url.Action("Index", "SirdRegularTeacherClassHour")">教4-1.專任教師每週授課時數-以「系(所)」統計</a></td>
+                <td>(每年10月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "SirdRegularTeacherClassHour",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "SirdRegularTeacherClassHour",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "SirdRegularTeacherClassHour",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "SirdRegularTeacherClassHour",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "SirdRegularTeacherClassHour",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "SirdRegularTeacherClassHour",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+            <tr>
+                <td><a href="@Url.Action("Index", "SirdUniversityRegularTeacherClassHour")">教4-2.專任教師每週授課時數-以「校」統計</a></td>
+                <td>(每年10月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "SirdUniversityRegularTeacherClassHour",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "SirdUniversityRegularTeacherClassHour",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "SirdUniversityRegularTeacherClassHour",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "SirdUniversityRegularTeacherClassHour",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "SirdUniversityRegularTeacherClassHour",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "SirdUniversityRegularTeacherClassHour",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+            <tr>
+                <td><a href="@Url.Action("Index", "StatUniversityTeacherStudentRatio")">教5.日間學制生師比-以「校」統計</a></td>
+                <td>(每年10月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "StatUniversityTeacherStudentRatio",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "SirdUniversityRegularTeacherClassHour",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "StatUniversityTeacherStudentRatio",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "SirdUniversityRegularTeacherClassHour",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "StatUniversityTeacherStudentRatio",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "SirdUniversityRegularTeacherClassHour",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+
+            <tr>
+                <td><a href="@Url.Action("Index", "StatUniversityRegularTeacherYearRatio")">教6.近3年專任教師數增減比率-以「校」統計</a></td>
+                <td>(每年10月)</td>
+                <td headers="xlsx" class="text-center">
+                    @*<a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "StatUniversityRegularTeacherYearRatio",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "SirdUniversityRegularTeacherClassHour",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    @*<a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "StatUniversityRegularTeacherYearRatio",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "SirdUniversityRegularTeacherClassHour",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    @*<a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "StatUniversityRegularTeacherYearRatio",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "SirdUniversityRegularTeacherClassHour",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+
+            <tr>
+                <td><a href="@Url.Action("Index", "StatR7")">教7.專任教師升等通過人數及其通過比率-以「校」統計</a></td>
+                <td>(每年10月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "StatR7",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "StatR7",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "StatR7",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+
+            <tr>
+                <td><a href="@Url.Action("Index", "SirdEmplotmentCounselor")">教8.專、兼任輔導人員數-以「校」統計</a></td>
+                <td>(每年3月、10月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+
+            <tr>
+                <td><a href="@Url.Action("Index", "SirdEmplotmentCounselor")">教9.編制外專任教師報酬標準-以「校」統計</a></td>
+                <td>(每年10月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+            <tr>
+                <td><a href="@Url.Action("Index", "SirdPartTimeTeacherType")">教10. 專、兼任教師類別統計表-以「校」統計</a></td>
+                <td>(每年10月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "SirdPartTimeTeacherType",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "SirdPartTimeTeacherType",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "SirdPartTimeTeacherType",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+            <tr>
+                <td><a href="@Url.Action("Index", "SirdTeacherAge")">教11. 專任教師數-按單齡資料分布-以「學校類別」統計</a></td>
+                <td>(每年10月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "SirdTeacherAge",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "SirdTeacherAge",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "SirdTeacherAge",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+            <tr>
+                <td><a href="@Url.Action("Index", "SirdFirstTimeServeAsAsstProf")">教12. 學校聘任「第1次擔任專任助理教授」之明細表-以「校」統計</a></td>
+                <td>(每年10月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "SirdFirstTimeServeAsAsstProf",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "SirdFirstTimeServeAsAsstProf",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "SirdFirstTimeServeAsAsstProf",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+            <tr>
+                <td><a href="@Url.Action("Index", "SirdCoursesTaughtInEnglish")">教13. 全校英語授課教師人數表</a></td>
+                <td>(每年3月、10月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "SirdCoursesTaughtInEnglish",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "SirdCoursesTaughtInEnglish",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "SirdCoursesTaughtInEnglish",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+            <tr>
+                <td><a href="@Url.Action("Index", "SirdRegularResearchers")">教14-1. 專任研究人員及博士後研究人員表-以「系、所」統計</a></td>
+                <td>(每年3月、10月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "SirdRegularResearchers",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "SirdRegularResearchers",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "SirdRegularResearchers",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+            <tr>
+                <td><a href="@Url.Action("Index", "SirdUniversityRegularResearchers")">教14-2. 專任研究人員及博士後研究人員表-以「校」統計</a></td>
+                <td>(每年3月、10月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "SirdUniversityRegularResearchers",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "SirdUniversityRegularResearchers",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "SirdUniversityRegularResearchers",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "SirdEmplotmentCounselor",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

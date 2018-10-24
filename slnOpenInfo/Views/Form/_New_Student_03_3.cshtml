@@ -1,0 +1,160 @@
+﻿@*IEnumerable<裡面Model有分大小寫>*@
+@model IEnumerable<OpenData.Models.New_Tbl_Student_03_3>
+    @using OpenData.Helpers
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_NoData = "NoData";
+    string sWCAG_Year = "Year";
+    string sWCAG_Sch = "School";
+    string sWCAG_Dname = "Department_Name";
+    string sWCAG_Sysname = "System_Name";
+    //string sWCAG_Stucount = "Student_Count";
+    string sWCAG_Unkind = "University_Kind";
+    string sWCAG_Untype = "University_Type";
+    string sWCAG_Unname = "University_Name";
+    //string sWCAG_Totalcount = "Total_Count";
+    //string sWCAG_Male = "Male";
+    //string sWCAG_Female = "Female";
+
+    //Student_05
+    string sWCAG_Overseas_PeopleCount = "Overseas_PeopleCount";
+    string sWCAG_Overseas_totalcount = "Overseas_Total_Count";
+    string sWCAG_Overseas_male = "Overseas_Male";
+    string sWCAG_Overseas_female = "Overseas_Female";
+
+    string sWCAG_HK_PeopleCount = "HK_selectcout";
+    string sWCAG_HK_totalcount = "HK_total_Count";
+    string sWCAG_HK_male = "HK_male";
+    string sWCAG_HK_female = "HK_female";
+    string sWCAG_Proportion = "Proportion";
+
+    //string sWCAG_semester = "Semester";
+
+}
+
+    <section id="pListForm">
+    <div class="formTitle cleanBoth" style="overflow:auto">
+        <table id="dbContent">            
+                <thead>
+                    <tr>
+                        <th id="@sWCAG_Year" rowspan="2" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.Year)
+                        </th>
+                        <th id="@sWCAG_Sch" colspan="3" style="vertical-align:middle;text-align:center">學校</th>
+
+                        <th id="@sWCAG_Dname" rowspan="2" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.Department_Name)
+                        </th>
+                        <th id="@sWCAG_Sysname" rowspan="2" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.System_Name)
+                        </th>
+                        <th id="@sWCAG_Overseas_PeopleCount" colspan="3" style="vertical-align:middle;text-align:center">
+                            僑生
+                        </th>
+                        <th id="@sWCAG_HK_PeopleCount" colspan="3" style="vertical-align:middle;text-align:center">
+                            港澳生
+                            </th>
+                        <th id="@sWCAG_Proportion" rowspan="2" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.Proportion)
+                        </th>
+                    </tr>
+                    <tr>
+                        <th headers="@sWCAG_Sch" id="@sWCAG_Unkind" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.University_Kind)
+                        </th>
+                        <th headers="@sWCAG_Sch" id="@sWCAG_Untype" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.University_Type)
+                        </th>
+                        <th headers="@sWCAG_Sch" id="@sWCAG_Unname" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.University_Name)
+                        </th>
+                        <th headers="@sWCAG_Overseas_PeopleCount" id="@sWCAG_Overseas_totalcount" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.Overseas_Total_Count)
+                        </th>
+                        <th headers="@sWCAG_Overseas_PeopleCount"  id="@sWCAG_Overseas_male" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.Overseas_Male)
+                        </th>
+                        <th headers="@sWCAG_Overseas_PeopleCount" id="@sWCAG_Overseas_female" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.Overseas_Female)
+                        </th>
+
+                        <th headers="@sWCAG_HK_PeopleCount" id="@sWCAG_HK_totalcount" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.HK_Total_Count)
+                        </th>
+                        <th headers="@sWCAG_HK_PeopleCount" id="@sWCAG_HK_male" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.HK_Male)
+                        </th>
+                        <th headers="@sWCAG_HK_PeopleCount" id="@sWCAG_HK_female" style="vertical-align:middle;text-align:center">
+                            @Html.DisplayNameFor(model => model.HK_Female)
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Count() > 0)
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td headers="@sWCAG_Year" style="vertical-align:middle;text-align:left">
+                                    @Html.DisplayFor(model => item.Year)
+                                </td>
+                                <td headers="@sWCAG_Sch @sWCAG_Unkind"  style="vertical-align:middle;text-align:left">
+                                    @Html.DisplayFor(model => item.University_Kind)
+                                </td>
+                                <td headers="@sWCAG_Sch @sWCAG_Untype" style="vertical-align:middle;text-align:left">
+                                    @Html.DisplayFor(model => item.University_Type)
+                                </td>
+                                <td headers="@sWCAG_Sch @sWCAG_Unname" style="vertical-align:middle;text-align:left">
+                                    @Html.DisplayFor(model => item.University_Name)
+                                </td>
+                                <td headers="@sWCAG_Dname" style="vertical-align:middle;text-align:left">
+                                    @Html.DisplayFor(model => item.Department_Name)
+                                </td>
+                                <td headers="@sWCAG_Sysname" style="vertical-align:middle;text-align:left">
+                                    @Html.DisplayFor(model => item.System_Name)
+                                </td>
+                                <td headers="@sWCAG_Overseas_PeopleCount @sWCAG_Overseas_totalcount" style="vertical-align:middle;text-align:right">
+                                    @OpenData.Controllers.FormController.GetIntFormater(item.Overseas_Total_Count.ToString())
+                                    @*@Html.DisplayFor(model => item.Overseas_Total_Count)*@
+                                </td>
+                                <td headers="@sWCAG_Overseas_PeopleCount @sWCAG_Overseas_male" style="vertical-align:middle;text-align:right">
+                                    @OpenData.Controllers.FormController.GetIntFormater(item.Overseas_Male.ToString())
+                                    @*@Html.DisplayFor(model => item.Overseas_Male)*@
+                                </td>
+                                <td headers="@sWCAG_Overseas_PeopleCount @sWCAG_Overseas_female" style="vertical-align:middle;text-align:right">
+                                    @OpenData.Controllers.FormController.GetIntFormater(item.Overseas_Female.ToString())
+                                    @*@Html.DisplayFor(model => item.Overseas_Female)*@
+                                </td>
+                                <td headers="@sWCAG_HK_PeopleCount @sWCAG_HK_totalcount" style="vertical-align:middle;text-align:right">
+                                    @OpenData.Controllers.FormController.GetIntFormater(item.HK_Total_Count.ToString())
+                                    @*@Html.DisplayFor(model => item.HK_Total_Count)*@
+                                </td>
+                                <td headers="@sWCAG_HK_PeopleCount @sWCAG_HK_male" style="vertical-align:middle;text-align:right">
+                                    @OpenData.Controllers.FormController.GetIntFormater(item.HK_Male.ToString())
+                                    @*@Html.DisplayFor(model => item.HK_Male)*@
+                                </td>
+                                <td headers="@sWCAG_HK_PeopleCount @sWCAG_HK_female" style="vertical-align:middle;text-align:right">
+                                    @OpenData.Controllers.FormController.GetIntFormater(item.HK_Female.ToString())
+                                    @*@Html.DisplayFor(model => item.HK_Female)*@
+                                </td>
+
+                                <td headers="@sWCAG_Proportion" style="vertical-align:middle;text-align:right">
+                                    @Html.DisplayFor(model => item.Proportion)
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="12" headers="@sWCAG_NoData"></td>本表無資料 </tr>
+                    }
+                </tbody>
+            </table>
+    </div>
+    <div id="resultData">
+        <!-- 第一筆 -->
+        <table></table>
+    </div>
+</section>

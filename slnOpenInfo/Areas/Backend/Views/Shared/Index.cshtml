@@ -1,0 +1,159 @@
+﻿@using IP_Web.ReportBase.Interface;
+@model IEditFormInfo
+@{
+    Layout = "~/Areas/Backend/Views/Shared/AdminLayout.cshtml";
+}
+@section MainContent
+{
+
+
+    @{ IFormDataRequest DataRequest = (IFormDataRequest)Model; }
+    @using (Ajax.BeginForm("Read", new AjaxOptions { HttpMethod = "Post", UpdateTargetId = "replacetarget", InsertionMode = InsertionMode.Replace }))
+    {
+        @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
+        @Html.HiddenFor(p => DataRequest.PageNumber, new { id = "PageNumber" })
+        <div class="row" id="replacetarget">
+            @*@Html.Partial(string .Format("~/Views/ReportBase/{0}/{1}.cshtml",Model.ControllerName, Model.DisplayForm), Model)*@
+            @Html.Partial(Model.DisplayForm, Model)
+        </div>
+    }
+    <script type="text/javascript">
+
+    $(function() {
+        $.ajaxSetup({ cache: false });
+        handledropdown();
+        handlebutton();
+    });
+
+    function handledropdown() {
+        $(".dropdown-menu li a").click(function () {
+            $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
+            $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
+            $('#PageSize').val($(this).data('value'));
+            AjaxPageSize();
+        });
+
+        $(".pagination a").on("click", function (e) {
+            e.preventDefault(); /* prevent form submiting here */
+            var pageindex = $(this).attr("value");
+            AjaxPaging("&" + pageindex);
+        });
+    }
+    //$(".dropdown-menu li a").click(function () {
+    //    $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
+    //    $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
+    //    $('#PageSize').val($(this).data('value'));
+    //    AjaxPageSize();
+    //});
+    //$(function () {
+    //    $('#EditFormModalDialog').on('mousedown', function (e) {
+    //        $(this).addClass('draggable').parents().on('mousemove', function (e) {
+
+    //            $('.draggable').offset({
+    //                top: e.pageY - $('.draggable').outerHeight() / 8,
+    //                left: e.pageX - $('.draggable').outerWidth() / 8
+    //            }).on('mouseup', function () {
+    //                $(this).removeClass('draggable');
+    //            });
+    //        });
+    //        e.preventDefault();
+    //    }).on('mouseup', function () {
+    //        $('.draggable').removeClass('draggable');
+
+    //    });
+    //});
+    function handlebutton() {
+        $("a[data-modal]").on("click", function (e) {
+            // hide dropdown if any (this is used wehen invoking modal from link in bootstrap dropdown )
+            //$(e.target).closest('.btn-group').children('.dropdown-toggle').dropdown('toggle');
+            $("#EditFormModalDialog").show();
+
+            $('#EditFormModalContent').load(this.href, function () {
+                $('#EditFormModal').modal({
+                    backdrop: true,
+                    keyboard: true
+                }, 'show');
+                $("#EditFormModal").on('hidden.bs.modal', function () {
+                    $("#EditFormModalDialog").removeAttr("style").hide();
+                    //$("#EditFormModalDialog").attr("style", "display:none");
+                });
+                bindForm(this);
+
+            });
+            return false;
+        });
+    }
+    function bindForm(dialog) {
+        $('form', dialog).submit(function () {
+
+            var test = $(this).serialize();
+            $.ajax({
+                url: this.action,
+                type: this.method,
+                data: $(this).serialize(),
+                success: function (result) {
+                    if (result.success) {
+                        $('#EditFormModal').modal('hide');
+                        window.location.href = result.url;
+                        //$('#replacetarget').load(result.url);
+                        //  Load data from the server and place the returned HTML into the matched element
+                    } else {
+                        $('#EditFormModalContent').html(result);
+                        bindForm(dialog);
+                    }
+                }
+            });
+            return false;
+        });
+    }
+
+    function AjaxPaging(page) {
+        page = page.split("&");
+        var pageSize = $("#PageSize").val();
+
+        var Filter = $('#Filter').val();
+        $.ajax({
+            url: '@Url.Action("Read", Model.ControllerName)',
+            data: {
+                //Filter: 1,
+                PageNumber: page[1],
+                PageSize: pageSize
+            },
+            type: "POST",
+            cache: true,
+            traditional: true,
+            async: true,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#replacetarget').html(htmlVal);
+                handlebutton();
+                handledropdown();
+            }
+        });
+    }
+    //顯示筆數Ajax
+    function AjaxPageSize() {
+        //var Filter = $('#Filter').val();
+        //var PageIndex = $("#PageIndex").val();
+        var PageSize = $("#PageSize").val();
+        $.ajax({
+            url: '@Url.Action("Read", Model.ControllerName)',
+            data: {
+                //Filter: Filter,
+                PageSize: PageSize,
+                PageNumber: 1
+            },
+            type: "POST",
+            traditional: true,
+            async: true,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#replacetarget').html(htmlVal);
+                handlebutton();
+                handledropdown();
+                //$(".dropdown-menu li a").parents(".dropdown").find('.btn').val(PageSize);
+            }
+        });
+    }
+    </script>
+}

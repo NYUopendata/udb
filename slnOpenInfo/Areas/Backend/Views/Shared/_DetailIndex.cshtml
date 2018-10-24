@@ -1,0 +1,158 @@
+﻿@using IP_Web.ReportBase.Interface;
+@using IP_Web.ReportBase.ExecuteResult;
+@model IEditFormInfo
+@{
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "DetailIndex";
+}
+@{
+    string replaceTargetArea = string.Format("{0}{1}", Model.DisplayForm, "replacetarget");
+}
+<div class="row" id="@replaceTargetArea">
+    @using (Ajax.BeginForm("Index", Model.ControllerName, new { id = Model.DisplayForm }
+                    , new AjaxOptions
+                    {
+                        HttpMethod = "Post",
+                        UpdateTargetId = replaceTargetArea,
+                        InsertionMode = InsertionMode.Replace
+                //, OnComplete = "OnComplete"
+                //,Url = Url.Action("Index",Model.ControllerName)
+            }, new { id = Model.DisplayForm, enctype = "multipart/form-data" }))
+    {
+        @Html.Partial(Model.DisplayForm, Model)
+    }
+</div>
+<script type="text/javascript">
+    $(function() {
+        $.ajaxSetup({ cache: false });
+
+        handlebutton();
+        });
+
+    function handlebutton() {
+        $("a[data-modal]").on("click", function (e) {
+            // hide dropdown if any (this is used wehen invoking modal from link in bootstrap dropdown )
+            //$(e.target).closest('.btn-group').children('.dropdown-toggle').dropdown('toggle');
+            e.preventDefault();
+            $("#EditFormModalDialog").show();
+            $('#EditFormModalContent').load(this.href, function () {
+                $('#EditFormModal').modal({
+                    backdrop: true,
+                    keyboard: true,
+
+                }, 'show');
+
+                $("#EditFormModal").on('hidden.bs.modal', function () {
+                    $("#EditFormModalDialog").removeAttr("style").hide();
+                    //$("#EditFormModalDialog").attr("style", "display:none");
+                });
+                bindForm(this);
+
+            });
+            return false;
+        });
+
+        $("#@replaceTargetArea .pagination a").on("click", function (e) {
+            e.preventDefault(); /* prevent form submiting here */
+            var pageindex = $(this).attr("value");
+            AjaxPaging("&"+pageindex);
+        });
+
+        }
+
+        function bindForm(dialog) {
+            var messageUrl;
+            $('form', dialog).submit(function () {
+                $(".btn btn-primary").click(function () {
+                    var $btn = $(this);
+                    $btn.button('作業中');
+                });
+            $.ajax({
+                url: this.action,
+                type: this.method,
+                data: $(this).serialize(),
+                success: function (result) {
+                    if (result.success) {
+                        if (result.messageUrl != null) {
+                            $('#EditFormModalContent').load(result.messageUrl);
+                            if (result.RedirectToMaster) {
+                                //$('#EditFormModalContent').load(result.url);
+                                window.location.href = result.url;
+                            }
+                            else {
+                                $('#' + result.target).load(result.url);
+                            }
+
+                        }
+                        else {
+                            $('#EditFormModal').modal('hide');
+                            $('#' + result.target).load(result.url);
+                        }
+                    } else {
+                        if (result.messageUrl != null) {
+                            $('#EditFormModalContent').load(result.messageUrl);
+                            $('#' + result.target).load(result.url);
+                        }
+                        else {
+                        $('#EditFormModalContent').html(result);
+                            bindForm(dialog);
+                        }
+                    }
+                }
+                ,
+                complete: function (result) {
+                    //if (messageUrl != null) {
+                    //    $("#EditFormModalDialog").show();
+                    //    $('#EditFormModalContent').html(123);
+                    //}
+                }
+            });
+            return false;
+        });
+    }
+
+    //分頁Ajax
+    function AjaxPaging(page) {
+
+        page = page.split("&");
+        var key = $("#MasterFiled").val();
+        $.ajax({
+            url: '@Url.Action("DetailRead", Model.ControllerName)',
+            data: {
+                //Filter: 1,
+                PrimaryKey: key,
+                PageIndex: page[1]
+
+            },
+            type: "POST",
+            cache: true,
+            traditional: true,
+            async: true,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#@replaceTargetArea').html(htmlVal);
+                handlebutton();
+            }
+        });
+    }
+    @*//顯示筆數Ajax
+    function AjaxPageSize() {
+        var Filter = $('#Filter').val();
+        var pageSize = $("#pageSize").val();
+        $.ajax({
+            url: '@Url.Action("StaticPager", "ComboBoxList")',
+            data: {
+                Filter: Filter,
+                PageSize: pageSize,
+                Page: 1
+            },
+            type: "POST",
+            traditional: true,
+            async: true,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#grid').html(htmlVal);
+            }
+        });
+    }*@
+</script>

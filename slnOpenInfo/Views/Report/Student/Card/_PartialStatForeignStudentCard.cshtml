@@ -1,0 +1,38 @@
+﻿@using OpenData.Models.PageParameter
+@using OpenData.Models.CardModel.Student
+@model StatForeignStudentCardModel
+
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
+            @if (Model == null)
+            {
+                <strong>境外學位生數</strong>
+                <br />
+               <span style="font-size:24px"> 無相關數據</span>
+            }
+            else
+            {
+                <strong>境外學位生數</strong>
+                <br />
+                <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", double.Parse(Model.Total.ToString())) 人</span>
+            }
+
+        </h2>
+        <p align="justify">
+            <strong>說明：</strong>
+            <br />
+            @*@Model.Definition*@
+            係指學校當學年度具備正式學籍之【外國學生、僑生、港澳生、大陸地區來臺】就讀之學位生人數。
+        </p>
+    </div>
+    @if (Model != null)
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>
+
+
+

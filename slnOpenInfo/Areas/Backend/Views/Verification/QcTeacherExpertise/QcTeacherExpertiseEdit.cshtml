@@ -1,0 +1,72 @@
+﻿@using IP_Web.ReportBase.FormModel
+@using IP_Web.Service.ReportVerification.ViewModel
+@model  FormModel<QcTeacherExpertiseViewModel>
+@{
+    Layout = "~/Areas/Backend/Views/Shared/AdminLayout.cshtml";
+}
+@section MainContent
+{
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">修改</h3>
+        </div>
+        <div class="panel-body">
+            @using (Html.BeginForm())
+            {
+                <div class="panel-group">
+                    <div class="panel panel-info">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">修改</h3>
+                        </div>
+                        <div class="panel-body">
+                            @Html.AntiForgeryToken()
+                            <div class="form-horizontal">
+                                @Html.HiddenFor(model => model.Entity.RPT_SEQ)
+                                @Html.HiddenFor(model => model.Entity.QC_TEACHER_KEY)
+                                @Html.HiddenFor(model => model.Entity.QC_TEACHER_SERIAL_KEY)
+                                @Html.HiddenFor(model => model.Entity.TEACHER_KEY, new { @id = "MasterFiled" })
+                                @Html.HiddenFor(model => model.Entity.ACTIVE)
+                                @Html.HiddenFor(model => model.Entity.TRX_DATE)
+                                @Html.HiddenFor(model => model.Entity.TRX_USER_KEY)
+                                @Html.HiddenFor(model => model.Entity.TRX_USER_SERIAL_KEY)
+                                <div class="form-group has-error has-feedback">
+                                    @Html.LabelFor(model => model.Entity.TEACHER_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Entity.TEACHER_NAME, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly", @style = "width: 500px;" } })
+                                        @Html.ValidationMessageFor(model => model.Entity.TEACHER_NAME, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group has-error has-feedback">
+                                    @Html.LabelFor(model => model.Entity.EXPERTISE, htmlAttributes: new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Entity.EXPERTISE, new { htmlAttributes = new { @class = "form-control", @for = "inputError", @readonly = "readonly", @style = "width: 650px;" } })
+                                        @Html.ValidationMessageFor(model => model.Entity.EXPERTISE, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Entity.HIS_EXPERTISE, htmlAttributes: new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Entity.HIS_EXPERTISE, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly", @style = "width: 650px;" } })
+                                        @Html.ValidationMessageFor(model => model.Entity.HIS_EXPERTISE, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-body" id="replacetarget">
+                        @{ Html.RenderAction("Index", "QcTExpertiseError", new { PrimaryKey = Model.Entity.TEACHER_KEY }); }
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="panel-footer">
+            <div>
+                @Html.ActionLink("回上頁", "Index", new { PageNumber = Model.PageNumber, PageSize = Model.PageSize })
+            </div>
+        </div>
+    </div>
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

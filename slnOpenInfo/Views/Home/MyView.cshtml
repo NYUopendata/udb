@@ -1,0 +1,18 @@
+﻿
+@model OpenData.Models.SelectModel
+
+@{
+    ViewBag.Title = "MyView";
+}
+
+@section MainContent{
+  
+<h2>MyView</h2>
+@using (Html.BeginForm())
+{
+    <div>
+        @Html.DropDownListFor(model => model.Get_Area_test, Model.GenderList)
+    </div>
+}
+
+}

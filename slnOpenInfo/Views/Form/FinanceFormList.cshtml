@@ -1,0 +1,221 @@
+﻿@{
+    ViewBag.Title = "校務資訊";
+
+    string sRptType = ViewBag.RptType;
+
+
+}
+
+
+@section MainContent
+{
+    @Html.Hidden("HideRptType")
+
+    @*<div class="container">
+        <div class="path">
+            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+                :::
+            </a>
+            網站尋覽列：            
+            <a href="/Query"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            <a href="/Form/AllFormList?RptType=教學面"><i class="fa fa-graduation-cap" aria-hidden="true"></i> 校務資訊</a>
+            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            <a href="/Form/FinanceFormList?RptType=@sRptType"><i class="fa fa-graduation-cap" aria-hidden="true"></i>財務類</a>
+        </div>
+    </div>*@
+
+    <article>
+    <div class="container">
+        <div class="tab-content">
+            <div id="Finance_List" class="">
+                <table class="table table-striped">
+                    <thead>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>
+                                @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                @*sFileCode = 主檔名,編號,副檔名*@
+                                <a class="" title="[下載] Finance_RPT_01_1.pdf"
+                                   href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N010100_E04" })">
+                                    1-1.公立各校財務報表公告網址(PDF下載)
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                @*sFileCode = 主檔名,編號,副檔名*@
+                                <a class="" title="[下載] Finance_RPT_01_2.pdf"
+                                   href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N010200_E04" })">
+                                    1-2.私立各校財務報表公告網址(PDF下載)
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <a href="/Form/Rpt/Finance_02_1" title="">
+                                    <i aria-hidden="true"></i>
+                                    2-1.公立學校財務相關比率
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <a href="/Form/Rpt/Finance_02_2_1" title="">
+                                    <i aria-hidden="true"></i>
+                                    2-2-1.私立學校財務相關比率
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <a href="/Form/Rpt/Finance_02_2_2" title="">
+                                    <i aria-hidden="true"></i>2-2-2.私立學校各項收入情形
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <a href="/Form/Rpt/Finance_02_2_3" title="">
+                                    <i aria-hidden="true"></i>
+                                    2-2-3.私立學校各項經常支出情形
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <a href="/Form/Rpt/Finance_02_2_4" title="">
+                                    <i aria-hidden="true"></i>
+                                    2-2-4.私立學校各項資本支出情形
+                                </a>
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <td>
+                                @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                @*sFileCode = 主檔名,編號,副檔名*@
+                                <a class="" title="[下載] Finance_RPT_03_1.pdf"
+                                   href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N030100_E04" })">
+                                    3-1.公立各校採購案件公告網址(PDF下載)
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                @*sFileCode = 主檔名,編號,副檔名*@
+                                <a class="" title="[下載] Finance_RPT_03_2.pdf"
+                                   href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N030200_E04" })">
+                                    3-2.私立各校採購案件公告網址(PDF下載)
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <a href="/Form/Rpt/Finance_04_1_1" title="">
+                                    <i aria-hidden="true"></i>
+                                    4-1-1.查核公立各校財務狀況之結果
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <a href="/Form/Rpt/Finance_04_1_2" title="">
+                                    <i aria-hidden="true"></i>
+                                    4-1-2.查核公立各校財務狀況結果及追蹤辦理情形
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <a href="/Form/Rpt/Finance_04_2_1" title="">
+                                    <i aria-hidden="true"></i>
+                                    4-2-1.委託會計師查核私立各校財務狀況之結果
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <a href="/Form/Rpt/Finance_04_2_2" title="">
+                                    <i aria-hidden="true"></i>
+                                    4-2-2.委託會計師查核私立各校財務狀況結果及追蹤辦理情形
+                                </a>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+</article>
+
+}
+
+
+@section scripts
+{
+    <script language="javascript" type="text/javascript">
+
+        $(document).ready(function ()
+        {
+            //無障礙2.0分頁名稱
+            //更改title名稱以符合EV1080200　提供網頁的描述性標題
+            $('#Head_Title').text("教育部大專校院校務資訊公開-校務資訊");
+
+            //當使用者查詢完,按上一步時,可以回到原頁面
+            var strHideRptType = $("#HideRptType").val();
+
+            //設定活動的Tab
+            funSetActiveTab(strHideRptType)
+
+            //if(HideRptType == "教學面")
+            //{
+            //    ShowStudent();
+            //}
+
+            //if (HideRptType == "學務面")
+            //{
+            //    ShowSchool();
+            //}
+
+            //if (HideRptType == "財務面")
+            //{
+            //    ShowFinance();
+            //}
+
+            //=======================================
+            //點擊時,觸動切換Tab時
+            $(".nav-tabs a").click(function () {
+
+                $(this).tab('show');
+                alert($(this).text());
+                //當Tab改變,改變HideRptType Lable值
+                $("#HideRptType").val($(this).text());
+            });
+
+        });
+
+    </script>
+
+}

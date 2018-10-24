@@ -1,0 +1,42 @@
+﻿@using OpenData.Models.PageParameter
+@using OpenData.Models.CardModel.Student
+@model StatStudentCardModel
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
+            @if (Model == null)
+        {
+            <strong>在學學生數</strong>
+            <br />
+            <span style="font-size:24px"> 無相關數據</span>
+    }
+    else
+    {
+        <strong>在學學生數</strong>
+        <span style="font-size:24px"></span>
+        <br />
+        <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", double.Parse(Model.Total.ToString())) 人</span>
+}
+        </h2>
+        <p align="justify">
+            <strong>說明：</strong>
+            <br />
+            @*@Model.Definition*@
+            係指學校當學年度(10月15日)具備正式學籍之在學學生人數，包括本國籍學生、僑生、外國學生(含雙聯學制學生)
+            、大陸地區來臺就讀之學位生等；但不包括選讀生、休退學生、學分班、交換生(非學位生)、保留入學資格或無學籍學生等。
+            <br />
+        <p align="justify">
+            <strong>備註：</strong>
+            <br />
+            不包括「附設進修專校及附設進修學院」之在學學生數，若欲查詢<a href="http://stats.moe.gov.tw/files/ebook/higher/106/106_highera-temp.xls">請點選此處瀏覽</a>。
+         
+        </p>
+    </div>
+    @if (Model != null)
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>
+

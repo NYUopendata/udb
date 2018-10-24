@@ -1,0 +1,32 @@
+﻿@using OpenData.Models.PageParameter
+@using OpenData.Models.CardModel.Student
+@model StatUniversityRegistrationRateCardModel
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
+            @if (Model == null)
+            {
+                <span> 無相關數據</span>
+            }
+            else
+            {
+                @String.Format("{0:#,##0.#####}", double.Parse(Model.RegistrationRate.ToString())) <span>%</span>
+            }
+        </h2>
+        <p align="justify">
+            <strong>說明：</strong>
+            <br />
+            @*@Model.Definition*@
+            係指學校全校【新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)／核定招生名額(不含各類外加名額人數、保留入學資格人數)】。
+        </p>
+    </div>
+    @if (Model != null)
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>
+
+
+

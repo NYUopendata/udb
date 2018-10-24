@@ -1,0 +1,86 @@
+﻿@{
+    ViewBag.Title = "計畫緣起";
+    //Layout = "~/Views/Shared/_LayoutDB.cshtml";
+    Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
+}
+
+@section MainContent
+{
+    <div class="container">
+        <div class="path">
+            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+                :::
+            </a>
+            網站尋覽列：
+            @*<a href="/Home/Index">*@
+            <a href="@Url.Action("Index", "OpenData")">
+                <i class="fa fa-home" aria-hidden="true"></i>
+                首頁
+            </a>
+            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            <a href="@Url.Action("AboutProject", "Home")"><i class="fa fa-book" aria-hidden="true"></i>計畫緣起</a>
+        </div>
+    </div>
+
+    <article>
+        <div class="container">
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="panel panel-success">
+                        <div class="panel-heading">緣起</div>
+                        <div class="panel-body">
+                            隨著高等教育大眾化與市場化，大專校院校務及財務資訊是否透明、完整與客觀，足以讓社會大眾對其運作過程進行檢視，已受到愈來愈多人的重視。衡諸國際，愈來愈多國家將大專校務資訊公開之觀念具體落實於教育環境中，例如：美國透過立法，賦予政府要求大學資訊公開之法源基礎，並建置網站，提供學生及家長更多選校參考資訊；韓國建構韓國大學資訊網，作為社會大眾查詢南韓各大學資訊的統一窗口。
+                            <br>
+                            大專校院資訊公開之目的在於適度公開學校重要資訊，讓學校負起績效責任，同時消弭學校與學生資訊不對稱現象，以保障學生受教權益。由於大專校院不分公私立，皆為社會公共財，且受政府相當補助，承有共同社會責任，因此教育部希望藉由大專校院校務資訊公開平臺之建置，讓各界瞭解並監督各大專校院運作，進一步支持高等教育。此外，外界亦可透過績效比較，促進校際間良性競爭，形成學校改進之動力，以提升大學績效。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="panel panel-info">
+                        <div class="panel-heading">
+
+                            <a title="[下載 法令規定] Law_01.pdf"
+                               href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "LAW_N010000_E04" })">
+                                法令規定-附件下載(PDF)
+                            </a>
+
+                            @*法令規定-@Html.ActionLink("附件下載(PDF)", "FileDownload", "Home", new { sFileCode = "STU_N010000_E01" }, new { Class = "", title = "法令規定" })*@
+                        </div>
+                        <div class="panel-body">政府資訊公開法、大學法、私立學校法、專科以上學校學雜費收取辦法、教育經費編列與管理法</div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6">
+                    <div class="panel panel-danger">
+                        <div class="panel-heading">資料來源</div>
+                        <div class="panel-body">教育部(統計處、高教司、技職司、會計處)、各大專校院<br /><br /></div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+        </div>
+    </article>
+
+}
+
+@section scripts
+{
+    <script language="javascript" type="text/javascript">
+
+    $(document).ready(function ()
+    {
+        //無障礙2.0分頁名稱
+        //更改title名稱以符合EV1080200　提供網頁的描述性標題
+        $('#Head_Title').text("教育部大專校院校務資訊公開-計畫緣起");
+    });
+
+    </script>
+}

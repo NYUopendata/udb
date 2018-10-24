@@ -1,0 +1,82 @@
+﻿@using OpenData.Helpers
+@using OpenData.Helpers.UI.Pagination
+@using IP_Web.ReportBase.FormModel
+@using IP_Web.Service.ReportBase.ViewModel
+@using IP_Web.ReportBase.DataRequest
+@model FormModel<ReportImportViewModel>
+@{
+    Layout = "~/Areas/Backend/Views/Shared/_LayoutGrid.cshtml";
+}
+@section headingContent
+{
+    <h3 class="panel-title">@Model.FormName</h3>
+}
+@section bodyContent
+{
+    <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Entity.REPORT_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Entity.REPORT_NAME)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Entity.REPORT_DESC)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Entity.REPORT_SEQ)
+            </th>
+            <th>
+                <div class="pull-right">
+                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "AddNew", "AddNew", Model.ControllerName
+                   , routeValues: new FormDataRequest { PageSize = Model.PageSize, PageNumber = Model.PageNumber }
+                   , htmlAttributes: new { @class = "btn btn-primary" })
+                </div>
+            </th>
+        </tr>
+
+        @foreach (var item in Model.DataList.ToList())
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.REPORT_ID)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.REPORT_NAME)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.REPORT_DESC)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.REPORT_SEQ)
+                </td>
+                <td>
+                    <div class="pull-right">
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", Model.ControllerName
+                      , routeValues: new FormDataRequest { PrimaryKey = item.REPORT_IMPORT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
+                       , htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
+                        &nbsp;
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-search'></span>", "Details", "Details", Model.ControllerName
+                       , routeValues: new FormDataRequest { PrimaryKey = item.REPORT_IMPORT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
+                       , htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
+                        &nbsp;
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete", Model.ControllerName
+                       , routeValues: new FormDataRequest { PrimaryKey = item.REPORT_IMPORT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
+                       , htmlAttributes: new { data_modal = "", @class = "btn btn-danger" })
+
+                    </div>
+                </td>
+            </tr>
+        }
+    </table>
+
+}
+@section footerContent
+{
+    @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageIndex")
+}
+@section ScriptContent
+{
+
+}

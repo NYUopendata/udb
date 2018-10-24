@@ -1,0 +1,340 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="OpenData.Models.BaseTable" Collapsed="true">
+    <Position X="2.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAIQACAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_B_University_Kind" Collapsed="true">
+    <Position X="0.5" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAIAAAAAAAAAAAgAAAAAAAAAAAAAAAIAAAAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_B_University_Type" Collapsed="true">
+    <Position X="2.75" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAIgAAAgAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_B_Grade_System" Collapsed="true">
+    <Position X="91.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEICAAAAAAAAAAAAAQAAAAIAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_B_University_Name" Collapsed="true">
+    <Position X="91.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>RAAAAAAAJAIIUAAgAABiAAIAAAAACAAAAIAICAEAABA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.SYS_B_DEPARTMENT" Collapsed="true">
+    <Position X="89.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAIAAAAAAAAABACAAAAAAAAAAAAAACAAEAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_B_Reg_Type" Collapsed="true">
+    <Position X="87.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAIAAAAAAAAAAAAAAgAAAAAAAEAAAAAAAAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_B_SysName_Name_For_Stu17" Collapsed="true">
+    <Position X="89.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAgEIAAAAEAgAAAABAAAAAAAAAAAEAAAAAEAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.BASE_FORM" Collapsed="true">
+    <Position X="44.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAABAAAAAAgAABgAAAAAAAAAAAAAAAIAAEAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.BASE_FORM_2" Collapsed="true">
+    <Position X="87.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_01" Collapsed="true">
+    <Position X="38" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAAAAAAEAAAAAEAAAEAADAAAAAAAAAAAAAACAAMAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_02" Collapsed="true">
+    <Position X="51.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAAAAAAEAAAAAEAAAEAADAAAAAAAAAAAAAACAAMAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_03" Collapsed="true">
+    <Position X="65" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAAAAAAEAAAAAEAAAEAADAAAAAAAAAAAAAACAAMAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_04" Collapsed="true">
+    <Position X="76.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAAAAAAEAAAAAEAAAEAADAAAAAAAAAAAAAACAAMAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_05" Collapsed="true">
+    <Position X="4.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEAAAAAEAACAgACQAAAAABAAkAAAACAAEAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_06" Collapsed="true">
+    <Position X="15.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEAAAAAFAAAAAACAAAAAAAAAAAAgACAAEAAAE=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_07" Collapsed="true">
+    <Position X="26.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEAAAAAEAAIEAACAAAAAAAQAAAAAAqQQAAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_08" Collapsed="true">
+    <Position X="40.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEAAAAAEAAIAAACAQAAAAAAAAAAAACAAAAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_09" Collapsed="true">
+    <Position X="53.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEAAAAAEAAIAAACAQAAAAAAAAAAAACAAAAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_10" Collapsed="true">
+    <Position X="67.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEAAAAAEAAIAAACAQAAAAAAAAAAAACAAAAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_11" Collapsed="true">
+    <Position X="78.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAEAAAAAAAAQAgAAAAAAAAAAAAQAAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_12" Collapsed="true">
+    <Position X="6.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_13" Collapsed="true">
+    <Position X="17.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAIAAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_14" Collapsed="true">
+    <Position X="29" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgACAAAgAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_15_1" Collapsed="true">
+    <Position X="42.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAAEAAAAAAAAAAQAAAGDAAAAAAAQABIBACiAISAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_15_2" Collapsed="true">
+    <Position X="56" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_16" Collapsed="true">
+    <Position X="69.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAEAAAAAAAAAAQAAACDAAAAAAAQABIBACCAISAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_17" Collapsed="true">
+    <Position X="80.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEAAAAAEAAAAAACAAAAAAAAAAAAAACCAAAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_17_1" Collapsed="true">
+    <Position X="8.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IAAAAAgEAgAAAEAAAgAADAAAAAEAAqAAEAACAEEAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_17_2" Collapsed="true">
+    <Position X="20" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IAAAAAgEAAAAAEAAAAAABAAAAAAAAIAAEAAAAAEAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_19_1" Collapsed="true">
+    <Position X="31.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAEEAAKAAAAAAAAAAAAABABAAEAAAAAAAAEgIAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Student_19_2" Collapsed="true">
+    <Position X="44.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEACIAAAAAAAAAAAAAAABAIAAAAAAAAAEAIAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_School_01" Collapsed="true">
+    <Position X="58.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CAAAAAACAAAAAAAAAAAAABQEAAEAAAAAAAAAAAIAAAQ=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_School_02" Collapsed="true">
+    <Position X="71.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACKAAAAAAIAAAACJCAAAACAAAwAAAAAAQAAAAAAAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_School_03" Collapsed="true">
+    <Position X="83" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAIAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_School_04" Collapsed="true">
+    <Position X="11" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAIAAAAQAAAAAAAIAAAEAAAAAAAQAAAAACAAAEAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_School_05" Collapsed="true">
+    <Position X="22.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EQABAgAEAAACAEAAIAAgBAAAAAgAAAAEAAQAAAEAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_School_06" Collapsed="true">
+    <Position X="33.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQEAAAAEAAAAAEAAIAAABAAAAAAAAAAAAAAACAEAMAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Finance_02_1" Collapsed="true">
+    <Position X="47" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAQBAAAAAAAAAAAACAEAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Finance_02_2_1" Collapsed="true">
+    <Position X="60.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAAAAAAWFhAAAAEAAAAAAAAAAEAAAAAACAACAAI=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Finance_02_2_2" Collapsed="true">
+    <Position X="74" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>hAAAAgCAAJAAAAEAAAEBICAEAIAEQAAAAAAAAAAAAAI=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Finance_02_2_3" Collapsed="true">
+    <Position X="85.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>hoAAAgQABMAAAEEAAAAAACAkAJAAQAAAAAAKAAAAAAI=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Finance_02_2_4" Collapsed="true">
+    <Position X="13.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAAAABAAAAAAAAAAAAAAAAQAgAAAQCAAAAAAAAEAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Finance_04_1_1" Collapsed="true">
+    <Position X="24.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAQAAAAAAAAAAAAAAIAAAAAAAAAAAABAAQAAABQA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Finance_04_1_2" Collapsed="true">
+    <Position X="35.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAQAAAAAAAAAAAAAAIAAAEAAAAAAAABACQAAABQA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Finance_04_2_1" Collapsed="true">
+    <Position X="49.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAQBAABQA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.Tbl_Finance_04_2_2" Collapsed="true">
+    <Position X="62.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAAQAAAAAAAAAAAIAAgUAAAAAAACBACQQAABQA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="OpenData.Models.SYS_NOTICE_BOARD" Collapsed="true">
+    <Position X="5" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAQAAIAAgAAKAAACAAAABAAAAAAABAAAAAgAAAA=</HashCode>
+      <FileName>Models\TableSchema.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="微軟正黑體" Size="9" />
+</ClassDiagram>

@@ -1,0 +1,98 @@
+﻿@model IEnumerable<OpenData.Models.Tbl_Finance_02_2>
+@using OpenData.Helpers
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_NoData = "NoData";
+    string sWCAG_Year = "Year";
+    string sWCAG_Sch = "School";
+
+    string sWCAG_Unkind = "University_Kind";
+    string sWCAG_Untype = "University_Type";
+    string sWCAG_Unname = "University_Name";
+
+
+    //Finance_02_1
+    string sWCAG_F22_A = "F22_A";
+    string sWCAG_F22_B = "F22_B";
+    string sWCAG_F22_C = "F22_C";
+    string sWCAG_F22_D = "F22_D";
+    string sWCAG_F22_E = "F22_E";
+}
+
+<section id="pListForm">
+    <div class="formTitle cleanBoth" style="overflow:auto">
+        <table id="dbContent">
+            <thead>
+                <tr>
+                    <th id="@sWCAG_Year" rowspan="2" style="vertical-align:middle;text-align:center">會計年度</th>
+                    <th id="@sWCAG_Sch" colspan="3" style="vertical-align:middle;text-align:center">學校</th>
+                    <th id="@sWCAG_F22_A" rowspan="2" style="vertical-align:middle;text-align:center">私立學校學雜費收入占總收入比率(財務結構)</th>
+                    <th id="@sWCAG_F22_B" rowspan="2" style="vertical-align:middle;text-align:center">負債占資產比率(財務結構允當性)</th>
+                    <th id="@sWCAG_F22_C" rowspan="2" style="vertical-align:middle;text-align:center">流動資產占流動負債比率(短期償債能力)</th>
+                    <th id="@sWCAG_F22_D" rowspan="2" style="vertical-align:middle;text-align:center">營運活動淨現金占流動負債比率(指學校營運產生的主要收支現金賸餘，用以償還流動負債之能力)</th>
+                    <th id="@sWCAG_F22_E" rowspan="2" style="vertical-align:middle;text-align:center">私校舉債指數(評估學校融資之必要性，不涉及債務清償之保證能力)</th>
+                </tr>
+                <tr>
+                    <th headers="@sWCAG_Sch" id="@sWCAG_Unkind" style="vertical-align:middle;text-align:center">
+                        @Html.DisplayNameFor(model => model.University_Kind)
+                    </th>
+                    <th headers="@sWCAG_Sch" id="@sWCAG_Untype" style="vertical-align:middle;text-align:center">
+                        @Html.DisplayNameFor(model => model.University_Type)
+                    </th>
+                    <th headers="@sWCAG_Sch" id="@sWCAG_Unname" style="vertical-align:middle;text-align:center">
+                        @Html.DisplayNameFor(model => model.University_Name)
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.Count() > 0)
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td headers="@sWCAG_Year" style="vertical-align:middle;text-align:left">
+                                @Html.DisplayFor(model => item.Year)
+                            </td>
+                            <td headers="@sWCAG_Sch @sWCAG_Unkind" style="vertical-align:middle;text-align:left">
+                                @Html.DisplayFor(model => item.University_Kind)
+                            </td>
+                            <td headers="@sWCAG_Sch @sWCAG_Untype" style="vertical-align:middle;text-align:left">
+                                @Html.DisplayFor(model => item.University_Type)
+                            </td>
+                            <td headers="@sWCAG_Sch @sWCAG_Unname" style="vertical-align:middle;text-align:left">
+                                @Html.DisplayFor(model => item.University_Name)
+                            </td>
+                            <td headers="@sWCAG_F22_A" style="vertical-align:middle;text-align:right">
+                                @Html.DisplayFor(model => item.A)
+                            </td>
+                            <td headers="@sWCAG_F22_B" style="vertical-align:middle;text-align:right">
+                                @Html.DisplayFor(model => item.B)
+                            </td>
+                            <td headers="@sWCAG_F22_C" style="vertical-align:middle;text-align:right">
+                                @Html.DisplayFor(model => item.C)
+                            </td>
+                            <td headers="@sWCAG_F22_D" style="vertical-align:middle;text-align:right">
+                                @Html.DisplayFor(model => item.D)
+                            </td>
+                            <td headers="@sWCAG_F22_E" style="vertical-align:middle;text-align:right">
+                                @Html.DisplayFor(model => item.E)
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="9" headers="@sWCAG_NoData">無本表資料</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div id="resultData">
+        <!-- 第一筆 -->
+
+    </div>
+</section>
+
+

@@ -1,0 +1,269 @@
+﻿@{
+    Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
+}
+@using OpenData.Helpers.UI.Pagination
+@using IP_Web.ReportBase.FormModel
+@using IP_Web.Service.Teacher.OpenData.ViewModel
+@model FormModel<SirdUniversityOutsideTeacherAndRateViewModel>
+
+@*@section FormheadingContent
+    {
+        <h3 class="panel-title">@Model.FormName</h3>
+    }*@
+
+
+
+@section ResultheadingContent
+{
+    <h3 class="panel-title">查詢結果</h3>
+}
+@section FilterDownLoadContent
+{
+    <div class="FilterDownLoad">
+        <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+        <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+        <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+        @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+        <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+        <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+    </div>
+}
+@section ResultBodyContent
+{
+<div class="table-responsive">
+    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+        <thead>
+            <tr role="row">
+                <th id="YEAR" class="text-center" rowspan="3" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.YEAR)
+                </th>
+                <th id="BUILD_TYPE_NAME" class="text-center" rowspan="3" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                </th>
+                <th id="UNIVERSITY_TYPE_NAME" class="text-center" rowspan="3" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                </th>
+                <th id="UNIVERSITY_NAME" class="text-center" rowspan="3" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                </th>
+
+                <th id="t1" class="text-center" rowspan="3" style="vertical-align:middle">
+                    專任教師數
+                </th>
+
+                <th id="t2" class="text-center" colspan="11" style="vertical-align:middle">
+                    編制外專任教師數
+                </th>
+                <th id="rate" class="text-center" rowspan="3" style="vertical-align:middle">
+                    編制外專任教師數之比率
+                </th>
+            </tr>
+            <tr>
+                <th id="tp1" header="t2" class="text-center" style="vertical-align:middle">
+                    教師總數
+                </th>
+                <th id="tp2" header="t2" colspan="5" class="text-center" style="vertical-align:middle">
+                    專案教學人員
+                </th>
+                <th id="tp3" header="t2" colspan="5" class="text-center" style="vertical-align:middle">
+                    專業技術人員
+                </th>
+            </tr>
+
+            <tr>
+                <th id="c1" header="t2 tp1" class="text-center" style="vertical-align:middle">
+                    總計
+                </th>
+                <th id="c2" header="t2 tp2" class="text-center" style="vertical-align:middle">
+                    小計
+                </th>
+                <th id="c3" header="t2 tp2" class="text-center" style="vertical-align:middle">
+                    教授
+                </th>
+                <th id="c4" header="t2 tp2" class="text-center" style="vertical-align:middle">
+                    副教授
+                </th>
+                <th id="c5" header="t2 tp2" class="text-center" style="vertical-align:middle">
+                    助理教授
+                </th>
+                <th id="c6" header="t2 tp2" class="text-center" style="vertical-align:middle">
+                    講師
+                </th>
+                <th id="c7" header="t2 tp3" class="text-center" style="vertical-align:middle">
+                    小計
+                </th>
+                <th id="c8" header="t2 tp3" class="text-center" style="vertical-align:middle">
+                    教授
+                </th>
+                <th id="c9" header="t2 tp3" class="text-center" style="vertical-align:middle">
+                    副教授
+                </th>
+                <th id="c10" header="t2 tp3" class="text-center" style="vertical-align:middle">
+                    助理教授
+                </th>
+                <th id="c11" header="t2 tp3"  class="text-center" style="vertical-align:middle">
+                    講師
+                </th>
+            </tr>
+
+        </thead>
+        <tbody>
+            @if (Model.DataList != null)
+            {
+                if (Model.DataList.Count() == 0)
+                {
+            <tr role="row">
+                <td colspan="17">無相關統計資料</td>
+            </tr>
+                }
+                else
+                {
+                    foreach (var item in Model.DataList.ToList())
+                    {
+            <tr role="row">
+                <td headers="YEAR" class="text-right">
+                    @Html.DisplayFor(modelItem => item.YEAR)
+                </td>
+
+                <td headers="BUILD_TYPE_NAME" class="text-left">
+                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                </td>
+                <td headers="UNIVERSITY_TYPE_NAME" class="text-left">
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                </td>
+                <td headers="UNIVERSITY_NAME" class="text-left">
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                </td>
+
+
+                <td headers="t1" class="text-right">
+                    @Html.DisplayFor(modelItem => item.D_5_COUNT)
+                </td>
+
+                <td header="t2 tp1 c1" class="text-right">
+                    @Html.DisplayFor(modelItem => item.D_6_COUNT)
+                </td>
+                <td header="t2 tp2 c2" class="text-right">
+                    @Html.DisplayFor(modelItem => item.D_7_COUNT)
+                </td>
+                <td header="t2 tp2 c3" class="text-right">
+                    @Html.DisplayFor(modelItem => item.D_8_COUNT)
+                </td>
+                <td header="t2 tp2 c4" class="text-right">
+                    @Html.DisplayFor(modelItem => item.D_9_COUNT)
+                </td>
+                <td header="t2 tp2 c5" class="text-right">
+                    @Html.DisplayFor(modelItem => item.D_10_COUNT)
+                </td>
+                <td header="t2 tp2 c6" class="text-right">
+                    @Html.DisplayFor(modelItem => item.D_11_COUNT)
+                </td>
+
+                <td header="t2 tp3 c7" class="text-right">
+                    @Html.DisplayFor(modelItem => item.D_12_COUNT)
+                </td>
+                <td header="t2 tp3 c8" class="text-right">
+                    @Html.DisplayFor(modelItem => item.D_13_COUNT)
+                </td>
+                <td header="t2 tp3 c9" class="text-right">
+                    @Html.DisplayFor(modelItem => item.D_14_COUNT)
+                </td>
+                <td header="t2 tp3 c10" class="text-right">
+                    @Html.DisplayFor(modelItem => item.D_15_COUNT)
+                </td>
+                <td header="t2 tp3 c11" class="text-right">
+                    @Html.DisplayFor(modelItem => item.D_16_COUNT)
+                </td>
+
+                <td header="rate" class="text-right">
+                    @Html.DisplayFor(modelItem => item.D_17_COUNT)
+                </td>
+
+            </tr>
+                    }
+                }
+
+            }
+        </tbody>
+
+
+    </table>
+</div>
+}
+@section ResultFooterContent
+{
+    @if (Model.DataList != null)
+    {
+        @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageNumber")
+    }
+}
+@section ScriptContent
+{
+    <script>
+        $(document).ready(function () {
+            $('[data-toggle="popover"]').popover();
+        });
+    </script>
+}
+@section DefinitionContent
+{
+    <h2>統計說明：</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><p>學年度</p></td>
+                <td><p>係指【學年度】為篩選條件。</p></td>
+            </tr>   
+            <tr>
+                <td><p>設立別</p></td>
+                <td><p>係指【公立、私立】大學校院等分類。</p></td>
+            </tr>
+            <tr>
+                <td><p>學校類別</p></td>
+                <td><p>係指【一般大學、技專校院】等。</p></td>
+            </tr>
+            <tr>
+                <td><p>學校名稱</p></td>
+                <td><p>係指【學校校名】。</p></td>
+            </tr>
+         
+            <tr>
+                <td><p>專任教師數</p></td>
+                <td>
+                    <p>
+                        係指學校依「教師法」、「教育人員任用條例」、「大學聘任專業技術人員擔任教學辦法」、「國立大學校務基金進用教學人員研究人員及工作人員實施原則」、「學校教職員退休條例」、「學校法人及其所屬私立學校教職員退休撫卹離職資遣條例」、「公立專科以上學校辦理教授副教授延長服務案件處理要點」、學校制定「專任教師基本授課時數」等相關規定聘任之專任教師人數，包括任教中、帶職帶薪、留職停薪及借調到政府單位之專任教師，但不包括借調至他校或民間之專任教師。
+                    </p>
+
+                </td>
+            </tr>
+            <tr>
+                <td><p>編制外專任教師數</p></td>
+                <td>
+                    <p>1.	教師總數：係指學校依相關規定聘任之專任【專案教學人員】及【專業技術人員】之教師人數加總。</p>
+                    <p>2.	各職級編制外專任教師數：係指學校依相關規定「聘任」【專案教學人員】及【專業技術人員】之專任【教授、副教授、助理教授、講師】等職級之人數。</p>
+                </td>
+            </tr>
+            <tr>
+                <td><p>編制外專任教師數之比率</p></td>
+                <td>
+                    <p>係指學校【編制外專任教師數】占【專任教師數】之比率。</p>
+
+                </td>
+            </tr>
+            <tr>
+                <td><p>資料來源</p></td>
+                <td>
+                    <p>資料由【教育部高教司大學校院校務資料庫】、【教育部技職司技專校院校務資料庫】提供，並以每年10月15日為統計基準日。</p>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+}
+
+

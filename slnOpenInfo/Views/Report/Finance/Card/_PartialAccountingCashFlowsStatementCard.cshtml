@@ -1,0 +1,38 @@
+﻿@using OpenData.Models.PageParameter
+@using OpenData.Models.CardModel.Finance
+@model AccountingCashFlowsStatementCardModel
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
+            @if (Model == null)
+            {
+                <strong>國立學校可用資金</strong>
+                <br />
+                <span style="font-size:24px"> 無相關數據</span>
+            }
+            else
+            {
+                <strong>國立學校可用資金</strong>
+                <br />
+                <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Math.Round(double.Parse(Model.AvailableFunds.ToString()), MidpointRounding.AwayFromZero))  (千元)</span>
+            }
+ 
+        </h2>
+        <p align="justify">
+            <strong>說明：</strong>
+            <br />            
+            係指學校短期內可自由運用之資金，依國立大學校務基金管理及監督辦法第10條第2項規定，可用資金指現金(含銀行存款)加上短期可變現資產及扣除短期須償還負債之合計數。
+        </p>
+    </div>
+    @if (Model != null)
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>
+
+
+
+
+

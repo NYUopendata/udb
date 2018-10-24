@@ -1,0 +1,884 @@
+﻿@{
+    ViewBag.Title = "大專校院校務資訊公開";
+    Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
+}
+@model OpenData.Models.ViewModel.BrowseViewModels
+@section MainContent
+{
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-info">
+                <div id="iSearch" class="panel-heading ">
+                    <h6 class="h4Title"><i class="glyphicon glyphicon-search"></i> 快速搜尋</h6>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        @using (Html.BeginForm("AjaxQuery", "OpenData", new {  KeyWord = string.Empty }))
+                        {
+                            @Html.AntiForgeryToken()
+                            @*<div class="col-sm-3">
+                                @Html.RadioButton("QUERYITEM", "UNINAME", true, new { id = "UNINAME" })
+                                <label class="radio-inline lead" name="optradio" for="UNINAME">學校名稱</label>
+                                &nbsp;
+                                @Html.RadioButton("QUERYITEM", "DEPNAME", false, new { id = "UNINAME", disabled = true })
+                                <label class="radio-inline lead" name="optradio" for="DEPNAME">學系名稱</label>
+                            </div>*@
+                            <div class="col-sm-10">
+                                @*<div class="form-group col-lg-12">*@
+                                @Html.TextBox("KeyWord", "", new { @class = "form-control", id = "KeyWord", name = "KeyWord", size = "30", @maxlength = "30", autocomplete = "off" ,placeholder = "請輸入學校名稱", style = "font-size:18px" })
+                                @*</div>*@
+                            </div>
+                            <div class="col-sm-2">
+                                <input type="submit" value="查詢" class="btn btn-default" style="font-size:16px" />
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            @*TabPage*@
+            <div class="panel with-nav-tabs panel-info">
+                <div class="CustomizePanel-Heading">
+                    <ul id="Query_Tab" class="nav nav-tabs" >
+                        <li id="Dep" class="active">
+                            <a data-toggle="pill" href="#Dep_List" class="indexTabPageTextSize">以領域查詢</a>
+                        </li>
+
+                        <li id="School">
+                            <a data-toggle="pill" href="#School_List" >以學校設立別查詢</a>
+                        </li>
+
+                        <li id="Area">
+                            <a data-toggle="pill" href="#Area_List" >以地區查詢</a>
+                        </li>
+
+                        <li id="Degree">
+                            <a data-toggle="pill" href="#Degree_List" >以學位查詢</a>
+                        </li>
+                        <li id="RegistrationRate">
+                            <a data-toggle="pill" href="#RegistrationRate_List"> 106學年度全校新生註冊率</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="panel-body">
+                    <div class="tab-content">
+
+                        <div id="Dep_List" class="tab-pane fade in active">
+                            <div class="table-responsive">
+                                <section id="pBQ">
+                                    <h2 class="indexTabPageTextSize">領域</h2>
+                                    @*第一區領域*@
+                                    <div class="box cleanBoth">
+                                        @{
+                                            int i = 1;
+                                            int j = 3;
+                                            int k = 6;
+                                            int l = 9;
+                                            int classcnt = 1;
+                                        }
+
+                                        @foreach (var item in (Model.SYS_DEP_Area.AsEnumerable().OrderBy(d => d.AREA_ID).Distinct().Skip(0).Take(3)))
+                                        {
+
+                                            //i處理div class格式
+                                            <div class="@string.Format("cataP0{0}", i)">
+
+                                                @*領域名稱*@
+                                                <h3>
+                                                    <span></span>@item.AREA_NAME.ToString()
+                                                </h3>
+
+                                                @*領域ID*@
+                                                <div class="itemBox" onclick="SetRoot(@item.AREA_ID)">
+
+                                                    @*學門*@
+                                                    @foreach (var displine in (Model.SYS_DEP_Dis))
+                                                    {
+                                                        if (item.AREA_ID == displine.DIS_ID.Substring(0, 2))
+                                                        {
+                                                            @*@Html.ActionLink(displine.DIS_NAME.Replace("學門", ""), "#", null, new
+                                    {
+                                        title = displine.DIS_NAME.Replace("學門", ""),
+                                        onclick = string.Format("SetRoot({0});return false;", displine.DIS_ID)
+                                    })*@
+                                                            @Html.ActionLink(displine.DIS_NAME, "Discpline_List", "Query"
+                                                       , new { sDep_ID = displine.DIS_ID }
+                                                       , new
+                                                       {
+                                                           title = displine.DIS_NAME,
+                                                           data_toggle = "popover",
+                                                           data_trigger = "hover",
+                                                           data_content = displine.COMMENT,
+                                                       })
+                                                        }
+                                                    }
+
+                                                </div>
+
+                                            </div>
+
+                                            i++;
+                                        }
+                                    </div>
+
+                                    @*第二區領域*@
+                                    <div class="box cleanBoth">
+                                        @foreach (var item in (Model.SYS_DEP_Area.AsEnumerable().OrderBy(d => d.AREA_ID).Distinct().Skip(3).Take(3)))
+                                        {
+
+                                            //i處理div class格式
+                                            <div class="@string.Format("cataP0{0}", i)">
+
+                                                @*領域名稱*@
+                                                <h3>
+                                                    <span></span>@item.AREA_NAME.ToString()
+                                                </h3>
+
+                                                @*領域ID*@
+                                                <div class="itemBox" onclick="SetRoot(@item.AREA_ID)">
+
+                                                    @*學門*@
+                                                    @foreach (var displine in (Model.SYS_DEP_Dis))
+                                                    {
+                                                        if (item.AREA_ID == displine.DIS_ID.Substring(0, 2))
+                                                        {
+                                                            @Html.ActionLink(displine.DIS_NAME, "Discpline_List", "Query"
+                                                       , new { sDep_ID = displine.DIS_ID }
+                                                       , new
+                                                       {
+                                                           title = displine.DIS_NAME,
+                                                           data_toggle = "popover",
+                                                           data_trigger = "hover",
+                                                           data_content = displine.COMMENT,
+                                                       })
+                                                        }
+                                                    }
+
+                                                </div>
+
+                                            </div>
+
+                                            i++;
+                                        }
+                                    </div>
+
+                                    @*第三區領域*@
+                                    <div class="box cleanBoth">
+                                        @foreach (var item in (Model.SYS_DEP_Area.AsEnumerable().OrderBy(d => d.AREA_ID).Distinct().Skip(6).Take(3)))
+                                        {
+
+                                            //i處理div class格式
+                                            <div class="@string.Format("cataP0{0}", i)">
+
+                                                @*領域名稱*@
+                                                <h3>
+                                                    <span></span>@item.AREA_NAME.ToString()
+                                                </h3>
+
+                                                @*領域ID*@
+                                                <div class="itemBox" onclick="SetRoot(@item.AREA_ID)">
+
+                                                    @*學門*@
+                                                    @foreach (var displine in (Model.SYS_DEP_Dis))
+                                                    {
+                                                        if (item.AREA_ID == displine.DIS_ID.Substring(0, 2))
+                                                        {
+                                                            @Html.ActionLink(displine.DIS_NAME, "Discpline_List", "Query"
+                                                       , new { sDep_ID = displine.DIS_ID }
+                                                       , new
+                                                       {
+                                                           title = displine.DIS_NAME,
+                                                           data_toggle = "popover",
+                                                           data_trigger = "hover",
+                                                           data_content = displine.COMMENT,
+                                                       })
+                                                        }
+                                                    }
+
+                                                </div>
+
+                                            </div>
+
+                                            i++;
+                                        }
+                                    </div>
+
+
+                                    @*第四區領域*@
+                                    <div class="box cleanBoth">
+                                        @foreach (var item in (Model.SYS_DEP_Area.AsEnumerable().OrderBy(d => d.AREA_ID).Distinct().Skip(9).Take(3)))
+                                        {
+
+                                            //i處理div class格式
+                                            <div class="@string.Format("cataP0{0}", i)">
+
+                                                @*領域名稱*@
+                                                <h3>
+                                                    <span></span>@item.AREA_NAME.ToString()
+                                                </h3>
+
+                                                @*領域ID*@
+                                                <div class="itemBox" onclick="SetRoot(@item.AREA_ID)">
+                                                    @*<a href="#" title="全校招生特色說明" class="col-md-4" data-toggle="popover" data-trigger="hover" data-content="@Html.DisplayFor(modelItem => item.D_6_COUNT)">特色說明</a>*@
+                                                    @*學門*@
+                                                    @foreach (var displine in (Model.SYS_DEP_Dis))
+                                                    {
+                                                        if (item.AREA_ID == displine.DIS_ID.Substring(0, 2))
+                                                        {
+                                                            @Html.ActionLink(displine.DIS_NAME, "Discpline_List", "Query"
+                                                       , new { sDep_ID = displine.DIS_ID }
+                                                       , new
+                                                       {
+                                                           title = displine.DIS_NAME,
+                                                           data_toggle = "popover",
+                                                           data_trigger = "hover",
+                                                           data_content = displine.COMMENT,
+                                                       })
+                                                        }
+                                                    }
+
+                                                </div>
+
+                                            </div>
+
+                                            i++;
+                                        }
+                                    </div>
+                                </section>
+                            </div>
+                            @*@Html.Partial("_StatIscedArea",Model)*@
+                        </div>
+                        <div id="School_List" class="tab-pane fade">
+                            <table id="schooltree" class="table">
+                                <tr class="treegrid-1">
+                                    <td>公立</td>
+                                </tr>
+                                <tr id="PublicRegTreeNode" class="treegrid-1-1 treegrid-parent-1">
+                                    <td>一般大學</td>
+                                </tr>
+                                <tr class="treegrid-0 treegrid-parent-1-1">
+                                    <td>
+                                        <div class="cataArea qBox">
+                                            <div class="top"></div>
+                                            <div class="cnt">
+                                                <section id="pBQbox">
+                                                    <ul>
+                                                        @foreach (var PublicReg in Model.UNIVERSITY_LIST)
+                                                        {
+                                                            if (PublicReg.UNIVERSITY_KIND == "Public" && PublicReg.UNIVERSITY_TYPE == "Reg")
+                                                            {
+                                                                if (PublicReg.UNIVERSITY_NAME == "國立清華大學")
+                                                                {
+                                                                    <li>
+                                                                        @Html.ActionLink("國立清華大學(合併竹教大)", "StatCardList", "OpenData", new {
+                                                                       CardType = "University",
+                                                                       UNIVERSITY_KEY = PublicReg.UNIVERSITY_KEY,
+                                                                       UNIVERSITY_KIND = PublicReg.UNIVERSITY_KIND,
+                                                                       UNIVERSITY_TYPE = PublicReg.UNIVERSITY_TYPE,
+                                                                       UNIVERSITY_ID = PublicReg.UNIVERSITY_ID, UNIVERSITY_NAME = "國立清華大學(合併竹教大)"
+                                                                   }, new { title = "國立清華大學(合併竹教大)" })
+                                                                    </li>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <li>
+                                                                        @Html.ActionLink(PublicReg.UNIVERSITY_NAME, "StatCardList", "OpenData", new {
+                                                                       CardType = "University",
+                                                                       UNIVERSITY_KEY = PublicReg.UNIVERSITY_KEY,
+                                                                       UNIVERSITY_KIND = PublicReg.UNIVERSITY_KIND,
+                                                                       UNIVERSITY_TYPE = PublicReg.UNIVERSITY_TYPE,
+                                                                       UNIVERSITY_ID = PublicReg.UNIVERSITY_ID,
+                                                                       UNIVERSITY_NAME = PublicReg.UNIVERSITY_NAME
+                                                                   }, new { title = PublicReg.UNIVERSITY_NAME })
+                                                                    </li>
+                                                                }
+                                                            }
+                                                        }
+                                                    </ul>
+                                                </section>
+                                            </div>
+                                            <div class="bot"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr id="PublicTechTreeNode" class="treegrid-1-2 treegrid-parent-1">
+                                    <td>技專校院</td>
+                                </tr>
+                                <tr class="treegrid-0 treegrid-parent-1-2">
+                                    <td>
+                                        <div class="cataArea qBox">
+                                            <div class="top"></div>
+                                            <div class="cnt">
+                                                <section id="pBQbox">
+                                                    <ul>
+                                                        @foreach (var PublicTech in Model.UNIVERSITY_LIST)
+                                                        {
+                                                            if (PublicTech.UNIVERSITY_KIND == "Public" && PublicTech.UNIVERSITY_TYPE == "Tech")
+                                                            {
+
+
+                                                                <li>
+                                                                    @Html.ActionLink(PublicTech.UNIVERSITY_NAME, "StatCardList", "OpenData", new {
+                                                                   CardType = "University",
+                                                                   UNIVERSITY_KEY = PublicTech.UNIVERSITY_KEY,
+                                                                   UNIVERSITY_KIND = PublicTech.UNIVERSITY_KIND,
+                                                                   UNIVERSITY_TYPE = PublicTech.UNIVERSITY_TYPE,
+                                                                   UNIVERSITY_ID = PublicTech.UNIVERSITY_ID,
+                                                                   UNIVERSITY_NAME = PublicTech.UNIVERSITY_NAME
+                                                               }, new { title = PublicTech.UNIVERSITY_NAME })
+                                                                </li>
+
+                                                            }
+                                                        }
+                                                    </ul>
+
+                                                </section>
+                                            </div>
+                                            <div class="bot"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="treegrid-2">
+                                    <td>私立</td>
+                                </tr>
+                                <tr id="PrivateRegTreeNode" class="treegrid-2-1 treegrid-parent-2">
+                                    <td>一般大學</td>
+                                </tr>
+                                <tr class="treegrid-0 treegrid-parent-2-1">
+                                    <td>
+                                        <div class="cataArea qBox">
+                                            <div class="top"></div>
+                                            <div class="cnt">
+                                                <section id="pBQbox">
+                                                    <ul>
+                                                        @foreach (var PrivateReg in Model.UNIVERSITY_LIST)
+                                                        {
+                                                            if (PrivateReg.UNIVERSITY_KIND == "Private" && PrivateReg.UNIVERSITY_TYPE == "Reg")
+                                                            {
+                                                                <li>
+                                                                    @Html.ActionLink(PrivateReg.UNIVERSITY_NAME, "StatCardList", "OpenData"
+                                                                   , new {
+                                                                       CardType = "University",
+                                                                       UNIVERSITY_KEY = PrivateReg.UNIVERSITY_KEY,
+                                                                       UNIVERSITY_KIND = PrivateReg.UNIVERSITY_KIND,
+                                                                       UNIVERSITY_TYPE = PrivateReg.UNIVERSITY_TYPE,
+                                                                       UNIVERSITY_ID = PrivateReg.UNIVERSITY_ID,
+                                                                       UNIVERSITY_NAME = PrivateReg.UNIVERSITY_NAME
+                                                                   }, new { title = PrivateReg.UNIVERSITY_NAME })
+                                                                </li>
+                                                            }
+                                                        }
+                                                    </ul>
+                                                </section>
+                                            </div>
+                                            <div class="bot"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr id="PrivateTechTreeNode" class="treegrid-2-2 treegrid-parent-2">
+                                    <td>技專校院</td>
+                                </tr>
+                                <tr class="treegrid-0 treegrid-parent-2-2">
+                                    <td>
+                                        <section class="pBQbox">
+                                            <div class="cataArea qBox">
+                                                <div class="top"></div>
+                                                <div class="cnt">
+                                                    <section id="pBQbox">
+                                                        <ul>
+                                                            @foreach (var PrivateTech in Model.UNIVERSITY_LIST)
+                                                            {
+                                                                if (PrivateTech.UNIVERSITY_KIND == "Private" && PrivateTech.UNIVERSITY_TYPE == "Tech")
+                                                                {
+                                                                    <li>
+                                                                        @Html.ActionLink(PrivateTech.UNIVERSITY_NAME, "StatCardList", "OpenData", new {
+                                                                       CardType = "University",
+                                                                       UNIVERSITY_KEY = PrivateTech.UNIVERSITY_KEY,
+                                                                       UNIVERSITY_KIND = PrivateTech.UNIVERSITY_KIND,
+                                                                       UNIVERSITY_TYPE = PrivateTech.UNIVERSITY_TYPE,
+                                                                       UNIVERSITY_ID = PrivateTech.UNIVERSITY_ID,
+                                                                       UNIVERSITY_NAME = PrivateTech.UNIVERSITY_NAME
+                                                                   }, new { title = PrivateTech.UNIVERSITY_NAME })
+                                                                    </li>
+                                                                }
+                                                            }
+                                                        </ul>
+                                                    </section>
+                                                </div>
+                                                <div class="bot"></div>
+                                            </div>
+                                        </section>
+
+                                    </td>
+                                </tr>
+
+                            </table>
+                        </div>
+
+                        <div id="Area_List" class="tab-pane fade">
+
+                            <div class="row">
+
+                                <div class="col-md-3 mb-3">
+
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center"><strong>北</strong></th>                                                
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var city in Model.City_LIST)
+                                            {
+                                                if (city.CITY_ID.Contains("N"))
+                                                {
+                                                    <tr>
+                                                        <td>
+                                                            @Html.ActionLink(city.CITY_NAME, "Area_School", "OpenData", new { City_id = city.CITY_ID, City_name = city.CITY_NAME }, new { title = city.CITY_NAME })
+                                                        </td>
+                                                    </tr>                                                        
+                                                 }
+                                            }
+                                        </tbody>
+                                    </table>
+
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center"><strong>中</strong></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var city in Model.City_LIST)
+                                            {
+                                                if (city.CITY_ID.Contains("M"))
+                                                {
+                                                    <tr>
+                                                        <td>
+                                                            @Html.ActionLink(city.CITY_NAME, "Area_School", "OpenData", new { City_id = city.CITY_ID, City_name = city.CITY_NAME }, new { title = city.CITY_NAME })
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            }
+                                        </tbody>
+                                    </table>
+
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center"><strong>南</strong></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var city in Model.City_LIST)
+                                            {
+                                                if (city.CITY_ID.Contains("S"))
+                                                {
+                                                    <tr>
+                                                        <td>
+                                                            @Html.ActionLink(city.CITY_NAME, "Area_School", "OpenData", new { City_id = city.CITY_ID, City_name = city.CITY_NAME }, new { title = city.CITY_NAME })
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            }
+                                        </tbody>
+                                    </table>
+                                    
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center"><strong>東、離島</strong></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var city in Model.City_LIST)
+                                            {
+                                                if (city.CITY_ID.Contains("E") || city.CITY_ID.Contains("O"))
+                                                {
+                                                    <tr>
+                                                        <td>
+                                                            @Html.ActionLink(city.CITY_NAME, "Area_School", "OpenData", new { City_id = city.CITY_ID, City_name = city.CITY_NAME }, new { title = city.CITY_NAME })
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            }
+                                        </tbody>
+                                    </table>
+                                    
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div id="Degree_List" class="tab-pane fade">
+
+                            <div class="row">
+
+                                <div class="col-md-3 mb-3">
+
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center"><strong>副學士</strong></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var b1 in Model.EDU_SYSTEM_NAME)
+                                            {
+                                                if (b1.LEVEL == "B1" & !b1.HEIP_EDU_SYSTEM.Contains("A"))
+                                                {
+                                                    <tr>
+                                                        <td>
+                                                            @Html.ActionLink(b1.HEIP_EDU_SYSTEM_NAME, "EDU_SYSTEM", "OpenData", new { HEIP_SYSTEM_ID = b1.HEIP_EDU_SYSTEM, HEIP_SYSTEM_NAME = b1.HEIP_EDU_SYSTEM_NAME }, new { title = b1.HEIP_EDU_SYSTEM_NAME })
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            }
+                                        </tbody>
+                                    </table>
+                                                                        
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center"><strong>學士</strong></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var b1 in Model.EDU_SYSTEM_NAME)
+                                            {
+                                                if (b1.LEVEL == "B" & !b1.HEIP_EDU_SYSTEM.Contains("A"))
+                                                {
+                                                    <tr>
+                                                        <td>
+                                                            @Html.ActionLink(b1.HEIP_EDU_SYSTEM_NAME, "EDU_SYSTEM", "OpenData", new { HEIP_SYSTEM_ID = b1.HEIP_EDU_SYSTEM, HEIP_SYSTEM_NAME = b1.HEIP_EDU_SYSTEM_NAME }, new { title = b1.HEIP_EDU_SYSTEM_NAME })
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            }
+                                        </tbody>
+                                    </table>
+                                    
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+                                    
+                                    <table class="table table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <th class="text-center"><strong>碩士</strong></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var b1 in Model.EDU_SYSTEM_NAME)
+                                                {
+                                                    if (b1.LEVEL == "M")
+                                                    {
+                                                        <tr>
+                                                            <td>
+                                                                @Html.ActionLink(b1.HEIP_EDU_SYSTEM_NAME, "EDU_SYSTEM", "OpenData", new { HEIP_SYSTEM_ID = b1.HEIP_EDU_SYSTEM, HEIP_SYSTEM_NAME = b1.HEIP_EDU_SYSTEM_NAME }, new { title = b1.HEIP_EDU_SYSTEM_NAME })
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center"><strong>博士</strong></thclass="text-center">
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var b1 in Model.EDU_SYSTEM_NAME)
+                                            {
+                                                if (b1.LEVEL == "D")
+                                                {
+                                                    <tr>
+                                                        <td>
+                                                            @Html.ActionLink(b1.HEIP_EDU_SYSTEM_NAME, "EDU_SYSTEM", "OpenData", new { HEIP_SYSTEM_ID = b1.HEIP_EDU_SYSTEM, HEIP_SYSTEM_NAME = b1.HEIP_EDU_SYSTEM_NAME }, new { title = b1.HEIP_EDU_SYSTEM_NAME })
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            }
+                                        </tbody>
+                                    </table>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                        <div id="RegistrationRate_List" class="tab-pane fade">
+                            <div class="row">
+                                <h3 style="margin-left:10px">*以統計處學校代碼排序</h3>
+                            </div>
+
+                            <div class="row">
+
+                                <div class="col-md-3 mb-3">                                                                       
+                                        
+                                    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+                                        <thead>                                           
+                                            <tr>
+                                                <th class="text-center" colspan="2">
+                                                    <strong>
+                                                        106學年度
+                                                        </br>
+                                                        公立大學
+                                                    </strong>
+                                                </th>
+
+                                            </tr>
+                                            <tr>
+                                                <th class="text-center" id="public_UNIVERSITY_NAME" style="vertical-align:middle">
+                                                    學校名稱
+                                                </th>
+                                                <th id="public_rate" style="vertical-align:middle;white-space:nowrap">
+                                                    新生註冊率                                                   
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                            <tbody>
+                                                @foreach (var item in Model.UNIVERSITY_REGISTRATION_RATE.ToList())
+                                                {
+                                                    if (item.BUILD_TYPE_ID == "Public" & item.UNIVERSITY_TYPE_ID == "Reg")
+                                                    {
+                                                        <tr role="row">
+                                                            <td headers="public_UNIVERSITY_NAME" class="text-left">
+                                                                @item.UNIVERSITY_NAME
+                                                            </td>
+                                                            <td headers="public_rate" class="text-right">
+                                                                @if (item.D_8_COUNT.ToString() == "100.00"){ <p>100</p> } else {@item.D_8_COUNT;}
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+    
+                                    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+                                        <thead>                                            
+                                            <tr>
+                                                <th class="text-center" colspan="2">
+                                                    <strong>
+                                                        106學年度
+                                                        </br>
+                                                        公立技專
+                                                    </strong>
+                                                </th>
+                                            </tr>
+                                            <tr>
+                                                <th id="public_jc_UNIVERSITY_NAME" class="text-center" style="vertical-align:middle">
+                                                    學校名稱
+                                                </th>
+                                                <th id="public_jc_rate" style="vertical-align:middle;white-space:nowrap">
+                                                    新生註冊率
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                            <tbody>
+                                                @foreach (var item in Model.UNIVERSITY_REGISTRATION_RATE.ToList())
+                                                {
+                                                    if (item.BUILD_TYPE_ID == "Public" & item.UNIVERSITY_TYPE_ID == "Tech")
+                                                    {
+                                                        <tr role="row">
+                                                            <td headers="public_jc_UNIVERSITY_NAME" class="text-left">
+                                                                @item.UNIVERSITY_NAME
+                                                            </td>
+                                                            <td headers="public_jc_rate" class="text-right">
+                                                                @if (item.D_8_COUNT.ToString() == "100.00"){ <p>100</p> } else {@item.D_8_COUNT;}
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+                                    
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+                                    
+                                    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+                                        <thead>                                           
+                                            <tr>
+                                                <th class="text-center" colspan="2">
+                                                    <strong>
+                                                        106學年度
+                                                        </br>
+                                                        私立大學
+                                                    </strong>
+                                                </th>
+                                            </tr>
+                                            <tr>
+                                                <th id="private_UNIVERSITY_NAME" class="text-center" style="vertical-align:middle">
+                                                    學校名稱
+                                                </th>
+                                                <th id="private_rate" style="vertical-align:middle;white-space:nowrap">
+                                                    新生註冊率
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                            <tbody>
+                                                @foreach (var item in Model.UNIVERSITY_REGISTRATION_RATE.ToList())
+                                                {
+                                                    if (item.BUILD_TYPE_ID == "Private" & item.UNIVERSITY_TYPE_ID == "Reg")
+                                                    {
+                                                        <tr role="row">
+                                                            <td headers="private_UNIVERSITY_NAME" class="text-left">
+                                                                @item.UNIVERSITY_NAME
+                                                            </td>
+                                                            <td headers="private_rate" class="text-right">
+                                                                @if (item.D_8_COUNT.ToString() == "100.00"){ <p>100</p> } else {@item.D_8_COUNT;}
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+                                    
+                                    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+                                        <thead>
+                                          
+                                            <tr>
+                                                <th class="text-center" colspan="2">
+                                                    <strong>
+                                                        106學年度
+                                                        </br>
+                                                        私立技專
+                                                    </strong>
+                                                </th>
+                                            </tr>
+                                            <tr>
+                                                <th id="private_jc_UNIVERSITY_NAME" class="text-center" style="vertical-align:middle">
+                                                    學校名稱
+                                                </th>
+                                                <th id="private_jc_rate" style="vertical-align:middle;white-space:nowrap">
+                                                    新生註冊率
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                            <tbody>
+                                                @foreach (var item in Model.UNIVERSITY_REGISTRATION_RATE.ToList())
+                                                {
+                                                    if (item.BUILD_TYPE_ID == "Private" & item.UNIVERSITY_TYPE_ID == "Tech")
+                                                    {
+                                                        <tr role="row">
+                                                            <td headers="private_jc_UNIVERSITY_NAME" class="text-left">
+                                                                @item.UNIVERSITY_NAME
+                                                            </td>
+                                                            <td headers="private_jc_rate" class="text-right">
+                                                                @if (item.D_8_COUNT.ToString() == "100.00"){ <p>100</p> }else{@item.D_8_COUNT;}
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+                                    
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>                    
+            </div>
+        </div>
+    </div>
+
+
+@*測試用
+<div class="col-md-6">
+    <div class="panel with-nav-tabs panel-info">
+        <div class="CustomizePanel-Heading">
+            <ul class="nav nav-tabs">
+                <li class="active"><a href="#tab1info" data-toggle="tab">Info 1</a></li>
+                <li><a href="#tab2info" data-toggle="tab">Info 2</a></li>
+                <li><a href="#tab3info" data-toggle="tab">Info 3</a></li>                
+            </ul>
+        </div>
+        <div class="panel-body">
+            <div class="tab-content">
+                <div class="tab-pane fade in active" id="tab1info">Info 1</div>
+                <div class="tab-pane fade" id="tab2info">Info 2</div>
+                <div class="tab-pane fade" id="tab3info">Info 3</div>
+                <div class="tab-pane fade" id="tab4info">Info 4</div>
+                <div class="tab-pane fade" id="tab5info">Info 5</div>
+            </div>
+        </div>
+    </div>
+</div>*@
+
+}
+@section css{
+    <link href="../Content/TreeGridIMG/jquery.treegrid.css" rel="stylesheet">    
+}
+@section scripts
+{
+    <script type="text/javascript" src="../Scripts/TreeGridJS/jquery.treegrid.js"></script>
+    <script type="text/javascript" src="../Scripts/TreeGridJS/jquery.treegrid.bootstrap3.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#schooltree').treegrid();
+            //收折Tree上的節點
+            $('#PublicRegTreeNode').treegrid('collapse');
+            $('#PublicTechTreeNode').treegrid('collapse');
+            $('#PrivateRegTreeNode').treegrid('collapse');
+            $('#PrivateTechTreeNode').treegrid('collapse');
+            
+            $('[data-toggle="popover"]').popover({ container: 'body' });
+
+            
+            TabPageSelect();
+        });
+        //決定要show那個tabPage，EX:從EDU_SYSTEM.cshtml返回首頁時，tabPage要show以地區查詢
+        function TabPageSelect()
+        {   
+            var item = '@ViewBag.TabPageIndex';
+            if (item != '') {
+                $('#Query_Tab li').each(function () {
+                    $(this).removeClass();
+                });
+
+                item = '#' + item + ' a';
+                $(item).tab('show');
+            }
+        }
+    </script>
+}

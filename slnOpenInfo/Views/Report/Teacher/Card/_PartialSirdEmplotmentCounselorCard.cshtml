@@ -1,0 +1,47 @@
+﻿@using OpenData.Models.PageParameter
+@using OpenData.Models.CardModel.Teacher
+@model SirdEmplotmentCounselorCardModel
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
+            @if (Model == null)
+            {
+                <strong>輔導人員數</strong>
+                <br />
+                <span style="font-size:24px"> 無相關數據</span>
+            }
+            else
+            {
+                <strong>輔導人員數</strong>
+                <br />
+                <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Total)人</span>
+                <br />
+                <strong>就業輔導人員數</strong>
+                <br />
+                <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.JobTotal)人</span>
+            }
+        
+        </h2>
+        <p align="justify">
+            <strong>輔導人員數：</strong>
+            <br />
+            @*@Model.Definition*@
+            係指學校聘任「具專業證照」之【專任；兼任】輔導人員(以「員額」統計)，其工作內容主要以輔助、引導、扶助、幫助學生為主。            
+        </p>
+        <p align="justify">
+            <strong>就業輔導人員數：</strong>
+            <br />
+            係指學校聘任「具專業證照」擔任就業輔導室(組)或生涯發展室(組)…等單位之就業輔導人員(以「員額」統計)。
+        </p>
+    </div>
+    @if (Model != null)
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>
+
+
+
+

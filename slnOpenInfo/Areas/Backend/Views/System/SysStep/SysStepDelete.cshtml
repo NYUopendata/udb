@@ -1,0 +1,75 @@
+﻿@using IP_Web.ReportBase.FormModel
+@using IP_Web.Service.System.ViewModel
+@model  FormModel<SysStepViewModel>
+@{
+    Layout = "~/Areas/Backend/Views/Shared/AdminLayout.cshtml";
+}
+@section MainContent
+{
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">刪除</h3>
+        </div>
+        <div class="panel-body">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                <div class="form-horizontal">
+                    @Html.HiddenFor(model => model.Entity.STEP_KEY)
+                    @Html.HiddenFor(model => model.Entity.STEP_SERIAL_KEY)
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Entity.STEP_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.Entity.STEP_ID, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Entity.STEP_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.Entity.STEP_NAME, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Entity.STEP_TYPE, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.Entity.STEP_TYPE, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Entity.CONTROLLER, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.Entity.CONTROLLER, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Entity.ACTION, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.Entity.ACTION, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                        </div>
+                    </div>
+                    @*<div class="form-group">
+                            <button class="btn" type="button" data-dismiss="modal">Cancel</button>
+                            <button class="btn btn-danger">Delete</button>
+                        </div>*@
+                    <div class="form-group">
+                        <div class="col-md-offset-2 col-md-10">
+                            <button class="btn btn-danger">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="panel-footer">
+            <div>
+                @Html.ActionLink("回上頁", "Index")
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+

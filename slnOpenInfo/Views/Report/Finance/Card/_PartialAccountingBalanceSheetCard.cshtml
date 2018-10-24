@@ -1,0 +1,39 @@
+﻿@using OpenData.Models.PageParameter
+@using OpenData.Models.CardModel.Finance
+@model AccountingBalanceSheetCardModel
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
+            @if (Model == null)
+            {
+                <strong>負債占總資產比率</strong>
+                <br />
+                <span style="font-size:24px"> 無相關數據</span>
+            }
+            else
+            {
+                <strong>負債占總資產比率</strong>
+                <br />
+                <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.DebtsRatio.ToString()) %</span>
+                @*@String.Format("{0:#,##0.#####}", double.Parse(Model.DebtsRatio.ToString())) <span>%</span>*@
+            }
+        
+        </h2>
+        <p align="justify">
+            <strong>計算方式：</strong>
+            <br />
+            係指學校【（負債總額－應付代管資產）／（資產總額－代管資產淨額）】之比率，其比率愈高，學校的財務結構愈不安全，因此其比率愈小愈好。
+        </p>
+        
+    </div>
+    @if (Model != null)
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>
+
+
+
+

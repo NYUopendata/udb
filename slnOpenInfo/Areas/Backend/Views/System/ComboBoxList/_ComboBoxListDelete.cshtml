@@ -1,0 +1,35 @@
+﻿@using IP_Web.ReportBase.FormModel
+@using IP_Web.Service.System.ViewModel
+@model  FormModel<SysComboBoxListViewModel>
+<div>
+    <div class="form-horizontal">
+        @Html.HiddenFor(model => model.Entity.COMBOBOX_KEY)
+        @Html.HiddenFor(model => model.Entity.COMBOBOX_SERIAL_KEY)
+        @Html.HiddenFor(model => model.Entity.DATA_TYPE)
+        <div class="form-group">
+            @Html.LabelFor(model => model.Entity.DATA_TYPE, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Entity.DATA_TYPE, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Entity.DATA_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Entity.DATA_ID, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Entity.DATA_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Entity.DATA_NAME, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Entity.SORTING_CODE, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.Entity.SORTING_CODE, new { @class = "form-control", @readonly = "readonly" })
+                @*@Html.EditorFor(model => model.Entity.SORTING_CODE, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })*@
+            </div>
+        </div>
+    </div>
+</div>

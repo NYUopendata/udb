@@ -1,0 +1,361 @@
+﻿@*OpenData.Models.後面接TableSchema的Table Name*@
+@model IEnumerable<OpenData.Models.Tbl_Finance_04_2_2>
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_NoData = "NoData";
+    string sWCAG_Year = "Year";
+    string sWCAG_Sch = "School";
+    string sWCAG_Dname = "Department_Name";
+    string sWCAG_Sysname = "System_Name";
+    string sWCAG_StuCount = "Student_Count";
+    string sWCAG_Unkind = "University_Kind";
+    string sWCAG_Untype = "University_Type";
+    string sWCAG_Unname = "University_Name";
+    string sWCAG_Totalcount = "Total_Count";
+    string sWCAG_Male = "Male";
+    string sWCAG_Female = "Female";
+    string sWCAG_Semester = "Semester";
+    string sWCAG_Area = "Area";
+    string sWCAG_SchCount = "SchCount";
+
+    //Finance_04_2_1
+    string sWCAG_RangeYear = "RangeYear";
+
+    string sWCAG_Funding = "Funding_Situation";
+    string sWCAG_No_Abnormal = "No_Abnormal";
+
+    string sWCAG_Track = "Track";
+    string sWCAG_Improve_Item = "Improve_Item";
+    string sWCAG_Correct_Item = "Correct_Item";
+    string sWCAG_Receive_Item = "Receive_Item";
+    string sWCAG_Other_Item = "Other_Item";
+
+    string sWCAG_Remark = "Remark";
+    string sWCAG_Description = "Improve_Results_Description";
+}
+@using OpenData.Helpers
+
+@{
+    //不要放在if裡,因為if有生命週期
+    string sYear = "";
+    string sTrace_Improve_Item = "", sTrace_Status_1 = "", sTrace_Status_2 = "", sTrace_Status_3 = "";
+    string sTrace_Status_4 = "", sTrace_Status_5 = "", sTrace_Status_6 = "";
+
+    int iStart = 0, iEnd = 0;
+
+    if (Model.Count() > 0)
+    {
+        foreach (var item in Model)
+        {
+            //取得使用者選取的年度
+            sYear = item.Year.ToString();
+            break;
+        }
+    }
+}
+
+    <section id="pListForm">
+        <div class="formTitle" style="overflow:auto">
+            <table id="dbContent2">
+            <thead>
+                <tr>
+                    <th id="@sWCAG_Year" rowspan="3" style="vertical-align:middle;text-align:center">查核<br>年度</th>
+                    <th id="@sWCAG_Sch" colspan="3" style="vertical-align:middle;text-align:center">學校</th>
+                    <th id="@sWCAG_RangeYear" rowspan="3" style="vertical-align:middle;text-align:center">受查範圍<br>(學年度)</th>
+                    <th id="@sWCAG_Funding" colspan="5" style="vertical-align:middle;text-align:center">會計師查核學校財務報表及經費收支狀況結果及追蹤辦理情形</th>
+                    <th id="@sWCAG_Remark" rowspan="3" style="vertical-align:middle;text-align:center">備註</th>
+                </tr>
+
+                <tr>
+                    <th headers="@sWCAG_Sch" id="@sWCAG_Unkind" rowspan="2" style="vertical-align:middle;text-align:center">設立別</th>
+                    <th headers="@sWCAG_Sch" id="@sWCAG_Untype" rowspan="2" style="vertical-align:middle;text-align:center">學校<br>類別</th>
+                    <th headers="@sWCAG_Sch" id="@sWCAG_Unname" rowspan="2" style="vertical-align:middle;text-align:center">學校名稱</th>
+                    <th headers="@sWCAG_Funding" id="@sWCAG_No_Abnormal" rowspan="2" style="vertical-align:middle;text-align:center">未發現重<br>大異常情形</th>
+
+                    @if (sYear == "103")
+                    {
+                        <th headers="@sWCAG_Funding @sWCAG_Track" id="@sWCAG_Improve_Item" style="vertical-align:middle;text-align:center">建議改進<br>事項(件)</th>
+                        <th headers="@sWCAG_Funding @sWCAG_Track" id="@sWCAG_Correct_Item" style="vertical-align:middle;text-align:center">更正事項<br>(件)</th>
+                        <th headers="@sWCAG_Funding @sWCAG_Track" id="@sWCAG_Receive_Item" style="vertical-align:middle;text-align:center">收回事項<br>(件)</th>
+                        <th headers="@sWCAG_Funding @sWCAG_Track" id="@sWCAG_Other_Item" style="vertical-align:middle;text-align:center">其他事項<br>(件)</th>
+
+                    }
+                    else
+                    {
+                        <th headers="@sWCAG_Funding" id="@sWCAG_Description" colspan="4" style="vertical-align:middle;text-align:left">須持續追蹤改善(交易循環；建議改進事項、更正事項、收回事項、其他事項；件)</th>
+                    }
+                    
+                </tr>
+
+                <tr>
+                    <th headers="@sWCAG_Funding" id="@sWCAG_Track" colspan="4" style="vertical-align:middle;text-align:center">本部持續追蹤改善結果說明:</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @if (Model.Count() > 0)
+                {                   
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            @*查核年度*@
+                            <td headers="@sWCAG_Year" rowspan="7" style="vertical-align:middle;text-align:center; width:4%" >
+                                @Html.DisplayFor(model => item.Year)
+                            </td>
+
+                            @*設立別*@
+                            <td headers="@sWCAG_Sch @sWCAG_Unkind" rowspan="7" style="vertical-align: middle; text-align: center; width:4%" >
+                                @Html.DisplayFor(model => item.University_Kind)
+                            </td>
+
+                            @*學校類別*@
+                            <td headers="@sWCAG_Sch @sWCAG_Untype" rowspan="7" style="vertical-align: middle; text-align: center; width:4%" >
+                                @Html.DisplayFor(model => item.University_Type)
+                            </td>
+
+                            @*學校名稱*@
+                            <td headers="@sWCAG_Sch @sWCAG_Unname" rowspan="7" style="vertical-align: middle; text-align: center; width:8%" >
+                                @Html.DisplayFor(model => item.University_Name)
+                            </td>
+
+                            @*受查範圍*@
+                            <td headers="@sWCAG_RangeYear" rowspan="7" style="vertical-align: middle; text-align: center; width:8%" >
+                                @Html.DisplayFor(model => item.Audit_Range_Year)
+                            </td>
+
+                            @*未發現重大異常情形*@
+                            <td headers="@sWCAG_Funding @sWCAG_No_Abnormal" rowspan="7" style="vertical-align: middle; text-align: center; width:9%">
+                                @Html.DisplayFor(model => item.No_Abnormal)
+                            </td>
+
+                            @if (sYear == "103")
+                            {
+                                //建議改進事項
+                                <td headers="@sWCAG_Funding @sWCAG_Track @sWCAG_Improve_Item" style="vertical-align: middle; text-align: right; width:10%; height:25px">
+                                    @Html.DisplayFor(model => item.Improve_Item)
+                                </td>
+
+                                //更正事項
+                                <td headers="@sWCAG_Funding @sWCAG_Track @sWCAG_Correct_Item" style="vertical-align: middle; text-align: right; width:10%; height:25px">
+                                    @Html.DisplayFor(model => item.Correct_Item)
+                                </td>
+
+                                //收回事項
+                                <td headers="@sWCAG_Funding @sWCAG_Track @sWCAG_Receive_Item" style="vertical-align: middle; text-align: right; width:10%; height:25px">
+                                    @Html.DisplayFor(model => item.Receive_Item)
+                                </td>
+
+                                //其他事項
+                                <td headers="@sWCAG_Funding @sWCAG_Track @sWCAG_Other_Item" style="vertical-align: middle; text-align: right; width:10%; height:25px">
+                                    @Html.DisplayFor(model => item.Other_Item)
+                                </td>
+
+                            }
+                            else
+                            {
+                                <td headers="@sWCAG_Funding @sWCAG_Track" colspan="4" style="vertical-align: middle; text-align: left; width:40%; height:25px">
+                                    @*@Html.DisplayFor(model => item.Trace_Improve_Item)*@
+
+                                    @{
+                                        sTrace_Improve_Item = item.Trace_Improve_Item;
+                                        iStart = 0;
+                                        iEnd = 0;
+
+                                        while (sTrace_Improve_Item.IndexOf("\n", iStart) != -1)
+                                        {
+                                            iEnd = sTrace_Improve_Item.IndexOf("\n", iStart);
+                                            @sTrace_Improve_Item.Substring(iStart, iEnd - iStart);
+
+                                            //換行
+                                            <br>
+
+                                            iStart = iEnd + 1;
+                                            //sTrace_Status = sTrace_Status.Substring(iStart, sTrace_Status.Length - (iStart));
+                                        }
+
+                                        @sTrace_Improve_Item.Substring(iStart, sTrace_Improve_Item.Length - iStart);
+
+                                    }
+                                </td>
+                            }                            
+
+                            @*備註*@
+                            <td headers="@sWCAG_Remark" rowspan="7" style="vertical-align:middle;text-align:left; width:23%">
+                                @Html.DisplayFor(model => item.Remark)
+                            </td>
+
+                        </tr>
+
+
+                        //第1次追蹤 ============================================
+                        <tr>
+                            <td headers="@sWCAG_Funding @sWCAG_Track" colspan="4" style="vertical-align:middle;text-align:left; height:25px">
+
+                                @{
+                                    sTrace_Status_1 = item.Trace_Status_1;
+                                    iStart = 0;
+                                    iEnd = 0;
+
+                                    while (sTrace_Status_1.IndexOf("\n", iStart) != -1)
+                                    {
+                                        iEnd = sTrace_Status_1.IndexOf("\n", iStart);
+                                        @sTrace_Status_1.Substring(iStart, iEnd - iStart);
+
+                                        //換行
+                                        <br>
+
+                                        iStart = iEnd + 1;
+                                        //sTrace_Status = sTrace_Status.Substring(iStart, sTrace_Status.Length - (iStart));
+                                    }
+
+                                    @sTrace_Status_1.Substring(iStart, sTrace_Status_1.Length - iStart);
+                                }
+                                    
+                            </td>
+                        </tr>
+
+                        //第2次追蹤 ============================================
+
+                        <tr>
+                            <td headers="@sWCAG_Funding @sWCAG_Track" colspan="4" style="vertical-align:middle;text-align:left; height:25px">
+
+                                @{
+                                    sTrace_Status_2 = item.Trace_Status_2;
+                                    iStart = 0;
+                                    iEnd = 0;
+
+                                    while (sTrace_Status_2.IndexOf("\n", iStart) != -1)
+                                    {
+                                        iEnd = sTrace_Status_2.IndexOf("\n", iStart);
+                                        @sTrace_Status_2.Substring(iStart, iEnd - iStart);
+                                        <br>
+                                        iStart = iEnd + 1;
+                                        //sTrace_Status = sTrace_Status.Substring(iStart, sTrace_Status.Length - (iStart));
+                                    }
+
+                                    @sTrace_Status_2.Substring(iStart, sTrace_Status_2.Length - iStart);
+                                }
+                                    
+                            </td>
+                        </tr>                        
+
+                        //第3次追蹤 ============================================
+
+                        <tr>
+                            <td headers="@sWCAG_Funding @sWCAG_Track" colspan="4" style="vertical-align:middle;text-align:left; height:25px">
+
+                                @{
+                                    sTrace_Status_3 = item.Trace_Status_3;
+                                    iStart = 0;
+                                    iEnd = 0;
+
+                                    while (sTrace_Status_3.IndexOf("\n", iStart) != -1)
+                                    {
+                                        iEnd = sTrace_Status_3.IndexOf("\n", iStart);
+                                        @sTrace_Status_3.Substring(iStart, iEnd - iStart);
+                                        <br>
+                                        iStart = iEnd + 1;
+                                        //sTrace_Status = sTrace_Status.Substring(iStart, sTrace_Status.Length - (iStart));
+                                    }
+
+                                    @sTrace_Status_3.Substring(iStart, sTrace_Status_3.Length - iStart);
+                                }
+
+                            </td>
+                        </tr>
+
+                        //第4次追蹤 ============================================
+                        <tr>
+                            <td headers="@sWCAG_Funding @sWCAG_Track" colspan="4" style="vertical-align:middle;text-align:left; height:25px">
+
+                                @{
+                                    sTrace_Status_4 = item.Trace_Status_4;
+                                    iStart = 0;
+                                    iEnd = 0;
+
+                                    while (sTrace_Status_4.IndexOf("\n", iStart) != -1)
+                                    {
+                                        iEnd = sTrace_Status_4.IndexOf("\n", iStart);
+                                        @sTrace_Status_4.Substring(iStart, iEnd - iStart);
+                                        <br>
+                                        iStart = iEnd + 1;
+                                        //sTrace_Status = sTrace_Status.Substring(iStart, sTrace_Status.Length - (iStart));
+                                    }
+
+                                    @sTrace_Status_4.Substring(iStart, sTrace_Status_4.Length - iStart);
+                                }
+
+                            </td>
+                        </tr>
+
+                        //第5次追蹤 ============================================
+                        <tr>
+                            <td headers="@sWCAG_Funding @sWCAG_Track" colspan="4" style="vertical-align:middle;text-align:left; height:25px">
+
+                                @{
+                                    sTrace_Status_5 = item.Trace_Status_5;
+                                    iStart = 0;
+                                    iEnd = 0;
+
+                                    while (sTrace_Status_5.IndexOf("\n", iStart) != -1)
+                                    {
+                                        iEnd = sTrace_Status_5.IndexOf("\n", iStart);
+                                        @sTrace_Status_5.Substring(iStart, iEnd - iStart);
+                                        <br>
+                                        iStart = iEnd + 1;
+                                        //sTrace_Status = sTrace_Status.Substring(iStart, sTrace_Status.Length - (iStart));
+                                    }
+
+                                    @sTrace_Status_5.Substring(iStart, sTrace_Status_5.Length - iStart);
+                                }
+
+                            </td>
+                        </tr>
+
+                        //第6次追蹤 ============================================
+                        <tr>
+                            <td headers="@sWCAG_Funding @sWCAG_Track" colspan="4" style="vertical-align:middle;text-align:left; height:25px">
+
+                                @{
+                                    sTrace_Status_6 = item.Trace_Status_6;
+                                    iStart = 0;
+                                    iEnd = 0;
+
+                                    while (sTrace_Status_6.IndexOf("\n", iStart) != -1)
+                                    {
+                                        iEnd = sTrace_Status_6.IndexOf("\n", iStart);
+                                        @sTrace_Status_6.Substring(iStart, iEnd - iStart);
+                                        <br>
+                                        iStart = iEnd + 1;
+                                        //sTrace_Status = sTrace_Status.Substring(iStart, sTrace_Status.Length - (iStart));
+                                    }
+
+                                    @sTrace_Status_6.Substring(iStart, sTrace_Status_6.Length - iStart);
+                                }
+
+                            </td>
+                        </tr>                                    
+                         
+                    }//foreach (var item in Model)
+                }
+                else
+                {
+                    <tr><td colspan="11" headers="@sWCAG_NoData">無本表資料</td></tr>
+                }
+
+
+            </tbody>
+        </table>
+    </div>   
+</section>
+   
+
+
+
+
+
+
+
+    

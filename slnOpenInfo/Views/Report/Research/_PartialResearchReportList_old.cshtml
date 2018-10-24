@@ -1,0 +1,103 @@
+﻿<div class="table-responsive">
+    <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+        <thead>
+            <tr>
+                <th class="text-center">表冊名稱</th>
+                <th class="text-center">收集時間</th>
+                <th class="text-center">	.xlsx</th>
+                <th class="text-center">.ods</th>
+                <th class="text-center">.csv (UTF-8)</th>
+            </tr>
+        </thead>
+        <tbody>
+        
+
+            <tr>
+                <td><a href="@Url.Action("Index", "SirdIndustryCooperativeResearchProjectRatio")">研1.學校承接各單位資助「各類計畫經費」及其每師平均承接金額-以「校」統計</a></td>
+                <td>(每年3月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "SirdIndustryCooperativeResearchProjectRatio",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                   
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "SirdIndustryCooperativeResearchProjectRatio",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                   
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "SirdIndustryCooperativeResearchProjectRatio",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                   
+                </td>
+            </tr>
+
+            <tr>
+                <td><a href="@Url.Action("Index", "SirdIndustryCooperativeResearchProject")">研2.學校承接各單位資助「產學合作」計畫經費及其每師平均承接金額-以「校」統計</a></td>
+                <td>(每年3月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "SirdIndustryCooperativeResearchProject",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                    @*<a class="btn  btn-success" href="@Url.Action("Export", "SirdIndustryCooperativeResearchProject",new { FileType="xlsx",Parameter =string.Empty})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>*@
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "SirdIndustryCooperativeResearchProject",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    @*<a class="btn  btn-warning" href="@Url.Action("Export", "SirdIndustryCooperativeResearchProject",new { FileType="csv",Parameter =string.Empty})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "SirdIndustryCooperativeResearchProject",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    @*<a class="btn  btn-primary" href="@Url.Action("Export", "SirdIndustryCooperativeResearchProject",new { FileType="ods",Parameter =string.Empty})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+                </td>
+            </tr>
+
+            <tr>
+                <td><a href="@Url.Action("Index", "SirdPatentAndAuthorizedCountRatio")">研3.學校申請專利、新品種及授權件數-以「校」統計</a></td>
+                <td>(每年3月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "SirdPatentAndAuthorizedCountRatio",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                   
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "SirdPatentAndAuthorizedCountRatio",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                   
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "SirdPatentAndAuthorizedCountRatio",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                    
+                </td>
+            </tr>
+
+            <tr>
+                <td><a href="@Url.Action("Index", "SirdIntellectualPropertyUse")">研4.學校各種智慧財產權衍生運用總金額-以「校」統計</a></td>
+                <td>(每年3月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "SirdIntellectualPropertyUse",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                  
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "SirdIntellectualPropertyUse",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                   
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "SirdIntellectualPropertyUse",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                  
+                </td>
+            </tr>
+
+            <tr>
+                <td><a href="@Url.Action("Index", "SirdRegularTeacherSurveyProjectFunds")">研5.專任教師獲資助「學術研究」計畫經費及其每師平均承接金額-以「校」統計</a></td>
+                <td>(每年3月)</td>
+                <td headers="xlsx" class="text-center">
+                    <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", "SirdRegularTeacherSurveyProjectFunds",new { FileType="xlsx",Parameter =string.Empty})')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                  
+                </td>
+                <td headers="ods" class="text-center">
+                    <a class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", "SirdRegularTeacherSurveyProjectFunds",new { FileType="ods",Parameter =string.Empty})')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                    
+                </td>
+                <td headers="csv" class="text-center">
+                    <a class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", "SirdRegularTeacherSurveyProjectFunds",new { FileType="csv",Parameter =string.Empty})')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                   
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+

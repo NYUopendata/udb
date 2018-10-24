@@ -1,0 +1,193 @@
+﻿@{
+    ViewBag.Title = "網站導覽";
+    //Layout = "~/Views/Shared/_LayoutDB.cshtml";
+}
+
+
+
+@section MainContent
+{
+
+@*<link href="~/Content/Org.css" rel="stylesheet" />*@  
+@*<div class="select col-md-12">*@
+    <div class="container">
+        <div class="path">
+            網站尋覽列：
+            <a href="/Home/Index">
+                <i class="fa fa-home" aria-hidden="true"></i>
+                首頁
+            </a>
+            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            <a href="/Home/Sitemap"><i class="fa fa-sitemap" aria-hidden="true"></i>網站導覽</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="select">
+            <ul>
+                <li>
+                    <a href="/Home/Index">1.首頁</a>
+                </li>
+
+                <li>
+                    <a href="/Home/AboutProject">2.計畫緣起</a>
+                </li>
+
+                <li>
+                    <a href="/Form/AllFormList?RptType=教學面">3.校務資訊</a>
+                    <ul>
+                        <li>
+                            <a href="/Form/AllFormList?RptType=教學面">3-1.教學面</a>
+
+                        </li>
+
+                        <li>
+                            <a href="/Form/AllFormList?RptType=學務面">3-2.學務面</a>
+                        </li>
+
+                        <li>
+                            <a href="/Form/AllFormList?RptType=財務面">3-3.財務面</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="/Home/DataDownload?RptType=教學面">4.資料下載</a>
+                    <ul>
+                        <li>
+                            <a href="/Home/DataDownload?RptType=教學面">4-1.教學面</a>
+
+                        </li>
+
+                        <li>
+                            <a href="/Home/DataDownload?RptType=學務面">4-2.學務面</a>
+                        </li>
+
+                        <li>
+                            <a href="/Home/DataDownload?RptType=財務面">4-3.財務面</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="/Home/Sitemap">5.網站導覽</a>
+                </li>
+
+                <li>
+                    <a href="/Home/RelationLink">6.相關連結</a>
+                </li>
+
+            </ul>
+        </div>
+   </div>
+
+
+    @*網站導覽(圖形版,但無RWD)*@
+    @*<div class="container">
+
+            <div class="OrgChart">
+                <ul>
+                    <li>
+                        <a href="/Home/Index">大專校院校務資訊公開平台</a>
+
+                        <ul>
+                            <li>
+                                <a href="/Home/Index">首頁</a>
+                            </li>
+
+                            <li>
+                                <a href="/Home/AboutProject">計畫緣起</a>
+                            </li>
+
+                            <li>
+                                <a href="/Form/AllFormList?RptType=教學面">校務資訊</a>
+                                <ul>
+                                    <li>
+                                        <a href="/Form/AllFormList?RptType=教學面">教學面</a>
+
+                                    </li>
+
+                                    <li>
+                                        <a href="/Form/AllFormList?RptType=學務面">學務面</a>
+                                    </li>
+
+                                    <li>
+                                        <a href="/Form/AllFormList?RptType=財務面">財務面</a>
+                                    </li>
+                                </ul>
+                            </li>
+
+                            <li>
+                                <a href="/Home/DataDownload?RptType=教學面">資料下載</a>
+                                <ul>
+                                    <li>
+                                        <a href="/Home/DataDownload?RptType=教學面">教學面</a>
+
+                                    </li>
+
+                                    <li>
+                                        <a href="/Home/DataDownload?RptType=學務面">學務面</a>
+                                    </li>
+
+                                    <li>
+                                        <a href="/Home/DataDownload?RptType=財務面">財務面</a>
+                                    </li>
+                                </ul>
+                            </li>
+
+                            <li>
+                                <a href="/Home/Sitemap">網站導覽</a>
+                            </li>
+
+                            <li>
+                                <a href="/Home/RelationLink">相關連結</a>
+                            </li>
+
+                        </ul>
+
+                    </li>
+                </ul>
+            </div>
+
+        </div>*@
+
+    @*<div id="content" class="sitemap cleanBoth">
+            <div class="organize">
+
+                <div class="sitemapLogo"><img src="../Content/images/maplogo.gif" alt="大專校院校務資訊公開"></div>
+                <div class="sitemapLine"></div>
+
+                <div class="item">
+                    <div class="mainItem"><a href="/Home/AboutProject" title="計畫緣起">計畫緣起</a></div>
+                </div>
+
+                <div class="item">
+                    <div class="mainItem"><a href="/Form/FormIndex" title="校務資訊">校務資訊</a></div>
+                </div>
+
+                <div class="item">
+                    <div class="mainItem"><a href="/Home/DataDownload" title="其他下載">資料下載</a></div>
+                </div>
+
+                <div class="item last">
+                    <div class="mainItem"><a href="/Home/Sitemap" title="sitemap.html">網站導覽</a></div>
+                </div>
+
+                <div class="cleanBoth"></div>
+
+                <div class="item2box">
+                    <div class="sitemapLine"></div>
+                    <div class="listItem"><a href="/Form/FormIndex?RptType=教學面" title="教學面">教學面</a></div>
+                    <div class="listItem"><a href="/Form/FormIndex?RptType=學務面" title="學務面">學務面</a></div>
+                    <div class="listItem"><a href="/Form/FormIndex?RptType=財務面" title="財務面">財務面</a></div>
+                </div>
+            </div>
+
+        </div>*@
+
+}
+
+@section scripts
+{
+
+}

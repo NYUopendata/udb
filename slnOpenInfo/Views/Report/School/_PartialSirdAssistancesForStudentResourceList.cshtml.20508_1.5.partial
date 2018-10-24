@@ -1,0 +1,168 @@
+﻿@{
+    Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
+}
+@using OpenData.Helpers.UI.Pagination
+@using IP_Web.ReportBase.FormModel
+@using IP_Web.Service.School.OpenData.ViewModel
+@model FormModel<SirdAssistancesForStudentResourceViewModel>
+
+@*@section FormheadingContent
+    {
+        <h3 class="panel-title">@Model.FormName</h3>
+    }*@
+
+
+
+@section ResultheadingContent
+{
+    <h3 class="panel-title">查詢結果</h3>
+}
+@section ResultBodyContent
+{
+    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+        <thead>
+            <tr role="row">
+                <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.YEAR)
+                </th>
+                <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                </th>
+                <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                </th>
+                <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                </th>
+                <th class="text-center " colspan="5" style="vertical-align:middle">
+                    學校「自籌」補助學生相關助學措施之金額
+                </th>
+            </tr>
+            <tr role="row">
+                <th class="text-center">
+                    @Html.DisplayNameFor(model => model.Entity.D_5_COUNT)
+                </th>
+                <th class="text-center">
+                    @Html.DisplayNameFor(model => model.Entity.D_6_COUNT)
+                </th>
+                <th class="text-center">
+                    @Html.DisplayNameFor(model => model.Entity.D_7_COUNT)
+                </th>
+                <th class="text-center">
+                    @Html.DisplayNameFor(model => model.Entity.D_8_COUNT)
+                </th>
+                <th class="text-center">
+                    @Html.DisplayNameFor(model => model.Entity.D_9_COUNT)
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.DataList != null)
+            {
+                foreach (var item in Model.DataList.ToList())
+                {
+                    <tr role="row">
+                        <td class="text-right">
+                            @Html.DisplayFor(modelItem => item.YEAR)
+                        </td>
+                        <td class="text-left">
+                            @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                        </td>
+                        <td class="text-left">
+                            @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                        </td>
+                        <td class="text-left">
+                            @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                        </td>
+                        <td class="text-right">
+                            @string.Format("{0:#,##0.#####}", item.D_5_COUNT)
+                        </td>
+                        <td class="text-right">
+                            @string.Format("{0:#,##0.#####}", item.D_6_COUNT)
+                        </td>
+                        <td class="text-right">
+                            @string.Format("{0:#,##0.#####}", item.D_7_COUNT)
+                        </td>
+                        <td class="text-right">
+                            @string.Format("{0:#,##0.#####}", item.D_8_COUNT)
+                        </td>
+                        <td class="text-right">
+                            @string.Format("{0:#,##0.#####}", item.D_9_COUNT)
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+}
+@section ResultFooterContent
+{
+    @if (Model.DataList != null)
+    {
+        @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageNumber")
+    }
+}
+@section ScriptContent
+{
+
+}
+@section DefinitionContent
+{
+    <h2>統計說明：</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><p>學年度</p></td>
+                <td><p>係指【學年度】為篩選條件。</p></td>
+            </tr>
+            <tr>
+                <td><p>設立別</p></td>
+                <td><p>係指【公立、私立】大學校院等分類。</p></td>
+            </tr>
+            <tr>
+                <td><p>學校類別</p></td>
+                <td><p>係指【一般大學、技專校院】等。</p></td>
+            </tr>
+            <tr>
+                <td><p>學校名稱</p></td>
+                <td><p>係指【學校校名】。</p></td>
+            </tr>
+            <tr>
+                <td><p>一年級學生申請學校宿舍人數</p></td>
+                <td>
+                    <p>係指具備正式學籍之一年級學生正式向學校提出【申請學校宿舍之人數】。</p>                    
+                </td>
+            </tr>
+            <tr>
+                <td><p>一年級學生實際住宿情形</p></td>
+                <td>
+                    <p>1.	係指學生實際住學校【自有宿舍、租賃宿舍】之人數。</p>                                        
+                    <p>2.	宿舍類別，包括：</p>
+                    <p>(1)	學校自有宿舍：包括校內非BOT；校內BOT等類別填報，其中「校內BOT宿舍」係指依促參法規定學校委託民間興建營運之學生宿舍。</p>
+                    <p>(2)	學校租賃宿舍：係指學校向外機構承租宿舍(如學校向台糖、國泰建設、民間業主等承租建築提供給學生住宿)。</p>
+                </td>
+            </tr>
+            <tr>
+                <td><p>學校提供一年級學生住宿之比率</p></td>
+                <td>
+                    <p>學校提供一年級學生住宿之比率(D)係指【一年級學生實際住宿人數(B+C)】除以【一年級學生申請學校宿舍人數(A)】。</p>                    
+                </td>
+            </tr>
+            <tr>
+                <td><p>資料來源</p></td>
+                <td>
+                    <p>資料由【教育部統計處】提供。</p>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+}
+
+

@@ -1,0 +1,45 @@
+﻿@using IP_Web.ReportBase.FormModel
+@using IP_Web.Service.ReportVerification.ViewModel
+@model  QaOpenDataStatAuditResultViewModel
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="panel-default">
+        <div class="panel-heading">
+            <div class="panel-title">
+                新增
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div class="form-horizontal">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                @Html.HiddenFor(model => model.QA_OPENDATA_STAT_KEY)
+
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ERROR_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        <input class="form-control text-box single-line" data-val="true" data-val-length="錯誤識別碼字串長度不可超出12個字元" 
+                               data-val-length-max="12" data-val-required="錯誤識別碼為必填欄位" id="ERROR_ID" name="ERROR_ID" readonly="readonly" type="text" value="已檢核">
+                        @*@Html.EditorFor(model => model.ERROR_ID, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })*@
+                        @Html.ValidationMessageFor(model => model.ERROR_ID, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.COMMENT, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.COMMENT, new { htmlAttributes = new { @class = "form-control", @Value = "" }, @autocomplete = "off" })
+                        @Html.ValidationMessageFor(model => model.COMMENT, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel-footer">
+            <button class="btn" type="button" data-dismiss="modal">取消</button>
+            <input class="btn btn-primary" type="submit" value="新增"  />
+        </div>
+    </div>
+}
+
+

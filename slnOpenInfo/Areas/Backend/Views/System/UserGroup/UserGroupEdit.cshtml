@@ -1,0 +1,83 @@
+﻿@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.DataRequest
+@using IP_Web.Service.System.ViewModel
+@model  FormModel<SysUserGroupViewModel>
+@{
+    Layout = "~/Areas/Backend/Views/Shared/AdminLayout.cshtml";
+}
+@section MainContent
+{
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">修改</h3>
+        </div>
+        <div class="panel-body">
+            @using (Html.BeginForm())
+            {
+                <ul class="nav nav-tabs">
+                    <li class="active"><a data-toggle="tab" href="#home">@Model.FormName</a></li>
+                    <li><a data-toggle="tab" href="#menu1">清單項目</a></li>
+                </ul>
+                <div class="tab-content">
+                    <div id="home" class="tab-pane fade in active">
+                        <div class="panel-body">
+                            @Html.AntiForgeryToken()
+                            <div class="form-horizontal">
+                                @Html.HiddenFor(model => model.Entity.RPT_SEQ)
+                                @Html.HiddenFor(model => model.Entity.USER_GROUP_KEY, new { @id = "MasterFiled" })
+                                @Html.HiddenFor(model => model.Entity.USER_GROUP_SERIAL_KEY)
+                                @Html.HiddenFor(model => model.Entity.ACTIVE)
+                                @Html.HiddenFor(model => model.Entity.TRX_DATE)
+                                @Html.HiddenFor(model => model.Entity.TRX_USER_KEY)
+                                @Html.HiddenFor(model => model.Entity.TRX_USER_SERIAL_KEY)
+                                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Entity.USER_GROUP_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Entity.USER_GROUP_ID, new { htmlAttributes = new { @class = "form-control", @autocomplete = "off" } })
+                                        @Html.ValidationMessageFor(model => model.Entity.USER_GROUP_ID, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Entity.USER_GROUP_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Entity.USER_GROUP_NAME, new { htmlAttributes = new { @class = "form-control", @autocomplete = "off" } })
+                                        @Html.ValidationMessageFor(model => model.Entity.USER_GROUP_NAME, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Entity.USER_GROUP_DESC, htmlAttributes: new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Entity.USER_GROUP_DESC, new { htmlAttributes = new { @class = "form-control", @autocomplete = "off" } })
+                                        @Html.ValidationMessageFor(model => model.Entity.USER_GROUP_DESC, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="col-md-offset-2 col-md-10">
+                                        <button class="btn btn-default">Confirmed</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="menu1" class="tab-pane fade">
+                        <div class="panel-body" id="replacetarget">
+                            @{ Html.RenderAction("Index", "UserGroupMatch", new FormDataRequest { PrimaryKey = Model.Entity.USER_GROUP_KEY }); }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="panel-footer">
+            <div>
+                @Html.ActionLink("回上頁", "Index", new { PageNumber = Model.PageNumber, PageSize = Model.PageSize })
+            </div>
+        </div>
+    </div>
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

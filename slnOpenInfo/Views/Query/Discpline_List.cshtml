@@ -1,0 +1,103 @@
+﻿
+@using OpenData.Helpers
+@using OpenData.Models
+@*@using OpenData.Models.ViewModel
+@model IEnumerable<StatISCEDViewModel>*@
+@model OpenData.Models.ViewModel.DiscplineViewModel
+@*@model LayoutModel*@
+
+@{
+    ViewBag.Title = "以領域查詢-" + Model.ISCED_NAME+"學門";
+    Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
+    //ViewBag.Title = "Index";
+    string Dep = "學門";
+    string Class = "學類";
+}
+
+@section MainContent
+{
+    <div class="container">
+        <div class="path">
+            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+                :::
+            </a>
+            網站尋覽列：
+            @*<a href="/OpenData/Index"><i class="fa fa-home" aria-hidden="true"></i>首頁</a>*@
+            <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
+            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            <a href="@Url.Action("Discpline_List","Query",new { sDep_ID=Model.ISCED_ID })">@(Model.ISCED_NAME)學門</a>
+        </div>
+    </div>
+
+    <div class="container">
+       
+        @foreach (var Narrow in (Model.Discpline_List.Where(x => x.ISCED_LEVEL.Equals("2"))))
+        {
+            <h2>@Narrow.ISCED_NAME@Dep.ToString()</h2>
+            <hr />
+            foreach (var Detailed in (Model.Discpline_List.Where(x => x.ISCED_LEVEL.Equals("3")).Distinct().OrderBy(x=>x.ISCED_ID)))
+            {
+                <div class="row">
+                    <div class="panel panel-success">
+                        <div class="panel-heading">
+                            <h3>@Detailed.ISCED_NAME@Class.ToString()</h3>
+                        </div>
+                        <div class="panel-body">
+                            <ul class="list-group">
+                                @foreach (var itemb in (Model.Discpline_List.Where(x => x.ISCED_LEVEL.Equals("4") && x.ISCED_ID.Contains(Detailed.ISCED_ID)).Distinct()))
+                                {
+                                    @*細學類*@
+
+                                    <li class="list-group-item" style="float: left;margin-left:15px;">
+                                        @Html.ActionLink(itemb.ISCED_NAME, "Discpline_To_Sch", "Query"
+                                                       , new { Dis_ID = Model.ISCED_ID, Dis_Name = Model.ISCED_NAME, sClass_ID = itemb.ISCED_ID, sClass_Name = itemb.ISCED_NAME }
+                                                       , new
+                                                       {
+                                                           title = itemb.ISCED_NAME,
+                                                           data_toggle = "popover",
+                                                           data_trigger = "hover",
+                                                           data_content = itemb.COMMENT,
+                                                       })
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                        <div class="panel-footer">
+                            <strong>學類說明：</strong>
+                            <span>@Detailed.COMMENT</span>
+                        </div>
+                    </div>
+                </div>
+            }
+
+        }
+    </div>
+}
+
+@section Scripts
+{
+
+    <script language="javascript" type="text/javascript">
+        $(document).ready(function () {
+            $('[data-toggle="popover"]').popover({ container: 'body' });
+
+        });
+        function SetRoot(id) {
+            //linux opera broswer
+            var $body = (window.opera) ? (document.compatMode == "CSS1Compat" ? $('html') : $('body')) : $('html,body');
+            
+            if (id >= 14)
+            {
+                $body.animate({
+                    scrollTop: $('#' + id).offset().top - 250
+                }, 600);
+            };
+
+            return false;
+        }
+    </script>
+
+}
+
+
+

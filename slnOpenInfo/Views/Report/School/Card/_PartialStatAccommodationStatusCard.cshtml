@@ -1,0 +1,38 @@
+﻿@using OpenData.Models.PageParameter
+@using OpenData.Models.CardModel.School
+@model List<StatAccommodationStatusCardModel>
+<div class="card h-100">
+        <div class="card-body">
+            <h2 class="card-title">
+                @if (Model == null || Model.Count() == 0)
+                {
+                    <strong>學校提供一年級學生住宿之比率</strong>
+                    <br />
+                    <span style="font-size:24px"> 無相關數據</span>
+                }
+                else
+                {
+                    <strong>學校提供一年級學生住宿之比率</strong>
+                    <br />
+                    foreach (var item in Model)
+                    {
+                        <span style="font-size:24px">@item.CountyName：  @String.Format("{0:#,##0.#####}", item.AccommodationRate) %</span>
+                        <br />
+                    }
+
+                }
+            </h2>
+
+            <p align="justify">
+            <strong>說明：</strong>
+            <br />係指學校提供一年級學生住宿之比率，其計算為【一年級學生實際住宿人數】除以【一年級學生申請學校宿舍人數】。</p>
+
+        </div>
+    @if (Model != null && Model.Count() > 0)
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.FirstOrDefault().ActionName, Model.FirstOrDefault().ControllerName,new {Parameter=Model.FirstOrDefault().ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+
+    </div>

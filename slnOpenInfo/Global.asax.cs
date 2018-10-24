@@ -1,0 +1,131 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Http;
+using System.Web.Mvc;
+using System.Web.Optimization;
+using System.Web.Routing;
+using IP_Web.DataAccess.Repository.DbContextFactory;
+
+//自訂參考
+using OpenData.Controllers;
+using OpenData.Models;
+using OpenData.Models.ViewEngine;
+
+namespace OpenData
+{
+    public class MvcApplication : System.Web.HttpApplication
+    {
+        protected void Application_Start()
+        {
+            
+                //string[] key =IP_Web.DataAccess.Heip.HEIPEntities.GetsysKey("SEQ_RPT", 1);
+            ///fixed ASP.NET MVC version disclosure
+            MvcHandler.DisableMvcResponseHeader = true;
+            AreaRegistration.RegisterAllAreas();
+            FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
+            RouteConfig.RegisterRoutes(RouteTable.Routes);
+            //WebApiConfig.Register(GlobalConfiguration.Configuration);
+            BundleConfig.RegisterBundles(BundleTable.Bundles);
+
+
+            ViewEngines.Engines.Clear();// 全部清除
+            var customEngine = new ReportBaseViewEngine();
+            ViewEngines.Engines.Add(new ReportBaseViewEngine());
+            // 只保留 RazorViewEngine 可以提昇執行速度
+            //本系統並無WebForm
+            ViewEngines.Engines.Add(new RazorViewEngine()); // 加入 預設RazorViewEngine
+            ValueProviderFactories.Factories.Add(new JsonValueProviderFactory());
+            //準備一個HandleErrorAttribute
+            var handleError = new HandleErrorAttribute();
+            // 指定HandleError導向的頁面，要指定值  但會吃config的頁面
+            handleError.View = "/Error/Index";
+            // 設定HandleError啟用
+            handleError.Order = 0;
+            //加到全域的filter中
+            GlobalFilters.Filters.Add(handleError);
+
+        }
+
+        //public class ReportBaseViewEngine : RazorViewEngine
+        //{
+        //    private static readonly string[] NewPartialViewFormats =
+        //    {
+        //        "~/Views/ReportBase//{1}/{0}.cshtml",
+        //        "~/Views/ReportBase/Shared/{0}.cshtml",
+        //        "~/Views/System//{1}/{0}.cshtml",
+        //        "~/Views/System/Shared/{0}.cshtml",
+        //        "~/Views/Verification//{1}/{0}.cshtml",
+        //        "~/Views/Verification/Shared/{0}.cshtml"
+        //    };
+
+        //    public ReportBaseViewEngine()
+        //    {
+        //        base.PartialViewLocationFormats = base.PartialViewLocationFormats.Union(NewPartialViewFormats).ToArray();
+        //        base.AreaPartialViewLocationFormats = base.AreaPartialViewLocationFormats.Union(NewPartialViewFormats).ToArray();
+        //        base.AreaViewLocationFormats = base.AreaViewLocationFormats.Union(NewPartialViewFormats).ToArray();
+        //        base.AreaMasterLocationFormats = base.AreaMasterLocationFormats.Union(NewPartialViewFormats).ToArray();
+        //        base.ViewLocationFormats = base.ViewLocationFormats.Union(NewPartialViewFormats).ToArray();
+        //    }
+
+        //}
+        protected void Application_Error(object sender, EventArgs e)
+        {
+            var exception = Server.GetLastError();
+            var httpContext = ((HttpApplication)sender).Context;
+            httpContext.Response.Clear();
+            httpContext.ClearError();
+            ExecuteErrorController(httpContext, exception);
+        }
+
+        private void ExecuteErrorController(HttpContext httpContext, Exception exception)
+        {
+            var routeData = new RouteData();
+            routeData.Values["controller"] = "Error";
+            routeData.Values["action"] = "ErrorPage";
+            routeData.Values["status"] = 10; //this is your error code. Can this be retrieved from your error controller instead?
+            routeData.Values["error"] = exception;
+            httpContext.Response.ContentType = "text/html";
+            //using (Controller controller = new ErrorController())
+            //{
+            //    ((IController)controller).Execute(new RequestContext(new HttpContextWrapper(httpContext), routeData));
+            //}
+        }
+
+        protected void Application_PreSendRequestHeaders()
+        {
+            Response.Headers.Remove("Server");
+            Response.Headers.Remove("X-AspNet-Version");
+            Response.Headers.Remove("X-AspNetMvc-Version");
+        }
+
+        protected void Application_EndRequest(object sender, EventArgs e)
+        {
+            //當Action執行時, 發生錯誤時, 會進到此Function
+            if (Context.Response.StatusCode == 401)
+            { // this is important, because the 401 is not an error by default!!!
+                throw new HttpException(401, "You are not authorised");
+            }
+            if (Context.Response.StatusCode == 404)
+            { // this is important, because the 401 is not an error by default!!!
+                //Context.Response.TrySkipIisCustomErrors = true;
+                throw new HttpException(404, "Http 404 not Found");
+            }
+            if (Context.Response.StatusCode != 200 && Context.Response.StatusCode != 304)
+            {
+                //int statusCode = Context.Response.StatusCode;
+                //string status = Context.Response.Status;
+                //throw new HttpException(Context.Response.StatusCode, Context.Response.Status);
+                //throw new HttpException(401, "You are not authorised");
+            }
+            else
+            {
+                //throw new HttpException(Context.Response.StatusCode, Context.Response.Status);
+            }
+        }
+
+
+
+    }
+}

@@ -1,0 +1,299 @@
+﻿
+@using IP_Web.ReportBase.Interface
+@using IP_Web.DataAccess.Heip;
+@model IFormInfo
+@{
+    Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
+    ViewBag.Title = Model.FormName;
+}
+@section css
+{
+    <link href="~/Content/Select/bootstrap-select.css" rel="stylesheet">
+
+    @*<link href="~/Content/BootstrapCrad.css" rel="stylesheet">*@
+}
+@section MainContent
+{
+    @{
+        IFormDataRequest DataRequest = (IFormDataRequest)Model;
+        HEIPEntities HeipDb = new HEIPEntities();
+        string AreaId = ViewData["AREA_ID"].ToString();
+        string AreaName = ViewData["AREA_NAME"].ToString();
+        string universityKey = ViewData["UNIVERSITY_KEY"].ToString();
+        string universityId = ViewData["UNIVERSITY_ID"].ToString();
+        string universityName = ViewData["UNIVERSITY_NAME"].ToString();
+        string IscedId = ViewData["ISCED_ID"].ToString();
+        string IscedName = ViewData["ISCED_NAME"].ToString();
+        string IscednarrowName = HeipDb.STAT_ISCED.Where(x => x.ISCED_LEVEL.Equals("2") && x.ISCED_ID.Equals(IscedId.Substring(0, 3))).Select(x => x.CHT_NAME).FirstOrDefault();
+        string EduSystemId = ViewData["EDU_SYSTEM_ID"].ToString();
+        string EduSystemName = ViewData["EDU_SYSTEM_NAME"].ToString();
+        string Header = string.Format("{0}-{1}",universityName,Model.FormName);
+        if(!IscedId.Equals("N"))
+        {
+            Header = string.Format("{0}-{1}-{2}", universityName, Model.FormName, IscedName) + "細學類";
+        }
+        if (!EduSystemId.Equals("N"))
+        {
+            Header = string.Format("{0}-{1}-{2}", universityName, Model.FormName, EduSystemName);
+        }
+
+        }
+    <div class="container">
+        <div class="path">
+            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+                :::
+            </a>
+            網站尋覽列：
+            @*<a href="@Url.Action("Index","OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>*@
+            @if (IscedId == "N" && EduSystemId == "N" && AreaId == "N")
+            {
+                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="School" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學校設立別查詢)</a>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                            <a href="@Url.Action("StatCardList","OpenData",new {
+                                    CardType = "University",
+                                    UNIVERSITY_NAME =universityName,
+                                    UNIVERSITY_ID = universityId,
+                                    UNIVERSITY_KEY=universityKey,
+
+                                })">
+                                 統計資訊一覽
+                            </a>
+            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            <a href="#">@Model.FormName</a>
+            }
+            @if (IscedId != "N")
+            {
+                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="@Url.Action("Discpline_List","Query",new { sDep_ID=IscedId.Substring(0, 3) })">@(IscednarrowName)學門</a>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="@Url.Action("Discpline_To_Sch","Query",new { Dis_ID=IscedId.Substring(0, 3),Dis_Name="N",sClass_ID=IscedId,sClass_Name=IscedName })">@(IscedName)細學類</a>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="@Url.Action("ISCEDStatCardList","OpenData",new {
+                        CardType = "ISCED",
+                    UNIVERSITY_NAME =universityName,
+                    UNIVERSITY_ID = universityId,
+                    UNIVERSITY_KEY=universityKey,
+                    ISCED_NAME=IscedName,
+                    ISCED_ID=IscedId
+                })">
+                     統計資訊一覽
+                </a>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="#">@Model.FormName</a>
+            }
+            @if (EduSystemId != "N")
+            {
+                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Degree" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="@Url.Action("EDU_SYSTEM","OpenData",new { HEIP_SYSTEM_ID=EduSystemId, HEIP_SYSTEM_NAME=EduSystemName})">@EduSystemName</a>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            <a href="@Url.Action("EduSystemStatCardList","OpenData",new {
+                     CardType = "EduSystem",
+                    UNIVERSITY_NAME =universityName,
+                    UNIVERSITY_ID = universityId,
+                    UNIVERSITY_KEY=universityKey,
+                    HEIP_SYSTEM_NAME=EduSystemName,
+                    HEIP_SYSTEM_ID=EduSystemId
+                })">
+                     統計資訊一覽
+                </a>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="#">@Model.FormName</a>
+            }
+            @if (AreaId != "N")
+            {
+                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Area" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以地區查詢)</a>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="@Url.Action("Area_School","OpenData",new { City_id= AreaId,City_name=AreaName})">@(AreaName)</a>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="@Url.Action("AreaStatCardList","OpenData",new {
+                     CardType = "Area",
+                    UNIVERSITY_NAME =universityName,
+                    UNIVERSITY_ID = universityId,
+                    UNIVERSITY_KEY=universityKey,
+                    AREA_ID=AreaId,
+                    AREA_NAME=AreaName
+                })">
+                    統計資訊一覽
+                </a>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="#">@Model.FormName</a>
+            }
+            @*<a href="/Report/ReportCategories">校務統計資訊</a>*@
+            @*<i class="fa fa-angle-double-right" aria-hidden="true"></i>*@
+            @*<a href="/Report/DetailReportList?RptType=@Model.RptType">@Model.RptType</a>
+            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            <a href="/@Model.ControllerName">@Model.FormName</a>*@
+            @*<i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="/Home/DataDownload?RptType=@sRptType"><i class="fa fa-download" aria-hidden="true"></i> 資料下載</a>*@
+        </div>
+    </div>
+
+    @*@using (Ajax.BeginForm("Read", new AjaxOptions { HttpMethod = "Post", UpdateTargetId = "replacetarget", InsertionMode = InsertionMode.Replace }))
+        {*@
+    @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
+    @Html.HiddenFor(p => DataRequest.PageNumber, new { id = "PageNumber" })
+@Html.Hidden("UniversityKey", ViewData["UNIVERSITY_KEY"].ToString())
+@Html.Hidden("UniversityId",ViewData["UNIVERSITY_ID"].ToString())
+@Html.Hidden("ISCED_ID", ViewData["ISCED_ID"].ToString())
+@Html.Hidden("EduSystem",ViewData["EDU_SYSTEM_ID"].ToString())
+<div class="row">
+    <div class="panel-default">
+        <div class="panel-heading">
+            <h2>@Header</h2>
+        </div>
+    </div>
+    </div>
+
+
+<div class="row" id="replacetarget">
+    @*@Html.Partial(string .Format("~/Views/ReportBase/{0}/{1}.cshtml",Model.ControllerName, Model.DisplayForm), Model)*@
+    @Html.Partial(Model.DisplayForm, Model)
+</div>
+    @*}*@
+}
+
+@section scripts
+{
+
+    <script type="text/javascript">
+    $(function () {
+        $.ajaxSetup({ cache: false });
+        handledropdown();
+        //handlebutton();
+    });
+    function handledropdown() {
+        //$(".dropdown-menu").on("click", "li a", function () {
+
+        //    alert($(this).parents(".dropdown").find('.btn').val($(this).data('value')));
+        //    alert($(this).data('value'));
+
+        //});
+
+        $(".dropdown-menu li a").click(function () {
+            ///暫時解，因會影響mutiselect ，同樣參考dropdown-menu css樣式
+            if ($(this).data('value') == 10 || $(this).data('value') == 50 || $(this).data('value') == 100) {
+                $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
+                $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
+                $('#PageSize').val($(this).data('value'));
+
+                    AjaxPageSize();
+                }
+        });
+        $(".pagination a").on("click", function (e) {
+            e.preventDefault(); /* prevent form submiting here */
+            var pageindex = $(this).attr("value");
+            AjaxPaging("&" + pageindex);
+        });
+    }
+    //function handledropdown() {
+    //    $(".dropdown-menu li a").click(function () {
+    //        $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
+    //        $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
+    //        $('#PageSize').val($(this).data('value'));
+    //        AjaxPageSize();
+    //    });
+        //}
+
+    //public string UniversityId { get; set; }
+    //public string DepartmentName { get; set; }
+    //public string EduSystem { get; set; }
+    //public string IDCED { get; set; }
+    //public int PageSize { get; set; }
+        //public int PageNumber { get; set; }
+
+    function GetFilterValue(pagenumber) {
+        var UniversityKey = $('#UniversityKey').val();
+        var UniversityId = $('#UniversityId').val();
+        var ISCED_ID = $('#ISCED_ID').val();
+        var EduSystem = $('#EduSystem').val();
+        var PageNumber = $('#PageNumber').val();
+        var pageSize = $("#PageSize").val();
+        parameters = JSON.stringify({
+            UniversityKey:UniversityKey
+              ,UniversityId: UniversityId
+            , IscedId: ISCED_ID
+            , EduSystemId: EduSystem
+            , PageSize: pageSize
+            , PageNumber: pagenumber
+        });
+        return parameters;
+    }
+
+    function AjaxPaging(page) {
+        page = page.split("&");
+        var pageSize = $("#PageSize").val();
+        $.ajax({
+            url: '@Url.Action("TourRead", Model.ControllerName)',
+            data: {
+                PageNumber: page[1],
+                PageSize: pageSize,
+                FilterParameters: GetFilterValue(page[1])
+            },
+            type: "POST",
+            cache: true,
+            traditional: true,
+            async: false,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#replacetarget').html(htmlVal);
+                //handlebutton();
+                handledropdown();
+            }
+        });
+    }
+    //顯示筆數Ajax
+    function AjaxPageSize() {
+        //var Filter = $('#Filter').val();
+        //var PageIndex = $("#PageIndex").val();
+        var PageSize = $("#PageSize").val();
+        $.ajax({
+            url: '@Url.Action("TourRead", Model.ControllerName)',
+            data: {
+                //Filter: Filter,
+                PageSize: PageSize,
+                PageNumber: 1,
+                FilterParameters: GetFilterValue(1)
+            },
+            type: "POST",
+            traditional: true,
+            async: true,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#replacetarget').html(htmlVal);
+                //handlebutton();
+                handledropdown();
+                //$(".dropdown-menu li a").parents(".dropdown").find('.btn').val(PageSize);
+            }
+        });
+    }
+        //匯出
+        function ExportFile(exportType) {
+            $('#DataProcessModal').modal('show');
+
+            $.ajax({
+                url: '@Url.Action("Export", Model.ControllerName,new { FileType="xlsx" })',
+                data: {
+                    FileType: exportType,
+                    Parameter: GetFilterValue(1)
+                },
+                type: "POST",
+                traditional: true,
+                async: true,
+                success: function (data) {
+                    //執行
+                    if (data.handle != "") {
+                        window.location.href ="@Url.Action("Download", Model.ControllerName,new { fileGuid = "-" })/?fileGuid=" + data.handle + "&filename=" + data.fileName;
+                        $('#DataProcessModal').modal('hide');
+                    }
+                },
+
+                error: function (jqXHR, exception) {
+                    $('#DataProcessModal').modal('hide');
+                    $('#ErrorData').modal('show');
+                }
+            });
+        }
+    </script>
+}

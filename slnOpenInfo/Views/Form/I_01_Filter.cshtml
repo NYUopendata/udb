@@ -1,0 +1,694 @@
+﻿@using OpenData.Helpers
+@model OpenData.Models.SelectModel
+
+
+<section>
+    <article>
+
+        <div class="SelectPanel col-md-12">
+            
+            <h3 class="FilterRptTitle">@Model.Form.TableChgName</h3>
+            <h4 class="FilterRptTitle">查詢條件</h4>
+            @*<span id="testval"></span>*@
+
+            @{
+                //使用var不能同時宣告二個以上變數, 會發生錯誤
+                string sItem_01 = "";
+                string sItem_02 = "";
+                string sItem_03 = "";
+                string sItem_04 = "";
+                string sItem_05 = "";
+                string sItem_06 = "";
+                string sItem_07 = "";
+                string sItem_08 = "";
+                string sItem_09 = "";
+                string sItem_10 = "";
+
+                if (Model.Form.TableEngName.Contains("Student_19_1"))
+                {
+                    sItem_01 = "畢業年度：";
+                    sItem_02 = "等級別：";
+                    sItem_03 = "學制別：";
+                    sItem_04 = "學門名稱：";
+                    sItem_05 = "學類名稱：";
+
+                    @*畢業年度*@
+                    <div class="selectItem">
+                        <span class="title">
+                            <label style="display: inline" for="ddl_Year" onclick="funForcusDropDownList('ddl_Year')">@sItem_01</label>
+                        </span>
+
+                        @Html.DropDownListFor(model => model.Year, ViewBag.Year as SelectList,
+                                       null, new { @id = "ddl_Year", @class = "", @multiple = "multiple" })
+                    </div>
+
+                    @*等級別*@
+                    <div class="selectItem">
+                        <span class="title">
+                            <label style="display: inline" for="ddl_Grade" onclick="funForcusDropDownList('ddl_Grade')">@sItem_02</label>
+                        </span>
+
+                        @Html.DropDownListFor(model => model.Grade, ViewBag.Grade as SelectList
+                                    , null, new { @id = "ddl_Grade", @class = "", @multiple = "multiple" })
+                    </div>
+
+                    @*學制別*@
+                    <div class="selectItem">
+                        <span class="title">
+                            <label style="display: inline" for="ddl_System" onclick="funForcusDropDownList('ddl_System')">@sItem_03</label>
+                        </span>
+
+                        <span id="div_System">
+                            @Html.DropDownListFor(model => model.System, ViewBag.System as SelectList
+                                       , null, new { @id = "ddl_System", @class = "", @multiple = "multiple" })
+                        </span>
+                    </div>
+
+                    @*學門名稱*@
+                    <div class="selectItem">
+                        <span class="title">
+                            <label style="display: inline" for="ddl_Discipline" onclick="funForcusDropDownList('ddl_Discipline')">@sItem_04</label>
+                        </span>
+
+                        @*div id重要*@
+                        <span id="div_Discipline">
+
+                            @Html.DropDownListFor(model => model.Discipline, ViewBag.Discipline as SelectList
+                                       , null, new { @id = "ddl_Discipline", @class = "", @multiple = "multiple" })
+                        </span>
+                    </div>
+
+                        @*學類名稱*@
+                        <div class="selectItem cleanBoth" id="div_Edu_Type_Row">
+                            <span class="title">
+                                <label style="display: inline" for="ddl_Edu_Type" onclick="funForcusDropDownList('ddl_Edu_Type')">@sItem_05</label>
+                            </span>
+
+                            @*div id重要*@
+                            <span id="div_Edu_Type">
+
+                                @Html.DropDownListFor(model => model.Edu_Type, ViewBag.Edu_Type as SelectList
+                                       , null, new { @id = "ddl_Edu_Type", @class = "", @multiple = "multiple" })
+                            </span>
+                        </div>
+
+                    //========================================== Student_19_1 底 =========================================
+                }
+                else if (Model.Form.TableEngName.Contains("Student_17_1"))
+                {
+                    sItem_01 = "學年度：";
+                    sItem_02 = "設立別：";
+                    sItem_03 = "學校類別：";
+                    sItem_04 = "學校名稱：";
+                    sItem_05 = "系所名稱：";
+                    sItem_06 = "日間/進修：";
+                    sItem_07 = "學制別：";
+                    sItem_08 = "領域類別";
+                    sItem_09 = "學門類別";
+                    sItem_10 = "學科類別";
+
+                    @*年度*@
+                    <div class="selectItem">
+
+                        <span class="title">
+                            <label style="display: inline" for="ddl_Year" onclick="funForcusDropDownList('ddl_Year')">@sItem_01</label>
+                        </span>
+
+                        @*DropDownListFor(回傳給Mode?, 資料來源, 預設選項, 回傳id)  *@
+                        @Html.DropDownListFor(model => model.Year, ViewBag.Year as SelectList,
+                                        null, new
+                                        {
+                                            @id = "ddl_Year",
+                                            @class = "",
+                                            @multiple = "multiple"
+                                        })
+
+                    </div>
+
+                    @*設立別(公立,私立)-下拉選單*@
+                    <div class="selectItem">
+
+                        <span class="title">
+                            <label style="display: inline" for="ddl_University_Kind" onclick="funForcusDropDownList('ddl_University_Kind')">@sItem_02</label>
+                        </span>
+
+                        @Html.DropDownListFor(model => model.University_Kind, ViewBag.University_Kind as SelectList,
+                                                                null, new
+                                                                {
+                                                                    @id = "ddl_University_Kind",
+                                                                    @class = "",
+                                                                    @multiple = "multiple"
+                                                                })
+
+                    </div>
+
+                    @*@*學校類別(一般大學,技專校院) DropdownList *@
+                    <div class="selectItem">
+
+                        <span class="title">
+                            <label style="display: inline" for="ddl_University_Type" onclick="funForcusDropDownList('ddl_University_Type')">@sItem_03</label>
+                        </span>
+
+                        @Html.DropDownListFor(model => model.University_Type, ViewBag.University_Type as SelectList,
+                                         null, new
+                                         {
+                                             @id = "ddl_University_Type",
+                                             @class = "",
+                                             @multiple = "multiple"
+                                         })
+                    </div>
+
+                    @*學校名稱(台灣大學..) DropdownList *@
+                    <div class="selectItem" id="div_University_ID_Row">
+                        <span class="title">
+                            <label style="display: inline" for="ddl_University_ID" onclick="funForcusDropDownList('ddl_University_ID')">@sItem_04</label>
+                        </span>
+
+                        @*div*@
+                        <span id="div_University_ID">
+                            @Html.DropDownListFor(model => model.University, ViewBag.School as SelectList
+                                         , null, new
+                                         {
+                                             @id = "ddl_University_ID",
+                                             @class = "",
+                                             @multiple = "multiple"
+                                         })
+                        </span>
+
+                        <span>
+                            <button type="button" id="btnSchoolChgTable" class="btn btn-danger btn-md" data-toggle="modal" data-target="#SchoolChgTable" title="[另開表格視窗] 學校名稱異動一覽表">學校名稱異動一覽表</button>
+                            @*<a class="btn btn-danger" id="UniNameChgList" title="" href="/Home/Explain_University">
+                                    學校名稱異動一覽表
+                                </a>*@
+                        </span>
+                    </div>
+
+                        @*系所名稱*@
+                        <div class="selectItem" id="div_Department_Row">
+                            <span class="title">
+                                <label style="display: inline" for="ddl_Department_ID" onclick="funForcusDropDownList('ddl_Department_ID')">@sItem_05</label>
+                            </span>
+
+                            <span id="div_Department_ID">
+                                @Html.DropDownListFor(model => model.Department, ViewBag.Department as SelectList,
+                                                                   null,
+                                                                   new
+                                                                   {
+                                                                       @id = "ddl_Department_ID",
+                                                                       @multiple = "multiple"
+                                                                   })
+                            </span>
+                        </div>
+
+                        @*日間/進修*@
+                        <div class="selectItem" id="div_Stu17_Static_DNS_Row">
+                            <span class="title">
+                                <label style="display: inline" for="ddl_Stu17_Static_DNS" onclick="funForcusDropDownList('ddl_Stu17_Static_DNS')">@sItem_06</label>
+                            </span>
+
+                            <span id="div_Stu17_Static_DNS">
+                                @Html.DropDownListFor(model => model.Stu17_Static_DNS, ViewBag.Stu17_Static_DNS as SelectList,
+                                                                   null,
+                                                                   new
+                                                                   {
+                                                                       @id = "ddl_Stu17_Static_DNS",
+                                                                       @class = "",
+                                                                       @multiple = "multiple"
+                                                                   })
+                            </span>
+
+                            @*<span style="color:red">
+                                    ※103和104年度不提供進修部註冊率資料。
+                                </span>*@
+                        </div>
+
+                        @*學制別*@
+                        <div class="selectItem" id="div_Stu17_System_Name_Row">
+                            <span class="title">
+                                <label style="display: inline" for="ddl_Stu17_System_Name" onclick="funForcusDropDownList('ddl_Stu17_System_Name')">@sItem_07</label>
+                            </span>
+
+                            <span id="div_Stu17_System_Name">
+                                @Html.DropDownListFor(model => model.Stu17_System_Name, ViewBag.Stu17_System_Name as SelectList,
+                                                                   null,
+                                                                   new
+                                                                   {
+                                                                       @id = "ddl_Stu17_System_Name",
+                                                                       @class = "",
+                                                                       @multiple = "multiple"
+                                                                   })
+                            </span>
+                        </div>
+                                           
+                        @*領域類別*@
+                        @*<div class="selectItem" id="div_Area_Row">
+                            <span class="title">
+                                <label style="display: inline" for="ddl_Area" onclick="funForcusDropDownList('ddl_Area')">@sItem_08</label>
+                            </span>
+
+                            <span id="div_Area">
+                                @Html.DropDownListFor(model => model.Area, ViewBag.Area as SelectList,
+                                                                   null,
+                                                                   new
+                                                                   {
+                                                                       @id = "ddl_Area",
+                                                                       @class = "",
+                                                                       @multiple = "multiple"
+                                                                   })
+                            </span>
+                        </div>*@
+
+                        @*學門類別*@
+                        @*<div class="selectItem" id="div_Edu_Discipline_Row">
+                            <span class="title">
+                                <label style="display: inline" for="ddl_Discipline" onclick="funForcusDropDownList('ddl_Edu_Discipline')">@sItem_09</label>
+                            </span>
+
+                            <span id="div_Edu_Discipline">
+                                @Html.DropDownListFor(model => model.Edu_Discipline, ViewBag.Edu_Discipline as SelectList,
+                                                                   null,
+                                                                   new
+                                                                   {
+                                                                       @id = "ddl_Edu_Discipline",
+                                                                       @class = "",
+                                                                       @multiple = "multiple"
+                                                                   })
+                            </span>
+                        </div>*@
+
+                        @*學科類別*@
+                        @*<div class="selectItem" id="div_Edu_Class_Row">
+                            <span class="title">
+                                <label style="display: inline" for="ddl_Edu_Class" onclick="funForcusDropDownList('ddl_Edu_Class')">@sItem_10</label>
+                            </span>
+
+                            <span id="div_Edu_Class">
+                                @Html.DropDownListFor(model => model.Edu_Class, ViewBag.Edu_Class as SelectList,
+                                                                   null,
+                                                                   new
+                                                                   {
+                                                                       @id = "ddl_Edu_Class",
+                                                                       @class = "",
+                                                                       @multiple = "multiple"
+                                                                   })
+                            </span>
+                        </div>*@
+                                   
+                        <div class="selectItem" id="rate_Row">
+                            <span class="title">
+                                <label style="display: inline" for="iS_Reg_Percent">註冊率</label>
+                            </span>
+
+                            <span>
+                                <input type="number" id="iS_Reg_Percent" class="form-control" style="width:70px; display: inline-block;border-color:#a8a8a8;" maxlength="3" value="0" min="0" max="100" />                               
+                                <label style="padding: 0px 10px; display: inline;">～</label>                              
+                                <input type="number" id="iE_Reg_Percent" class="form-control" style="width: 70px; display: inline-block;border-color:#a8a8a8;" maxlength="3" value="100" min="0" max="100" />
+                            </span>                          
+
+                        </div>                     
+
+                        
+                    //====================================== Student_17_1 底 =============================================
+                }
+                else if (Model.Form.TableEngName.Contains("Student_17_2"))
+                {
+
+                    //======================================Student_17_2=============================================
+                    //學制-註冊率
+
+                    sItem_01 = "學年度：";
+                    sItem_02 = "設立別：";
+                    sItem_03 = "學校類別：";
+                    sItem_04 = "學校名稱：";
+                    sItem_05 = "日間/進修：";
+                    sItem_06 = "學制別：";
+
+                    @*年度*@
+                    <div class="selectItem">
+
+                        <span class="title">
+                            <label style="display: inline" for="ddl_Year" onclick="funForcusDropDownList('ddl_Year')">@sItem_01</label>
+                        </span>
+
+                        @*DropDownListFor(回傳給Mode?, 資料來源, 預設選項, 回傳id)  *@
+                        @Html.DropDownListFor(model => model.Year, ViewBag.Year as SelectList,
+                                        null, new
+                                        {
+                                            @id = "ddl_Year",
+                                            @class = "",
+                                            @multiple = "multiple"
+                                        })
+
+                    </div>
+
+                        @*設立別(公立,私立)-下拉選單*@
+                        <div class="selectItem">
+
+                            <span class="title">
+                                <label style="display: inline" for="ddl_University_Kind" onclick="funForcusDropDownList('ddl_University_Kind')">@sItem_02</label>
+                            </span>
+                            @Html.DropDownListFor(model => model.University_Kind, ViewBag.University_Kind as SelectList,
+                                                                null, new
+                                                                {
+                                                                    @id = "ddl_University_Kind",
+                                                                    @class = "",
+                                                                    @multiple = "multiple"
+                                                                })
+
+                        </div>
+
+                        @*@*學校類別(一般大學,技專校院) DropdownList *@
+                        <div class="selectItem">
+
+                            <span class="title">
+                                <label style="display: inline" for="ddl_University_Type" onclick="funForcusDropDownList('ddl_University_Type')">@sItem_03</label>
+                            </span>
+                            @Html.DropDownListFor(model => model.University_Type, ViewBag.University_Type as SelectList,
+                                         null, new
+                                         {
+                                             @id = "ddl_University_Type",
+                                             @class = "",
+                                             @multiple = "multiple"
+                                         })
+                        </div>
+
+                        @*學校名稱(台灣大學..) DropdownList *@
+                        <div class="selectItem" id="div_University_ID_Row">
+                            <span class="title">
+                                <label style="display: inline" for="ddl_University_ID" onclick="funForcusDropDownList('ddl_University_ID')">@sItem_04</label>
+                            </span>
+
+                            @*div*@
+                            <span id="div_University_ID">
+                                @Html.DropDownListFor(model => model.University, ViewBag.School as SelectList
+                                         , null, new
+                                         {
+                                             @id = "ddl_University_ID",
+                                             @class = "",
+                                             @multiple = "multiple"
+                                         })
+                            </span>
+
+                            <span>
+                                <button type="button" id="btnSchoolChgTable" class="btn btn-danger btn-md" data-toggle="modal" data-target="#SchoolChgTable" title="[另開表格視窗] 學校名稱異動一覽表">學校名稱異動一覽表</button>
+                                @*<a class="btn btn-danger" id="UniNameChgList" title="" href="/Home/Explain_University">
+                                        學校名稱異動一覽表
+                                    </a>*@
+                            </span>
+                        </div>
+
+                        @*日間/進修*@
+                        <div class="selectItem" id="div_Stu17_Static_DNS_Row">
+                            <span class="title">
+                                <label style="display: inline" for="ddl_Stu17_Static_DNS" onclick="funForcusDropDownList('ddl_Stu17_Static_DNS')">@sItem_05</label>
+                            </span>
+
+                            <span id="div_Stu17_Static_DNS">
+                                @Html.DropDownListFor(model => model.Stu17_Static_DNS, ViewBag.Stu17_Static_DNS as SelectList,
+                                                                   null,
+                                                                   new
+                                                                   {
+                                                                       @id = "ddl_Stu17_Static_DNS",
+                                                                       @class = "",
+                                                                       @multiple = "multiple"
+                                                                   })
+                            </span>
+                        </div>
+
+                        @*學制別*@
+                        <div class="selectItem" id="div_Stu17_System_Name_Row">
+                            <span class="title">
+                                <label style="display: inline" for="ddl_Stu17_System_Name" onclick="funForcusDropDownList('ddl_Stu17_System_Name')">@sItem_06 </label>
+                            </span>
+
+                            <span id="div_Stu17_System_Name">
+                                @Html.DropDownListFor(model => model.Stu17_System_Name, ViewBag.Stu17_System_Name as SelectList,
+                                                                   null,
+                                                                   new
+                                                                   {
+                                                                       @id = "ddl_Stu17_System_Name",
+                                                                       @class = "",
+                                                                       @multiple = "multiple"
+                                                                   })
+                            </span>
+                        </div>
+
+                        <div class="selectItem" id="rate_Row">
+                            <span class="title">
+                                <label style="display: inline" for="iS_Reg_Percent">註冊率</label>
+                            </span>
+
+                            <span>
+                                <input type="number" id="iS_Reg_Percent" class="form-control" style="width:70px; display: inline-block;border-color:#a8a8a8;" maxlength="3" value="0" min="0" max="100" />
+                                <label style="padding: 0px 10px; display: inline;">～</label>
+                                <input type="number" id="iE_Reg_Percent" class="form-control" style="width: 70px; display: inline-block;border-color:#a8a8a8;" maxlength="3" value="100" min="0" max="100" />
+                            </span>
+
+                        </div>
+
+                        @*<div class="selectItem" id="div_Stu17_System_Name_Row">
+                                 <span class="title">
+                                     <label style="display: inline" for="ddl_Stu17_System_Name" onclick="funForcusDropDownList('ddl_Stu17_System_Name')">@sItem_06</label>
+                                 </span>
+
+                                 <span id="div_Stu17_System_Name">
+                                     @Html.DropDownListFor(model => model.Stu17_System_Name, ViewBag.Stu17_System_Name as SelectList,
+                                                                        null,
+                                                                        new
+                                                                        {
+                                                                            @id = "ddl_Stu17_System_Name",
+                                                                            @class = "",
+                                                                            @multiple = "multiple"
+                                                                        })
+                                 </span>
+                             </div>
+
+                            <div class="selectItem" id="div_Stu17_System_Name_Row">
+                             <span class="title">
+                                 <label style="display: inline" for="ddl_Stu17_System_Name" onclick="funForcusDropDownList('ddl_Stu17_System_Name')">註冊率區間</label>
+                             </span>
+                             <input type="text" /><span>%</span> <input type = "text" />
+                             </div>*@
+                    //====================================== Student_17_2 底 =============================================
+                }
+                else
+                {
+                    //===================================== 其他 =====================================================
+                    sItem_01 = "學年度：";
+                    sItem_02 = "設立別：";
+                    sItem_03 = "學校類別：";
+                    sItem_04 = "學校名稱：";
+                    sItem_05 = "系所名稱：";
+
+                    //如果是[財務面],把[學年度]改為[會計年度]
+                    if (Model.Form.TableChgName.Contains("財務"))
+                    {
+                        sItem_01 = "會計年度：";
+                    }
+
+                    if (Model.Form.TableEngName.Contains("Finance_04_2_1")
+                    || Model.Form.TableEngName.Contains("Finance_04_2_2"))
+                    {
+                        @*年度-下拉選單*@
+                        <div class="selectItem">
+
+                            <span class="title">
+                                <label style="display: inline" for="ddl_Year2" onclick="funForcusDropDownList('ddl_Year2')">@sItem_01</label>
+                            </span>
+
+                            @*DropDownListFor(回傳給Mode?, 資料來源, 預設選項, 回傳id)  *@
+                            @Html.DropDownListFor(model => model.Year, ViewBag.Year as SelectList,
+                                        "--請選擇--", new
+                                        {
+                                            @id = "ddl_Year2",
+                                            @class = ""
+                                        })
+
+                        </div>
+                    }
+                    else
+                    {
+                        @*年度-下拉選單*@
+                        <div class="selectItem">
+                            <span class="title">
+                                <label style="display: inline" for="ddl_Year" onclick="funForcusDropDownList('ddl_Year')">@sItem_01</label>
+                            </span>
+
+                            @*DropDownListFor(回傳給Mode?, 資料來源, 預設選項, 回傳id)  *@
+                            @Html.DropDownListFor(model => model.Year, ViewBag.Year as SelectList,
+                                                        null, new { @id = "ddl_Year", @class = "clsYear", @multiple = "multiple" })
+
+
+
+                        </div>
+                    }
+
+                    @* 取得User IP
+                        @ViewBag.UserIP
+                    *@
+
+                    @*設立別(公立,私立)-下拉選單*@
+                    <div class="selectItem">
+                        <span class="title">
+                            <label style="display: inline" for="ddl_University_Kind" onclick="funForcusDropDownList('ddl_University_Kind')">@sItem_02</label>
+                        </span>
+
+                        @Html.DropDownListFor(model => model.University_Kind, ViewBag.University_Kind as SelectList,
+                                            null, new
+                                            {
+                                                @id = "ddl_University_Kind",
+                                                @class = "",
+                                                @multiple = "multiple"
+                                            })
+                    </div>
+
+
+
+                        @*@*學校類別(一般大學,技專校院) DropdownList *@
+                        <div class="selectItem">
+                            <span class="title">
+                                <label style="display: inline" for="ddl_University_Type" onclick="funForcusDropDownList('ddl_University_Type')">@sItem_03</label>
+                            </span>
+                            @Html.DropDownListFor(model => model.University_Type, ViewBag.University_Type as SelectList,
+                                         null, new
+                                         {
+                                             @id = "ddl_University_Type",
+                                             @class = "",
+                                             @multiple = "multiple"
+                                         })
+                        </div>
+
+                        @*學校名稱(台灣大學..) DropdownList *@
+                        <div class="selectItem">
+                            <span class="title">
+                                <label style="display: inline" for="ddl_University_ID" onclick="funForcusDropDownList('ddl_University_ID')">@sItem_04</label>
+                            </span>
+
+                            @*div*@
+                            <span id="div_University_ID">
+                                @Html.DropDownListFor(model => model.University, ViewBag.School as SelectList
+                                         , "--請選擇--", new
+                                         {
+                                             @id = "ddl_University_ID",
+                                             @class = "",
+                                             @multiple = "multiple"
+                                         })
+                            </span>
+
+                            <span>
+                                <button type="button" id="btnSchoolChgTable" class="btn btn-danger btn-md" data-toggle="modal" data-target="#SchoolChgTable" title="[另開表格視窗] 學校名稱異動一覽表">學校名稱異動一覽表</button>
+                                @*<a class="btn btn-danger SchoolChgTable" id="UniNameChgList" title="" href="/Home/Explain_University">
+                                        學校名稱異動一覽表
+                                    </a>*@
+                            </span>
+                        </div>
+
+                        @*ShowFilter = True, 則顯示 系所名稱 Dropdown List *@
+                        @*ComboBox的觸動,會呼叫FormQueryAction.js, 然後執行FromController*@
+            if (Model.Form.ShowFilter == true)
+            {
+
+                <div class="selectItem">
+                    <span class="title">
+                        <label style="display: inline" for="ddl_Department_ID" onclick="funForcusDropDownList('ddl_Department_ID')">@sItem_05</label>
+                    </span>
+
+                    <span id="div_Department_ID">
+                        @Html.DropDownListFor(model => model.Department, ViewBag.Department as SelectList,
+                                                                                    null,
+                                                                                    new
+                                                                                    {
+                                                                                        @id = "ddl_Department_ID",
+                                                                                        @class = "",
+                                                                                        @multiple = "multiple"
+                                                                                    })
+                    </span>
+
+                </div>
+
+                }
+            }
+
+
+            }
+
+            @* 查詢鈕 *@
+            <div class="submit">
+                <button type="button" class="btn btn-primary" id="QueryData" onclick="Query_Data()" title="查詢"> 查詢 <i class="fa fa-search" aria-hidden="true"></i> </button>
+            </div>
+
+
+            @*2017/08/24 宇傑 加入查詢進度條*@
+            @*<div class="progress">
+                    <div class="progress-inner" id="progrss"></div>
+                </div>*@
+
+            <!-- Modal (學校名稱異動一覽表) -->
+            <div class="modal fade" id="SchoolChgTable" role="dialog">
+                <div class="modal-dialog">
+
+                    <!-- Modal content-->
+                    <div class="modal-content">
+
+                        @*Modal 表頭*@
+                        <div class="modal-header">
+
+                            <!-- 右上角顯示X關閉鈕 -->
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+                            <h4 class="modal-title">學校名稱異動一覽表</h4>
+                        </div>
+
+                        @*Modal 內容*@
+                        <div class="modal-body">
+                            @Html.Partial("Explain_University")
+                        </div>
+
+                        @*Modal 表尾*@
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">關閉</button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>                    
+
+            @*<input class="search" id="QueryData" type="button" onclick="Query_Data()" value="查詢">*@
+
+            @*<button type="button" class="btn btn-danger btn-md" data-toggle="modal" data-target="#SchoolChgTable">學校名稱異動一覽表</button>*@
+
+            <script language="javascript" type="text/javascript">
+
+                $(document).ready(function () {
+                    //無障礙2.0分頁名稱
+                    //更改title名稱以符合EV1080200　提供網頁的描述性標題
+                    $('#Head_Title').text("教育部大專校院校務資訊公開- 校務資訊");
+                  
+                });              
+
+            </script>
+                              
+        </div>
+
+    </article>
+</section>
+
+
+
+
+
+
+
+
+
+@*註冊率Student_17,顯示提示訊息*@
+@if (Model.Form.TableEngName == "Student_17")
+{
+    <span style="color:red">※進修學制等回流教育，因專供有進修需求之人士選擇，不納入本表，另宗教研修類學院或系科所，因就讀對象主要為神職人員，亦不納入本表。</span>
+}
+
+
+
+
+

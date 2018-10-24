@@ -1,0 +1,26 @@
+﻿@using IP_Web.ReportBase.FormModel
+@using IP_Web.Service.ReportBase.ViewModel
+@model  FormModel<ReportOperatorViewModel>
+
+
+<div class="form-horizontal">
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.HiddenFor(model => model.Entity.RPT_SEQ)
+    @Html.HiddenFor(model => model.Entity.REPORT_OPERATOR_KEY)
+    @Html.HiddenFor(model => model.Entity.REPORT_OPERATOR_SERIAL_KEY)
+    @Html.HiddenFor(model => model.Entity.REPORT_DISPLAY_KEY)
+    @Html.HiddenFor(model => model.Entity.ACTIVE)
+    @Html.HiddenFor(model => model.Entity.TRX_DATE)
+    @Html.HiddenFor(model => model.Entity.TRX_USER_KEY)
+    @Html.HiddenFor(model => model.Entity.TRX_USER_SERIAL_KEY)
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Entity.OPERATOR_KEY, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.Entity.OPERATOR_KEY, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
+            @Html.ValidationMessageFor(model => model.Entity.OPERATOR_KEY, "", new { @class = "text-danger" })
+        </div>
+    </div>
+</div>
+
+

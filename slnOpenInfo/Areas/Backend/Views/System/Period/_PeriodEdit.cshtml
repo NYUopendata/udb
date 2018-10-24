@@ -1,0 +1,27 @@
+﻿@using IP_Web.ReportBase.FormModel
+@using IP_Web.Service.System.ViewModel
+@model  FormModel<SysPeriodViewModel>
+<div class="form-horizontal">
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.HiddenFor(model => model.Entity.RPT_SEQ)
+    @Html.HiddenFor(model => model.Entity.PERIOD_KEY)
+    @Html.HiddenFor(model => model.Entity.PERIOD_SERIAL_KEY)
+    @Html.HiddenFor(model => model.Entity.ACTIVE)
+    @Html.HiddenFor(model => model.Entity.TRX_DATE)
+    @Html.HiddenFor(model => model.Entity.TRX_USER_KEY)
+    @Html.HiddenFor(model => model.Entity.TRX_USER_SERIAL_KEY)
+    <div class="form-group">
+        @Html.LabelFor(model => model.Entity.YEAR, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.Entity.YEAR, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
+            @Html.ValidationMessageFor(model => model.Entity.YEAR, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(model => model.Entity.SEMESTER, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.Entity.SEMESTER, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
+            @Html.ValidationMessageFor(model => model.Entity.SEMESTER, "", new { @class = "text-danger" })
+        </div>
+    </div>
+</div>

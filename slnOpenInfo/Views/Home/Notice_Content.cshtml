@@ -1,0 +1,131 @@
+﻿@{
+    //Layout = "~/Views/Shared/_LayoutDB.cshtml";
+}
+@{
+    Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
+}
+@using IP_Web.Service.System.ViewModel
+@model IEnumerable<SysNoticeViewModel>
+
+@section MainContent
+{
+    <article>
+        <div class="container">
+            <div class="path">
+                <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+                    :::
+                </a>
+                網站尋覽列：
+                @*<a href="/Home/Index"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>*@
+                <a href="@Url.Action("Index", "OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="@Url.Action("Notice", "Home")"><i class="fa fa-bullhorn" aria-hidden="true"></i> 訊息公告</a>
+            </div>
+
+            <div id="dialog" style="Margin-top: 20px;">
+
+                <dl style="line-height:24px">
+                    <dd>
+                        <table width="100%">
+                            <thead>
+
+                            </thead>
+                           
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+
+                                    @*開頭敬語:敬啟者，您好：*@
+                                    <tr>
+                                        <td>
+                                            <p style="line-height: 24px; text-indent: 2em; letter-spacing: 5px; font-size:16px">
+                                                @*@MvcHtmlString.Create(Model.CONTENT_TITLE)*@
+
+                                                @item.CONTENT_TITLE
+
+
+                                            </p>
+                                            <br />
+                                        </td>
+                                    </tr>
+
+                                    @*公告內容*@
+                                    <tr>
+                                        <td>
+                                            @*<p style="line-height: 24px; text-indent: 3em; letter-spacing: 5px; font-size:16px;padding-left: 3em">*@
+                                            <p style="line-height: 24px;  letter-spacing: 5px; font-size:16px;padding-left: 3em">
+                                                @item.NOTICE_CONTENT
+                                                @*@MvcHtmlString.Create(Model.NOTICE_CONTENT)*@
+                                            </p>
+                                            <br />
+                                        </td>
+                                    </tr>
+
+                                    @*附檔*@
+                                    @*@if (!string.IsNullOrEmpty(Model.FILE_NAME))
+                                    {
+                                        string sFileCode = "NCE_" + Model.FILE_NAME;
+
+                                        //檔名不可以含有點(.)
+                                        sFileCode = sFileCode.Replace('.', '_');
+
+                                        <tr>
+                                            <td style="line-height: 24px;text-indent: 2.5em;text-align: justify;letter-spacing: 5px; font-size:16px">
+
+                                                <a title="[下載 流程] 2016_02_01_Query_Guide.pdf"
+                                                   href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = sFileCode })">
+                                                    連結:檔案下載
+                                                </a>
+
+                                            </td>
+                                        </tr>*@
+                                        @*Html.ActionLink("顯示文字", "Action", "Contrl", "Action參數", "title提示文字")*@
+                                        @*連結:@Html.ActionLink("檔案下載", "FileDownload", "Home", new { sDir_1 = "04_Notice", sDir_2 = "NA", sFileName = Model.FILE_NAME }, new { Class = "link", title = "公告下載" })*@
+
+                                   // }
+
+                                    //<p>
+
+                                        @*結尾敬語:敬祝 順心安康*@
+                                    <tr>
+                                        <td>
+                                            <p style="line-height: 12px;text-align:right; letter-spacing: 5px; font-size:16px">
+                                                @item.REGARDS
+                                                @*@MvcHtmlString.Create(Model.REGARDS)*@
+                                            </p>
+                                            <br />
+                                        </td>
+                                    </tr>
+
+                                    @*大專校院校務資訊公開平台 敬上*@
+                                    <tr>
+                                        <td align="right">
+                                            <p style="line-height: 12px; letter-spacing: 5px; font-size:16px">
+                                               @item.UNIT
+                                                @*@MvcHtmlString.Create(Model.UNIT)*@
+                                            </p>
+                                        </td>
+                                    </tr>
+                                }
+                                </tbody>
+
+                            </table>
+
+                    </dd>
+                </dl>
+            </div>
+        </div>
+
+    </article>
+
+    <script language="javascript" type="text/javascript">
+
+        $(document).ready(function () {
+            //無障礙2.0分頁名稱
+            //更改title名稱以符合EV1080200　提供網頁的描述性標題
+            $('#Head_Title').text("教育部大專校院校務資訊公開-訊息公告");
+        });
+
+    </script>
+}

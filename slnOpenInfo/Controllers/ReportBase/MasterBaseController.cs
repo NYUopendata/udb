@@ -1,0 +1,334 @@
+﻿
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using IP_Web.Service.Base.BaseModel;
+using IP_Web.Service.System.Interface;
+using IP_Web.DataAccess.Repository.Repository;
+using IP_Web.Service.Base.BaseInterface;
+using IP_Web.Service.System;
+using IP_Web.Extension.Pagination;
+using IP_Web.Service.BaseInterface;
+using System.Net;
+using System.Reflection;
+using System.ComponentModel.DataAnnotations;
+using IP_Web.ReportBase.Interface;
+using IP_Web.ReportBase.ActionFilter;
+using IP_Web.ReportBase.FormModel;
+using IP_Web.ReportBase.DataRequest;
+using OpenData.ActionFilter;
+using OpenData.Models;
+using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.ReportBase;
+
+namespace OpenData.Controllers.ReportBase
+{
+    [SessionExpireFilter]
+    [CreateMenu]
+    public abstract class MasterBaseController<M, T, E> : Controller, IBaseController<M, T, E>,IFormAction<M>, IFormInfo
+    where T : class
+    {
+        public abstract string AddNewForm { get; }
+        public abstract string ControllerName { get; }
+        public abstract string DeleteForm { get; }
+        public abstract string DisplayForm { get; }
+        public abstract string EditForm { get; }
+        public abstract string FormName { get; }
+
+        public abstract string FilterForm { get; }
+        public abstract string RptType { get; }
+        public abstract bool IsDetialEditForm { get; }
+        public int PageIndex { get; set; }
+        public int PageSize { get; set; }
+        public FormModel<M> FormModel { get; }
+        public ISysSequenceService ISysSeqService;
+        private RepositoryBase<T> Entity;
+        public IService<M, T, E> Service;
+        public Result result;
+        public MasterBaseController(IService<M, T, E> service)
+        {
+            Service = service;
+            FormModel = new FormModel<M>();
+            result = new Result(true);
+            FormModel.ControllerName = ControllerName;
+            FormModel.DisplayForm = DisplayForm;
+            FormModel.AddNewForm = AddNewForm;
+            FormModel.EditForm = EditForm;
+            FormModel.DeleteForm = DeleteForm;
+            FormModel.FormName = FormName;
+            FormModel.IsDetialEditForm = IsDetialEditForm;
+            this.ISysSeqService = new SysSequenceService();
+        }
+        [HttpGet]
+        [PagingAttribute]
+        public ActionResult AddNew(FormDataRequest Parameter)
+        {
+            FormModel.PageNumber = Parameter.PageNumber;
+            FormModel.PageSize = Parameter.PageSize;
+            BeforeAddorUpdate(Parameter);
+            return View(FormModel.AddNewForm);
+        }
+        [HttpPost, ActionName("AddNew")]
+        [ValidateAntiForgeryToken]
+        public ActionResult AddNew(M obj)
+        {
+            int PageNumber= int.Parse(Request["PageNumber"].ToString());
+            int PageSize = int.Parse(Request["PageSize"].ToString());
+            if (AfterConfirm(obj, FormMode.AddNew).Success)
+            {
+                IResult addRestult = Service.Add(SetSystemValue(obj, FormMode.AddNew));
+                if (addRestult.Success)
+                {
+                    return RedirectToAction("Index", new { PageSize = PageSize, PageNumber = PageNumber });
+                }
+                else
+                {
+                    BeforeAddorUpdate(new FormDataRequest());
+                    result.Success = addRestult.Success;
+                    result.InnerResults.Add(addRestult);
+                    return View(FormModel.AddNewForm, obj);
+                }
+
+            }
+            else
+            {
+                BeforeAddorUpdate(new FormDataRequest());
+                result.InnerResults.Add(AfterConfirm(obj, FormMode.AddNew));
+                return View(FormModel.AddNewForm, obj);
+            }
+        }
+        [HttpGet]
+        public ActionResult Delete(FormDataRequest Parameter)
+        {
+            FormModel.PageNumber = Parameter.PageNumber;
+            FormModel.PageSize = Parameter.PageSize;
+            if (Parameter.PrimaryKey == null)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            FormModel.Entity = Service.GetSingle(Parameter.PrimaryKey);
+
+            if (FormModel.Entity == null)
+            {
+                return HttpNotFound();
+            }
+            return View(FormModel.DeleteForm, FormModel);
+        }
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public ActionResult DeleteConfirmed(FormModel<M> obj)
+        {
+            SetSystemValue(obj.Entity, FormMode.Delete);
+            IResult result = Service.Delete(obj.Entity);
+            if (result.Success)
+            {
+                return RedirectToAction("Index", new { PageSize = obj.PageSize, PageNumber = obj.PageNumber });
+            }
+            else
+            {
+                BeforeAddorUpdate(new FormDataRequest());
+                result.InnerResults.Add(result);
+                return View(FormModel.DeleteForm, obj);
+            }
+        }
+        [HttpPost, ActionName("Edit")]
+        [ValidateAntiForgeryToken]
+        public ActionResult Edit(FormModel<M> obj)
+        {
+            M ViewModel = obj.Entity;
+            if (AfterConfirm(ViewModel, FormMode.Modify).Success)
+            {
+                IResult result = Service.Update(SetSystemValue(ViewModel, FormMode.Modify));
+                if (result.Success)
+                {
+                    return RedirectToAction("Index", new { PageSize = obj.PageSize, PageNumber = obj.PageNumber });
+                }
+                else
+                {
+                    BeforeAddorUpdate(new FormDataRequest());
+                    result.InnerResults.Add(result);
+                    return View(FormModel.EditForm, obj);
+                }
+            }
+            else
+            {
+                BeforeAddorUpdate(new FormDataRequest());
+                result.InnerResults.Add(AfterConfirm(ViewModel, FormMode.AddNew));
+                return View(FormModel.EditForm, obj);
+            }
+        }
+
+        public ActionResult Edit(FormDataRequest Parameter)
+        {
+            FormModel.PageNumber = Parameter.PageNumber;
+            FormModel.PageSize = Parameter.PageSize;
+            if (Parameter.PrimaryKey == null)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+           Result systemResult= BeforeAddorUpdate(Parameter);
+            if(!systemResult.Success|| systemResult.InnerResults.Count>0)
+            {
+                return PartialView("_MessageBox", systemResult);
+            }
+            FormModel.Entity = Service.GetSingle(Parameter.PrimaryKey);
+
+            if (FormModel.Entity == null)
+            {
+                return HttpNotFound();
+            }
+            return View(FormModel.EditForm, FormModel);
+        }
+        [HttpGet]
+        public ActionResult Index(int? PageNumber)
+        {
+            int pageIndex = 1;
+            if (!PageNumber.Equals(null))
+                this.PageIndex = (int)PageNumber;
+            else
+                this.PageIndex = pageIndex;
+            Result InitialResult = Initial(new FormDataRequest());
+            try
+            {
+                if (FormModel.DataList == null)
+                    FormModel.DataList = Service.GetAll().AsPagination(this.PageIndex);
+                //FormModel.PageNumber = this.PageIndex;
+                //FormModel.PageNumber = FormModel.DataList.PageSize;
+                ViewData["PageNumber"] = PageNumber;
+                ViewData["PageSize"] = FormModel.DataList.PageSize;
+            }
+            catch (Exception ex)
+            {
+                result.InnerResults.Add(new Result() { Exception = ex, Messages = ex.Message, Success = false });
+                throw ex;
+            }
+
+            return View(FormModel);
+        }
+        [HttpPost]
+        [PagingAttribute]
+        public ActionResult Read(FormDataRequest Parameter)
+        {
+            try
+            {
+               this.PageIndex = Parameter.PageNumber;
+               this.PageSize = Parameter.PageSize > 0 ? Parameter.PageSize : 10;
+                Initial(Parameter);
+                if (FormModel.DataList == null)
+                    FormModel.DataList = Service.GetAll().AsPagination(Parameter.PageNumber, Parameter.PageSize);
+                //FormModel.PageNumber = Parameter.PageNumber;
+                //FormModel.PageNumber = Parameter.PageSize;
+            }
+            catch (Exception ex)
+            {
+                result.InnerResults.Add(new Result() { Exception = ex, Messages = ex.Message, Success = false });
+            }
+            return PartialView(FormModel.DisplayForm, FormModel);
+        }
+
+        public M SetSystemValue(M obj, FormMode mode)
+        {
+            PropertyInfo[] properties = obj.GetType().GetProperties();
+            switch (mode)
+            {
+                case FormMode.AddNew:
+                    #region 新增
+
+                    foreach (PropertyInfo property in properties)
+                    {
+                        var attribute = Attribute.GetCustomAttribute(property, typeof(KeyAttribute)) as KeyAttribute;
+                        if (attribute != null) // This property has a KeyAttribute
+                            property.SetValue(obj, ISysSeqService.GetsysKey("SEQ_RPT"));
+                        if (property.Name.Contains("SERIAL_KEY") && property.PropertyType == typeof(int))
+                            property.SetValue(obj, 1);
+                        if (property.Name.Equals("ACTIVE"))
+                            property.SetValue(obj, "Y");
+                        if (property.Name.Equals("TRX_MODE"))
+                            property.SetValue(obj, mode.ToString());
+                        if (property.Name.Equals("TRX_DATE"))
+                            property.SetValue(obj, ISysSeqService.GetSysDateTime());
+                        if (property.Name.Equals("TRX_USER_KEY"))
+                            property.SetValue(obj,HttpContext.User.GetUserKey());
+                        if (property.Name.Equals("TRX_USER_SERIAL_KEY"))
+                            property.SetValue(obj, 1);
+                        if (property.Name.Equals("LOCAL_HOST_IP"))
+                            property.SetValue(obj, Request.UserHostAddress);
+                        if (property.Name.Equals("LOCAL_HOST_NAME"))
+                            property.SetValue(obj, Request.Url.Host);
+                    }
+                    #endregion
+                    break;
+                case FormMode.Modify:
+                    #region 修改
+                    string originaluser = string.Empty;
+                    foreach (PropertyInfo property in properties)
+                    {
+                        if (property.Name.Contains("SERIAL_KEY") && property.PropertyType == typeof(int))
+                            property.SetValue(obj, (int)property.GetValue(obj) + 1);
+                        if (property.Name.Equals("TRX_MODE"))
+                            property.SetValue(obj, mode.ToString());
+                        if (property.Name.Equals("TRX_DATE"))
+                            property.SetValue(obj, ISysSeqService.GetSysDateTime());
+                        if (property.Name.Equals("TRX_USER_SERIAL_KEY"))
+                            property.SetValue(obj, 1);
+
+                        if (property.Name.Equals("TRX_USER_KEY"))
+                        {
+                            originaluser = (string)property.GetValue(obj);
+                            property.SetValue(obj,HttpContext.User.GetUserKey());
+                        }
+                        if (property.Name.Equals("TRX_USER_SERIAL_KEY"))
+                        {
+                            if (HttpContext.User.GetUserKey().Equals(originaluser))
+                                property.SetValue(obj, (int)property.GetValue(obj) + 1);
+                            else
+                                property.SetValue(obj, 1);
+                        }
+
+                        if (property.Name.Equals("LOCAL_HOST_IP"))
+                            property.SetValue(obj, Request.UserHostAddress);
+                        if (property.Name.Equals("LOCAL_HOST_NAME"))
+                            property.SetValue(obj, Request.Url.Host);
+                    }
+                    #endregion
+                    break;
+                case FormMode.Delete:
+                    #region 刪除
+                    foreach (PropertyInfo property in properties)
+                    {
+                        if (property.Name.Contains("SERIAL_KEY") && property.PropertyType == typeof(int))
+                            property.SetValue(obj, (int)property.GetValue(obj) + 1);
+                        if (property.Name.Equals("TRX_MODE"))
+                            property.SetValue(obj, mode.ToString());
+                        if (property.Name.Equals("TRX_DATE"))
+                            property.SetValue(obj, ISysSeqService.GetSysDateTime());
+                        if (property.Name.Equals("TRX_USER_SERIAL_KEY"))
+                            property.SetValue(obj, 1);
+                        if (property.Name.Equals("TRX_USER_KEY"))
+                        {
+                            originaluser = (string)property.GetValue(obj);
+                            property.SetValue(obj,HttpContext.User.GetUserKey());
+                        }
+                        if (property.Name.Equals("TRX_USER_SERIAL_KEY"))
+                            property.SetValue(obj, (int)property.GetValue(obj) + 1);
+                        if (property.Name.Equals("LOCAL_HOST_IP"))
+                            property.SetValue(obj, Request.UserHostAddress);
+                        if (property.Name.Equals("LOCAL_HOST_NAME"))
+                            property.SetValue(obj, Request.Url.Host);
+                    }
+                    #endregion
+                    break;
+            }
+
+
+            return obj;
+        }
+
+        public abstract Result Initial(FormDataRequest Parameter);
+        public abstract Result BeforeAddorUpdate(FormDataRequest Parameter);
+        public abstract Result AfterConfirm( M obj, FormMode mode);
+
+    }
+}

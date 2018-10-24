@@ -1,0 +1,1684 @@
+﻿@{
+    ViewBag.Title = "歷史資訊(105學年度以前)";
+    Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
+    string sRptType = ViewBag.RptType;
+
+    //表格表頭定義 20170804 無障礙2.0 更改以符合XH1030101
+    //XH1030101 有多層標頭的表格，應使用範疇屬性，或使用對應標頭屬性，來建立表格標頭儲存格與資料儲存格之間的關連
+    string sWCAG_Type = "Type";
+    string sWCAG_FileName = "Public_FileName";
+    string sWCAG_Xlsx = "xslx";
+    string sWCAG_Csv = "csv";
+    string sWCAG_Ods = "ods";
+
+    //檔案下載標明定義 20170822 無障礙2.0 更改以符合H213101  https://www.handicap-free.nat.gov.tw/Download/Detail/52?Category=39
+    #region Dictionary WCAG_StuFileName    
+    //sWCAG_File01、Student_RPT_01
+    Dictionary<string, string> dicWCAG_File = new Dictionary<string, string>();
+    for (int i = 0; i < 20; i++)
+    {
+        if (i < 10)
+        {
+            dicWCAG_File.Add("StuFile_" + 0 + i, "Student_RPT_" + 0 + i);
+            // disFile = "{sWCAG_File_" + 0 + i + ",\"Student_RPT_" + 0 + i + "\"}";
+        }
+        else if (i == 15 || i == 17 || i == 18)
+        {
+            dicWCAG_File.Add("StuFile_" + i + "_1", "Student_RPT_" + i + "_1");
+            dicWCAG_File.Add("StuFile_" + i + "_2", "Student_RPT_" + i + "_2");
+        }
+
+        else
+        {
+            dicWCAG_File.Add("StuFile_" + i, "Student_RPT_" + i);
+        }
+    }
+    for(int i = 1; i < 7; i++)
+    {
+        dicWCAG_File.Add("SchFile_" + 0 + i, "School_RPT_" + 0 + i);
+    }
+    for (int i = 1; i < 5; i++)
+    {
+        if (i == 2)
+        {
+            dicWCAG_File.Add("FinFile_" + 0 + i + "_1", "Finance_RPT_" + 0 + i + "_1");
+            dicWCAG_File.Add("FinFile_" + 0 + i + "_2_1", "Finance_RPT_" + 0 + i + "_2_1");
+            dicWCAG_File.Add("FinFile_" + 0 + i + "_2_2", "Finance_RPT_" + 0 + i + "_2_2");
+            dicWCAG_File.Add("FinFile_" + 0 + i + "_2_3", "Finance_RPT_" + 0 + i + "_2_3");
+            dicWCAG_File.Add("FinFile_" + 0 + i + "_2_4", "Finance_RPT_" + 0 + i + "_2_4");
+        }
+        else if (i == 4)
+        {
+            dicWCAG_File.Add("FinFile_" + 0 + i + "_1_1", "Finance_RPT_" + 0 + i + "_1_1");
+            dicWCAG_File.Add("FinFile_" + 0 + i + "_1_2", "Finance_RPT_" + 0 + i + "_1_2");
+            dicWCAG_File.Add("FinFile_" + 0 + i + "_2_1", "Finance_RPT_" + 0 + i + "_2_1");
+            dicWCAG_File.Add("FinFile_" + 0 + i + "_2_2", "Finance_RPT_" + 0 + i + "_2_2");
+        }
+
+        else //FinFileName_01 & FinFileName_03
+        {
+            dicWCAG_File.Add("FinFile_" + 0 + i + "_1", "Finance_RPT_" + 0 + i + "_1");
+            dicWCAG_File.Add("FinFile_" + 0 + i + "_2", "Finance_RPT_" + 0 + i + "_2");
+        }
+    }
+
+    Dictionary<string, string> dicWCAG_FileName = new Dictionary<string, string>
+        {
+            //學生類    
+            {"StuFileName_01","學生數"},
+            {"StuFileName_02","畢業生數"},
+            {"StuFileName_03","學士班以下延修生數"},
+            {"StuFileName_04","外國學生數"},
+            {"StuFileName_05","僑生、港澳生數"},
+            {"StuFileName_06","大陸學位生數"},
+            {"StuFileName_07","本國學生出國進修交流"},
+            {"StuFileName_08","修讀校際選課人次"},
+            {"StuFileName_09","修讀輔系人次"},
+            {"StuFileName_10","修讀雙主修人次"},
+            {"StuFileName_11","學校建立跨國學位合作（雙聯學制）之校數"},
+            {"StuFileName_12","圖書館統計"},
+            {"StuFileName_13","校舍及校地面積"},
+            {"StuFileName_14","生師比"},
+            {"StuFileName_15_1","專任教師數"},
+            {"StuFileName_15_2","專任教師數增減比率"},
+            {"StuFileName_16","外籍專任教師數"},
+            {"StuFileName_17_1","註冊率"},
+            {"StuFileName_17_2","註冊率"},
+            {"StuFileName_18_1","課程資訊-一般大學"},
+            {"StuFileName_18_2","課程資訊-技專校院"},
+            {"StuFileName_19","畢業生流向與薪資概況"},
+
+            //校務類           
+            {"SchFileName_01","學生宿舍床位數"},
+            {"SchFileName_02","學雜費收費基準"},
+            {"SchFileName_03","弱勢學生助學計畫助學金學生數"},
+            {"SchFileName_04","學雜費減免人數"},
+            {"SchFileName_05","休學人數"},
+            {"SchFileName_06","退學人數"},
+
+            //財務類
+            {"FinFileName_01_1","公立各校財務報表公告網址"},
+            {"FinFileName_01_2","私立各校財務報表公告網址"},
+
+            {"FinFileName_02_1","公立學校財務相關比率"},
+            {"FinFileName_02_2_1","私立學校財務相關比率"},
+            {"FinFileName_02_2_2","私立學校各項收入情形"},
+            {"FinFileName_02_2_3","私立學校各項經常支出情形"},
+            {"FinFileName_02_2_4","私立學校各項資本支出情形"},
+
+            {"FinFileName_03_1","公立各校採購案件公告網址"},
+            {"FinFileName_03_2","私立各校採購案件公告網址"},
+
+            {"FinFileName_04_1_1","查核公立各校財務狀況之結果"},
+            {"FinFileName_04_1_2","查核公立各校財務狀況結果及追蹤辦理情形"},
+            {"FinFileName_04_2_1","委託會計師查核私立各校財務狀況之結果"},
+            {"FinFileName_04_2_2","委託會計師查核私立各校財務狀況結果及追蹤辦理情形"}
+    };
+    #endregion
+
+    #region old_Wcag_StuFileName
+    string sWCAG_FileName_01 = "學生數";
+    string sWCAG_FileName_02 = "畢業生數";
+    string sWCAG_FileName_03 = "學士班以下延修生數";
+    string sWCAG_FileName_04 = "外國學生數";
+    string sWCAG_FileName_05 = "僑生、港澳生數";
+    string sWCAG_FileName_06 = "大陸學位生數";
+    string sWCAG_FileName_07 = "本國學生出國進修交流";
+    string sWCAG_FileName_08 = "修讀校際選課人次";
+    string sWCAG_FileName_09 = "修讀輔系人次";
+    string sWCAG_FileName_10 = "修讀雙主修人次";
+    string sWCAG_FileName_11 = "學校建立跨國學位合作（雙聯學制）之校數";
+    string sWCAG_FileName_12 = "圖書館統計";
+    string sWCAG_FileName_13 = "校舍及校地面積";
+    string sWCAG_FileName_14 = "生師比";
+    string sWCAG_FileName_15_1 = "專任教師數";
+    string sWCAG_FileName_15_2 = "專任教師數增減比率";
+    string sWCAG_FileName_16 = "外籍專任教師數";
+    string sWCAG_FileName_17_1 = "註冊率";
+    string sWCAG_FileName_17_2 = "註冊率";
+    string sWCAG_FileName_18_1 = "課程資訊-一般大學";
+    string sWCAG_FileName_18_2 = ".課程資訊-技專校院";
+    string sWCAG_FileName_19 = "畢業生流向與薪資概況";
+
+    //校務類
+    string SWCAG_SchFileName_01 = "學生宿舍床位數";
+    string SWCAG_SchFileName_02 = "學雜費收費基準";
+    string SWCAG_SchFileName_03 = "弱勢學生助學計畫助學金學生數";
+    string SWCAG_SchFileName_04 = "學雜費減免人數";
+    string SWCAG_SchFileName_05 = "休學人數";
+    string SWCAG_SchFileName_06 = "退學人數";
+
+    //財務類
+    string SWCAG_FinFileName_01_1 = "公立各校財務報表公告網址";
+    string SWCAG_FinFileName_01_2 = "私立各校財務報表公告網址";
+
+    string SWCAG_FinFileName_02_1 = "公立學校財務相關比率";
+    string SWCAG_FinFileName_02_2_1 = "私立學校財務相關比率";
+    string SWCAG_FinFileName_02_2_2 = "私立學校各項收入情形";
+    string SWCAG_FinFileName_02_2_3 = "私立學校各項經常支出情形";
+    string SWCAG_FinFileName_02_2_4 = "私立學校各項資本支出情形";
+
+    string SWCAG_FinFileName_03_1 = "公立各校採購案件公告網址";
+    string SWCAG_FinFileName_03_2 = "私立各校採購案件公告網址";
+
+    string SWCAG_FinFileName_04_1_1 = "查核公立各校財務狀況之結果";
+    string SWCAG_FinFileName_04_1_2 = "查核公立各校財務狀況結果及追蹤辦理情形";
+    string SWCAG_FinFileName_04_2_1 = "委託會計師查核私立各校財務狀況之結果";
+    string SWCAG_FinFileName_04_2_2 = "委託會計師查核私立各校財務狀況結果及追蹤辦理情形";
+    #endregion
+    }
+
+
+
+    @section MainContent
+    {
+        @Html.Hidden("HideRptType")
+
+    <div class="container">
+        <div class="path">
+          <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+           :::
+            </a>
+            網站尋覽列：
+            @*<a href="/Home/Index"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>*@
+            <a href="@Url.Action("Index", "OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            <a href="@Url.Action("DataDownload", "Home",new { RptType=sRptType})">@*<i class="fa fa-download" aria-hidden="true">*@</i> 歷史資訊(105學年度以前)</a>
+        </div>
+    </div>
+
+    <article>
+        <div class="container">
+            <div class="bordered-tab-contents">
+                <ul id="Query_Tab" class="nav nav-tabs">
+                    <li id="Student" class="active">
+                        <a data-toggle="pill" href="#Student_List">學生類</a>
+                    </li>
+
+                    <li id="Teacher" >
+                        <a data-toggle="pill" href="#Teacher_List">教職類</a>
+                    </li>
+
+                    <li id="School">
+                        <a data-toggle="pill" href="#School_List">校務類</a>
+                    </li>
+
+                    <li id="Finance">
+                        <a data-toggle="pill" href="#Finance_List">財務類</a>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <div id="Student_List" class="tab-pane fade in active">
+                        <table class="table table-striped">
+
+                            @*學生類titile*@
+                            <thead>
+                                <tr>
+                                    <th id="@sWCAG_Type">類別</th>
+                                    <th id="@sWCAG_FileName">公開項目檔案名稱</th>
+                                    <th id="@sWCAG_Xlsx">.xlsx</th>
+                                    <th id="@sWCAG_Ods">.ods</th>
+                                    <th id="@sWCAG_Csv">.csv (UTF-8)</th>
+                                </tr>
+                            </thead>
+
+                            @*學生類內容*@
+                            <tbody>
+                                <tr>
+
+                                    <td headers="@sWCAG_Type">學生類</td>
+
+                                    <td headers="@sWCAG_FileName">1.@dicWCAG_FileName["StuFileName_01"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_01"] 下載]  @dicWCAG_File["StuFile_01"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N010000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_01"] 下載]  @dicWCAG_File["StuFile_01"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N010000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a  class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_01"] 下載]  @dicWCAG_File["StuFile_01"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N010000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td headers="@sWCAG_Type">學生類</td>
+                                    <td headers="@sWCAG_FileName">2.@dicWCAG_FileName["StuFileName_02"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件
+                                @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_02"] 下載]  @dicWCAG_File["StuFile_02"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N020000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_02"] 下載]  @dicWCAG_File["StuFile_02"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N020000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a  class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_02"] 下載]  @dicWCAG_File["StuFile_02"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N020000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td headers="@sWCAG_Type">學生類</td>
+                                    <td headers="@sWCAG_FileName">3.@dicWCAG_FileName["StuFileName_03"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_03"] 下載]  @dicWCAG_File["StuFile_03"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N030000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a  class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_03"] 下載]  @dicWCAG_File["StuFile_03"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N030000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a  class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_03"] 下載]  @dicWCAG_File["StuFile_03"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N030000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td headers="@sWCAG_Type">學生類</td>
+                                    <td headers="@sWCAG_FileName">4.@dicWCAG_FileName["StuFileName_04"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_04"] 下載]  @dicWCAG_File["StuFile_04"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N040000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a  class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_04"] 下載]  @dicWCAG_File["StuFile_04"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N040000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a  class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_04"] 下載]  @dicWCAG_File["StuFile_04"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N040000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td headers="@sWCAG_Type">學生類</td>
+                                    <td headers="@sWCAG_FileName">5.@dicWCAG_FileName["StuFileName_05"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_05"] 下載]  @dicWCAG_File["StuFile_05"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N050000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a  class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_05"] 下載]  @dicWCAG_File["StuFile_05"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N050000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a  class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_05"] 下載]  @dicWCAG_File["StuFile_05"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N050000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td headers="@sWCAG_Type">學生類</td>
+                                    <td headers="@sWCAG_FileName">6.@dicWCAG_FileName["StuFileName_06"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_06"] 下載]  @dicWCAG_File["StuFile_06"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N060000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a  class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_06"] 下載]  @dicWCAG_File["StuFile_06"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N060000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a  class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_06"] 下載]  @dicWCAG_File["StuFile_06"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N060000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td headers="@sWCAG_Type">學生類</td>
+                                    <td headers="@sWCAG_FileName">7.@dicWCAG_FileName["StuFileName_07"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_07"] 下載]  @dicWCAG_File["StuFile_07"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N070000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a  class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_07"] 下載]  @dicWCAG_File["StuFile_07"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N070000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a  class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_07"] 下載]  @dicWCAG_File["StuFile_07"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N070000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td headers="@sWCAG_Type">學生類</td>
+                                    <td headers="@sWCAG_FileName">8.@dicWCAG_FileName["StuFileName_08"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_08"] 下載]  @dicWCAG_File["StuFile_08"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N080000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a  class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_08"] 下載]  @dicWCAG_File["StuFile_08"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N080000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a  class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_08"] 下載]  @dicWCAG_File["StuFile_08"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N080000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td headers="@sWCAG_Type">學生類</td>
+                                    <td headers="@sWCAG_FileName">9.@dicWCAG_FileName["StuFileName_09"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_09"] 下載]  @dicWCAG_File["StuFile_09"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N090000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_09"] 下載]  @dicWCAG_File["StuFile_09"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N090000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_09"] 下載]  @dicWCAG_File["StuFile_09"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N090000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td headers="@sWCAG_Type">學生類</td>
+                                    <td headers="@sWCAG_FileName">10.@dicWCAG_FileName["StuFileName_10"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_10"] 下載]  @dicWCAG_File["StuFile_10"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N100000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_10"] 下載]  @dicWCAG_File["StuFile_10"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N100000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_10"] 下載]  @dicWCAG_File["StuFile_10"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N100000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td headers="@sWCAG_Type">學生類</td>
+                                    <td headers="@sWCAG_FileName">11.@dicWCAG_FileName["StuFileName_11"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_11"] 下載]  @dicWCAG_File["StuFile_11"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N110000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_11"] 下載]  @dicWCAG_File["StuFile_11"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N110000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_11"] 下載]  @dicWCAG_File["StuFile_11"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N110000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td headers="@sWCAG_Type">學生類</td>
+                                    <td headers="@sWCAG_FileName">12.@dicWCAG_FileName["StuFileName_14"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_14"] 下載]  @dicWCAG_File["StuFile_14"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N140000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_14"] 下載]  @dicWCAG_File["StuFile_14"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N140000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_14"] 下載]  @dicWCAG_File["StuFile_14"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N140000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td headers="@sWCAG_Type">學生類</td>
+                                    <td headers="@sWCAG_FileName">13-1.@dicWCAG_FileName["StuFileName_17_1"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_17_1"] 下載]  @dicWCAG_File["StuFile_17_1"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N170100_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_17_1"] 下載]  @dicWCAG_File["StuFile_17_1"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N170100_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_17_1"] 下載]  @dicWCAG_File["StuFile_17_1"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N170100_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td headers="@sWCAG_Type">學生類</td>
+                                    <td headers="@sWCAG_FileName">13-2.@dicWCAG_FileName["StuFileName_17_2"]</td>
+
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_17_2"] 下載]  @dicWCAG_File["StuFile_17_2"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N170200_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_17_2"] 下載]  @dicWCAG_File["StuFile_17_2"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N170200_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_17_2"] 下載]  @dicWCAG_File["StuFile_17_2"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N170200_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td headers="@sWCAG_Type">學生類</td>
+                                    <td headers="@sWCAG_FileName">14.@dicWCAG_FileName["SchFileName_05"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["SchFileName_05"] 下載]  @dicWCAG_File["SchFile_05"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "SCL_N050000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["SchFileName_05"] 下載]  @dicWCAG_File["SchFile_05"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "SCL_N050000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["SchFileName_05"] 下載]  @dicWCAG_File["SchFile_05"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "SCL_N050000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td headers="@sWCAG_Type">學生類</td>
+                                    <td headers="@sWCAG_FileName">15.@dicWCAG_FileName["SchFileName_06"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["SchFileName_06"] 下載]  @dicWCAG_File["SchFile_06"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "SCL_N060000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["SchFileName_06"] 下載]  @dicWCAG_File["SchFile_06"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "SCL_N060000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["SchFileName_06"] 下載]  @dicWCAG_File["SchFile_06"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "SCL_N060000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td headers="@sWCAG_Type">學生類</td>
+                                    <td headers="@sWCAG_FileName">16-1.@dicWCAG_FileName["StuFileName_18_1"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_18_1"] 下載]  @dicWCAG_File["StuFile_18_1"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N180100_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_18_1"] 下載]  @dicWCAG_File["StuFile_18_1"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N180100_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_18_1"] 下載]  @dicWCAG_File["StuFile_18_1"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N180100_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td headers="@sWCAG_Type">學生類</td>
+                                    <td headers="@sWCAG_FileName">16-2.@dicWCAG_FileName["StuFileName_18_2"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_18_2"] 下載]  @dicWCAG_File["StuFile_18_2"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N180200_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_18_2"] 下載]  @dicWCAG_File["StuFile_18_2"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N180200_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_18_2"] 下載]  @dicWCAG_File["StuFile_18_2"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N180200_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr rowspan="2">
+                                    <td headers="@sWCAG_Type">學生類</td>
+                                    <td headers="@sWCAG_FileName">17.@dicWCAG_FileName["StuFileName_19"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_19"] 下載]  @dicWCAG_File["StuFile_19"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N19000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_19"] 下載]  @dicWCAG_File["StuFile_19"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N190000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_19"] 下載]  @dicWCAG_File["StuFile_19"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N190000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+
+                                    @*pdf*@
+                                    @*<td>
+
+                            </td>*@
+                                </tr>
+
+                                <tr>
+                                    <td>&nbsp;</td>
+                                    <td>&nbsp;</td>
+                                    <td colspan="3">
+                                        <a class="btn btn-danger" title="[下載  統計說明] Student_RPT_19.pdf"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N19000_E04" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> 統計說明下載
+                                        </a>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <div id="Teacher_List" class="tab-pane fade">
+                        <table class="table table-striped">
+
+                            @*教職類titile*@
+                            <thead>
+                                <tr>
+                                    <th id="@sWCAG_Type">類別</th>
+                                    <th id="@sWCAG_FileName">公開項目檔案名稱</th>
+                                    <th id="@sWCAG_Xlsx">.xlsx</th>
+                                    <th id="@sWCAG_Ods">.ods</th>
+                                    <th id="@sWCAG_Csv">.csv (UTF-8)</th>
+                                </tr>
+                            </thead>
+
+                            @*教職類內容*@
+                            <tbody>
+                                
+                                <tr>
+                                    <td headers="@sWCAG_Type">教職類</td>
+                                    <td headers="@sWCAG_FileName">1-1.@dicWCAG_FileName["StuFileName_15_1"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_15_1"] 下載]  @dicWCAG_File["StuFile_15_1"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N150100_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_15_1"] 下載]  @dicWCAG_File["StuFile_15_1"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N150100_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_15_1"] 下載]  @dicWCAG_File["StuFile_15_1"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N150100_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td headers="@sWCAG_Type">教職類</td>
+                                    <td headers="@sWCAG_FileName">1-2.@dicWCAG_FileName["StuFileName_15_2"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_15_2"] 下載]  @dicWCAG_File["StuFile_15_2"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N150200_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_15_2"] 下載]  @dicWCAG_File["StuFile_15_2"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N150200_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_15_2"] 下載]  @dicWCAG_File["StuFile_15_2"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N150200_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td headers="@sWCAG_Type">教職類</td>
+                                    <td headers="@sWCAG_FileName">2.@dicWCAG_FileName["StuFileName_16"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_16"] 下載]  @dicWCAG_File["StuFile_16"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N160000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_16"] 下載]  @dicWCAG_File["StuFile_16"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N160000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_16"] 下載]  @dicWCAG_File["StuFile_16"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N160000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <div id="School_List" class="tab-pane fade">
+                        <table class="table table-striped">
+
+                            @*校務類titile*@
+                            <thead>
+                                <tr>
+                                    <th id="@sWCAG_Type">類別</th>
+                                    <th id="@sWCAG_FileName">公開項目檔案名稱</th>
+                                    <th id="@sWCAG_Xlsx">.xlsx</th>
+                                    <th id="@sWCAG_Ods">.ods</th>
+                                    <th id="@sWCAG_Csv">.csv (UTF-8)</th>
+                                </tr>
+                            </thead>
+
+                            @*校務類內容*@
+                            <tbody>
+                                <tr>
+                                    <td headers="@sWCAG_Type">校務類</td>
+
+                                    <td headers="@sWCAG_FileName">1.@dicWCAG_FileName["SchFileName_01"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["SchFileName_01"] 下載]  @dicWCAG_File["SchFile_01"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "SCL_N010000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["SchFileName_01"] 下載]  @dicWCAG_File["SchFile_01"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "SCL_N010000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["SchFileName_01"] 下載]  @dicWCAG_File["SchFile_01"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "SCL_N010000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td headers="@sWCAG_Type">校務類</td>
+                                    <td headers="@sWCAG_FileName">2.@dicWCAG_FileName["SchFileName_02"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["SchFileName_02"] 下載]  @dicWCAG_File["SchFile_02"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "SCL_N020000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["SchFileName_02"] 下載]  @dicWCAG_File["SchFile_02"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "SCL_N020000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["SchFileName_02"] 下載]  @dicWCAG_File["SchFile_02"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "SCL_N020000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td headers="@sWCAG_Type">校務類</td>
+                                    <td headers="@sWCAG_FileName">3.@dicWCAG_FileName["SchFileName_03"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["SchFileName_03"] 下載]  @dicWCAG_File["SchFile_03"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "SCL_N030000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["SchFileName_03"] 下載]  @dicWCAG_File["SchFile_03"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "SCL_N030000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["SchFileName_03"] 下載]  @dicWCAG_File["SchFile_03"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "SCL_N030000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td headers="@sWCAG_Type">校務類</td>
+                                    <td headers="@sWCAG_FileName">4.@dicWCAG_FileName["SchFileName_04"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["SchFileName_04"] 下載]  @dicWCAG_File["SchFile_04"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "SCL_N040000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["SchFileName_04"] 下載]  @dicWCAG_File["SchFile_04"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "SCL_N040000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["SchFileName_04"] 下載]  @dicWCAG_File["SchFile_04"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "SCL_N040000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td headers="@sWCAG_Type">校務類</td>
+                                    <td headers="@sWCAG_FileName">5.@dicWCAG_FileName["StuFileName_12"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_12"] 下載]  @dicWCAG_File["StuFile_12"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N120000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_12"] 下載]  @dicWCAG_File["StuFile_12"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N120000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_12"] 下載]  @dicWCAG_File["StuFile_12"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N120000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td headers="@sWCAG_Type">校務類</td>
+                                    <td headers="@sWCAG_FileName">6.@dicWCAG_FileName["StuFileName_13"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_13"] 下載]  @dicWCAG_File["StuFile_13"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N130000_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_13"] 下載]  @dicWCAG_File["StuFile_13"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N130000_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_13"] 下載]  @dicWCAG_File["StuFile_13"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N130000_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <div id="Finance_List" class="tab-pane fade">
+                        <table class="table table-striped">
+
+                            @*財務類title*@
+                            <thead>
+                                <tr>
+                                    <th id="@sWCAG_Type">類別</th>
+                                    <th id="@sWCAG_FileName">公開項目檔案名稱</th>
+                                    <th id="@sWCAG_Xlsx">.xlsx</th>
+                                    <th id="@sWCAG_Ods">.ods</th>
+                                    <th id="@sWCAG_Csv">.csv (UTF-8)</th>
+                                </tr>
+                            </thead>
+
+                            @*財務類內容*@
+                            <tbody>
+                                <tr>
+                                    <td id="@sWCAG_Type">財務類</td>
+                                    <td headers="@sWCAG_FileName">1-1.@dicWCAG_FileName["FinFileName_01_1"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["FinFileName_01_1"] 下載]  @dicWCAG_File["FinFile_01_1"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N010100_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["FinFileName_01_1"] 下載]  @dicWCAG_File["FinFile_01_1"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N010100_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["FinFileName_01_1"] 下載]  @dicWCAG_File["FinFile_01_1"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N010100_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td id="@sWCAG_Type">財務類</td>
+                                    <td headers="@sWCAG_FileName">1-2.@dicWCAG_FileName["FinFileName_01_2"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["FinFileName_01_2"] 下載]  @dicWCAG_File["FinFile_01_2"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N010200_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["FinFileName_01_2"] 下載]  @dicWCAG_File["FinFile_01_2"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N010200_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["FinFileName_01_2"] 下載]  @dicWCAG_File["FinFile_01_2"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N010200_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td id="@sWCAG_Type">財務類</td>
+                                    <td headers="@sWCAG_FileName">2-1.@dicWCAG_FileName["FinFileName_02_1"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["FinFileName_02_1"] 下載]  @dicWCAG_File["FinFile_02_1"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N020100_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["FinFileName_02_1"] 下載]  @dicWCAG_File["FinFile_02_1"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N020100_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["FinFileName_02_1"] 下載]  @dicWCAG_File["FinFile_02_1"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N020100_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td id="@sWCAG_Type">財務類</td>
+                                    <td headers="@sWCAG_FileName">2-2-1.@dicWCAG_FileName["FinFileName_02_2_1"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["FinFileName_02_2_1"] 下載]  @dicWCAG_File["FinFile_02_2_1"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N020201_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["FinFileName_02_2_1"] 下載]  @dicWCAG_File["FinFile_02_2_1"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N020201_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["FinFileName_02_2_1"] 下載]  @dicWCAG_File["FinFile_02_2_1"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N020201_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td id="@sWCAG_Type">財務類</td>
+                                    <td headers="@sWCAG_FileName">2-2-2.@dicWCAG_FileName["FinFileName_02_2_2"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["FinFileName_02_2_2"] 下載]  @dicWCAG_File["FinFile_02_2_2"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N020202_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["FinFileName_02_2_2"] 下載]  @dicWCAG_File["FinFile_02_2_2"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N020202_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["FinFileName_02_2_2"] 下載]  @dicWCAG_File["FinFile_02_2_2"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N020202_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td id="@sWCAG_Type">財務類</td>
+                                    <td headers="@sWCAG_FileName">2-2-3.@dicWCAG_FileName["FinFileName_02_2_3"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["FinFileName_02_2_3"] 下載]  @dicWCAG_File["FinFile_02_2_3"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N020203_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["FinFileName_02_2_3"] 下載]  @dicWCAG_File["FinFile_02_2_3"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N020203_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["FinFileName_02_2_3"] 下載]  @dicWCAG_File["FinFile_02_2_3"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N020203_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td id="@sWCAG_Type">財務類</td>
+                                    <td headers="@sWCAG_FileName">2-2-4.@dicWCAG_FileName["FinFileName_02_2_4"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["FinFileName_02_2_4"] 下載]  @dicWCAG_File["FinFile_02_2_4"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N020204_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["FinFileName_02_2_4"] 下載]  @dicWCAG_File["FinFile_02_2_4"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N020204_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["FinFileName_02_2_4"] 下載]  @dicWCAG_File["FinFile_02_2_4"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N020204_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td id="@sWCAG_Type">財務類</td>
+                                    <td headers="@sWCAG_FileName">3-1.@dicWCAG_FileName["FinFileName_03_1"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["FinFileName_03_1"] 下載]  @dicWCAG_File["FinFile_03_1"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N030100_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["FinFileName_03_1"] 下載]  @dicWCAG_File["FinFile_03_1"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N030100_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["FinFileName_03_1"] 下載]  @dicWCAG_File["FinFile_03_1"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N030100_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>財務類</td>
+                                    <td headers="@sWCAG_FileName">3-2.私立各校採購案件公告網址</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["FinFileName_03_2"] 下載]  @dicWCAG_File["FinFile_03_2"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N030200_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["FinFileName_03_2"] 下載]  @dicWCAG_File["FinFile_03_2"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N030200_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["FinFileName_03_2"] 下載]  @dicWCAG_File["FinFile_03_2"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N030200_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td id="@sWCAG_Type">財務類</td>
+                                    <td headers="@sWCAG_FileName">4-1-1.@dicWCAG_FileName["FinFileName_04_1_1"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["FinFileName_04_1_1"] 下載]  @dicWCAG_File["FinFile_04_1_1"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N040101_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["FinFileName_04_1_1"] 下載]  @dicWCAG_File["FinFile_04_1_1"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N040101_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["FinFileName_04_1_1"] 下載]  @dicWCAG_File["FinFile_04_1_1"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N040101_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td id="@sWCAG_Type">財務類</td>
+                                    <td headers="@sWCAG_FileName">4-1-2.@dicWCAG_FileName["FinFileName_04_1_2"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["FinFileName_04_1_2"] 下載]  @dicWCAG_File["FinFile_04_1_2"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N040102_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["FinFileName_04_1_2"] 下載]  @dicWCAG_File["FinFile_04_1_2"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N040102_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["FinFileName_04_1_2"] 下載]  @dicWCAG_File["FinFile_04_1_2"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N040102_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td id="@sWCAG_Type">財務類</td>
+                                    <td headers="@sWCAG_FileName">4-2-1.@dicWCAG_FileName["FinFileName_04_2_1"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["FinFileName_04_2_1"] 下載]  @dicWCAG_File["FinFile_04_2_1"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N040201_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["FinFileName_04_2_1"] 下載]  @dicWCAG_File["FinFile_04_2_1"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N040201_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["FinFileName_04_2_1"] 下載]  @dicWCAG_File["FinFile_04_2_1"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N040201_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td id="@sWCAG_Type">財務類</td>
+                                    <td headers="@sWCAG_FileName">4-2-2.@dicWCAG_FileName["FinFileName_04_2_2"]</td>
+                                    @*xlsx*@
+                                    <td headers="@sWCAG_Xlsx">
+                                        @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
+                                        @*sFileCode = 主檔名,編號,副檔名*@
+                                        <a class="btn btn-success" title="[@dicWCAG_FileName["FinFileName_04_2_2"] 下載]  @dicWCAG_File["FinFile_04_2_2"] .xlsx"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N040202_E01" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                        </a>
+                                    </td>
+
+                                    @*csv*@
+                                    <td headers="@sWCAG_Ods">
+                                        <a class="btn btn-warning" title="[@dicWCAG_FileName["FinFileName_04_2_2"] 下載]  @dicWCAG_File["FinFile_04_2_2"] .ods"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N040202_E03" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                        </a>
+                                    </td>
+
+                                    @*ods*@
+                                    <td headers="@sWCAG_Csv">
+                                        <a class="btn btn-primary" title="[@dicWCAG_FileName["FinFileName_04_2_2"] 下載]  @dicWCAG_File["FinFile_04_2_2"] .csv"
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "FIN_N040202_E02" })">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                        </a>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        
+    </article>
+
+}
+
+@section scripts
+{
+    <script language="javascript" type="text/javascript">
+
+        $(document).ready(function ()
+        {
+            //無障礙2.0分頁名稱
+            //更改title名稱以符合EV1080200　提供網頁的描述性標題
+            $('#Head_Title').text("教育部大專校院校務資訊公開- 資料下載");
+            
+            //當使用者查詢完,按上一步時,可以回到原頁面
+            var strHideRptType = $("#HideRptType").val();
+
+            //設定活動的Tab    
+            //funSetActiveTab(strHideRptType)
+
+            //if(HideRptType == "學生類")
+            //{
+            //    ShowStudent();
+            //}
+
+            //if (HideRptType == "校務類")
+            //{
+            //    ShowSchool();
+            //}
+
+            //if (HideRptType == "財務類")
+            //{
+            //    ShowFinance();
+            //}
+
+            //=======================================
+            //切換Tab時,
+            $(".nav-tabs a").click(function () {
+
+                $(this).tab('show');
+                //alert($(this).text());
+                //當Tab改變,改變HideRptType Lable值
+                $("#HideRptType").val($(this).text());
+            });
+
+        });
+
+        //設定活動Tab
+        function funSetActiveTab(strHideRptType) {
+
+            var strTabName = "";
+
+            if (strHideRptType == "學生類" || strHideRptType == "") {
+                strTabName = "#Student";
+            }
+            else if (strHideRptType == "校務類") {
+                strTabName = "#School";
+            }
+            else if (strHideRptType == "財務類") {
+                strTabName = "#Finance";
+            }
+
+            //清掉<li class=active>
+            $("#Query_Tab > li").each(function () {
+                $(this).removeClass('active')
+            });
+
+            //清掉<div class=in active>
+            $("#Query_List > div").each(function () {
+                $(this).removeClass('in active')
+            });
+
+            //設定<li class=active>         
+            $(strTabName).addClass('active');
+
+            //設定<div class=in active>            
+            strTabName = strTabName + '_List';
+            $(strTabName).addClass('in active');
+
+            //alert(strTabName) 
+        }
+
+        //function ShowStudent()
+        //{
+        //    //Tab設為active
+        //    $('#Student, #School, #Finance').removeClass('active');
+        //    $('#Student').addClass('active');
+
+        //    //Tab內容設為in active
+        //    $('#StudentItmes, #SchoolItmes, #FinanceItmes').removeClass('in active');
+        //    $('#StudentItmes').addClass('in active');
+
+        //}
+
+        //function ShowSchool() {
+
+        //    $('#Student, #School, #Finance').removeClass('active');
+        //    $('#School').addClass('active');
+
+        //    $('#StudentItmes, #SchoolItmes, #FinanceItmes').removeClass('in active');
+        //    $('#SchoolItmes').addClass('in active');
+        //}
+
+        //function ShowFinance()
+        //{
+        //    $('#Student, #School, #Finance').removeClass('active');
+        //    $('#Finance').addClass('active');
+
+        //    $('#StudentItmes, #SchoolItmes, #FinanceItmes').removeClass('in active');
+        //    $('#FinanceItmes').addClass('in active');
+        //}
+
+        //function dicWCAG_Stu()
+        //{
+        //    $("input[id^='but']").each(function (i) {
+        //        $(this).click(function () {
+        //            $("#co_" + (i + 1)).html("changed" + (i + 1));
+        //        });
+        //    });
+        //}
+
+
+    </script>
+
+}
+
+@*@section scripts
+{
+    <script  language="javascript" type="text/javascript">
+
+        $(document).ready(function()
+        {
+             $(".nav-tabs a").click(function(){
+                $(this).tab('show');
+              });
+
+        });
+
+    </script>
+}*@

@@ -1,0 +1,45 @@
+﻿@using OpenData.Models.PageParameter
+@using OpenData.Models.CardModel.Teacher
+@model UniversityRegularTeacherClassHourCardModel
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
+            @if (Model == null)
+            {
+                <strong>專任教師平均每週授課時數</strong>
+                <br />
+                <span style="font-size:24px"> 無相關數據</span>
+            }
+            else
+            {
+                <strong>專任教師平均每週授課時數</strong>
+                <br />
+                <span style="font-size:24px">教授：@String.Format("{0:#,##0.#####}", Model.Professor)小時</span>
+                <br />
+                <span style="font-size:24px">副教授：@String.Format("{0:#,##0.#####}", Model.AssociateProfessor)小時</span>
+                <br />
+                <span style="font-size:24px">助理教授：@String.Format("{0:#,##0.#####}", Model.AssistantProfessor)小時</span>
+                <br />
+                <span style="font-size:24px">講師：@String.Format("{0:#,##0.#####}", Model.Lecturer)小時</span>
+                <br />
+                <span style="font-size:24px">其他教師：@String.Format("{0:#,##0.#####}", Model.Other)小時</span>
+            }
+
+        </h2>
+        <p align="justify">
+            <strong>說明：</strong>
+            <br />
+            @*@Model.Definition*@
+            係統計學校聘任專任教師之實際授課時數，並分別以【教授、副教授、助理教授、講師、其他教師】等職級進行計算，且其授課時數大於0小時者。其計算公式為學校教師【各該職級每週授課時數加總】除以【各該職級之教師總人數】之平均。
+        </p>
+    </div>
+    @if (Model != null)
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>
+
+
+

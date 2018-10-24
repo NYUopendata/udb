@@ -1,0 +1,84 @@
+﻿
+@{
+    ViewBag.Title = "聯絡我們";
+    Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
+}
+
+
+@section MainContent
+{
+<div class="container">
+
+        <div class="path">
+            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+                :::
+            </a>
+            網站尋覽列：
+            <a href="@Url.Action("Index", "OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            <a href="@Url.Action("Contact", "Home")"><i class="fa fa-graduation-cap" aria-hidden="true"></i> 聯絡我們</a>
+        </div>
+  
+
+    <ul class="box36" style="list-style-type:none; margin-top:0px;">
+        <li style="list-style-type:none;" id="subitem">
+            <h3>聯絡方式，請參考下方資訊</h3>
+
+            <table class="table">
+
+                <thead>
+                    <tr>
+                        <th>相關人員</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>行政：謝小姐</td>
+
+                    </tr>
+                    <tr>
+                        <td>系統：羅先生</td>
+                    </tr>
+
+                </tbody>
+
+
+
+                <thead>
+                    <tr>
+                        <th>聯絡電話</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>電話：(05)534-2601</td>
+
+                    </tr>
+                    <tr>
+                        <td>分機：5370</td>
+                    </tr>
+
+                </tbody>
+
+
+                <thead>
+                    <tr>
+                        <th>電子信箱</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>信箱：<a href="mailto:opendata@yuntech.edu.tw"><font color="blue">opendata@yuntech.edu.tw</font></a></td>
+
+                    </tr>
+
+                </tbody>
+            </table>
+        </li>
+    </ul>
+
+</div>
+}

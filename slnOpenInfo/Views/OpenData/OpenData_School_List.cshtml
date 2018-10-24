@@ -1,0 +1,111 @@
+﻿@{
+    ViewBag.Title = "查詢結果";
+    Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
+}
+
+@model OpenData.Models.ViewModel.OpenData_School_List_ViewModel
+
+@*@model IEnumerable<OpenData.Models.Tbl_Student_01_View>
+    @using OpenData.Helpers
+    @using OpenData.Models*@
+
+@section MainContent
+{
+    <div class="container">
+        <div class="path">
+            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+                :::
+            </a>
+            網站尋覽列：
+            <a href="@Url.Action("Index","OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+            @*<i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="/Home/DataDownload?RptType=@sRptType"><i class="fa fa-download" aria-hidden="true"></i> 資料下載</a>*@
+        </div>
+    </div>
+
+    <article>
+        <div class="container table-responsive">
+            <div id="pContent" class="cleanBoth">
+                <div class="h20"></div>
+                <section id="pBQbox">
+
+                    <div class="cataArea qBox">
+                        <div class="top"></div>
+                        <div class="cnt">
+                            <h3>@Model.UNIVERSITY_KIND  @Model.UNIVERSITY_TYPE</h3>
+
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        @*<th class="kiketable-th">學年度</th>
+                                        <th class="kiketable-th">學期</th>*@
+                                        <th class="kiketable-th">設立別</th>
+                                        <th class="kiketable-th">學校類別</th>
+                                        <th class="kiketable-th">學校名稱</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    @if (Model.School_List.Count() > 0)
+                                    {
+                                        foreach (var item in Model.School_List)
+                                        {
+                                            <tr>
+                                                @*<td style="text-align:left">
+                                                    @item.YEAR
+                                                </td>
+                                                <td style="text-align:left">
+                                                    @item.SEMESTER
+                                                </td>*@
+                                                <td style="text-align:left">
+                                                    @{if (item.UNIVERSITY_KIND == "Public")
+                                                        { <p>公立</p>}
+                                                        else
+                                                        { <p>私立</p>}
+                                                    }
+                                                </td>
+                                                <td style="text-align:left">
+                                                    @{ switch (item.UNIVERSITY_TYPE)
+                                                        {
+                                                            case "Reg":
+                                                                <p>一般大學</p>
+                                                                break;
+                                                            case "Rel":
+                                                                <p>一般大學</p>
+                                                                break;
+                                                            case "Tech":
+                                                                <p>技專校院</p>
+                                                                break;
+                                                        }}
+                                                </td>
+                                                <td style="text-align:left">
+                                                    @Html.ActionLink(@item.UNIVERSITY_NAME, "StatCardList", "OpenData", new {
+                                                   CardType = "University",
+                                                   UNIVERSITY_KEY = item.UNIVERSITY_KEY,
+                                                   UNIVERSITY_ID = item.UNIVERSITY_ID,
+                                                   UNIVERSITY_NAME = item.UNIVERSITY_NAME,
+                                               }, new { title = @item.UNIVERSITY_NAME })
+                                                </td>
+                                            </tr>
+
+                                        }
+                                    }else
+                                    {                                        
+                                        <tr>
+                                            <td colspan="3" class="text-center">查無相關學校</td>
+                                        </tr>
+                                    }
+
+                                </tbody>
+                            </table>
+
+                        </div>
+                        <div class="bot"></div>
+                    </div>
+
+                </section>
+            </div>
+        </div>
+    </article>
+}

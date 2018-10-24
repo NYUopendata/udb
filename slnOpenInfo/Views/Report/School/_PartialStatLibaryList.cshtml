@@ -1,0 +1,407 @@
+﻿@{
+    Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
+}
+@using OpenData.Helpers.UI.Pagination
+@using IP_Web.ReportBase.FormModel
+@using IP_Web.Service.School.OpenData.ViewModel
+@model FormModel<StatLibaryViewModel>
+
+@*@section FormheadingContent
+    {
+        <h3 class="panel-title">@Model.FormName</h3>
+    }*@
+
+
+
+@section ResultheadingContent
+{
+    <h3 class="panel-title">查詢結果</h3>
+}
+
+@section FilterDownLoadContent
+{
+<div class="FilterDownLoad">
+    <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+    <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+    <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+    @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+    <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+    <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})"  title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+</div>
+    }
+
+
+   @{
+       //以符合無障礙sWCAG 使用 id &headers
+       string sWCAG_NoData = "NoData";
+       string sWCAG_Year = "Year";
+       string sWCAG_Sch = "School";
+       //string sWCAG_Dname = "Department_Name";
+       //string sWCAG_Sysname = "System_Name";
+       //string sWCAG_Stucount = "Student_Count";
+       string sWCAG_Unkind = "University_Kind";
+       string sWCAG_Untype = "University_Type";
+       string sWCAG_Unname = "University_Name";
+       //string sWCAG_Totalcount = "Total_Count";
+       //string sWCAG_Male = "Male";
+       //string sWCAG_Female = "Female";
+       //string sWCAG_Semester = "Semester";
+       //string sWCAG_Area = "Area";
+       //string sWCAG_SchCount = "SchCount";
+
+       string sWCAG_Library = "Library";
+       string sWCAG_Elibrary = "Elibrary";
+       //Elibrary=>
+       string sWCAG_Lib_Journal = "Lib_Journal"; //K
+       string sWCAG_Lib_Video = "Lib_Video";
+       string sWCAG_Lib_newspaper = "Lib_newspaper";
+       string sWCAG_Lib_Service = "Lib_Service";
+       //Library=>CnBook,EnBook
+       string sWCAG_Lib_CnBook = "Lib_CnBook";
+       string sWCAG_Lib_EnBook = "Lib_EnBook";
+       //Elibrary
+       string sWCAG_Lib_L = "L";
+       string sWCAG_Lib_M = "M";
+       string sWCAG_Lib_N = "N";
+       string sWCAG_Lib_O = "O";
+       //newspaper
+       string sWCAG_Lib_Q = "Q";
+       string sWCAG_Lib_newsJournal = "Lib_newsJournal";
+       string sWCAG_Lib_T = "T";
+       //Lib_Service
+       string sWCAG_Lib_U = "U";
+       string sWCAG_Lib_V = "V";
+       string sWCAG_Lib_W = "W";
+       //Library =>Lib_CnBook
+       string sWCAG_Lib_A = "A";
+       string sWCAG_Lib_B = "B";
+       string sWCAG_Lib_C = "C";
+       string sWCAG_Lib_D = "D";
+       string sWCAG_Lib_E = "E";
+       string sWCAG_Lib_F = "F";
+       string sWCAG_Lib_G = "G";
+       string sWCAG_Lib_H = "H";
+       string sWCAG_Lib_I = "I";
+       //sWCAG_Lib_newspaper=>sWCAG_Lib_newsJournal
+       string sWCAG_Lib_R = "R";
+       string sWCAG_Lib_S = "S";
+
+}
+
+@section ResultBodyContent
+{
+<div class="table-responsive">
+    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+        <thead>
+            <tr>
+                <th id="@sWCAG_Year" style="vertical-align:middle;text-align:center" rowspan="3">
+                    @Html.DisplayNameFor(model => model.Entity.YEAR)
+                </th>
+
+                <th class="text-center" rowspan="3" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                </th>
+                <th class="text-center" rowspan="3" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                </th>
+                <th class="text-center" rowspan="3" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                </th>
+
+                <th id="@sWCAG_Library" colspan="10" style="vertical-align:middle;text-align:center">圖書收藏冊數</th>
+
+                <th id="@sWCAG_Lib_Journal" style="vertical-align:middle;text-align:center" rowspan="3">
+                    期刊合訂本 (含未以圖書編目/冊數)
+                </th>
+
+                <th id="@sWCAG_Elibrary" style="vertical-align:middle;text-align:center" colspan="4">
+                    電子資料(種)
+                </th>
+
+                <th id="@sWCAG_Lib_Video" style="vertical-align:middle;text-align:center" rowspan="3">
+                    視聽資料(件)
+                </th>
+
+                <th id="@sWCAG_Lib_newspaper" style="vertical-align:middle;text-align:center" colspan="4">
+                    現期書報(種)
+                </th>
+
+                <th id="@sWCAG_Lib_Service" style="vertical-align:middle;text-align:center" colspan="4">
+                    圖書館服務(人次)
+                </th>
+            </tr>
+            <tr>             
+                <th headers="@sWCAG_Library" id="@sWCAG_Lib_CnBook" style="vertical-align:middle;text-align:center" colspan="9">
+                    中文圖書
+                </th>
+                <th headers="@sWCAG_Library" id="@sWCAG_Lib_EnBook" style="vertical-align:middle;text-align:center" rowspan="2">
+                    外文圖書
+                </th>
+                <th headers="@sWCAG_Elibrary" id="@sWCAG_Lib_L" style="vertical-align:middle;text-align:center" rowspan="2">
+                    線上資料庫(種)
+                </th>
+                <th headers="@sWCAG_Elibrary" id="@sWCAG_Lib_M" style="vertical-align:middle;text-align:center" rowspan="2">
+                    光碟及其他類型資料庫(種)
+                </th>
+                <th headers="@sWCAG_Elibrary" id="@sWCAG_Lib_N" style="vertical-align:middle;text-align:center" rowspan="2">
+                    電子期刊(種)
+                </th>
+                <th headers="@sWCAG_Elibrary" id="@sWCAG_Lib_O" style="vertical-align:middle;text-align:center" rowspan="2">
+                    電子書(種)
+                </th>
+                <th headers="@sWCAG_Lib_newspaper" id="@sWCAG_Lib_Q" style="vertical-align:middle;text-align:center" rowspan="2">
+                    報紙(種)
+                </th>
+                <th headers="@sWCAG_Lib_newspaper" id="@sWCAG_Lib_newsJournal" style="vertical-align:middle;text-align:center" colspan="2">
+                    期刊
+                </th>
+                <th headers="@sWCAG_Lib_newspaper" id="@sWCAG_Lib_T" style="vertical-align:middle;text-align:center" rowspan="2">
+                    圖書閱覽座位數
+                </th>
+                <th headers="@sWCAG_Lib_Service" id="@sWCAG_Lib_U" style="vertical-align:middle;text-align:center" rowspan="2">
+                    借書(含視聽資料及其他館藏)人次
+                </th>
+                <th headers="@sWCAG_Lib_Service" id="@sWCAG_Lib_V" style="vertical-align:middle;text-align:center" rowspan="2">
+                    圖書(含視聽資料及其他館藏)借閱冊數
+                </th>
+                <th headers="@sWCAG_Lib_Service" id="@sWCAG_Lib_W" style="vertical-align:middle;text-align:center" rowspan="2">
+                    線上及光碟資料庫(含電子書及電子期刊)檢索人次
+                </th>
+            </tr>
+            <tr>
+                <th headers="@sWCAG_Library @sWCAG_Lib_CnBook" id="@sWCAG_Lib_A" style="vertical-align:middle;text-align:center">
+                    @Html.DisplayNameFor(model => model.Entity.D_5_COUNT)
+                </th>
+                <th headers="@sWCAG_Library @sWCAG_Lib_CnBook" id="@sWCAG_Lib_B" style="vertical-align:middle;text-align:center">
+                    @Html.DisplayNameFor(model => model.Entity.D_6_COUNT)
+                </th>
+                <th headers="@sWCAG_Library @sWCAG_Lib_CnBook" id="@sWCAG_Lib_C" style="vertical-align:middle;text-align:center">
+                    @Html.DisplayNameFor(model => model.Entity.D_7_COUNT)
+                </th>
+                <th headers="@sWCAG_Library @sWCAG_Lib_CnBook" id="@sWCAG_Lib_D" style="vertical-align:middle;text-align:center">
+                    @Html.DisplayNameFor(model => model.Entity.D_8_COUNT)
+                </th>
+                <th headers="@sWCAG_Library @sWCAG_Lib_CnBook" id="@sWCAG_Lib_E" style="vertical-align:middle;text-align:center">
+                    @Html.DisplayNameFor(model => model.Entity.D_9_COUNT)
+                </th>
+                <th headers="@sWCAG_Library @sWCAG_Lib_CnBook" id="@sWCAG_Lib_F" style="vertical-align:middle;text-align:center">
+                    @Html.DisplayNameFor(model => model.Entity.D_10_COUNT)
+                </th>
+                <th headers="@sWCAG_Library @sWCAG_Lib_CnBook" id="@sWCAG_Lib_G" style="vertical-align:middle;text-align:center">
+                    @Html.DisplayNameFor(model => model.Entity.D_11_COUNT)
+                </th>
+                <th headers="@sWCAG_Library @sWCAG_Lib_CnBook" id="@sWCAG_Lib_H" style="vertical-align:middle;text-align:center">
+                    @Html.DisplayNameFor(model => model.Entity.D_12_COUNT)
+                </th>
+                <th headers="@sWCAG_Library @sWCAG_Lib_CnBook" id="@sWCAG_Lib_I" style="vertical-align:middle;text-align:center">
+                    @Html.DisplayNameFor(model => model.Entity.D_13_COUNT)
+                </th>
+
+                <th headers="@sWCAG_Lib_newspaper @sWCAG_Lib_newsJournal" id="@sWCAG_Lib_R" style="vertical-align:middle;text-align:center">
+                    中日文(種)
+                </th>
+                <th headers="@sWCAG_Lib_newspaper @sWCAG_Lib_newsJournal" id="@sWCAG_Lib_S" style="vertical-align:middle;text-align:center">
+                    西文(種)
+                </th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.DataList != null)
+{
+    if (Model.DataList.Count() == 0)
+    {
+            <tr role="row">
+                <td class="text-center" colspan="27">查無相關統計資料</td>
+            </tr>
+    }
+    else
+    {
+        foreach (var item in Model.DataList.ToList())
+        {
+            <tr role="row">
+                <td class="text-right">
+                    @Html.DisplayFor(modelItem => item.YEAR)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                </td>
+             
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_5_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_6_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_7_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_8_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_9_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_10_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_11_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_12_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_13_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_14_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_15_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_16_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_17_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_18_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_19_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_20_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_21_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_22_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_23_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_24_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_25_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_26_COUNT)
+                </td>
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_27_COUNT)
+                </td>
+               
+            </tr>
+        }
+    }
+
+}
+        </tbody>
+    </table>
+</div>
+}
+@section ResultFooterContent
+{
+    @if (Model.DataList != null)
+    {
+        @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageNumber")
+    }
+}
+@section ScriptContent
+{
+
+}
+@section DefinitionContent
+{
+    <h2>統計說明：</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><p>學年度</p></td>
+                <td><p>係指【學年度】為篩選條件。</p></td>
+            </tr>
+            <tr>
+                <td><p>設立別</p></td>
+                <td><p>係指【公立、私立】大學校院等分類。</p></td>
+            </tr>
+            <tr>
+                <td><p>學校類別</p></td>
+                <td><p>係指【一般大學、技專校院】等。</p></td>
+            </tr>
+            <tr>
+                <td><p>學校名稱</p></td>
+                <td><p>係指【學校校名】。</p></td>
+            </tr>
+         
+            <tr>
+                <td><p>圖書收藏冊數</p></td>
+                <td>
+                    <p>1.	圖書收藏冊數：係指圖書收藏冊數區分為【中文圖書；外文圖書】，並分別列計，惟不包括未編目管理之圖書。</p>
+                    <p>2.	地圖書籍、期刊合訂本，若已視為圖書編目者，則可認列為圖書，但隨書籍附贈之光碟片屬於圖書之一部分，不另分計。</p>
+                </td>
+            </tr>
+            <tr>
+                <td><p>期刊合訂本(含未以圖書編目/冊數)</p></td>
+                <td>
+                    <p>期刊合訂本：係指學校未以圖書編目(未列入圖書)之期刊合訂本的冊數(期刊合訂本)。</p>
+                </td>
+            </tr>
+            <tr>
+                <td><p>電子資料(種)</p></td>
+                <td>
+                    <p>1.	係指學校【線上資料庫、光碟及其他類型資料庫、電子期刊、電子書】等種類。</p>
+                    <p>2.	電子期刊係指電子資源中純為電子期刊者，若線上及光碟資料庫中，亦包括部分電子期刊者，亦可再計列。</p>
+                </td>
+            </tr>
+
+            <tr>
+                <td><p>視聽資料(件)</p></td>
+                <td>
+                    <p>係指學校非書之視聽資料，包括幻燈片、鐳射唱片、錄影帶、錄音帶、影碟等。</p>
+                </td>
+            </tr>
+
+            <tr>
+                <td><p>現期書報(種)</p></td>
+                <td>
+                    <p>係指學校現期書報之【報紙；期刊】等；【報紙、期刊】以「紙本」列計，不包括「電子報、電子期刊」。</p>
+                </td>
+            </tr>
+
+            <tr>
+                <td><p>圖書館服務(人次)</p></td>
+                <td>
+                    <p> 1.	係指學校【圖書閱覽座位數；借書(含視聽資料及其他館藏)人次；圖書(含視聽資料及其他館藏)借閱冊數；線上及光碟資料庫(含電子書及電子期刊)檢索人次】等類別。</p>
+                    <p>(1)	圖書閱覽座位數：係指學校圖書館可供使用之閱覽座位數。</p>
+                    <p>(2)	借書人次：每年10月蒐集「前一學年度」圖書外借及館內借閱有辦理登記紀錄之人次(含視聽資料及其他館藏)。</p>
+                    <p>(3)	圖書借閱冊數：每年10月蒐集「前一學年度」圖書外借及館內借閱有辦理登記紀錄之冊數(含視聽資料及其他館藏)。</p>
+                    <p>(4)	線上及光碟資料庫檢索人次：每年10月蒐集「前一學年度」檢索線上資料庫及光碟資料庫(含電子書及電子期刊)人次。</p>
+                </td>
+            </tr>
+            <tr>
+                <td><p>資料來源</p></td>
+                <td>
+                    <p>資料由【教育部統計處】提供，動態資料以上學年度資料為基準，靜態資料以每年10月15日之資料為統計基準日。</p>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+}

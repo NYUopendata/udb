@@ -1,0 +1,453 @@
+﻿@*======  _LayoutDB.cshtml 樣本檔 =========*@
+
+@*參考*@
+@using OpenData.Helpers
+
+
+<!doctype html>
+<html lang="zh-tw">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1024">
+    <meta name="keywords" content="教育部大專校院校務資訊公開平台">
+    <meta name="description" content="教育部大專校院校務資訊公開平台">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+    
+ 
+        @*======================= 重新載入js css 快取問題 =======================================*@
+        <meta http-equiv="pragma" content="no-cache">
+
+        <title id="Head_Title">教育部大專校院校務資訊公開平台</title>
+
+        @*======================= 載入CSS、JQuery、bootstrap =======================================*@
+        @*校務資訊-不使用此_Layout範本,其他都使用*@
+        @*Render實際載入檔名,可參考BundleConfig.cs*@
+
+        @* 載入CSS檔案 (CSS屬於網頁美化, 優先載入, 行動設備網路較慢, 先載入CSS較好) *@
+        @Styles.Render("~/Content/CSS_File")
+        @Styles.Render("~/Content/CSS_scrolltabs")
+
+        @* 載入JQuery檔案 (JQuery屬於功能性, 次要載入)*@
+        @Scripts.Render("~/bundles/JS_File")
+        @Scripts.Render("~/bundles/JS_scrolltabs")
+
+        @*xxx.js?ver<%=DateTime.Now.Ticks.ToString()%>*@
+
+        @*modernizr不知道它的功能*@
+        @*@Scripts.Render("~/bundles/modernizr")*@
+
+        @*bootstrp一定要在jquery之後載入*@
+        @*@Scripts.Render("~/bundles/bootstrap")*@
+
+        @*<link href="~/Content/font-awesome.min.css" rel="stylesheet" />*@
+
+        @*=========================================================================================*@
+        @*Google Analytic*@
+        <script>
+            (function (i, s, o, g, r, a, m) {
+                i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+                    (i[r].q = i[r].q || []).push(arguments)
+                }, i[r].l = 1 * new Date(); a = s.createElement(o),
+                m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+            })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+            ga('create', 'UA-18794872-2', 'auto');
+            ga('send', 'pageview');
+
+        </script>
+
+</head>
+
+<body>
+    <div id="wrap">
+
+        @*========= Google Custom Search ===============*@
+        @*<script>
+              (function() {
+                var cx = '000010589612571396522:2tggfdblfxy';
+                var gcse = document.createElement('script');
+                gcse.type = 'text/javascript';
+                gcse.async = true;
+                gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
+                var s = document.getElementsByTagName('script')[0];
+                s.parentNode.insertBefore(gcse, s);
+              })();
+            </script>
+            <gcse:search></gcse:search>*@
+        @*========= 橫向Menu ===============*@
+        <header>
+
+           
+
+            @*sr-only-focusable 必加項目,用於focus顯示*@
+            <a href="#Container_Brick" class="sr-only sr-only-focusable JumpCenterContext" title="跳到主要內容區塊" tabindex="1" >跳到主要內容區塊</a>
+            <div class="container">
+
+                @*右上nav連結*@
+                @*<nav class="nav navbar-default">*@
+                    <div id="nav" style="float:right">
+                        <ul class="nav nav-tabs">
+                            <li>
+                                <a href="/Query" style="">
+                                    <i class="fa fa-home" aria-hidden="true"></i>
+                                    @*new首頁*@
+                                    @*學門查詢*@
+                                    首頁
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/Home/Sitemap">
+                                    <i class="fa fa-sitemap" aria-hidden="true"></i>
+                                    網站導覽
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="/Home/AboutProject">
+                                    <i class="fa fa-book" aria-hidden="true"></i>
+                                    計畫緣起
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/Home/Contact">
+                                    <i class="fa fa-book" aria-hidden="true"></i>
+                                    連絡我們
+                                </a>
+                            </li>
+                            <li></li>
+                        </ul>
+
+                    </div>
+                @*</nav>*@
+                               
+                <div id="MOE-Logo" class="col-md-6">
+                    <h1>
+                        @*<img src="http://140.125.235.227/Images/banner.jpg" alt="大學校院校務資訊公開" tabindex="5">*@
+
+                        <img style="display:inline; vertical-align: bottom;" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/ROC_Ministry_of_Education_Seal.svg/40px-ROC_Ministry_of_Education_Seal.svg.png" class="img-responsive" alt="教育部圖徽" title="教育部圖徽">
+            教育部大專校院校務資訊公開
+                    </h1>
+                </div>
+
+                @*<div id="OpenInfoContact" class="col-md-6">
+                    <h4>+886 (5) 534 2601 # 5370</h4>
+                    <h6>國立雲林科技大學 教育部大專校院校務資訊公開平台小組</h6>
+                </div>*@
+
+            </div>
+        </header>
+
+        @*========= 導覽列 ===============*@
+        <nav class="nav navbar-default">
+
+            <div class="container-fluid">
+
+                <div class="navbar-header">
+                    @*漢堡選單*@
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#OpenInfo-Navbar"> 
+                        <span class="icon-bar"></span> 
+                        <span class="icon-bar"></span> 
+                        <span class="icon-bar"></span> 
+                    </button>                  
+                </div>
+
+                @*漢堡選單的實際清單內容*@
+                <div class="collapse navbar-collapse" id="OpenInfo-Navbar">
+                    
+                    <div class="container">
+
+                        <ul id="OpenInfoMenu">
+                            <li style="width:20px;height:10px">
+                                @*2017/08/15 tilte加入主導覽列區塊*@
+                                <a accesskey="U" href="#Top_Brick"  id="Top_Brick" title="網頁上方為本站主選單">
+                                    :::
+                                </a>
+                            </li>                           
+
+                            <li>
+                                <a href="/Home/Index">
+                                    <i class="fa fa-book" aria-hidden="true"></i>
+                                    首頁
+                                    @*訊息公告*@
+                                </a>
+                            </li>                                                      
+
+                            <li>
+                                <a href="/Form/AllFormList?RptType=教學面">
+                                    <i class="fa fa-book" aria-hidden="true"></i>
+                                    校務資訊查詢
+                                </a>
+                            </li>                            
+
+                            <li>
+                                <a href="/Home/DataDownload?RptType=教學面">
+                                    <i class="fa fa-download" aria-hidden="true"></i>
+                                    校務資訊表單下載
+                                </a>
+                            </li>                          
+
+                            <li>
+                                <a href="/Home/RelationLink">
+                                    <i class="fa fa-link" aria-hidden="true"></i>
+                                    相關連結
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="/Query" style="">
+                                    <i class="fa fa-home" aria-hidden="true"></i>                                    
+                                    以領域學門查詢
+                                </a>
+                            </li>
+                            @*<li>
+                                <a href="/Query" style="">
+                                    <i class="fa fa-home" aria-hidden="true"></i>                                    
+                                    以學校類別查詢
+                                </a>
+                            </li>*@
+                            @*<li>
+                                <a href="/Query" style="">
+                                    <i class="fa fa-home" aria-hidden="true"></i>                                    
+                                    議題查詢
+                                </a>
+                            </li>*@
+
+
+                        
+
+
+                        </ul>
+
+                    </div>  @* 結束<div class="container">*@
+
+                </div> @* 結束<div class="collapse navbar-collapse" id="OpenInfo-Navbar">*@
+
+            </div> @* 結束<div class="container-fluid">*@
+
+        </nav> @* 結束<nav class="nav navbar-default">*@
+
+
+        @*========= 中間內容 ===============*@
+        @*套用_LayoutDB.cshtml樣本檔的網頁,必須提供主要內容*@
+        @*每頁[強制]要有MainContent區段*@
+        @RenderSection("MainContent", required: false)
+
+
+        @*========= 頁尾 ===============*@
+        <footer>            
+            <div class="container">
+
+                <a accesskey="B" href="#Footer_Brick"  id="Footer_Brick" style="color:white;" title="網頁下方為本頁聯絡資訊" >
+                    :::
+                </a>                
+                教育部 大專校院校務資訊公開平台 版權所有 © 2017 Ministry of Education All Rights Reserved.<br>
+                建議以Chrome、Firefox或IE11.0以上版本瀏覽器瀏覽本站<br>
+                資訊公開小組聯絡信箱：opendata@yuntech.edu.tw&nbsp;
+                聯絡電話：(05)534-2601&nbsp;&nbsp;#5370 
+                <a href="https://www.handicap-free.nat.gov.tw/Applications/Detail?category=20170825135408" title="無障礙網站">
+                    <img src="/04_Data_Download/06_WCAG/WCAG_2.0.png" border="0" style="height:53px; width:150px" alt="通過A優先等級無障礙網頁檢測" />
+                </a>
+                @*<i class="fa fa-map-marker" aria-hidden="true"></i> 64002 雲林縣斗六市大學路三段123號 (國立雲林科技大學/資訊中心)*@
+            </div>
+        </footer>
+
+    </div>
+
+    @*@Scripts.Render("~/bundles/JS_File")*@
+
+    @*每頁[不強制]要有scripts區段*@
+    @RenderSection("scripts", required: false)
+
+    @*每頁[不強制]要有css區段*@
+    @RenderSection("css", required: false)
+
+    @*==============================  Javascript  ==============================*@
+    <script>
+        jQuery(document).ready(function ($) {
+            //取得現在日期
+            var dtCurTime = new Date();
+
+            //日期做為版本控制
+            var strCur_Ver = "?ver<%=" + dtCurTime + "%>";
+
+            var strNew_Attr_Value_Value = "";
+
+            //自動強制更新JS
+            //找出所有script元素
+            $("script").each(function () {
+
+                //undefined和google不處理
+                if ($(this).attr("src") != undefined && $(this).attr("src").indexOf("google") == -1) {
+                    //script = src + CurVer
+                    strNew_Attr_Value = $(this).attr("src") + strCur_Ver;
+
+                    //script加上日期版本
+                    $(this).attr("src", strNew_Attr_Value)
+                }
+
+            });
+
+            //自動強制更新CSS
+            $("link").each(function () {
+
+                //undefined和google不處理
+                if ($(this).attr("href") != undefined && $(this).attr("href").indexOf("google") == -1) {
+                    strNew_Attr_Value = $(this).attr("href") + strCur_Ver;
+
+                    $(this).attr("href", strNew_Attr_Value)
+                }
+
+            });
+        });
+        //$(document).ready(function()
+        //{
+        //    //function myrefresh() {
+        //    //    window.location.reload();
+        //    //}
+        //    //setTimeout('myrefresh()', 10000); //指定10秒刷新一次
+
+        //    //location.reload();
+        //     //$(window).scroll(function () {
+        //     //   if ($(this).scrollTop() > 70 && $(this).width()>768 ) {
+        //     //       $("nav").addClass("navbar-fixed-top");
+        //     //   }
+        //     //   else {
+        //     //       $("nav").removeClass("navbar-fixed-top");
+        //     //    }
+        //    //});
+        //    //var s = $('script').attr('src');
+        //    //var date = new Date();
+        //    //// var ver = "?ver<%="+DateTime.Now.Ticks.ToString()+"%>";            
+        //    //var ver = "?ver<%=" + date + "%>";
+        //    ////$("script").attr("src")
+        //    //var script = $("script").attr("src");
+
+        //    //$('script')
+
+        //    //$.each(script, function (key, value) {
+
+        //    //    $('script').attr('src', script + ver);
+        //    //});
+
+        //    //取得現在日期
+        //    var dtCurTime = new Date();
+
+        //    //日期做為版本控制
+        //    var strCur_Ver = "?ver<%=" + dtCurTime + "%>";
+
+        //    var strNew_Attr_Value_Value = "";
+          
+        //    //自動強制更新JS
+        //    //找出所有script元素
+        //    $("script").each(function () {
+
+        //        //undefined和google不處理
+        //        if ($(this).attr("src") != undefined && $(this).attr("src").indexOf("google") == -1)
+        //        {
+        //            //script = src + CurVer
+        //            strNew_Attr_Value = $(this).attr("src") + strCur_Ver;
+
+        //            //script加上日期版本
+        //            $(this).attr("src", strNew_Attr_Value)
+        //        }
+               
+        //    });
+
+        //    //自動強制更新CSS
+        //    $("link").each(function () {
+
+        //        //undefined和google不處理
+        //        if ($(this).attr("href") != undefined && $(this).attr("href").indexOf("google") == -1)
+        //        {
+        //            strNew_Attr_Value = $(this).attr("href") + strCur_Ver;
+
+        //            $(this).attr("href", strNew_Attr_Value)
+        //        }
+
+        //    }); 
+        //});
+    </script>
+
+
+</body>
+</html>
+
+
+@*<li>
+        <a href="/Form/AllFormList?RptType=教學面">
+            <i class="fa fa-graduation-cap" aria-hidden="true"></i> 校務資訊
+        </a>
+
+        <span id="s1"></span>
+
+
+        <ul class="subs">
+            <li>
+                <a href="#"><i class="fa fa-caret-right" aria-hidden="true"></i> 教學面</a></a>
+                <ul>
+                    <li><a href="/Form/Rpt/Student_01">01.學生數</a></li>
+                    <li><a href="/Form/Rpt/Student_02">02.畢業生數</a></li>
+                    <li><a href="/Form/Rpt/Student_03">03.學士班以下延修生數</a></li>
+                    <li><a href="/Form/Rpt/Student_04">04.外國學生數</a></li>
+                    <li><a href="/Form/Rpt/Student_05">05.僑生、港澳生數</a></li>
+                    <li><a href="/Form/Rpt/Student_06">06.大陸學位生數</a></li>
+                    <li><a href="/Form/Rpt/Student_07">07.本國學生出國進修交流數</a></li>
+                    <li><a href="/Form/Rpt/Student_08">08.修讀校際選課人次</a></li>
+                    <li><a href="/Form/Rpt/Student_09">09.修讀輔系人次</a></li>
+                    <li><a href="/Form/Rpt/Student_10">10.修讀雙主修人次</a></li>
+                    <li><a href="/Form/Rpt/Student_11">11.學校建立跨國學位合作（雙聯學制）之校數</a></li>
+                    <li><a href="/Form/Rpt/Student_12">12.圖書館統計</a></li>
+                    <li><a href="/Form/Rpt/Student_13">13.校舍及校地面積</a></li>
+                    <li><a href="/Form/Rpt/Student_14">14.生師比</a></li>
+                    <li><a href="/Form/Rpt/Student_15_1">15-1.專任教師數</a></li>
+                    <li><a href="/Form/Rpt/Student_15_2">15-2.專任教師數增減比率</a></li>
+                    <li><a href="/Form/Rpt/Student_16">16.外籍專任教師數</a></li>
+                    <li><a href="/Form/Rpt/Student_17_1">17-1.註冊率(依系所)</a></li>
+                    <li><a href="/Form/Rpt/Student_17_2">17-2.註冊率(依學制)</a></li>
+
+                    <li>@Html.ActionLink("18-1.課程資訊-一般大學(PDF下載)", "FileDownload", "Home", new { sDir_1 = "01_Student", sDir_2 = "Course_PDF", sFileName = "Course Info for University.pdf" }, new { Class = "listItem", title = "一般大學(PDF下載)" })
+                    </li>
+
+                    <li><a href="/Form/Rpt/Student_18_2">18-2.課程資訊-技專校院(PDF下載)</a></li>
+
+                    <li><a href="/Form/Rpt/Student_19_1">19-1.畢業生流向與薪資概況(依學門、學類)</a></li>
+                    <li><a href="/Form/Rpt/Student_19_2">19-2.畢業生流向與薪資概況(依學校)</a></li>
+                </ul>
+            </li>
+
+
+            <li>
+                <a href="#"><i class="fa fa-caret-right" aria-hidden="true"></i> 學務面</a>
+                <ul>
+                    <li><a href="/Form/Rpt/School_01">01.學生宿舍床位數</a></li>
+                    <li><a href="/Form/Rpt/School_02">02.學雜費收費基準</a></li>
+                    <li><a href="/Form/Rpt/School_03">03.弱勢學生助學計畫助學金學生數</a></li>
+                    <li><a href="/Form/Rpt/School_04">04.學雜費減免人數</a></li>
+                    <li><a href="/Form/Rpt/School_05">05.休學人數</a></li>
+                    <li><a href="/Form/Rpt/School_06">06.退學人數</a></li>
+                </ul>
+            </li>
+
+
+            <li>
+                <a href="#"><i class="fa fa-caret-right" aria-hidden="true"></i> 財務面</a>
+                <ul>
+                    <li><a href="/Form/Rpt/Finance_19_2">1-1.公立學校財務報表公告網址(PDF下載)</a></li>
+                    <li><a href="/Form/Rpt/Finance_19_2">1-2.私立學校財務報表公告網址(PDF下載)</a></li>
+                    <li><a href="/Form/Rpt/Finance_02_1">2-1.公立學校財務相關比率</a></li>
+                    <li><a href="/Form/Rpt/Finance_02_2_1">2-2-1.私立學校財務相關比率</a></li>
+                    <li><a href="/Form/Rpt/Finance_02_2_2">2-2-2.私立學校各項收入情形</a></li>
+                    <li><a href="/Form/Rpt/Finance_02_2_3">2-2-3.私立學校各項經常支出情形</a></li>
+                    <li><a href="/Form/Rpt/Finance_02_2_4">2-2-4.私立學校各項資本支出情形</a></li>
+                    <li><a href="/Form/Rpt/Finance_19_2">3-1.公立學校採購案件公告網址(PDF下載)</a></li>
+                    <li><a href="/Form/Rpt/Finance_19_2">3-2.私立學校採購案件公告網址(PDF下載)</a></li>
+                    <li><a href="/Form/Rpt/Finance_04_1_1">4-1-1.查核公立學校財務狀況之結果</a></li>
+                    <li><a href="/Form/Rpt/Finance_04_1_2">4-1-2.查核公立學校財務狀況結果及追蹤辦理情形</a></li>
+                    <li><a href="/Form/Rpt/Finance_04_2_1">4-2-1.委託會計師查核私立學校財務狀況之結果</a></li>
+                    <li><a href="/Form/Rpt/Finance_04_2_2">4-2-2.委託會計師查核私立學校財務狀況結果及追蹤辦理情形</a></li>
+                </ul>
+            </li>
+
+        </ul>
+    </li>*@

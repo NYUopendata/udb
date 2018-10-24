@@ -1,0 +1,137 @@
+﻿@*IEnumerable<裡面Model有分大小寫>*@
+@model IEnumerable<OpenData.Models.New_Tbl_School_11>
+    @using OpenData.Helpers
+    @using OpenData.Models
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_NoData = "NoData";
+    string sWCAG_Year = "Year";
+    string sWCAG_Sch = "School";
+    string sWCAG_Dname = "Department_Name";
+    string sWCAG_Sysname = "System_Name";
+    string sWCAG_Stucount = "Student_Count";
+    string sWCAG_Unkind = "University_Kind";
+    string sWCAG_Untype = "University_Type";
+    string sWCAG_Unname = "University_Name";
+    string sWCAG_Totalcount = "Total_Count";
+    string sWCAG_Male = "Male";
+    string sWCAG_Female = "Female";
+    string sWCAG_Proportion = "Proportion";
+
+    string sWCAG_Week_Stucount = "Week_Student_Count";
+    string sWCAG_Week_Totalcount = "Week_Total_Count";
+    string sWCAG_Week_Male = "Week_Male";
+    string sWCAG_Week_Female = "Week_Female";
+
+    string sWCAG_Stipend_01 = "Stipend_01";
+    string sWCAG_Stipend_02 = "Stipend_02";
+    string sWCAG_Stipend_03 = "Stipend_03";
+    string sWCAG_Stipend_04 = "Stipend_04";
+    string sWCAG_Stipend_05 = "Stipend_05";
+
+}
+
+    <section id="pListForm">
+    <div class="formTitle cleanBoth" style="overflow:auto">
+        <table id="dbContent">
+            <thead>
+                <tr>
+                    <th id="@sWCAG_Year" rowspan="2" class="t1">
+                    @Html.DisplayNameFor(model => model.Year)</th>
+                    @*<th id="@sWCAG_Sch" colspan="3" class="s1">學校</th>*@
+                    <th id="@sWCAG_Unkind" rowspan="2" class="i1">
+                    @Html.DisplayNameFor(model => model.University_Kind)</th>
+                    <th id="@sWCAG_Untype" rowspan="2" class="i2">
+                    @Html.DisplayNameFor(model => model.University_Type)</th>
+                    <th id="@sWCAG_Unname" rowspan="2" class="i3">
+                    @Html.DisplayNameFor(model => model.University_Name)</th>
+
+                    @*<th id="@sWCAG_Dname" rowspan="2" class="t3">@Html.DisplayNameFor(model => model.Department_Name)</th>
+                    <th id="@sWCAG_Sysname" rowspan="2" class="t4">@Html.DisplayNameFor(model => model.System_Name)</th>*@
+                    <th id="@sWCAG_Stucount" colspan="5" class="n1">學校「自籌」補助學生相關助學措施之金額</th>
+                    @*<th id="@sWCAG_Week_Stucount" colspan="3" class="n1">獲弱勢學生助學計畫補助之受惠學生人數</th>
+                    <th id="@sWCAG_Proportion" rowspan="2" class="t1">@Html.DisplayNameFor(model => model.Proportion)</th>*@
+                </tr>
+                <tr class="n2">
+                    @*<th headers="@sWCAG_Sch" id="@sWCAG_Unkind" class="i1">@Html.DisplayNameFor(model => model.University_Kind)</th>
+                    <th headers="@sWCAG_Sch" id="@sWCAG_Untype" class="i2">@Html.DisplayNameFor(model => model.University_Type)</th>
+                    <th headers="@sWCAG_Sch" id="@sWCAG_Unname" class="i3">@Html.DisplayNameFor(model => model.University_Name)</th>*@
+                    <th headers="@sWCAG_Stucount" id="@sWCAG_Stipend_01" class="i6">
+                    @Html.DisplayNameFor(model => model.Stipend_01)</th>
+                    <th headers="@sWCAG_Stucount" id="@sWCAG_Stipend_02" class="i4">
+                    @Html.DisplayNameFor(model => model.Stipend_02)</th>
+                    <th headers="@sWCAG_Stucount" id="@sWCAG_Stipend_03" class="i5">
+                    @Html.DisplayNameFor(model => model.Stipend_03)</th>
+
+                    <th headers="@sWCAG_Week_Stucount" id="@sWCAG_Stipend_04" class="i6">
+                    @Html.DisplayNameFor(model => model.Stipend_04)</th>
+                    <th headers="@sWCAG_Week_Stucount" id="@sWCAG_Stipend_05" class="i4">
+                    @Html.DisplayNameFor(model => model.Stipend_05)</th>
+                   
+
+
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count() > 0)
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td headers="@sWCAG_Year" style="vertical-align:middle;text-align:left" class="d1">
+                                @Html.DisplayFor(model => item.Year)
+                            </td>
+                            <td headers="@sWCAG_Sch @sWCAG_Unkind" style="vertical-align:middle;text-align:left" class="d2">
+                                @Html.DisplayFor(model => item.University_Kind)
+                            </td>
+                            <td headers="@sWCAG_Sch @sWCAG_Untype" style="vertical-align:middle;text-align:left" class="d3">
+                                @Html.DisplayFor(model => item.University_Type)
+                            </td>
+                            <td headers="@sWCAG_Sch @sWCAG_Unname" style="vertical-align:middle;text-align:left" class="d4">
+                                @Html.DisplayFor(model => item.University_Name)
+                            </td>
+                            @*<td headers="@sWCAG_Dname" style="vertical-align:middle;text-align:left" class="d5">
+                                @Html.DisplayFor(model => item.Department_Name)
+                            </td>
+                            <td headers="@sWCAG_Sysname" style="vertical-align:middle;text-align:left" class="d6">
+                                @Html.DisplayFor(model => item.System_Name)
+                            </td>*@
+                            <td headers="@sWCAG_Stucount @sWCAG_Stipend_01" style="vertical-align:middle;text-align:right" class="d7">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Stipend_01.ToString())
+                                @*@Html.DisplayFor(model => item.Total_Count)*@
+                            </td>
+                            <td headers="@sWCAG_Stucount @sWCAG_Stipend_02" style="vertical-align:middle;text-align:right" class="d8">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Stipend_02.ToString())
+                                @*@Html.DisplayFor(model => item.Male)*@
+                            </td>
+                            <td headers="@sWCAG_Stucount @sWCAG_Stipend_03" style="vertical-align:middle;text-align:right" class="d9">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Stipend_03.ToString())
+                                @*@Html.DisplayFor(model => item.Female)*@
+                            </td>
+
+                            <td headers="@sWCAG_Stucount @sWCAG_Stipend_04" style="vertical-align:middle;text-align:right" class="d7">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Stipend_04.ToString())
+                                @*@Html.DisplayFor(model => item.Total_Count)*@
+                            </td>
+                            <td headers="@sWCAG_Stucount @sWCAG_Stipend_05" style="vertical-align:middle;text-align:right" class="d8">
+                                @OpenData.Controllers.FormController.GetIntFormater(item.Stipend_05.ToString())
+                                @*@Html.DisplayFor(model => item.Male)*@
+                            </td>
+                       
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="9" headers="@sWCAG_NoData">本表無資料</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div id="resultData">
+        <!-- 第一筆 -->
+        <table></table>
+    </div>
+</section>
+
