@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.Interface;
+﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
@@ -30,8 +29,9 @@ namespace ImportExcel.OpenData
         public string StudentStatus = string.Empty;
         public string FileName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmStatDropOutStudentStatistics()
         {
             InitializeComponent();
@@ -155,9 +155,11 @@ namespace ImportExcel.OpenData
                             case "男":
                                 objRequirement.GENDER = Public.Gender.Male.ToString();
                                 break;
+
                             case "女":
                                 objRequirement.GENDER = Public.Gender.Female.ToString();
                                 break;
+
                             default:
                                 objRequirement.GENDER = cellValue.ToString();
                                 break;
@@ -167,10 +169,10 @@ namespace ImportExcel.OpenData
                     {
                         objRequirement.CLASS = cellValue.ToString();
                     }
-                    //因學業成績至學期底總退學人數 因操行成績至學期底總退學人數  
-                    //因志趣不合至學期底總退學人數 因逾期未註冊至學期底總退學人數 
-                    //因休學逾期未復學至學期底總退學人數 因懷孕至學期底總退學人數    
-                    //因育嬰至學期底總退學人數 因病至學期底總退學人數 
+                    //因學業成績至學期底總退學人數 因操行成績至學期底總退學人數
+                    //因志趣不合至學期底總退學人數 因逾期未註冊至學期底總退學人數
+                    //因休學逾期未復學至學期底總退學人數 因懷孕至學期底總退學人數
+                    //因育嬰至學期底總退學人數 因病至學期底總退學人數
                     //因工作需求至學期底總退學人數 其他至學期底總退學人數
                     if (HeaderValue.Trim() == "學生總人數")
                     {
@@ -218,6 +220,7 @@ namespace ImportExcel.OpenData
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "DropOut", TERM = "NEW", FACTOR = "008", COUNT = int.Parse(cellValue) });
                     }
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);

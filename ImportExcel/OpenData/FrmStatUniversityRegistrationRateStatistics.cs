@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.Interface;
+﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
@@ -7,14 +6,9 @@ using NPOI.XSSF.UserModel;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace ImportExcel.OpenData
@@ -30,8 +24,9 @@ namespace ImportExcel.OpenData
         public string StudentStatus = string.Empty;
         public string FileName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmStatUniversityRegistrationRateStatistics()
         {
             InitializeComponent();
@@ -155,6 +150,7 @@ namespace ImportExcel.OpenData
                         objRequirement.REGISTER_PERCENT = Math.Round(decimal.Parse(cellValue.ToString()), 4, MidpointRounding.AwayFromZero);
                     }
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
@@ -162,11 +158,9 @@ namespace ImportExcel.OpenData
             Execute(requirementList);
             return true;
         }
+
         public string CreateSql(STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS obj, string key)
         {
-            
-
-
             string ExecuteSql = string.Format(@"INSERT INTO STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS
             (
             UNIVERSITY_REGISTRATION_KEY

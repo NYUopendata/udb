@@ -9,7 +9,6 @@ using System.Windows.Forms;
 using NPOI.XSSF.UserModel;
 using System.IO;
 using NPOI.SS.UserModel;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -22,17 +21,20 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet Sheet;
+        private XSSFWorkbook workbook;
+        private ISheet Sheet;
+
         public FrmRptSchool7()
         {
             InitializeComponent();
         }
+
         public FrmRptSchool7(string strGet)
         {
             InitializeComponent();
             this.strAuto = strGet;
         }
+
         private void FrmRptSchool7_Load(object sender, EventArgs e)
         {
             if (strAuto != "Y") return;
@@ -75,7 +77,6 @@ namespace ImportExcel
                     {
                     }
                 }
-
 
                 workbook = null;
                 Sheet = null;
@@ -221,12 +222,10 @@ namespace ImportExcel
                 return;
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), "0");
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)
             {
-
                 //string key = Agent_Conn.ActiveucClient.GetHexKey(Agent_Conn.ActiveucClient.GetSysKey("SEQ_RPT"));
                 string Sql = string.Format(@"
 INSERT INTO SYS_RPT_SCHOOL7
@@ -243,6 +242,7 @@ VALUES
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
+
         public DataTable Data()
         {
             DataTable obj = new DataTable();

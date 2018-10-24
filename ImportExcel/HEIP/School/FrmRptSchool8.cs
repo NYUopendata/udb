@@ -9,7 +9,6 @@ using System.Windows.Forms;
 using NPOI.XSSF.UserModel;
 using System.IO;
 using NPOI.SS.UserModel;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -22,10 +21,11 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
-        Dictionary<string, string> Kind = new Dictionary<string, string>();
-        Dictionary<string, string> Type = new Dictionary<string, string>();
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+        private Dictionary<string, string> Kind = new Dictionary<string, string>();
+        private Dictionary<string, string> Type = new Dictionary<string, string>();
+
         public FrmRptSchool8()
         {
             InitializeComponent();
@@ -45,11 +45,13 @@ namespace ImportExcel
             Type.Add("中度", "MIDDLE");
             Type.Add("輕度", "LIGHT");
         }
+
         public FrmRptSchool8(string strGet)
         {
             InitializeComponent();
             this.strAuto = strGet;
         }
+
         private void FrmRptSchool8_Load(object sender, EventArgs e)
         {
             if (strAuto != "Y") return;
@@ -87,7 +89,6 @@ namespace ImportExcel
                     StudentImport(ISheet, ref table);
                 }
 
-
                 workbook = null;
                 ISheet = null;
             }
@@ -96,7 +97,6 @@ namespace ImportExcel
 
         public bool StudentImport(ISheet ISheet, ref DataTable dt)
         {
-            
             int startRowCnt = 1;
             string SheetName = ISheet.SheetName;
             string GradeCol = string.Empty;
@@ -116,143 +116,154 @@ namespace ImportExcel
                                             , "身心障礙學生重度", "身心障礙學生中度", "身心障礙學生輕度"
                                             , "身心障礙人士子女重度", "身心障礙人士子女中度", "身心障礙人士子女輕度"
                                             , "低收入戶學生", "中低收入戶學生","原住民學生","特殊境遇家庭之子女","65歲以上" };
-                
-                    for (int j = crow.FirstCellNum; j < crow.LastCellNum; j++)
+
+                for (int j = crow.FirstCellNum; j < crow.LastCellNum; j++)
+                {
+                    if (crow != null && crow.GetCell(j) != null && crow.GetCell(j).ToString().Trim() != string.Empty)
                     {
-                        if (crow != null && crow.GetCell(j) != null && crow.GetCell(j).ToString().Trim() != string.Empty)
+                        if (headerRow.GetCell(j).ToString() == "學年度")
+                            dr["YEAR"] = crow.GetCell(j).ToString().Replace("_", "").Trim();
+                        if (headerRow.GetCell(j).ToString() == "學期")
+                            dr["SEMESTER"] = crow.GetCell(j).ToString().Replace("_", "").Trim();
+                        if (headerRow.GetCell(j).ToString().Trim() == "學校代碼")
                         {
-                            if (headerRow.GetCell(j).ToString() == "學年度")
-                                dr["YEAR"] = crow.GetCell(j).ToString().Replace("_", "").Trim();
-                            if (headerRow.GetCell(j).ToString() == "學期")
-                                dr["SEMESTER"] = crow.GetCell(j).ToString().Replace("_", "").Trim();
-                            if (headerRow.GetCell(j).ToString().Trim() == "學校代碼")
+                            dr["UNIVERSITY_ID"] = crow.GetCell(j).ToString().PadLeft(4, '0');
+                            dr["UNIVERSITY_KEY"] = Public.GetUniversityKey(dr["UNIVERSITY_ID"].ToString());
+                        }
+                        if (headerRow.GetCell(j).ToString().Trim() == "學校名稱")
+                        {
+                            //dr["UNIVERSITY_ID"] = Public.GetUniversityIDbyName(crow.GetCell(j).ToString().Trim());
+                            //dr["UNIVERSITY_KEY"] = Public.GetUniversityKey(dr["UNIVERSITY_ID"].ToString());
+                        }
+                        if (headerRow.GetCell(j).ToString() == "性別")
+                        {
+                            switch (crow.GetCell(j).ToString().Trim())
                             {
-                                dr["UNIVERSITY_ID"] = crow.GetCell(j).ToString().PadLeft(4, '0');
-                                dr["UNIVERSITY_KEY"] = Public.GetUniversityKey(dr["UNIVERSITY_ID"].ToString());
+                                case "男":
+                                    dr["GENDER"] = "Male";
+                                    break;
+
+                                case "女":
+                                    dr["GENDER"] = "Female";
+                                    break;
+
+                                default:
+                                    dr["GENDER"] = crow.GetCell(j).ToString().Trim();
+                                    break;
                             }
-                            if (headerRow.GetCell(j).ToString().Trim() == "學校名稱")
+                        }
+
+                        foreach (string objtype in TYPE)
+                        {
+                            if (headerRow.GetCell(j).ToString().Trim().Contains(objtype))
                             {
-                                //dr["UNIVERSITY_ID"] = Public.GetUniversityIDbyName(crow.GetCell(j).ToString().Trim());
-                                //dr["UNIVERSITY_KEY"] = Public.GetUniversityKey(dr["UNIVERSITY_ID"].ToString());
-                            }
-                            if (headerRow.GetCell(j).ToString() == "性別")
-                            {
-                                switch (crow.GetCell(j).ToString().Trim())
+                                switch (objtype)
                                 {
-                                    case "男":
-                                        dr["GENDER"] = "Male";
+                                    case "軍公教遺族子女卹內":
+                                        dr["KIND"] = "A";
+                                        dr["TYPE"] = "IN";
                                         break;
-                                    case "女":
-                                        dr["GENDER"] = "Female";
+
+                                    case "軍公教遺族子女卹滿":
+                                        dr["KIND"] = "A";
+                                        dr["TYPE"] = "FULL";
                                         break;
-                                    default:
-                                        dr["GENDER"] = crow.GetCell(j).ToString().Trim();
+
+                                    case "現役軍人子女":
+                                        dr["KIND"] = "B";
+                                        dr["TYPE"] = "";
+                                        break;
+
+                                    case "身心障礙學生重度":
+                                        dr["KIND"] = "C";
+                                        dr["TYPE"] = "HEAVY";
+                                        break;
+
+                                    case "身心障礙學生中度":
+                                        dr["KIND"] = "C";
+                                        dr["TYPE"] = "MIDDLE";
+                                        break;
+
+                                    case "身心障礙學生輕度":
+                                        dr["KIND"] = "C";
+                                        dr["TYPE"] = "LIGHT";
+                                        break;
+
+                                    case "身心障礙人士子女重度":
+                                        dr["KIND"] = "D";
+                                        dr["TYPE"] = "HEAVY";
+                                        break;
+
+                                    case "身心障礙人士子女中度":
+                                        dr["KIND"] = "D";
+                                        dr["TYPE"] = "MIDDLE";
+                                        break;
+
+                                    case "身心障礙人士子女輕度":
+                                        dr["KIND"] = "D";
+                                        dr["TYPE"] = "LIGHT";
+                                        break;
+
+                                    case "低收入戶學生":
+                                        dr["KIND"] = "E";
+                                        dr["TYPE"] = "";
+                                        break;
+
+                                    case "中低收入戶學生":
+                                        dr["KIND"] = "F";
+                                        dr["TYPE"] = "";
+                                        break;
+
+                                    case "原住民學生":
+                                        dr["KIND"] = "G";
+                                        dr["TYPE"] = "";
+                                        break;
+
+                                    case "特殊境遇家庭之子女":
+                                        dr["KIND"] = "H";
+                                        dr["TYPE"] = "";
+                                        break;
+
+                                    case "65歲以上":
+                                        dr["KIND"] = "I";
+                                        dr["TYPE"] = "";
                                         break;
                                 }
-                            }
-
-                            foreach (string objtype in TYPE)
-                            {
-                                if (headerRow.GetCell(j).ToString().Trim().Contains(objtype))
+                                if (headerRow.GetCell(j).ToString().Trim() == string.Format("{0}人次", objtype))
                                 {
-                                    switch (objtype)
-                                    {
-                                        case "軍公教遺族子女卹內":
-                                            dr["KIND"] = "A";
-                                            dr["TYPE"] = "IN";
-                                            break;
-                                        case "軍公教遺族子女卹滿":
-                                            dr["KIND"] = "A";
-                                            dr["TYPE"] = "FULL";
-                                            break;
-                                        case "現役軍人子女":
-                                            dr["KIND"] = "B";
-                                            dr["TYPE"] = "";
-                                            break;
-                                        case "身心障礙學生重度":
-                                            dr["KIND"] = "C";
-                                            dr["TYPE"] = "HEAVY";
-                                            break;
-                                        case "身心障礙學生中度":
-                                            dr["KIND"] = "C";
-                                            dr["TYPE"] = "MIDDLE";
-                                            break;
-                                        case "身心障礙學生輕度":
-                                            dr["KIND"] = "C";
-                                            dr["TYPE"] = "LIGHT";
-                                            break;
-                                        case "身心障礙人士子女重度":
-                                            dr["KIND"] = "D";
-                                            dr["TYPE"] = "HEAVY";
-                                            break;
-                                        case "身心障礙人士子女中度":
-                                            dr["KIND"] = "D";
-                                            dr["TYPE"] = "MIDDLE";
-                                            break;
-                                        case "身心障礙人士子女輕度":
-                                            dr["KIND"] = "D";
-                                            dr["TYPE"] = "LIGHT";
-                                            break;
-                                        case "低收入戶學生":
-                                            dr["KIND"] = "E";
-                                            dr["TYPE"] = "";
-                                            break;
-                                        case "中低收入戶學生":
-                                            dr["KIND"] = "F";
-                                            dr["TYPE"] = "";
-                                            break;
-                                        case "原住民學生":
-                                            dr["KIND"] = "G";
-                                            dr["TYPE"] = "";
-                                            break;
-                                        case "特殊境遇家庭之子女":
-                                            dr["KIND"] = "H";
-                                            dr["TYPE"] = "";
-                                            break;
-                                        case "65歲以上":
-                                            dr["KIND"] = "I";
-                                            dr["TYPE"] = "";
-                                            break;
-                                    }
-                                    if (headerRow.GetCell(j).ToString().Trim() == string.Format("{0}人次", objtype))
-                                    {
-                                        int Count, Count_o = 0;
-                                        int.TryParse(crow.GetCell(j).ToString().Replace("_", "").Replace("-", "").Replace("*", "").Trim(), out Count);
-                                        int.TryParse(dr["COUNT"].ToString(), out Count_o);
-                                        dr["COUNT"] = Count;
-
-                                    }
-                                    if (headerRow.GetCell(j).ToString().Trim() == string.Format("{0}金額", objtype))
-                                    {
-                                        double DOLLAR, DOLLAR_o = 0;
-                                        double.TryParse(crow.GetCell(j).ToString().Replace("_", "").Replace("-", "").Replace("*", "").Trim(), out DOLLAR);
-                                        double.TryParse(dr["DOLLAR"].ToString(), out DOLLAR_o);
-                                        dr["DOLLAR"] = DOLLAR;
-                                        DataRow newdr = dt.NewRow();
-                                        newdr.ItemArray = dr.ItemArray;
-                                        dt.Rows.Add(newdr);
-                                    }
-                                    
+                                    int Count, Count_o = 0;
+                                    int.TryParse(crow.GetCell(j).ToString().Replace("_", "").Replace("-", "").Replace("*", "").Trim(), out Count);
+                                    int.TryParse(dr["COUNT"].ToString(), out Count_o);
+                                    dr["COUNT"] = Count;
                                 }
-                                
+                                if (headerRow.GetCell(j).ToString().Trim() == string.Format("{0}金額", objtype))
+                                {
+                                    double DOLLAR, DOLLAR_o = 0;
+                                    double.TryParse(crow.GetCell(j).ToString().Replace("_", "").Replace("-", "").Replace("*", "").Trim(), out DOLLAR);
+                                    double.TryParse(dr["DOLLAR"].ToString(), out DOLLAR_o);
+                                    dr["DOLLAR"] = DOLLAR;
+                                    DataRow newdr = dt.NewRow();
+                                    newdr.ItemArray = dr.ItemArray;
+                                    dt.Rows.Add(newdr);
+                                }
                             }
                         }
                     }
-                    //try
-                    //{
-                    //    if (!string.IsNullOrEmpty(dr["UNIVERSITY_ID"].ToString().Trim()))
-                    //    {
-                    //        dt.Rows.Add(dr);
-                    //    }
-                    //    else
-                    //    {
+                }
+                //try
+                //{
+                //    if (!string.IsNullOrEmpty(dr["UNIVERSITY_ID"].ToString().Trim()))
+                //    {
+                //        dt.Rows.Add(dr);
+                //    }
+                //    else
+                //    {
+                //    }
+                //}
+                //catch (Exception ex)
+                //{
+                //}
 
-                    //    }
-                    //}
-                    //catch (Exception ex)
-                    //{
-                    //}
-                
                 //if (TempUniName == string.Empty)
                 //    TempUniName = UniName;
                 //else if (TempUniName != string.Empty && TempUniName != UniName)
@@ -270,14 +281,13 @@ namespace ImportExcel
         {
             if (data.Rows.Count == 0)
                 return;
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             List<string> lstsql = new List<string>();
             foreach (DataRow dr in data.Rows)
             {
                 string Mstkey = Public.GetRptMstKey(dr["YEAR"].ToString(), dr["SEMESTER"].ToString());
-                
+
                 string Sql = string.Format(@"
 INSERT INTO SYS_RPT_SCHOOL8
 (RPT_KEY,RPT_SERIAL_KEY,RPT_MST_KEY

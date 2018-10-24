@@ -9,7 +9,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -131,9 +130,11 @@ namespace ImportExcel
                                 case "上":
                                     dr["SEMESTER"] = 1;
                                     break;
+
                                 case "下":
                                     dr["SEMESTER"] = 2;
                                     break;
+
                                 default:
                                     dr["SEMESTER"] = crow.GetCell(j).ToString();
                                     break;
@@ -171,9 +172,11 @@ namespace ImportExcel
                                 case "男":
                                     dr["GENDER"] = "Male";
                                     break;
+
                                 case "女":
                                     dr["GENDER"] = "Female";
                                     break;
+
                                 default:
                                     dr["GENDER"] = crow.GetCell(j).ToString().Trim();
                                     break;
@@ -191,7 +194,7 @@ namespace ImportExcel
                             {
                                 DataRow[] drold = dt.Select(string.Format(@"
 UNIVERSITY_ID='{0}'
-AND DEPARTMENT_ID='{1}' 
+AND DEPARTMENT_ID='{1}'
 AND DEP_DET_ID='{2}'  AND GENDER='{3}'  AND DEPARTMENT_NAME='{4}' AND STUDEY_KIND='{5}' "
                                               , dr["UNIVERSITY_ID"].ToString(), dr["DEPARTMENT_ID"].ToString(), dr["DEP_DET_ID"].ToString()
                                               , dr["GENDER"].ToString(), dr["DEPARTMENT_NAME"].ToString(), dr["STUDEY_KIND"].ToString()));
@@ -213,7 +216,7 @@ AND DEP_DET_ID='{2}'  AND GENDER='{3}'  AND DEPARTMENT_NAME='{4}' AND STUDEY_KIN
                             {
                                 DataRow[] drold = dt.Select(string.Format(@"
 UNIVERSITY_ID='{0}'
-AND DEPARTMENT_ID='{1}' 
+AND DEPARTMENT_ID='{1}'
 AND DEP_DET_ID='{2}'  AND GENDER='{3}'  AND DEPARTMENT_NAME='{4}' AND STUDEY_KIND='{5}' "
                                               , dr["UNIVERSITY_ID"].ToString(), dr["DEPARTMENT_ID"].ToString(), dr["DEP_DET_ID"].ToString()
                                               , dr["GENDER"].ToString(), dr["DEPARTMENT_NAME"].ToString(), dr["STUDEY_KIND"].ToString()));
@@ -235,7 +238,7 @@ AND DEP_DET_ID='{2}'  AND GENDER='{3}'  AND DEPARTMENT_NAME='{4}' AND STUDEY_KIN
                             {
                                 DataRow[] drold = dt.Select(string.Format(@"
 UNIVERSITY_ID='{0}'
-AND DEPARTMENT_ID='{1}' 
+AND DEPARTMENT_ID='{1}'
 AND DEP_DET_ID='{2}'  AND GENDER='{3}'  AND DEPARTMENT_NAME='{4}' AND STUDEY_KIND='{5}' "
                                               , dr["UNIVERSITY_ID"].ToString(), dr["DEPARTMENT_ID"].ToString(), dr["DEP_DET_ID"].ToString()
                                               , dr["GENDER"].ToString(), dr["DEPARTMENT_NAME"].ToString(), dr["STUDEY_KIND"].ToString()));
@@ -257,7 +260,7 @@ AND DEP_DET_ID='{2}'  AND GENDER='{3}'  AND DEPARTMENT_NAME='{4}' AND STUDEY_KIN
                             {
                                 DataRow[] drold = dt.Select(string.Format(@"
 UNIVERSITY_ID='{0}'
-AND DEPARTMENT_ID='{1}' 
+AND DEPARTMENT_ID='{1}'
 AND DEP_DET_ID='{2}'  AND GENDER='{3}'  AND DEPARTMENT_NAME='{4}' AND STUDEY_KIND='{5}' "
                                               , dr["UNIVERSITY_ID"].ToString(), dr["DEPARTMENT_ID"].ToString(), dr["DEP_DET_ID"].ToString()
                                               , dr["GENDER"].ToString(), dr["DEPARTMENT_NAME"].ToString(), dr["STUDEY_KIND"].ToString()));
@@ -271,8 +274,6 @@ AND DEP_DET_ID='{2}'  AND GENDER='{3}'  AND DEPARTMENT_NAME='{4}' AND STUDEY_KIN
                         }
                     }
                 }
-
-
             }
             SqlExecute(dt);
             return true;
@@ -282,7 +283,6 @@ AND DEP_DET_ID='{2}'  AND GENDER='{3}'  AND DEPARTMENT_NAME='{4}' AND STUDEY_KIN
         {
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), data.Rows[0]["SEMESTER"].ToString());
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)

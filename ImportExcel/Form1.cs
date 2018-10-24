@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using NPOI.XSSF.UserModel;
+﻿using NPOI.XSSF.UserModel;
 using NPOI.SS.UserModel;
 using System;
 using System.Collections.Generic;
@@ -381,7 +380,7 @@ WHERE U_CODE='{0}'", ID);
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
 
-        private bool StartImportStudent1(ISheet Sheet, ref  DataTable dt)
+        private bool StartImportStudent1(ISheet Sheet, ref DataTable dt)
         {
             int startRowCnt = 1;
             //if (!GetFirstRowData(ref sheet))
@@ -589,7 +588,7 @@ VALUES
             }
         }
 
-        private bool StartImportStudent2(ISheet Sheet, ref  DataTable dt)
+        private bool StartImportStudent2(ISheet Sheet, ref DataTable dt)
         {
             int startRowCnt = 1;
             //if (!GetFirstRowData(ref sheet))
@@ -766,7 +765,7 @@ VALUES
             }
         }
 
-        private bool StartImportStudent4(ISheet Sheet, ref  DataTable dt)
+        private bool StartImportStudent4(ISheet Sheet, ref DataTable dt)
         {
             int startRowCnt = 1;
             //if (!GetFirstRowData(ref sheet))
@@ -946,7 +945,7 @@ VALUES
             }
         }
 
-        private bool StartImportStudent5(ISheet Sheet, ref  DataTable dt)
+        private bool StartImportStudent5(ISheet Sheet, ref DataTable dt)
         {
             int startRowCnt = 1;
             //if (!GetFirstRowData(ref sheet))
@@ -2114,7 +2113,7 @@ DEP_DET_ID='{2}' AND STATUS='{3}' AND FACTOR='{4}' AND GENDER='{5}'"
                     if (drold.Length > 0)
                     {
                         int.TryParse(drold[0]["COUNT"].ToString(), out old);
-                        int.TryParse(dr["COUNT"].ToString(), out  New);
+                        int.TryParse(dr["COUNT"].ToString(), out New);
                         drold[0]["COUNT"] = old + New;
                     }
                     else
@@ -3490,33 +3489,33 @@ VALUES
 
         private void ImportTeacher6(DataTable dt)
         {
-            if (dt.Rows.Count == 0)
-                return;
-            string Mstkey = Public.GetRptMstKey(dt.Rows[0]["YEAR"].ToString(), dt.Rows[0]["SEMESTER"].ToString());
-            List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
-            string[] key = api.GetSysKey("SEQ_RPT", dt.Rows.Count);
-            int i = 0;
-            foreach (DataRow dr in dt.Rows)
-            {
-                //string key = objConn.GetHexKey(objConn.GetSysKey("SEQ_RPT"));
+            //            if (dt.Rows.Count == 0)
+            //                return;
+            //            string Mstkey = Public.GetRptMstKey(dt.Rows[0]["YEAR"].ToString(), dt.Rows[0]["SEMESTER"].ToString());
+            //            List<string> lstsql = new List<string>();
+            //            SysSeq api = new SysSeq();
+            //            string[] key = api.GetSysKey("SEQ_RPT", dt.Rows.Count);
+            //            int i = 0;
+            //            foreach (DataRow dr in dt.Rows)
+            //            {
+            //                //string key = objConn.GetHexKey(objConn.GetSysKey("SEQ_RPT"));
 
-                string Sql = string.Format(@"
-INSERT INTO SYS_RPT_JOB4
-(RPT_KEY,RPT_SERIAL_KEY,RPT_MST_KEY
-,UNIVERSITY_KEY,SEMESTER,SERVICE_KIND,NormalCOUNT_Y,NormalCOUNT_N,JobCOUNT_Y,
-JobCOUNT_N
-,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
-VALUES
-('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}','{12}','{13}')"
-                    , key[i].Replace('[', ' ').Replace(']', ' ').Trim(), 1, Mstkey, dr["UNIVERSITY_KEY"], dr["SEMESTER"], dr["SERVICE_KIND"], dr["NormalCOUNT_Y"], dr["NormalCOUNT_N"], dr["JobCOUNT_Y"]
-                    , dr["JobCOUNT_N"]
-                    , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "0000001", 1);
-                lstsql.Add(Sql);
-                i++;
-            }
-            string Error = string.Empty;
-            objConn.SQLExec(lstsql.ToArray(), out Error);
+            //                string Sql = string.Format(@"
+            //INSERT INTO SYS_RPT_JOB4
+            //(RPT_KEY,RPT_SERIAL_KEY,RPT_MST_KEY
+            //,UNIVERSITY_KEY,SEMESTER,SERVICE_KIND,NormalCOUNT_Y,NormalCOUNT_N,JobCOUNT_Y,
+            //JobCOUNT_N
+            //,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
+            //VALUES
+            //('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}','{12}','{13}')"
+            //                    , key[i].Replace('[', ' ').Replace(']', ' ').Trim(), 1, Mstkey, dr["UNIVERSITY_KEY"], dr["SEMESTER"], dr["SERVICE_KIND"], dr["NormalCOUNT_Y"], dr["NormalCOUNT_N"], dr["JobCOUNT_Y"]
+            //                    , dr["JobCOUNT_N"]
+            //                    , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "0000001", 1);
+            //                lstsql.Add(Sql);
+            //                i++;
+            //            }
+            //            string Error = string.Empty;
+            //            objConn.SQLExec(lstsql.ToArray(), out Error);
         }
 
         private DataTable Teacher3()
@@ -3936,8 +3935,8 @@ VALUES
 
         private void button5_Click(object sender, EventArgs e)
         {
-            SysSeq api = new SysSeq();
-            TestTextbox.Text = TEST("SYS_TEST", 1);
+            //SysSeq api = new SysSeq();
+            //TestTextbox.Text = TEST("SYS_TEST", 1);
         }
 
         private string TEST(string ID, int Count)

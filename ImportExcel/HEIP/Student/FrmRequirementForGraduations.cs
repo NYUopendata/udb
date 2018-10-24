@@ -14,7 +14,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using HEIP.Web.Api;
 using ImportExcel.ExternalInputModel;
 using IP_Web.DataAccess.IP;
 
@@ -29,14 +28,13 @@ namespace ImportExcel
         public string TempUniName = string.Empty;
         public string DataSource = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmRequirementForGraduations()
         {
             InitializeComponent();
         }
-
 
         public FrmRequirementForGraduations(string strGet)
         {
@@ -99,11 +97,13 @@ namespace ImportExcel
                 if (row.RowNum.Equals(0))
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+
                 #region Cell填值
+
                 RequirementForGraduationInput objRequirement = new RequirementForGraduationInput();
                 foreach (ICell cell in row.Cells)
                 {
-                    if (cell.CellType.Equals(CellType.Blank)&& cell.ColumnIndex> row.Cells.Count)
+                    if (cell.CellType.Equals(CellType.Blank) && cell.ColumnIndex > row.Cells.Count)
                         break;
                     string cellValue = dataFormatter.FormatCellValue(cell);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "學年度")
@@ -115,9 +115,11 @@ namespace ImportExcel
                             case "上":
                                 objRequirement.SEMESTER = "1";
                                 break;
+
                             case "下":
                                 objRequirement.SEMESTER = "2";
                                 break;
+
                             default:
                                 objRequirement.SEMESTER = cellValue.ToString();
                                 break;
@@ -130,15 +132,17 @@ namespace ImportExcel
                     }
                     if ((iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "設有全校性英語能力畢業門檻"))
                     {
-                        switch(cellValue)
+                        switch (cellValue)
                         {
                             case "是":
                                 objRequirement.REQUIRED = "Y";
                                 break;
+
                             case "否":
                                 objRequirement.REQUIRED = "N";
                                 break;
-                                default:
+
+                            default:
                                 objRequirement.REQUIRED = cellValue;
                                 break;
                         }
@@ -164,9 +168,11 @@ namespace ImportExcel
                             case "是":
                                 objRequirement.TARGET = "Y";
                                 break;
+
                             case "否":
                                 objRequirement.TARGET = "N";
                                 break;
+
                             default:
                                 objRequirement.TARGET = cellValue;
                                 break;
@@ -218,7 +224,8 @@ namespace ImportExcel
                 if (string.IsNullOrEmpty(objRequirement.GRADUATION))
                     objRequirement.GRADUATION = "undefined";
                 requirementList.Add(objRequirement);
-                #endregion
+
+                #endregion Cell填值
             }
             SqlobjExecute(requirementList);
             return true;
@@ -228,11 +235,10 @@ namespace ImportExcel
         {
             List<string> lstsql = new List<string>();
             string Mstkey = Public.GetRptMstKey(requirementList.FirstOrDefault().YEAR, requirementList.FirstOrDefault().SEMESTER);
-            List<string> UniversityList = requirementList.Select(x => x.UNIVERSITY_KEY ).Distinct().ToList();
-            SysSeq api = new SysSeq();
+            List<string> UniversityList = requirementList.Select(x => x.UNIVERSITY_KEY).Distinct().ToList();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", UniversityList.Count());
             int i = 0;
-            foreach (string uniKey in UniversityList )
+            foreach (string uniKey in UniversityList)
             {
                 requirementList.Where(u => u.UNIVERSITY_KEY.Equals(uniKey)).ToList()
                     .ForEach(x =>
@@ -243,12 +249,18 @@ namespace ImportExcel
                     });
                 i++;
             }
-            var MstUniversityQuery = requirementList.Select(x => new {
+            var MstUniversityQuery = requirementList.Select(x => new
+            {
                 UNIVERSITY_REQUIREMENT_KEY = x.UNIVERSITY_REQUIREMENT_KEY
-                , UNIVERSITY_REQUIREMENT_SERIAL_KEY = x.UNIVERSITY_REQUIREMENT_SERIAL_KEY
-                ,RPT_MST_KEY = x.RPT_MST_KEY
-                , UNIVERSITY_KEY = x.UNIVERSITY_KEY
-                , REQUIRED = x.REQUIRED }).Distinct().ToList();
+                ,
+                UNIVERSITY_REQUIREMENT_SERIAL_KEY = x.UNIVERSITY_REQUIREMENT_SERIAL_KEY
+                ,
+                RPT_MST_KEY = x.RPT_MST_KEY
+                ,
+                UNIVERSITY_KEY = x.UNIVERSITY_KEY
+                ,
+                REQUIRED = x.REQUIRED
+            }).Distinct().ToList();
 
             foreach (var obj in MstUniversityQuery)
             {
@@ -292,8 +304,8 @@ VALUES
                 intYFemaleQuery++;
             }
 
-            if(DataSource.Equals("HEDB"))
-            { 
+            if (DataSource.Equals("HEDB"))
+            {
                 var nMaleQuery = requirementList.Where(x => x.REQUIRED.Equals("Y") && x.GRADUATION.Equals("N")).ToList();
                 string[] nMaleQuerykey = IPEntities.GetsysKey("SEQ_RPT", nMaleQuery.Count());
                 int intnMaleQuery = 0;
@@ -319,7 +331,7 @@ VALUES
             else
             {
                 var ntevedQuery = requirementList.Where(x => x.REQUIRED.Equals("Y") && x.GRADUATION.Equals("N")).ToList();
-                string[] nMaleQuerykey = IPEntities.GetsysKey("SEQ_RPT", ntevedQuery.Count()*2);
+                string[] nMaleQuerykey = IPEntities.GetsysKey("SEQ_RPT", ntevedQuery.Count() * 2);
                 int intteved = 0;
                 foreach (RequirementForGraduationInput obj in ntevedQuery)
                 {
@@ -335,7 +347,8 @@ VALUES
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
-        public string CreateSql(RequirementForGraduationInput obj,string key,string Gender,int Count)
+
+        public string CreateSql(RequirementForGraduationInput obj, string key, string Gender, int Count)
         {
             string SubYMaleQuerySql = string.Format(@"INSERT INTO ENGLISH_REQUIREMENT_FOR_GRADUATION
 (RPT_KEY

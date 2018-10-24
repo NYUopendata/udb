@@ -9,7 +9,6 @@ using System.Windows.Forms;
 using NPOI.XSSF.UserModel;
 using System.IO;
 using NPOI.SS.UserModel;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -22,17 +21,20 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmRptJob2()
         {
             InitializeComponent();
         }
+
         public FrmRptJob2(string strGet)
         {
             InitializeComponent();
             this.strAuto = strGet;
         }
+
         private void FrmRptJob2_Load(object sender, EventArgs e)
         {
             if (strAuto != "Y") return;
@@ -76,7 +78,6 @@ namespace ImportExcel
                     }
                 }
 
-
                 workbook = null;
                 ISheet = null;
             }
@@ -115,9 +116,11 @@ namespace ImportExcel
                                 case "上":
                                     dr["SEMESTER"] = 1;
                                     break;
+
                                 case "下":
                                     dr["SEMESTER"] = 2;
                                     break;
+
                                 default:
                                     dr["SEMESTER"] = crow.GetCell(j).ToString();
                                     break;
@@ -183,7 +186,6 @@ namespace ImportExcel
                             DataRow newdr = dt.NewRow();
                             newdr.ItemArray = dr.ItemArray;
                             dt.Rows.Add(newdr);
-
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "女")
                         {
@@ -197,9 +199,7 @@ namespace ImportExcel
                             DataRow newdr = dt.NewRow();
                             newdr.ItemArray = dr.ItemArray;
                             dt.Rows.Add(newdr);
-
                         }
-
 
                         if (headerRow.GetCell(j).ToString().Trim() == "有支領彈性薪資-男")
                         {
@@ -217,7 +217,6 @@ namespace ImportExcel
                             DataRow newdr = dt.NewRow();
                             newdr.ItemArray = dr.ItemArray;
                             dt.Rows.Add(newdr);
-
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "有支領彈性薪資-女")
                         {
@@ -235,7 +234,6 @@ namespace ImportExcel
                             DataRow newdr = dt.NewRow();
                             newdr.ItemArray = dr.ItemArray;
                             dt.Rows.Add(newdr);
-
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "無支領彈性薪資-男")
                         {
@@ -253,7 +251,6 @@ namespace ImportExcel
                             DataRow newdr = dt.NewRow();
                             newdr.ItemArray = dr.ItemArray;
                             dt.Rows.Add(newdr);
-
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "無支領彈性薪資-女")
                         {
@@ -271,22 +268,19 @@ namespace ImportExcel
                             DataRow newdr = dt.NewRow();
                             newdr.ItemArray = dr.ItemArray;
                             dt.Rows.Add(newdr);
-
                         }
-                       
-
                     }
                 }
                 //if (!string.IsNullOrEmpty(dr["UNIVERSITY_ID"].ToString().Trim()) && int.Parse(dr["COUNT"].ToString())>0)
                 //{
-//                    DataRow[] drold = dt.Select(string.Format(@"UNIVERSITY_ID='{0}' AND DEPARTMENT_ID='{1}'
-//AND DEPARTMENT_NAME='{2}' AND RESEARCH_LEVEL='{3}' AND GENDER='{4}'"
-//                        , dr["UNIVERSITY_ID"].ToString(), dr["DEPARTMENT_ID"].ToString()
-//                        , dr["DEPARTMENT_NAME"].ToString(), dr["RESEARCH_LEVEL"].ToString()
-//                        , dr["GENDER"].ToString()));
-//                    if (drold.Length > 0)
-//                        drold[0]["COUNT"] = int.Parse(drold[0]["COUNT"].ToString()) + int.Parse(dr["COUNT"].ToString());
-//                    else
+                //                    DataRow[] drold = dt.Select(string.Format(@"UNIVERSITY_ID='{0}' AND DEPARTMENT_ID='{1}'
+                //AND DEPARTMENT_NAME='{2}' AND RESEARCH_LEVEL='{3}' AND GENDER='{4}'"
+                //                        , dr["UNIVERSITY_ID"].ToString(), dr["DEPARTMENT_ID"].ToString()
+                //                        , dr["DEPARTMENT_NAME"].ToString(), dr["RESEARCH_LEVEL"].ToString()
+                //                        , dr["GENDER"].ToString()));
+                //                    if (drold.Length > 0)
+                //                        drold[0]["COUNT"] = int.Parse(drold[0]["COUNT"].ToString()) + int.Parse(dr["COUNT"].ToString());
+                //                    else
                 //        dt.Rows.Add(dr);
                 //}
             }
@@ -300,7 +294,6 @@ namespace ImportExcel
                 return;
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), data.Rows[0]["SEMESTER"].ToString());
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)
@@ -335,11 +328,11 @@ VALUES
             obj.Columns.Add("DEPARTMENT_ID");
             obj.Columns.Add("DEPARTMENT_NAME");
             obj.Columns.Add("NATION");
-            
+
             obj.Columns.Add("RESEARCH_LEVEL");
             obj.Columns.Add("IS_PAY");
             obj.Columns.Add("GENDER");
-            obj.Columns.Add("COUNT",typeof(int));;
+            obj.Columns.Add("COUNT", typeof(int)); ;
             return obj;
         }
     }

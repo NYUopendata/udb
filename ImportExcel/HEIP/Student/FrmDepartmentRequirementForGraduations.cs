@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.ExternalInputModel;
+﻿using ImportExcel.ExternalInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -28,14 +27,13 @@ namespace ImportExcel
         public string TempUniName = string.Empty;
         public string DataSource = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmDepartmentRequirementForGraduations()
         {
             InitializeComponent();
         }
-
 
         public FrmDepartmentRequirementForGraduations(string strGet)
         {
@@ -98,7 +96,9 @@ namespace ImportExcel
                 if (row.RowNum.Equals(0))
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+
                 #region Cell填值
+
                 DepRequirementForGraduation objRequirement = new DepRequirementForGraduation();
                 foreach (ICell cell in row.Cells)
                 {
@@ -114,9 +114,11 @@ namespace ImportExcel
                             case "上":
                                 objRequirement.SEMESTER = "1";
                                 break;
+
                             case "下":
                                 objRequirement.SEMESTER = "2";
                                 break;
+
                             default:
                                 objRequirement.SEMESTER = cellValue.ToString();
                                 break;
@@ -140,7 +142,7 @@ namespace ImportExcel
                         objRequirement.DEPARTMENT_NAME = cellValue.ToString();
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "學制代碼")
-                        objRequirement.DEP_DET_ID= Public.GetSchoolSystembyID(cellValue.ToString().Trim());
+                        objRequirement.DEP_DET_ID = Public.GetSchoolSystembyID(cellValue.ToString().Trim());
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "學制名稱")
                         objRequirement.DEP_DET_ID = Public.GetSchoolSystembyName(cellValue.ToString().Trim());
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "系所類別")
@@ -150,21 +152,25 @@ namespace ImportExcel
                             case "是":
                                 objRequirement.IS_ENGLISH_CLASS = "Y";
                                 break;
+
                             case "否":
                                 objRequirement.IS_ENGLISH_CLASS = "N";
                                 break;
+
                             case "英語類":
                                 objRequirement.IS_ENGLISH_CLASS = "Y";
                                 break;
+
                             case "非英語類":
                                 objRequirement.IS_ENGLISH_CLASS = "N";
                                 break;
+
                             default:
                                 objRequirement.IS_ENGLISH_CLASS = cellValue.ToString();
                                 break;
                         }
                     }
-                        
+
                     if ((iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "設有系(學位學程)英語能力畢業門檻"))
                     {
                         switch (cellValue)
@@ -172,9 +178,11 @@ namespace ImportExcel
                             case "是":
                                 objRequirement.REQUIRED = "Y";
                                 break;
+
                             case "否":
                                 objRequirement.REQUIRED = "N";
                                 break;
+
                             default:
                                 objRequirement.REQUIRED = cellValue;
                                 break;
@@ -201,9 +209,11 @@ namespace ImportExcel
                             case "是":
                                 objRequirement.TARGET = "Y";
                                 break;
+
                             case "否":
                                 objRequirement.TARGET = "N";
                                 break;
+
                             default:
                                 objRequirement.TARGET = cellValue;
                                 break;
@@ -255,12 +265,12 @@ namespace ImportExcel
                 if (string.IsNullOrEmpty(objRequirement.GRADUATION))
                     objRequirement.GRADUATION = "undefined";
                 requirementList.Add(objRequirement);
-                #endregion
+
+                #endregion Cell填值
             }
             SqlobjExecute(requirementList);
             return true;
         }
-
 
         public void SqlobjExecute(List<DepRequirementForGraduation> requirementList)
         {
@@ -268,55 +278,61 @@ namespace ImportExcel
             int i = 0;
             try
             {
-               
-            string Mstkey = Public.GetRptMstKey(requirementList.FirstOrDefault().YEAR, requirementList.FirstOrDefault().SEMESTER);
-            var UniversityList = requirementList.Select(x => new {
-                UNIVERSITY_KEY =x.UNIVERSITY_KEY
-                ,ISCED_ID=x.ISCED_ID
-                , DEPARTMENT_ID=x.DEPARTMENT_ID
-                , DEPARTMENT_NAME=x.DEPARTMENT_NAME
-                ,REQUIRED=x.REQUIRED
-                ,IS_ENGLSIH_CLASS=x.IS_ENGLISH_CLASS
-                ,DEP_DET_ID=x.DEP_DET_ID
-            }).Distinct().ToList();
-            SysSeq api = new SysSeq();
-            string[] key = IPEntities.GetsysKey("SEQ_RPT", UniversityList.Count());
-            
-            foreach (var uniKey in UniversityList)
-            {
-                requirementList.Where(
-                   u => u.UNIVERSITY_KEY.Equals(uniKey.UNIVERSITY_KEY) 
-                && u.ISCED_ID.Equals(uniKey.ISCED_ID)
-                && u.DEPARTMENT_ID.Equals(uniKey.DEPARTMENT_ID)
-                && u.DEPARTMENT_NAME.Equals(uniKey.DEPARTMENT_NAME)
-                && u.REQUIRED.Equals(uniKey.REQUIRED)
-                && u.IS_ENGLISH_CLASS.Equals(uniKey.IS_ENGLSIH_CLASS)
-                && u.DEP_DET_ID.Equals(uniKey.DEP_DET_ID)
-                ).ToList()
-                    .ForEach(x =>
-                    {
-                        x.DEPARTMENT_REQUIREMENT_KEY = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
-                        x.DEPARTMENT_REQUIREMENT_SERIAL_KEY = 1;
-                        x.RPT_MST_KEY = Mstkey;
-                    });
-                i++;
-            }
-            var MstUniversityQuery = requirementList.Select(x => new {
-                DEPARTMENT_REQUIREMENT_KEY = x.DEPARTMENT_REQUIREMENT_KEY,
-                DEPARTMENT_REQUIREMENT_SERIAL_KEY = x.DEPARTMENT_REQUIREMENT_SERIAL_KEY,
-                RPT_MST_KEY = x.RPT_MST_KEY,
-                UNIVERSITY_KEY = x.UNIVERSITY_KEY,
-                ISCED_ID = x.ISCED_ID,
-                DEPARTMENT_ID = x.DEPARTMENT_ID,
-                DEPARTMENT_NAME = x.DEPARTMENT_NAME,
-                REQUIRED = x.REQUIRED,
-                IS_ENGLSIH_CLASS = x.IS_ENGLISH_CLASS,
-                DEP_DET_ID = x.DEP_DET_ID,
-            }).Distinct().ToList();
+                string Mstkey = Public.GetRptMstKey(requirementList.FirstOrDefault().YEAR, requirementList.FirstOrDefault().SEMESTER);
+                var UniversityList = requirementList.Select(x => new
+                {
+                    UNIVERSITY_KEY = x.UNIVERSITY_KEY
+                    ,
+                    ISCED_ID = x.ISCED_ID
+                    ,
+                    DEPARTMENT_ID = x.DEPARTMENT_ID
+                    ,
+                    DEPARTMENT_NAME = x.DEPARTMENT_NAME
+                    ,
+                    REQUIRED = x.REQUIRED
+                    ,
+                    IS_ENGLSIH_CLASS = x.IS_ENGLISH_CLASS
+                    ,
+                    DEP_DET_ID = x.DEP_DET_ID
+                }).Distinct().ToList();
+                string[] key = IPEntities.GetsysKey("SEQ_RPT", UniversityList.Count());
 
-            foreach (var obj in MstUniversityQuery)
-            {
-                string Sql = string.Format(@"
+                foreach (var uniKey in UniversityList)
+                {
+                    requirementList.Where(
+                       u => u.UNIVERSITY_KEY.Equals(uniKey.UNIVERSITY_KEY)
+                    && u.ISCED_ID.Equals(uniKey.ISCED_ID)
+                    && u.DEPARTMENT_ID.Equals(uniKey.DEPARTMENT_ID)
+                    && u.DEPARTMENT_NAME.Equals(uniKey.DEPARTMENT_NAME)
+                    && u.REQUIRED.Equals(uniKey.REQUIRED)
+                    && u.IS_ENGLISH_CLASS.Equals(uniKey.IS_ENGLSIH_CLASS)
+                    && u.DEP_DET_ID.Equals(uniKey.DEP_DET_ID)
+                    ).ToList()
+                        .ForEach(x =>
+                        {
+                            x.DEPARTMENT_REQUIREMENT_KEY = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
+                            x.DEPARTMENT_REQUIREMENT_SERIAL_KEY = 1;
+                            x.RPT_MST_KEY = Mstkey;
+                        });
+                    i++;
+                }
+                var MstUniversityQuery = requirementList.Select(x => new
+                {
+                    DEPARTMENT_REQUIREMENT_KEY = x.DEPARTMENT_REQUIREMENT_KEY,
+                    DEPARTMENT_REQUIREMENT_SERIAL_KEY = x.DEPARTMENT_REQUIREMENT_SERIAL_KEY,
+                    RPT_MST_KEY = x.RPT_MST_KEY,
+                    UNIVERSITY_KEY = x.UNIVERSITY_KEY,
+                    ISCED_ID = x.ISCED_ID,
+                    DEPARTMENT_ID = x.DEPARTMENT_ID,
+                    DEPARTMENT_NAME = x.DEPARTMENT_NAME,
+                    REQUIRED = x.REQUIRED,
+                    IS_ENGLSIH_CLASS = x.IS_ENGLISH_CLASS,
+                    DEP_DET_ID = x.DEP_DET_ID,
+                }).Distinct().ToList();
+
+                foreach (var obj in MstUniversityQuery)
+                {
+                    string Sql = string.Format(@"
 INSERT INTO SBR_DEPARTMENT_REQUIREMENT_FOR_GRADUATION
 (DEPARTMENT_REQUIREMENT_KEY
 ,DEPARTMENT_REQUIREMENT_SERIAL_KEY
@@ -336,11 +352,11 @@ INSERT INTO SBR_DEPARTMENT_REQUIREMENT_FOR_GRADUATION
 )
 VALUES
 ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}','{12}','{13}','{14}')"
-                    , obj.DEPARTMENT_REQUIREMENT_KEY, obj.DEPARTMENT_REQUIREMENT_SERIAL_KEY
-                    , obj.RPT_MST_KEY, obj.UNIVERSITY_KEY,obj.DEPARTMENT_ID,obj.DEPARTMENT_NAME, obj.REQUIRED,obj.IS_ENGLSIH_CLASS,obj.DEP_DET_ID,"Y"
-                    , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1, obj.ISCED_ID);
-                lstsql.Add(Sql);
-                
+                        , obj.DEPARTMENT_REQUIREMENT_KEY, obj.DEPARTMENT_REQUIREMENT_SERIAL_KEY
+                        , obj.RPT_MST_KEY, obj.UNIVERSITY_KEY, obj.DEPARTMENT_ID, obj.DEPARTMENT_NAME, obj.REQUIRED, obj.IS_ENGLSIH_CLASS, obj.DEP_DET_ID, "Y"
+                        , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1, obj.ISCED_ID);
+                    lstsql.Add(Sql);
+
                     var YDetailQuery = requirementList.Where(x => x.UNIVERSITY_KEY.Equals(obj.UNIVERSITY_KEY)
                     && x.ISCED_ID.Equals(obj.ISCED_ID)
                      && x.DEPARTMENT_ID.Equals(obj.DEPARTMENT_ID)
@@ -356,7 +372,9 @@ VALUES
                  && x.REQUIRED.Equals(obj.REQUIRED)
                  && x.IS_ENGLISH_CLASS.Equals(obj.IS_ENGLSIH_CLASS)
                  && x.DEP_DET_ID.Equals(obj.DEP_DET_ID) && x.GRADUATION.Equals("N")
-                 ).Select(n => new DepRequirementForGraduation { DEPARTMENT_REQUIREMENT_KEY = n.DEPARTMENT_REQUIREMENT_KEY,
+                 ).Select(n => new DepRequirementForGraduation
+                 {
+                     DEPARTMENT_REQUIREMENT_KEY = n.DEPARTMENT_REQUIREMENT_KEY,
                      GRADUATION = n.GRADUATION,
                      EXAMINATION_CHT_NAME = n.EXAMINATION_CHT_NAME,
                      EXAMINATION_ENG_NAME = n.EXAMINATION_ENG_NAME,
@@ -364,16 +382,16 @@ VALUES
                      TARGET = n.TARGET,
                      N_MALE = n.N_MALE,
                      N_FEMALE = n.N_FEMALE,
-                 }).Where(x=>x.N_MALE!="0" || x.N_FEMALE !="0").Distinct().ToList();
+                 }).Where(x => x.N_MALE != "0" || x.N_FEMALE != "0").Distinct().ToList();
                     if (NDetailQuery != null || NDetailQuery.Count() > 0)
                     {
-                        string[] DetailQuerykey = IPEntities.GetsysKey("SEQ_RPT", NDetailQuery.Count()*2);
+                        string[] DetailQuerykey = IPEntities.GetsysKey("SEQ_RPT", NDetailQuery.Count() * 2);
                         int intDetailQuery = 0;
                         foreach (DepRequirementForGraduation Detailobj in NDetailQuery)
                         {
                             int Count = 0;
                             int.TryParse(Detailobj.N_MALE, out Count);
-                            if(Count>0)
+                            if (Count > 0)
                             {
                                 lstsql.Add(CreateSql(Detailobj, DetailQuerykey[intDetailQuery].Replace('[', ' ').Replace(']', ' ').Trim(), "Male", Count));
                                 intDetailQuery++;
@@ -384,12 +402,10 @@ VALUES
                                 lstsql.Add(CreateSql(Detailobj, DetailQuerykey[intDetailQuery].Replace('[', ' ').Replace(']', ' ').Trim(), "Female", Count));
                                 intDetailQuery++;
                             }
-
                         }
                     }
-                    if (YDetailQuery != null || YDetailQuery.Count()>0)
-                    { 
-                    
+                    if (YDetailQuery != null || YDetailQuery.Count() > 0)
+                    {
                         string[] DetailQuerykey = IPEntities.GetsysKey("SEQ_RPT", YDetailQuery.Count() * 2);
                         int intDetailQuery = 0;
                         foreach (DepRequirementForGraduation Detailobj in YDetailQuery)
@@ -407,7 +423,6 @@ VALUES
                         }
                     }
                 }
-                
             }
             catch (Exception ex)
             {
@@ -456,8 +471,7 @@ key
             throw new NotImplementedException();
         }
 
-
-        public Dictionary<string,string> TitleMatch()
+        public Dictionary<string, string> TitleMatch()
         {
             Dictionary<string, string> titleDictionary = new Dictionary<string, string>();
             titleDictionary.Add("學年度", "YEAR");
@@ -477,12 +491,10 @@ key
             titleDictionary.Add("未通過門檻男", "N_MALE");
             titleDictionary.Add("未通過門檻女", "N_FEMALE");
             return titleDictionary;
-
         }
 
         public DataTable Data()
         {
-
             DataTable obj = new DataTable();
             return obj;
         }

@@ -9,7 +9,6 @@ using System.Windows.Forms;
 using NPOI.XSSF.UserModel;
 using System.IO;
 using NPOI.SS.UserModel;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -22,8 +21,8 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmRptStudent11()
         {
@@ -34,8 +33,8 @@ namespace ImportExcel
         {
             InitializeComponent();
             this.strAuto = strGet;
-
         }
+
         private void FrmRptStudent11_Load(object sender, EventArgs e)
         {
             if (strAuto != "Y") return;
@@ -78,7 +77,6 @@ namespace ImportExcel
                     {
                     }
                 }
-
 
                 workbook = null;
                 ISheet = null;
@@ -155,9 +153,11 @@ namespace ImportExcel
                                 case "男":
                                     dr["GENDER"] = "Male";
                                     break;
+
                                 case "女":
                                     dr["GENDER"] = "Female";
                                     break;
+
                                 default:
                                     dr["GENDER"] = crow.GetCell(j).ToString().Trim();
                                     break;
@@ -313,7 +313,6 @@ namespace ImportExcel
                 return;
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), data.Rows[0]["SEMESTER"].ToString());
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)

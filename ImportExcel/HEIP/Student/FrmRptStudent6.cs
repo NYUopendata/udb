@@ -9,7 +9,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -137,9 +136,11 @@ namespace ImportExcel
                                 case "上":
                                     dr["SEMESTER"] = 1;
                                     break;
+
                                 case "下":
                                     dr["SEMESTER"] = 2;
                                     break;
+
                                 default:
                                     dr["SEMESTER"] = crow.GetCell(j).ToString();
                                     break;
@@ -191,33 +192,43 @@ namespace ImportExcel
                                 case "就讀一學期(含)以上未滿一學年(修讀學分者)":
                                     dr["DATE_TYPE"] = "003";
                                     break;
+
                                 case "就讀一學期(含)以上未滿一學年(未修讀學分者)":
                                     dr["DATE_TYPE"] = "004";
                                     break;
+
                                 case "就讀一學年(含)以上(修讀學分者)":
                                     dr["DATE_TYPE"] = "001";
                                     break;
+
                                 case "就讀一學年(含)以上(未修讀學分者)":
                                     dr["DATE_TYPE"] = "002";
                                     break;
+
                                 case "校方正式簽訂協議之短期研習或遊學團(修讀學分者)(包括寒暑假)":
                                     dr["DATE_TYPE"] = "007";
                                     break;
+
                                 case "校方正式簽訂協議之短期研習或遊學團(未修讀學分者)(包括寒暑假)":
                                     dr["DATE_TYPE"] = "008";
                                     break;
+
                                 case "交流期間超過2個月(含)以上，但未滿一學期(修讀學分者)":
                                     dr["DATE_TYPE"] = "005";
                                     break;
+
                                 case "交流期間超過2個月(含)以上，但未滿一學期(未修讀學分者)":
                                     dr["DATE_TYPE"] = "006";
                                     break;
+
                                 case "其他":
                                     dr["DATE_TYPE"] = "010";
                                     break;
+
                                 case "個人身份選讀生":
                                     dr["DATE_TYPE"] = "009";
                                     break;
+
                                 default:
                                     dr["DATE_TYPE"] = crow.GetCell(j).ToString().Replace("'", "''").Trim();
                                     break;
@@ -330,6 +341,7 @@ namespace ImportExcel
             SqlExecute(dt);
             return true;
         }
+
         public void InsertDataRow(string Header, string Cell, DataRow dr, ref DataTable dt)
         {
             double Count = 0;
@@ -351,11 +363,11 @@ namespace ImportExcel
             newdr.ItemArray = dr.ItemArray;
             dt.Rows.Add(newdr);
         }
+
         public void SqlExecute(DataTable data)
         {
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), data.Rows[0]["SEMESTER"].ToString());
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)

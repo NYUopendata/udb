@@ -9,7 +9,6 @@ using System.Windows.Forms;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System.IO;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -24,6 +23,7 @@ namespace ImportExcel
         public Dictionary<string, string> DynamicArgList;
         private XSSFWorkbook workbook;
         private ISheet ISheet;
+
         public FrmRptTeacherResearchSponsor()
         {
             InitializeComponent();
@@ -88,12 +88,10 @@ namespace ImportExcel
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), "0");
             List<string> lstsql = new List<string>();
             //string[] key = Agent_Conn.ActiveucClient.GetHexKey(Agent_Conn.ActiveucClient.GetSysKey("SEQ_RPT"),);
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)
             {
-                
                 string Sql = string.Format(@"
 INSERT INTO SYS_RPT_TEACHER_RESEARCH_SPONSOR
 (RPT_KEY,
@@ -265,7 +263,6 @@ VALUES
 
         private void FrmRptTeacherResearchSponsor_Load(object sender, EventArgs e)
         {
-
         }
     }
 }

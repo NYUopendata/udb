@@ -9,30 +9,32 @@ using System.Windows.Forms;
 using NPOI.XSSF.UserModel;
 using System.IO;
 using NPOI.SS.UserModel;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
 {
-    public partial class FrmRptSchool9  : BaseForm, ImportAction
+    public partial class FrmRptSchool9 : BaseForm, ImportAction
     {
-         public string strYear = string.Empty;
+        public string strYear = string.Empty;
         public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmRptSchool9()
         {
             InitializeComponent();
         }
+
         public FrmRptSchool9(string strGet)
         {
             InitializeComponent();
             this.strAuto = strGet;
         }
+
         private void FrmRptSchool9_Load(object sender, EventArgs e)
         {
             if (strAuto != "Y") return;
@@ -75,7 +77,6 @@ namespace ImportExcel
                     {
                     }
                 }
-
 
                 workbook = null;
                 ISheet = null;
@@ -131,18 +132,23 @@ namespace ImportExcel
                                 case "工讀助學金":
                                     dr["MEASURES_KIND"] = "E";
                                     break;
+
                                 case "生活助學金":
                                     dr["MEASURES_KIND"] = "B";
                                     break;
+
                                 case "研究生獎助學金":
                                     dr["MEASURES_KIND"] = "F";
                                     break;
+
                                 case "緊急紓困助學金":
                                     dr["MEASURES_KIND"] = "C";
                                     break;
+
                                 case "住宿優惠":
                                     dr["MEASURES_KIND"] = "D";
                                     break;
+
                                 default:
                                     dr["MEASURES_KIND"] = crow.GetCell(j).ToString().Trim();
                                     break;
@@ -150,9 +156,8 @@ namespace ImportExcel
                         }
                         dr["MEASURES_KIND"] = "A";
                         string Gender = "男";
-                        if (headerRow.GetCell(j).ToString().Trim() == string.Format("補助人數(次){0}",Gender))
+                        if (headerRow.GetCell(j).ToString().Trim() == string.Format("補助人數(次){0}", Gender))
                         {
-
                             decimal.TryParse(crow.GetCell(j).ToString().Trim().Replace("'", "''").Replace(",", "").Replace("_", "").Trim(), out AREA_TYPE_A);
                             dr["COUNT"] = AREA_TYPE_A;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
@@ -162,13 +167,11 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == string.Format("教育部補助經費{0}", Gender))
                         {
-
                             decimal.TryParse(crow.GetCell(j).ToString().Trim().Replace("'", "''").Replace(",", "").Replace("_", "").Trim(), out AREA_TYPE_A);
                             dr["MOE_DOLLAR"] = AREA_TYPE_A;
                         }
-                        if (headerRow.GetCell(j).ToString().Trim() ==  string.Format("學校自籌經費{0}", Gender))
+                        if (headerRow.GetCell(j).ToString().Trim() == string.Format("學校自籌經費{0}", Gender))
                         {
-
                             decimal.TryParse(crow.GetCell(j).ToString().Trim().Replace("'", "''").Replace(",", "").Replace("_", "").Trim(), out AREA_TYPE_A);
                             dr["SCHOOL_DOLLAR"] = AREA_TYPE_A;
                         }
@@ -176,7 +179,7 @@ namespace ImportExcel
                 }
                 if (!string.IsNullOrEmpty(dr["UNIVERSITY_ID"].ToString().Trim()))
                 {
-                        dt.Rows.Add(dr);
+                    dt.Rows.Add(dr);
                 }
                 //if (TempUniName == string.Empty)
                 //    TempUniName = UniName;
@@ -196,13 +199,11 @@ namespace ImportExcel
             if (data.Rows.Count == 0)
                 return;
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), "0");
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             List<string> lstsql = new List<string>();
             foreach (DataRow dr in data.Rows)
             {
-
                 //string key = Agent_Conn.ActiveucClient.GetHexKey(Agent_Conn.ActiveucClient.GetSysKey("SEQ_RPT"));
                 string Sql = string.Format(@"
 INSERT INTO SYS_RPT_SCHOOL9
@@ -219,6 +220,7 @@ VALUES
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
+
         public DataTable Data()
         {
             DataTable obj = new DataTable();

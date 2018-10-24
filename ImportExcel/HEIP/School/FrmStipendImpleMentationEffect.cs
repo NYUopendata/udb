@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.ExternalInputModel;
+﻿using ImportExcel.ExternalInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -27,13 +26,13 @@ namespace ImportExcel
         public string TempUniName = string.Empty;
         public string DataSource = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmStipendImpleMentationEffect()
         {
             InitializeComponent();
         }
-
 
         public FrmStipendImpleMentationEffect(string strGet)
         {
@@ -96,7 +95,9 @@ namespace ImportExcel
                 if (row.RowNum.Equals(0))
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+
                 #region Cell填值
+
                 StipendImpleMentationEffect objRequirement = new StipendImpleMentationEffect();
                 foreach (ICell cell in row.Cells)
                 {
@@ -112,9 +113,11 @@ namespace ImportExcel
                             case "上":
                                 objRequirement.SEMESTER = "1";
                                 break;
+
                             case "下":
                                 objRequirement.SEMESTER = "2";
                                 break;
+
                             default:
                                 objRequirement.SEMESTER = cellValue.ToString();
                                 break;
@@ -132,15 +135,17 @@ namespace ImportExcel
                             case "工讀助學金":
                                 objRequirement.SUPPORT = "PartTimeSupport";
                                 break;
+
                             case "生活助學金":
                                 objRequirement.SUPPORT = "ActivitySupport";
                                 break;
+
                             default:
                                 objRequirement.SUPPORT = cellValue.ToString();
                                 break;
                         }
                     }
-                        
+
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "助學方式")
                     {
                         switch (cellValue.ToString())
@@ -148,38 +153,42 @@ namespace ImportExcel
                             case "純助學型":
                                 objRequirement.CONTRACT = "Study";
                                 break;
+
                             case "勞僱型":
                                 objRequirement.CONTRACT = "Hire";
                                 break;
+
                             case "附服務負擔型":
                                 objRequirement.CONTRACT = "RequestService";
                                 break;
+
                             default:
                                 objRequirement.CONTRACT = cellValue.ToString();
                                 break;
                         }
                     }
-                        
+
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "參與人數")
                         objRequirement.ATTENDANCES = int.Parse(cellValue.ToString());
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "領取金額")
                         objRequirement.MONEY = int.Parse(cellValue.ToString());
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "服務(工作)時數")
                         objRequirement.HOUR = decimal.Parse(cellValue.ToString());
-                    
                 }
-                #endregion
+
+                #endregion Cell填值
+
                 requirementList.Add(objRequirement);
             }
             SqlobjExecute(requirementList);
             return true;
         }
+
         public void SqlobjExecute(List<StipendImpleMentationEffect> requirementList)
         {
             List<string> lstsql = new List<string>();
             string Mstkey = Public.GetRptMstKey(requirementList.FirstOrDefault().YEAR, requirementList.FirstOrDefault().SEMESTER);
             requirementList.ForEach(x => x.RPT_MST_KEY = Mstkey);
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", requirementList.Count());
             int i = 0;
             foreach (StipendImpleMentationEffect obj in requirementList)
@@ -211,6 +220,7 @@ VALUES
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
+
         public void SqlExecute(DataTable data)
         {
             throw new NotImplementedException();

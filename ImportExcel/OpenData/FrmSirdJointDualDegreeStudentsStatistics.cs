@@ -14,7 +14,6 @@ using ImportExcel.OpenDataInputModel;
 using System.IO;
 using System.Globalization;
 using System.Collections;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -28,8 +27,9 @@ namespace ImportExcel
         public string TempUniName = string.Empty;
         public string DataSource = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmSirdJointDualDegreeStudentsStatistics()
         {
             InitializeComponent();
@@ -114,16 +114,18 @@ namespace ImportExcel
                     string cellValue = dataFormatter.FormatCellValue(cell).Trim();
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學年度"))
                         objRequirement.YEAR = cellValue;
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals( "學期"))
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學期"))
                     {
                         switch (cellValue)
                         {
                             case "上":
-                                objRequirement.SEMESTER= "1";
+                                objRequirement.SEMESTER = "1";
                                 break;
+
                             case "下":
                                 objRequirement.SEMESTER = "2";
                                 break;
+
                             default:
                                 objRequirement.SEMESTER = cellValue;
                                 break;
@@ -175,6 +177,7 @@ namespace ImportExcel
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("已取得學位之累計學生數對方學校學生女"))
                         objRequirement.T_OPPOSITE_FEMALE_COUNT = int.Parse(cellValue);
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
@@ -243,33 +246,46 @@ key
         {
             string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().YEAR, dataList.FirstOrDefault().SEMESTER);
             dataList.ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
-           List <string> lstsql = new List<string>();
+            List<string> lstsql = new List<string>();
             //SysSeq api = new SysSeq();
-           
+
             var MaleData = dataList.Select(x => new SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS
             {
-                JOINT_DUAL_KEY=x.JOINT_DUAL_KEY
-                ,JOINT_DUAL_SERIAL_KEY=x.JOINT_DUAL_SERIAL_KEY
-                ,RPT_MST_KEY=x.RPT_MST_KEY
-                ,DATA_SOURCE= DataSource
+                JOINT_DUAL_KEY = x.JOINT_DUAL_KEY
                 ,
-                UNIVERSITY_ID=x.UNIVERSITY_ID
-                ,UNIVERSITY_KEY=x.UNIVERSITY_KEY
-                ,COLLEGE_NAME=x.COLLEGE_NAME
-                ,ISCED_ID=x.ISCED_ID
-                ,EXTERNAL_DEPARTMENT_ID=x.EXTERNAL_DEPARTMENT_ID
-                ,DEPARTMENT_ID=x.DEPARTMENT_ID
-                ,DEPARTMENT_NAME=x.DEPARTMENT_NAME
-                ,SYSTEM_ID=x.SYSTEM_ID,
-                AREA=x.AREA
-                ,COOPERATION_NAME=x.COOPERATION_NAME
-                ,COOPERATION_E_NAME=x.COOPERATION_E_NAME
-                ,DEGREE=x.DEGREE,
-                GENDER="Male",
-                NATIVE_COUNT=x.NATIVE_MALE_COUNT,
-                OPPOSITE_COUNT=x.OPPOSITE_MALE_COUNT,
-                T_NATIVE_COUNT=x.T_NATIVE_MALE_COUNT,
-                T_OPPOSITE_COUNT=x.T_OPPOSITE_MALE_COUNT
+                JOINT_DUAL_SERIAL_KEY = x.JOINT_DUAL_SERIAL_KEY
+                ,
+                RPT_MST_KEY = x.RPT_MST_KEY
+                ,
+                DATA_SOURCE = DataSource
+                ,
+                UNIVERSITY_ID = x.UNIVERSITY_ID
+                ,
+                UNIVERSITY_KEY = x.UNIVERSITY_KEY
+                ,
+                COLLEGE_NAME = x.COLLEGE_NAME
+                ,
+                ISCED_ID = x.ISCED_ID
+                ,
+                EXTERNAL_DEPARTMENT_ID = x.EXTERNAL_DEPARTMENT_ID
+                ,
+                DEPARTMENT_ID = x.DEPARTMENT_ID
+                ,
+                DEPARTMENT_NAME = x.DEPARTMENT_NAME
+                ,
+                SYSTEM_ID = x.SYSTEM_ID,
+                AREA = x.AREA
+                ,
+                COOPERATION_NAME = x.COOPERATION_NAME
+                ,
+                COOPERATION_E_NAME = x.COOPERATION_E_NAME
+                ,
+                DEGREE = x.DEGREE,
+                GENDER = "Male",
+                NATIVE_COUNT = x.NATIVE_MALE_COUNT,
+                OPPOSITE_COUNT = x.OPPOSITE_MALE_COUNT,
+                T_NATIVE_COUNT = x.T_NATIVE_MALE_COUNT,
+                T_OPPOSITE_COUNT = x.T_OPPOSITE_MALE_COUNT
             }).ToList();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", MaleData.Count());
             int i = 0;

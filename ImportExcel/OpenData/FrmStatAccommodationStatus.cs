@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.Interface;
+﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
@@ -32,12 +31,14 @@ namespace ImportExcel.OpenData
         public string FileName = string.Empty;
         public string Grade = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmStatAccommodationStatus()
         {
             InitializeComponent();
         }
+
         public FrmStatAccommodationStatus(string strGet)
         {
             InitializeComponent();
@@ -147,7 +148,7 @@ namespace ImportExcel.OpenData
                     if (HeaderValue.Trim() == "申請學校宿舍人數")
                     {
                         int count = 0;
-                        int.TryParse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign,null, out count);
+                        int.TryParse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign, null, out count);
                         objRequirement.NUMBER_OF_APPLICANTS = count;
                     }
                     if (HeaderValue.Trim() == "自有宿舍住宿人數男")
@@ -181,6 +182,7 @@ namespace ImportExcel.OpenData
                         objRequirement.RESIDENCE_PERCENT = percent;
                     }
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
@@ -222,7 +224,7 @@ key
 , obj.DATA_SOURCE
 , obj.UNIVERSITY_KEY
 , obj.COUNTY_ID
-,obj.GRADE
+, obj.GRADE
 , obj.NUMBER_OF_APPLICANTS
 , obj.OWNERS_RESIDENCE_MALE
 , obj.OWNERS_RESIDENCE_FEMALE
@@ -247,8 +249,8 @@ key
             int i = 0;
             foreach (var data in dataList)
             {
-                    lstsql.Add(CreateSql(data, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
-                    i++;
+                lstsql.Add(CreateSql(data, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
+                i++;
             }
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);

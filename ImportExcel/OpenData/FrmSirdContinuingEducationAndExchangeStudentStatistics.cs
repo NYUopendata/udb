@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.Interface;
+﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
@@ -28,8 +27,8 @@ namespace ImportExcel.OpenData
         public string TempUniName = string.Empty;
         public string DataSource = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmSirdContinuingEducationAndExchangeStudentStatistics()
         {
@@ -115,7 +114,7 @@ namespace ImportExcel.OpenData
                     string cellValue = dataFormatter.FormatCellValue(cell).Trim();
                     string HeaderValue = iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim();
                     if (HeaderValue.Equals("學年度"))
-                        objRequirement.YEAR= cellValue;
+                        objRequirement.YEAR = cellValue;
                     if (HeaderValue.Equals("學期"))
                     {
                         switch (cellValue)
@@ -123,9 +122,11 @@ namespace ImportExcel.OpenData
                             case "上":
                                 objRequirement.SEMESTER = "1";
                                 break;
+
                             case "下":
                                 objRequirement.SEMESTER = "2";
                                 break;
+
                             default:
                                 objRequirement.SEMESTER = cellValue;
                                 break;
@@ -138,7 +139,7 @@ namespace ImportExcel.OpenData
                     }
                     if (HeaderValue.Equals("學系代碼(新制統計處代碼)"))
                     {
-                        objRequirement.ISCED_ID  = cellValue;
+                        objRequirement.ISCED_ID = cellValue;
                     }
                     if (HeaderValue.Equals("學系代碼(資料庫學系識別碼"))
                     {
@@ -177,33 +178,43 @@ namespace ImportExcel.OpenData
                             case "就讀一學期(含)以上未滿一學年(修讀學分者)":
                                 objRequirement.DATE_TYPE = "003";
                                 break;
+
                             case "就讀一學期(含)以上未滿一學年(未修讀學分者)":
                                 objRequirement.DATE_TYPE = "004";
                                 break;
+
                             case "就讀一學年(含)以上(修讀學分者)":
                                 objRequirement.DATE_TYPE = "001";
                                 break;
+
                             case "就讀一學年(含)以上(未修讀學分者)":
                                 objRequirement.DATE_TYPE = "002";
                                 break;
+
                             case "校方正式簽訂協議之短期研習或遊學團(修讀學分者)(包括寒暑假)":
                                 objRequirement.DATE_TYPE = "007";
                                 break;
+
                             case "校方正式簽訂協議之短期研習或遊學團(未修讀學分者)(包括寒暑假)":
                                 objRequirement.DATE_TYPE = "008";
                                 break;
+
                             case "交流期間超過2個月(含)以上，但未滿一學期(修讀學分者)":
                                 objRequirement.DATE_TYPE = "005";
                                 break;
+
                             case "交流期間超過2個月(含)以上，但未滿一學期(未修讀學分者)":
                                 objRequirement.DATE_TYPE = "006";
                                 break;
+
                             case "其他":
                                 objRequirement.DATE_TYPE = "010";
                                 break;
+
                             case "個人身份選讀生":
                                 objRequirement.DATE_TYPE = "009";
                                 break;
+
                             default:
                                 objRequirement.DATE_TYPE = cellValue.Replace("'", "''").Trim();
                                 break;
@@ -273,6 +284,7 @@ namespace ImportExcel.OpenData
                     if (HeaderValue.Equals("女"))
                         objRequirement.FEMALE_COUNT = int.Parse(cellValue);
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
@@ -341,29 +353,44 @@ key
             dataList.ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
             dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
             List<string> lstsql = new List<string>();
-            
+
             //SysSeq api = new SysSeq();
-           
+
             var MaleQuery = dataList.Select(x => new SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS
             {
                 RPT_MST_KEY = x.RPT_MST_KEY
-                , DATA_SOURCE = DataSource
-                , UNIVERSITY_ID = x.UNIVERSITY_ID
-                , UNIVERSITY_KEY = x.UNIVERSITY_KEY
-                , COLLEGE_NAME = x.COLLEGE_NAME
-                , ISCED_ID = x.ISCED_ID
-                , EXTERNAL_DEPARTMENT_ID = x.EXTERNAL_DEPARTMENT_ID
-                , DEPARTMENT_ID = x.DEPARTMENT_ID
-                , DEPARTMENT_NAME = x.DEPARTMENT_NAME
-                , SYSTEM_ID = x.SYSTEM_ID
-                , NATION = x.NATION
-                , COOPERATION_NAME = x.COOPERATION_NAME
-                , COOPERATION_E_NAME = x.COOPERATION_E_NAME
-                , DATE_TYPE = x.DATE_TYPE
-                , LEARN_CHINESE = x.LEARN_CHINESE
-                , GENDER = Public.Gender.Male.ToString()
-                ,COUNT = x.MALE_COUNT
-
+                ,
+                DATA_SOURCE = DataSource
+                ,
+                UNIVERSITY_ID = x.UNIVERSITY_ID
+                ,
+                UNIVERSITY_KEY = x.UNIVERSITY_KEY
+                ,
+                COLLEGE_NAME = x.COLLEGE_NAME
+                ,
+                ISCED_ID = x.ISCED_ID
+                ,
+                EXTERNAL_DEPARTMENT_ID = x.EXTERNAL_DEPARTMENT_ID
+                ,
+                DEPARTMENT_ID = x.DEPARTMENT_ID
+                ,
+                DEPARTMENT_NAME = x.DEPARTMENT_NAME
+                ,
+                SYSTEM_ID = x.SYSTEM_ID
+                ,
+                NATION = x.NATION
+                ,
+                COOPERATION_NAME = x.COOPERATION_NAME
+                ,
+                COOPERATION_E_NAME = x.COOPERATION_E_NAME
+                ,
+                DATE_TYPE = x.DATE_TYPE
+                ,
+                LEARN_CHINESE = x.LEARN_CHINESE
+                ,
+                GENDER = Public.Gender.Male.ToString()
+                ,
+                COUNT = x.MALE_COUNT
             }).ToList();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", MaleQuery.Count());
             int i = 0;
@@ -402,17 +429,18 @@ key
                 ,
                 DATE_TYPE = x.DATE_TYPE
                 ,
-                LEARN_CHINESE =x.LEARN_CHINESE
+                LEARN_CHINESE = x.LEARN_CHINESE
                 ,
                 GENDER = Public.Gender.Female.ToString()
-                ,COUNT = x.FEMALE_COUNT
+                ,
+                COUNT = x.FEMALE_COUNT
             }).ToList();
             string[] Femalekey = IPEntities.GetsysKey("SEQ_RPT", FemaleQuery.Count());
-            int j= 0;
+            int j = 0;
             foreach (var data in FemaleQuery)
             {
                 lstsql.Add(CreateSql(data, Femalekey[j].Replace('[', ' ').Replace(']', ' ').Trim()));
-               j++;
+                j++;
             }
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);

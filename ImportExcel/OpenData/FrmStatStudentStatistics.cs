@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.Interface;
+﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
@@ -344,7 +343,6 @@ key
             dataList.ToList().ForEach(x => x.STATUS = StudentStatus);
             int dataRowCount = dataList.FirstOrDefault().DetialStudentList.Count();
             List<string> lstsql = new List<string>();
-            //SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
             int i = 0;
 

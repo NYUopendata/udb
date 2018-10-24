@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.ExternalInputModel;
+﻿using ImportExcel.ExternalInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -26,14 +25,13 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmMonthlyOfQuotasForSpecialPersonnel()
         {
             InitializeComponent();
         }
-
 
         public FrmMonthlyOfQuotasForSpecialPersonnel(string strGet)
         {
@@ -92,7 +90,9 @@ namespace ImportExcel
                 if (row.RowNum.Equals(0))
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+
                 #region Cell填值
+
                 MonthlyOfQuotasForSpecialPersonnel objRequirement = new MonthlyOfQuotasForSpecialPersonnel();
                 foreach (ICell cell in row.Cells)
                 {
@@ -108,9 +108,11 @@ namespace ImportExcel
                             case "上":
                                 objRequirement.SEMESTER = "1";
                                 break;
+
                             case "下":
                                 objRequirement.SEMESTER = "2";
                                 break;
+
                             default:
                                 objRequirement.SEMESTER = cellValue.ToString();
                                 break;
@@ -136,21 +138,22 @@ namespace ImportExcel
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "未聘用足額身心障礙者應繳交身障代金金額")
                         objRequirement.FEE_PAYABLE = int.Parse(cellValue.ToString());
                 }
-                #endregion
+
+                #endregion Cell填值
+
                 if (objRequirement.DATA_YEAR > 0)
                     objRequirement.DATA_MONTH = (objRequirement.DATA_YEAR * 100) + objRequirement.DATA_MONTH;
                 requirementList.Add(objRequirement);
-
             }
             SqlobjExecute(requirementList);
             return true;
         }
+
         public void SqlobjExecute(List<MonthlyOfQuotasForSpecialPersonnel> requirementList)
         {
             List<string> lstsql = new List<string>();
             string Mstkey = Public.GetRptMstKey(requirementList.FirstOrDefault().YEAR, requirementList.FirstOrDefault().SEMESTER);
             requirementList.ForEach(x => x.RPT_MST_KEY = Mstkey);
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", requirementList.Count() * 144);
             int i = 0;
             foreach (MonthlyOfQuotasForSpecialPersonnel obj in requirementList)
@@ -183,6 +186,7 @@ VALUES
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
+
         public void SqlExecute(DataTable data)
         {
             throw new NotImplementedException();

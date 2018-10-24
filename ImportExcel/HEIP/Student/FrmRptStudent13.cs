@@ -9,7 +9,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -154,9 +153,11 @@ namespace ImportExcel
                                 case "在學學生":
                                     dr["STUDY_SITUATION"] = "INSTUDY";
                                     break;
+
                                 case "當學年度畢業生":
                                     dr["STUDY_SITUATION"] = "GRADUATE";
                                     break;
+
                                 default:
                                     dr["STUDY_SITUATION"] = crow.GetCell(j).ToString().Trim();
                                     break;
@@ -173,9 +174,11 @@ namespace ImportExcel
                                 case "是":
                                     dr["IS_CEFB1"] = "Y";
                                     break;
+
                                 case "否":
                                     dr["IS_CEFB1"] = "N";
                                     break;
+
                                 default:
                                     dr["IS_CEFB1"] = crow.GetCell(j).ToString().Trim();
                                     break;
@@ -252,7 +255,6 @@ namespace ImportExcel
                 return;
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), data.Rows[0]["SEMESTER"].ToString());
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)
@@ -305,7 +307,6 @@ VALUES
             obj.Columns.Add("COUNT", typeof(int));
             obj.Columns.Add("TOTAL_COUNT", typeof(int));
             return obj;
-            
         }
     }
 }

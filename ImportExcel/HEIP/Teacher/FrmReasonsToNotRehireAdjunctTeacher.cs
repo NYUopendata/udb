@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.ExternalInputModel;
+﻿using ImportExcel.ExternalInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -26,13 +25,13 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmReasonsToNotRehireAdjunctTeacher()
         {
             InitializeComponent();
         }
-
 
         public FrmReasonsToNotRehireAdjunctTeacher(string strGet)
         {
@@ -80,9 +79,8 @@ namespace ImportExcel
         public bool StudentImport(ISheet Sheet, ref DataTable dt)
         {
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
-            
-            
-            //                  
+
+            //
             string[] headerList = {"僅規劃單1學期開課", "課程調整無開課需求"
                     , "兼任教師專業與課程不符","原開設課程改由專任教師授課"
                     ,"原開設課程改由其他兼任教師授課","轉任校內專任教師"
@@ -97,8 +95,6 @@ namespace ImportExcel
                      ,"經學校聘任程序審議後，未通過聘任"
                     ,"死亡","其他因素"};
 
-                    
-
             int headerIndex = 5;
             List<ReasonsToNotRehireAdjunctTeacher> requirementList = new List<ReasonsToNotRehireAdjunctTeacher>();
             foreach (string header in headerList)
@@ -112,7 +108,9 @@ namespace ImportExcel
                     if (row.RowNum.Equals(0))
                         continue;
                     if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+
                     #region Cell填值
+
                     ReasonsToNotRehireAdjunctTeacher objRequirement = new ReasonsToNotRehireAdjunctTeacher();
                     foreach (ICell cell in row.Cells)
                     {
@@ -128,9 +126,11 @@ namespace ImportExcel
                                 case "上":
                                     objRequirement.SEMESTER = "1";
                                     break;
+
                                 case "下":
                                     objRequirement.SEMESTER = "2";
                                     break;
+
                                 default:
                                     objRequirement.SEMESTER = cellValue.ToString();
                                     break;
@@ -148,9 +148,11 @@ namespace ImportExcel
                                 case "未具本職":
                                     objRequirement.QUALIFICATION = "N";
                                     break;
+
                                 case "具本職":
                                     objRequirement.QUALIFICATION = "Y";
                                     break;
+
                                 default:
                                     objRequirement.QUALIFICATION = cellValue.ToString();
                                     break;
@@ -158,7 +160,7 @@ namespace ImportExcel
                         }
                         if (cell.ColumnIndex == headerIndex && iheaderRow.GetCell(headerIndex).ToString().Trim() == header)
                         {
-                            cellValue =dataFormatter.FormatCellValue(row.Cells[headerIndex]).ToString();
+                            cellValue = dataFormatter.FormatCellValue(row.Cells[headerIndex]).ToString();
                             //僅規劃單1學期開課：OnlyPlanOneterm
                             //課程調整無開課需求：NoRequirementForTeaching
                             //兼任教師專業與課程不符：DoNotMatchTeacherSpecialty
@@ -184,67 +186,86 @@ namespace ImportExcel
                                 case "僅規劃單1學期開課":
                                     objRequirement.REASON = "OnlyPlanOneterm";
                                     break;
+
                                 case "課程調整無開課需求":
                                     objRequirement.REASON = "NoRequirementForTeaching";
                                     break;
+
                                 case "兼任教師專業與課程不符":
                                     objRequirement.REASON = "DoNotMatchTeacherSpecialty";
                                     break;
+
                                 case "原開設課程改由專任教師授課":
                                     objRequirement.REASON = "ChangeToRegularTeacher";
                                     break;
+
                                 case "原開設課程改由其他兼任教師授課":
                                     objRequirement.REASON = "ChangeToAdjunctTeacher";
                                     break;
+
                                 case "轉任校內專任教師":
                                     objRequirement.REASON = "OnTransferToTheRegular";
                                     break;
+
                                 case "轉任校內其他":
                                     objRequirement.REASON = "OnTransferToOtherJob";
                                     break;
+
                                 case "無繼續任教意願":
                                     objRequirement.REASON = "TeacherDemotivated";
                                     break;
+
                                 case "教學滿意度不佳":
                                     objRequirement.REASON = "LowLevelOfTeacherSatisfaction";
                                     break;
+
                                 case "因學生選課人數未達開課標準":
                                     objRequirement.REASON = "Aquorum is not constituted";
                                     break;
+
                                 case "轉任其他學校(機關或組織)專任職務，致無法授課":
                                     objRequirement.REASON = "On Transfer";
                                     break;
+
                                 case "兼任教師本職機關未同意授課":
                                     objRequirement.REASON = "Without the consent";
                                     break;
+
                                 case "未能配合課程安排時間":
                                     objRequirement.REASON = "Incoagulable";
                                     break;
+
                                 case "兼任教師個人健康因素，致無法授課":
                                     objRequirement.REASON = "Health factors";
                                     break;
+
                                 case "兼任教師個人生涯規劃，致無法授課":
                                     objRequirement.REASON = "The career planning";
                                     break;
+
                                 case "經學校聘任程序審議後，未通過聘任":
                                     objRequirement.REASON = "Fail";
                                     break;
+
                                 case "死亡":
                                     objRequirement.REASON = "Death";
                                     break;
+
                                 case "其他因素":
                                     objRequirement.REASON = "Other";
                                     break;
+
                                 default:
                                     objRequirement.REASON = cellValue;
                                     break;
                             }
-                            
-                            objRequirement.COUNT =int.Parse(cellValue.ToString());
+
+                            objRequirement.COUNT = int.Parse(cellValue.ToString());
                             break;
-                        }   
+                        }
                     }
-                    #endregion
+
+                    #endregion Cell填值
 
                     requirementList.Add(objRequirement);
                     continue;
@@ -260,7 +281,6 @@ namespace ImportExcel
             List<string> lstsql = new List<string>();
             string Mstkey = Public.GetRptMstKey(requirementList.FirstOrDefault().YEAR, requirementList.FirstOrDefault().SEMESTER);
             requirementList.ForEach(x => x.RPT_MST_KEY = Mstkey);
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", requirementList.Count());
             int i = 0;
             foreach (ReasonsToNotRehireAdjunctTeacher obj in requirementList)

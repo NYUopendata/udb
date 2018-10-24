@@ -1,6 +1,6 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.Interface;
+﻿using ImportExcel.Interface;
 using ImportExcel.StatExternalInputModel;
+using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
@@ -106,16 +106,12 @@ namespace ImportExcel.StatService
 
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "學科代碼")
                     {
-
-                       
-                        
                         //Public.getStrInt(cellValue.ToString(), out name);
                         //name = cellValue.Replace(name, "");
                         objRequirement.ISCED_ID = cellValue;
                         objRequirement.LEVEL = Public.TransFerHierarchyID(objRequirement.ISCED_ID);
-                        
+
                         //
-                       
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "學科名稱")
                     {
@@ -130,6 +126,7 @@ namespace ImportExcel.StatService
                         objRequirement.COMMENT = cellValue;
                     }
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
@@ -141,8 +138,7 @@ namespace ImportExcel.StatService
         public void Execute(IEnumerable<StatISCED_F> dataList)
         {
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
-            string[] key = api.GetSysKey("SEQ_RPT", dataList.Count());
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count());
             int i = 0;
             foreach (var data in dataList)
             {
@@ -158,18 +154,19 @@ SET
     Table_A.ISCED_LEVEL  = Table_B.ISCED_Level
 FROM
     STAT_ISCED AS Table_A
-    INNER JOIN (select CAST(LEVEL AS nvarchar(20)) as ID, 
-       CAST(LEVEL.GetAncestor(1) AS nvarchar(20))as ParentID,  
+    INNER JOIN (select CAST(LEVEL AS nvarchar(20)) as ID,
+       CAST(LEVEL.GetAncestor(1) AS nvarchar(20))as ParentID,
        CAST(LEVEL.ToString() AS nvarchar(20)) as ISCED_Path,
        CAST(LEVEL.GetLevel() AS nvarchar(20)) as ISCED_Level,
        ISCED_ID,
        CHT_NAME,
-       FILED_TYPE		
+       FILED_TYPE
 from STAT_ISCED) AS Table_B
         ON Table_A.ISCED_ID = Table_B.ISCED_ID";
             lstsql.Add(UpdateSql);
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
+
         public string CreateSql(StatISCED_F obj, string key)
         {
             string ExecuteSql = string.Format(@"INSERT INTO STAT_ISCED

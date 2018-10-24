@@ -9,7 +9,6 @@ using System.Windows.Forms;
 using NPOI.XSSF.UserModel;
 using System.IO;
 using NPOI.SS.UserModel;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -22,17 +21,20 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmRptSchool2()
         {
             InitializeComponent();
         }
+
         public FrmRptSchool2(string strGet)
         {
             InitializeComponent();
             this.strAuto = strGet;
         }
+
         private void FrmRptSchool2_Load(object sender, EventArgs e)
         {
             if (strAuto != "Y") return;
@@ -75,7 +77,6 @@ namespace ImportExcel
                     {
                     }
                 }
-
 
                 workbook = null;
                 ISheet = null;
@@ -224,7 +225,6 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "室內游泳池")
                         {
-
                             decimal.TryParse(crow.GetCell(j).ToString().Trim().Replace("'", "''").Replace(",", "").Replace("_", "").Trim(), out AREA_TYPE_A);
                             dr["AREA"] = AREA_TYPE_A;
                             dr["ARCHITECTRUE_TYPE"] = "L";
@@ -232,7 +232,6 @@ namespace ImportExcel
                             newdr.ItemArray = dr.ItemArray;
                             dt.Rows.Add(newdr);
                         }
-                        
                     }
                 }
                 //if (!string.IsNullOrEmpty(dr["UNIVERSITY_ID"].ToString().Trim()))
@@ -256,12 +255,10 @@ namespace ImportExcel
         {
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), "0");
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)
             {
-
                 //string key = Agent_Conn.ActiveucClient.GetHexKey(Agent_Conn.ActiveucClient.GetSysKey("SEQ_RPT"));
                 string Sql = string.Format(@"
 INSERT INTO SYS_RPT_SCHOOL2
@@ -279,6 +276,7 @@ VALUES
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
+
         public DataTable Data()
         {
             DataTable obj = new DataTable();
@@ -291,6 +289,5 @@ VALUES
             obj.Columns.Add("AREA");
             return obj;
         }
-
     }
 }

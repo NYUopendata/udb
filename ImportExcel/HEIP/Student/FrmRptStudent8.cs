@@ -9,7 +9,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -167,9 +166,11 @@ namespace ImportExcel
                                 case "校外":
                                     dr["TRAINING_AREA"] = "OUTSIDE";
                                     break;
+
                                 case "學校附屬機構":
                                     dr["TRAINING_AREA"] = "BELONG";
                                     break;
+
                                 default:
                                     dr["TRAINING_AREA"] = crow.GetCell(j).ToString().Trim();
                                     break;
@@ -182,12 +183,15 @@ namespace ImportExcel
                                 case "有合約":
                                     dr["PROOF_DATA"] = "Contract";
                                     break;
+
                                 case "有公函":
                                     dr["PROOF_DATA"] = "Letter";
                                     break;
+
                                 case "其他":
                                     dr["PROOF_DATA"] = "Other";
                                     break;
+
                                 default:
                                     dr["PROOF_DATA"] = crow.GetCell(j).ToString().Trim();
                                     break;
@@ -240,7 +244,6 @@ DEP_DET_ID='{2}' AND TRAINING_AREA='{3}' AND PROOF_DATA='{4}'"
         {
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), data.Rows[0]["SEMESTER"].ToString());
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)

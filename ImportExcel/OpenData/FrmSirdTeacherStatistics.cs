@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.Interface;
+﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
@@ -28,8 +27,9 @@ namespace ImportExcel.OpenData
         public string TempUniName = string.Empty;
         public string DataSource = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmSirdTeacherStatistics()
         {
             InitializeComponent();
@@ -64,7 +64,7 @@ namespace ImportExcel.OpenData
                 {
                     return false;
                 }
-                
+
                 if (openFileDialog.FileName.Contains("高教"))
                     DataSource = "HEDB";
                 if (openFileDialog.FileName.Contains("技專"))
@@ -118,7 +118,7 @@ namespace ImportExcel.OpenData
                     string HeaderValue = iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim();
                     if (HeaderValue.Trim() == "學年度")
                     {
-                        objRequirement.YEAR= cellValue.ToString();
+                        objRequirement.YEAR = cellValue.ToString();
                         continue;
                     }
                     if (HeaderValue.Trim() == "學期")
@@ -128,9 +128,11 @@ namespace ImportExcel.OpenData
                             case "上":
                                 objRequirement.SEMESTER = "1";
                                 break;
+
                             case "下":
-                                objRequirement.SEMESTER ="2";
+                                objRequirement.SEMESTER = "2";
                                 break;
+
                             default:
                                 objRequirement.SEMESTER = cellValue.ToString();
                                 break;
@@ -139,7 +141,7 @@ namespace ImportExcel.OpenData
                     }
                     if (HeaderValue.Trim() == "學校代碼")
                     {
-                        objRequirement.UNIVERSITY_ID= cellValue.ToString().PadLeft(4, '0');
+                        objRequirement.UNIVERSITY_ID = cellValue.ToString().PadLeft(4, '0');
                         objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID);
                         continue;
                     }
@@ -168,7 +170,7 @@ namespace ImportExcel.OpenData
                                 break;
 
                             default:
-                                objRequirement.GENDER= cellValue.ToString().Trim();
+                                objRequirement.GENDER = cellValue.ToString().Trim();
                                 break;
                         }
                         continue;
@@ -182,18 +184,16 @@ namespace ImportExcel.OpenData
                             objRequirement.BIRTH_DATE = Time.ToString("yyyy/MM/dd");
                             continue;
                         }
-                        catch(Exception)
+                        catch (Exception)
                         {
-
                         }
-
                     }
                     if (HeaderValue.Trim() == "出生年月")
                     {
                         //string[] date = cellValue.ToString().Trim().Split('/');
                         //DateTime Time = DateTime.Parse(string.Format("19{0}/{1}/{2}", date[2], date[0], date[1]));
                         //dr["BIRTH_DATE"] = Time.ToString("yyyy/MM/dd");
-                        objRequirement.BIRTH_DATE= cellValue.ToString().Trim();
+                        objRequirement.BIRTH_DATE = cellValue.ToString().Trim();
                         continue;
                     }
                     //if (HeaderValue.Trim() == "出生年")
@@ -208,7 +208,7 @@ namespace ImportExcel.OpenData
                     //}
                     if (HeaderValue.Trim() == "資料庫教師識別碼")
                     {
-                        objRequirement.EXTERNAL_TEACHER_ID= cellValue.ToString().Trim();
+                        objRequirement.EXTERNAL_TEACHER_ID = cellValue.ToString().Trim();
                         continue;
                     }
                     if (HeaderValue.Trim() == "國籍")
@@ -276,7 +276,7 @@ namespace ImportExcel.OpenData
 
                     if (HeaderValue.Trim() == "教師分類")
                     {
-                        objRequirement.TEACHER_KIND= cellValue.ToString().Trim().Replace("'", "''");
+                        objRequirement.TEACHER_KIND = cellValue.ToString().Trim().Replace("'", "''");
                         continue;
                     }
 
@@ -297,20 +297,25 @@ namespace ImportExcel.OpenData
                             case "2":
                                 objRequirement.EDU_RANK = "副教授";
                                 break;
+
                             case "3":
                                 objRequirement.EDU_RANK = "助理教授";
                                 break;
+
                             case "4":
-                                objRequirement.EDU_RANK= "講師";
+                                objRequirement.EDU_RANK = "講師";
                                 break;
+
                             case "5":
-                                objRequirement.EDU_RANK= "86年03月21日前之助教";
+                                objRequirement.EDU_RANK = "86年03月21日前之助教";
                                 break;
+
                             case "0":
                                 objRequirement.EDU_RANK = "無";
                                 break;
+
                             default:
-                                objRequirement.EDU_RANK= cellValue.ToString().Trim();
+                                objRequirement.EDU_RANK = cellValue.ToString().Trim();
                                 break;
                         }
                         continue;
@@ -336,7 +341,7 @@ namespace ImportExcel.OpenData
 
                     if (HeaderValue.Trim() == "最高學位")
                     {
-                        objRequirement.HIGHEST_DEGREE= cellValue.ToString().Trim();
+                        objRequirement.HIGHEST_DEGREE = cellValue.ToString().Trim();
                         continue;
                     }
 
@@ -373,13 +378,13 @@ namespace ImportExcel.OpenData
 
                     if (HeaderValue.Trim() == "教師證書資格審定別")
                     {
-                        objRequirement.QUALIFY= cellValue.ToString().Trim();
+                        objRequirement.QUALIFY = cellValue.ToString().Trim();
                         continue;
                     }
 
                     if (HeaderValue.Trim() == "專任教師是否擔任產學合作計畫或委訓計畫主持人")
                     {
-                        objRequirement.IS_MANAGER= cellValue.ToString().Trim();
+                        objRequirement.IS_MANAGER = cellValue.ToString().Trim();
                         continue;
                     }
                     if (HeaderValue.Trim() == "是否列帳於薪資帳冊")
@@ -423,7 +428,7 @@ namespace ImportExcel.OpenData
                         switch (cellValue.ToString().Trim())
                         {
                             case "新任":
-                                objRequirement.STATUS= "001";
+                                objRequirement.STATUS = "001";
                                 break;
 
                             case "續聘":
@@ -469,7 +474,7 @@ namespace ImportExcel.OpenData
                                 break;
 
                             case "否":
-                                objRequirement.FIRST_FULL_A= Public.YN.N.ToString();
+                                objRequirement.FIRST_FULL_A = Public.YN.N.ToString();
                                 break;
 
                             default:
@@ -487,7 +492,7 @@ namespace ImportExcel.OpenData
                                 break;
 
                             case "否":
-                                objRequirement.HAVE_PERMANENT_JOB= Public.YN.N.ToString();
+                                objRequirement.HAVE_PERMANENT_JOB = Public.YN.N.ToString();
                                 break;
 
                             default:
@@ -501,20 +506,20 @@ namespace ImportExcel.OpenData
                         switch (cellValue.ToString().Trim())
                         {
                             case "是":
-                                objRequirement.IS_NATIVE= Public.YN.Y.ToString();
+                                objRequirement.IS_NATIVE = Public.YN.Y.ToString();
                                 break;
 
                             case "否":
-                                objRequirement.IS_NATIVE= Public.YN.N.ToString();
+                                objRequirement.IS_NATIVE = Public.YN.N.ToString();
                                 break;
 
                             default:
-                                objRequirement.IS_NATIVE= cellValue.ToString().Trim();
+                                objRequirement.IS_NATIVE = cellValue.ToString().Trim();
                                 break;
                         }
                         continue;
                     }
-                    
+
                     if (HeaderValue.Trim() == "教學屬性")
                     {
                         switch (cellValue.ToString().Trim())
@@ -524,16 +529,19 @@ namespace ImportExcel.OpenData
                                 break;
 
                             case "設計類":
-                                objRequirement.SUBJECT_CLASSIFICATION =  Public.TeacherSubjectClassification.Design.ToString();
+                                objRequirement.SUBJECT_CLASSIFICATION = Public.TeacherSubjectClassification.Design.ToString();
                                 break;
+
                             case "運動競技類":
-                                objRequirement.SUBJECT_CLASSIFICATION =  Public.TeacherSubjectClassification.Sports.ToString();
+                                objRequirement.SUBJECT_CLASSIFICATION = Public.TeacherSubjectClassification.Sports.ToString();
                                 break;
+
                             case "其他":
                                 objRequirement.SUBJECT_CLASSIFICATION = Public.TeacherSubjectClassification.Other.ToString();
                                 break;
+
                             default:
-                                objRequirement.SUBJECT_CLASSIFICATION= cellValue.ToString().Trim();
+                                objRequirement.SUBJECT_CLASSIFICATION = cellValue.ToString().Trim();
                                 break;
                         }
                         continue;
@@ -550,6 +558,7 @@ namespace ImportExcel.OpenData
                             case "新聘":
                                 objRequirement.ADJUNT_TEACHER_APPOINTMENT_STATUS = Public.AppointmentStatus.Newhire.ToString();
                                 break;
+
                             default:
                                 objRequirement.ADJUNT_TEACHER_APPOINTMENT_STATUS = cellValue.ToString().Trim();
                                 break;
@@ -563,19 +572,22 @@ namespace ImportExcel.OpenData
                             case "中文":
                                 objRequirement.LANGUAGE_OF_TEACHING = "C";
                                 break;
+
                             case "英語":
                                 objRequirement.LANGUAGE_OF_TEACHING = "E";
                                 break;
+
                             case "中文及英語":
                                 objRequirement.LANGUAGE_OF_TEACHING = "C&E";
                                 break;
+
                             case "其他外語":
-                                objRequirement.LANGUAGE_OF_TEACHING= "O";
-                                break;
-                            default:
-                                objRequirement.LANGUAGE_OF_TEACHING= cellValue.ToString().Trim();
+                                objRequirement.LANGUAGE_OF_TEACHING = "O";
                                 break;
 
+                            default:
+                                objRequirement.LANGUAGE_OF_TEACHING = cellValue.ToString().Trim();
+                                break;
                         }
                         continue;
                     }
@@ -599,6 +611,7 @@ namespace ImportExcel.OpenData
                         continue;
                     }
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
@@ -651,15 +664,15 @@ key
 , obj.RPT_MST_KEY
 , obj.DATA_SOURCE
 , obj.UNIVERSITY_KEY
-, obj.NAME, obj.GENDER , obj.BIRTH_DATE , obj.NATION
+, obj.NAME, obj.GENDER, obj.BIRTH_DATE, obj.NATION
 , obj.POSITION, obj.ISCED_ID, obj.EXTERNAL_DEPARTMENT_ID, obj.HOST_HIRES_ID, obj.HOST_HIRES, obj.GATHERS_HIRES_ID, obj.GATHERS_HIRES
 , obj.TEACHER_KIND, obj.SUBJECT_CLASSIFICATION, obj.EDU_RANK, obj.CONTRACT_RANK, obj.CONTRACT_ID, obj.IN_OUT, obj.TEMPORARILY
 , obj.HIGHEST_BACKGROUND, obj.HIGHEST_DEPARTMENT, obj.HIGHEST_DEGREE
-, obj.CLASS_HOUR, obj.ELASTICITY_PAY,obj.STATUS
+, obj.CLASS_HOUR, obj.ELASTICITY_PAY, obj.STATUS
 , obj.ADJUNT_TEACHER_APPOINTMENT_STATUS, obj.LANGUAGE_OF_TEACHING, obj.QUALIFY
 , obj.IS_BOOK, obj.IS_MANAGER, obj.ONLY_TEACHING_DCE, obj.FIRST_FULL_A, obj.HAVE_PERMANENT_JOB, obj.IS_NATIVE
 , 'Y'
-, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1, obj.EXTERNAL_TEACHER_ID==null?"N": obj.EXTERNAL_TEACHER_ID);
+, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1, obj.EXTERNAL_TEACHER_ID == null ? "N" : obj.EXTERNAL_TEACHER_ID);
             return ExecuteSql;
         }
 

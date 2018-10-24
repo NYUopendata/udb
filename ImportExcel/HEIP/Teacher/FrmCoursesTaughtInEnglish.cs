@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.ExternalInputModel;
+﻿using ImportExcel.ExternalInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -26,13 +25,13 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmCoursesTaughtInEnglish()
         {
             InitializeComponent();
         }
-
 
         public FrmCoursesTaughtInEnglish(string strGet)
         {
@@ -90,7 +89,9 @@ namespace ImportExcel
                 if (row.RowNum.Equals(0))
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+
                 #region Cell填值
+
                 CoursesTaughtInEnglish objRequirement = new CoursesTaughtInEnglish();
                 foreach (ICell cell in row.Cells)
                 {
@@ -106,9 +107,11 @@ namespace ImportExcel
                             case "上":
                                 objRequirement.SEMESTER = "1";
                                 break;
+
                             case "下":
                                 objRequirement.SEMESTER = "2";
                                 break;
+
                             default:
                                 objRequirement.SEMESTER = cellValue.ToString();
                                 break;
@@ -121,45 +124,45 @@ namespace ImportExcel
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "任職狀態")
                     {
-                            switch (cellValue.ToString().Trim())
-                            {
-                                case "新任":
-                                    objRequirement.STATUS = "001";
-                                    break;
+                        switch (cellValue.ToString().Trim())
+                        {
+                            case "新任":
+                                objRequirement.STATUS = "001";
+                                break;
 
-                                case "續聘":
-                                    objRequirement.STATUS = "001";
-                                    break;
+                            case "續聘":
+                                objRequirement.STATUS = "001";
+                                break;
 
-                                case "留職停薪_因育嬰":
-                                    objRequirement.STATUS = "003";
-                                    break;
+                            case "留職停薪_因育嬰":
+                                objRequirement.STATUS = "003";
+                                break;
 
-                                case "留職停薪_因進修、研究、學術交流":
-                                    objRequirement.STATUS = "003";
-                                    break;
+                            case "留職停薪_因進修、研究、學術交流":
+                                objRequirement.STATUS = "003";
+                                break;
 
-                                case "留職停薪_其他因素":
-                                    objRequirement.STATUS = "003";
-                                    break;
+                            case "留職停薪_其他因素":
+                                objRequirement.STATUS = "003";
+                                break;
 
-                                case "留職停薪_因侍親":
-                                    objRequirement.STATUS = "003";
-                                    break;
+                            case "留職停薪_因侍親":
+                                objRequirement.STATUS = "003";
+                                break;
 
-                                case "帶職帶薪_因進修、研究、學術交流":
-                                    objRequirement.STATUS = "002";
-                                    break;
+                            case "帶職帶薪_因進修、研究、學術交流":
+                                objRequirement.STATUS = "002";
+                                break;
 
-                                case "帶職帶薪_其他因素":
-                                    objRequirement.STATUS = "002";
-                                    break;
+                            case "帶職帶薪_其他因素":
+                                objRequirement.STATUS = "002";
+                                break;
 
-                                default:
-                                    objRequirement.STATUS = cellValue.ToString().Trim().PadLeft(3, '0');
-                                    break;
-                            }
-                            continue;
+                            default:
+                                objRequirement.STATUS = cellValue.ToString().Trim().PadLeft(3, '0');
+                                break;
+                        }
+                        continue;
                     }
 
                     //英語類專任男 英語類專任女  英語類兼任男 英語類兼任女  非英語類專任男 非英語類專任女 非英語類兼任男 非英語類兼任女
@@ -188,49 +191,62 @@ namespace ImportExcel
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "非英語類兼任女")
                         objRequirement.NONENGLISH_PARTTIME_FEMALE = int.Parse(cellValue.ToString());
                 }
-                #endregion
-                requirementList.Add(objRequirement);
 
+                #endregion Cell填值
+
+                requirementList.Add(objRequirement);
             }
             List<CoursesTaughtInEnglish> GroupSum = (from p in requirementList
-                                                    group p by new { p.YEAR, p.SEMESTER,p.UNIVERSITY_ID, p.UNIVERSITY_KEY, p.STATUS } into g
-                                                    select  new CoursesTaughtInEnglish  { YEAR = g.Key.YEAR
-                                                    , SEMESTER = g.Key.SEMESTER
-                                                    ,UNIVERSITY_KEY = g.Key.UNIVERSITY_KEY
-                                                    ,STATUS = g.Key.STATUS
-                                                    ,ENGLISH_REGULAR_MALE = g.Sum(p => p.ENGLISH_REGULAR_MALE)
-                                                    ,ENGLISH_REGULAR_FEMALE = g.Sum(p => p.ENGLISH_REGULAR_FEMALE)
-                                                    ,ENGLISH_PARTTIME_MALE = g.Sum(p => p.ENGLISH_PARTTIME_MALE)
-                                                    ,ENGLISH_PARTTIME_FEMALE = g.Sum(p => p.ENGLISH_PARTTIME_FEMALE)
-                                                    ,NONENGLISH_REGULAR_MALE = g.Sum(p => p.NONENGLISH_REGULAR_MALE)
-                                                    ,NONENGLISH_REGULAR_FEMALE = g.Sum(p => p.NONENGLISH_REGULAR_FEMALE)
-                                                    ,NONENGLISH_PARTTIME_MALE = g.Sum(p => p.NONENGLISH_PARTTIME_MALE)
-                                                    ,NONENGLISH_PARTTIME_FEMALE = g.Sum(p => p.NONENGLISH_PARTTIME_FEMALE)
-                                                    }).ToList();
+                                                     group p by new { p.YEAR, p.SEMESTER, p.UNIVERSITY_ID, p.UNIVERSITY_KEY, p.STATUS } into g
+                                                     select new CoursesTaughtInEnglish
+                                                     {
+                                                         YEAR = g.Key.YEAR
+                                                     ,
+                                                         SEMESTER = g.Key.SEMESTER
+                                                     ,
+                                                         UNIVERSITY_KEY = g.Key.UNIVERSITY_KEY
+                                                     ,
+                                                         STATUS = g.Key.STATUS
+                                                     ,
+                                                         ENGLISH_REGULAR_MALE = g.Sum(p => p.ENGLISH_REGULAR_MALE)
+                                                     ,
+                                                         ENGLISH_REGULAR_FEMALE = g.Sum(p => p.ENGLISH_REGULAR_FEMALE)
+                                                     ,
+                                                         ENGLISH_PARTTIME_MALE = g.Sum(p => p.ENGLISH_PARTTIME_MALE)
+                                                     ,
+                                                         ENGLISH_PARTTIME_FEMALE = g.Sum(p => p.ENGLISH_PARTTIME_FEMALE)
+                                                     ,
+                                                         NONENGLISH_REGULAR_MALE = g.Sum(p => p.NONENGLISH_REGULAR_MALE)
+                                                     ,
+                                                         NONENGLISH_REGULAR_FEMALE = g.Sum(p => p.NONENGLISH_REGULAR_FEMALE)
+                                                     ,
+                                                         NONENGLISH_PARTTIME_MALE = g.Sum(p => p.NONENGLISH_PARTTIME_MALE)
+                                                     ,
+                                                         NONENGLISH_PARTTIME_FEMALE = g.Sum(p => p.NONENGLISH_PARTTIME_FEMALE)
+                                                     }).ToList();
 
             SqlobjExecute(GroupSum);
             return true;
         }
+
         public void SqlobjExecute(List<CoursesTaughtInEnglish> requirementList)
         {
             List<string> lstsql = new List<string>();
             string Mstkey = Public.GetRptMstKey(requirementList.FirstOrDefault().YEAR, requirementList.FirstOrDefault().SEMESTER);
             requirementList.ForEach(x => x.RPT_MST_KEY = Mstkey);
-            SysSeq api = new SysSeq();
-
             List<CoursesTaughtInEnglish> Query = (from ENGLISH_REGULAR_MALE in requirementList
-                         select new CoursesTaughtInEnglish()
-                         {
-                             TAUGHT_IN_ENGLISH_KEY = ENGLISH_REGULAR_MALE.TAUGHT_IN_ENGLISH_KEY,
-                             TAUGHT_IN_ENGLISH_SERIAL_KEY = ENGLISH_REGULAR_MALE.TAUGHT_IN_ENGLISH_SERIAL_KEY,
-                             RPT_MST_KEY = ENGLISH_REGULAR_MALE.TAUGHT_IN_ENGLISH_KEY,
-                             UNIVERSITY_KEY = ENGLISH_REGULAR_MALE.UNIVERSITY_KEY,
-                             STATUS = ENGLISH_REGULAR_MALE.STATUS,
-                             DEPARTMENT_TYPE = "English",
-                             REGULAR = "Full",
-                             GENDER = "Male",
-                             COUNT = ENGLISH_REGULAR_MALE.ENGLISH_REGULAR_MALE
-                         }).Union(
+                                                  select new CoursesTaughtInEnglish()
+                                                  {
+                                                      TAUGHT_IN_ENGLISH_KEY = ENGLISH_REGULAR_MALE.TAUGHT_IN_ENGLISH_KEY,
+                                                      TAUGHT_IN_ENGLISH_SERIAL_KEY = ENGLISH_REGULAR_MALE.TAUGHT_IN_ENGLISH_SERIAL_KEY,
+                                                      RPT_MST_KEY = ENGLISH_REGULAR_MALE.TAUGHT_IN_ENGLISH_KEY,
+                                                      UNIVERSITY_KEY = ENGLISH_REGULAR_MALE.UNIVERSITY_KEY,
+                                                      STATUS = ENGLISH_REGULAR_MALE.STATUS,
+                                                      DEPARTMENT_TYPE = "English",
+                                                      REGULAR = "Full",
+                                                      GENDER = "Male",
+                                                      COUNT = ENGLISH_REGULAR_MALE.ENGLISH_REGULAR_MALE
+                                                  }).Union(
                         from ENGLISH_REGULAR_MALE in requirementList
                         select new CoursesTaughtInEnglish()
                         {
@@ -343,11 +359,11 @@ namespace ImportExcel
             , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
                 i++;
                 lstsql.Add(Sql);
-
             }
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
+
         public void SqlExecute(DataTable data)
         {
             throw new NotImplementedException();

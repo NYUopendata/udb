@@ -8,7 +8,6 @@ using System.Text;
 using System.Windows.Forms;
 using NPOI.XSSF.UserModel;
 using System.IO;
-using HEIP.Web.Api;
 using NPOI.SS.UserModel;
 using IP_Web.DataAccess.IP;
 
@@ -22,9 +21,10 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet sheet;
-        string G_TYPE = string.Empty;
+        private XSSFWorkbook workbook;
+        private ISheet sheet;
+        private string G_TYPE = string.Empty;
+
         public FrmRptStudent18()
         {
             InitializeComponent();
@@ -83,7 +83,6 @@ namespace ImportExcel
                     }
                 }
 
-
                 workbook = null;
                 sheet = null;
             }
@@ -115,7 +114,6 @@ namespace ImportExcel
                             dr["SEMESTER"] = crow.GetCell(j).ToString();
                         if (headerRow.GetCell(j).ToString() == "學校代碼")
                         {
-
                             dr["UNIVERSITY_ID"] = crow.GetCell(j).ToString().PadLeft(4, '0');
                             dr["UNIVERSITY_KEY"] = Public.GetUniversityKey(dr["UNIVERSITY_ID"].ToString());
                         }
@@ -152,9 +150,11 @@ namespace ImportExcel
                                 case "全職":
                                     dr["JOB_TYPE"] = "Full";
                                     break;
+
                                 case "兼職":
                                     dr["JOB_TYPE"] = "Part";
                                     break;
+
                                 default:
                                     dr["JOB_TYPE"] = crow.GetCell(j).ToString().Trim();
                                     break;
@@ -169,7 +169,7 @@ namespace ImportExcel
                         }
 
                         //#region 滿一年
-                        /////任職單位就業人數政府機關	任職單位就業人數公(國)營、民營或企業單位	
+                        /////任職單位就業人數政府機關	任職單位就業人數公(國)營、民營或企業單位
                         /////任職單位就業人數非營利法人團體	任職單位就業人數學術研究機構	任職單位就業人數學校	任職單位就業人數其它
 
                         //if (headerRow.GetCell(j).ToString().Contains("任職單位就業人數政府機關"))
@@ -309,15 +309,17 @@ namespace ImportExcel
                         //    dt.Rows.Add(newdr);
                         //}
                         //#endregion
+
                         #region 應屆
-                        ///應屆自行創業	
-                        ///應屆政府機關全職	應屆政府機關兼職	
-                        ///應屆公(國)營、民營或企業單位全職	應屆公(國)營、民營或企業單位兼職	
-                        ///應屆非營利法人團體全職	應屆非營利法人團體兼職	
-                        ///應屆學術研究機構全職	應屆學術研究機構兼職	
-                        ///應屆學校全職	應屆學校兼職	
-                        ///應屆其它全職	應屆其它兼職	
-                        ///應屆軍職義務役	應屆待業者或未曾就業者	應屆其它	
+
+                        ///應屆自行創業
+                        ///應屆政府機關全職	應屆政府機關兼職
+                        ///應屆公(國)營、民營或企業單位全職	應屆公(國)營、民營或企業單位兼職
+                        ///應屆非營利法人團體全職	應屆非營利法人團體兼職
+                        ///應屆學術研究機構全職	應屆學術研究機構兼職
+                        ///應屆學校全職	應屆學校兼職
+                        ///應屆其它全職	應屆其它兼職
+                        ///應屆軍職義務役	應屆待業者或未曾就業者	應屆其它
 
                         if (headerRow.GetCell(j).ToString() == "應屆政府機關全職")
                         {
@@ -512,19 +514,18 @@ namespace ImportExcel
                             newdr.ItemArray = dr.ItemArray;
                             dt.Rows.Add(newdr);
                         }
-                        #endregion
 
+                        #endregion 應屆
                     }
                 }
-                    //if (!string.IsNullOrEmpty(dr["UNIVERSITY_ID"].ToString().Trim()) && int.Parse(dr["COUNT"].ToString()) > 0)
-                    //{
-                    //        dt.Rows.Add(dr);
-                    //}
-
-                }
-                SqlExecute(dt);
-                return true;
+                //if (!string.IsNullOrEmpty(dr["UNIVERSITY_ID"].ToString().Trim()) && int.Parse(dr["COUNT"].ToString()) > 0)
+                //{
+                //        dt.Rows.Add(dr);
+                //}
             }
+            SqlExecute(dt);
+            return true;
+        }
 
         public void SqlExecute(DataTable data)
         {
@@ -532,12 +533,10 @@ namespace ImportExcel
                 return;
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), data.Rows[0]["SEMESTER"].ToString());
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)
             {
-
                 string Sql = string.Format(@"
 INSERT INTO SYS_RPT_STUDENT18
 (RPT_KEY,RPT_SERIAL_KEY,RPT_MST_KEY

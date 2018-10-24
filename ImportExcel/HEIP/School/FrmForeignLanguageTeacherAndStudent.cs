@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.ExternalInputModel;
+﻿using ImportExcel.ExternalInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -26,13 +25,13 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmForeignLanguageTeacherAndStudent()
         {
             InitializeComponent();
         }
-
 
         public FrmForeignLanguageTeacherAndStudent(string strGet)
         {
@@ -91,7 +90,9 @@ namespace ImportExcel
                 if (row.RowNum.Equals(0))
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+
                 #region Cell填值
+
                 ForeignLanguageTeacherAndStudent objForeignLanguage = new ForeignLanguageTeacherAndStudent();
                 foreach (ICell cell in row.Cells)
                 {
@@ -107,9 +108,11 @@ namespace ImportExcel
                             case "上":
                                 objForeignLanguage.SEMESTER = "1";
                                 break;
+
                             case "下":
                                 objForeignLanguage.SEMESTER = "2";
                                 break;
+
                             default:
                                 objForeignLanguage.SEMESTER = cellValue.ToString();
                                 break;
@@ -174,14 +177,15 @@ namespace ImportExcel
                     {
                         objForeignLanguage.SUPPORT_REGULAL_TEACHER = cellValue.ToString();
                     }
-
                 }
                 ForeignLanguageList.Add(objForeignLanguage);
-                #endregion
+
+                #endregion Cell填值
             }
             SqlobjExecute(ForeignLanguageList);
             return true;
         }
+
         public void SqlobjExecute(List<ForeignLanguageTeacherAndStudent> requirementList)
         {
             List<string> lstsql = new List<string>();
@@ -192,13 +196,12 @@ namespace ImportExcel
                 {
                     UNIVERSITY_KEY = x.UNIVERSITY_KEY,
                     COLLAGE_NAME = x.COLLAGE_NAME,
-                    ISCED_ID=x.ISCED_ID,
+                    ISCED_ID = x.ISCED_ID,
                     DEPARTMENT_ID = x.DEPARTMENT_ID,
                     DEPARTMENT_NAME = x.DEPARTMENT_NAME,
                     DEP_DET_ID = x.DEP_DET_ID,
                     LANGUAGE_OF_TEACHING = x.LANGUAGE_OF_TEACHING,
                 }).Distinct().ToList();
-                SysSeq api = new SysSeq();
                 string[] key = IPEntities.GetsysKey("SEQ_RPT", UniversityList.Count());
                 int i = 0;
                 foreach (var uniKey in UniversityList)
@@ -255,7 +258,7 @@ VALUES
 ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}','{12}','{13}')"
                         , obj.FOREIGN_LANGUAGE_KEY, obj.FOREIGN_LANGUAGE_SERIAL_KEY
                         , obj.RPT_MST_KEY, obj.UNIVERSITY_KEY, obj.COLLAGE_NAME, "N", obj.DEPARTMENT_NAME, obj.DEP_DET_ID, obj.LANGUAGE_OF_TEACHING
-                        , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1,obj.ISCED_ID);
+                        , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1, obj.ISCED_ID);
                     lstsql.Add(Sql);
                     var DetailQuery = requirementList.Where(
                         x => x.UNIVERSITY_KEY.Equals(obj.UNIVERSITY_KEY)
@@ -301,14 +304,14 @@ VALUES
             }
             catch (Exception ex)
             {
-
             }
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
-        public string CreateStudentSql(ForeignLanguageTeacherAndStudent obj, string key,string Nation, string Gender, int Count)
+
+        public string CreateStudentSql(ForeignLanguageTeacherAndStudent obj, string key, string Nation, string Gender, int Count)
         {
-            string SubYMaleQuerySql = string.Format(@"INSERT INTO 
+            string SubYMaleQuerySql = string.Format(@"INSERT INTO
 RPT_STUDY_FOREIGN_LANGUAGE
 (RPT_KEY
 ,RPT_SERIAL_KEY
@@ -333,9 +336,9 @@ key
             return SubYMaleQuerySql;
         }
 
-        public string CreateTeacherSql(ForeignLanguageTeacherAndStudent obj, string key,string regularType, int Count)
+        public string CreateTeacherSql(ForeignLanguageTeacherAndStudent obj, string key, string regularType, int Count)
         {
-            string SubYMaleQuerySql = string.Format(@"INSERT INTO 
+            string SubYMaleQuerySql = string.Format(@"INSERT INTO
 RPT_FOREIGN_LANGUAGE_RESOURCE
 (RPT_KEY
 ,RPT_SERIAL_KEY

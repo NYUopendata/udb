@@ -14,7 +14,6 @@ using NPOI.XSSF.UserModel;
 using System.IO;
 using System.Collections;
 using System.Globalization;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel.OpenData
@@ -28,8 +27,9 @@ namespace ImportExcel.OpenData
         public string TempUniName = string.Empty;
         public string DataSource = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmSirdStudySituationStatistics()
         {
             InitializeComponent();
@@ -53,7 +53,7 @@ namespace ImportExcel.OpenData
             dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
             List<string> lstsql = new List<string>();
             //SysSeq api = new SysSeq();
-            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count()*4);
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * 4);
             int i = 0;
             foreach (var data in dataList)
             {
@@ -70,7 +70,7 @@ namespace ImportExcel.OpenData
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
 
-        public string CreateSql(SIRD_STUDY_SITUATION_STATISTICS obj, string key,string Type,int Count)
+        public string CreateSql(SIRD_STUDY_SITUATION_STATISTICS obj, string key, string Type, int Count)
         {
             string ExecuteSql = string.Format(@"INSERT INTO SIRD_STUDY_SITUATION_STATISTICS
 (
@@ -111,6 +111,7 @@ key
 , '-', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return ExecuteSql;
         }
+
         public bool Initial()
         {
             throw new NotImplementedException();
@@ -186,9 +187,11 @@ key
                             case "上":
                                 objRequirement.SEMESTER = "1";
                                 break;
+
                             case "下":
                                 objRequirement.SEMESTER = "2";
                                 break;
+
                             default:
                                 objRequirement.SEMESTER = cellValue;
                                 break;
@@ -218,9 +221,11 @@ key
                             case "男":
                                 objRequirement.GENDER = "Male";
                                 break;
+
                             case "女":
                                 objRequirement.GENDER = "Female";
                                 break;
+
                             default:
                                 objRequirement.GENDER = cellValue.ToString();
                                 break;
@@ -235,8 +240,8 @@ key
                         objRequirement.DOUBLE_MAJOR_COUNT = int.Parse(cellValue);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學分學程人次"))
                         objRequirement.COURES_COUNT = int.Parse(cellValue);
-
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);

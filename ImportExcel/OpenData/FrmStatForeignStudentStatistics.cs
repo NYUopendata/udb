@@ -1,5 +1,4 @@
-﻿using HEIP.Web.Api;
-using ImportExcel.Interface;
+﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
@@ -30,8 +29,9 @@ namespace ImportExcel.OpenData
         public string StudentStatus = string.Empty;
         public string FileName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmStatForeignStudentStatistics()
         {
             InitializeComponent();
@@ -86,7 +86,7 @@ namespace ImportExcel.OpenData
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 this.FileName = openFileDialog.FileName;
-              
+
                 workbook = new XSSFWorkbook(fs);
                 for (int i = 0; i < 1; i++)
                 {
@@ -258,7 +258,7 @@ namespace ImportExcel.OpenData
 
                     if (HeaderValue.Trim() == "境外男")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS= "ForeignTotal", GRADE = 0, GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "ForeignTotal", GRADE = 0, GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "境外女")
                     {
@@ -298,11 +298,11 @@ namespace ImportExcel.OpenData
                     if (HeaderValue.Trim() == "港澳生")
                     {
                         objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Hk", GRADE = 0, GENDER = "-", COUNT = int.Parse(cellValue) });
-                        }
+                    }
 
                     if (HeaderValue.Trim() == "港澳生男")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Hk", GRADE = 0, GENDER = Public.Gender.Male.ToString() , COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Hk", GRADE = 0, GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "港澳生女")
                     {
@@ -321,6 +321,7 @@ namespace ImportExcel.OpenData
                         objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "China", GRADE = 0, GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
@@ -340,7 +341,7 @@ namespace ImportExcel.OpenData
             //int.Parse(dataList.Select(x => new { Count = x.DetialStudentList.Count() }).SingleOrDefault().ToString());
             int dataRowCount = dataList.FirstOrDefault().DetialStudentList.Count();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
-           
+
             int i = 0;
             DataTable insertDataTable = Data();
             insertDataTable.TableName = "STAT_FOREIGN_STUDENT_STATISTICS";
@@ -361,7 +362,7 @@ namespace ImportExcel.OpenData
                     dr["NATION"] = data.NATION == null ? "-" : data.NATION;
                     dr["AREA_NAME"] = data.AREA_NAME == null ? "-" : data.AREA_NAME;
                     dr["IDENTITY_STATUS"] = student.STUDENT_STATUS;
-                    dr["ADMISSION"] = data.ADMISSION==null?"-": data.ADMISSION;
+                    dr["ADMISSION"] = data.ADMISSION == null ? "-" : data.ADMISSION;
                     dr["CLASS"] = data.CLASS;
                     dr["FOREIGN_PERCENT"] = data.FOREIGN_PERCENT;
                     dr["GRADE"] = student.GRADE;
@@ -421,11 +422,11 @@ key
 , obj.DEPARTMENT_ID
 , obj.DEPARTMENT_NAME
 , obj.LEVEL
-, obj.DNS==string.Empty?"N": obj.DNS
-, obj.NATION 
+, obj.DNS == string.Empty ? "N" : obj.DNS
+, obj.NATION
 , obj.AREA_NAME
 , obj.IDENTITY_STATUS
-,obj.ADMISSION == string.Empty ? "N" : obj.DNS
+, obj.ADMISSION == string.Empty ? "N" : obj.DNS
 , detail.GENDER
 , detail.GRADE
 , detail.COUNT

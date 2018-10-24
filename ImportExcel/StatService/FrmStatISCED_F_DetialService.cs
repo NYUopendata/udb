@@ -14,7 +14,7 @@ using NPOI.XSSF.UserModel;
 using System.IO;
 using System.Globalization;
 using System.Collections;
-using HEIP.Web.Api;
+using IP_Web.DataAccess.IP;
 
 namespace ImportExcel.StatService
 {
@@ -44,8 +44,6 @@ namespace ImportExcel.StatService
         {
             throw new NotImplementedException();
         }
-
-
 
         public bool Initial()
         {
@@ -127,6 +125,7 @@ namespace ImportExcel.StatService
                         objRequirement.DETIAL_NAME = cellValue;
                     }
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
@@ -138,8 +137,7 @@ namespace ImportExcel.StatService
         public void Execute(IEnumerable<StatISCED_F_Detial> dataList)
         {
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
-            string[] key = api.GetSysKey("SEQ_RPT", dataList.Count());
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count());
             int i = 0;
             foreach (var data in dataList)
             {

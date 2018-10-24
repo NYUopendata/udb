@@ -101,6 +101,10 @@
       <Project>{d3e38e5e-a0c0-42e3-bf7a-ff283e5652d8}</Project>
       <Name>IP_Web.Domain.Ulist</Name>
     </ProjectReference>
+    <ProjectReference Include="..\IP_Web.ReportBase\IP_Web.ReportBase.csproj">
+      <Project>{D5257DAE-6D14-465D-9DA3-0433E0530EC5}</Project>
+      <Name>IP_Web.ReportBase</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.Service.Base\IP_Web.Service.Base.csproj">
       <Project>{bca79990-3e39-447d-823e-1a3ebd04ed45}</Project>
       <Name>IP_Web.Service.Base</Name>

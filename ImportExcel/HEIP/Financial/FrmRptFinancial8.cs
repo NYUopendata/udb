@@ -10,7 +10,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using HEIP.Web.Api;
+using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
 {
@@ -247,14 +247,12 @@ namespace ImportExcel
         {
             List<string> lstsql = new List<string>();
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), "0");
-            SysSeq api = new SysSeq();
-            string[] key = api.GetSysKey("SEQ_RPT", data.Rows.Count);
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)
             {
-                
                 //string key = Agent_Conn.ActiveucClient.GetHexKey(Agent_Conn.ActiveucClient.GetSysKey("SEQ_RPT"));
-                
+
                 string Sql = string.Format(@"
 INSERT INTO SYS_RPT_FINANCIAL8
 (RPT_KEY,RPT_SERIAL_KEY,RPT_MST_KEY

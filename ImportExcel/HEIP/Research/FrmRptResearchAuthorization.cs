@@ -9,7 +9,6 @@ using System.Windows.Forms;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System.IO;
-using HEIP.Web.Api;
 using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
@@ -90,7 +89,6 @@ namespace ImportExcel
         {
             string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), data.Rows[0]["SEMESTER"].ToString());
             List<string> lstsql = new List<string>();
-            SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             foreach (DataRow dr in data.Rows)
@@ -119,44 +117,53 @@ VALUES
             double Count = 0;
             double.TryParse(Cell.Replace(",", "").Replace("_", "").Trim(), out Count);
             dr["COUNT"] = Count;
-            switch(Header)
+            switch (Header)
             {
                 case "中華民國有實體審查專利公告數與新品種數合計":
                     dr["INVESTIGATE"] = "ROC";
                     dr["TYPE"] = "TOTAL";
                     break;
+
                 case "中華民國有實體審查專利公告數":
                     dr["INVESTIGATE"] = "ROC";
                     dr["TYPE"] = "PATENT";
                     break;
+
                 case "中華民國有實體審查新品種數":
                     dr["INVESTIGATE"] = "ROC";
                     dr["TYPE"] = "NEW_ITEM";
                     break;
+
                 case "美國專利公告數合計":
                     dr["INVESTIGATE"] = "US";
                     dr["TYPE"] = "TOTAL";
                     break;
+
                 case "其他國家有實體審查專利公告數與新品種數合計":
                     dr["INVESTIGATE"] = "OTHER";
                     dr["TYPE"] = "TOTAL";
                     break;
+
                 case "其他國家有實體審查專利公告數":
                     dr["INVESTIGATE"] = "OTHER";
                     dr["TYPE"] = "PATENT";
                     break;
+
                 case "其他國家有實體審查新品種數":
                     dr["INVESTIGATE"] = "OTHER";
                     dr["TYPE"] = "NEW_ITEM";
                     break;
+
                 case "已授權之專利與新品種數合計":
                     dr["INVESTIGATE"] = "AUTHORISED";
                     dr["TYPE"] = "TOTAL";
                     break;
+
                 case "已授權專利數":
                     dr["INVESTIGATE"] = "AUTHORISED";
                     dr["TYPE"] = "PATENT";
                     break;
+
                 case "已授權新品種數":
                     dr["INVESTIGATE"] = "AUTHORISED";
                     dr["TYPE"] = "NEW_ITEM";
@@ -244,7 +251,6 @@ VALUES
 
         private void FrmRptResearchAuthorization_Load(object sender, EventArgs e)
         {
-
         }
     }
 }
