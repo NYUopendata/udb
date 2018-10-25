@@ -217,7 +217,7 @@
     <Compile Include="HEIP\Teacher\FrmAdjuntTeacherHiringStatistics.Designer.cs">
       <DependentUpon>FrmAdjuntTeacherHiringStatistics.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenDataInputModel\ACCOUNTING_BALANCE_OF_PAYMENTS.cs" />
+    <Compile Include="OpenDataInputModel\AccountingBalanceOfPayment\ACCOUNTING_BALANCE_OF_PAYMENTS.cs" />
     <Compile Include="OpenDataInputModel\ACCOUNTING_BALANCE_SHEET.cs" />
     <Compile Include="OpenDataInputModel\ACCOUNTING_CASH_FLOWS_STATEMENT.cs" />
     <Compile Include="OpenDataInputModel\ACCOUNTING_FINANCIAL_RATIO.cs" />
