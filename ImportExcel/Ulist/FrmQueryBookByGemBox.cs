@@ -56,6 +56,7 @@ namespace ImportExcel.Ulist
             sf.InitialDirectory = @"C:/";
             object start = 0, end = 0;
             GemBoxDocument document = new GemBoxDocument();
+            ////123
             if (document == null)//若無office程式則無法使用
                 MessageBox.Show("無法建立word檔案!!");
             else
