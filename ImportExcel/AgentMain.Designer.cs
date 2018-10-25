@@ -175,16 +175,7 @@
             this.button63 = new System.Windows.Forms.Button();
             this.button62 = new System.Windows.Forms.Button();
             this.tabPage13 = new System.Windows.Forms.TabPage();
-            this.button110 = new System.Windows.Forms.Button();
-            this.button109 = new System.Windows.Forms.Button();
             this.button107 = new System.Windows.Forms.Button();
-            this.button106 = new System.Windows.Forms.Button();
-            this.button105 = new System.Windows.Forms.Button();
-            this.button104 = new System.Windows.Forms.Button();
-            this.button103 = new System.Windows.Forms.Button();
-            this.button102 = new System.Windows.Forms.Button();
-            this.button101 = new System.Windows.Forms.Button();
-            this.button100 = new System.Windows.Forms.Button();
             this.button99 = new System.Windows.Forms.Button();
             this.button98 = new System.Windows.Forms.Button();
             this.button97 = new System.Windows.Forms.Button();
@@ -192,35 +183,45 @@
             this.button95 = new System.Windows.Forms.Button();
             this.button94 = new System.Windows.Forms.Button();
             this.button93 = new System.Windows.Forms.Button();
-            this.button92 = new System.Windows.Forms.Button();
-            this.button91 = new System.Windows.Forms.Button();
-            this.button90 = new System.Windows.Forms.Button();
-            this.button89 = new System.Windows.Forms.Button();
-            this.button88 = new System.Windows.Forms.Button();
-            this.button86 = new System.Windows.Forms.Button();
-            this.button85 = new System.Windows.Forms.Button();
-            this.button84 = new System.Windows.Forms.Button();
             this.button83 = new System.Windows.Forms.Button();
-            this.button82 = new System.Windows.Forms.Button();
-            this.button81 = new System.Windows.Forms.Button();
-            this.button80 = new System.Windows.Forms.Button();
-            this.button79 = new System.Windows.Forms.Button();
-            this.button78 = new System.Windows.Forms.Button();
-            this.button77 = new System.Windows.Forms.Button();
-            this.button76 = new System.Windows.Forms.Button();
-            this.button75 = new System.Windows.Forms.Button();
-            this.button74 = new System.Windows.Forms.Button();
-            this.button73 = new System.Windows.Forms.Button();
-            this.button72 = new System.Windows.Forms.Button();
-            this.button71 = new System.Windows.Forms.Button();
             this.button70 = new System.Windows.Forms.Button();
             this.button69 = new System.Windows.Forms.Button();
             this.button68 = new System.Windows.Forms.Button();
             this.button67 = new System.Windows.Forms.Button();
-            this.button66 = new System.Windows.Forms.Button();
             this.button65 = new System.Windows.Forms.Button();
             this.button64 = new System.Windows.Forms.Button();
             this.tabPage14 = new System.Windows.Forms.TabPage();
+            this.button71 = new System.Windows.Forms.Button();
+            this.button72 = new System.Windows.Forms.Button();
+            this.button73 = new System.Windows.Forms.Button();
+            this.button74 = new System.Windows.Forms.Button();
+            this.button75 = new System.Windows.Forms.Button();
+            this.button76 = new System.Windows.Forms.Button();
+            this.button85 = new System.Windows.Forms.Button();
+            this.button77 = new System.Windows.Forms.Button();
+            this.button84 = new System.Windows.Forms.Button();
+            this.button78 = new System.Windows.Forms.Button();
+            this.button88 = new System.Windows.Forms.Button();
+            this.button86 = new System.Windows.Forms.Button();
+            this.button89 = new System.Windows.Forms.Button();
+            this.button90 = new System.Windows.Forms.Button();
+            this.button91 = new System.Windows.Forms.Button();
+            this.button79 = new System.Windows.Forms.Button();
+            this.button92 = new System.Windows.Forms.Button();
+            this.button66 = new System.Windows.Forms.Button();
+            this.button100 = new System.Windows.Forms.Button();
+            this.tabPage15 = new System.Windows.Forms.TabPage();
+            this.button80 = new System.Windows.Forms.Button();
+            this.button81 = new System.Windows.Forms.Button();
+            this.button82 = new System.Windows.Forms.Button();
+            this.button104 = new System.Windows.Forms.Button();
+            this.button105 = new System.Windows.Forms.Button();
+            this.button101 = new System.Windows.Forms.Button();
+            this.button102 = new System.Windows.Forms.Button();
+            this.button103 = new System.Windows.Forms.Button();
+            this.button106 = new System.Windows.Forms.Button();
+            this.button109 = new System.Windows.Forms.Button();
+            this.button110 = new System.Windows.Forms.Button();
             this.tabPage9.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.tabPage7.SuspendLayout();
@@ -236,11 +237,13 @@
             this.tabPage11.SuspendLayout();
             this.tabPage12.SuspendLayout();
             this.tabPage13.SuspendLayout();
+            this.tabPage14.SuspendLayout();
+            this.tabPage15.SuspendLayout();
             this.SuspendLayout();
             // 
             // btnExit
             // 
-            this.btnExit.Location = new System.Drawing.Point(1012, 643);
+            this.btnExit.Location = new System.Drawing.Point(1015, 666);
             this.btnExit.Name = "btnExit";
             this.btnExit.Size = new System.Drawing.Size(147, 44);
             this.btnExit.TabIndex = 24;
@@ -1413,7 +1416,7 @@
             this.groupBox1.Controls.Add(this.btnstudent14);
             this.groupBox1.Location = new System.Drawing.Point(6, 6);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(931, 551);
+            this.groupBox1.Size = new System.Drawing.Size(1130, 613);
             this.groupBox1.TabIndex = 23;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "整合平台學生類";
@@ -1771,6 +1774,7 @@
             this.tabControl1.Controls.Add(this.tabPage12);
             this.tabControl1.Controls.Add(this.tabPage13);
             this.tabControl1.Controls.Add(this.tabPage14);
+            this.tabControl1.Controls.Add(this.tabPage15);
             this.tabControl1.Location = new System.Drawing.Point(12, 12);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
@@ -1831,16 +1835,7 @@
             // 
             // tabPage13
             // 
-            this.tabPage13.Controls.Add(this.button110);
-            this.tabPage13.Controls.Add(this.button109);
             this.tabPage13.Controls.Add(this.button107);
-            this.tabPage13.Controls.Add(this.button106);
-            this.tabPage13.Controls.Add(this.button105);
-            this.tabPage13.Controls.Add(this.button104);
-            this.tabPage13.Controls.Add(this.button103);
-            this.tabPage13.Controls.Add(this.button102);
-            this.tabPage13.Controls.Add(this.button101);
-            this.tabPage13.Controls.Add(this.button100);
             this.tabPage13.Controls.Add(this.button99);
             this.tabPage13.Controls.Add(this.button98);
             this.tabPage13.Controls.Add(this.button97);
@@ -1848,144 +1843,33 @@
             this.tabPage13.Controls.Add(this.button95);
             this.tabPage13.Controls.Add(this.button94);
             this.tabPage13.Controls.Add(this.button93);
-            this.tabPage13.Controls.Add(this.button92);
-            this.tabPage13.Controls.Add(this.button91);
-            this.tabPage13.Controls.Add(this.button90);
-            this.tabPage13.Controls.Add(this.button89);
-            this.tabPage13.Controls.Add(this.button88);
-            this.tabPage13.Controls.Add(this.button86);
-            this.tabPage13.Controls.Add(this.button85);
-            this.tabPage13.Controls.Add(this.button84);
             this.tabPage13.Controls.Add(this.button83);
-            this.tabPage13.Controls.Add(this.button82);
-            this.tabPage13.Controls.Add(this.button81);
-            this.tabPage13.Controls.Add(this.button80);
-            this.tabPage13.Controls.Add(this.button79);
-            this.tabPage13.Controls.Add(this.button78);
-            this.tabPage13.Controls.Add(this.button77);
-            this.tabPage13.Controls.Add(this.button76);
-            this.tabPage13.Controls.Add(this.button75);
-            this.tabPage13.Controls.Add(this.button74);
-            this.tabPage13.Controls.Add(this.button73);
-            this.tabPage13.Controls.Add(this.button72);
-            this.tabPage13.Controls.Add(this.button71);
             this.tabPage13.Controls.Add(this.button70);
             this.tabPage13.Controls.Add(this.button69);
             this.tabPage13.Controls.Add(this.button68);
             this.tabPage13.Controls.Add(this.button67);
-            this.tabPage13.Controls.Add(this.button66);
             this.tabPage13.Controls.Add(this.button65);
             this.tabPage13.Controls.Add(this.button64);
             this.tabPage13.Location = new System.Drawing.Point(4, 22);
             this.tabPage13.Name = "tabPage13";
             this.tabPage13.Size = new System.Drawing.Size(1142, 622);
             this.tabPage13.TabIndex = 12;
-            this.tabPage13.Text = "資訊公開支援";
+            this.tabPage13.Text = "資訊公開高教技專";
             this.tabPage13.UseVisualStyleBackColor = true;
-            // 
-            // button110
-            // 
-            this.button110.Location = new System.Drawing.Point(912, 564);
-            this.button110.Name = "button110";
-            this.button110.Size = new System.Drawing.Size(227, 50);
-            this.button110.TabIndex = 74;
-            this.button110.Text = "私校收支餘絀情形表";
-            this.button110.UseVisualStyleBackColor = true;
-            this.button110.Click += new System.EventHandler(this.button110_Click);
-            // 
-            // button109
-            // 
-            this.button109.Location = new System.Drawing.Point(912, 508);
-            this.button109.Name = "button109";
-            this.button109.Size = new System.Drawing.Size(227, 50);
-            this.button109.TabIndex = 73;
-            this.button109.Text = "財務比率及燈號";
-            this.button109.UseVisualStyleBackColor = true;
-            this.button109.Click += new System.EventHandler(this.button109_Click);
             // 
             // button107
             // 
-            this.button107.Location = new System.Drawing.Point(469, 565);
+            this.button107.Location = new System.Drawing.Point(469, 3);
             this.button107.Name = "button107";
-            this.button107.Size = new System.Drawing.Size(204, 50);
+            this.button107.Size = new System.Drawing.Size(224, 50);
             this.button107.TabIndex = 72;
-            this.button107.Text = "校務類8.就學優待減免學雜費補助統計表";
+            this.button107.Text = "就學優待減免學雜費補助統計表";
             this.button107.UseVisualStyleBackColor = true;
             this.button107.Click += new System.EventHandler(this.button107_Click);
             // 
-            // button106
-            // 
-            this.button106.Location = new System.Drawing.Point(912, 453);
-            this.button106.Name = "button106";
-            this.button106.Size = new System.Drawing.Size(227, 50);
-            this.button106.TabIndex = 71;
-            this.button106.Text = "查核公立各校財務狀況之結果-以「校」統計";
-            this.button106.UseVisualStyleBackColor = true;
-            this.button106.Click += new System.EventHandler(this.button106_Click);
-            // 
-            // button105
-            // 
-            this.button105.Location = new System.Drawing.Point(912, 229);
-            this.button105.Name = "button105";
-            this.button105.Size = new System.Drawing.Size(227, 50);
-            this.button105.TabIndex = 70;
-            this.button105.Text = "國立學校財務相關比率-以「校」統計";
-            this.button105.UseVisualStyleBackColor = true;
-            this.button105.Click += new System.EventHandler(this.button105_Click);
-            // 
-            // button104
-            // 
-            this.button104.Location = new System.Drawing.Point(912, 173);
-            this.button104.Name = "button104";
-            this.button104.Size = new System.Drawing.Size(227, 50);
-            this.button104.TabIndex = 69;
-            this.button104.Text = "學校財務報表公告網址";
-            this.button104.UseVisualStyleBackColor = true;
-            this.button104.Click += new System.EventHandler(this.button104_Click);
-            // 
-            // button103
-            // 
-            this.button103.Location = new System.Drawing.Point(912, 397);
-            this.button103.Name = "button103";
-            this.button103.Size = new System.Drawing.Size(227, 50);
-            this.button103.TabIndex = 68;
-            this.button103.Text = "私立大專校院資本支出情形";
-            this.button103.UseVisualStyleBackColor = true;
-            this.button103.Click += new System.EventHandler(this.button103_Click);
-            // 
-            // button102
-            // 
-            this.button102.Location = new System.Drawing.Point(912, 341);
-            this.button102.Name = "button102";
-            this.button102.Size = new System.Drawing.Size(227, 50);
-            this.button102.TabIndex = 67;
-            this.button102.Text = "私立大專校院各項經常支出情形";
-            this.button102.UseVisualStyleBackColor = true;
-            this.button102.Click += new System.EventHandler(this.button102_Click);
-            // 
-            // button101
-            // 
-            this.button101.Location = new System.Drawing.Point(912, 285);
-            this.button101.Name = "button101";
-            this.button101.Size = new System.Drawing.Size(227, 50);
-            this.button101.TabIndex = 66;
-            this.button101.Text = "私立大專校院各項收入情形";
-            this.button101.UseVisualStyleBackColor = true;
-            this.button101.Click += new System.EventHandler(this.button101_Click);
-            // 
-            // button100
-            // 
-            this.button100.Location = new System.Drawing.Point(469, 509);
-            this.button100.Name = "button100";
-            this.button100.Size = new System.Drawing.Size(204, 50);
-            this.button100.TabIndex = 65;
-            this.button100.Text = "日間學士班以下學費、雜費收費基準-以「學院」統計";
-            this.button100.UseVisualStyleBackColor = true;
-            this.button100.Click += new System.EventHandler(this.button100_Click);
-            // 
             // button99
             // 
-            this.button99.Location = new System.Drawing.Point(236, 3);
+            this.button99.Location = new System.Drawing.Point(0, 227);
             this.button99.Name = "button99";
             this.button99.Size = new System.Drawing.Size(227, 50);
             this.button99.TabIndex = 64;
@@ -2005,7 +1889,7 @@
             // 
             // button97
             // 
-            this.button97.Location = new System.Drawing.Point(3, 508);
+            this.button97.Location = new System.Drawing.Point(466, 171);
             this.button97.Name = "button97";
             this.button97.Size = new System.Drawing.Size(227, 50);
             this.button97.TabIndex = 62;
@@ -2015,7 +1899,7 @@
             // 
             // button96
             // 
-            this.button96.Location = new System.Drawing.Point(3, 453);
+            this.button96.Location = new System.Drawing.Point(466, 115);
             this.button96.Name = "button96";
             this.button96.Size = new System.Drawing.Size(227, 50);
             this.button96.TabIndex = 61;
@@ -2025,7 +1909,7 @@
             // 
             // button95
             // 
-            this.button95.Location = new System.Drawing.Point(3, 397);
+            this.button95.Location = new System.Drawing.Point(699, 171);
             this.button95.Name = "button95";
             this.button95.Size = new System.Drawing.Size(227, 50);
             this.button95.TabIndex = 60;
@@ -2035,7 +1919,7 @@
             // 
             // button94
             // 
-            this.button94.Location = new System.Drawing.Point(3, 341);
+            this.button94.Location = new System.Drawing.Point(699, 115);
             this.button94.Name = "button94";
             this.button94.Size = new System.Drawing.Size(227, 50);
             this.button94.TabIndex = 59;
@@ -2045,7 +1929,7 @@
             // 
             // button93
             // 
-            this.button93.Location = new System.Drawing.Point(3, 285);
+            this.button93.Location = new System.Drawing.Point(699, 59);
             this.button93.Name = "button93";
             this.button93.Size = new System.Drawing.Size(227, 50);
             this.button93.TabIndex = 58;
@@ -2053,215 +1937,15 @@
             this.button93.UseVisualStyleBackColor = true;
             this.button93.Click += new System.EventHandler(this.button93_Click);
             // 
-            // button92
-            // 
-            this.button92.Location = new System.Drawing.Point(469, 397);
-            this.button92.Name = "button92";
-            this.button92.Size = new System.Drawing.Size(204, 50);
-            this.button92.TabIndex = 57;
-            this.button92.Text = "大專校院校舍及校地面積";
-            this.button92.UseVisualStyleBackColor = true;
-            this.button92.Click += new System.EventHandler(this.button92_Click);
-            // 
-            // button91
-            // 
-            this.button91.Location = new System.Drawing.Point(469, 285);
-            this.button91.Name = "button91";
-            this.button91.Size = new System.Drawing.Size(204, 50);
-            this.button91.TabIndex = 56;
-            this.button91.Text = "近3學年度圖書經費之平均";
-            this.button91.UseVisualStyleBackColor = true;
-            this.button91.Click += new System.EventHandler(this.button91_Click);
-            // 
-            // button90
-            // 
-            this.button90.Location = new System.Drawing.Point(469, 229);
-            this.button90.Name = "button90";
-            this.button90.Size = new System.Drawing.Size(204, 50);
-            this.button90.TabIndex = 55;
-            this.button90.Text = "圖書館統計";
-            this.button90.UseVisualStyleBackColor = true;
-            this.button90.Click += new System.EventHandler(this.button90_Click);
-            // 
-            // button89
-            // 
-            this.button89.Location = new System.Drawing.Point(469, 173);
-            this.button89.Name = "button89";
-            this.button89.Size = new System.Drawing.Size(204, 50);
-            this.button89.TabIndex = 54;
-            this.button89.Text = "大專校院近3年專任教師數增減比率";
-            this.button89.UseVisualStyleBackColor = true;
-            this.button89.Click += new System.EventHandler(this.button89_Click);
-            // 
-            // button88
-            // 
-            this.button88.Location = new System.Drawing.Point(469, 61);
-            this.button88.Name = "button88";
-            this.button88.Size = new System.Drawing.Size(204, 50);
-            this.button88.TabIndex = 53;
-            this.button88.Text = "大專校院外籍專任教師數";
-            this.button88.UseVisualStyleBackColor = true;
-            this.button88.Click += new System.EventHandler(this.button88_Click);
-            // 
-            // button86
-            // 
-            this.button86.Location = new System.Drawing.Point(469, 115);
-            this.button86.Name = "button86";
-            this.button86.Size = new System.Drawing.Size(204, 50);
-            this.button86.TabIndex = 52;
-            this.button86.Text = "大專校院校別專兼任教師數以校統計";
-            this.button86.UseVisualStyleBackColor = true;
-            this.button86.Click += new System.EventHandler(this.button86_Click);
-            // 
-            // button85
-            // 
-            this.button85.Location = new System.Drawing.Point(679, 341);
-            this.button85.Name = "button85";
-            this.button85.Size = new System.Drawing.Size(227, 50);
-            this.button85.TabIndex = 51;
-            this.button85.Text = "大專校院學生休學人數以校統計";
-            this.button85.UseVisualStyleBackColor = true;
-            this.button85.Click += new System.EventHandler(this.button85_Click);
-            // 
-            // button84
-            // 
-            this.button84.Location = new System.Drawing.Point(679, 453);
-            this.button84.Name = "button84";
-            this.button84.Size = new System.Drawing.Size(227, 50);
-            this.button84.TabIndex = 50;
-            this.button84.Text = "大專校院學生退學人數以校統計";
-            this.button84.UseVisualStyleBackColor = true;
-            this.button84.Click += new System.EventHandler(this.button84_Click);
-            // 
             // button83
             // 
-            this.button83.Location = new System.Drawing.Point(3, 229);
+            this.button83.Location = new System.Drawing.Point(699, 3);
             this.button83.Name = "button83";
             this.button83.Size = new System.Drawing.Size(227, 50);
             this.button83.TabIndex = 49;
             this.button83.Text = "學校承接各單位資助「產學合作」計畫經費";
             this.button83.UseVisualStyleBackColor = true;
             this.button83.Click += new System.EventHandler(this.button83_Click);
-            // 
-            // button82
-            // 
-            this.button82.Location = new System.Drawing.Point(912, 117);
-            this.button82.Name = "button82";
-            this.button82.Size = new System.Drawing.Size(227, 50);
-            this.button82.TabIndex = 48;
-            this.button82.Text = "負債占資產比例比率";
-            this.button82.UseVisualStyleBackColor = true;
-            this.button82.Click += new System.EventHandler(this.button82_Click);
-            // 
-            // button81
-            // 
-            this.button81.Location = new System.Drawing.Point(912, 59);
-            this.button81.Name = "button81";
-            this.button81.Size = new System.Drawing.Size(227, 50);
-            this.button81.TabIndex = 47;
-            this.button81.Text = "學雜費占總收入比率";
-            this.button81.UseVisualStyleBackColor = true;
-            this.button81.Click += new System.EventHandler(this.button81_Click);
-            // 
-            // button80
-            // 
-            this.button80.Location = new System.Drawing.Point(912, 3);
-            this.button80.Name = "button80";
-            this.button80.Size = new System.Drawing.Size(227, 50);
-            this.button80.TabIndex = 46;
-            this.button80.Text = "可用資金與本年度現金及約當現金淨流入(出)數";
-            this.button80.UseVisualStyleBackColor = true;
-            this.button80.Click += new System.EventHandler(this.button80_Click);
-            // 
-            // button79
-            // 
-            this.button79.Location = new System.Drawing.Point(469, 341);
-            this.button79.Name = "button79";
-            this.button79.Size = new System.Drawing.Size(204, 50);
-            this.button79.TabIndex = 45;
-            this.button79.Text = "大專校院學校提供一年級學生住宿人數及其比例";
-            this.button79.UseVisualStyleBackColor = true;
-            this.button79.Click += new System.EventHandler(this.button79_Click);
-            // 
-            // button78
-            // 
-            this.button78.Location = new System.Drawing.Point(469, 5);
-            this.button78.Name = "button78";
-            this.button78.Size = new System.Drawing.Size(204, 50);
-            this.button78.TabIndex = 44;
-            this.button78.Text = "大專校院校別專兼任教師數";
-            this.button78.UseVisualStyleBackColor = true;
-            this.button78.Click += new System.EventHandler(this.button78_Click);
-            // 
-            // button77
-            // 
-            this.button77.Location = new System.Drawing.Point(679, 397);
-            this.button77.Name = "button77";
-            this.button77.Size = new System.Drawing.Size(227, 50);
-            this.button77.TabIndex = 43;
-            this.button77.Text = "大專校院學生退學人數";
-            this.button77.UseVisualStyleBackColor = true;
-            this.button77.Click += new System.EventHandler(this.button77_Click);
-            // 
-            // button76
-            // 
-            this.button76.Location = new System.Drawing.Point(679, 285);
-            this.button76.Name = "button76";
-            this.button76.Size = new System.Drawing.Size(227, 50);
-            this.button76.TabIndex = 42;
-            this.button76.Text = "大專校院學生休學人數";
-            this.button76.UseVisualStyleBackColor = true;
-            this.button76.Click += new System.EventHandler(this.button76_Click);
-            // 
-            // button75
-            // 
-            this.button75.Location = new System.Drawing.Point(679, 229);
-            this.button75.Name = "button75";
-            this.button75.Size = new System.Drawing.Size(227, 50);
-            this.button75.TabIndex = 41;
-            this.button75.Text = "大專校院全校性新生註冊率";
-            this.button75.UseVisualStyleBackColor = true;
-            this.button75.Click += new System.EventHandler(this.button75_Click);
-            // 
-            // button74
-            // 
-            this.button74.Location = new System.Drawing.Point(679, 173);
-            this.button74.Name = "button74";
-            this.button74.Size = new System.Drawing.Size(227, 50);
-            this.button74.TabIndex = 40;
-            this.button74.Text = "大專校院各學制新生註冊率";
-            this.button74.UseVisualStyleBackColor = true;
-            this.button74.Click += new System.EventHandler(this.button74_Click);
-            // 
-            // button73
-            // 
-            this.button73.Location = new System.Drawing.Point(679, 117);
-            this.button73.Name = "button73";
-            this.button73.Size = new System.Drawing.Size(227, 50);
-            this.button73.TabIndex = 39;
-            this.button73.Text = "大專校院各學系(所、學位學程)新生註冊率";
-            this.button73.UseVisualStyleBackColor = true;
-            this.button73.Click += new System.EventHandler(this.button73_Click);
-            // 
-            // button72
-            // 
-            this.button72.Location = new System.Drawing.Point(679, 61);
-            this.button72.Name = "button72";
-            this.button72.Size = new System.Drawing.Size(227, 50);
-            this.button72.TabIndex = 38;
-            this.button72.Text = "大專校院境外學位生數(含畢業生)：外籍生、僑生、港澳生、陸生";
-            this.button72.UseVisualStyleBackColor = true;
-            this.button72.Click += new System.EventHandler(this.button72_Click);
-            // 
-            // button71
-            // 
-            this.button71.Location = new System.Drawing.Point(679, 3);
-            this.button71.Name = "button71";
-            this.button71.Size = new System.Drawing.Size(227, 50);
-            this.button71.TabIndex = 37;
-            this.button71.Text = "統計處大專校院學生人數資料(含畢業生)";
-            this.button71.UseVisualStyleBackColor = true;
-            this.button71.Click += new System.EventHandler(this.button71_Click);
             // 
             // button70
             // 
@@ -2275,7 +1959,7 @@
             // 
             // button69
             // 
-            this.button69.Location = new System.Drawing.Point(236, 115);
+            this.button69.Location = new System.Drawing.Point(236, 3);
             this.button69.Name = "button69";
             this.button69.Size = new System.Drawing.Size(227, 50);
             this.button69.TabIndex = 35;
@@ -2285,7 +1969,7 @@
             // 
             // button68
             // 
-            this.button68.Location = new System.Drawing.Point(236, 173);
+            this.button68.Location = new System.Drawing.Point(236, 59);
             this.button68.Name = "button68";
             this.button68.Size = new System.Drawing.Size(227, 50);
             this.button68.TabIndex = 34;
@@ -2295,23 +1979,13 @@
             // 
             // button67
             // 
-            this.button67.Location = new System.Drawing.Point(236, 59);
+            this.button67.Location = new System.Drawing.Point(466, 59);
             this.button67.Name = "button67";
             this.button67.Size = new System.Drawing.Size(227, 50);
             this.button67.TabIndex = 33;
             this.button67.Text = "大專校院弱勢學生助學計畫之其他助學措施人次統計表";
             this.button67.UseVisualStyleBackColor = true;
             this.button67.Click += new System.EventHandler(this.button67_Click);
-            // 
-            // button66
-            // 
-            this.button66.Location = new System.Drawing.Point(469, 453);
-            this.button66.Name = "button66";
-            this.button66.Size = new System.Drawing.Size(204, 50);
-            this.button66.TabIndex = 32;
-            this.button66.Text = "學校學生住宿狀況統計表";
-            this.button66.UseVisualStyleBackColor = true;
-            this.button66.Click += new System.EventHandler(this.button66_Click);
             // 
             // button65
             // 
@@ -2335,12 +2009,321 @@
             // 
             // tabPage14
             // 
+            this.tabPage14.Controls.Add(this.button100);
+            this.tabPage14.Controls.Add(this.button66);
+            this.tabPage14.Controls.Add(this.button92);
+            this.tabPage14.Controls.Add(this.button79);
+            this.tabPage14.Controls.Add(this.button91);
+            this.tabPage14.Controls.Add(this.button90);
+            this.tabPage14.Controls.Add(this.button89);
+            this.tabPage14.Controls.Add(this.button86);
+            this.tabPage14.Controls.Add(this.button88);
+            this.tabPage14.Controls.Add(this.button78);
+            this.tabPage14.Controls.Add(this.button84);
+            this.tabPage14.Controls.Add(this.button77);
+            this.tabPage14.Controls.Add(this.button85);
+            this.tabPage14.Controls.Add(this.button76);
+            this.tabPage14.Controls.Add(this.button75);
+            this.tabPage14.Controls.Add(this.button74);
+            this.tabPage14.Controls.Add(this.button73);
+            this.tabPage14.Controls.Add(this.button72);
+            this.tabPage14.Controls.Add(this.button71);
             this.tabPage14.Location = new System.Drawing.Point(4, 22);
             this.tabPage14.Name = "tabPage14";
             this.tabPage14.Size = new System.Drawing.Size(1142, 622);
             this.tabPage14.TabIndex = 13;
             this.tabPage14.Text = "資訊公開統計處資料";
             this.tabPage14.UseVisualStyleBackColor = true;
+            // 
+            // button71
+            // 
+            this.button71.Location = new System.Drawing.Point(3, 3);
+            this.button71.Name = "button71";
+            this.button71.Size = new System.Drawing.Size(227, 50);
+            this.button71.TabIndex = 38;
+            this.button71.Text = "統計處大專校院學生人數資料(含畢業生)";
+            this.button71.UseVisualStyleBackColor = true;
+            // 
+            // button72
+            // 
+            this.button72.Location = new System.Drawing.Point(3, 59);
+            this.button72.Name = "button72";
+            this.button72.Size = new System.Drawing.Size(227, 50);
+            this.button72.TabIndex = 39;
+            this.button72.Text = "大專校院境外學位生數(含畢業生)：外籍生、僑生、港澳生、陸生";
+            this.button72.UseVisualStyleBackColor = true;
+            // 
+            // button73
+            // 
+            this.button73.Location = new System.Drawing.Point(3, 115);
+            this.button73.Name = "button73";
+            this.button73.Size = new System.Drawing.Size(227, 50);
+            this.button73.TabIndex = 40;
+            this.button73.Text = "大專校院各學系(所、學位學程)新生註冊率";
+            this.button73.UseVisualStyleBackColor = true;
+            // 
+            // button74
+            // 
+            this.button74.Location = new System.Drawing.Point(3, 171);
+            this.button74.Name = "button74";
+            this.button74.Size = new System.Drawing.Size(227, 50);
+            this.button74.TabIndex = 41;
+            this.button74.Text = "大專校院各學制新生註冊率";
+            this.button74.UseVisualStyleBackColor = true;
+            // 
+            // button75
+            // 
+            this.button75.Location = new System.Drawing.Point(3, 227);
+            this.button75.Name = "button75";
+            this.button75.Size = new System.Drawing.Size(227, 50);
+            this.button75.TabIndex = 42;
+            this.button75.Text = "大專校院全校性新生註冊率";
+            this.button75.UseVisualStyleBackColor = true;
+            // 
+            // button76
+            // 
+            this.button76.Location = new System.Drawing.Point(3, 283);
+            this.button76.Name = "button76";
+            this.button76.Size = new System.Drawing.Size(227, 50);
+            this.button76.TabIndex = 43;
+            this.button76.Text = "大專校院學生休學人數";
+            this.button76.UseVisualStyleBackColor = true;
+            // 
+            // button85
+            // 
+            this.button85.Location = new System.Drawing.Point(3, 339);
+            this.button85.Name = "button85";
+            this.button85.Size = new System.Drawing.Size(227, 50);
+            this.button85.TabIndex = 52;
+            this.button85.Text = "大專校院學生休學人數以校統計";
+            this.button85.UseVisualStyleBackColor = true;
+            // 
+            // button77
+            // 
+            this.button77.Location = new System.Drawing.Point(3, 395);
+            this.button77.Name = "button77";
+            this.button77.Size = new System.Drawing.Size(227, 50);
+            this.button77.TabIndex = 53;
+            this.button77.Text = "大專校院學生退學人數";
+            this.button77.UseVisualStyleBackColor = true;
+            // 
+            // button84
+            // 
+            this.button84.Location = new System.Drawing.Point(3, 451);
+            this.button84.Name = "button84";
+            this.button84.Size = new System.Drawing.Size(227, 50);
+            this.button84.TabIndex = 54;
+            this.button84.Text = "大專校院學生退學人數以校統計";
+            this.button84.UseVisualStyleBackColor = true;
+            // 
+            // button78
+            // 
+            this.button78.Location = new System.Drawing.Point(236, 3);
+            this.button78.Name = "button78";
+            this.button78.Size = new System.Drawing.Size(204, 50);
+            this.button78.TabIndex = 55;
+            this.button78.Text = "大專校院校別專兼任教師數";
+            this.button78.UseVisualStyleBackColor = true;
+            // 
+            // button88
+            // 
+            this.button88.Location = new System.Drawing.Point(236, 59);
+            this.button88.Name = "button88";
+            this.button88.Size = new System.Drawing.Size(204, 50);
+            this.button88.TabIndex = 56;
+            this.button88.Text = "大專校院外籍專任教師數";
+            this.button88.UseVisualStyleBackColor = true;
+            // 
+            // button86
+            // 
+            this.button86.Location = new System.Drawing.Point(236, 115);
+            this.button86.Name = "button86";
+            this.button86.Size = new System.Drawing.Size(204, 50);
+            this.button86.TabIndex = 57;
+            this.button86.Text = "大專校院校別專兼任教師數以校統計";
+            this.button86.UseVisualStyleBackColor = true;
+            // 
+            // button89
+            // 
+            this.button89.Location = new System.Drawing.Point(236, 171);
+            this.button89.Name = "button89";
+            this.button89.Size = new System.Drawing.Size(204, 50);
+            this.button89.TabIndex = 58;
+            this.button89.Text = "大專校院近3年專任教師數增減比率";
+            this.button89.UseVisualStyleBackColor = true;
+            // 
+            // button90
+            // 
+            this.button90.Location = new System.Drawing.Point(446, 3);
+            this.button90.Name = "button90";
+            this.button90.Size = new System.Drawing.Size(204, 50);
+            this.button90.TabIndex = 59;
+            this.button90.Text = "圖書館統計";
+            this.button90.UseVisualStyleBackColor = true;
+            // 
+            // button91
+            // 
+            this.button91.Location = new System.Drawing.Point(446, 59);
+            this.button91.Name = "button91";
+            this.button91.Size = new System.Drawing.Size(204, 50);
+            this.button91.TabIndex = 60;
+            this.button91.Text = "近3學年度圖書經費之平均";
+            this.button91.UseVisualStyleBackColor = true;
+            // 
+            // button79
+            // 
+            this.button79.Location = new System.Drawing.Point(446, 115);
+            this.button79.Name = "button79";
+            this.button79.Size = new System.Drawing.Size(204, 50);
+            this.button79.TabIndex = 61;
+            this.button79.Text = "大專校院學校提供一年級學生住宿人數及其比例";
+            this.button79.UseVisualStyleBackColor = true;
+            // 
+            // button92
+            // 
+            this.button92.Location = new System.Drawing.Point(446, 171);
+            this.button92.Name = "button92";
+            this.button92.Size = new System.Drawing.Size(204, 50);
+            this.button92.TabIndex = 62;
+            this.button92.Text = "大專校院校舍及校地面積";
+            this.button92.UseVisualStyleBackColor = true;
+            // 
+            // button66
+            // 
+            this.button66.Location = new System.Drawing.Point(446, 227);
+            this.button66.Name = "button66";
+            this.button66.Size = new System.Drawing.Size(204, 50);
+            this.button66.TabIndex = 63;
+            this.button66.Text = "學校學生住宿狀況統計表";
+            this.button66.UseVisualStyleBackColor = true;
+            // 
+            // button100
+            // 
+            this.button100.Location = new System.Drawing.Point(446, 283);
+            this.button100.Name = "button100";
+            this.button100.Size = new System.Drawing.Size(204, 50);
+            this.button100.TabIndex = 66;
+            this.button100.Text = "日間學士班以下學費、雜費收費基準-以「學院」統計";
+            this.button100.UseVisualStyleBackColor = true;
+            // 
+            // tabPage15
+            // 
+            this.tabPage15.Controls.Add(this.button110);
+            this.tabPage15.Controls.Add(this.button109);
+            this.tabPage15.Controls.Add(this.button106);
+            this.tabPage15.Controls.Add(this.button103);
+            this.tabPage15.Controls.Add(this.button102);
+            this.tabPage15.Controls.Add(this.button101);
+            this.tabPage15.Controls.Add(this.button105);
+            this.tabPage15.Controls.Add(this.button104);
+            this.tabPage15.Controls.Add(this.button82);
+            this.tabPage15.Controls.Add(this.button81);
+            this.tabPage15.Controls.Add(this.button80);
+            this.tabPage15.Location = new System.Drawing.Point(4, 22);
+            this.tabPage15.Name = "tabPage15";
+            this.tabPage15.Size = new System.Drawing.Size(1142, 622);
+            this.tabPage15.TabIndex = 14;
+            this.tabPage15.Text = "資訊公開會計處";
+            this.tabPage15.UseVisualStyleBackColor = true;
+            // 
+            // button80
+            // 
+            this.button80.Location = new System.Drawing.Point(3, 3);
+            this.button80.Name = "button80";
+            this.button80.Size = new System.Drawing.Size(227, 50);
+            this.button80.TabIndex = 47;
+            this.button80.Text = "可用資金與本年度現金及約當現金淨流入(出)數";
+            this.button80.UseVisualStyleBackColor = true;
+            // 
+            // button81
+            // 
+            this.button81.Location = new System.Drawing.Point(3, 59);
+            this.button81.Name = "button81";
+            this.button81.Size = new System.Drawing.Size(227, 50);
+            this.button81.TabIndex = 48;
+            this.button81.Text = "學雜費占總收入比率";
+            this.button81.UseVisualStyleBackColor = true;
+            // 
+            // button82
+            // 
+            this.button82.Location = new System.Drawing.Point(3, 115);
+            this.button82.Name = "button82";
+            this.button82.Size = new System.Drawing.Size(227, 50);
+            this.button82.TabIndex = 49;
+            this.button82.Text = "負債占資產比例比率";
+            this.button82.UseVisualStyleBackColor = true;
+            // 
+            // button104
+            // 
+            this.button104.Location = new System.Drawing.Point(3, 171);
+            this.button104.Name = "button104";
+            this.button104.Size = new System.Drawing.Size(227, 50);
+            this.button104.TabIndex = 70;
+            this.button104.Text = "學校財務報表公告網址";
+            this.button104.UseVisualStyleBackColor = true;
+            // 
+            // button105
+            // 
+            this.button105.Location = new System.Drawing.Point(3, 227);
+            this.button105.Name = "button105";
+            this.button105.Size = new System.Drawing.Size(227, 50);
+            this.button105.TabIndex = 71;
+            this.button105.Text = "國立學校財務相關比率-以「校」統計";
+            this.button105.UseVisualStyleBackColor = true;
+            // 
+            // button101
+            // 
+            this.button101.Location = new System.Drawing.Point(236, 3);
+            this.button101.Name = "button101";
+            this.button101.Size = new System.Drawing.Size(227, 50);
+            this.button101.TabIndex = 72;
+            this.button101.Text = "私立大專校院各項收入情形";
+            this.button101.UseVisualStyleBackColor = true;
+            // 
+            // button102
+            // 
+            this.button102.Location = new System.Drawing.Point(236, 59);
+            this.button102.Name = "button102";
+            this.button102.Size = new System.Drawing.Size(227, 50);
+            this.button102.TabIndex = 73;
+            this.button102.Text = "私立大專校院各項經常支出情形";
+            this.button102.UseVisualStyleBackColor = true;
+            // 
+            // button103
+            // 
+            this.button103.Location = new System.Drawing.Point(236, 115);
+            this.button103.Name = "button103";
+            this.button103.Size = new System.Drawing.Size(227, 50);
+            this.button103.TabIndex = 74;
+            this.button103.Text = "私立大專校院資本支出情形";
+            this.button103.UseVisualStyleBackColor = true;
+            // 
+            // button106
+            // 
+            this.button106.Location = new System.Drawing.Point(3, 283);
+            this.button106.Name = "button106";
+            this.button106.Size = new System.Drawing.Size(227, 50);
+            this.button106.TabIndex = 75;
+            this.button106.Text = "查核公立各校財務狀況之結果-以「校」統計";
+            this.button106.UseVisualStyleBackColor = true;
+            // 
+            // button109
+            // 
+            this.button109.Location = new System.Drawing.Point(3, 339);
+            this.button109.Name = "button109";
+            this.button109.Size = new System.Drawing.Size(227, 50);
+            this.button109.TabIndex = 76;
+            this.button109.Text = "財務比率及燈號";
+            this.button109.UseVisualStyleBackColor = true;
+            // 
+            // button110
+            // 
+            this.button110.Location = new System.Drawing.Point(236, 171);
+            this.button110.Name = "button110";
+            this.button110.Size = new System.Drawing.Size(227, 50);
+            this.button110.TabIndex = 77;
+            this.button110.Text = "私校收支餘絀情形表";
+            this.button110.UseVisualStyleBackColor = true;
             // 
             // AgentMain
             // 
@@ -2366,6 +2349,8 @@
             this.tabPage11.ResumeLayout(false);
             this.tabPage12.ResumeLayout(false);
             this.tabPage13.ResumeLayout(false);
+            this.tabPage14.ResumeLayout(false);
+            this.tabPage15.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -2516,24 +2501,12 @@
         private System.Windows.Forms.TabPage tabPage13;
         private System.Windows.Forms.Button button64;
         private System.Windows.Forms.Button button65;
-        private System.Windows.Forms.Button button66;
         private System.Windows.Forms.Button button67;
         private System.Windows.Forms.Button button68;
         private System.Windows.Forms.Button button69;
         private System.Windows.Forms.Button button70;
-        private System.Windows.Forms.Button button80;
-        private System.Windows.Forms.Button button81;
-        private System.Windows.Forms.Button button82;
         private System.Windows.Forms.Button button83;
-        private System.Windows.Forms.Button button84;
-        private System.Windows.Forms.Button button85;
-        private System.Windows.Forms.Button button86;
         private System.Windows.Forms.Button button87;
-        private System.Windows.Forms.Button button88;
-        private System.Windows.Forms.Button button89;
-        private System.Windows.Forms.Button button90;
-        private System.Windows.Forms.Button button91;
-        private System.Windows.Forms.Button button92;
         private System.Windows.Forms.Button button93;
         private System.Windows.Forms.Button button94;
         private System.Windows.Forms.Button button95;
@@ -2541,28 +2514,41 @@
         private System.Windows.Forms.Button button97;
         private System.Windows.Forms.Button button98;
         private System.Windows.Forms.Button button99;
+        private System.Windows.Forms.TabPage tabPage14;
+        private System.Windows.Forms.Button button107;
+        private System.Windows.Forms.Button button108;
+        private System.Windows.Forms.Button button111;
+        private System.Windows.Forms.Button button112;
         private System.Windows.Forms.Button button100;
+        private System.Windows.Forms.Button button66;
+        private System.Windows.Forms.Button button92;
         private System.Windows.Forms.Button button79;
+        private System.Windows.Forms.Button button91;
+        private System.Windows.Forms.Button button90;
+        private System.Windows.Forms.Button button89;
+        private System.Windows.Forms.Button button86;
+        private System.Windows.Forms.Button button88;
         private System.Windows.Forms.Button button78;
+        private System.Windows.Forms.Button button84;
         private System.Windows.Forms.Button button77;
+        private System.Windows.Forms.Button button85;
         private System.Windows.Forms.Button button76;
         private System.Windows.Forms.Button button75;
         private System.Windows.Forms.Button button74;
         private System.Windows.Forms.Button button73;
         private System.Windows.Forms.Button button72;
         private System.Windows.Forms.Button button71;
-        private System.Windows.Forms.TabPage tabPage14;
-        private System.Windows.Forms.Button button101;
-        private System.Windows.Forms.Button button102;
-        private System.Windows.Forms.Button button103;
-        private System.Windows.Forms.Button button104;
-        private System.Windows.Forms.Button button105;
-        private System.Windows.Forms.Button button106;
-        private System.Windows.Forms.Button button107;
-        private System.Windows.Forms.Button button108;
-        private System.Windows.Forms.Button button109;
+        private System.Windows.Forms.TabPage tabPage15;
         private System.Windows.Forms.Button button110;
-        private System.Windows.Forms.Button button111;
-        private System.Windows.Forms.Button button112;
+        private System.Windows.Forms.Button button109;
+        private System.Windows.Forms.Button button106;
+        private System.Windows.Forms.Button button103;
+        private System.Windows.Forms.Button button102;
+        private System.Windows.Forms.Button button101;
+        private System.Windows.Forms.Button button105;
+        private System.Windows.Forms.Button button104;
+        private System.Windows.Forms.Button button82;
+        private System.Windows.Forms.Button button81;
+        private System.Windows.Forms.Button button80;
     }
 }

@@ -578,13 +578,11 @@ namespace ImportExcel
         private void button49_Click(object sender, EventArgs e)
         {
             ProcRptImportTime(Procedure.SBR_FOREIGN_LANGUAGE_TEACHER_AND_STUDENT_STATISTIC);
-            
         }
 
         private void button50_Click(object sender, EventArgs e)
         {
             ProcRptImportTime(Procedure.SBR_COMPULSORY_COURSE_CREDITS);
-            
         }
 
         private void button51_Click(object sender, EventArgs e)
@@ -880,7 +878,6 @@ namespace ImportExcel
         private void button109_Click(object sender, EventArgs e)
         {
             ProcRptImportTime(Procedure.ACCOUNTING_FINANCIAL_RATIO);
-            
         }
 
         private void button110_Click(object sender, EventArgs e)
@@ -890,7 +887,6 @@ namespace ImportExcel
 
         private void tabControl1_Click(object sender, EventArgs e)
         {
-
         }
 
         private void button111_Click(object sender, EventArgs e)
