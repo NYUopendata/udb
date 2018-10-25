@@ -26,7 +26,6 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{950A7335-1070-4407-A45A-0A6958C864AB}"
 	ProjectSection(SolutionItems) = preProject
 		TestSettings.testsettings = TestSettings.testsettings
-		TestSettings1.testsettings = TestSettings1.testsettings
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IP_Web.Service.ReportBase", "IP_Web.Service.ReportBase\IP_Web.Service.ReportBase.csproj", "{87E5C060-8968-44E1-8117-40F646558157}"
