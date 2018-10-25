@@ -50,6 +50,7 @@
     <Compile Include="Entities\PeriodOrder\Period.cs" />
     <Compile Include="Entities\Report\ReportColumnSetting.cs" />
     <Compile Include="Entities\Report\ReportData.cs" />
+    <Compile Include="Entities\Ulist\University.cs" />
     <Compile Include="Entities\Universities\University.cs" />
     <Compile Include="Entities\Users\AuthorizedFunction.cs" />
     <Compile Include="Entities\Users\Organ.cs" />
