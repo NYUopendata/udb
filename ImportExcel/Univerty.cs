@@ -769,13 +769,15 @@ namespace ImportExcel
 
         private void AddSystem(string _System_id, string _System_Name, int _Required_Credit, int _Required_Year, int _TotalClass, Degree _Level)
         {
-            Educationalsystem objSystem = new Educationalsystem();
-            objSystem.System_id = _System_id;
-            objSystem.System_Name = _System_Name;
-            objSystem.Required_Credit = _Required_Credit;
-            objSystem.Required_Year = _Required_Year;
-            objSystem.TotalClass = _TotalClass;
-            objSystem.Level = _Level;
+            Educationalsystem objSystem = new Educationalsystem
+            {
+                System_id = _System_id,
+                System_Name = _System_Name,
+                Required_Credit = _Required_Credit,
+                Required_Year = _Required_Year,
+                TotalClass = _TotalClass,
+                Level = _Level
+            };
             _SystemList.Add(objSystem);
         }
     }

@@ -54,11 +54,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -235,8 +237,7 @@ VALUES
             //O：其他單位資助
             //S：學校自籌
 
-            double Count = 0;
-            double.TryParse(Cell.Replace(",", "").Replace("_", "").Trim(), out Count);
+            double.TryParse(Cell.Replace(",", "").Replace("_", "").Trim(), out double Count);
             dr["DOLLAR"] = Count;
             if (Header.Contains("教育部"))
                 dr["SPONSOR"] = "G1";

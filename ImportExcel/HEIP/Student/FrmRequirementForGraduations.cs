@@ -44,11 +44,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -199,12 +201,10 @@ namespace ImportExcel
                 {
                     if (!string.IsNullOrEmpty(objRequirement.N_FEMALE) && !string.IsNullOrEmpty(objRequirement.N_MALE))
                     {
-                        int NfemaleValue, NmaleValue;
-                        if (int.TryParse(objRequirement.N_FEMALE, out NfemaleValue) && int.TryParse(objRequirement.N_MALE, out NmaleValue))
+                        if (int.TryParse(objRequirement.N_FEMALE, out int NfemaleValue) && int.TryParse(objRequirement.N_MALE, out int NmaleValue))
                             if (NfemaleValue > 0 || NmaleValue > 0)
                             {
-                                int YfemaleValue, YmaleValue;
-                                if (int.TryParse(objRequirement.Y_FEMALE, out YfemaleValue) && int.TryParse(objRequirement.Y_MALE, out YmaleValue))
+                                if (int.TryParse(objRequirement.Y_FEMALE, out int YfemaleValue) && int.TryParse(objRequirement.Y_MALE, out int YmaleValue))
                                     if (YfemaleValue > 0 || YmaleValue > 0)
                                         objRequirement.GRADUATION = "Y";
                                     else
@@ -287,8 +287,7 @@ VALUES
             int intYMaleQuery = 0;
             foreach (RequirementForGraduationInput obj in YMaleQuery)
             {
-                int Count = 0;
-                int.TryParse(obj.Y_MALE, out Count);
+                int.TryParse(obj.Y_MALE, out int Count);
                 lstsql.Add(CreateSql(obj, YMaleQuerykey[intYMaleQuery].Replace('[', ' ').Replace(']', ' ').Trim(), "Male", Count));
                 intYMaleQuery++;
             }
@@ -298,8 +297,7 @@ VALUES
             int intYFemaleQuery = 0;
             foreach (RequirementForGraduationInput obj in YFemaleQuery)
             {
-                int Count = 0;
-                int.TryParse(obj.Y_FEMALE, out Count);
+                int.TryParse(obj.Y_FEMALE, out int Count);
                 lstsql.Add(CreateSql(obj, YFemaleQuerykey[intYFemaleQuery].Replace('[', ' ').Replace(']', ' ').Trim(), "Female", Count));
                 intYFemaleQuery++;
             }
@@ -311,8 +309,7 @@ VALUES
                 int intnMaleQuery = 0;
                 foreach (RequirementForGraduationInput obj in nMaleQuery)
                 {
-                    int Count = 0;
-                    int.TryParse(obj.N_MALE, out Count);
+                    int.TryParse(obj.N_MALE, out int Count);
                     lstsql.Add(CreateSql(obj, nMaleQuerykey[intnMaleQuery].Replace('[', ' ').Replace(']', ' ').Trim(), "Male", Count));
                     intnMaleQuery++;
                 }
@@ -322,8 +319,7 @@ VALUES
                 int intnFemaleQuery = 0;
                 foreach (RequirementForGraduationInput obj in nFemaleQuery)
                 {
-                    int Count = 0;
-                    int.TryParse(obj.N_FEMALE, out Count);
+                    int.TryParse(obj.N_FEMALE, out int Count);
                     lstsql.Add(CreateSql(obj, nFemaleQuerykey[intnFemaleQuery].Replace('[', ' ').Replace(']', ' ').Trim(), "Female", Count));
                     intnFemaleQuery++;
                 }
@@ -335,8 +331,7 @@ VALUES
                 int intteved = 0;
                 foreach (RequirementForGraduationInput obj in ntevedQuery)
                 {
-                    int Count = 0;
-                    int.TryParse(obj.N_MALE, out Count);
+                    int.TryParse(obj.N_MALE, out int Count);
                     lstsql.Add(CreateSql(obj, nMaleQuerykey[intteved].Replace('[', ' ').Replace(']', ' ').Trim(), "Male", Count));
                     intteved++;
                     int.TryParse(obj.N_FEMALE, out Count);

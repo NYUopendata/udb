@@ -48,11 +48,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -109,7 +111,7 @@ namespace ImportExcel
                 {
                     if (crow != null && crow.GetCell(j) != null && crow.GetCell(j).ToString().Trim() != string.Empty)
                     {
-                        decimal AREA_TYPE_A, AREA_TYPE_A1, AREA_TYPE_B, AREA_TYPE_B1, AREA_TYPE_C, AREA_TYPE_C1, AREA_TYPE_D, AREA_TYPE_E = 0;
+                        decimal AREA_TYPE_A, AREA_TYPE_B, AREA_TYPE_C, AREA_TYPE_E = 0;
                         if (headerRow.GetCell(j).ToString().Trim() == "學年度")
                         {
                             dr["YEAR"] = crow.GetCell(j).ToString();
@@ -213,7 +215,7 @@ namespace ImportExcel
                         if (headerRow.GetCell(j).ToString().Trim() == "地下室建築樓層數")
                         {
                             decimal.TryParse(dr["AREA_TYPE_A"].ToString(), out AREA_TYPE_A);
-                            decimal.TryParse(crow.GetCell(j).ToString().Trim().Replace("'", "''").Replace(",", "").Replace("_", "").Trim(), out AREA_TYPE_A1);
+                            decimal.TryParse(crow.GetCell(j).ToString().Trim().Replace("'", "''").Replace(",", "").Replace("_", "").Trim(), out decimal AREA_TYPE_A1);
                             dr["AREA_TYPE_A"] = AREA_TYPE_A + AREA_TYPE_A1;
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "所有權狀面積(含地下室)")
@@ -224,7 +226,7 @@ namespace ImportExcel
                         if (headerRow.GetCell(j).ToString().Trim() == "所有權狀面積(平方公尺)_地下室樓地板面積")
                         {
                             decimal.TryParse(dr["AREA_TYPE_B"].ToString(), out AREA_TYPE_B);
-                            decimal.TryParse(crow.GetCell(j).ToString().Trim().Replace("'", "''").Replace(",", "").Replace("_", "").Trim(), out AREA_TYPE_B1);
+                            decimal.TryParse(crow.GetCell(j).ToString().Trim().Replace("'", "''").Replace(",", "").Replace("_", "").Trim(), out decimal AREA_TYPE_B1);
                             dr["AREA_TYPE_B"] = AREA_TYPE_B + AREA_TYPE_B1;
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "使用執照面積(含地下室)")
@@ -235,12 +237,12 @@ namespace ImportExcel
                         if (headerRow.GetCell(j).ToString().Trim() == "使用執照面積(平方公尺)_地下室樓地板面積")
                         {
                             decimal.TryParse(dr["AREA_TYPE_C"].ToString(), out AREA_TYPE_C);
-                            decimal.TryParse(crow.GetCell(j).ToString().Trim().Replace("'", "''").Replace(",", "").Replace("_", "").Trim(), out AREA_TYPE_C1);
+                            decimal.TryParse(crow.GetCell(j).ToString().Trim().Replace("'", "''").Replace(",", "").Replace("_", "").Trim(), out decimal AREA_TYPE_C1);
                             dr["AREA_TYPE_C"] = AREA_TYPE_C + AREA_TYPE_C1;
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "提供正式學籍學生活動、教學研究使用之總面積")
                         {
-                            decimal.TryParse(crow.GetCell(j).ToString().Trim().Replace("'", "''").Replace(",", "").Replace("_", "").Trim(), out AREA_TYPE_D);
+                            decimal.TryParse(crow.GetCell(j).ToString().Trim().Replace("'", "''").Replace(",", "").Replace("_", "").Trim(), out decimal AREA_TYPE_D);
                             dr["AREA_TYPE_D"] = AREA_TYPE_D;
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "提供推廣教育或對外營業使用之樓地板面積")

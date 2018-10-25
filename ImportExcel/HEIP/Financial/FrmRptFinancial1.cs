@@ -46,11 +46,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -127,8 +129,7 @@ namespace ImportExcel
                         dr["BUDGET_KIND"] = "B";
                         if (headerRow.GetCell(j).ToString().Trim() == "決算金額")
                         {
-                            int TECH_TRANSFER = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out TECH_TRANSFER);
+                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out int TECH_TRANSFER);
                             dr["DOLLAR"] = TECH_TRANSFER;
                         }
                     }

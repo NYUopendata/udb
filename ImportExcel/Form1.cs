@@ -56,12 +56,13 @@ namespace ImportExcel
 
         private void btnImport_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -94,12 +95,13 @@ namespace ImportExcel
 
         private void btnImportCode_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -195,12 +197,13 @@ WHERE CLASS_ID='{0}' ", ID.Substring(0, 4));
 
         private void btnStudent1_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -442,16 +445,14 @@ WHERE U_CODE='{0}'", ID);
                             dr["STATUS"] = crow.GetCell(j).ToString();
                         if (headerRow.GetCell(j).ToString() == "年級")
                         {
-                            int GRADE;
-                            int.TryParse(crow.GetCell(j).ToString(), out GRADE);
+                            int.TryParse(crow.GetCell(j).ToString(), out int GRADE);
                             dr["GRADE"] = GRADE;
                         }
                         if (headerRow.GetCell(j).ToString() == "性別")
                             dr["GENDER"] = crow.GetCell(j).ToString();
                         if (headerRow.GetCell(j).ToString() == "男")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             dr["COUNT"] = Count;
                         }
                         dr["STATUS"] = "Normal";
@@ -557,12 +558,13 @@ VALUES
 
         private void btnStudent02_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -734,12 +736,13 @@ VALUES
 
         private void btnStudent4_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -914,12 +917,13 @@ VALUES
 
         private void btnstudent5_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -1025,26 +1029,22 @@ VALUES
                                 dr["GENDER"] = "Male";
                             else
                                 dr["GENDER"] = "Female";
-                            int NATIVE_COUNT;
-                            int.TryParse(crow.GetCell(j).ToString(), out NATIVE_COUNT);
+                            int.TryParse(crow.GetCell(j).ToString(), out int NATIVE_COUNT);
                             dr["NATIVE_COUNT"] = NATIVE_COUNT;
                         }
                         if (headerRow.GetCell(j).ToString() == "修讀學生數對方學校學生男")
                         {
-                            int OPPOSITE_COUNT;
-                            int.TryParse(crow.GetCell(j).ToString(), out OPPOSITE_COUNT);
+                            int.TryParse(crow.GetCell(j).ToString(), out int OPPOSITE_COUNT);
                             dr["OPPOSITE_COUNT"] = OPPOSITE_COUNT;
                         }
                         if (headerRow.GetCell(j).ToString() == "已取得學位之累計學生數本國學生男")
                         {
-                            int T_NATIVE_COUNT;
-                            int.TryParse(crow.GetCell(j).ToString(), out T_NATIVE_COUNT);
+                            int.TryParse(crow.GetCell(j).ToString(), out int T_NATIVE_COUNT);
                             dr["T_NATIVE_COUNT"] = T_NATIVE_COUNT;
                         }
                         if (headerRow.GetCell(j).ToString() == "已取得學位之累計學生數對方學校學生男")
                         {
-                            int T_OPPOSITE_COUNT;
-                            int.TryParse(crow.GetCell(j).ToString(), out T_OPPOSITE_COUNT);
+                            int.TryParse(crow.GetCell(j).ToString(), out int T_OPPOSITE_COUNT);
                             dr["T_OPPOSITE_COUNT"] = T_OPPOSITE_COUNT;
                         }
                     }
@@ -1132,12 +1132,13 @@ VALUES
 
         private void btnstudent6_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -1301,8 +1302,7 @@ VALUES
                         dr["GRADE"] = 0;
                         if (headerRow.GetCell(j).ToString() == "附設華語文中心就讀情形有女")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             dr["COUNT"] = Count;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
                                 dr["GENDER"] = "Male";
@@ -1404,12 +1404,13 @@ VALUES
 
         private void btnstudent7_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -1608,12 +1609,13 @@ VALUES
 
         private void btnstudent8_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -1697,22 +1699,19 @@ VALUES
                             dr["PROOF_DATA"] = crow.GetCell(j).ToString().Trim();
                         if (headerRow.GetCell(j).ToString() == "全部學分人數")
                         {
-                            int FULL_COUNT, FULL_COUNT1 = 0;
-                            int.TryParse(crow.GetCell(j).ToString(), out FULL_COUNT);
-                            int.TryParse(dr["FULL_COUNT"].ToString(), out FULL_COUNT1);
+                            int.TryParse(crow.GetCell(j).ToString(), out int FULL_COUNT);
+                            int.TryParse(dr["FULL_COUNT"].ToString(), out int FULL_COUNT1);
                             dr["FULL_COUNT"] = FULL_COUNT1 + FULL_COUNT;
                         }
                         if (headerRow.GetCell(j).ToString() == "部分學分人數")
                         {
-                            int PART_COUNT, PART_COUNT1 = 0;
-                            int.TryParse(crow.GetCell(j).ToString(), out PART_COUNT);
-                            int.TryParse(dr["PART_COUNT"].ToString(), out PART_COUNT1);
+                            int.TryParse(crow.GetCell(j).ToString(), out int PART_COUNT);
+                            int.TryParse(dr["PART_COUNT"].ToString(), out int PART_COUNT1);
                             dr["PART_COUNT"] = PART_COUNT1 + PART_COUNT;
                         }
                         if (headerRow.GetCell(j).ToString() == "實習總時數")
                         {
-                            Decimal Hours = 0;
-                            Decimal.TryParse(crow.GetCell(j).ToString(), out Hours);
+                            Decimal.TryParse(crow.GetCell(j).ToString(), out decimal Hours);
                             dr["HOURS"] = Hours.ToString();
                         }
                     }
@@ -1796,12 +1795,13 @@ VALUES
 
         private void btnStudent9_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -1904,8 +1904,7 @@ VALUES
                             dr["GENDER"] = crow.GetCell(j).ToString().Trim();
                         if (headerRow.GetCell(j).ToString() == "至學期底總休學人數其他因素")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             dr["COUNT"] = Count;
                         }
                         dr["TERM"] = "TOTAL";
@@ -1988,12 +1987,13 @@ VALUES
 
         private void btnstudent10_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -2097,23 +2097,21 @@ VALUES
                             dr["GENDER"] = crow.GetCell(j).ToString().Trim();
                         if (headerRow.GetCell(j).ToString().Trim() == "因死亡因素")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             dr["COUNT"] = Count;
                         }
                     }
                 }
                 if (!string.IsNullOrEmpty(dr["UNIVERSITY_ID"].ToString().Trim()) && int.Parse(dr["COUNT"].ToString()) > 0)
                 {
-                    int old, New;
                     DataRow[] drold = dt.Select(string.Format(@"UNIVERSITY_ID='{0}' AND DEPARTMENT_ID='{1}' AND
 DEP_DET_ID='{2}' AND STATUS='{3}' AND FACTOR='{4}' AND GENDER='{5}'"
                       , dr["UNIVERSITY_ID"].ToString(), dr["DEPARTMENT_ID"].ToString(), dr["DEP_DET_ID"].ToString()
                       , dr["STATUS"].ToString(), dr["FACTOR"].ToString(), dr["GENDER"].ToString()));
                     if (drold.Length > 0)
                     {
-                        int.TryParse(drold[0]["COUNT"].ToString(), out old);
-                        int.TryParse(dr["COUNT"].ToString(), out New);
+                        int.TryParse(drold[0]["COUNT"].ToString(), out int old);
+                        int.TryParse(dr["COUNT"].ToString(), out int New);
                         drold[0]["COUNT"] = old + New;
                     }
                     else
@@ -2184,12 +2182,13 @@ VALUES
 
         private void btnstudent11_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -2290,130 +2289,109 @@ VALUES
                             dr["GENDER"] = crow.GetCell(j).ToString().Trim();
                         if (headerRow.GetCell(j).ToString() == "15歲及以下")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "15");
                         }
                         if (headerRow.GetCell(j).ToString() == "16歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "16");
                         }
                         if (headerRow.GetCell(j).ToString() == "17歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "17");
                         }
                         if (headerRow.GetCell(j).ToString() == "18歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "18");
                         }
                         if (headerRow.GetCell(j).ToString() == "19歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "19");
                         }
                         if (headerRow.GetCell(j).ToString() == "20歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "20");
                         }
                         if (headerRow.GetCell(j).ToString() == "21歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "21");
                         }
                         if (headerRow.GetCell(j).ToString() == "22歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "22");
                         }
                         if (headerRow.GetCell(j).ToString() == "23歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "23");
                         }
                         if (headerRow.GetCell(j).ToString() == "24歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "24");
                         }
                         if (headerRow.GetCell(j).ToString() == "25歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "25");
                         }
                         if (headerRow.GetCell(j).ToString() == "26歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "26");
                         }
                         if (headerRow.GetCell(j).ToString() == "27歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "27");
                         }
                         if (headerRow.GetCell(j).ToString() == "28歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "28");
                         }
                         if (headerRow.GetCell(j).ToString() == "29歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "29");
                         }
                         if (headerRow.GetCell(j).ToString() == "30-34歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "30-34");
                         }
                         if (headerRow.GetCell(j).ToString() == "35-39歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "35-39");
                         }
                         if (headerRow.GetCell(j).ToString() == "40-44歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "40-44");
                         }
                         ///
                         if (headerRow.GetCell(j).ToString() == "45-49歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "45-49");
                         }
                         ///
                         if (headerRow.GetCell(j).ToString() == "50-59歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "50-59");
                         }
                         if (headerRow.GetCell(j).ToString() == "60歲及以上")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "60");
                         }
                     }
@@ -2496,12 +2474,13 @@ VALUES
 
         private void btnstudent12_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -2674,12 +2653,13 @@ VALUES
 
         private void btnstudent13_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -2930,12 +2910,13 @@ VALUES
 
         private void btnTeacher1_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -3056,8 +3037,7 @@ VALUES
                             dr["HIGHEST_DEGREE"] = crow.GetCell(j).ToString().Trim();
                         if (headerRow.GetCell(j).ToString().Trim() == "每周授課時數")
                         {
-                            Decimal Hours = 0;
-                            Decimal.TryParse(crow.GetCell(j).ToString(), out Hours);
+                            Decimal.TryParse(crow.GetCell(j).ToString(), out decimal Hours);
                             dr["CLASS_HOUR"] = Hours.ToString();
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "編制內/外")
@@ -3163,12 +3143,13 @@ VALUES
 
         private void btnTeacher2_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -3366,12 +3347,13 @@ VALUES
 
         private void btnTeacher06_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -3543,12 +3525,13 @@ VALUES
 
         private void btnTeacher3_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -3750,12 +3733,13 @@ VALUES
 
         private void btnstudent14_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {

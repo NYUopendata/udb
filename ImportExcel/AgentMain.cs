@@ -23,8 +23,10 @@ namespace ImportExcel
 
         private void ProcRptImportTime(string SumType)
         {
-            RptImportTime fr = new RptImportTime();
-            fr.strSumType = SumType;
+            RptImportTime fr = new RptImportTime
+            {
+                strSumType = SumType
+            };
             fr.ShowDialog();
         }
 

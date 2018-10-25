@@ -41,11 +41,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -275,8 +277,7 @@ VALUES
                         int intDetailQuery = 0;
                         foreach (ForeignLanguageTeacherAndStudent Detailobj in DetailQuery)
                         {
-                            int Count = 0;
-                            int.TryParse(Detailobj.NATIVE_MALE, out Count);
+                            int.TryParse(Detailobj.NATIVE_MALE, out int Count);
                             lstsql.Add(CreateStudentSql(Detailobj, DetailQuerykey[intDetailQuery].Replace('[', ' ').Replace(']', ' ').Trim(), "Native", "Male", Count));
                             intDetailQuery++;
                             int.TryParse(Detailobj.NATIVE_FEMALE, out Count);

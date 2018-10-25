@@ -34,18 +34,22 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            SaveFileDialog sf = new SaveFileDialog();//使用存檔的對話框
-            sf.DefaultExt = "docx";
-            sf.Filter = "Word Documents|*.docx|Excel Worksheets|*.xls|PowerPoint Presentations|*.ppt|Office Files|*.doc;*.xls;*.ppt|All Files|*.*";
-            sf.AddExtension = true;
-            sf.RestoreDirectory = true;
-            sf.SupportMultiDottedExtensions = true;
-            sf.OverwritePrompt = true;
+            SaveFileDialog sf = new SaveFileDialog
+            {
+                DefaultExt = "docx",
+                Filter = "Word Documents|*.docx|Excel Worksheets|*.xls|PowerPoint Presentations|*.ppt|Office Files|*.doc;*.xls;*.ppt|All Files|*.*",
+                AddExtension = true,
+                RestoreDirectory = true,
+                SupportMultiDottedExtensions = true,
+                OverwritePrompt = true
+            };//使用存檔的對話框
             sf.AddExtension = true;
             sf.Title = "另存新檔";
             sf.InitialDirectory = @"C:/";
-            Word._Application word_app = new Microsoft.Office.Interop.Word.Application();
-            word_app.Visible = false;
+            Word._Application word_app = new Microsoft.Office.Interop.Word.Application
+            {
+                Visible = false
+            };
             Word._Document word_document;
             Object oEndOfDoc = "\\endofdoc";
             object path;//設定一些object宣告

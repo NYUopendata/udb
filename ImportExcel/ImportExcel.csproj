@@ -217,201 +217,201 @@
     <Compile Include="HEIP\Teacher\FrmAdjuntTeacherHiringStatistics.Designer.cs">
       <DependentUpon>FrmAdjuntTeacherHiringStatistics.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenDataInputModel\AccountingBalanceOfPayment\ACCOUNTING_BALANCE_OF_PAYMENTS.cs" />
-    <Compile Include="OpenDataInputModel\ACCOUNTING_BALANCE_SHEET.cs" />
-    <Compile Include="OpenDataInputModel\ACCOUNTING_CASH_FLOWS_STATEMENT.cs" />
-    <Compile Include="OpenDataInputModel\ACCOUNTING_FINANCIAL_RATIO.cs" />
-    <Compile Include="OpenDataInputModel\ACCOUNTING_FINANCIAL_SITUATION.cs" />
-    <Compile Include="OpenDataInputModel\ACCOUNTING_PRIVATE_ALL_INCOMES.cs" />
-    <Compile Include="OpenDataInputModel\ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE.cs" />
-    <Compile Include="OpenDataInputModel\ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE.cs" />
-    <Compile Include="OpenDataInputModel\ACCOUNTING_RELATED_RATIO.cs" />
-    <Compile Include="OpenDataInputModel\ACCOUNTING_TUITIONS_FEES_INCOME.cs" />
-    <Compile Include="OpenDataInputModel\ACCOUNTING_WEB_ADDRESS.cs" />
+    <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_BALANCE_OF_PAYMENTS.cs" />
+    <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_BALANCE_SHEET.cs" />
+    <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_CASH_FLOWS_STATEMENT.cs" />
+    <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_FINANCIAL_RATIO.cs" />
+    <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_FINANCIAL_SITUATION.cs" />
+    <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_PRIVATE_ALL_INCOMES.cs" />
+    <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE.cs" />
+    <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE.cs" />
+    <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_RELATED_RATIO.cs" />
+    <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_TUITIONS_FEES_INCOME.cs" />
+    <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_WEB_ADDRESS.cs" />
     <Compile Include="OpenDataInputModel\BaseInputModel.cs" />
-    <Compile Include="OpenDataInputModel\MOE_TUITION_FEE_STANDARD.cs" />
-    <Compile Include="OpenDataInputModel\MOE_TUITION_REMISSION.cs" />
-    <Compile Include="OpenDataInputModel\SATA_ACCOMMODATION_STATUS.cs" />
-    <Compile Include="OpenDataInputModel\SIRD_COMPULSORY_COURSE_CREDITS.cs" />
-    <Compile Include="OpenDataInputModel\SIRD_DELAY_GRADUATION_STATISTICS.cs" />
-    <Compile Include="OpenDataInputModel\SIRD_GRADUATE_CREDIT_STRUCTURE.cs" />
-    <Compile Include="OpenDataInputModel\SIRD_INTELLECTUAL_PROPERTY_STATISTICS.cs" />
-    <Compile Include="OpenDataInputModel\SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION.cs" />
-    <Compile Include="OpenDataInputModel\SIRD_RESEARCH_AUTHORIZATION_STATISTICS.cs" />
-    <Compile Include="OpenDataInputModel\SIRD_TEACHER_RESEARCH_SPONSOR.cs" />
-    <Compile Include="OpenDataInputModel\STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS.cs" />
-    <Compile Include="OpenDataInputModel\STAT_DROP_OUT_STUDENT_STATISTICS.cs" />
-    <Compile Include="OpenDataInputModel\STAT_FOREIGN_STUDENT_STATISTICS.cs" />
-    <Compile Include="OpenDataInputModel\STAT_FOREIGN_TEACHER_STATISTICS.cs" />
-    <Compile Include="OpenDataInputModel\STAT_REGULAR_TEACHER_GROWTH_RATE.cs" />
-    <Compile Include="OpenDataInputModel\STAT_STUDENT_STATISTICS.cs" />
-    <Compile Include="OpenDataInputModel\STAT_SUSPEND_STUDENT_STATISTICS.cs" />
-    <Compile Include="OpenDataInputModel\STAT_SYSTEM_REGISTRATION_RATE_STATISTICS.cs" />
-    <Compile Include="OpenDataInputModel\STAT_TEACHER_STATISTICS.cs" />
-    <Compile Include="OpenDataInputModel\STAT_UNIVERSITY_AREA_OF_LAND.cs" />
-    <Compile Include="OpenDataInputModel\STAT_UNIVERSITY_LIBEARY.cs" />
-    <Compile Include="OpenDataInputModel\STAT_UNIVERSITY_LIBEARY_AVG_FEE.cs" />
-    <Compile Include="OpenDataInputModel\STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS.cs" />
-    <Compile Include="OpenData\FrmAccountingBalanceOfPayments.cs">
+    <Compile Include="OpenDataInputModel\Financial\MOE_TUITION_FEE_STANDARD.cs" />
+    <Compile Include="OpenDataInputModel\Financial\MOE_TUITION_REMISSION.cs" />
+    <Compile Include="OpenDataInputModel\School\SATA_ACCOMMODATION_STATUS.cs" />
+    <Compile Include="OpenDataInputModel\School\SIRD_COMPULSORY_COURSE_CREDITS.cs" />
+    <Compile Include="OpenDataInputModel\Student\SIRD_DELAY_GRADUATION_STATISTICS.cs" />
+    <Compile Include="OpenDataInputModel\School\SIRD_GRADUATE_CREDIT_STRUCTURE.cs" />
+    <Compile Include="OpenDataInputModel\Research\SIRD_INTELLECTUAL_PROPERTY_STATISTICS.cs" />
+    <Compile Include="OpenDataInputModel\Student\SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION.cs" />
+    <Compile Include="OpenDataInputModel\Research\SIRD_RESEARCH_AUTHORIZATION_STATISTICS.cs" />
+    <Compile Include="OpenDataInputModel\Research\SIRD_TEACHER_RESEARCH_SPONSOR.cs" />
+    <Compile Include="OpenDataInputModel\Student\STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS.cs" />
+    <Compile Include="OpenDataInputModel\Student\STAT_DROP_OUT_STUDENT_STATISTICS.cs" />
+    <Compile Include="OpenDataInputModel\Student\STAT_FOREIGN_STUDENT_STATISTICS.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\STAT_FOREIGN_TEACHER_STATISTICS.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\STAT_REGULAR_TEACHER_GROWTH_RATE.cs" />
+    <Compile Include="OpenDataInputModel\Student\STAT_STUDENT_STATISTICS.cs" />
+    <Compile Include="OpenDataInputModel\Student\STAT_SUSPEND_STUDENT_STATISTICS.cs" />
+    <Compile Include="OpenDataInputModel\Student\STAT_SYSTEM_REGISTRATION_RATE_STATISTICS.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\STAT_TEACHER_STATISTICS.cs" />
+    <Compile Include="OpenDataInputModel\School\STAT_UNIVERSITY_AREA_OF_LAND.cs" />
+    <Compile Include="OpenDataInputModel\School\STAT_UNIVERSITY_LIBEARY.cs" />
+    <Compile Include="OpenDataInputModel\School\STAT_UNIVERSITY_LIBEARY_AVG_FEE.cs" />
+    <Compile Include="OpenDataInputModel\Student\STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS.cs" />
+    <Compile Include="OpenData\Financial\FrmAccountingBalanceOfPayments.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingBalanceOfPayments.Designer.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingBalanceOfPayments.Designer.cs">
       <DependentUpon>FrmAccountingBalanceOfPayments.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingBalanceSheet.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingBalanceSheet.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingBalanceSheet.Designer.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingBalanceSheet.Designer.cs">
       <DependentUpon>FrmAccountingBalanceSheet.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingCashFlowsStatement.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingCashFlowsStatement.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingCashFlowsStatement.Designer.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingCashFlowsStatement.Designer.cs">
       <DependentUpon>FrmAccountingCashFlowsStatement.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingFinancialRatio.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingFinancialRatio.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingFinancialRatio.Designer.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingFinancialRatio.Designer.cs">
       <DependentUpon>FrmAccountingFinancialRatio.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingFinancialSituation.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingFinancialSituation.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingFinancialSituation.Designer.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingFinancialSituation.Designer.cs">
       <DependentUpon>FrmAccountingFinancialSituation.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingPrivateAllIncomes.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingPrivateAllIncomes.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingPrivateAllIncomes.Designer.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingPrivateAllIncomes.Designer.cs">
       <DependentUpon>FrmAccountingPrivateAllIncomes.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingPrivateCapitalExpenditure.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingPrivateCapitalExpenditure.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingPrivateCapitalExpenditure.Designer.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingPrivateCapitalExpenditure.Designer.cs">
       <DependentUpon>FrmAccountingPrivateCapitalExpenditure.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingPrivateCurrentExpenditure.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingPrivateCurrentExpenditure.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingPrivateCurrentExpenditure.Designer.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingPrivateCurrentExpenditure.Designer.cs">
       <DependentUpon>FrmAccountingPrivateCurrentExpenditure.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingRelatedRatio.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingRelatedRatio.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingRelatedRatio.Designer.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingRelatedRatio.Designer.cs">
       <DependentUpon>FrmAccountingRelatedRatio.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingTuitionsFeesIncome.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingTuitionsFeesIncome.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingTuitionsFeesIncome.Designer.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingTuitionsFeesIncome.Designer.cs">
       <DependentUpon>FrmAccountingTuitionsFeesIncome.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingWebAddress.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingWebAddress.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmAccountingWebAddress.Designer.cs">
+    <Compile Include="OpenData\Financial\FrmAccountingWebAddress.Designer.cs">
       <DependentUpon>FrmAccountingWebAddress.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmMoeTuitionFeeStandard.cs">
+    <Compile Include="OpenData\School\FrmMoeTuitionFeeStandard.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmMoeTuitionFeeStandard.Designer.cs">
+    <Compile Include="OpenData\School\FrmMoeTuitionFeeStandard.Designer.cs">
       <DependentUpon>FrmMoeTuitionFeeStandard.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmMoeTuitionRemission.cs">
+    <Compile Include="OpenData\School\FrmMoeTuitionRemission.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmMoeTuitionRemission.Designer.cs">
+    <Compile Include="OpenData\School\FrmMoeTuitionRemission.Designer.cs">
       <DependentUpon>FrmMoeTuitionRemission.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmSirdCompulsoryCourseCredits.cs">
+    <Compile Include="OpenData\School\FrmSirdCompulsoryCourseCredits.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmSirdCompulsoryCourseCredits.Designer.cs">
+    <Compile Include="OpenData\School\FrmSirdCompulsoryCourseCredits.Designer.cs">
       <DependentUpon>FrmSirdCompulsoryCourseCredits.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmSirdDelayGraduation.cs">
+    <Compile Include="OpenData\Student\FrmSirdDelayGraduation.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmSirdDelayGraduation.Designer.cs">
+    <Compile Include="OpenData\Student\FrmSirdDelayGraduation.Designer.cs">
       <DependentUpon>FrmSirdDelayGraduation.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmSirdGraduateCreditStructure.cs">
+    <Compile Include="OpenData\School\FrmSirdGraduateCreditStructure.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmSirdGraduateCreditStructure.Designer.cs">
+    <Compile Include="OpenData\School\FrmSirdGraduateCreditStructure.Designer.cs">
       <DependentUpon>FrmSirdGraduateCreditStructure.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmSirdIndustryCooperativeResearchProject.cs">
+    <Compile Include="OpenData\Research\FrmSirdIndustryCooperativeResearchProject.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmSirdIndustryCooperativeResearchProject.Designer.cs">
+    <Compile Include="OpenData\Research\FrmSirdIndustryCooperativeResearchProject.Designer.cs">
       <DependentUpon>FrmSirdIndustryCooperativeResearchProject.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmSirdIntellectualProperty.cs">
+    <Compile Include="OpenData\Research\FrmSirdIntellectualProperty.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmSirdIntellectualProperty.Designer.cs">
+    <Compile Include="OpenData\Research\FrmSirdIntellectualProperty.Designer.cs">
       <DependentUpon>FrmSirdIntellectualProperty.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmSirdInterNationalUniversityCooperation.cs">
+    <Compile Include="OpenData\Student\FrmSirdInterNationalUniversityCooperation.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmSirdInterNationalUniversityCooperation.Designer.cs">
+    <Compile Include="OpenData\Student\FrmSirdInterNationalUniversityCooperation.Designer.cs">
       <DependentUpon>FrmSirdInterNationalUniversityCooperation.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmSirdResearchAuthorization.cs">
+    <Compile Include="OpenData\Research\FrmSirdResearchAuthorization.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmSirdResearchAuthorization.Designer.cs">
+    <Compile Include="OpenData\Research\FrmSirdResearchAuthorization.Designer.cs">
       <DependentUpon>FrmSirdResearchAuthorization.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmSirdTeacherResearchSponsor.cs">
+    <Compile Include="OpenData\Research\FrmSirdTeacherResearchSponsor.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmSirdTeacherResearchSponsor.Designer.cs">
+    <Compile Include="OpenData\Research\FrmSirdTeacherResearchSponsor.Designer.cs">
       <DependentUpon>FrmSirdTeacherResearchSponsor.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmStatAccommodationStatus.cs">
+    <Compile Include="OpenData\School\FrmStatAccommodationStatus.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmStatAccommodationStatus.Designer.cs">
+    <Compile Include="OpenData\School\FrmStatAccommodationStatus.Designer.cs">
       <DependentUpon>FrmStatAccommodationStatus.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmSirdAccommodationStatus.cs">
+    <Compile Include="OpenData\School\FrmSirdAccommodationStatus.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmSirdAccommodationStatus.Designer.cs">
+    <Compile Include="OpenData\School\FrmSirdAccommodationStatus.Designer.cs">
       <DependentUpon>FrmSirdAccommodationStatus.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmSirdAssistancesForStudent.cs">
+    <Compile Include="OpenData\School\FrmSirdAssistancesForStudent.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmSirdAssistancesForStudent.Designer.cs">
+    <Compile Include="OpenData\School\FrmSirdAssistancesForStudent.Designer.cs">
       <DependentUpon>FrmSirdAssistancesForStudent.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmSirdContinuingEducationAndExchangeStudentStatistics.cs">
+    <Compile Include="OpenData\Student\FrmSirdContinuingEducationAndExchangeStudentStatistics.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmSirdContinuingEducationAndExchangeStudentStatistics.Designer.cs">
+    <Compile Include="OpenData\Student\FrmSirdContinuingEducationAndExchangeStudentStatistics.Designer.cs">
       <DependentUpon>FrmSirdContinuingEducationAndExchangeStudentStatistics.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmSirdEmployMentCounselor.cs">
+    <Compile Include="OpenData\Teacher\FrmSirdEmployMentCounselor.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmSirdEmployMentCounselor.Designer.cs">
+    <Compile Include="OpenData\Teacher\FrmSirdEmployMentCounselor.Designer.cs">
       <DependentUpon>FrmSirdEmployMentCounselor.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmSirdJointDualDegreeStudentsStatistics.cs">
+    <Compile Include="OpenData\Student\FrmSirdJointDualDegreeStudentsStatistics.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmSirdJointDualDegreeStudentsStatistics.Designer.cs">
+    <Compile Include="OpenData\Student\FrmSirdJointDualDegreeStudentsStatistics.Designer.cs">
       <DependentUpon>FrmSirdJointDualDegreeStudentsStatistics.cs</DependentUpon>
     </Compile>
     <Compile Include="HEIP\School\FrmAvgMonthlyExpensesOfAssistant.cs">
@@ -482,120 +482,120 @@
     </Compile>
     <Compile Include="Interface\IInputBase.cs" />
     <Compile Include="Interface\ImportDataAction.cs" />
-    <Compile Include="OpenDataInputModel\SIRD_ACCOMMODATION_STATUS.cs" />
-    <Compile Include="OpenDataInputModel\SIRD_ASSISTANCES_FOR_STUDENT.cs" />
-    <Compile Include="OpenDataInputModel\SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS.cs" />
-    <Compile Include="OpenDataInputModel\SIRD_EMPLOYMENT_COUNSELOR.cs" />
-    <Compile Include="OpenDataInputModel\SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT.cs" />
-    <Compile Include="OpenDataInputModel\SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS.cs" />
-    <Compile Include="OpenDataInputModel\SIRD_STUDY_SITUATION_STATISTICS.cs" />
-    <Compile Include="OpenDataInputModel\SIRD_TEACHER_STATISTICS.cs" />
-    <Compile Include="OpenData\FrmSirdStudySituationStatistics.cs">
+    <Compile Include="OpenDataInputModel\School\SIRD_ACCOMMODATION_STATUS.cs" />
+    <Compile Include="OpenDataInputModel\School\SIRD_ASSISTANCES_FOR_STUDENT.cs" />
+    <Compile Include="OpenDataInputModel\Student\SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SIRD_EMPLOYMENT_COUNSELOR.cs" />
+    <Compile Include="OpenDataInputModel\Research\SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT.cs" />
+    <Compile Include="OpenDataInputModel\Student\SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS.cs" />
+    <Compile Include="OpenDataInputModel\Student\SIRD_STUDY_SITUATION_STATISTICS.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SIRD_TEACHER_STATISTICS.cs" />
+    <Compile Include="OpenData\Student\FrmSirdStudySituationStatistics.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmSirdStudySituationStatistics.Designer.cs">
+    <Compile Include="OpenData\Student\FrmSirdStudySituationStatistics.Designer.cs">
       <DependentUpon>FrmSirdStudySituationStatistics.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmSirdTeacherStatistics.cs">
+    <Compile Include="OpenData\Teacher\FrmSirdTeacherStatistics.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmSirdTeacherStatistics.Designer.cs">
+    <Compile Include="OpenData\Teacher\FrmSirdTeacherStatistics.Designer.cs">
       <DependentUpon>FrmSirdTeacherStatistics.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmStatDepartmentRegistrationRateStatistics.cs">
+    <Compile Include="OpenData\Student\FrmStatDepartmentRegistrationRateStatistics.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmStatDepartmentRegistrationRateStatistics.Designer.cs">
+    <Compile Include="OpenData\Student\FrmStatDepartmentRegistrationRateStatistics.Designer.cs">
       <DependentUpon>FrmStatDepartmentRegistrationRateStatistics.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmStatDropOutStudentStatistics.cs">
+    <Compile Include="OpenData\Student\FrmStatDropOutStudentStatistics.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmStatDropOutStudentStatistics.Designer.cs">
+    <Compile Include="OpenData\Student\FrmStatDropOutStudentStatistics.Designer.cs">
       <DependentUpon>FrmStatDropOutStudentStatistics.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmStatForeignStudentStatistics.cs">
+    <Compile Include="OpenData\Student\FrmStatForeignStudentStatistics.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmStatForeignStudentStatistics.Designer.cs">
+    <Compile Include="OpenData\Student\FrmStatForeignStudentStatistics.Designer.cs">
       <DependentUpon>FrmStatForeignStudentStatistics.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmStatForeignTeacherStatistics.cs">
+    <Compile Include="OpenData\Teacher\FrmStatForeignTeacherStatistics.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmStatForeignTeacherStatistics.Designer.cs">
+    <Compile Include="OpenData\Teacher\FrmStatForeignTeacherStatistics.Designer.cs">
       <DependentUpon>FrmStatForeignTeacherStatistics.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmStatRegularTeacherGrowthRate.cs">
+    <Compile Include="OpenData\Teacher\FrmStatRegularTeacherGrowthRate.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmStatRegularTeacherGrowthRate.Designer.cs">
+    <Compile Include="OpenData\Teacher\FrmStatRegularTeacherGrowthRate.Designer.cs">
       <DependentUpon>FrmStatRegularTeacherGrowthRate.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmStatStudentStatistics.cs">
+    <Compile Include="OpenData\Student\FrmStatStudentStatistics.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmStatStudentStatistics.Designer.cs">
+    <Compile Include="OpenData\Student\FrmStatStudentStatistics.Designer.cs">
       <DependentUpon>FrmStatStudentStatistics.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmStatSuspendStudentStatistics.cs">
+    <Compile Include="OpenData\Student\FrmStatSuspendStudentStatistics.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmStatSuspendStudentStatistics.Designer.cs">
+    <Compile Include="OpenData\Student\FrmStatSuspendStudentStatistics.Designer.cs">
       <DependentUpon>FrmStatSuspendStudentStatistics.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmStatSystemRegistrationRateStatistics.cs">
+    <Compile Include="OpenData\Student\FrmStatSystemRegistrationRateStatistics.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmStatSystemRegistrationRateStatistics.Designer.cs">
+    <Compile Include="OpenData\Student\FrmStatSystemRegistrationRateStatistics.Designer.cs">
       <DependentUpon>FrmStatSystemRegistrationRateStatistics.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmStatTeacherStatistics.cs">
+    <Compile Include="OpenData\Teacher\FrmStatTeacherStatistics.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmStatTeacherStatistics.Designer.cs">
+    <Compile Include="OpenData\Teacher\FrmStatTeacherStatistics.Designer.cs">
       <DependentUpon>FrmStatTeacherStatistics.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmStatUniversityAreaOfLand.cs">
+    <Compile Include="OpenData\School\FrmStatUniversityAreaOfLand.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmStatUniversityAreaOfLand.Designer.cs">
+    <Compile Include="OpenData\School\FrmStatUniversityAreaOfLand.Designer.cs">
       <DependentUpon>FrmStatUniversityAreaOfLand.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmStatUniversityDropOutStudentStatistics.cs">
+    <Compile Include="OpenData\Student\FrmStatUniversityDropOutStudentStatistics.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmStatUniversityDropOutStudentStatistics.Designer.cs">
+    <Compile Include="OpenData\Student\FrmStatUniversityDropOutStudentStatistics.Designer.cs">
       <DependentUpon>FrmStatUniversityDropOutStudentStatistics.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmStatUniversityLibeary.cs">
+    <Compile Include="OpenData\School\FrmStatUniversityLibeary.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmStatUniversityLibeary.Designer.cs">
+    <Compile Include="OpenData\School\FrmStatUniversityLibeary.Designer.cs">
       <DependentUpon>FrmStatUniversityLibeary.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmStatUniversityLibearyAvgFee.cs">
+    <Compile Include="OpenData\School\FrmStatUniversityLibearyAvgFee.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmStatUniversityLibearyAvgFee.Designer.cs">
+    <Compile Include="OpenData\School\FrmStatUniversityLibearyAvgFee.Designer.cs">
       <DependentUpon>FrmStatUniversityLibearyAvgFee.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmStatUniversityRegistrationRateStatistics.cs">
+    <Compile Include="OpenData\Student\FrmStatUniversityRegistrationRateStatistics.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmStatUniversityRegistrationRateStatistics.Designer.cs">
+    <Compile Include="OpenData\Student\FrmStatUniversityRegistrationRateStatistics.Designer.cs">
       <DependentUpon>FrmStatUniversityRegistrationRateStatistics.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmStatUniversitySuspendStudentStatistics.cs">
+    <Compile Include="OpenData\Student\FrmStatUniversitySuspendStudentStatistics.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmStatUniversitySuspendStudentStatistics.Designer.cs">
+    <Compile Include="OpenData\Student\FrmStatUniversitySuspendStudentStatistics.Designer.cs">
       <DependentUpon>FrmStatUniversitySuspendStudentStatistics.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\FrmStatUniversityTeacherStatistics.cs">
+    <Compile Include="OpenData\Teacher\FrmStatUniversityTeacherStatistics.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\FrmStatUniversityTeacherStatistics.Designer.cs">
+    <Compile Include="OpenData\Teacher\FrmStatUniversityTeacherStatistics.Designer.cs">
       <DependentUpon>FrmStatUniversityTeacherStatistics.cs</DependentUpon>
     </Compile>
     <Compile Include="StatExternalInputModel\StatISCED_F_Detial.cs" />
@@ -1570,7 +1570,7 @@
     <EmbeddedResource Include="FrmS1_SUM_VIEW.resx">
       <DependentUpon>FrmS1_SUM_VIEW.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="OpenData\FrmAccountingBalanceOfPayments.resx">
+    <EmbeddedResource Include="OpenData\Financial\FrmAccountingBalanceOfPayments.resx">
       <DependentUpon>FrmAccountingBalanceOfPayments.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Ulist\FrmStringLevenshteinDistance.resx">

@@ -49,11 +49,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -156,8 +158,7 @@ namespace ImportExcel
                             dr["GENDER"] = crow.GetCell(j).ToString();
                         if (headerRow.GetCell(j).ToString() == "延俢生(男)")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GENDER"] = "Male";
                             DataRow newdr = dt.NewRow();
@@ -179,8 +180,7 @@ DEP_DET_ID='{2}'  AND GENDER='{3}'  AND DEPARTMENT_NAME='{4}'"
 
                         if (headerRow.GetCell(j).ToString() == "延俢生(女)")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GENDER"] = "Female";
                             DataRow newdr = dt.NewRow();

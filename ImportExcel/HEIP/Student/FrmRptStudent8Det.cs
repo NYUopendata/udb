@@ -47,11 +47,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -132,8 +134,7 @@ namespace ImportExcel
                             dr["PROOF_DATA"] = crow.GetCell(j).ToString().Trim();
                         if (headerRow.GetCell(j).ToString() == "實習時數")
                         {
-                            Decimal Hours = 0;
-                            Decimal.TryParse(crow.GetCell(j).ToString(), out Hours);
+                            Decimal.TryParse(crow.GetCell(j).ToString(), out decimal Hours);
                             dr["HOURS"] = Hours.ToString();
                         }
 

@@ -50,11 +50,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -323,8 +325,7 @@ namespace ImportExcel
 
                         if (headerRow.GetCell(j).ToString() == "應屆政府機關全職")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GET_JOB"] = "Y";
                             dr["KIND"] = "B";
@@ -335,8 +336,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString() == "應屆政府機關兼職")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GET_JOB"] = "Y";
                             dr["KIND"] = "B";
@@ -347,8 +347,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString() == "應屆公(國)營、民營或企業單位全職")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GET_JOB"] = "Y";
                             dr["KIND"] = "C";
@@ -359,8 +358,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString() == "應屆公(國)營、民營或企業單位兼職")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GET_JOB"] = "Y";
                             dr["KIND"] = "C";
@@ -371,8 +369,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Contains("應屆非營利法人團體全職"))
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GET_JOB"] = "Y";
                             dr["KIND"] = "D";
@@ -383,8 +380,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Contains("應屆非營利法人團體兼職"))
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GET_JOB"] = "Y";
                             dr["KIND"] = "D";
@@ -395,8 +391,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Contains("應屆學術研究機構全職"))
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GET_JOB"] = "Y";
                             dr["KIND"] = "E";
@@ -407,8 +402,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Contains("應屆學術研究機構兼職"))
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GET_JOB"] = "Y";
                             dr["KIND"] = "E";
@@ -419,8 +413,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString() == "應屆學校全職")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GET_JOB"] = "Y";
                             dr["KIND"] = "F";
@@ -431,8 +424,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString() == "應屆學校兼職")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GET_JOB"] = "Y";
                             dr["KIND"] = "F";
@@ -443,8 +435,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString() == "應屆其它全職")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GET_JOB"] = "Y";
                             dr["KIND"] = "G";
@@ -455,8 +446,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString() == "應屆其它兼職")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GET_JOB"] = "Y";
                             dr["KIND"] = "G";
@@ -468,8 +458,7 @@ namespace ImportExcel
 
                         if (headerRow.GetCell(j).ToString() == "應屆自行創業")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GET_JOB"] = "Y";
                             dr["KIND"] = "A";
@@ -480,8 +469,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString() == "應屆軍職義務役")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GET_JOB"] = "N";
                             dr["KIND"] = "H";
@@ -492,8 +480,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString() == "應屆待業者或未曾就業者")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GET_JOB"] = "N";
                             dr["KIND"] = "I";
@@ -504,8 +491,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString() == "應屆其它")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GET_JOB"] = "N";
                             dr["KIND"] = "J";

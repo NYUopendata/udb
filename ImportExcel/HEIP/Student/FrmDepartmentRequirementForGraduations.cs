@@ -43,11 +43,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -240,12 +242,10 @@ namespace ImportExcel
                 {
                     if (!string.IsNullOrEmpty(objRequirement.N_FEMALE) && !string.IsNullOrEmpty(objRequirement.N_MALE))
                     {
-                        int NfemaleValue, NmaleValue;
-                        if (int.TryParse(objRequirement.N_FEMALE, out NfemaleValue) && int.TryParse(objRequirement.N_MALE, out NmaleValue))
+                        if (int.TryParse(objRequirement.N_FEMALE, out int NfemaleValue) && int.TryParse(objRequirement.N_MALE, out int NmaleValue))
                             if (NfemaleValue > 0 || NmaleValue > 0)
                             {
-                                int YfemaleValue, YmaleValue;
-                                if (int.TryParse(objRequirement.Y_FEMALE, out YfemaleValue) && int.TryParse(objRequirement.Y_MALE, out YmaleValue))
+                                if (int.TryParse(objRequirement.Y_FEMALE, out int YfemaleValue) && int.TryParse(objRequirement.Y_MALE, out int YmaleValue))
                                     if (YfemaleValue > 0 || YmaleValue > 0)
                                         objRequirement.GRADUATION = "Y";
                                     else
@@ -389,8 +389,7 @@ VALUES
                         int intDetailQuery = 0;
                         foreach (DepRequirementForGraduation Detailobj in NDetailQuery)
                         {
-                            int Count = 0;
-                            int.TryParse(Detailobj.N_MALE, out Count);
+                            int.TryParse(Detailobj.N_MALE, out int Count);
                             if (Count > 0)
                             {
                                 lstsql.Add(CreateSql(Detailobj, DetailQuerykey[intDetailQuery].Replace('[', ' ').Replace(']', ' ').Trim(), "Male", Count));
@@ -412,8 +411,7 @@ VALUES
                         {
                             if (Detailobj.GRADUATION.Equals("Y"))
                             {
-                                int Count = 0;
-                                int.TryParse(Detailobj.Y_MALE, out Count);
+                                int.TryParse(Detailobj.Y_MALE, out int Count);
                                 lstsql.Add(CreateSql(Detailobj, DetailQuerykey[intDetailQuery].Replace('[', ' ').Replace(']', ' ').Trim(), "Male", Count));
                                 intDetailQuery++;
                                 int.TryParse(Detailobj.Y_FEMALE, out Count);

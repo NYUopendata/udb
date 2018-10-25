@@ -435,20 +435,23 @@ namespace ImportExcel
 
             public static string GenerateCorrect(string param)
             {
-                HtmlDecodeString decode = new HtmlDecodeString();
-                decode._EncodeErrorStringSuccess = false;
+                HtmlDecodeString decode = new HtmlDecodeString
+                {
+                    _EncodeErrorStringSuccess = false
+                };
                 return decode.HtmlDecodeError(param);
             }
         }
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             //InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -2066,8 +2069,7 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
 
         private bool WebSiteIsValid(string website)
         {
-            Uri result;
-            return Uri.TryCreate(website, UriKind.Absolute, out result);
+            return Uri.TryCreate(website, UriKind.Absolute, out Uri result);
             //bool IsValid = true;
             //string pattern = @"^(http|https|ftp|)\://|[a-zA-Z0-9\-\.]+\.[a-zA-Z](:[a-zA-Z0-9]*)?/?([a-zA-Z0-9\-\._\?\,\'/\\\+&amp;%\$#\=~])*[^\.\,\)\(\s]$";
             //Regex reg = new Regex(pattern, RegexOptions.Compiled | RegexOptions.IgnoreCase);
@@ -2888,22 +2890,24 @@ VALUES
         private string InsertImportError(string unikey, string datakey, string tablename, string ERROR_DATA_FORM, string ERROR_DATA_KIND, string comment)
         {
             ReportImportErrorService ErrorService = new ReportImportErrorService();
-            ReportImportErrorViewModel ImportError = new ReportImportErrorViewModel();
-            ImportError.IMPORT_ERROR_KEY = Seq.GetsysKey("SEQ_RPT");
-            ImportError.IMPORT_ERROR_SERIAL_KEY = 1;
-            ImportError.UNIVERSITY_KEY = unikey;
-            ImportError.TABLE_NAME = tablename;
-            ImportError.DATA_KEY = datakey;
-            ImportError.ERROR_DATA_FORM = ERROR_DATA_FORM;
-            ImportError.ERROR_DATA_KIND = ERROR_DATA_KIND;
-            ImportError.COMMENT = comment;
-            ImportError.ACTIVE = "N";
-            ImportError.TRX_MODE = "AddNew";
-            ImportError.TRX_DATE = Seq.GetSysDateTime();
-            ImportError.TRX_USER_KEY = "Robot";
-            ImportError.TRX_USER_SERIAL_KEY = 1;
-            ImportError.LOCAL_HOST_IP = GetLocalIPAddress();
-            ImportError.LOCAL_HOST_NAME = Dns.GetHostName();
+            ReportImportErrorViewModel ImportError = new ReportImportErrorViewModel
+            {
+                IMPORT_ERROR_KEY = Seq.GetsysKey("SEQ_RPT"),
+                IMPORT_ERROR_SERIAL_KEY = 1,
+                UNIVERSITY_KEY = unikey,
+                TABLE_NAME = tablename,
+                DATA_KEY = datakey,
+                ERROR_DATA_FORM = ERROR_DATA_FORM,
+                ERROR_DATA_KIND = ERROR_DATA_KIND,
+                COMMENT = comment,
+                ACTIVE = "N",
+                TRX_MODE = "AddNew",
+                TRX_DATE = Seq.GetSysDateTime(),
+                TRX_USER_KEY = "Robot",
+                TRX_USER_SERIAL_KEY = 1,
+                LOCAL_HOST_IP = GetLocalIPAddress(),
+                LOCAL_HOST_NAME = Dns.GetHostName()
+            };
             ErrorService.Add(ImportError);
 
             string key = Seq.GetsysKey("SEQ_RPT");
