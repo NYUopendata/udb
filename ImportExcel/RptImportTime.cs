@@ -120,6 +120,7 @@ namespace ImportExcel
                     };
                     S4SumView.ProcessSummary();
                     break;
+
                 case "MOE_TUITION_FEE_STANDARD":
                     FrmMoeTuitionFeeStandard MoeTuitionFeeStandard = new FrmMoeTuitionFeeStandard
                     {
@@ -129,6 +130,7 @@ namespace ImportExcel
                     };
                     MoeTuitionFeeStandard.ProcessSummary();
                     break;
+
                 case "SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS":
                     FrmSirdJointDualDegreeStudentsStatistics SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS = new FrmSirdJointDualDegreeStudentsStatistics
                     {
@@ -138,6 +140,7 @@ namespace ImportExcel
                     };
                     SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS.ProcessSummary();
                     break;
+
                 case "SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION":
                     FrmSirdInterNationalUniversityCooperation SirdInterNationalUniversityCooperation = new FrmSirdInterNationalUniversityCooperation
                     {
@@ -157,6 +160,7 @@ namespace ImportExcel
                     };
                     SIRD_STUDY_SITUATION_STATISTICS.ProcessSummary();
                     break;
+
                 case "SIRD_DELAY_GRADUATION_STATISTICS":
                     FrmSirdDelayGraduation SirdDelayGraduation = new FrmSirdDelayGraduation
                     {
@@ -166,6 +170,7 @@ namespace ImportExcel
                     };
                     SirdDelayGraduation.ProcessSummary();
                     break;
+
                 case "SIRD_ACCOMMODATION_STATUS":
                     FrmSirdAccommodationStatus SIRD_ACCOMMODATION_STATUS = new FrmSirdAccommodationStatus
                     {
@@ -175,6 +180,7 @@ namespace ImportExcel
                     };
                     SIRD_ACCOMMODATION_STATUS.ProcessSummary();
                     break;
+
                 case "SIRD_ASSISTANCES_FOR_STUDENT":
                     FrmSirdAssistancesForStudent SIRD_ASSISTANCES_FOR_STUDENT = new FrmSirdAssistancesForStudent
                     {
@@ -184,6 +190,7 @@ namespace ImportExcel
                     };
                     SIRD_ASSISTANCES_FOR_STUDENT.ProcessSummary();
                     break;
+
                 case "SIRD_EMPLOYMENT_COUNSELOR":
                     FrmSirdEmployMentCounselor SIRD_EMPLOYMENT_COUNSELOR = new FrmSirdEmployMentCounselor
                     {
@@ -193,6 +200,7 @@ namespace ImportExcel
                     };
                     SIRD_EMPLOYMENT_COUNSELOR.ProcessSummary();
                     break;
+
                 case "SIRD_TEACHER_STATISTICS":
                     FrmSirdTeacherStatistics SIRD_TEACHER_STATISTICS = new FrmSirdTeacherStatistics
                     {
@@ -202,6 +210,7 @@ namespace ImportExcel
                     };
                     SIRD_TEACHER_STATISTICS.ProcessSummary();
                     break;
+
                 case "SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS":
                     FrmSirdContinuingEducationAndExchangeStudentStatistics SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS = new FrmSirdContinuingEducationAndExchangeStudentStatistics
                     {
@@ -211,6 +220,7 @@ namespace ImportExcel
                     };
                     SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS.ProcessSummary();
                     break;
+
                 case "SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT":
                     FrmSirdIndustryCooperativeResearchProject SirdIndustryCooperativeResearchProject = new FrmSirdIndustryCooperativeResearchProject
                     {
@@ -220,6 +230,7 @@ namespace ImportExcel
                     };
                     SirdIndustryCooperativeResearchProject.ProcessSummary();
                     break;
+
                 case "SIRD_RESEARCH_AUTHORIZATION_STATISTICS":
                     FrmSirdResearchAuthorization SirdResearchAuthorization = new FrmSirdResearchAuthorization
                     {
@@ -249,6 +260,7 @@ namespace ImportExcel
                     };
                     SirdTeacherResearchSponsor.ProcessSummary();
                     break;
+
                 case "SIRD_COMPULSORY_COURSE_CREDITS":
                     FrmSirdCompulsoryCourseCredits SirdCompulsoryCourseCredits = new FrmSirdCompulsoryCourseCredits
                     {
@@ -258,6 +270,7 @@ namespace ImportExcel
                     };
                     SirdCompulsoryCourseCredits.ProcessSummary();
                     break;
+
                 case "SIRD_GRADUATE_CREDIT_STRUCTURE":
                     FrmSirdGraduateCreditStructure SirdGraduateCreditStructure = new FrmSirdGraduateCreditStructure
                     {
@@ -267,6 +280,7 @@ namespace ImportExcel
                     };
                     SirdGraduateCreditStructure.ProcessSummary();
                     break;
+
                 case "STAT_STUDENT_STATISTICS":
                     FrmStatStudentStatistics STAT_STUDENT_STATISTICS = new FrmStatStudentStatistics
                     {
@@ -276,6 +290,7 @@ namespace ImportExcel
                     };
                     STAT_STUDENT_STATISTICS.ProcessSummary();
                     break;
+
                 case "STAT_FOREIGN_STUDENT_STATISTICS":
                     FrmStatForeignStudentStatistics STAT_FOREIGN_STUDENT_STATISTICS = new FrmStatForeignStudentStatistics
                     {
@@ -285,6 +300,7 @@ namespace ImportExcel
                     };
                     STAT_FOREIGN_STUDENT_STATISTICS.ProcessSummary();
                     break;
+
                 case "STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS":
                     FrmStatDepartmentRegistrationRateStatistics StatDepartmentRegistrationRateStatistics = new FrmStatDepartmentRegistrationRateStatistics
                     {
@@ -294,6 +310,7 @@ namespace ImportExcel
                     };
                     StatDepartmentRegistrationRateStatistics.ProcessSummary();
                     break;
+
                 case "STAT_SYSTEM_REGISTRATION_RATE_STATISTICS":
                     FrmStatSystemRegistrationRateStatistics StatSystemRegistrationRateStatistics = new FrmStatSystemRegistrationRateStatistics
                     {
@@ -303,6 +320,7 @@ namespace ImportExcel
                     };
                     StatSystemRegistrationRateStatistics.ProcessSummary();
                     break;
+
                 case "STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS":
                     FrmStatUniversityRegistrationRateStatistics StatUniversityRegistrationRateStatistics = new FrmStatUniversityRegistrationRateStatistics
                     {
@@ -312,6 +330,7 @@ namespace ImportExcel
                     };
                     StatUniversityRegistrationRateStatistics.ProcessSummary();
                     break;
+
                 case "STAT_SUSPEND_STUDENT_STATISTICS":
                     FrmStatSuspendStudentStatistics StatSuspendStudentStatistics = new FrmStatSuspendStudentStatistics
                     {
@@ -321,6 +340,7 @@ namespace ImportExcel
                     };
                     StatSuspendStudentStatistics.ProcessSummary();
                     break;
+
                 case "STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS":
                     FrmStatUniversitySuspendStudentStatistics StatUniversitySuspendStudentStatistics = new FrmStatUniversitySuspendStudentStatistics
                     {
@@ -330,6 +350,7 @@ namespace ImportExcel
                     };
                     StatUniversitySuspendStudentStatistics.ProcessSummary();
                     break;
+
                 case "STAT_DROP_OUT_STUDENT_STATISTICS":
                     FrmStatDropOutStudentStatistics StatDropOutStudentStatistics = new FrmStatDropOutStudentStatistics
                     {
@@ -339,6 +360,7 @@ namespace ImportExcel
                     };
                     StatDropOutStudentStatistics.ProcessSummary();
                     break;
+
                 case "STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS":
                     FrmStatUniversityDropOutStudentStatistics StatUniversityDropOutStudentStatistics = new FrmStatUniversityDropOutStudentStatistics
                     {
@@ -348,6 +370,7 @@ namespace ImportExcel
                     };
                     StatUniversityDropOutStudentStatistics.ProcessSummary();
                     break;
+
                 case "STAT_UNIVERSITY_TEACHER_STATISTICS":
                     FrmStatUniversityTeacherStatistics StatUniversityTeacherStatistics = new FrmStatUniversityTeacherStatistics
                     {
@@ -367,6 +390,7 @@ namespace ImportExcel
                     };
                     StatTeacherStatistics.ProcessSummary();
                     break;
+
                 case "STAT_FOREIGN_TEACHER_STATISTICS":
                     FrmStatForeignTeacherStatistics StatForeignTeacherStatistics = new FrmStatForeignTeacherStatistics
                     {
@@ -376,6 +400,7 @@ namespace ImportExcel
                     };
                     StatForeignTeacherStatistics.ProcessSummary();
                     break;
+
                 case "STAT_REGULAR_TEACHER_GROWTH_RATE":
                     FrmStatRegularTeacherGrowthRate RegularTeacherGrowthRate = new FrmStatRegularTeacherGrowthRate
                     {
@@ -385,6 +410,7 @@ namespace ImportExcel
                     };
                     RegularTeacherGrowthRate.ProcessSummary();
                     break;
+
                 case "STAT_ACCOMMODATION_STATUS":
                     FrmStatAccommodationStatus SataAccommodationStatus = new FrmStatAccommodationStatus
                     {
@@ -394,6 +420,7 @@ namespace ImportExcel
                     };
                     SataAccommodationStatus.ProcessSummary();
                     break;
+
                 case "STAT_UNIVERSITY_LIBEARY":
                     FrmStatUniversityLibeary StatUniversityLibeary = new FrmStatUniversityLibeary
                     {
@@ -403,6 +430,7 @@ namespace ImportExcel
                     };
                     StatUniversityLibeary.ProcessSummary();
                     break;
+
                 case "STAT_UNIVERSITY_LIBEARY_AVG_FEE":
                     FrmStatUniversityLibearyAvgFee StatUniversityLibearyAvgFee = new FrmStatUniversityLibearyAvgFee
                     {
@@ -412,6 +440,7 @@ namespace ImportExcel
                     };
                     StatUniversityLibearyAvgFee.ProcessSummary();
                     break;
+
                 case "STAT_UNIVERSITY_AREA_OF_LAND":
                     FrmStatUniversityAreaOfLand StatUniversityAreaOfLand = new FrmStatUniversityAreaOfLand
                     {
@@ -421,6 +450,7 @@ namespace ImportExcel
                     };
                     StatUniversityAreaOfLand.ProcessSummary();
                     break;
+
                 case "ACCOUNTING_CASH_FLOWS_STATEMENT":
                     FrmAccountingCashFlowsStatement AccountingCashFlowsStatement = new FrmAccountingCashFlowsStatement
                     {
@@ -430,6 +460,7 @@ namespace ImportExcel
                     };
                     AccountingCashFlowsStatement.ProcessSummary();
                     break;
+
                 case "ACCOUNTING_TUITIONS_FEES_INCOME":
                     FrmAccountingTuitionsFeesIncome AccountingTuitionsFeesIncome = new FrmAccountingTuitionsFeesIncome
                     {
@@ -439,6 +470,7 @@ namespace ImportExcel
                     };
                     AccountingTuitionsFeesIncome.ProcessSummary();
                     break;
+
                 case "ACCOUNTING_BALANCE_SHEET":
                     FrmAccountingBalanceSheet AccountingBalanceSheet = new FrmAccountingBalanceSheet
                     {
@@ -448,6 +480,7 @@ namespace ImportExcel
                     };
                     AccountingBalanceSheet.ProcessSummary();
                     break;
+
                 case "ACCOUNTING_PRIVATE_ALL_INCOMES":
                     FrmAccountingPrivateAllIncomes AccountingPrivateAllIncomes = new FrmAccountingPrivateAllIncomes
                     {
@@ -457,6 +490,7 @@ namespace ImportExcel
                     };
                     AccountingPrivateAllIncomes.ProcessSummary();
                     break;
+
                 case "ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE":
                     FrmAccountingPrivateCurrentExpenditure PrivateCurrentExpenditure = new FrmAccountingPrivateCurrentExpenditure
                     {
@@ -466,6 +500,7 @@ namespace ImportExcel
                     };
                     PrivateCurrentExpenditure.ProcessSummary();
                     break;
+
                 case "ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE":
                     FrmAccountingPrivateCapitalExpenditure AccountingPrivateCapitalExpenditure = new FrmAccountingPrivateCapitalExpenditure
                     {
@@ -475,6 +510,7 @@ namespace ImportExcel
                     };
                     AccountingPrivateCapitalExpenditure.ProcessSummary();
                     break;
+
                 case "ACCOUNTING_WEB_ADDRESS":
                     FrmAccountingWebAddress AccountingWebAddress = new FrmAccountingWebAddress
                     {
@@ -484,6 +520,7 @@ namespace ImportExcel
                     };
                     AccountingWebAddress.ProcessSummary();
                     break;
+
                 case "ACCOUNTING_RELATED_RATIO":
                     FrmAccountingRelatedRatio AccountingRelatedRatio = new FrmAccountingRelatedRatio
                     {
@@ -493,6 +530,7 @@ namespace ImportExcel
                     };
                     AccountingRelatedRatio.ProcessSummary();
                     break;
+
                 case "ACCOUNTING_FINANCIAL_SITUATION":
                     FrmAccountingFinancialSituation AccountingFinancialSituation = new FrmAccountingFinancialSituation
                     {
@@ -502,6 +540,7 @@ namespace ImportExcel
                     };
                     AccountingFinancialSituation.ProcessSummary();
                     break;
+
                 case "ACCOUNTING_FINANCIAL_RATIO":
                     FrmAccountingFinancialRatio AccountingFinancialRatio = new FrmAccountingFinancialRatio
                     {
@@ -511,6 +550,7 @@ namespace ImportExcel
                     };
                     AccountingFinancialRatio.ProcessSummary();
                     break;
+
                 case "ACCOUNTING_BALANCE_OF_PAYMENTS":
                     FrmAccountingBalanceOfPayments AccountingBalanceOfPayments = new FrmAccountingBalanceOfPayments
                     {
@@ -520,6 +560,7 @@ namespace ImportExcel
                     };
                     AccountingBalanceOfPayments.ProcessSummary();
                     break;
+
                 case "HRSSV7":
                     FrmRptForeignStudentStatView S7SumView = new FrmRptForeignStudentStatView
                     {
@@ -569,6 +610,7 @@ namespace ImportExcel
                     };
                     S11SumView.ProcessSummary();
                     break;
+
                 case "StatISCED_F":
                     FrmStatISCED_FService StatISCED_F = new FrmStatISCED_FService
                     {
@@ -578,6 +620,7 @@ namespace ImportExcel
                     };
                     StatISCED_F.ProcessSummary();
                     break;
+
                 case "STAT_ISCED_MTL":
                     FrmStatISCED_F_DetialService STAT_ISCED_MTL = new FrmStatISCED_F_DetialService
                     {
@@ -717,6 +760,7 @@ namespace ImportExcel
                     };
                     T2SumView.ProcessSummary();
                     break;
+
                 case "HRUDS":
                     FrmRptUniversityDepartmentStat HRUDS = new FrmRptUniversityDepartmentStat
                     {
@@ -1036,6 +1080,7 @@ namespace ImportExcel
                     };
                     Student21D.ProcessSummary();
                     break;
+
                 case "HRSISI":
                     FrmRptStudentIdentityStatImport HRSISI = new FrmRptStudentIdentityStatImport
                     {
@@ -1045,6 +1090,7 @@ namespace ImportExcel
                     };
                     HRSISI.ProcessSummary();
                     break;
+
                 case "HRS_SRFG":
                     FrmRequirementForGraduations HRS_SRFG = new FrmRequirementForGraduations
                     {
@@ -1054,6 +1100,7 @@ namespace ImportExcel
                     };
                     HRS_SRFG.ProcessSummary();
                     break;
+
                 case "HRS_SDRFG":
                     FrmDepartmentRequirementForGraduations HRS_SDRFG = new FrmDepartmentRequirementForGraduations
                     {
@@ -1063,6 +1110,7 @@ namespace ImportExcel
                     };
                     HRS_SDRFG.ProcessSummary();
                     break;
+
                 case "HRS_SSP":
                     FrmStudentParticipateResult HRS_SSP = new FrmStudentParticipateResult
                     {
@@ -1072,6 +1120,7 @@ namespace ImportExcel
                     };
                     HRS_SSP.ProcessSummary();
                     break;
+
                 case "HRSC1":
                     FrmRptSchool1 School1 = new FrmRptSchool1
                     {
@@ -1131,6 +1180,7 @@ namespace ImportExcel
                     };
                     tea4.ProcessSummary();
                     break;
+
                 case "HREC":
                     FrmRptEmploymentCounselor EmploymentCounselor = new FrmRptEmploymentCounselor
                     {
@@ -1140,6 +1190,7 @@ namespace ImportExcel
                     };
                     EmploymentCounselor.ProcessSummary();
                     break;
+
                 case "HRECT":
                     FrmRptJob4Transfer Job4Transfer = new FrmRptJob4Transfer
                     {
@@ -1149,6 +1200,7 @@ namespace ImportExcel
                     };
                     Job4Transfer.ProcessSummary();
                     break;
+
                 case "SBR_COURSES_TAUGHT_IN_ENGLISH":
                     FrmCoursesTaughtInEnglish SBR_COURSES_TAUGHT_IN_ENGLISH = new FrmCoursesTaughtInEnglish
                     {
@@ -1158,6 +1210,7 @@ namespace ImportExcel
                     };
                     SBR_COURSES_TAUGHT_IN_ENGLISH.ProcessSummary();
                     break;
+
                 case "SBR_ADJUNT_TEACHER_HIRING_STATISTICS":
                     FrmAdjuntTeacherHiringStatistics SBR_ADJUNT_TEACHER_HIRING_STATISTICS = new FrmAdjuntTeacherHiringStatistics
                     {
@@ -1167,6 +1220,7 @@ namespace ImportExcel
                     };
                     SBR_ADJUNT_TEACHER_HIRING_STATISTICS.ProcessSummary();
                     break;
+
                 case "SBR_REASONS_TO_NOT_REHIRE_ADJUNCT_TEACHER":
                     FrmReasonsToNotRehireAdjunctTeacher SBR_REASONS_TO_NOT_REHIRE_ADJUNCT_TEACHER = new FrmReasonsToNotRehireAdjunctTeacher
                     {
@@ -1176,6 +1230,7 @@ namespace ImportExcel
                     };
                     SBR_REASONS_TO_NOT_REHIRE_ADJUNCT_TEACHER.ProcessSummary();
                     break;
+
                 case "HRR2":
                     FrmRptResearch2 Reseach2 = new FrmRptResearch2
                     {
@@ -1205,6 +1260,7 @@ namespace ImportExcel
                     };
                     Reseach4.ProcessSummary();
                     break;
+
                 case "HRRTRS":
                     FrmRptTeacherResearchSponsor TeacherResearchSponsor = new FrmRptTeacherResearchSponsor
                     {
@@ -1214,6 +1270,7 @@ namespace ImportExcel
                     };
                     TeacherResearchSponsor.ProcessSummary();
                     break;
+
                 case "HRR5":
                     FrmRptResearch5 Reseach5 = new FrmRptResearch5
                     {
@@ -1263,6 +1320,7 @@ namespace ImportExcel
                     };
                     Reseach9.ProcessSummary();
                     break;
+
                 case "HRRA":
                     FrmRptResearchAuthorization ResearchImport = new FrmRptResearchAuthorization
                     {
@@ -1272,6 +1330,7 @@ namespace ImportExcel
                     };
                     ResearchImport.ProcessSummary();
                     break;
+
                 case "HRR10":
                     FrmRptResearch10 Reseach10 = new FrmRptResearch10
                     {
@@ -1371,6 +1430,7 @@ namespace ImportExcel
                     };
                     Reseach19.ProcessSummary();
                     break;
+
                 case "HRR19Det":
                     FrmRptResearch19Det Reseach19Det = new FrmRptResearch19Det
                     {
@@ -1380,6 +1440,7 @@ namespace ImportExcel
                     };
                     Reseach19Det.ProcessSummary();
                     break;
+
                 case "HRR19T":
                     FrmRptResearch19Transfer Reseach19Transfer = new FrmRptResearch19Transfer
                     {
@@ -1399,6 +1460,7 @@ namespace ImportExcel
                     };
                     Reseach20.ProcessSummary();
                     break;
+
                 case "HRRSS":
                     FrmResearchSeminarStat HRRSS = new FrmResearchSeminarStat
                     {
@@ -1408,6 +1470,7 @@ namespace ImportExcel
                     };
                     HRRSS.ProcessSummary();
                     break;
+
                 case "HRF1":
                     FrmRptFinancial1 Financial1 = new FrmRptFinancial1
                     {
@@ -1517,6 +1580,7 @@ namespace ImportExcel
                     };
                     School10.ProcessSummary();
                     break;
+
                 case "SBR_FTS":
                     FrmForeignLanguageTeacherAndStudent SBR_FTS = new FrmForeignLanguageTeacherAndStudent
                     {
@@ -1526,6 +1590,7 @@ namespace ImportExcel
                     };
                     SBR_FTS.ProcessSummary();
                     break;
+
                 case "SBR_CCCS":
                     FrmCompulsoryCourseCredits SBR_CCCS = new FrmCompulsoryCourseCredits
                     {
@@ -1535,6 +1600,7 @@ namespace ImportExcel
                     };
                     SBR_CCCS.ProcessSummary();
                     break;
+
                 case "SBR_GCS":
                     FrmGraduateCreditStructure SBR_GCS = new FrmGraduateCreditStructure
                     {
@@ -1544,6 +1610,7 @@ namespace ImportExcel
                     };
                     SBR_GCS.ProcessSummary();
                     break;
+
                 case "SBR_GEEC":
                     FrmSirdGenderEquityEducationCommittee SBR_GEEC = new FrmSirdGenderEquityEducationCommittee
                     {
@@ -1553,6 +1620,7 @@ namespace ImportExcel
                     };
                     SBR_GEEC.ProcessSummary();
                     break;
+
                 case "SBR_UFMC":
                     FrmUniversityFundsManagmentCommittee SBR_UFMC = new FrmUniversityFundsManagmentCommittee
                     {
@@ -1562,6 +1630,7 @@ namespace ImportExcel
                     };
                     SBR_UFMC.ProcessSummary();
                     break;
+
                 case "SBR_PTAES":
                     FrmPartTimeAssistantExpenditureSourece SBR_PTAES = new FrmPartTimeAssistantExpenditureSourece
                     {
@@ -1571,6 +1640,7 @@ namespace ImportExcel
                     };
                     SBR_PTAES.ProcessSummary();
                     break;
+
                 case "SBR_SIE":
                     FrmStipendImpleMentationEffect SBR_SIE = new FrmStipendImpleMentationEffect
                     {
@@ -1580,6 +1650,7 @@ namespace ImportExcel
                     };
                     SBR_SIE.ProcessSummary();
                     break;
+
                 case "SBR_AVMEOA":
                     FrmAvgMonthlyExpensesOfAssistant SBR_AVMEOA = new FrmAvgMonthlyExpensesOfAssistant
                     {
@@ -1589,6 +1660,7 @@ namespace ImportExcel
                     };
                     SBR_AVMEOA.ProcessSummary();
                     break;
+
                 case "SBR_MOQFSP":
                     FrmMonthlyOfQuotasForSpecialPersonnel SBR_MOQFSP = new FrmMonthlyOfQuotasForSpecialPersonnel
                     {
@@ -1598,6 +1670,7 @@ namespace ImportExcel
                     };
                     SBR_MOQFSP.ProcessSummary();
                     break;
+
                 case "SBR_PTAAE":
                     FrmPartTimeAssistantAndExpenditure SBR_PTAAE = new FrmPartTimeAssistantAndExpenditure
                     {
@@ -1607,6 +1680,7 @@ namespace ImportExcel
                     };
                     SBR_PTAAE.ProcessSummary();
                     break;
+
                 case "QS1":
                     FrmQuery1 Query1 = new FrmQuery1
                     {
@@ -1625,6 +1699,17 @@ namespace ImportExcel
                         DynamicArgList = this.DynamicArgList
                     };
                     QueryBook.ProcessSummary();
+                    //QueryBook.CreateSampleDocument();
+                    break;
+
+                case "GemBoxBook":
+                    FrmQueryBookByGemBox GemBoxBook = new FrmQueryBookByGemBox
+                    {
+                        strYear = cmbYear.Text.ToString(),
+                        strSemester = cmbSemester.SelectedValue.ToString(),
+                        DynamicArgList = this.DynamicArgList
+                    };
+                    GemBoxBook.ProcessSummary();
                     //QueryBook.CreateSampleDocument();
                     break;
 
@@ -1657,6 +1742,7 @@ namespace ImportExcel
                     };
                     TeacherQuery.ProcessSummary();
                     break;
+
                 case "QTIED":
                     FrmRptUlistTeacherExpertiseDifferent teacherExpertiseDifferent = new FrmRptUlistTeacherExpertiseDifferent
                     {
@@ -1666,6 +1752,7 @@ namespace ImportExcel
                     };
                     teacherExpertiseDifferent.ProcessSummary();
                     break;
+
                 case "SYS_B_POSTAL_CODE":
                     FrmPostalCode PostalCode = new FrmPostalCode
                     {

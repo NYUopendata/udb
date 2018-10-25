@@ -900,5 +900,10 @@ namespace ImportExcel
         {
             ProcRptImportTime(Procedure.Heip_Rpt_Research19AgentDet);
         }
+
+        private void button113_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.QueryBookbyGemBox);
+        }
     }
 }

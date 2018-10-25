@@ -60,8 +60,12 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="ActionFilter\" />
+    <Folder Include="Export\" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="GemBox.Document">
+      <Version>25.3.30.1365</Version>
+    </PackageReference>
     <PackageReference Include="GemBox.Spreadsheet">
       <Version>41.3.30.1173</Version>
     </PackageReference>

@@ -107,6 +107,9 @@
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="GemBox.Document, Version=25.3.30.1365, Culture=neutral, PublicKeyToken=b1b72c69714d4847, processorArchitecture=MSIL">
+      <HintPath>..\packages\GemBox.Document.25.3.30.1365\lib\net30\GemBox.Document.dll</HintPath>
+    </Reference>
     <Reference Include="ICSharpCode.SharpZipLib, Version=0.86.0.518, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
       <HintPath>..\packages\SharpZipLib.0.86.0\lib\20\ICSharpCode.SharpZipLib.dll</HintPath>
     </Reference>
@@ -614,6 +617,7 @@
     <Compile Include="TableMapping\DbMapping.cs" />
     <Compile Include="UlistInputModel\SYS_B_POSTAL_CODE.cs" />
     <Compile Include="UlistInputModel\SYS_RPT_TEACHER_QUERY.cs" />
+    <Compile Include="Ulist\ExportDoc.cs" />
     <Compile Include="Ulist\FrmPostalCode.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -679,6 +683,12 @@
     </Compile>
     <Compile Include="HEIP\Teacher\FrmRptJob4Transfer.Designer.cs">
       <DependentUpon>FrmRptJob4Transfer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Ulist\FrmQueryBookByGemBox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ulist\FrmQueryBookByGemBox.Designer.cs">
+      <DependentUpon>FrmQueryBookByGemBox.cs</DependentUpon>
     </Compile>
     <Compile Include="Ulist\FrmRptQueryImport.cs">
       <SubType>Form</SubType>
