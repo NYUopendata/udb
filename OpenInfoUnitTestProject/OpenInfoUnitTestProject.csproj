@@ -59,6 +59,7 @@
   <ItemGroup>
     <Compile Include="FakeHttpContextManager.cs" />
     <Compile Include="FinanceUnitTest.cs" />
+    <Compile Include="InitialComboboxFilter.cs" />
     <Compile Include="SchoolUnitTest.cs" />
     <Compile Include="StudentUnitTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
