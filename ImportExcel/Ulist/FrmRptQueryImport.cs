@@ -293,32 +293,6 @@ namespace ImportExcel
                     Agent_Conn.ActiveucClient.SQLExec(sql, 1, out Error);
                 }
             }
-            //            foreach (Teacher t in teacherList)
-            //            {
-            //                if (!ImportWrongTeacherList.Any(i => i.CUSTOMIEZ_UNIVERSITY_ID.Equals(t.CUSTOMIEZ_UNIVERSITY_ID)
-            //                && i.CUSTOMIEZ_COLLEGE_ID.Equals(t.CUSTOMIEZ_COLLEGE_ID)
-            //                && i.CUSTOMIEZ_DEPARTMENT_ID.Equals(t.CUSTOMIEZ_DEPARTMENT_ID)
-            //                && i.Expertise.Equals(t.Expertise)))
-            //                {
-            //                    string sql = string.Format(@"UPDATE SYS_B_TEACHER_WRONG
-            //SET TEACHER_NAME=N'{0}'
-            //WHERE CUSTOMIEZ_UNIVERSITY_ID='{1}' AND CUSTOMIEZ_COLLEGE_ID='{2}' AND CUSTOMIEZ_DEPARTMENT_ID='{3}' AND EXPERTISE='{4}'", t.Name, t.CUSTOMIEZ_UNIVERSITY_ID, t.CUSTOMIEZ_COLLEGE_ID, t.CUSTOMIEZ_DEPARTMENT_ID, t.Expertise);
-            //                    Agent_Conn.ActiveucClient.SQLExec(sql, 1, out Error);
-            //                }
-            //                lstsql.Add(AddWrongTeacher(t));
-
-            //            }
-            //foreach (Teacher t in teacherList)
-            //{
-            //    if (!ImportTeacherList.Any(i => i.CUSTOMIEZ_UNIVERSITY_ID.Equals(t.CUSTOMIEZ_UNIVERSITY_ID)
-            //     && i.CUSTOMIEZ_COLLEGE_ID.Equals(t.CUSTOMIEZ_COLLEGE_ID)
-            //     && i.CUSTOMIEZ_DEPARTMENT_ID.Equals(t.CUSTOMIEZ_DEPARTMENT_ID) && i.Name.Equals(t.Name) && i.Expertise.Equals(t.Expertise)))
-            //    {
-            //        if(!ImportWrongTeacherList.Any(i=>i.Name.Equals(t.Name)&& i.Expertise.Equals(t.Expertise)))
-            //            lstsql.Add(AddWrongTeacher(t));
-            //    }
-            //}
-
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
             return true;
         }
@@ -359,18 +333,8 @@ namespace ImportExcel
         {
             private bool _EncodeErrorStringSuccess { get; set; }
 
-            //internal bool EncodeErrorStringSuccess
-            //{
-            //    get { return _EncodeErrorStringSuccess; }
-            //    set { _EncodeErrorStringSuccess = value; }
-            //}
             private string _CorrectString { get; set; }
 
-            //internal string CorrectString
-            //{
-            //    get { return _CorrectString; }
-            //    set { _CorrectString = value; }
-            //}
             internal string HtmlDecodeError(string param)
             {
                 if (string.IsNullOrEmpty(param))

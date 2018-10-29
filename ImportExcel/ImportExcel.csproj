@@ -1648,6 +1648,10 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Damain.csproj">
+      <Project>{ee515ae5-d5ed-4d31-851f-6ad7291d625d}</Project>
+      <Name>IP_Web.Damain</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.DataAccess.IP\IP_Web.DataAccess.IP.csproj">
       <Project>{053b2458-becf-45d1-91b1-09e28b183a70}</Project>
       <Name>IP_Web.DataAccess.IP</Name>

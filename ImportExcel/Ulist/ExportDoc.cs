@@ -1,5 +1,6 @@
 ﻿using GemBox.Document;
 using GemBox.Document.Tables;
+using IP_Web.Damain.Helper.Extension;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -19,17 +20,22 @@ namespace ImportExcel.Ulist
             RegisterTableStyle();
         }
 
-        public DocumentModel ExportUlistBook()
-        {
-            // First create list style.
+        private int ItemCount = 1;
 
-            List<Paragraph> ParagraphList = new List<Paragraph>();
+        public DocumentModel ExportUlistBook(string path)
+        {
             DataTable UniversityList = GetUniversityList();
             foreach (DataRow university in UniversityList.Rows)
             {
+                DocumentDmodel.DefaultCharacterFormat.FontName = "PMingLiU";
                 Section UniversitySection = new Section(DocumentDmodel);
-                string UniversityKey = university["UNIVERSITY_KEY"].ToString();
-                // Then set Paragraph.ListFormat.Style and ParagraphListFormat.ListLevelNumber.
+
+                UniversitySection.PageSetup.PaperType = PaperType.A4;
+                if (ItemCount > 1)
+                {
+                    UniversitySection.PageSetup.LineNumberRestartSetting = LineNumberRestartSetting.NewPage;
+                    UniversitySection.PageSetup.SectionStart = SectionStart.NewPage;
+                }
 
                 CreateUniversityTtile(ref UniversitySection, university);
 
@@ -43,12 +49,13 @@ namespace ImportExcel.Ulist
 
                 CreateOtherAdminManager(ref UniversitySection, university);
 
+                UniversitySection.Blocks.Add(new Paragraph(DocumentDmodel, new SpecialCharacter(DocumentDmodel, SpecialCharacterType.PageBreak)));
+
                 DocumentDmodel.Sections.Add(UniversitySection);
 
-                ParagraphList.Clear();
-                break;
+                ItemCount++;
             }
-            DocumentDmodel.Save("book.docx");
+            DocumentDmodel.Save(path);
             return DocumentDmodel;
         }
 
@@ -104,7 +111,7 @@ namespace ImportExcel.Ulist
                 }
             };
             custom.TableFormat.AutomaticallyResizeToFitContents = true;
-            custom.TableFormat.Borders.SetBorders(MultipleBorderTypes.All, BorderStyle.Single, Color.Black, 1);
+            custom.TableFormat.Borders.SetBorders(MultipleBorderTypes.All, BorderStyle.Single, Color.Black, 0.5);
 
             var firstRowFormat = custom.ConditionalFormats[TableStyleFormatType.FirstRow];
             firstRowFormat.CharacterFormat.Bold = true;
@@ -115,8 +122,8 @@ namespace ImportExcel.Ulist
 
         public void CreateUniversityTtile(ref Section TargetSection, DataRow University)
         {
-            ListStyle numberList = new ListStyle(ListTemplateType.NumberWithDot);
-            Paragraph UniversityTitle = new Paragraph(DocumentDmodel, University["UNIVERSITY_NAME"].ToString())
+            //ListStyle numberList = new ListStyle(ListTemplateType.NumberWithDot);
+            Paragraph UniversityTitle = new Paragraph(DocumentDmodel, string.Format("{0}.{1}", ItemCount, University["UNIVERSITY_NAME"].ToString()))
             {
                 ParagraphFormat = new ParagraphFormat()
                 {
@@ -129,7 +136,7 @@ namespace ImportExcel.Ulist
                     LineSpacingRule = LineSpacingRule.Exactly
                 }
             };
-            UniversityTitle.ListFormat.Style = numberList;
+            //UniversityTitle.ListFormat.Style = numberList;
             UniversityTitle.ParagraphFormat.NoSpaceBetweenParagraphsOfSameStyle = true;
             TargetSection.Blocks.Add(UniversityTitle);
         }
@@ -142,7 +149,8 @@ namespace ImportExcel.Ulist
                     new Run(DocumentDmodel, University["WEB_ADDRESS"].ToString()),
                     new SpecialCharacter(DocumentDmodel, SpecialCharacterType.LineBreak),
                     new Run(DocumentDmodel, "創校/改制年月："),
-                    new Run(DocumentDmodel, GetUniversityDetail(University["UNIVERSITY_KEY"].ToString()))
+                    new Run(DocumentDmodel, GetUniversityDetail(University["UNIVERSITY_KEY"].ToString())),
+                        new SpecialCharacter(DocumentDmodel, SpecialCharacterType.LineBreak)
                 };
             DataTable Area = GetUniversityArea(University["UNIVERSITY_KEY"].ToString());
             int AreaCount = 1;
@@ -211,7 +219,7 @@ namespace ImportExcel.Ulist
                 ParagraphFormat = new ParagraphFormat()
                 {
                     Style = GetParagraphStyle("FontSize10"),
-                    SpecialIndentation = -25,
+                    SpecialIndentation = -24,
                     SpaceBefore = 1,
                     SpaceAfter = 0,
                     LineSpacing = 14,
@@ -232,7 +240,11 @@ namespace ImportExcel.Ulist
             ////職稱 姓名  電話號碼 分機  傳真號碼 E-Mail
             string[] AdminRowTtile = { "職稱", "姓名", "電話號碼", "分機", "傳真號碼", "E-Mail" };
             string[] AdminColumn = { "ORGAN", "TEACHER_NAME", "PHONE", "EXTENSION", "FAX", "EMAIL" };
-            TargetSection.Blocks.Add(CreateTableCell(dtAdmin, AdminRowTtile, AdminColumn));
+            HorizontalAlignment[] ContentAlignment = { HorizontalAlignment.Left
+                    , HorizontalAlignment.Center, HorizontalAlignment.Center
+                    , HorizontalAlignment.Center, HorizontalAlignment.Center
+                    , HorizontalAlignment.Left };
+            TargetSection.Blocks.Add(CreateTableCell(dtAdmin, AdminRowTtile, AdminColumn, ContentAlignment, false));
         }
 
         public void CreateScienceAdminiManager(ref Section TargetSection, DataRow University)
@@ -245,14 +257,33 @@ namespace ImportExcel.Ulist
             int CollegeCount = 1;
             foreach (DataRow drCollege in CollegeDt.Rows)
             {
-                Paragraph College = new Paragraph(DocumentDmodel, new Run(DocumentDmodel, string.Format("({0}){1}", IntExtension.ToChinese(CollegeCount), drCollege["COLLEGE_NAME"].ToString()))) { ParagraphFormat = new ParagraphFormat() { SpaceBefore = 10, SpaceAfter = 2, LineSpacing = 11, LineSpacingRule = LineSpacingRule.Exactly } };
+                string test = "123";
+                ListStyle list = new ListStyle("123", ListTemplateType.NumberWithBracket);
+                Paragraph College = new Paragraph(DocumentDmodel, new Run(DocumentDmodel, string.Format("({0}){1}", CollegeCount.ToChineseNumber(), drCollege["COLLEGE_NAME"].ToString())) { CharacterFormat = new CharacterFormat() })
+                {
+                    ParagraphFormat = new ParagraphFormat()
+                    {
+                        Style = GetParagraphStyle("FontSize10"),
+                        SpecialIndentation = 24,
+                        SpaceBefore = 10,
+                        SpaceAfter = 2,
+                        LineSpacing = 11,
+                        LineSpacingRule = LineSpacingRule.Exactly
+                    }
+                };
+                //College.ListFormat.Style = list;
                 TargetSection.Blocks.Add(College);
 
                 DataTable DtColegeAdmin = GetCollegeAdminManager(University["UNIVERSITY_KEY"].ToString(), drCollege["COLLEGE_KEY"].ToString());
                 //院系所名稱 學制  職稱 姓名  電話號碼 分機  傳真號碼 E-Mail
                 string[] ColegeAdminRowTtile = { "院系所名稱", "學制", "職稱", "姓名", "電話號碼", "分機", "傳真號碼", "E-Mail" };
                 string[] ColegeAdminColumn = { "DEPARTMENT_NAME", "DEP_DET_NAME", "JOB_TITLE", "TEACHER_NAME", "PHONE", "EXTENSION", "FAX", "EMAIL" };
-                TargetSection.Blocks.Add(CreateTableCell(DtColegeAdmin, ColegeAdminRowTtile, ColegeAdminColumn));
+                HorizontalAlignment[] ContentAlignment = { HorizontalAlignment.Left
+                    , HorizontalAlignment.Left, HorizontalAlignment.Center
+                    , HorizontalAlignment.Center, HorizontalAlignment.Center
+                     , HorizontalAlignment.Center, HorizontalAlignment.Center
+                    , HorizontalAlignment.Left };
+                TargetSection.Blocks.Add(CreateTableCell(DtColegeAdmin, ColegeAdminRowTtile, ColegeAdminColumn, ContentAlignment, true));
                 CollegeCount++;
             }
         }
@@ -268,10 +299,15 @@ namespace ImportExcel.Ulist
             TargetSection.Blocks.Add(OtherScienceManager);
             string[] UnitColumnValue = { "ORGAN", "JOB_TITLE", "TEACHER_NAME", "PHONE", "EXTENSION", "FAX", "EMAIL" };
             string[] UnitAdminHeader = { "單位名稱", "職稱", "姓名", "電話號碼", "分機", "傳真號碼", "E-Mail" };
-            TargetSection.Blocks.Add(CreateTableCell(DtUnitAdmin, UnitAdminHeader, UnitColumnValue));
+            HorizontalAlignment[] ContentAlignment = { HorizontalAlignment.Left
+                     , HorizontalAlignment.Center
+                    , HorizontalAlignment.Center, HorizontalAlignment.Center
+                     , HorizontalAlignment.Center, HorizontalAlignment.Center
+                    , HorizontalAlignment.Left };
+            TargetSection.Blocks.Add(CreateTableCell(DtUnitAdmin, UnitAdminHeader, UnitColumnValue, ContentAlignment, true));
         }
 
-        public Table CreateTableCell(DataTable TargetData, string[] Header, string[] Column)
+        public Table CreateTableCell(DataTable TargetData, string[] Header, string[] Column, HorizontalAlignment[] ParagraphAlignment, bool FaxLineBreak)
         {
             Table table = new Table(DocumentDmodel)
             {
@@ -343,10 +379,21 @@ namespace ImportExcel.Ulist
                             }
                             Value = NewNumber;
                         }
-                        para = new Paragraph(DocumentDmodel, Value) { ParagraphFormat = new ParagraphFormat() { Alignment = HorizontalAlignment.Right, Style = GetParagraphStyle("FontSize10") } };
+                        if (Header[ColumnIndex].ToString().Contains("傳真") && FaxLineBreak)
+                        {
+                            if (Value.Contains("轉"))
+                            {
+                                string[] FaxArray = Value.Split('轉');
+                                para = new Paragraph(DocumentDmodel, new Run(DocumentDmodel, FaxArray[0]), new SpecialCharacter(DocumentDmodel, SpecialCharacterType.LineBreak), new Run(DocumentDmodel, string.Format("轉{0}", FaxArray[1]))) { ParagraphFormat = new ParagraphFormat() { Alignment = ParagraphAlignment[ColumnIndex], Style = GetParagraphStyle("FontSize10") } };
+                            }
+                            else
+                                para = new Paragraph(DocumentDmodel, Value) { ParagraphFormat = new ParagraphFormat() { Alignment = ParagraphAlignment[ColumnIndex], Style = GetParagraphStyle("FontSize10") } };
+                        }
+                        else
+                            para = new Paragraph(DocumentDmodel, Value) { ParagraphFormat = new ParagraphFormat() { Alignment = ParagraphAlignment[ColumnIndex], Style = GetParagraphStyle("FontSize10") } };
                     }
                     else
-                        para = new Paragraph(DocumentDmodel, Value) { ParagraphFormat = new ParagraphFormat() { Alignment = HorizontalAlignment.Left, Style = GetParagraphStyle("FontSize10") } };
+                        para = new Paragraph(DocumentDmodel, Value) { ParagraphFormat = new ParagraphFormat() { Alignment = ParagraphAlignment[ColumnIndex], Style = GetParagraphStyle("FontSize10") } };
 
                     row.Cells.Add(new TableCell(DocumentDmodel, para) { CellFormat = new TableCellFormat() { VerticalAlignment = VerticalAlignment.Center } });
                 }
@@ -357,7 +404,7 @@ namespace ImportExcel.Ulist
         public DataTable GetUniversityList()
         {
             DataTable dt = new DataTable();
-            string sql = @"SELECT * FROM ULISTBOOK_UNIVERSITY_LIST ORDER BY UNIVERSITY_TYPE_SEQ,BUILD_TYPE_SEQ";
+            string sql = @"SELECT * FROM ULISTBOOK_UNIVERSITY_LIST WHERE UNIVERSITY_ID='1043' ORDER BY UNIVERSITY_TYPE_SEQ,BUILD_TYPE_SEQ";
             dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "SYS_B_UNIVERSITY");
             return dt;
         }
@@ -603,83 +650,6 @@ AND UNIT_TYPE IN ('Science','Other')
 AND U.UNIVERSITY_KEY='{0}'", UNIID);
             dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "UNIT_DETAIL");
             return dt;
-        }
-    }
-
-    public static class IntExtension
-    {
-        private static string ToChineseWithinTenThousand(this int value)
-        {
-            if (value == 0)
-                return "零";
-
-            if (value < 0 || value >= 10000)
-                return "";
-
-            string result = "";
-
-            string[] numbers = new string[] { "零", "一", "二", "三", "四", "五", "六", "七", "八", "九" };
-
-            string[] units = new string[] { "", "十", "百", "千" };
-
-            int cursor = 0;
-
-            while (value > 0)
-            {
-                int remainder = value % 10;
-
-                if (remainder != 0)
-                    result = numbers[remainder] + units[cursor] + result;
-                else
-                    result = numbers[remainder] + result;
-
-                cursor += 1;
-
-                value /= 10;
-            }
-
-            result = Regex.Replace(result, "零*零", "零");
-            result = Regex.Replace(result, "零$", "");
-            result = Regex.Replace(result, "^一十", "十");
-
-            return result;
-        }
-
-        public static string ToChinese(this int value)
-        {
-            if (value == 0)
-                return "零";
-
-            bool negative = value < 0;
-            if (negative)
-                value = -value;
-
-            string result = "";
-
-            string[] units = new string[] { "", "萬", "億" };
-
-            int cursor = 0;
-
-            while (value > 0)
-            {
-                int remainder = value % 10000;
-
-                if (remainder != 0)
-                {
-                    result = ToChineseWithinTenThousand(remainder) + units[cursor] + result;
-                    if (remainder < 1000 && remainder != value)
-                        result = "零" + result;
-                }
-
-                cursor += 1;
-
-                value /= 10000;
-            }
-
-            if (negative)
-                result = "负" + result;
-
-            return result;
         }
     }
 }

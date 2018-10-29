@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -63,7 +64,16 @@ namespace ImportExcel.Ulist
             {
                 if (sf.ShowDialog() == DialogResult.OK)
                 {
-                    document.ExportUlistBook();
+                    string path = sf.FileName;
+                    Stopwatch s = new Stopwatch();
+                    //開始計時
+                    s.Start();
+                    document.ExportUlistBook(path);
+                    ////停止計時
+                    s.Stop();
+                    var e = string.Format("GenerateTable It takes {0}", s.Elapsed.ToString());
+                    Trace.WriteLine(e);
+                    s.Reset();
                 }
                 sf.Dispose();//釋放
                 sf = null;
