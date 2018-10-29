@@ -4,10 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Damain.Interface
+namespace IP_Web.Damain.Entities
 {
-    public interface IAggregateRoot
+    public class BaseEntity
     {
-        Guid Id { get; }
+        public string EntityId { get; set; }
     }
 }

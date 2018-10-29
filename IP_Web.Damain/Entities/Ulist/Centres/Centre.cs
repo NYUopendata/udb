@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Damain.Entities.Ulist
 {
-    class University
+    public class Centre : Organize
     {
+        public string StatUniverstityID { get; set; }
     }
 }

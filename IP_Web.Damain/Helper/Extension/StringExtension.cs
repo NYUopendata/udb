@@ -33,7 +33,7 @@ namespace IP_Web.Damain.Helper.Extension
             return bresult;
         }
 
-        public static string HtmlDecodeGenerateCorrectChineseWord(string param)
+        public static string HtmlDecodeGenerateCorrectChineseWord(this string param)
         {
             return HtmlDecodeString.GenerateCorrect(param);
         }
