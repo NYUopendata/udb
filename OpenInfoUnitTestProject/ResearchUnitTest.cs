@@ -12,7 +12,7 @@ namespace OpenInfoUnitTestProject
         InitialComboboxFilter combox = new InitialComboboxFilter();
 
         [TestMethod]
-        public void TestMethod1()
+        public void 研01_學校承接各單位資助各類計畫經費及其每師平均承接金額_以校統計()
         {
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
