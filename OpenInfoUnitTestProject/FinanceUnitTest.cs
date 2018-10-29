@@ -51,6 +51,44 @@ namespace OpenInfoUnitTestProject
         }
 
         [TestMethod]
+        public void 財01_3_國立學校負債占總資產比率_以校統計()
+        {
+            //製作假的HttpContext
+            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+            var actual = new AccountingBalanceSheetController().FilterExecuting("").Where(x => x.BUILD_TYPE_ID.Equals("Private"));
+            //檢核是否有私立學校
+            Assert.AreEqual(0, actual.Count());
+
+
+
+            //直接查詢全部結果
+            var actual1 = new AccountingBalanceSheetController().FilterExecuting(combox.DefaultPamarter()).ToList();
+            //直接勾選所有查詢條件，再查詢
+            var actual2 = new AccountingBalanceSheetController().FilterExecuting("").ToList();
+            Assert.AreEqual(actual1.Count(), actual2.Count());
+        }
+
+        [TestMethod]
+        public void 財01_4_國立學校財務報表公告網址()
+        {
+            //製作假的HttpContext
+            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+            var actual = new AccountingFinanceUrlController().FilterExecuting("").Where(x => x.BUILD_TYPE_ID.Equals("Private"));
+            //檢核是否有私立學校
+            Assert.AreEqual(0, actual.Count());
+
+
+
+            //直接查詢全部結果
+            var actual1 = new AccountingFinanceUrlController().FilterExecuting(combox.DefaultPamarter()).ToList();
+            //直接勾選所有查詢條件，再查詢
+            var actual2 = new AccountingFinanceUrlController().FilterExecuting("").ToList();
+            Assert.AreEqual(actual1.Count(), actual2.Count());
+        }
+
+        [TestMethod]
         public void 財02_1私立學校可用資金_本學年現金增減情形_以校統計()
         {            
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
@@ -84,6 +122,45 @@ namespace OpenInfoUnitTestProject
             var actual1 = new AccountingPrivateTuitionsFeesIncomeController().FilterExecuting(combox.DefaultPamarter()).ToList();
             //直接勾選所有查詢條件，再查詢
             var actual2 = new AccountingPrivateTuitionsFeesIncomeController().FilterExecuting("").ToList();
+            Assert.AreEqual(actual1.Count(), actual2.Count());
+        }
+
+        [TestMethod]
+        public void 財02_3_私立學校負債占總資產比率_以校統計()
+        {
+            //製作假的HttpContext
+            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+            var actual = new AccountingPrivateBalanceSheetController().FilterExecuting("").Where(x => x.BUILD_TYPE_ID.Equals("Public"));
+            //檢核是否有私立學校
+            Assert.AreEqual(0, actual.Count());
+
+
+
+            //直接查詢全部結果
+            var actual1 = new AccountingPrivateBalanceSheetController().FilterExecuting(combox.DefaultPamarter()).ToList();
+            //直接勾選所有查詢條件，再查詢
+            var actual2 = new AccountingPrivateBalanceSheetController().FilterExecuting("").ToList();
+            Assert.AreEqual(actual1.Count(), actual2.Count());
+        }
+
+        [TestMethod]
+        public void 財02_4_私立學校財務報表公告網址()
+        {
+            //製作假的HttpContext
+            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+            var actual = new AccountingPrivateFinanceUrlController().FilterExecuting("").Where(x => x.BUILD_TYPE_ID.Equals("Public"));
+            //檢核是否有私立學校
+            Assert.AreEqual(0, actual.Count());
+
+
+
+            //直接查詢全部結果
+            var actual1 = new AccountingPrivateFinanceUrlController().FilterExecuting(combox.DefaultPamarter()).ToList();
+            //直接勾選所有查詢條件，再查詢
+            var actual2 = new AccountingPrivateFinanceUrlController().FilterExecuting("").ToList();
+            //比對結果不一致：多了一間退場校"永達"
             Assert.AreEqual(actual1.Count(), actual2.Count());
         }
     }    
