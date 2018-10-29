@@ -89,6 +89,25 @@ namespace OpenInfoUnitTestProject
         }
 
         [TestMethod]
+        public void 財01_5_國立學校財務相關比率_以校統計()
+        {
+            //製作假的HttpContext
+            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+            var actual = new AccountingPublicFinanceRatioController().FilterExecuting("").Where(x => x.BUILD_TYPE_ID.Equals("Private"));
+            //檢核是否有私立學校
+            Assert.AreEqual(0, actual.Count());
+
+
+
+            //直接查詢全部結果
+            var actual1 = new AccountingPublicFinanceRatioController().FilterExecuting(combox.DefaultPamarter()).ToList();
+            //直接勾選所有查詢條件，再查詢
+            var actual2 = new AccountingPublicFinanceRatioController().FilterExecuting("").ToList();
+            Assert.AreEqual(actual1.Count(), actual2.Count());
+        }
+
+        [TestMethod]
         public void 財02_1私立學校可用資金_本學年現金增減情形_以校統計()
         {            
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
@@ -160,6 +179,26 @@ namespace OpenInfoUnitTestProject
             var actual1 = new AccountingPrivateFinanceUrlController().FilterExecuting(combox.DefaultPamarter()).ToList();
             //直接勾選所有查詢條件，再查詢
             var actual2 = new AccountingPrivateFinanceUrlController().FilterExecuting("").ToList();
+            //比對結果不一致：多了一間退場校"永達"
+            Assert.AreEqual(actual1.Count(), actual2.Count());
+        }
+
+        [TestMethod]
+        public void 財02_5_私立學校財務相關比率_以校統計()
+        {
+            //製作假的HttpContext
+            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+            var actual = new AccountingPrivateFinanceRatioController().FilterExecuting("").Where(x => x.BUILD_TYPE_ID.Equals("Public"));
+            //檢核是否有私立學校
+            Assert.AreEqual(0, actual.Count());
+
+
+
+            //直接查詢全部結果
+            var actual1 = new AccountingPrivateFinanceRatioController().FilterExecuting(combox.DefaultPamarter()).ToList();
+            //直接勾選所有查詢條件，再查詢
+            var actual2 = new AccountingPrivateFinanceRatioController().FilterExecuting("").ToList();
             //比對結果不一致：多了一間退場校"永達"
             Assert.AreEqual(actual1.Count(), actual2.Count());
         }
