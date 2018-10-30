@@ -38,31 +38,32 @@
                 <th class="text-center" rowspan="2" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.YEAR)
                 </th>
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
+                <th class="text-center" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                 </th>
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
+                <th class="text-center" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                 </th>
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
+                <th class="text-center" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                 </th>
              
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
+                <th class="text-center" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.ISCED_NAME)
                 </th> 
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
+                <th class="text-center" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.AREA)
-                </th> 
-                <th class="text-center" colspan="5" style="vertical-align:middle">
+                </th>
+                 <th class="text-center" style="vertical-align:middle">
                     境外學者來訪人次
                 </th> 
-                <th class="text-center" colspan="5" style="vertical-align:middle">
+                <th class="text-center" style="vertical-align:middle">
                     專任教師參與人次
-                </th>                             
+                </th> 
+                               
             </tr>
 
-            <tr>
+            @*<tr>
                 <th class="text-center">
                     @Html.DisplayNameFor(model => model.Entity.D_5_COUNT)
                 </th>
@@ -94,7 +95,7 @@
                     @Html.DisplayNameFor(model => model.Entity.D_14_COUNT)
                 </th>
 
-            </tr>
+            </tr>*@
         </thead>
         <tbody>
             @if (Model.DataList != null)
@@ -102,7 +103,7 @@
     if (Model.DataList.Count() == 0)
     {
             <tr role="row">
-                <td class="text-center" colspan="16">查無相關統計資料</td>
+                <td class="text-center" colspan="8">查無相關統計資料</td>
             </tr>
     }
     else
@@ -130,6 +131,15 @@
                 </td>
 
                 <td class="text-right">
+                    @*@string.Format("{0:#,##0.#####}", item.D_9_COUNT)*@
+                    @Html.DisplayFor(modelItem => item.D_3_COUNT)
+                </td>
+
+                <td class="text-right">
+                    @Html.DisplayFor(modelItem => item.D_4_COUNT)
+                </td>
+
+                @*<td class="text-right">
                     @Html.DisplayFor(modelItem => item.D_5_COUNT)
                 </td>
 
@@ -143,7 +153,7 @@
                     @Html.DisplayFor(modelItem => item.D_8_COUNT)
                 </td>
                 <td class="text-right">
-                    @*@string.Format("{0:#,##0.#####}", item.D_9_COUNT)*@
+                   
                     @Html.DisplayFor(modelItem => item.D_9_COUNT)
                 </td>
 
@@ -162,7 +172,7 @@
                 </td>
                 <td class="text-right">
                     @Html.DisplayFor(modelItem => item.D_14_COUNT)
-                </td>
+                </td>*@
 
             </tr>
         }
@@ -222,9 +232,9 @@
             </tr>
 
             <tr>
-                <td><p>境外學者來訪人次</p></td>
+                <td><p>境外學者來訪及專任教師參與學術交流之人次</p></td>
                 <td>
-                    <p>係指學校前一學年度邀請境外學者來訪從事【國際學術研討會發表論文；國際學術合作；演講；研習活動；講學】等學術交流活動，不包括交換教師人數及博士後研究人數，並請以學者實際參與「出席日期」為基準：</p>
+                    <p>1.	境外學者或學校內專任教師從事國際學術性交流：係指學校前一學年度學校邀請境外學者來訪；或學校內專任教師參與境內、境外國家(地區)之學校或機構舉辦之各類【國際學術研討會發表論文；國際學術合作；演講；研習活動；講學】等學術交流活動，不包括交換教師人數及博士後研究人數，並以學者實際參與「出席日期」為統計基準。</p>
                     <p>(1)	國際學術研討會發表論文：係指學校邀請境外學者參與學校舉辦國際學術研討會論文發表，且該研討會論文發表應具「對外公開徵稿」及有「審稿制度」，且至少3個「國家/地區(含)」以上(含臺灣地區)學者參與並發表論文，即可認定為國際學術研討會。若參與之境外人士為舉辦學校校內外籍師生者，則不可列入前揭國別(地區)數之計算。</p>
                     <p>(2)	國際學術合作：係指學校邀請境外學者參與學校之國際學術合作計畫，且該合作至少3個「國家/地區(含)」以上(含臺灣地區)參與者。</p>
                     <p>(3)	演講：係指學校邀請境外學者來校從事短期(3個月內)學術專題演講。</p>
@@ -232,18 +242,30 @@
                     <p>(5)	講學：係指由學校邀請境外學者來校進行非屬前4項之其他教育交流活動。</p>
                 </td>
             </tr>
-            <tr>
-                <td><p>專任教師參與人次</p></td>
-                <td>
-                    <p>係指學校前一學年度專任教師參與境內、境外國家/地區之學校或機構舉辦之【國際學術研討會發表論文；國際學術合作；演講；研習活動；講學】等學術交流活動，並請以專任教師實際參與「出席日期」為基準：</p>
-                    <p>(1)	國際學術研討會發表論文：係指學校專任教師參與境內、境外學校或機構舉辦國際學術研討會論文發表，且該研討會論文發表應具「對外公開徵稿」及有「審稿制度」，且至少3個「國家/地區(含)」以上(含臺灣地區)學者參與並發表論文，即可認定為國際學術研討會。若參與之境外人士為舉辦學校校內外籍師生者，則不可列入前揭國別(地區)數之計算。</p>
-                    <p>(2)	國際學術合作：係指學校專任教師參與國際學術合作計畫，且該合作至少3個「國家/地區(含)」以上(含臺灣地區)參與者。</p>
-                    <p>(3)	演講：係指學校專任教師參與境內(不包含參與校內自辦)、境外學校或機構舉辦短期(3個月內)學術專題演講。</p>
-                    <p>(4)	研習活動：係指學校專任教師參與境內(不包含參與校內自辦)、境外學校或機構舉辦短期(3個月內)學術研習活動。</p>
-                    <p>(5)	講學：係指學校專任教師參與非屬前4項之境內(不包含參與校內自辦)、境外學校或機構之教育交流活動。</p>
-                </td>
-            </tr>
-          
+
+            @*<tr>
+            <td><p>境外學者來訪人次</p></td>
+            <td>
+                <p>係指學校前一學年度邀請境外學者來訪從事【國際學術研討會發表論文；國際學術合作；演講；研習活動；講學】等學術交流活動，不包括交換教師人數及博士後研究人數，並請以學者實際參與「出席日期」為基準：</p>
+                <p>(1)	國際學術研討會發表論文：係指學校邀請境外學者參與學校舉辦國際學術研討會論文發表，且該研討會論文發表應具「對外公開徵稿」及有「審稿制度」，且至少3個「國家/地區(含)」以上(含臺灣地區)學者參與並發表論文，即可認定為國際學術研討會。若參與之境外人士為舉辦學校校內外籍師生者，則不可列入前揭國別(地區)數之計算。</p>
+                <p>(2)	國際學術合作：係指學校邀請境外學者參與學校之國際學術合作計畫，且該合作至少3個「國家/地區(含)」以上(含臺灣地區)參與者。</p>
+                <p>(3)	演講：係指學校邀請境外學者來校從事短期(3個月內)學術專題演講。</p>
+                <p>(4)	研習活動：係指學校邀請境外學者來校從事短期(3個月內)學術研習活動。</p>
+                <p>(5)	講學：係指由學校邀請境外學者來校進行非屬前4項之其他教育交流活動。</p>
+            </td>
+        </tr>
+        <tr>
+            <td><p>專任教師參與人次</p></td>
+            <td>
+                <p>係指學校前一學年度專任教師參與境內、境外國家/地區之學校或機構舉辦之【國際學術研討會發表論文；國際學術合作；演講；研習活動；講學】等學術交流活動，並請以專任教師實際參與「出席日期」為基準：</p>
+                <p>(1)	國際學術研討會發表論文：係指學校專任教師參與境內、境外學校或機構舉辦國際學術研討會論文發表，且該研討會論文發表應具「對外公開徵稿」及有「審稿制度」，且至少3個「國家/地區(含)」以上(含臺灣地區)學者參與並發表論文，即可認定為國際學術研討會。若參與之境外人士為舉辦學校校內外籍師生者，則不可列入前揭國別(地區)數之計算。</p>
+                <p>(2)	國際學術合作：係指學校專任教師參與國際學術合作計畫，且該合作至少3個「國家/地區(含)」以上(含臺灣地區)參與者。</p>
+                <p>(3)	演講：係指學校專任教師參與境內(不包含參與校內自辦)、境外學校或機構舉辦短期(3個月內)學術專題演講。</p>
+                <p>(4)	研習活動：係指學校專任教師參與境內(不包含參與校內自辦)、境外學校或機構舉辦短期(3個月內)學術研習活動。</p>
+                <p>(5)	講學：係指學校專任教師參與非屬前4項之境內(不包含參與校內自辦)、境外學校或機構之教育交流活動。</p>
+            </td>
+        </tr>*@
+
             <tr>
                 <td><p>資料來源</p></td>
                 <td>
