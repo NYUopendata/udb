@@ -1,9 +1,12 @@
 ﻿using IP_Web.DataAccess.Heip;
+using IP_Web.DataAccess.IP;
+using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
 using OpenData.ActionFilter;
 using OpenData.Helpers;
 using OpenData.Models;
+using OpenData.Models.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -15,7 +18,7 @@ using System.Net;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
-
+using BrowseViewModels = OpenData.Models.BrowseViewModels;
 
 namespace OpenData.Controllers
 {
@@ -25,10 +28,9 @@ namespace OpenData.Controllers
 		private HEIPEntities HeipDb = new HEIPEntities();
 		private ProjectEntities db = new ProjectEntities();
         
-        private BrowseViewModels BrowseView = new BrowseViewModels();
+        private BrowseViewModels BrowseView = new BrowseViewModels();	
 
-
-        [CreateMenu]
+		[CreateMenu]
             public ActionResult Index()
             {
                 return View();
@@ -165,7 +167,7 @@ namespace OpenData.Controllers
 
         //資料下載
 
-        public ActionResult DataDownload(string RptType)
+        public ActionResult DataDownload(string RptType,string year)
         {
             ViewBag.Message = "資料下載";
 
@@ -174,12 +176,18 @@ namespace OpenData.Controllers
 
             //給JS使用
             ViewData["HideRptType"] = RptType;
+			
+			if (year == "106")
+			{				
+				return PartialView("~/Views/Historical/_PartialDataDownload_From_106.cshtml");
+			}
 
             return View();
         }
 
-        //網站導覽
-        [OutputCache(Duration = 3600)]
+
+		//網站導覽
+		[OutputCache(Duration = 3600)]
         public ActionResult Sitemap()
         {
             ViewBag.Message = "網站導覽";
@@ -367,7 +375,28 @@ namespace OpenData.Controllers
             return new ExcelResult { Path = sFull_Path, FileName = sFileName };            
         }
 
-        public class ExcelResult : ActionResult
+		[Route("Home/HistoricalDownload/{sFileName?}")]
+		[LogActionFilterAttribute(UserID = "GuestHistorical")]
+		public ActionResult HistoricalDownload(string sFileName, string sFileType)
+		{
+			string sFull_Path = "";
+
+			//設定[根目錄]
+			sFull_Path = "04_Data_Dowjnload";								
+
+			//================================================
+			//傳表冊名給logactionfilterattribute
+			ViewData["fileName"] = sFileName;
+			
+			sFileName += "." + sFileType;
+
+			sFull_Path = sFull_Path + "\\07_Year\\106\\" + sFileName;
+
+			//資料下載(下載整份Excel or CSV)  
+			return new ExcelResult { Path = sFull_Path, FileName = sFileName };
+		}
+
+		public class ExcelResult : ActionResult
         {
             public string FileName { get; set; }
             public string Path { get; set; }
