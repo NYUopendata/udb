@@ -48,11 +48,11 @@
                     @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                 </th>             
                
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
+                @*<th class="text-center" rowspan="2" style="vertical-align:middle">
                     展演活動辦理洲別
-                </th> 
+                </th>*@ 
                 <th class="text-center" rowspan="2" style="vertical-align:middle">
-                    展演活動辦理國別/地區
+                    展演活動辦理國家(地區)區域別
                 </th>     
                 <th class="text-center" rowspan="2" style="vertical-align:middle">
                     展演活動數
@@ -67,7 +67,7 @@
     if (Model.DataList.Count() == 0)
     {
             <tr role="row">
-                <td class="text-center" colspan="7">查無相關統計資料</td>
+                <td class="text-center" colspan="6">查無相關統計資料</td>
             </tr>
     }
     else
@@ -88,10 +88,9 @@
                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                 </td>            
 
-                <td class="text-right">
-                    @*@string.Format("{0:#,##0.#####}", item.D_5_COUNT)*@
+                @*<td class="text-right">                    
                     @Html.DisplayFor(modelItem => item.D_5_COUNT)
-                </td>
+                </td>*@
 
                 <td class="text-right">
                     @*@string.Format("{0:#,##0.#####}", item.D_6_COUNT)*@
@@ -149,21 +148,21 @@
                 <td><p>學校名稱</p></td>
                 <td><p>係指【學校校名】。</p></td>
             </tr>
-            <tr>
+            @*<tr>
                 <td><p>展演活動辦理洲別</p></td>
                 <td>
                     <p>包括【東協地區；南亞地區；大陸地區；港澳地區；其他亞洲地區；北美洲地區；中南美洲地區；歐洲地區；非洲地區】之國家，詳細國家之區域別，請參閱後<a title="國別(地區)代碼" href="@Url.Action("StartDownload", "Download",new { ClassName="NationList",FileName ="附錄一、國別(地區)代碼"})">附表。</a></p>
                 </td>
-            </tr>
+            </tr>*@
 
             <tr>
-                <td><p>展演活動辦理國別/地區</p></td>
+                <td><p>展演活動辦理國家(地區)區域別</p></td>
                 <td>
-                    <p>係指展演活動舉行地區之國別/地區。</p>
+                    <p>係指展演活動舉行地區之國家(地區)區域別，包括【中華民國；東協地區；南亞地區；大陸地區；港澳地區；其他亞洲地區；北美洲地區；中南美洲地區；歐洲地區；非洲地區】之國家，詳細國家之區域別，請參閱後<a title="國別(地區)代碼" href="@Url.Action("StartDownload", "Download",new { ClassName="NationList",FileName ="附錄一、國別(地區)代碼"})">附表。</a></p>
                 </td>
             </tr>
             <tr>
-                <td><p>展演活動</p></td>
+                <td><p>展演活動數</p></td>
                 <td>
                     <p>係指學校專任教師於對外公開場合將「著作」以展演方式辦理，且其展演內容應包括創作或展演理念、學理基礎、內容形式及方法技巧(包括創作過程)等。</p>
                 </td>

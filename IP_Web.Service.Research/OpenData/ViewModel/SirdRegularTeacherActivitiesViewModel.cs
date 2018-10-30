@@ -41,7 +41,7 @@ namespace IP_Web.Service.Research.OpenData.ViewModel
         [Display(Name = "展演主辦單位")]
         public string D_6_COUNT { get; set; }
 		        
-        [Display(Name = "展演活動辦理國別/地區")]
+        [Display(Name = "展演活動辦理國家(地區)區域別")]
         public string D_7_COUNT { get; set; }
 
         [Display(Name = "開始日期")]

@@ -68,7 +68,7 @@ namespace OpenData.Controllers.Report.Research
             get
             {
                 string[] sheet_header =  {this.FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-					, "展演活動辦理洲別", "展演活動辦理國別/地區","展演活動數" };
+					/*, "展演活動辦理洲別"*/, "展演活動辦理國家(地區)區域別","展演活動數" };
                 return sheet_header;
             }
         }
@@ -77,7 +77,7 @@ namespace OpenData.Controllers.Report.Research
             get
             {
                 string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-						, "D_5_COUNT", "D_6_COUNT", "D_7_COUNT" };
+						/*, "D_5_COUNT"*/, "D_6_COUNT", "D_7_COUNT" };
                 return columnList;
             }
         }

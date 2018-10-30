@@ -50,7 +50,7 @@ namespace IP_Web.Service.Research.OpenData
                                  BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
                                  UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
                                  UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-                                 D_5_COUNT = opendataStudent.D_5_COUNT,
+                                 //D_5_COUNT = opendataStudent.D_5_COUNT,
                                  D_6_COUNT = opendataStudent.D_6_COUNT,
                                  D_7_COUNT = opendataStudent.D_7_COUNT.Value,                                
                                  ACTIVE = opendataStudent.ACTIVE

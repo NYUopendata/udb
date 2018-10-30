@@ -29,10 +29,10 @@ namespace IP_Web.Service.Research.OpenData.ViewModel
         [Display(Name = "學校名稱")]
         public string UNIVERSITY_NAME { get; set; }		
 
-		[Display(Name = "展演活動辦理洲別")]
-        public string D_5_COUNT { get; set; }
+		//[Display(Name = "展演活動辦理洲別")]
+  //      public string D_5_COUNT { get; set; }
         
-        [Display(Name = "展演活動辦理國別/地區")]
+        [Display(Name = "展演活動辦理國家(地區)區域別")]
         public string D_6_COUNT { get; set; }
 
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
