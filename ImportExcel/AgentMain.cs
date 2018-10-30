@@ -23,8 +23,10 @@ namespace ImportExcel
 
         private void ProcRptImportTime(string SumType)
         {
-            RptImportTime fr = new RptImportTime();
-            fr.strSumType = SumType;
+            RptImportTime fr = new RptImportTime
+            {
+                strSumType = SumType
+            };
             fr.ShowDialog();
         }
 
@@ -897,6 +899,11 @@ namespace ImportExcel
         private void button112_Click(object sender, EventArgs e)
         {
             ProcRptImportTime(Procedure.Heip_Rpt_Research19AgentDet);
+        }
+
+        private void button113_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.QueryBookbyGemBox);
         }
     }
 }

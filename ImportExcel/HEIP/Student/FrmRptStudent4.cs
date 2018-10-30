@@ -66,11 +66,13 @@ namespace ImportExcel
         }
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -190,8 +192,7 @@ namespace ImportExcel
 
                         if (headerRow.GetCell(j).ToString().Trim() == "一年級男")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GRADE"] = 1;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
@@ -204,8 +205,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "一年級女")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GRADE"] = 1;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
@@ -219,8 +219,7 @@ namespace ImportExcel
 
                         if (headerRow.GetCell(j).ToString().Trim() == "二年級男")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GRADE"] = 2;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
@@ -233,8 +232,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "二年級女")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GRADE"] = 2;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
@@ -248,8 +246,7 @@ namespace ImportExcel
 
                         if (headerRow.GetCell(j).ToString().Trim() == "三年級男")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GRADE"] = 3;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
@@ -262,8 +259,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "三年級女")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GRADE"] = 3;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
@@ -277,8 +273,7 @@ namespace ImportExcel
 
                         if (headerRow.GetCell(j).ToString().Trim() == "四年級男")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GRADE"] = 4;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
@@ -291,8 +286,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "四年級女")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GRADE"] = 4;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
@@ -306,8 +300,7 @@ namespace ImportExcel
 
                         if (headerRow.GetCell(j).ToString().Trim() == "五年級男")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GRADE"] = 5;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
@@ -320,8 +313,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "五年級女")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GRADE"] = 5;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
@@ -335,8 +327,7 @@ namespace ImportExcel
 
                         if (headerRow.GetCell(j).ToString().Trim() == "六年級男")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GRADE"] = 6;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
@@ -349,8 +340,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "六年級女")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GRADE"] = 6;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
@@ -364,8 +354,7 @@ namespace ImportExcel
 
                         if (headerRow.GetCell(j).ToString().Trim() == "七年級男")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GRADE"] = 7;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
@@ -378,8 +367,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "七年級女")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GRADE"] = 7;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
@@ -393,8 +381,7 @@ namespace ImportExcel
 
                         if (headerRow.GetCell(j).ToString().Trim() == "延修生男")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GRADE"] = 0;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
@@ -407,8 +394,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "延修生女")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Trim(), out int Count);
                             dr["COUNT"] = Count;
                             dr["GRADE"] = 0;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))

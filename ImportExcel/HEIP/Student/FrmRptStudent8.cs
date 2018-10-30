@@ -72,11 +72,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -199,23 +201,20 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString() == "全部學分人數")
                         {
-                            int FULL_COUNT, FULL_COUNT1 = 0;
-                            int.TryParse(crow.GetCell(j).ToString(), out FULL_COUNT);
-                            int.TryParse(dr["FULL_COUNT"].ToString(), out FULL_COUNT1);
+                            int.TryParse(crow.GetCell(j).ToString(), out int FULL_COUNT);
+                            int.TryParse(dr["FULL_COUNT"].ToString(), out int FULL_COUNT1);
                             dr["FULL_COUNT"] = FULL_COUNT1 + FULL_COUNT;
                         }
                         if (headerRow.GetCell(j).ToString() == "部分學分人數")
                         {
-                            int PART_COUNT, PART_COUNT1 = 0;
-                            int.TryParse(crow.GetCell(j).ToString(), out PART_COUNT);
-                            int.TryParse(dr["PART_COUNT"].ToString(), out PART_COUNT1);
+                            int.TryParse(crow.GetCell(j).ToString(), out int PART_COUNT);
+                            int.TryParse(dr["PART_COUNT"].ToString(), out int PART_COUNT1);
                             dr["PART_COUNT"] = PART_COUNT1 + PART_COUNT;
                         }
                         if (headerRow.GetCell(j).ToString() == "實習總時數")
                         {
-                            Decimal Hours, Hours1 = 0;
-                            Decimal.TryParse(crow.GetCell(j).ToString(), out Hours);
-                            Decimal.TryParse(dr["HOURS"].ToString(), out Hours1);
+                            Decimal.TryParse(crow.GetCell(j).ToString(), out decimal Hours);
+                            Decimal.TryParse(dr["HOURS"].ToString(), out decimal Hours1);
                             dr["HOURS"] = Hours + Hours1;
                         }
                     }

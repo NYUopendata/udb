@@ -66,11 +66,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -231,16 +233,14 @@ namespace ImportExcel
                                 }
                                 if (headerRow.GetCell(j).ToString().Trim() == string.Format("{0}人次", objtype))
                                 {
-                                    int Count, Count_o = 0;
-                                    int.TryParse(crow.GetCell(j).ToString().Replace("_", "").Replace("-", "").Replace("*", "").Trim(), out Count);
-                                    int.TryParse(dr["COUNT"].ToString(), out Count_o);
+                                    int.TryParse(crow.GetCell(j).ToString().Replace("_", "").Replace("-", "").Replace("*", "").Trim(), out int Count);
+                                    int.TryParse(dr["COUNT"].ToString(), out int Count_o);
                                     dr["COUNT"] = Count;
                                 }
                                 if (headerRow.GetCell(j).ToString().Trim() == string.Format("{0}金額", objtype))
                                 {
-                                    double DOLLAR, DOLLAR_o = 0;
-                                    double.TryParse(crow.GetCell(j).ToString().Replace("_", "").Replace("-", "").Replace("*", "").Trim(), out DOLLAR);
-                                    double.TryParse(dr["DOLLAR"].ToString(), out DOLLAR_o);
+                                    double.TryParse(crow.GetCell(j).ToString().Replace("_", "").Replace("-", "").Replace("*", "").Trim(), out double DOLLAR);
+                                    double.TryParse(dr["DOLLAR"].ToString(), out double DOLLAR_o);
                                     dr["DOLLAR"] = DOLLAR;
                                     DataRow newdr = dt.NewRow();
                                     newdr.ItemArray = dr.ItemArray;

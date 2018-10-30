@@ -45,11 +45,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -117,20 +119,17 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "有技術移轉")
                         {
-                                int TECH_TRANSFER = 0;
-                                int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out TECH_TRANSFER);
-                                dr["TECH_TRANSFER"] = TECH_TRANSFER;
+                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out int TECH_TRANSFER);
+                            dr["TECH_TRANSFER"] = TECH_TRANSFER;
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "無技術移轉")
                         {
-                            int N_TECH_TRANSFER = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out N_TECH_TRANSFER);
+                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out int N_TECH_TRANSFER);
                             dr["N_TECH_TRANSFER"] = N_TECH_TRANSFER;
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "未進駐育成中心但有技術移轉")
                         {
-                            int Y_TECH_TRANSFER = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out Y_TECH_TRANSFER);
+                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out int Y_TECH_TRANSFER);
                             dr["Y_TECH_TRANSFER"] = Y_TECH_TRANSFER;
                         }
                     }

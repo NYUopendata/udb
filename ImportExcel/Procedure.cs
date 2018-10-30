@@ -5,12 +5,13 @@ namespace ImportExcel
 {
     internal class Procedure
     {
-
         #region 資訊公開支援
+
         /// <summary>
         /// 本國學生出國進修、交流明細表
         /// </summary>
-        public const string SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS ="SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS";
+        public const string SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS = "SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS";
+
         /// <summary>
         ///  修讀「雙聯學制」學生人數統計表
         /// </summary>
@@ -54,10 +55,12 @@ namespace ImportExcel
         public const string SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT = "SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT";
 
         #region 資訊公開支援統計處
+
         /// <summary>
         /// 統計處大專校院學生人數資料(含畢業生)
         /// </summary>
         public const string STAT_STUDENT_STATISTICS = "STAT_STUDENT_STATISTICS";
+
         /// <summary>
         /// 統計處大專校院境外學位生數(含畢業生)：外籍生、僑生、港澳生、陸生
         /// </summary>
@@ -72,6 +75,7 @@ namespace ImportExcel
         /// 統計處大專校院各學制新生註冊率
         /// </summary>
         public const string STAT_SYSTEM_REGISTRATION_RATE_STATISTICS = "STAT_SYSTEM_REGISTRATION_RATE_STATISTICS";
+
         /// <summary>
         /// 統計處大專校院全校性新生註冊率
         /// </summary>
@@ -81,7 +85,7 @@ namespace ImportExcel
         /// 統計處大專校院學生休學人數以校統計
         /// </summary>
         public const string STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS = "STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS";
-        
+
         /// <summary>
         /// 統計處大專校院學生休學人數
         /// </summary>
@@ -96,7 +100,6 @@ namespace ImportExcel
         /// 統計處大專校院學生退學人數
         /// </summary>
         public const string STAT_DROP_OUT_STUDENT_STATISTICS = "STAT_DROP_OUT_STUDENT_STATISTICS";
-
 
         /// <summary>
         /// 大專校院校別專兼任教師數以校統計
@@ -227,10 +230,10 @@ namespace ImportExcel
         /// 私校收支餘絀情形表
         /// </summary>
         public const string ACCOUNTING_BALANCE_OF_PAYMENTS = "ACCOUNTING_BALANCE_OF_PAYMENTS";
-        #endregion
 
-        #endregion
+        #endregion 資訊公開支援統計處
 
+        #endregion 資訊公開支援
 
         #region
         public const string StatISCED_F = "StatISCED_F";
@@ -399,11 +402,11 @@ namespace ImportExcel
         public const string Heip_Rpt_Job2_Agent = "HRJ2";
         public const string Heip_Rpt_Teacher4_Agent = "HRT4";
         public const string Heip_Rpt_EMPLOYMENT_COUNSELOR = "HREC";
-        public const string Heip_Rpt_EMPLOYMENT_COUNSELOR_TRANSFER= "HRECT";
+        public const string Heip_Rpt_EMPLOYMENT_COUNSELOR_TRANSFER = "HRECT";
         public const string SBR_COURSES_TAUGHT_IN_ENGLISH = "SBR_COURSES_TAUGHT_IN_ENGLISH";
         public const string SBR_ADJUNT_TEACHER_HIRING_STATISTICS = "SBR_ADJUNT_TEACHER_HIRING_STATISTICS";
         public const string SBR_REASONS_TO_NOT_REHIRE_ADJUNCT_TEACHER = "SBR_REASONS_TO_NOT_REHIRE_ADJUNCT_TEACHER";
-        
+
         #endregion 教職類
 
         #region 教職類_view
@@ -439,6 +442,7 @@ namespace ImportExcel
         /// 大專校院專任教師數-按單齡資料分布
         /// </summary>
         public const string Heip_Rpt_Teach_Age_View_Agent = "HRTAV";
+
         /// <summary>
         /// 大專校院專、兼任教師表-以「學校體系、學校類別」統計
         /// </summary>
@@ -488,6 +492,7 @@ namespace ImportExcel
         public const string Heip_Rpt_Research4Agent = "HRR4";
 
         public const string Heip_Rpt_Research5Agent = "HRR5";
+
         /// <summary>
         ///
         /// </summary>
@@ -512,7 +517,9 @@ namespace ImportExcel
         ///
         /// </summary>
         public const string Heip_Rpt_Research9Agent = "HRR9";
+
         public const string Heip_Rpt_ResearchAuthorization = "HRRA";
+
         /// <summary>
         ///
         /// </summary>
@@ -608,6 +615,7 @@ namespace ImportExcel
         public const string Query_Stop = "QS1";
 
         public const string Query_Book = "QB";
+        public const string QueryBookbyGemBox = "GemBoxBook";
         public const string Query_Import = "QI";
         public const string Query_stringCHeck = "QSC";
         public const string Query_TeacherImport = "QTI";

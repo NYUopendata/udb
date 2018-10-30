@@ -67,11 +67,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -168,32 +170,27 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "政府資助金額")
                         {
-                            int G_DOLLAR = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out G_DOLLAR);
+                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out int G_DOLLAR);
                             dr["G_DOLLAR"] = G_DOLLAR;
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "企業資助金額")
                         {
-                            int E_DOLLAR = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out E_DOLLAR);
+                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out int E_DOLLAR);
                             dr["E_DOLLAR"] = E_DOLLAR;
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "其他單位資助金額")
                         {
-                            int O_DOLLAR = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out O_DOLLAR);
+                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out int O_DOLLAR);
                             dr["O_DOLLAR"] = O_DOLLAR;
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "學校自籌金額")
                         {
-                            int S_DOLLAR = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out S_DOLLAR);
+                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out int S_DOLLAR);
                             dr["S_DOLLAR"] = S_DOLLAR;
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "計畫總金額")
                         {
-                            int TOTAL_DOLLAR = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out TOTAL_DOLLAR);
+                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out int TOTAL_DOLLAR);
                             dr["TOTAL_DOLLAR"] = TOTAL_DOLLAR;
                         }
                         //dr["DIRECTOR_TYPE"] = "D";

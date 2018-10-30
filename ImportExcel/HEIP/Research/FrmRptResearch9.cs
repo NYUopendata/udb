@@ -45,11 +45,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -113,26 +115,22 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "中華民國有實體審查專利公告數與新品種數合計")
                         {
-                            int T_COUNT = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out T_COUNT);
+                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out int T_COUNT);
                             dr["T_COUNT"] = T_COUNT;
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "美國專利公告數合計")
                         {
-                            int A_COUNT = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out A_COUNT);
+                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out int A_COUNT);
                             dr["A_COUNT"] = A_COUNT;
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "其他國家有實體審查專利公告數與新品種數合計")
                         {
-                            int O_COUNT = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out O_COUNT);
+                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out int O_COUNT);
                             dr["O_COUNT"] = O_COUNT;
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "已授權之專利與新品種數合計")
                         {
-                            int TOTAL = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out TOTAL);
+                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out int TOTAL);
                             dr["TOTAL"] = TOTAL;
                         }
                     }

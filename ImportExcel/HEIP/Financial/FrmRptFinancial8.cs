@@ -50,11 +50,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -87,8 +89,7 @@ namespace ImportExcel
 
         public void InsertDataRow(string Header, string Cell, DataRow dr, ref DataTable dt)
         {
-            double Count = 0;
-            double.TryParse(Cell.Replace(",", "").Replace("_", "").Trim(), out Count);
+            double.TryParse(Cell.Replace(",", "").Replace("_", "").Trim(), out double Count);
 
             if (Header.Contains("預算數"))
             {
@@ -175,8 +176,7 @@ namespace ImportExcel
                         if (headerRow.GetCell(j).ToString().Trim() == "決算數")
                         {
                             dr["BUDGET_TYPE"] = "B";
-                            double TECH_TRANSFER = 0;
-                            double.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out TECH_TRANSFER);
+                            double.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out double TECH_TRANSFER);
                             dr["DOLLAR"] = TECH_TRANSFER;
                         }
                         ///年度	學校代碼	學校名稱			A3決算數	A4決算數	A5決算數	A6決算數	A7決算數	A8決算數	A9決算數	A10決算數	A11決算數	A12決算數	A13決算數	A14決算數	A15決算數	A16決算數	A17決算數	A18決算數	A19決算數

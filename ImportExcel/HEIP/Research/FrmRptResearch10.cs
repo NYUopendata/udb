@@ -48,11 +48,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -125,8 +127,7 @@ namespace ImportExcel
 
         public void InsertDataRow(string Header, string Cell, DataRow dr, ref DataTable dt)
         {
-            double Count = 0;
-            double.TryParse(Cell.Replace(",", "").Replace("_", "").Trim(), out Count);
+            double.TryParse(Cell.Replace(",", "").Replace("_", "").Trim(), out double Count);
             dr["DOLLAR"] = Count;
             dr["ORGANIZE"] = GetOrganize(Header);
             DataRow newdr = dt.NewRow();

@@ -249,18 +249,21 @@ ORDER BY A.PERIOD_KEY,A.YEAR,A.SEMESTER,A.UNIVERSITY_KEY,A.UNIVERSITY_NAME,A.UNI
 			DataTable InsertErrorTeacherData = Agent_Conn.ActiveucClient.GetDataReader(ErrorTeacherSql, "");
 			foreach (DataRow dr in InsertErrorTeacherData.Rows)
 			{
-				QcTeacherExpertiseViewModel obj = new QcTeacherExpertiseViewModel();
-				obj.QC_TEACHER_KEY = Seq.GetsysKey("SEQ_RPT");
-				obj.QC_TEACHER_SERIAL_KEY = 1;
-				obj.PERIOD_KEY = dr["PERIOD_KEY"].ToString();
-				obj.UNIVERSITY_KEY = dr["UNIVERSITY_KEY"].ToString();
-				obj.UNIT_NAME = dr["UNIT"].ToString();
-				obj.TEACHER_KEY = dr["TEACHER_KEY"].ToString();
-				obj.HIS_EXPERTISE = dr["HIS_EXPERTISE"].ToString();
-				obj.CHECK_STATUS = "N";
-				obj.DATA_SOURCE = "SYS_B_TEACHER_WRONG";
-				obj.ACTIVE = "Y";
-				obj.TRX_DATE = Seq.GetSysDateTime(); ;
+                QcTeacherExpertiseViewModel obj = new QcTeacherExpertiseViewModel
+                {
+                    QC_TEACHER_KEY = Seq.GetsysKey("SEQ_RPT"),
+                    QC_TEACHER_SERIAL_KEY = 1,
+                    PERIOD_KEY = dr["PERIOD_KEY"].ToString(),
+                    UNIVERSITY_KEY = dr["UNIVERSITY_KEY"].ToString(),
+                    UNIT_NAME = dr["UNIT"].ToString(),
+                    TEACHER_KEY = dr["TEACHER_KEY"].ToString(),
+                    HIS_EXPERTISE = dr["HIS_EXPERTISE"].ToString(),
+                    CHECK_STATUS = "N",
+                    DATA_SOURCE = "SYS_B_TEACHER_WRONG",
+                    ACTIVE = "Y",
+                    TRX_DATE = Seq.GetSysDateTime()
+                };
+                ;
 				obj.TRX_USER_KEY = "Robot";
 				obj.TRX_USER_SERIAL_KEY = 1;
 				obj.TRX_MODE = "AddNew";

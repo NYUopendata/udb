@@ -49,11 +49,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -176,8 +178,7 @@ namespace ImportExcel
 
                         if (headerRow.GetCell(j).ToString().Trim() == "男")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out int Count);
                             dr["COUNT"] = Count;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
                                 dr["GENDER"] = "Male";
@@ -189,8 +190,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "女")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out int Count);
                             dr["COUNT"] = Count;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
                                 dr["GENDER"] = "Male";
@@ -203,8 +203,7 @@ namespace ImportExcel
 
                         if (headerRow.GetCell(j).ToString().Trim() == "有支領彈性薪資-男")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out int Count);
                             dr["COUNT"] = Count;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
                                 dr["GENDER"] = "Male";
@@ -220,8 +219,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "有支領彈性薪資-女")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out int Count);
                             dr["COUNT"] = Count;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
                                 dr["GENDER"] = "Male";
@@ -237,8 +235,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "無支領彈性薪資-男")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out int Count);
                             dr["COUNT"] = Count;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
                                 dr["GENDER"] = "Male";
@@ -254,8 +251,7 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "無支領彈性薪資-女")
                         {
-                            int Count = 0;
-                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString().Replace(",", "").Replace("_", "").Trim(), out int Count);
                             dr["COUNT"] = Count;
                             if (headerRow.GetCell(j).ToString().Trim().Contains("男"))
                                 dr["GENDER"] = "Male";

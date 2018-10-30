@@ -48,11 +48,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -340,8 +342,7 @@ namespace ImportExcel
 
                     if (HeaderValue.Trim() == "每周授課時數")
                     {
-                        Decimal Hours = 0;
-                        Decimal.TryParse(cellValue.ToString(), out Hours);
+                        Decimal.TryParse(cellValue.ToString(), out decimal Hours);
                         dr["CLASS_HOUR"] = Hours.ToString();
                         continue;
                     }

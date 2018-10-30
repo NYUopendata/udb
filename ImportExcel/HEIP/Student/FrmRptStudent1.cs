@@ -52,11 +52,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -83,8 +85,7 @@ namespace ImportExcel
 
         public void InsertDataRow(string Header, string Cell, DataRow dr, ref DataTable dt)
         {
-            double Count = 0;
-            double.TryParse(Cell.Replace(",", "").Replace("_", "").Trim(), out Count);
+            double.TryParse(Cell.Replace(",", "").Replace("_", "").Trim(), out double Count);
             dr["COUNT"] = Count;
             if (Header.Contains('男'))
                 dr["GENDER"] = "Male";
@@ -196,8 +197,7 @@ DEP_DET_ID='{2}' AND STATUS='{3}' AND GRADE='{4}' AND GENDER='{5}'  AND DEPARTME
                             dr["STATUS"] = crow.GetCell(j).ToString();
                         if (headerRow.GetCell(j).ToString() == "年級")
                         {
-                            int GRADE;
-                            int.TryParse(crow.GetCell(j).ToString(), out GRADE);
+                            int.TryParse(crow.GetCell(j).ToString(), out int GRADE);
                             dr["GRADE"] = GRADE;
                         }
                         if (headerRow.GetCell(j).ToString() == "性別")

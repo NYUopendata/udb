@@ -293,32 +293,6 @@ namespace ImportExcel
                     Agent_Conn.ActiveucClient.SQLExec(sql, 1, out Error);
                 }
             }
-            //            foreach (Teacher t in teacherList)
-            //            {
-            //                if (!ImportWrongTeacherList.Any(i => i.CUSTOMIEZ_UNIVERSITY_ID.Equals(t.CUSTOMIEZ_UNIVERSITY_ID)
-            //                && i.CUSTOMIEZ_COLLEGE_ID.Equals(t.CUSTOMIEZ_COLLEGE_ID)
-            //                && i.CUSTOMIEZ_DEPARTMENT_ID.Equals(t.CUSTOMIEZ_DEPARTMENT_ID)
-            //                && i.Expertise.Equals(t.Expertise)))
-            //                {
-            //                    string sql = string.Format(@"UPDATE SYS_B_TEACHER_WRONG
-            //SET TEACHER_NAME=N'{0}'
-            //WHERE CUSTOMIEZ_UNIVERSITY_ID='{1}' AND CUSTOMIEZ_COLLEGE_ID='{2}' AND CUSTOMIEZ_DEPARTMENT_ID='{3}' AND EXPERTISE='{4}'", t.Name, t.CUSTOMIEZ_UNIVERSITY_ID, t.CUSTOMIEZ_COLLEGE_ID, t.CUSTOMIEZ_DEPARTMENT_ID, t.Expertise);
-            //                    Agent_Conn.ActiveucClient.SQLExec(sql, 1, out Error);
-            //                }
-            //                lstsql.Add(AddWrongTeacher(t));
-
-            //            }
-            //foreach (Teacher t in teacherList)
-            //{
-            //    if (!ImportTeacherList.Any(i => i.CUSTOMIEZ_UNIVERSITY_ID.Equals(t.CUSTOMIEZ_UNIVERSITY_ID)
-            //     && i.CUSTOMIEZ_COLLEGE_ID.Equals(t.CUSTOMIEZ_COLLEGE_ID)
-            //     && i.CUSTOMIEZ_DEPARTMENT_ID.Equals(t.CUSTOMIEZ_DEPARTMENT_ID) && i.Name.Equals(t.Name) && i.Expertise.Equals(t.Expertise)))
-            //    {
-            //        if(!ImportWrongTeacherList.Any(i=>i.Name.Equals(t.Name)&& i.Expertise.Equals(t.Expertise)))
-            //            lstsql.Add(AddWrongTeacher(t));
-            //    }
-            //}
-
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
             return true;
         }
@@ -359,18 +333,8 @@ namespace ImportExcel
         {
             private bool _EncodeErrorStringSuccess { get; set; }
 
-            //internal bool EncodeErrorStringSuccess
-            //{
-            //    get { return _EncodeErrorStringSuccess; }
-            //    set { _EncodeErrorStringSuccess = value; }
-            //}
             private string _CorrectString { get; set; }
 
-            //internal string CorrectString
-            //{
-            //    get { return _CorrectString; }
-            //    set { _CorrectString = value; }
-            //}
             internal string HtmlDecodeError(string param)
             {
                 if (string.IsNullOrEmpty(param))
@@ -435,20 +399,23 @@ namespace ImportExcel
 
             public static string GenerateCorrect(string param)
             {
-                HtmlDecodeString decode = new HtmlDecodeString();
-                decode._EncodeErrorStringSuccess = false;
+                HtmlDecodeString decode = new HtmlDecodeString
+                {
+                    _EncodeErrorStringSuccess = false
+                };
                 return decode.HtmlDecodeError(param);
             }
         }
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             //InitialTable();
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -2066,8 +2033,7 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
 
         private bool WebSiteIsValid(string website)
         {
-            Uri result;
-            return Uri.TryCreate(website, UriKind.Absolute, out result);
+            return Uri.TryCreate(website, UriKind.Absolute, out Uri result);
             //bool IsValid = true;
             //string pattern = @"^(http|https|ftp|)\://|[a-zA-Z0-9\-\.]+\.[a-zA-Z](:[a-zA-Z0-9]*)?/?([a-zA-Z0-9\-\._\?\,\'/\\\+&amp;%\$#\=~])*[^\.\,\)\(\s]$";
             //Regex reg = new Regex(pattern, RegexOptions.Compiled | RegexOptions.IgnoreCase);
@@ -2888,22 +2854,24 @@ VALUES
         private string InsertImportError(string unikey, string datakey, string tablename, string ERROR_DATA_FORM, string ERROR_DATA_KIND, string comment)
         {
             ReportImportErrorService ErrorService = new ReportImportErrorService();
-            ReportImportErrorViewModel ImportError = new ReportImportErrorViewModel();
-            ImportError.IMPORT_ERROR_KEY = Seq.GetsysKey("SEQ_RPT");
-            ImportError.IMPORT_ERROR_SERIAL_KEY = 1;
-            ImportError.UNIVERSITY_KEY = unikey;
-            ImportError.TABLE_NAME = tablename;
-            ImportError.DATA_KEY = datakey;
-            ImportError.ERROR_DATA_FORM = ERROR_DATA_FORM;
-            ImportError.ERROR_DATA_KIND = ERROR_DATA_KIND;
-            ImportError.COMMENT = comment;
-            ImportError.ACTIVE = "N";
-            ImportError.TRX_MODE = "AddNew";
-            ImportError.TRX_DATE = Seq.GetSysDateTime();
-            ImportError.TRX_USER_KEY = "Robot";
-            ImportError.TRX_USER_SERIAL_KEY = 1;
-            ImportError.LOCAL_HOST_IP = GetLocalIPAddress();
-            ImportError.LOCAL_HOST_NAME = Dns.GetHostName();
+            ReportImportErrorViewModel ImportError = new ReportImportErrorViewModel
+            {
+                IMPORT_ERROR_KEY = Seq.GetsysKey("SEQ_RPT"),
+                IMPORT_ERROR_SERIAL_KEY = 1,
+                UNIVERSITY_KEY = unikey,
+                TABLE_NAME = tablename,
+                DATA_KEY = datakey,
+                ERROR_DATA_FORM = ERROR_DATA_FORM,
+                ERROR_DATA_KIND = ERROR_DATA_KIND,
+                COMMENT = comment,
+                ACTIVE = "N",
+                TRX_MODE = "AddNew",
+                TRX_DATE = Seq.GetSysDateTime(),
+                TRX_USER_KEY = "Robot",
+                TRX_USER_SERIAL_KEY = 1,
+                LOCAL_HOST_IP = GetLocalIPAddress(),
+                LOCAL_HOST_NAME = Dns.GetHostName()
+            };
             ErrorService.Add(ImportError);
 
             string key = Seq.GetsysKey("SEQ_RPT");

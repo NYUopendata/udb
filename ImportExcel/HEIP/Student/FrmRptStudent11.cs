@@ -49,11 +49,13 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.InitialDirectory = "c:\\";
-            openFileDialog.Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*";
-            openFileDialog.FilterIndex = 2;
-            openFileDialog.RestoreDirectory = true;
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                InitialDirectory = "c:\\",
+                Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*",
+                FilterIndex = 2,
+                RestoreDirectory = true
+            };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 if (!File.Exists(openFileDialog.FileName))
@@ -165,130 +167,109 @@ namespace ImportExcel
                         }
                         if (headerRow.GetCell(j).ToString() == "15歲及以下")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "15");
                         }
                         if (headerRow.GetCell(j).ToString() == "16歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "16");
                         }
                         if (headerRow.GetCell(j).ToString() == "17歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "17");
                         }
                         if (headerRow.GetCell(j).ToString() == "18歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "18");
                         }
                         if (headerRow.GetCell(j).ToString() == "19歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "19");
                         }
                         if (headerRow.GetCell(j).ToString() == "20歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "20");
                         }
                         if (headerRow.GetCell(j).ToString() == "21歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "21");
                         }
                         if (headerRow.GetCell(j).ToString() == "22歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "22");
                         }
                         if (headerRow.GetCell(j).ToString() == "23歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "23");
                         }
                         if (headerRow.GetCell(j).ToString() == "24歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "24");
                         }
                         if (headerRow.GetCell(j).ToString() == "25歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "25");
                         }
                         if (headerRow.GetCell(j).ToString() == "26歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "26");
                         }
                         if (headerRow.GetCell(j).ToString() == "27歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "27");
                         }
                         if (headerRow.GetCell(j).ToString() == "28歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "28");
                         }
                         if (headerRow.GetCell(j).ToString() == "29歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "29");
                         }
                         if (headerRow.GetCell(j).ToString() == "30-34歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "30-34");
                         }
                         if (headerRow.GetCell(j).ToString() == "35-39歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "35-39");
                         }
                         if (headerRow.GetCell(j).ToString() == "40-44歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "40-44");
                         }
                         ///
                         if (headerRow.GetCell(j).ToString() == "45-49歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "45-49");
                         }
                         ///
                         if (headerRow.GetCell(j).ToString() == "50-59歲")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "50-59");
                         }
                         if (headerRow.GetCell(j).ToString() == "60歲及以上")
                         {
-                            int Count;
-                            int.TryParse(crow.GetCell(j).ToString(), out Count);
+                            int.TryParse(crow.GetCell(j).ToString(), out int Count);
                             Student11AddRow(ref dt, dr, Count, "60");
                         }
                     }
