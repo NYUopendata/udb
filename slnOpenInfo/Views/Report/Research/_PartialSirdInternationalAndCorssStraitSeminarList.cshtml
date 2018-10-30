@@ -48,24 +48,29 @@
                     @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                 </th>
                 <th rowspan="2" class="col-sm-1" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.AREA)
+                </th>
+                
+                <th rowspan="2" class="col-sm-1" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.D_5_COUNT)
                 </th>
-                <th rowspan="2" class="col-sm-1" style="vertical-align:middle">
+
+                @*<th rowspan="2" class="col-sm-1" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.D_6_COUNT)
                 </th>
                 <th rowspan="2" class="col-sm-1" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.D_7_COUNT)
-                </th>
+                </th>*@
                 <th class="text-center" colspan="2" style="vertical-align:middle">
                     與國外及兩岸學校進行學術合作交流計畫
                 </th>              
             </tr>
             <tr>
                 <th class="text-center">
-                    @Html.DisplayNameFor(model => model.Entity.D_8_COUNT)
+                    @Html.DisplayNameFor(model => model.Entity.D_6_COUNT)
                 </th>
                 <th class="text-center">
-                    @Html.DisplayNameFor(model => model.Entity.D_9_COUNT)
+                    @Html.DisplayNameFor(model => model.Entity.D_7_COUNT)
                 </th>
             </tr>
         </thead>
@@ -95,27 +100,25 @@
                 <td class="text-left">
                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                 </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.AREA)
+                </td>
                 <td class="text-right">
                     @string.Format("{0:#,##0.#####}", item.D_5_COUNT)
-                    @*@Html.DisplayFor(modelItem => item.D_5_COUNT)*@
                 </td>
-              
-                <td class="text-right">
+
+                @*<td class="text-right">
                     @string.Format("{0:#,##0.#####}", item.D_6_COUNT)
-                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
                 </td>
                 <td class="text-right">
                     @string.Format("{0:#,##0.#####}", item.D_7_COUNT)
-                    @*@Html.DisplayFor(modelItem => item.D_7_COUNT)*@
+                </td>*@
+                <td class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_6_COUNT)                    
                 </td>
                 <td class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.D_8_COUNT)
-                    @*@Html.DisplayFor(modelItem => item.D_8_COUNT)*@
+                    @string.Format("{0:#,##0.#####}", item.D_7_COUNT)                   
                 </td>
-                <td class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.D_9_COUNT)
-                    @*@Html.DisplayFor(modelItem => item.D_9_COUNT)*@
-                </td>          
             </tr>
         }
     }

@@ -130,13 +130,12 @@
                     @Html.DisplayFor(modelItem => item.AREA)
                 </td>
 
-                <td class="text-right">
-                    @*@string.Format("{0:#,##0.#####}", item.D_9_COUNT)*@
-                    @Html.DisplayFor(modelItem => item.D_3_COUNT)
+                <td class="text-right">                   
+                    @string.Format("{0:#,##0.#####}", item.D_3_COUNT)                   
                 </td>
 
                 <td class="text-right">
-                    @Html.DisplayFor(modelItem => item.D_4_COUNT)
+                    @string.Format("{0:#,##0.#####}", item.D_4_COUNT)                    
                 </td>
 
                 @*<td class="text-right">

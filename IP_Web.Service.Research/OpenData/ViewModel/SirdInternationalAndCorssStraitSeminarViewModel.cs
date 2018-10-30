@@ -29,23 +29,27 @@ namespace IP_Web.Service.Research.OpenData.ViewModel
         public string UNIVERSITY_NAME { get; set; }
 		        
         [Display(Name = "合作學校國別(地區)區域別")]
-        public string D_5_COUNT { get; set; }
-        
-        [DisplayFormat(DataFormatString = "{0:0,0}")]
-        [Display(Name = "與國外及兩岸大學建立姊妹校數")]
-        public decimal D_6_COUNT { get; set; }
+        public string AREA { get; set; }
 
-        [DisplayFormat(DataFormatString = "{0:0,0}")]
-        [Display(Name = "建立跨國學位合作(雙聯學制)學校數")]
-        public decimal D_7_COUNT { get; set; }
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
+		[Display(Name = "與國外及兩岸大學建立姊妹校數")]
+		public int D_5_COUNT { get; set; }
 
-        [DisplayFormat(DataFormatString = "{0:0,0}")]
+		//[DisplayFormat(DataFormatString = "{0:0,0}")]
+		//[Display(Name = "與國外及兩岸大學建立姊妹校數")]
+		//public decimal D_6_COUNT { get; set; }
+
+		//[DisplayFormat(DataFormatString = "{0:0,0}")]
+		//[Display(Name = "建立跨國學位合作(雙聯學制)學校數")]
+		//public decimal D_7_COUNT { get; set; }
+
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "件數")]
-        public decimal D_8_COUNT { get; set; }
+        public int D_6_COUNT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "金額")]
-        public decimal D_9_COUNT { get; set; }          
+        public decimal D_7_COUNT { get; set; }          
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
