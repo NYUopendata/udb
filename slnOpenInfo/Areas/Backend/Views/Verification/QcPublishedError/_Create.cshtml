@@ -18,7 +18,7 @@
             @Html.HiddenFor(model => model.UNIVERSITY_KEY)
 
             <div class="form-group">
-                @Html.LabelFor(model => model.ERROR_KIND, htmlAttributes: new { @class = "control-label col-md-2" })
+                @Html.Label("錯誤欄位", htmlAttributes: new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
                     @Html.DropDownListFor(model => model.ERROR_KIND, ViewBag.ERROR_KIND as SelectList, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.ERROR_KIND, "", new { @class = "text-danger" })
@@ -26,7 +26,7 @@
             </div>
 
             <div class="form-group">
-                @Html.LabelFor(model => model.ERROR_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+                @Html.Label("錯誤代碼", htmlAttributes: new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
                     @Html.DropDownListFor(model => model.ERROR_ID, ViewBag.ERROR_ID as SelectList, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.ERROR_ID, "", new { @class = "text-danger" })
@@ -34,7 +34,7 @@
             </div>
 
             <div class="form-group">
-                @Html.LabelFor(model => model.COMMENT, htmlAttributes: new { @class = "control-label col-md-2" })
+                @Html.Label("備註", htmlAttributes: new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
                     @Html.EditorFor(model => model.COMMENT, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
                     @Html.ValidationMessageFor(model => model.COMMENT, "", new { @class = "text-danger" })

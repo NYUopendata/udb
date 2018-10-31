@@ -13,14 +13,14 @@
 <div class="modal-body">
     <div class="form-horizontal">
         <div class="form-group">
-            @Html.LabelFor(model => model.ERROR_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+            @Html.Label("錯誤代碼", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
                 @Html.EditorFor(model => model.ERROR_ID, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
             </div>
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.COMMENT, htmlAttributes: new { @class = "control-label col-md-2" })
+            @Html.Label("備註", htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
                 @Html.EditorFor(model => model.COMMENT, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
             </div>

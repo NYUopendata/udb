@@ -130,7 +130,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                     db.SaveChanges();
                     db.Dispose();
                 }
-                string url = Url.Action("Index", "PaperList", new { UNIVERSITY_KEY = ErrorList.UNIVERSITY_KEY });
+                string url = Url.Action("Index", FormModel.ControllerName, new { UNIVERSITY_KEY = ErrorList.UNIVERSITY_KEY });
                 return Json(new { success = true, url = url });
 
                 //return RedirectToAction("Index", new { USER_KEY = Castle.USER_KEY });
@@ -181,7 +181,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                     db.Dispose();
                 }
 
-                string url = Url.Action("Index", "PaperList", new { UNIVERSITY_KEY = ErrorList.UNIVERSITY_KEY });
+                string url = Url.Action("Index", FormModel.ControllerName, new { UNIVERSITY_KEY = ErrorList.UNIVERSITY_KEY });
                 return Json(new { success = true, url = url });
             }
             return PartialView("_Edit", ErrorList);
@@ -221,7 +221,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                 db.SaveChanges();
                 db.Dispose();
             }
-            string url = Url.Action("Index", "PaperList", new { UNIVERSITY_KEY = universityKey });
+            string url = Url.Action("Index", FormModel.ControllerName, new { UNIVERSITY_KEY = universityKey });
             return Json(new { success = true, url = url });
         }
 
