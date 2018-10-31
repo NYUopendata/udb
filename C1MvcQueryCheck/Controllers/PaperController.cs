@@ -22,6 +22,7 @@ namespace C1MvcQueryCheck.Controllers
         public FormModel<SYS_B_UNIVERSITY> FormModel { get; }
 
         private const int PageSize = 10;
+
         public PaperController()
         {
             FormModel = new FormModel<SYS_B_UNIVERSITY>();
@@ -33,18 +34,18 @@ namespace C1MvcQueryCheck.Controllers
             FormModel.FormName = "出版品檢核";
             FormModel.IsDetialEditForm = false;
         }
-        
 
         public static SelectList PageSizeSelectList()
         {
             var pageSizes = new List<string> { "10", "50", "100" };
             return new SelectList(pageSizes, "Value");
         }
+
         // GET: Paper
         public ActionResult Index()
         {
             int Page = 1;
-            string UNIVERSITY_ID = string.Empty ;
+            string UNIVERSITY_ID = string.Empty;
             //IPPager customPager = new IPPager();
             var UniversityList = db.UniversityList.Where(U => U.IMPORT_TYPE == "FIRST" && U.ACTIVE.Equals("N")).AsNoTracking().ToList();
             if (string.IsNullOrEmpty(UNIVERSITY_ID))
@@ -58,7 +59,7 @@ namespace C1MvcQueryCheck.Controllers
                 //customPager = new IPPager { PageIndex = Page, PageSize = PageSize, ItemTotalCount = UniversityList.Where(p => p.UNIVERSITY_ID == UNIVERSITY_ID).AsQueryable().Count() };
                 FormModel.DataList = UniversityList.AsParallel().OrderBy(p => p.UNIVERSITY_ID).AsPagination(Page);
             }
-            
+
             //ViewData["customPager"] = customPager;
             ViewData["Page"] = Page;
             ViewData["PageSize"] = PageSize;
@@ -117,7 +118,7 @@ namespace C1MvcQueryCheck.Controllers
             }
 
             var UniversityList = await db.UniversityList
-                //.Include(p => p.PaperList)
+                        //.Include(p => p.PaperList)
                         .Where(p => p.UNIVERSITY_KEY == UNIVERSITY_KEY)
                         .SingleAsync();
             ViewData["DATE"] = SelectDetail(UniversityList.UNIVERSITY_KEY);
@@ -130,7 +131,7 @@ namespace C1MvcQueryCheck.Controllers
             {
                 return HttpNotFound();
             }
-            return View(FormModel.EditForm,UniversityList);
+            return View(FormModel.EditForm, UniversityList);
         }
 
         public async Task<ActionResult> AjaxCheck(string UNIVERSITY_ID, int Page, string TYPE)
@@ -233,7 +234,8 @@ SELECT [TEACHER_QUERY_KEY]
  INNER JOIN SYS_B_UNIVERSITY_AREA A ON U.UNIVERSITY_KEY=A.UNIVERSITY_KEY
  WHERE U.UNIVERSITY_KEY='{0}'
  ORDER BY A.UNIVERSITY_TYPE ", UNIID);
-            dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "SYS_B_UNIVERSITY_AREA");
+            dt = db.Database.SqlQuery<DataTable>(sql, null).FirstOrDefault();
+            //dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "SYS_B_UNIVERSITY_AREA");
             return dt;
         }
 
@@ -355,7 +357,8 @@ WHERE A.UNIVERSITY_KEY='{0}'
 ORDER BY A.SEQ, A.G_ORGAN COLLATE Chinese_PRC_Stroke_ci_as
 
 ", UNIID);
-            dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "UNI_MANAGER");
+            dt = db.Database.SqlQuery<DataTable>(sql, null).FirstOrDefault();
+            //dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "UNI_MANAGER");
             return dt;
         }
 
@@ -365,84 +368,15 @@ ORDER BY A.SEQ, A.G_ORGAN COLLATE Chinese_PRC_Stroke_ci_as
             string sql = string.Format(@"    SELECT C.* FROM SYS_B_UNIVERSITY U
 INNER JOIN SYS_B_COLLEGE C ON U.UNIVERSITY_KEY=C.UNIVERSITY_KEY
  WHERE U.UNIVERSITY_KEY='{0}' AND U.IMPORT_TYPE ='FIRST'", UNIID);
-            dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "SYS_B_COLLEGE");
+            dt = db.Database.SqlQuery<DataTable>(sql, null).FirstOrDefault();
+            //dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "SYS_B_COLLEGE");
             return dt;
         }
 
-        public static DataTable NewSelectCollegeDetail(string UNIID, string COLKEY)
+        public DataTable NewSelectCollegeDetail(string UNIID, string COLKEY)
         {
             DataTable dt = new DataTable();
-            string sql = string.Format(@"SELECT DISTINCT * FROM
-(
-SELECT
-DISTINCT UNIVERSITY_ID, UNIVERSITY_NAME, COLLEGE_KEY
-, COLLEGE_NAME, DEPARTMENT_KEY,DEPARTMENT_ID, DEPARTMENT_NAME,
-DEP_DET_NAME
-,JOB_TITLE,TEACHER_NAME,PHONE,EXTENSION,FAX,EMAIL
-FROM
-(
-
-SELECT U.UNIVERSITY_ID,U.UNIVERSITY_NAME,C.COLLEGE_KEY,C.COLLEGE_NAME,'' AS DEPARTMENT_KEY,''AS DEPARTMENT_ID,C.COLLEGE_NAME AS DEPARTMENT_NAME
-,''AS DEP_DET_NAME
-,T.JOB_TITLE,T.TEACHER_NAME,T.AREA_PHONE_NUMBER+'-'+T.PHONE AS PHONE,T.EXTENSION,T.AREA_FAX_NUMBER+'-'+T.FAX AS FAX,T.EMAIL
-FROM SYS_B_UNIVERSITY U
-INNER JOIN SYS_B_COLLEGE C ON U.UNIVERSITY_KEY=C.UNIVERSITY_KEY
-INNER JOIN SYS_B_COL_TEA CT ON C.COLLEGE_KEY=CT.COLLEGE_KEY
-INNER JOIN SYS_B_TEACHER T ON CT.TEACHER_KEY=T.TEACHER_KEY AND T.TEACHER_TYPE='Manager'
-WHERE U.UNIVERSITY_ID = '{0}' AND C.COLLEGE_KEY='{1}' AND U.IMPORT_TYPE ='FIRST'
-UNION ALL
- SELECT DISTINCT SYS_B_UNIVERSITY.UNIVERSITY_ID, UNIVERSITY_NAME, SYS_B_COLLEGE.COLLEGE_KEY
- , COLLEGE_NAME, SYS_B_DEPARTMENT.DEPARTMENT_KEY, SYS_B_DEPARTMENT.DEPARTMENT_ID, DEPARTMENT_NAME
-  ,STUFF ((SELECT '、' +QUERY_EDU_SYSTEM FROM (
-  SELECT DISTINCT TOP 20  A.QUERY_EDU_SYSTEM,A.SORING_CODE FROM (
-   SELECT DISTINCT TOP 20  QE.QUERY_EDU_SYSTEM,QE.SORING_CODE
-  FROM SYS_B_DEP_DET S
-  LEFT JOIN SYS_SYSTEM_DET D ON S.DEP_DET_ID=D.SYSTEM_DET_KEY
-  LEFT JOIN SYS_QUERY_EDU_SYSTEM QE ON D.SCHOOL_SYSTEM=QE.BASIC_EDU_SYSTEM
-  WHERE S.DEPARTMENT_KEY =SYS_B_DEPARTMENT.DEPARTMENT_KEY  AND S.STATUS='Y'
-  UNION ALL
- SELECT DISTINCT  QE.QUERY_EDU_SYSTEM,QE.SORING_CODE
- FROM  SYS_B_DEP_DEP DP
- INNER JOIN SYS_B_UNIVERSITY U ON U.UNIVERSITY_KEY = DP.UNIVERSITY_KEY
- INNER JOIN SYS_B_COLLEGE C ON C.UNIVERSITY_KEY = U.UNIVERSITY_KEY
- INNER JOIN SYS_B_COLLEGE_GROUP CG ON C.COLLEGE_KEY=CG.COLLEGE_KEY
- INNER JOIN SYS_B_DEPARTMENT D1 ON DP.DEP_NAME = D1 .DEPARTMENT_NAME AND CG.DEPARTMENT_KEY=D1.DEPARTMENT_KEY
- INNER JOIN SYS_B_DEP_DET DD ON D1.DEPARTMENT_KEY = DD.DEPARTMENT_KEY
- INNER JOIN SYS_SYSTEM_DET SD on DD.DEP_DET_ID = SD.SYSTEM_DET_KEY
- INNER JOIN SYS_QUERY_EDU_SYSTEM QE ON SD.SCHOOL_SYSTEM=QE.BASIC_EDU_SYSTEM
- WHERE
- DP.DEPARTMENT_KEY=SYS_B_DEPARTMENT.DEPARTMENT_KEY
- AND DD.STATUS='Y' AND U.IMPORT_TYPE ='FIRST')A ORDER BY A.SORING_CODE)A
-  FOR XML PATH('')),1,1,'') AS DEP_DET_NAME
- ,T.JOB_TITLE,T.TEACHER_NAME,T.AREA_PHONE_NUMBER+'-'+T.PHONE AS PHONE,T.EXTENSION,T.AREA_FAX_NUMBER +'-'+T.FAX AS FAX,T.EMAIL
- FROM SYS_B_UNIVERSITY
- INNER JOIN SYS_B_COLLEGE ON SYS_B_UNIVERSITY.UNIVERSITY_KEY = SYS_B_COLLEGE.UNIVERSITY_KEY
- INNER JOIN SYS_B_COLLEGE_GROUP ON SYS_B_COLLEGE.COLLEGE_KEY = SYS_B_COLLEGE_GROUP.COLLEGE_KEY
- INNER JOIN SYS_B_DEPARTMENT ON SYS_B_COLLEGE_GROUP.DEPARTMENT_KEY = SYS_B_DEPARTMENT.DEPARTMENT_KEY
- LEFT JOIN
- (SELECT D.DEPARTMENT_KEY,T.* FROM SYS_B_TEACHER T
- INNER JOIN SYS_B_DEP_TEA DT ON T.TEACHER_KEY=DT.TEACHER_KEY
- INNER JOIN SYS_B_DEPARTMENT D ON DT.DEPARTMENT_KEY=D.DEPARTMENT_KEY
- WHERE T.TEACHER_TYPE='Manager') T ON SYS_B_DEPARTMENT.DEPARTMENT_KEY=T.DEPARTMENT_KEY
- LEFT JOIN SYS_B_DEP_DET ON SYS_B_DEPARTMENT.DEPARTMENT_KEY = SYS_B_DEP_DET.DEPARTMENT_KEY
- LEFT JOIN SYS_SYSTEM_DET on SYS_B_DEP_DET.DEP_DET_ID = SYS_SYSTEM_DET.SYSTEM_DET_KEY
-WHERE
-SYS_B_UNIVERSITY.UNIVERSITY_ID = '{0}' AND SYS_B_COLLEGE.COLLEGE_KEY='{1}' AND
-SYS_B_DEP_DET.STATUS='Y' AND SYS_B_UNIVERSITY.IMPORT_TYPE ='FIRST'
-) N
-)YA
-WHERE YA.DEPARTMENT_KEY NOT IN (
-SELECT D.DEPARTMENT_KEY
- FROM SYS_B_DEP_DEP DD
-INNER JOIN SYS_B_UNIVERSITY U ON DD.UNIVERSITY_KEY=U.UNIVERSITY_KEY
-INNER JOIN SYS_B_COLLEGE C ON U.UNIVERSITY_KEY=C.UNIVERSITY_KEY
-INNER JOIN SYS_B_COLLEGE_GROUP CG ON C.COLLEGE_KEY=CG.COLLEGE_KEY
-INNER JOIN SYS_B_DEPARTMENT D ON CG.DEPARTMENT_KEY=D.DEPARTMENT_KEY AND DD.DEP_NAME=D.DEPARTMENT_NAME
-INNER JOIN SYS_B_DEPARTMENT D1 ON DD.DEPARTMENT_KEY=D1.DEPARTMENT_KEY
-WHERE DD.DEP_NAME = DEP_NAME AND U.UNIVERSITY_ID=YA.UNIVERSITY_ID AND D.DEPARTMENT_KEY != D1.DEPARTMENT_KEY
-)
-ORDER BY YA.UNIVERSITY_ID,YA.COLLEGE_NAME,YA.DEPARTMENT_ID", UNIID, COLKEY);
-            string Newsql = string.Format(@"SELECT
+            string sql = string.Format(@"SELECT
 DISTINCT UNIVERSITY_ID, UNIVERSITY_NAME, COLLEGE_KEY
 , COLLEGE_NAME, DEPARTMENT_KEY,DEPARTMENT_ID, DEPARTMENT_NAME,
 DEP_DET_NAME
@@ -462,7 +396,7 @@ UNION ALL
 SELECT DISTINCT U.UNIVERSITY_ID, UNIVERSITY_NAME, C.COLLEGE_KEY
  , COLLEGE_NAME, DEP.DEPARTMENT_KEY, DEP.DEPARTMENT_ID, DEPARTMENT_NAME
   ,STUFF ((SELECT '、' +QUERY_EDU_SYSTEM FROM (
-  SELECT DISTINCT TOP 20  A.QUERY_EDU_SYSTEM,A.SORING_CODE FROM 
+  SELECT DISTINCT TOP 20  A.QUERY_EDU_SYSTEM,A.SORING_CODE FROM
   (
    SELECT DISTINCT TOP 20  QE.QUERY_EDU_SYSTEM,QE.SORING_CODE
   FROM SYS_B_DEP_DET S
@@ -488,7 +422,8 @@ U.UNIVERSITY_KEY = '{0}' AND C.COLLEGE_KEY='{1}' AND
 DD.STATUS='Y' AND U.IMPORT_TYPE ='FIRST'
 ) N
 ORDER BY N.UNIVERSITY_ID,N.COLLEGE_NAME,N.DEPARTMENT_ID", UNIID, COLKEY);
-            dt = Agent_Conn.ActiveucClient.GetDataReader(Newsql, "COLLEGE_DETAIL");
+            dt = db.Database.SqlQuery<DataTable>(sql, null).FirstOrDefault();
+            //dt = Agent_Conn.ActiveucClient.GetDataReader(Newsql, "COLLEGE_DETAIL");
             return dt;
         }
 
@@ -506,11 +441,12 @@ WHERE
 T.TEACHER_TYPE='Manager' AND U.IMPORT_TYPE='FIRST'
 AND UNIT_TYPE IN ('Science','Other')
 AND U.UNIVERSITY_KEY='{0}'", UNIID);
-            dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "UNIT_DETAIL");
+            dt = db.Database.SqlQuery<DataTable>(sql, null).FirstOrDefault();
+            //dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "UNIT_DETAIL");
             return dt;
         }
 
-        public static DataTable SelectUnit(string UNIKEY)
+        public DataTable SelectUnit(string UNIKEY)
         {
             DataTable dt;
             string unitSql = string.Format(@"SELECT U.UNIT_NAME,U.UNIT_TYPE,U.AREA_PHONE_NUMBER+'-'+U.PHONE AS PHONE,U.EXTENSION,U.AREA_FAX_NUMBER+'-'+U.FAX AS FAX,U.E_MAIL,U.WEB_ADDRESS
@@ -518,7 +454,8 @@ AND U.UNIVERSITY_KEY='{0}'", UNIID);
 FROM SYS_B_UNIT U
 
 WHERE UNIVERSITY_KEY='{0}' ", UNIKEY);
-            dt = Agent_Conn.ActiveucClient.GetDataReader(unitSql, "Unit");
+            dt = db.Database.SqlQuery<DataTable>(sql, null).FirstOrDefault();
+            //dt = Agent_Conn.ActiveucClient.GetDataReader(unitSql, "Unit");
             return dt;
         }
 

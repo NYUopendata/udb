@@ -2097,6 +2097,13 @@
     <Content Include="Scripts\adminBootstrap\jasny-bootstrap.js" />
     <Content Include="Scripts\adminBootstrap\jasny-bootstrap.min.js" />
     <Content Include="Areas\Backend\Views\Account\_PartialLoginForm.cshtml" />
+    <Content Include="Areas\Backend\Views\Verification\QcPublished\_PublishedList.cshtml" />
+    <Content Include="Areas\Backend\Views\Verification\QcPublished\PublishedEdit.cshtml" />
+    <Content Include="Areas\Backend\Views\Verification\QcPublishedError\_Create.cshtml" />
+    <Content Include="Areas\Backend\Views\Verification\QcPublishedError\_Delete.cshtml" />
+    <Content Include="Areas\Backend\Views\Verification\QcPublishedError\_Edit.cshtml" />
+    <Content Include="Areas\Backend\Views\Verification\QcPublishedError\_Index.cshtml" />
+    <Content Include="Areas\Backend\Views\Verification\QcPublishedError\_List.cshtml" />
     <None Include="Scripts\jquery-3.3.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.3.1.js" />
     <Content Include="Scripts\jquery-3.3.1.min.js" />

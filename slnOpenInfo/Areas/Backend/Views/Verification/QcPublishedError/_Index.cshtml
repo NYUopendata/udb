@@ -1,0 +1,117 @@
+﻿@using C1MvcQueryCheck.Helpers;
+@using C1MvcQueryCheck.Helpers.UI;
+@using C1MvcQueryCheck.Models
+@using C1MvcQueryCheck.Models.FormModel
+@model FormModel<IP_Web.DataAccess.IP.SYS_PAPER_ERROR_LIST>
+
+
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <strong>Error List</strong>
+    </div>
+
+    <table class="table table-hover">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Entity.ERROR_KIND)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Entity.ERROR_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Entity.COMMENT)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Entity.TRX_DATE)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Entity.TRX_USER_KEY)
+            </th>
+            <th>
+                @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "Add", "Create", "PaperList", routeValues: new { UNIVERSITY_KEY = ViewBag.UNIVERSITY_KEY }, htmlAttributes: new { data_modal = "", @class = "btn btn-primary pull-right" })
+            </th>
+        </tr>
+        @if (Model.DataList.ToList().Count() > 0)
+        {
+            foreach (var item in Model.DataList.ToList())
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ERROR_KIND)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ERROR_ID)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.COMMENT)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TRX_DATE)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TRX_USER_KEY)
+                    </td>
+                    <td>
+                        <div class="pull-right">
+                            @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", "PaperList", routeValues: new { ERROR_KEY = item.ERROR_KEY }, htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
+                            &nbsp;
+                            @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete", "PaperList", routeValues: new { ERROR_KEY = item.ERROR_KEY }, htmlAttributes: new { data_modal = "", @class = "btn btn-danger" })
+
+                        </div>
+                    </td>
+                </tr>
+            }
+        }
+    </table>
+
+</div>
+
+@* ! @Script.Render is not supported in partials - for extensions see: http://stackoverflow.com/a/13765578/209259
+
+    @Scripts.Render("~/bundles/modalform")
+
+*@
+
+<script type="text/javascript">
+
+
+    $(function () {
+        $.ajaxSetup({ cache: false });
+
+        $("a[data-modal]").on("click", function (e) {
+            // hide dropdown if any (this is used wehen invoking modal from link in bootstrap dropdown )
+            //$(e.target).closest('.btn-group').children('.dropdown-toggle').dropdown('toggle');
+
+            $('#myModalContent').load(this.href, function () {
+                $('#myModal').modal({
+                    /*backdrop: 'static',*/
+                    keyboard: true
+                }, 'show');
+                bindForm(this);
+            });
+            return false;
+        });
+    });
+
+    function bindForm(dialog) {
+        $('form', dialog).submit(function () {
+            $.ajax({
+                url: this.action,
+                type: this.method,
+                data: $(this).serialize(),
+                success: function (result) {
+                    if (result.success) {
+                        $('#myModal').modal('hide');
+                        $('#replacetarget').load(result.url); //  Load data from the server and place the returned HTML into the matched element
+                    } else {
+                        $('#myModalContent').html(result);
+                        bindForm(dialog);
+                    }
+                }
+            });
+            return false;
+        });
+    }
+</script>
+
+
