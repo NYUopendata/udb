@@ -53,6 +53,7 @@
     <Compile Include="OpenData\Interface\ISirdRegularTeacherClassHour.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversiytRegularTeacherClassHour.cs" />
     <Compile Include="OpenData\Interface\ISirdRegularResearchers.cs" />
+    <Compile Include="OpenData\Interface\ISirdUniversityUnqualifiedAcadDirector.cs" />
     <Compile Include="OpenData\Interface\IStatUniversityRegularTeacherYearRatio.cs" />
     <Compile Include="OpenData\Interface\IStatForeignTeacherUniversity.cs" />
     <Compile Include="OpenData\Interface\IStatForeignTeacher.cs" />
@@ -69,6 +70,7 @@
     <Compile Include="OpenData\SirdUniversiytRegularTeacherClassHour.cs" />
     <Compile Include="OpenData\SirdRegularResearchers.cs" />
     <Compile Include="OpenData\StatUniversityRegularTeacherYearRatio.cs" />
+    <Compile Include="OpenData\SirdUniversityUnqualifiedAcadDirector.cs" />
     <Compile Include="OpenData\StatUniversityTeacherStudentRatio.cs" />
     <Compile Include="OpenData\StatStatForeignTeacherUniversity.cs" />
     <Compile Include="OpenData\StatStatForeignTeacher.cs" />

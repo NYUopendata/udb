@@ -343,6 +343,7 @@
     <Compile Include="Controllers\Report\Teahcer\StatUniversityRegularTeacherYearRatioController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatForeignTeacherUniversityController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatForeignTeacherController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\SirdUniversityUnqualifiedAcadDirectorController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatUniversityTeacherStudentRatioController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatUniversityPartTimeTeacherController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatPartTimeTeacherController.cs" />
@@ -486,6 +487,7 @@
     <Compile Include="Models\PageParameter\Teacher\StatUniversityRegularTeacherYearRatioParameterRequest.cs" />
     <Compile Include="Models\PageParameter\Teacher\StatForeignTeacherUniversityParameterRequest.cs" />
     <Compile Include="Models\PageParameter\Teacher\StatForeignTeacherParameterRequest.cs" />
+    <Compile Include="Models\PageParameter\Teacher\SirdUniversityUnqualifiedAcadDirectorParameterRequest.cs" />
     <Compile Include="Models\PageParameter\Teacher\StatUniversityTeacherStudentRatioParameterRequest.cs" />
     <Compile Include="Models\PageParameter\Teacher\StatUniversityPartTimeTeacherParameterRequest.cs" />
     <Compile Include="Models\PageParameter\Teacher\StatPartTimeTeacherParameterRequest.cs" />
@@ -2300,6 +2302,8 @@
     <Content Include="Scripts\jquery-3.3.1.slim.min.map" />
     <Content Include="Scripts\jquery-3.3.1.min.map" />
     <Content Include="Views\Historical\_PartialDataDownload_From_106.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityUnqualifiedAcadDirectorList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityUnqualifiedAcadDirectorFilter.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

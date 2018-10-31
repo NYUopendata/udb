@@ -56,6 +56,7 @@
     <Compile Include="OpenData\Interface\IStatUniversityRegularTeacherYearRatioService.cs" />
     <Compile Include="OpenData\Interface\IStatForeignTeacherUniversityService.cs" />
     <Compile Include="OpenData\Interface\IStatForeignTeacherService.cs" />
+    <Compile Include="OpenData\Interface\ISirdUniversityUnqualifiedAcadDirectorService.cs" />
     <Compile Include="OpenData\Interface\IStatUniversityTeacherStudentRatioService.cs" />
     <Compile Include="OpenData\Interface\IStatUniversityPartTimeTeacherService.cs" />
     <Compile Include="OpenData\Interface\IStatPartTimeTeacherService.cs" />
@@ -71,6 +72,7 @@
     <Compile Include="OpenData\StatUniversityRegularTeacherYearRatioService.cs" />
     <Compile Include="OpenData\StatForeignTeacherUniversityService.cs" />
     <Compile Include="OpenData\StatForeignTeacherService.cs" />
+    <Compile Include="OpenData\SirdUniversityUnqualifiedAcadDirectorService.cs" />
     <Compile Include="OpenData\StatUniversityTeacherStudentRatioService.cs" />
     <Compile Include="OpenData\StatUniversityPartTimeTeacherService.cs" />
     <Compile Include="OpenData\StatPartTimeTeacherService.cs" />
@@ -86,6 +88,7 @@
     <Compile Include="OpenData\ViewModel\SirdRegularResearchersViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatUniversityRegularTeacherYearRatioViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatForeignTeacherViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\SirdUniversityUnqualifiedAcadDirectorViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatUniversityTeacherStudentRatioViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatUniversityPartTimeTeacherViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatPartTimeTeacherViewModel.cs" />
