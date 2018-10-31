@@ -52,14 +52,13 @@ namespace IP_Web.Service.Teacher.OpenData
                                  BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
                                  UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
                                  UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-                               
-                                 D_6_COUNT = opendataStudent.D_6_COUNT,
-                                 D_7_COUNT = (int)opendataStudent.D_7_COUNT,
-                                 D_8_COUNT = (int)opendataStudent.D_8_COUNT,
-                                 D_9_COUNT = (int)opendataStudent.D_9_COUNT,
-                                 D_10_COUNT = (int)opendataStudent.D_10_COUNT,
-                                 D_11_COUNT = (int)opendataStudent.D_11_COUNT,
-                                 D_12_COUNT = (int)opendataStudent.D_12_COUNT,
+								 AREA=opendataStudent.AREA,
+								 D_5_COUNT=opendataStudent.D_5_COUNT.Value,
+                                 D_6_COUNT = opendataStudent.D_6_COUNT.Value,
+                                 D_7_COUNT = opendataStudent.D_7_COUNT.Value,
+                                 D_8_COUNT = opendataStudent.D_8_COUNT.Value,
+                                 D_9_COUNT = opendataStudent.D_9_COUNT.Value,
+                                 
                                  
                                  ACTIVE = opendataStudent.ACTIVE
                              }).OrderBy(x => x.YEAR)

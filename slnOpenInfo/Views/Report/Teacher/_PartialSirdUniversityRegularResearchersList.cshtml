@@ -50,37 +50,32 @@
                     @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                 </th>
 
-                <th id="level" class="text-center" rowspan="2" style="vertical-align:middle">
-                    等級
+                <th id="AREA" class="text-center" rowspan="2" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.AREA)
                 </th>
-                               
 
-                <th id="p1" class="text-center" colspan="3" style="vertical-align:middle">
-                    有支領彈性薪資之專任研究人員及博士後研究人員數
+                <th id="p1" class="text-center" colspan="4" style="vertical-align:middle">
+                    各等級 專任研究人員數
                 </th>
-                <th id="p2" class="text-center" colspan="3" style="vertical-align:middle">
-                    無支領彈性薪資之專任研究人員及博士後研究人員數
+
+                <th id="p2" class="text-center" rowspan="2" style="vertical-align:middle">
+                    博士後研究人員數
                 </th>
+
             </tr>
             <tr>
                 <th id="t1" header="p1" class="text-center" style="vertical-align:middle">
-                    男
+                    研究員
                 </th>
                 <th id="t2" header="p1" class="text-center" style="vertical-align:middle">
-                    女
+                    副研究員
                 </th>
                 <th id="t3" header="p1" class="text-center" style="vertical-align:middle">
-                    小計
+                    助理研究員
                 </th>
-                <th id="t4" header="p2" class="text-center" style="vertical-align:middle">
-                    男
-                </th>
-                <th id="t5" header="p2" class="text-center" style="vertical-align:middle">
-                    女
-                </th>
-                <th id="t6" header="p1" class="text-center" style="vertical-align:middle">
-                    小計
-                </th>
+                <th id="t4" header="p1" class="text-center" style="vertical-align:middle">
+                    研究助理
+                </th>                
             </tr>
         </thead>
         <tbody>
@@ -89,7 +84,7 @@
                 if (Model.DataList.Count() == 0)
                 {
             <tr role="row">
-                <td colspan="12">無相關統計資料</td>
+                <td colspan="11">無相關統計資料</td>
             </tr>
                 }
                 else
@@ -112,36 +107,28 @@
                 <td headers="UNIVERSITY_NAME" class="text-left">
                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                 </td>
-                           
 
                 <td headers="area" class="text-left">
-                    @Html.DisplayFor(modelItem => item.D_6_COUNT)
+                    @Html.DisplayFor(modelItem => item.AREA)
                 </td>
-              
-                <td headers="p1 t1" class="text-right">
-                    @*@string.Format("{0:#,##0.#####}", item.D_8_COUNT)*@
-                    @Html.DisplayFor(modelItem => item.D_7_COUNT)
+
+
+                <td headers="p1 t1" class="text-left">
+                    @string.Format("{0:#,##0.#####}", item.D_5_COUNT)
                 </td>
+
                 <td headers="p1 t2" class="text-right">
-                    @*@string.Format("{0:#,##0.#####}", item.D_8_COUNT)*@
-                    @Html.DisplayFor(modelItem => item.D_8_COUNT)
+                    @string.Format("{0:#,##0.#####}", item.D_6_COUNT)
                 </td>
                 <td headers="p1 t3" class="text-right">
-                    @*@string.Format("{0:#,##0.#####}", item.D_8_COUNT)*@
-                    @Html.DisplayFor(modelItem => item.D_9_COUNT)
+                    @string.Format("{0:#,##0.#####}", item.D_7_COUNT)
                 </td>
-                <td headers="p2 t4" class="text-right">
-                    @*@string.Format("{0:#,##0.#####}", item.D_7_COUNT)*@
-                    @Html.DisplayFor(modelItem => item.D_10_COUNT)
+                <td headers="p1 t4" class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_8_COUNT)
                 </td>
-                <td headers="p2 t5" class="text-right">
-                    @*@string.Format("{0:#,##0.#####}", item.D_8_COUNT)*@
-                    @Html.DisplayFor(modelItem => item.D_11_COUNT)
-                </td>
-                <td headers="p2 t6" class="text-right">
-                    @*@string.Format("{0:#,##0.#####}", item.D_8_COUNT)*@
-                    @Html.DisplayFor(modelItem => item.D_12_COUNT)
-                </td>              
+                <td headers="p2" class="text-right">
+                    @string.Format("{0:#,##0.#####}", item.D_9_COUNT)
+                </td>               
 
             </tr>
                     }
@@ -200,12 +187,17 @@
                 <td><p>學校名稱</p></td>
                 <td><p>係指【學校校名】。</p></td>
             </tr>
-         
             <tr>
-                <td><p>等級</p></td>
+                <td><p>國家(地區)區域別</p></td>
+                <td><p>係指該研究人員所屬國籍之國家(地區)區域別，包括【中華民國；東協地區；南亞地區；大陸地區；港澳地區；其他亞洲地區；北美洲地區；中南美洲地區；歐洲地區；非洲地區】之國家，詳細國家之區域別，請參閱後附表。</p></td>
+            </tr>
+
+
+            <tr>
+                <td><p>各等級專任研究人員數及博士後研究人員數</p></td>
                 <td>
                     <p>
-                        係指依【研究員；副研究員；助理研究員；研究助理；博士後研究】等類別統計。
+                        係指依【研究員；副研究員；助理研究員；研究助理；博士後研究】等類別統計。                       
                     </p>
                     <p>
                         1.研究人員：依據「大學研究人員聘任辦法」之規定，係指在大學本職為從事研究工作之專任人員。
@@ -214,40 +206,40 @@
                         (1) 研究員應具下列資格之一：
                     </p>
                     <p>
-                        a. 任大學副研究員3年以上成績優良，並有重要研究成果或專門著作者。
+                        A. 任大學副研究員3年以上成績優良，並有重要研究成果或專門著作者。
                     </p>
                     <p>
-                        b. 具有博士學位或其同等學歷證書，曾在大學或研究機構從事相關之研究工作8年以上，並有重要研究成果或專門著作者。
+                        B. 具有博士學位或其同等學歷證書，曾在大學或研究機構從事相關之研究工作8年以上，並有重要研究成果或專門著作者。
                     </p>
                     <p>
                         (2) 副研究員應具有下列資格之一：
                     </p>
                     <p>
-                        a. 任大學助理研究員3年以上，成績優良，並有重要研究成果或專門著作者。
+                        A. 任大學助理研究員3年以上，成績優良，並有重要研究成果或專門著作者。
                     </p>
                     <p>
-                        b. 具有博士學位或其同等學歷證書，曾在大學或研究機構從事相關之研究工作4年以上，並有重要研究成果或專門著作者。
+                        B. 具有博士學位或其同等學歷證書，曾在大學或研究機構從事相關之研究工作4年以上，並有重要研究成果或專門著作者。
                     </p>
                     <p>
                         (3) 助理研究員應具下列資格之一：
                     </p>
                     <p>
-                        a. 任大學研究助理3年以上，成績優良，並有重要研究成果或專門著作者。
+                        A. 任大學研究助理3年以上，成績優良，並有重要研究成果或專門著作者。
                     </p>
                     <p>
-                        b. 具有博士學位或其同等學歷證書，成績優良，並有專門著作者。
+                        B. 具有博士學位或其同等學歷證書，成績優良，並有專門著作者。
                     </p>
                     <p>
-                        c. 具有碩士學位或其同等學歷證書，曾在大學或研究機構從事相關之研究工作4年以上，並有重要研究成果或專門著作者。
+                        C. 具有碩士學位或其同等學歷證書，曾在大學或研究機構從事相關之研究工作4年以上，並有重要研究成果或專門著作者。
                     </p>
                     <p>
                         (4) 研究助理應具下列資格之一：
                     </p>
                     <p>
-                        a. 具有碩士學位或其同等學歷證書，成績優良，並有專門著作者。
+                        A. 具有碩士學位或其同等學歷證書，成績優良，並有專門著作者。
                     </p>
                     <p>
-                        b. 具有學士學位後，曾在大學或研究機構從事相關之研究工作六年以上，並有研究成果或專門著作者。
+                        B. 具有學士學位後，曾在大學或研究機構從事相關之研究工作六年以上，並有研究成果或專門著作者。
                     </p>
                     <p>
                         2.博士後研究係指具博士學位，經學校聘用之編制外全時間能獨立進行或主持研究計畫者。
@@ -255,19 +247,7 @@
 
                 </td>
             </tr>
-            <tr>
-                <td><p>國籍</p></td>
-                <td>
-                    <p>係指教師所屬國籍為「本國籍」或「外國籍」。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>是否支領彈性薪資</p></td>
-                <td>
-                    <p>係指學校研究人員是否符合【延攬及留住大專校院特殊優秀人才實施彈性薪資方案】規定支領彈性薪資，以下為統計「是」者，彈性薪資之來源為何：(1)國立大學校務基金5項自籌收入及學雜費收入/私立大學自籌款。(2)邁向頂尖大學計畫。(3)獎勵大學教學卓越計畫。(4)行政院科技部「補助大專校院獎勵特殊優秀人才措施」專款經費。(5)教育部編列經費，即為依照「教育部補助未獲發展國際一流大學及頂尖研究中心計畫或獎勵大學教學卓越計畫之大專院校實施特殊優秀人才彈性薪資申請方案審查作業原則」之專款經費。</p>
-
-                </td>
-            </tr>
+            
             <tr>
                 <td><p>資料來源</p></td>
                 <td>

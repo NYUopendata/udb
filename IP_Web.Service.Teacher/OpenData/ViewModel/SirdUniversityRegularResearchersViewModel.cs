@@ -32,24 +32,24 @@ namespace IP_Web.Service.Teacher.OpenData.ViewModel
         public string UNIVERSITY_TYPE_NAME { get; set; }
         [Display(Name = "學校名稱")]
         public string UNIVERSITY_NAME { get; set; }
-       
-       
-        [Display(Name = "等級")]
-        public string D_6_COUNT { get; set; }
-        [Display(Name = "男")]
-        public int D_7_COUNT { get; set; }
-        [Display(Name = "女")]
-        public int D_8_COUNT { get; set; }
-        [Display(Name = "小計")]
-        public int D_9_COUNT { get; set; }
-        [Display(Name = "男")]
-        public int D_10_COUNT { get; set; }
-        [Display(Name = "女")]
-        public int D_11_COUNT { get; set; }
 
-        [Display(Name = "小計")]
-        public int D_12_COUNT { get; set; }
-        
+		[Display(Name = "國家(地區)區域別")]
+		public string AREA { get; set; }
+
+		/// <summary>
+		/// 各等級 專任研究人員數
+		/// </summary>
+		[Display(Name = "研究員")]
+        public int D_5_COUNT { get; set; }
+        [Display(Name = "副研究員")]
+        public int D_6_COUNT { get; set; }
+        [Display(Name = "副研究員")]
+        public int D_7_COUNT { get; set; }
+        [Display(Name = "研究助理")]
+        public int D_8_COUNT { get; set; }
+        [Display(Name = "博士後研究人員數")]
+        public int D_9_COUNT { get; set; }
+     
 
 
 		[Display(Name = "有效資料")]

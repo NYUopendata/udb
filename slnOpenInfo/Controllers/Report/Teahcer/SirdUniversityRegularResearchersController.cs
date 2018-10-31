@@ -71,7 +71,7 @@ namespace OpenData.Controllers.Report.Teahcer
         {
             get
             {
-                string[] sheet_header =  {this.FormName,"學年度", "學期", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "等級", "有支領彈性薪資之專任研究人員及博士後研究人員數-男", "有支領彈性薪資之專任研究人員及博士後研究人員數-女", "無支領彈性薪資之專任研究人員及博士後研究人員數-小計", "有支領彈性薪資之專任研究人員及博士後研究人員數-男", "無支領彈性薪資之專任研究人員及博士後研究人員數-女", "無支領彈性薪資之專任研究人員及博士後研究人員數-小計" };
+                string[] sheet_header =  {this.FormName,"學年度", "學期", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "國家(地區)區域別", "各等級 專任研究人員數-研究員", "各等級 專任研究人員數-副研究員", "各等級 專任研究人員數-助理研究員", "各等級 專任研究人員數-研究助理", "博士後研究人員數" };
 
                 return sheet_header;
             }
@@ -80,7 +80,7 @@ namespace OpenData.Controllers.Report.Teahcer
         {
             get
             {
-                string[] columnList = { "YEAR", "SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME",  "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT", "D_11_COUNT", "D_12_COUNT" };
+                string[] columnList = { "YEAR", "SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","AREA","D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT" };
                 return columnList;
             }
         }
