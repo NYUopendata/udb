@@ -34,74 +34,45 @@
     <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
         <thead>
             <tr role="row">
-                <th id="YEAR" class="text-center" rowspan="3" style="vertical-align:middle">
+                <th id="YEAR" class="text-center" rowspan="2" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.YEAR)
                 </th>
-                <th id="BUILD_TYPE_NAME" class="text-center" rowspan="3" style="vertical-align:middle">
+                <th id="BUILD_TYPE_NAME" class="text-center" rowspan="2" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                 </th>
-                <th id="UNIVERSITY_TYPE_NAME" class="text-center" rowspan="3" style="vertical-align:middle">
+                <th id="UNIVERSITY_TYPE_NAME" class="text-center" rowspan="2" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                 </th>
-                <th id="UNIVERSITY_NAME" class="text-center" rowspan="3" style="vertical-align:middle">
+                <th id="UNIVERSITY_NAME" class="text-center" rowspan="2" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                 </th>
 
-                <th id="t1" class="text-center" rowspan="3" style="vertical-align:middle">
-                    專任教師數
+                <th id="t1" class="text-center" rowspan="2" style="vertical-align:middle">
+                    專任教師數(不含其他教師)
                 </th>
 
-                <th id="t2" class="text-center" colspan="11" style="vertical-align:middle">
+                <th id="t2" class="text-center" colspan="5" style="vertical-align:middle">
                     編制外專任教師數
                 </th>
-                <th id="rate" class="text-center" rowspan="3" style="vertical-align:middle">
+                <th id="rate" class="text-center" rowspan="2" style="vertical-align:middle">
                     編制外專任教師數之比率
                 </th>
-            </tr>
-            <tr>
-                <th id="tp1" header="t2" class="text-center" style="vertical-align:middle">
-                    教師總數
-                </th>
-                <th id="tp2" header="t2" colspan="5" class="text-center" style="vertical-align:middle">
-                    專案教學人員
-                </th>
-                <th id="tp3" header="t2" colspan="5" class="text-center" style="vertical-align:middle">
-                    專業技術人員
-                </th>
-            </tr>
+            </tr>          
 
             <tr>
-                <th id="c1" header="t2 tp1" class="text-center" style="vertical-align:middle">
-                    總計
-                </th>
-                <th id="c2" header="t2 tp2" class="text-center" style="vertical-align:middle">
-                    小計
-                </th>
-                <th id="c3" header="t2 tp2" class="text-center" style="vertical-align:middle">
+                <th id="c1" header="t2" class="text-center" style="vertical-align:middle">
+                    總數
+                </th>              
+                <th id="c2" header="t2" class="text-center" style="vertical-align:middle">
                     教授
                 </th>
-                <th id="c4" header="t2 tp2" class="text-center" style="vertical-align:middle">
+                <th id="c3" header="t2" class="text-center" style="vertical-align:middle">
                     副教授
                 </th>
-                <th id="c5" header="t2 tp2" class="text-center" style="vertical-align:middle">
+                <th id="c4" header="t2" class="text-center" style="vertical-align:middle">
                     助理教授
                 </th>
-                <th id="c6" header="t2 tp2" class="text-center" style="vertical-align:middle">
-                    講師
-                </th>
-                <th id="c7" header="t2 tp3" class="text-center" style="vertical-align:middle">
-                    小計
-                </th>
-                <th id="c8" header="t2 tp3" class="text-center" style="vertical-align:middle">
-                    教授
-                </th>
-                <th id="c9" header="t2 tp3" class="text-center" style="vertical-align:middle">
-                    副教授
-                </th>
-                <th id="c10" header="t2 tp3" class="text-center" style="vertical-align:middle">
-                    助理教授
-                </th>
-                <th id="c11" header="t2 tp3"  class="text-center" style="vertical-align:middle">
+                <th id="c5" header="t2" class="text-center" style="vertical-align:middle">
                     講師
                 </th>
             </tr>
@@ -113,7 +84,7 @@
                 if (Model.DataList.Count() == 0)
                 {
             <tr role="row">
-                <td colspan="17">無相關統計資料</td>
+                <td colspan="11">無相關統計資料</td>
             </tr>
                 }
                 else
@@ -140,43 +111,24 @@
                     @Html.DisplayFor(modelItem => item.D_5_COUNT)
                 </td>
 
-                <td header="t2 tp1 c1" class="text-right">
+                <td header="t2 c1" class="text-right">
                     @Html.DisplayFor(modelItem => item.D_6_COUNT)
                 </td>
-                <td header="t2 tp2 c2" class="text-right">
+                <td header="t2 c2" class="text-right">
                     @Html.DisplayFor(modelItem => item.D_7_COUNT)
                 </td>
-                <td header="t2 tp2 c3" class="text-right">
+                <td header="t2 c3" class="text-right">
                     @Html.DisplayFor(modelItem => item.D_8_COUNT)
                 </td>
-                <td header="t2 tp2 c4" class="text-right">
+                <td header="t2 c4" class="text-right">
                     @Html.DisplayFor(modelItem => item.D_9_COUNT)
                 </td>
-                <td header="t2 tp2 c5" class="text-right">
+                <td header="t2 c5" class="text-right">
                     @Html.DisplayFor(modelItem => item.D_10_COUNT)
-                </td>
-                <td header="t2 tp2 c6" class="text-right">
-                    @Html.DisplayFor(modelItem => item.D_11_COUNT)
-                </td>
-
-                <td header="t2 tp3 c7" class="text-right">
-                    @Html.DisplayFor(modelItem => item.D_12_COUNT)
-                </td>
-                <td header="t2 tp3 c8" class="text-right">
-                    @Html.DisplayFor(modelItem => item.D_13_COUNT)
-                </td>
-                <td header="t2 tp3 c9" class="text-right">
-                    @Html.DisplayFor(modelItem => item.D_14_COUNT)
-                </td>
-                <td header="t2 tp3 c10" class="text-right">
-                    @Html.DisplayFor(modelItem => item.D_15_COUNT)
-                </td>
-                <td header="t2 tp3 c11" class="text-right">
-                    @Html.DisplayFor(modelItem => item.D_16_COUNT)
-                </td>
+                </td>               
 
                 <td header="rate" class="text-right">
-                    @Html.DisplayFor(modelItem => item.D_17_COUNT)
+                    @Html.DisplayFor(modelItem => item.D_11_COUNT)
                 </td>
 
             </tr>
@@ -234,32 +186,31 @@
             </tr>
          
             <tr>
-                <td><p>專任教師數</p></td>
+                <td><p>專任教師數(不含其他教師)</p></td>
                 <td>
                     <p>
-                        係指學校依「教師法」、「教育人員任用條例」、「大學聘任專業技術人員擔任教學辦法」、「國立大學校務基金進用教學人員研究人員及工作人員實施原則」、「學校教職員退休條例」、「學校法人及其所屬私立學校教職員退休撫卹離職資遣條例」、「公立專科以上學校辦理教授副教授延長服務案件處理要點」、學校制定「專任教師基本授課時數」等相關規定聘任之專任教師人數，包括任教中、帶職帶薪、留職停薪及借調到政府單位之專任教師，但不包括借調至他校或民間之專任教師。
+                        係指學校依「教師法」、「教育人員任用條例」、「大學聘任專業技術人員擔任教學辦法」、「國立大學校務基金進用教學人員研究人員及工作人員實施原則」、「專科學校專業及技術教師遴聘辦法」、「學校教職員退休條例」、「學校法人及其所屬私立學校教職員退休撫卹離職資遣條例」、「公立專科以上學校辦理教授副教授延長服務案件處理要點」、學校制定「專任教師基本授課時數」等相關規定聘任之專任教師人數，包括任教中、帶職帶薪、留職停薪及借調到政府單位之專任教師，但不包括借調至他校或民間之專任教師及其他教師(軍訓教官、護理教師)等。
                     </p>
 
                 </td>
             </tr>
             <tr>
-                <td><p>編制外專任教師數</p></td>
+                <td><p>編制外專任教師數(不包括其他教師)</p></td>
                 <td>
-                    <p>1.	教師總數：係指學校依相關規定聘任之專任【專案教學人員】及【專業技術人員】之教師人數加總。</p>
-                    <p>2.	各職級編制外專任教師數：係指學校依相關規定「聘任」【專案教學人員】及【專業技術人員】之專任【教授、副教授、助理教授、講師】等職級之人數。</p>
+                    <p>係指學校依相關規定「聘任」之專任編制外教師人數，包括專案教學人員、專業技術人員及專業技術教師等類教師，但不包括其他教師(軍訓教官、護理教師)，並按學校「聘任」之【教授；副教授；助理教授；講師(聘書職級)】職級呈現。</p>
                 </td>
             </tr>
             <tr>
                 <td><p>編制外專任教師數之比率</p></td>
                 <td>
-                    <p>係指學校【編制外專任教師數】占【專任教師數】之比率。</p>
+                    <p>係指學校【編制外專任教師數(不包括其他教師)】占【專任教師數(不含其他教師)】之比率。</p>
 
                 </td>
             </tr>
             <tr>
                 <td><p>資料來源</p></td>
                 <td>
-                    <p>資料由【教育部高教司大學校院校務資料庫】、【教育部技職司技專校院校務資料庫】提供，並以每年10月15日為統計基準日。</p>
+                    <p>資料由【教育部人事處】、【教育部高教司】、【教育部技職司】提供，並以每年10月15日為統計基準日。</p>
                 </td>
             </tr>
         </tbody>

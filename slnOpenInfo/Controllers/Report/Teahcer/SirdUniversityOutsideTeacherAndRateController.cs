@@ -72,9 +72,10 @@ namespace OpenData.Controllers.Report.Teahcer
             get
             {
                 string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱"
-						, "專任教師數", "編制外專任教師數-教師總數總計"
-						, "編制外專任教師數-專案教學人員小計", "編制外專任教師數-專案教學人員教授", "編制外專任教師數-專案教學人員副教授", "編制外專任教師數-專案教學人員助理教授", "編制外專任教師數-專案教學人員講師"
-						, "編制外專任教師數-專業技術人員小計", "編制外專任教師數-專業技術人員教授", "編制外專任教師數-專業技術人員副教授", "編制外專任教師數-專業技術人員助理教授", "編制外專任教師數-專業技術人員講師"
+						, "專任教師數"
+						, "編制外專任教師數-總數", "編制外專任教師數-教授", "編制外專任教師數-副教授", "編制外專任教師數-助理教授", "編制外專任教師數-講師"
+						//, "編制外專任教師數-專案教學人員小計", "編制外專任教師數-專案教學人員教授", "編制外專任教師數-專案教學人員副教授", "編制外專任教師數-專案教學人員助理教授", "編制外專任教師數-專案教學人員講師"
+						//, "編制外專任教師數-專業技術人員小計", "編制外專任教師數-專業技術人員教授", "編制外專任教師數-專業技術人員副教授", "編制外專任教師數-專業技術人員助理教授", "編制外專任教師數-專業技術人員講師"
 						, "編制外專任教師數之比率"
 				};
 
@@ -86,10 +87,11 @@ namespace OpenData.Controllers.Report.Teahcer
             get
             {
                 string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-						,  "D_5_COUNT",  "D_6_COUNT"
-						, "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT", "D_11_COUNT"
-						, "D_12_COUNT", "D_13_COUNT" , "D_14_COUNT" , "D_15_COUNT" , "D_16_COUNT" 
-						, "D_17_COUNT"
+						,  "D_5_COUNT"
+						,  "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT"
+						, "D_11_COUNT"
+						//, "D_12_COUNT", "D_13_COUNT" , "D_14_COUNT" , "D_15_COUNT" , "D_16_COUNT" 
+						//, "D_17_COUNT"
 				};
                 return columnList;
             }

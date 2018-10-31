@@ -30,7 +30,7 @@ namespace IP_Web.Service.Teacher.OpenData.ViewModel
         [Display(Name = "學校名稱")]
         public string UNIVERSITY_NAME { get; set; }
 
-        [Display(Name = "專任教師數")]
+        [Display(Name = "專任教師數(不含其他教師)")]
         public int D_5_COUNT { get; set; }
 
 		/// <summary>
@@ -40,70 +40,35 @@ namespace IP_Web.Service.Teacher.OpenData.ViewModel
         public int D_6_COUNT { get; set; }
 
 		/// <summary> 
-		/// 編制外專任教師數-專案教學人員 小計
-		/// </summary>
-		[Display(Name = "小計")]
-        public int D_7_COUNT { get; set; }
-
-		/// <summary> 
 		/// 編制外專任教師數-專案教學人員 教授
 		/// </summary>
 		[Display(Name = "教授")]
-		public int D_8_COUNT { get; set; }
+		public int D_7_COUNT { get; set; }
 
 		/// <summary> 
 		/// 編制外專任教師數-專案教學人員 副教授
 		/// </summary>
 		[Display(Name = "副教授")]
-		public int D_9_COUNT { get; set; }
+		public int D_8_COUNT { get; set; }
 
 		/// <summary> 
 		/// 編制外專任教師數-專案教學人員 助理教授
 		/// </summary>
 		[Display(Name = "助理教授")]
-		public int D_10_COUNT { get; set; }
+		public int D_9_COUNT { get; set; }
 
 		/// <summary> 
 		/// 編制外專任教師數-專案教學人員 講師
 		/// </summary>
 		[Display(Name = "講師")]
-		public int D_11_COUNT { get; set; }
-
-		/// <summary> 
-		/// 編制外專任教師數-專業技術人員 小計
-		/// </summary>
-		[Display(Name = "小計")]
-		public int D_12_COUNT { get; set; }
-
-		/// <summary> 
-		/// 編制外專任教師數-專業技術人員 教授
-		/// </summary>
-		[Display(Name = "教授")]
-		public int D_13_COUNT { get; set; }
-
-		/// <summary> 
-		/// 編制外專任教師數-專業技術人員 副教授
-		/// </summary>
-		[Display(Name = "副教授")]
-		public int D_14_COUNT { get; set; }
-
-		/// <summary> 
-		/// 編制外專任教師數-專業技術人員 助理教授
-		/// </summary>
-		[Display(Name = "助理教授")]
-		public int D_15_COUNT { get; set; }
-
-		/// <summary> 
-		/// 編制外專任教師數-專業技術人員 講師
-		/// </summary>
-		[Display(Name = "講師")]
-		public int D_16_COUNT { get; set; }
+		public int D_10_COUNT { get; set; }
+				
 
 		/// <summary> 
 		/// 編制外專任教師數之比率
 		/// </summary>
 		[Display(Name = "編制外專任教師數之比率")]
-		public decimal D_17_COUNT { get; set; }
+		public decimal D_11_COUNT { get; set; }
 
 		[Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
