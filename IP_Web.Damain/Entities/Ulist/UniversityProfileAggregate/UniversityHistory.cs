@@ -13,12 +13,24 @@ namespace IP_Web.Damain.Entities.Ulist
     /// </summary>
     public class UniversityHistory
     {
+        /// <summary>
+        /// 統計處學校代碼
+        /// </summary>
         public string StatUniverstityID { get; set; }
 
+        /// <summary>
+        /// 沿革類型
+        /// </summary>
         public string MileStone { get; set; }
 
+        /// <summary>
+        /// 日期
+        /// </summary>
         public string Date { get; set; }
 
+        /// <summary>
+        /// 備註
+        /// </summary>
         public string Remark { get; set; }
     }
 }

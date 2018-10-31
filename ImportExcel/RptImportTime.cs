@@ -1,6 +1,9 @@
 ﻿using ImportExcel.HEIP.Research;
 using ImportExcel.HEIP.Teacher;
 using ImportExcel.OpenData;
+using ImportExcel.OpenData.Research;
+using ImportExcel.OpenData.Student;
+using ImportExcel.OpenData.Teacher;
 using ImportExcel.StatService;
 using ImportExcel.Ulist;
 using System;
@@ -279,6 +282,61 @@ namespace ImportExcel
                         DynamicArgList = this.DynamicArgList
                     };
                     SirdGraduateCreditStructure.ProcessSummary();
+                    break;
+
+                case "SirdFreshmanSourceStatistics":
+                    FrmSirdFreshmanSource FreshmanSource = new FrmSirdFreshmanSource();
+                    FreshmanSource.ProcessSummary();
+                    break;
+
+                case "SirdParticipationStatisticscs":
+                    FrmSirdParticipation Participation = new FrmSirdParticipation();
+                    Participation.ProcessSummary();
+                    break;
+
+                case "SirdUniversityOutsideTeachingStaffPayAndRate":
+                    FrmSirdUniversityOutsideTeachingStaffPayAndRate OutsideTeachingStaffPayAndRate = new FrmSirdUniversityOutsideTeachingStaffPayAndRate();
+                    OutsideTeachingStaffPayAndRate.ProcessSummary();
+                    break;
+
+                case "SirdUniversityOutsideTechnicianPayAndRate":
+                    FrmSirdUniversityOutsideTechnicianPayAndRate OutsideTechnicianPayAndRate = new FrmSirdUniversityOutsideTechnicianPayAndRate();
+                    OutsideTechnicianPayAndRate.ProcessSummary();
+                    break;
+
+                case "StatUniversityTeacherType":
+                    FrmStatUniversityTeacherType StatUniversityTeacherType = new FrmStatUniversityTeacherType();
+                    StatUniversityTeacherType.ProcessSummary();
+                    break;
+
+                case "SirdUniversityOutsideTeacherAndRate":
+                    FrmSirdUniversityOutsideTeacherAndRate OutsideTeacherAndRate = new FrmSirdUniversityOutsideTeacherAndRate();
+                    OutsideTeacherAndRate.ProcessSummary();
+                    break;
+
+                case "SirdUniversityUnqualifiedAcadDirector":
+                    FrmSirdUniversityUnqualifiedAcadDirector SirdUniversityUnqualifiedAcadDirector = new FrmSirdUniversityUnqualifiedAcadDirector();
+                    SirdUniversityUnqualifiedAcadDirector.ProcessSummary();
+                    break;
+
+                case "SirdUniversityRegularResearchers":
+                    FrmSirdUniversityRegularResearchers SirdUniversityRegularResearchers = new FrmSirdUniversityRegularResearchers();
+                    SirdUniversityRegularResearchers.ProcessSummary();
+                    break;
+
+                case "SirdFullTeacherAndForeignExpertAcadExchange":
+                    FrmSirdFullTeacherAndForeignExpertAcadExchange SirdFullTeacherAndForeignExpertAcadExchange = new FrmSirdFullTeacherAndForeignExpertAcadExchange();
+                    SirdFullTeacherAndForeignExpertAcadExchange.ProcessSummary();
+                    break;
+
+                case "SirdInternationalAndCorssStraitSeminar":
+                    FrmSirdInternationalAndCorssStraitSeminar SirdInternationalAndCorssStraitSeminar = new FrmSirdInternationalAndCorssStraitSeminar();
+                    SirdInternationalAndCorssStraitSeminar.ProcessSummary();
+                    break;
+
+                case "SirdRegularTeacherActivities":
+                    FrmSirdRegularTeacherActivities SirdRegularTeacherActivities = new FrmSirdRegularTeacherActivities();
+                    SirdRegularTeacherActivities.ProcessSummary();
                     break;
 
                 case "STAT_STUDENT_STATISTICS":

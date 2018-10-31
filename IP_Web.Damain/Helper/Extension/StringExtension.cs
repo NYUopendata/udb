@@ -74,7 +74,7 @@ namespace IP_Web.Damain.Helper.Extension
                         continue;
                     }
                 }
-                if (StringExtension.isChinese(paramchar.Current.ToString()))
+                if (StringExtension.IsChinese(paramchar.Current.ToString()))
                 {
                     DecodeString = paramchar.Current.ToString();
                     _CorrectString += DecodeString;

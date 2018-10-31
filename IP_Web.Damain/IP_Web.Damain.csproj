@@ -83,6 +83,7 @@
     <Compile Include="Helper\Domain\Interface\Handles.cs" />
     <Compile Include="Helper\Domain\Interface\IAggregateRoot.cs" />
     <Compile Include="Helper\Domain\Interface\IDomainEventRepository.cs" />
+    <Compile Include="Helper\Export\GemBoxDocument.cs" />
     <Compile Include="Helper\Extension\IntExtension.cs" />
     <Compile Include="Helper\Extension\StringExtension.cs" />
     <Compile Include="Helper\Logging\Interface\IRequestCorrelationIdentifier.cs" />

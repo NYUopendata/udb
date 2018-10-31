@@ -9,24 +9,56 @@ namespace IP_Web.Damain.Entities.Ulist
     public class SchoolSystem : BaseEntity
     {
         public string DepartmentKey { get; set; }
-        public string SchoolSystemID { get; set; }
 
+        /// <summary>
+        /// 外部資料庫學制代碼
+        /// </summary>
+        public string ExtenalSchoolSystemId { get; set; }
+
+        /// <summary>
+        /// 學制代碼
+        /// </summary>
+        public string SchoolSystemId { get; set; }
+
+        /// <summary>
+        /// 學制名稱
+        /// </summary>
         public string SchoolSystemName { get; set; }
 
+        /// <summary>
+        /// 班別名稱
+        /// </summary>
         public string ClassName { get; set; }
 
+        /// <summary>
+        /// 停招狀態
+        /// </summary>
         public string Status { get; set; }
 
-        public string Degree { get; set; }
-
+        //public string Degree { get; set; }
+        /// <summary>
+        /// 最高畢業學分
+        /// </summary>
         public decimal MaxRequiredCredit { get; set; }
 
-        public decimal RequireCredit { get; set; }
+        /// <summary>
+        /// 畢業學分
+        /// </summary>
+        public decimal RequiredCredit { get; set; }
 
+        /// <summary>
+        /// 最高修業年限
+        /// </summary>
         public decimal MaxRequiredYear { get; set; }
 
+        /// <summary>
+        /// 修業年限
+        /// </summary>
         public decimal RequiredYear { get; set; }
 
+        /// <summary>
+        /// 備註
+        /// </summary>
         public string Remark { get; set; }
     }
 }

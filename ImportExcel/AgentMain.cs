@@ -654,117 +654,117 @@ namespace ImportExcel
 
         private void button64_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS);
+            ProcRptImportTime(Procedure.OpenData.Student.HedbAndTvedb.SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS);
         }
 
         private void button65_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.SIRD_STUDY_SITUATION_STATISTICS);
+            ProcRptImportTime(Procedure.OpenData.Student.HedbAndTvedb.SIRD_STUDY_SITUATION_STATISTICS);
         }
 
         private void button66_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.SIRD_ACCOMMODATION_STATUS);
+            ProcRptImportTime(Procedure.OpenData.Student.HedbAndTvedb.SIRD_ACCOMMODATION_STATUS);
         }
 
         private void button67_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.SIRD_ASSISTANCES_FOR_STUDENT);
+            ProcRptImportTime(Procedure.OpenData.Student.HedbAndTvedb.SIRD_ASSISTANCES_FOR_STUDENT);
         }
 
         private void button68_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.SIRD_EMPLOYMENT_COUNSELOR);
+            ProcRptImportTime(Procedure.OpenData.Teacher.HedbAndTvedb.SIRD_EMPLOYMENT_COUNSELOR);
         }
 
         private void button69_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.SIRD_TEACHER_STATISTICS);
+            ProcRptImportTime(Procedure.OpenData.Teacher.HedbAndTvedb.SIRD_TEACHER_STATISTICS);
         }
 
         private void button70_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS);
+            ProcRptImportTime(Procedure.OpenData.Student.HedbAndTvedb.SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS);
         }
 
         private void button71_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.STAT_STUDENT_STATISTICS);
+            ProcRptImportTime(Procedure.OpenData.Student.Stat.STAT_STUDENT_STATISTICS);
         }
 
         private void button72_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.STAT_FOREIGN_STUDENT_STATISTICS);
+            ProcRptImportTime(Procedure.OpenData.Student.Stat.STAT_FOREIGN_STUDENT_STATISTICS);
         }
 
         private void button73_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS);
+            ProcRptImportTime(Procedure.OpenData.Student.Stat.STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS);
         }
 
         private void button74_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.STAT_SYSTEM_REGISTRATION_RATE_STATISTICS);
+            ProcRptImportTime(Procedure.OpenData.Student.Stat.STAT_SYSTEM_REGISTRATION_RATE_STATISTICS);
         }
 
         private void button75_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS);
+            ProcRptImportTime(Procedure.OpenData.Student.Stat.STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS);
         }
 
         private void button76_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.STAT_SUSPEND_STUDENT_STATISTICS);
+            ProcRptImportTime(Procedure.OpenData.Student.Stat.STAT_SUSPEND_STUDENT_STATISTICS);
         }
 
         private void button77_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.STAT_DROP_OUT_STUDENT_STATISTICS);
+            ProcRptImportTime(Procedure.OpenData.Student.Stat.STAT_DROP_OUT_STUDENT_STATISTICS);
         }
 
         private void button78_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.STAT_TEACHER_STATISTICS);
+            ProcRptImportTime(Procedure.OpenData.Teacher.Stat.STAT_TEACHER_STATISTICS);
         }
 
         private void button79_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.STAT_ACCOMMODATION_STATUS);
+            ProcRptImportTime(Procedure.OpenData.School.Stat.STAT_ACCOMMODATION_STATUS);
         }
 
         private void button80_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.ACCOUNTING_CASH_FLOWS_STATEMENT);
+            ProcRptImportTime(Procedure.OpenData.Financial.Accounting.ACCOUNTING_CASH_FLOWS_STATEMENT);
         }
 
         private void button81_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.ACCOUNTING_TUITIONS_FEES_INCOME);
+            ProcRptImportTime(Procedure.OpenData.Financial.Accounting.ACCOUNTING_TUITIONS_FEES_INCOME);
         }
 
         private void button82_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.ACCOUNTING_BALANCE_SHEET);
+            ProcRptImportTime(Procedure.OpenData.Financial.Accounting.ACCOUNTING_BALANCE_SHEET);
         }
 
         private void button83_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT);
+            ProcRptImportTime(Procedure.OpenData.Research.HedbAndTvedb.SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT);
         }
 
         private void button84_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS);
+            ProcRptImportTime(Procedure.OpenData.Student.Stat.STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS);
         }
 
         private void button85_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS);
+            ProcRptImportTime(Procedure.OpenData.Student.Stat.STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS);
         }
 
         private void button86_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.STAT_UNIVERSITY_TEACHER_STATISTICS);
+            ProcRptImportTime(Procedure.OpenData.Teacher.Stat.STAT_UNIVERSITY_TEACHER_STATISTICS);
         }
 
         private void button87_Click(object sender, EventArgs e)
@@ -774,102 +774,102 @@ namespace ImportExcel
 
         private void button88_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.STAT_FOREIGN_TEACHER_STATISTICS);
+            ProcRptImportTime(Procedure.OpenData.Teacher.Stat.STAT_FOREIGN_TEACHER_STATISTICS);
         }
 
         private void button89_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.STAT_REGULAR_TEACHER_GROWTH_RATE);
+            ProcRptImportTime(Procedure.OpenData.Teacher.Stat.STAT_REGULAR_TEACHER_GROWTH_RATE);
         }
 
         private void button90_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.STAT_UNIVERSITY_LIBEARY);
+            ProcRptImportTime(Procedure.OpenData.School.Stat.STAT_UNIVERSITY_LIBEARY);
         }
 
         private void button91_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.STAT_UNIVERSITY_LIBEARY_AVG_FEE);
+            ProcRptImportTime(Procedure.OpenData.School.Stat.STAT_UNIVERSITY_LIBEARY_AVG_FEE);
         }
 
         private void button92_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.STAT_UNIVERSITY_AREA_OF_LAND);
+            ProcRptImportTime(Procedure.OpenData.School.Stat.STAT_UNIVERSITY_AREA_OF_LAND);
         }
 
         private void button93_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.SIRD_RESEARCH_AUTHORIZATION_STATISTIC);
+            ProcRptImportTime(Procedure.OpenData.Research.HedbAndTvedb.SIRD_RESEARCH_AUTHORIZATION_STATISTIC);
         }
 
         private void button94_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.SIRD_INTELLECTUAL_PROPERTY_STATISTICS);
+            ProcRptImportTime(Procedure.OpenData.Research.HedbAndTvedb.SIRD_INTELLECTUAL_PROPERTY_STATISTICS);
         }
 
         private void button95_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.SIRD_TEACHER_RESEARCH_SPONSOR);
+            ProcRptImportTime(Procedure.OpenData.Research.HedbAndTvedb.SIRD_TEACHER_RESEARCH_SPONSOR);
         }
 
         private void button96_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.SIRD_COMPULSORY_COURSE_CREDITS);
+            ProcRptImportTime(Procedure.OpenData.School.HedbAndTvedb.SIRD_COMPULSORY_COURSE_CREDITS);
         }
 
         private void button97_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.SIRD_GRADUATE_CREDIT_STRUCTURE);
+            ProcRptImportTime(Procedure.OpenData.School.HedbAndTvedb.SIRD_GRADUATE_CREDIT_STRUCTURE);
         }
 
         private void button98_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION);
+            ProcRptImportTime(Procedure.OpenData.Student.HedbAndTvedb.SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION);
         }
 
         private void button99_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.SIRD_DELAY_GRADUATION_STATISTICS);
+            ProcRptImportTime(Procedure.OpenData.Student.HedbAndTvedb.SIRD_DELAY_GRADUATION_STATISTICS);
         }
 
         private void button100_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.MOE_TUITION_FEE_STANDARD);
+            ProcRptImportTime(Procedure.OpenData.School.Stat.MOE_TUITION_FEE_STANDARD);
         }
 
         private void button101_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.ACCOUNTING_PRIVATE_ALL_INCOMES);
+            ProcRptImportTime(Procedure.OpenData.Financial.Accounting.ACCOUNTING_PRIVATE_ALL_INCOMES);
         }
 
         private void button102_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE);
+            ProcRptImportTime(Procedure.OpenData.Financial.Accounting.ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE);
         }
 
         private void button103_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE);
+            ProcRptImportTime(Procedure.OpenData.Financial.Accounting.ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE);
         }
 
         private void button104_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.ACCOUNTING_WEB_ADDRESS);
+            ProcRptImportTime(Procedure.OpenData.Financial.Accounting.ACCOUNTING_WEB_ADDRESS);
         }
 
         private void button105_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.ACCOUNTING_RELATED_RATIO);
+            ProcRptImportTime(Procedure.OpenData.Financial.Accounting.ACCOUNTING_RELATED_RATIO);
         }
 
         private void button106_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.ACCOUNTING_FINANCIAL_SITUATION);
+            ProcRptImportTime(Procedure.OpenData.Financial.Accounting.ACCOUNTING_FINANCIAL_SITUATION);
         }
 
         private void button107_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.MOE_TUITION_FEE_STANDARD);
+            ProcRptImportTime(Procedure.OpenData.School.Stat.MOE_TUITION_FEE_STANDARD);
         }
 
         private void button108_Click(object sender, EventArgs e)
@@ -879,12 +879,12 @@ namespace ImportExcel
 
         private void button109_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.ACCOUNTING_FINANCIAL_RATIO);
+            ProcRptImportTime(Procedure.OpenData.Financial.Accounting.ACCOUNTING_FINANCIAL_RATIO);
         }
 
         private void button110_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.ACCOUNTING_BALANCE_OF_PAYMENTS);
+            ProcRptImportTime(Procedure.OpenData.Financial.Accounting.ACCOUNTING_BALANCE_OF_PAYMENTS);
         }
 
         private void tabControl1_Click(object sender, EventArgs e)
@@ -904,6 +904,61 @@ namespace ImportExcel
         private void button113_Click(object sender, EventArgs e)
         {
             ProcRptImportTime(Procedure.QueryBookbyGemBox);
+        }
+
+        private void button124_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Student.HedbAndTvedb.SirdFreshmanSourceStatistics);
+        }
+
+        private void button125_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Student.HedbAndTvedb.SirdParticipationStatisticscs);
+        }
+
+        private void button114_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.HedbAndTvedb.SirdUniversityOutsideTeachingStaffPayAndRate);
+        }
+
+        private void button115_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.HedbAndTvedb.SirdUniversityOutsideTechnicianPayAndRate);
+        }
+
+        private void button116_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.HedbAndTvedb.SirdUniversityOutsideTeacherAndRate);
+        }
+
+        private void button117_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.Stat.StatUniversityTeacherType);
+        }
+
+        private void button118_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.HedbAndTvedb.SirdUniversityUnqualifiedAcadDirector);
+        }
+
+        private void button119_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.HedbAndTvedb.SirdUniversityRegularResearchers);
+        }
+
+        private void button120_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Research.HedbAndTvedb.SirdFullTeacherAndForeignExpertAcadExchange);
+        }
+
+        private void button121_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Research.HedbAndTvedb.SirdInternationalAndCorssStraitSeminar);
+        }
+
+        private void button122_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Research.HedbAndTvedb.SirdRegularTeacherActivities);
         }
     }
 }

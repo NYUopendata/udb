@@ -1,6 +1,6 @@
-﻿namespace ImportExcel
+﻿namespace ImportExcel.OpenData.Research
 {
-    partial class BaseForm
+    partial class FrmSirdFullTeacherAndForeignExpertAcadExchange
     {
         /// <summary>
         /// Required designer variable.
@@ -30,7 +30,8 @@
         {
             this.components = new System.ComponentModel.Container();
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Text = "BaseFormcs";
+            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Text = "FrmSirdFullTeacherAndForeignExpertAcadExchange";
         }
 
         #endregion

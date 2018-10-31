@@ -5,235 +5,328 @@ namespace ImportExcel
 {
     internal class Procedure
     {
-        #region 資訊公開支援
+        public struct OpenData
+        {
+            public struct Student
+            {
+                public struct Stat
+                {
+                    /// <summary>
+                    /// 統計處大專校院學生人數資料(含畢業生)
+                    /// </summary>
+                    public const string STAT_STUDENT_STATISTICS = "STAT_STUDENT_STATISTICS";
 
-        /// <summary>
-        /// 本國學生出國進修、交流明細表
-        /// </summary>
-        public const string SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS = "SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS";
+                    /// <summary>
+                    /// 統計處大專校院境外學位生數(含畢業生)：外籍生、僑生、港澳生、陸生
+                    /// </summary>
+                    public const string STAT_FOREIGN_STUDENT_STATISTICS = "STAT_FOREIGN_STUDENT_STATISTICS";
 
-        /// <summary>
-        ///  修讀「雙聯學制」學生人數統計表
-        /// </summary>
-        public const string SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS = "SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS";
+                    /// <summary>
+                    /// 統計處大專校院各學系(所、學位學程)新生註冊率
+                    /// </summary>
+                    public const string STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS = "STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS";
 
-        /// <summary>
-        /// 跨國合作雙聯學制
-        /// </summary>
-        public const string SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION = "SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION";
+                    /// <summary>
+                    /// 統計處大專校院各學制新生註冊率
+                    /// </summary>
+                    public const string STAT_SYSTEM_REGISTRATION_RATE_STATISTICS = "STAT_SYSTEM_REGISTRATION_RATE_STATISTICS";
 
-        /// <summary>
-        /// 學生修習「校際選課、輔系、雙主修、學分學程」人數統計表
-        /// </summary>
-        public const string SIRD_STUDY_SITUATION_STATISTICS = "SIRD_STUDY_SITUATION_STATISTICS";
+                    /// <summary>
+                    /// 統計處大專校院全校性新生註冊率
+                    /// </summary>
+                    public const string STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS = "STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS";
 
-        public const string SIRD_DELAY_GRADUATION_STATISTICS = "SIRD_DELAY_GRADUATION_STATISTICS";
+                    /// <summary>
+                    /// 統計處大專校院學生休學人數以校統計
+                    /// </summary>
+                    public const string STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS = "STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS";
 
-        /// <summary>
-        /// 學校學生住宿狀況表
-        /// </summary>
-        public const string SIRD_ACCOMMODATION_STATUS = "SIRD_ACCOMMODATION_STATUS";
+                    /// <summary>
+                    /// 統計處大專校院學生休學人數
+                    /// </summary>
+                    public const string STAT_SUSPEND_STUDENT_STATISTICS = "STAT_SUSPEND_STUDENT_STATISTICS";
 
-        /// <summary>
-        /// 大專校院弱勢學生助學計畫之其他助學措施人次統計表
-        /// </summary>
-        public const string SIRD_ASSISTANCES_FOR_STUDENT = "SIRD_ASSISTANCES_FOR_STUDENT";
+                    /// <summary>
+                    /// 統計處大專校院學生退學人數以校統計
+                    /// </summary>
+                    public const string STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS = "STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS";
 
-        /// <summary>
-        /// 專兼任教師
-        /// </summary>
-        public const string SIRD_TEACHER_STATISTICS = "SIRD_TEACHER_STATISTICS";
+                    /// <summary>
+                    /// 統計處大專校院學生退學人數
+                    /// </summary>
+                    public const string STAT_DROP_OUT_STUDENT_STATISTICS = "STAT_DROP_OUT_STUDENT_STATISTICS";
+                }
 
-        /// <summary>
-        /// 輔導人員統計表
-        /// </summary>
-        public const string SIRD_EMPLOYMENT_COUNSELOR = "SIRD_EMPLOYMENT_COUNSELOR";
+                public struct HedbAndTvedb
+                {
+                    /// <summary>
+                    /// 本國學生出國進修、交流明細表
+                    /// </summary>
+                    public const string SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS = "SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS";
 
-        /// <summary>
-        /// 學校承接各單位資助「產學合作」計畫經費
-        /// </summary>
-        public const string SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT = "SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT";
+                    /// <summary>
+                    ///  修讀「雙聯學制」學生人數統計表
+                    /// </summary>
+                    public const string SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS = "SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS";
 
-        #region 資訊公開支援統計處
+                    /// <summary>
+                    /// 跨國合作雙聯學制
+                    /// </summary>
+                    public const string SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION = "SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION";
 
-        /// <summary>
-        /// 統計處大專校院學生人數資料(含畢業生)
-        /// </summary>
-        public const string STAT_STUDENT_STATISTICS = "STAT_STUDENT_STATISTICS";
+                    /// <summary>
+                    /// 學生修習「校際選課、輔系、雙主修、學分學程」人數統計表
+                    /// </summary>
+                    public const string SIRD_STUDY_SITUATION_STATISTICS = "SIRD_STUDY_SITUATION_STATISTICS";
 
-        /// <summary>
-        /// 統計處大專校院境外學位生數(含畢業生)：外籍生、僑生、港澳生、陸生
-        /// </summary>
-        public const string STAT_FOREIGN_STUDENT_STATISTICS = "STAT_FOREIGN_STUDENT_STATISTICS";
+                    public const string SIRD_DELAY_GRADUATION_STATISTICS = "SIRD_DELAY_GRADUATION_STATISTICS";
 
-        /// <summary>
-        /// 統計處大專校院各學系(所、學位學程)新生註冊率
-        /// </summary>
-        public const string STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS = "STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS";
+                    /// <summary>
+                    /// 學校學生住宿狀況表
+                    /// </summary>
+                    public const string SIRD_ACCOMMODATION_STATUS = "SIRD_ACCOMMODATION_STATUS";
 
-        /// <summary>
-        /// 統計處大專校院各學制新生註冊率
-        /// </summary>
-        public const string STAT_SYSTEM_REGISTRATION_RATE_STATISTICS = "STAT_SYSTEM_REGISTRATION_RATE_STATISTICS";
+                    /// <summary>
+                    /// 大專校院弱勢學生助學計畫之其他助學措施人次統計表
+                    /// </summary>
+                    public const string SIRD_ASSISTANCES_FOR_STUDENT = "SIRD_ASSISTANCES_FOR_STUDENT";
 
-        /// <summary>
-        /// 統計處大專校院全校性新生註冊率
-        /// </summary>
-        public const string STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS = "STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS";
+                    /// <summary>
+                    /// 日間學制學士班(含副學士)一年級入學新生來源表
+                    /// </summary>
+                    public const string SirdFreshmanSourceStatistics = "SirdFreshmanSourceStatistics";
 
-        /// <summary>
-        /// 統計處大專校院學生休學人數以校統計
-        /// </summary>
-        public const string STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS = "STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS";
+                    /// <summary>
+                    /// 在學學生參與競賽、論文出版等成效
+                    /// </summary>
+                    public const string SirdParticipationStatisticscs = "SirdParticipationStatisticscs";
+                }
+            }
 
-        /// <summary>
-        /// 統計處大專校院學生休學人數
-        /// </summary>
-        public const string STAT_SUSPEND_STUDENT_STATISTICS = "STAT_SUSPEND_STUDENT_STATISTICS";
+            public struct Teacher
+            {
+                public struct HedbAndTvedb
+                {
+                    /// <summary>
+                    /// 專兼任教師
+                    /// </summary>
+                    public const string SIRD_TEACHER_STATISTICS = "SIRD_TEACHER_STATISTICS";
 
-        /// <summary>
-        /// 統計處大專校院學生退學人數以校統計
-        /// </summary>
-        public const string STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS = "STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS";
+                    /// <summary>
+                    /// 輔導人員統計表
+                    /// </summary>
+                    public const string SIRD_EMPLOYMENT_COUNSELOR = "SIRD_EMPLOYMENT_COUNSELOR";
 
-        /// <summary>
-        /// 統計處大專校院學生退學人數
-        /// </summary>
-        public const string STAT_DROP_OUT_STUDENT_STATISTICS = "STAT_DROP_OUT_STUDENT_STATISTICS";
+                    /// <summary>
+                    /// 編制內專任教師平均支給數額與公立學校支給數額比較表
+                    /// </summary>
+                    public const string SirdUniversityOutsideTeachingStaffPayAndRate = "SirdUniversityOutsideTeachingStaffPayAndRate";
 
-        /// <summary>
-        /// 大專校院校別專兼任教師數以校統計
-        /// </summary>
-        public const string STAT_UNIVERSITY_TEACHER_STATISTICS = "STAT_UNIVERSITY_TEACHER_STATISTICS";
+                    /// <summary>
+                    /// 編制外專任教師平均支給數額與公立學校支給數額比較表
+                    /// </summary>
+                    public const string SirdUniversityOutsideTechnicianPayAndRate = "SirdUniversityOutsideTechnicianPayAndRate";
 
-        /// <summary>
-        /// 大專校院校別專兼任教師數
-        /// </summary>
-        public const string STAT_TEACHER_STATISTICS = "STAT_TEACHER_STATISTICS";
+                    /// <summary>
+                    /// 編制外專任教師數及其比率
+                    /// </summary>
+                    public const string SirdUniversityOutsideTeacherAndRate = "SirdUniversityOutsideTeacherAndRate";
 
-        /// <summary>
-        /// 大專校院校別專任外籍教師數
-        /// </summary>
-        public const string STAT_FOREIGN_TEACHER_STATISTICS = "STAT_FOREIGN_TEACHER_STATISTICS";
+                    /// <summary>
+                    /// 學校學術主管不符合聘任資格統計表
+                    /// </summary>
+                    public const string SirdUniversityUnqualifiedAcadDirector = "SirdUniversityUnqualifiedAcadDirector";
 
-        /// <summary>
-        /// 大專校院近3年專任教師數增減比率
-        /// </summary>
-        public const string STAT_REGULAR_TEACHER_GROWTH_RATE = "STAT_REGULAR_TEACHER_GROWTH_RATE";
+                    /// <summary>
+                    /// 專任研究人員及博士後研究人員表
+                    /// </summary>
+                    public const string SirdUniversityRegularResearchers = "SirdUniversityRegularResearchers";
+                }
 
-        /// <summary>
-        /// 日間學士班以下學費、雜費收費基準-以「學院」統計
-        /// </summary>
-        public const string MOE_TUITION_FEE_STANDARD = "MOE_TUITION_FEE_STANDARD";
+                public struct Stat
+                {
+                    /// <summary>
+                    /// 大專校院校別專兼任教師數以校統計
+                    /// </summary>
+                    public const string STAT_UNIVERSITY_TEACHER_STATISTICS = "STAT_UNIVERSITY_TEACHER_STATISTICS";
 
-        /// <summary>
-        /// 大專校院學校提供一年級學生住宿人數及其比例
-        /// </summary>
-        public const string STAT_ACCOMMODATION_STATUS = "STAT_ACCOMMODATION_STATUS";
+                    /// <summary>
+                    /// 大專校院校別專兼任教師數
+                    /// </summary>
+                    public const string STAT_TEACHER_STATISTICS = "STAT_TEACHER_STATISTICS";
 
-        /// <summary>
-        /// 圖書館統計
-        /// </summary>
-        public const string STAT_UNIVERSITY_LIBEARY = "STAT_UNIVERSITY_LIBEARY";
+                    /// <summary>
+                    /// 大專校院校別專任外籍教師數
+                    /// </summary>
+                    public const string STAT_FOREIGN_TEACHER_STATISTICS = "STAT_FOREIGN_TEACHER_STATISTICS";
 
-        /// <summary>
-        /// 近3年(學年度)學校購買圖書資料費及其每生平均經費
-        /// </summary>
-        public const string STAT_UNIVERSITY_LIBEARY_AVG_FEE = "STAT_UNIVERSITY_LIBEARY_AVG_FEE";
+                    /// <summary>
+                    /// 大專校院近3年專任教師數增減比率
+                    /// </summary>
+                    public const string STAT_REGULAR_TEACHER_GROWTH_RATE = "STAT_REGULAR_TEACHER_GROWTH_RATE";
 
-        /// <summary>
-        /// 大專校院校舍及校地面積
-        /// </summary>
-        public const string STAT_UNIVERSITY_AREA_OF_LAND = "STAT_UNIVERSITY_AREA_OF_LAND";
+                    /// <summary>
+                    /// 專、兼任教師類別統計表
+                    /// </summary>
+                    public const string StatUniversityTeacherType = "StatUniversityTeacherType";
+                }
+            }
 
-        /// <summary>
-        /// 系所專業必、選修實際開設學分數統計表
-        /// </summary>
-        public const string SIRD_COMPULSORY_COURSE_CREDITS = "SIRD_COMPULSORY_COURSE_CREDITS";
+            public struct School
+            {
+                public struct HedbAndTvedb
+                {
+                    /// <summary>
+                    /// 系所專業必、選修實際開設學分數統計表
+                    /// </summary>
+                    public const string SIRD_COMPULSORY_COURSE_CREDITS = "SIRD_COMPULSORY_COURSE_CREDITS";
 
-        /// <summary>
-        /// 校務類8.就學優待減免學雜費補助統計表
-        /// </summary>
-        public const string MOE_TUITION_REMISSION = "MOE_TUITION_REMISSION";
+                    /// <summary>
+                    /// 畢業學分結構表
+                    /// </summary>
+                    public const string SIRD_GRADUATE_CREDIT_STRUCTURE = "SIRD_GRADUATE_CREDIT_STRUCTURE";
+                }
 
-        /// <summary>
-        /// 畢業學分結構表
-        /// </summary>
-        public const string SIRD_GRADUATE_CREDIT_STRUCTURE = "SIRD_GRADUATE_CREDIT_STRUCTURE";
+                public struct Stat
+                {
+                    /// <summary>
+                    /// 日間學士班以下學費、雜費收費基準-以「學院」統計
+                    /// </summary>
+                    public const string MOE_TUITION_FEE_STANDARD = "MOE_TUITION_FEE_STANDARD";
 
-        /// <summary>
-        /// 專利、新品種、授權件數表
-        /// </summary>
-        public const string SIRD_RESEARCH_AUTHORIZATION_STATISTIC = "SIRD_RESEARCH_AUTHORIZATION_STATISTICS";
+                    /// <summary>
+                    /// 大專校院學校提供一年級學生住宿人數及其比例
+                    /// </summary>
+                    public const string STAT_ACCOMMODATION_STATUS = "STAT_ACCOMMODATION_STATUS";
 
-        /// <summary>
-        /// 各種智慧財產權衍生運用總金額表
-        /// </summary>
-        public const string SIRD_INTELLECTUAL_PROPERTY_STATISTICS = "SIRD_INTELLECTUAL_PROPERTY_STATISTICS";
+                    /// <summary>
+                    /// 圖書館統計
+                    /// </summary>
+                    public const string STAT_UNIVERSITY_LIBEARY = "STAT_UNIVERSITY_LIBEARY";
 
-        /// <summary>
-        /// 專任教師承接學術研究計畫成效統計表
-        /// </summary>
-        public const string SIRD_TEACHER_RESEARCH_SPONSOR = "SIRD_TEACHER_RESEARCH_SPONSOR";
+                    /// <summary>
+                    /// 近3年(學年度)學校購買圖書資料費及其每生平均經費
+                    /// </summary>
+                    public const string STAT_UNIVERSITY_LIBEARY_AVG_FEE = "STAT_UNIVERSITY_LIBEARY_AVG_FEE";
 
-        /// <summary>
-        /// 可用資金與本年度現金及約當現金淨流入(出)數
-        /// </summary>
-        public const string ACCOUNTING_CASH_FLOWS_STATEMENT = "ACCOUNTING_CASH_FLOWS_STATEMENT";
+                    /// <summary>
+                    /// 大專校院校舍及校地面積
+                    /// </summary>
+                    public const string STAT_UNIVERSITY_AREA_OF_LAND = "STAT_UNIVERSITY_AREA_OF_LAND";
 
-        /// <summary>
-        /// 學雜費占總收入比率
-        /// </summary>
-        public const string ACCOUNTING_TUITIONS_FEES_INCOME = "ACCOUNTING_TUITIONS_FEES_INCOME";
+                    /// <summary>
+                    /// 校務類8.就學優待減免學雜費補助統計表
+                    /// </summary>
+                    public const string MOE_TUITION_REMISSION = "MOE_TUITION_REMISSION";
+                }
+            }
 
-        /// <summary>
-        /// 負債占資產比例比率
-        /// </summary>
-        public const string ACCOUNTING_BALANCE_SHEET = "ACCOUNTING_BALANCE_SHEET";
+            public struct Research
+            {
+                public struct HedbAndTvedb
+                {
+                    /// <summary>
+                    /// 學校承接各單位資助「產學合作」計畫經費
+                    /// </summary>
+                    public const string SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT = "SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT";
 
-        /// <summary>
-        /// 私立大專校院各項收入情形
-        /// </summary>
-        public const string ACCOUNTING_PRIVATE_ALL_INCOMES = "ACCOUNTING_PRIVATE_ALL_INCOMES";
+                    // <summary>
+                    /// 專利、新品種、授權件數表
+                    /// </summary>
+                    public const string SIRD_RESEARCH_AUTHORIZATION_STATISTIC = "SIRD_RESEARCH_AUTHORIZATION_STATISTICS";
 
-        /// <summary>
-        /// 私立大專校院各項經常支出情形
-        /// </summary>
-        public const string ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE = "ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE";
+                    /// <summary>
+                    /// 各種智慧財產權衍生運用總金額表
+                    /// </summary>
+                    public const string SIRD_INTELLECTUAL_PROPERTY_STATISTICS = "SIRD_INTELLECTUAL_PROPERTY_STATISTICS";
 
-        /// <summary>
-        /// 私立大專校院資本支出情形
-        /// </summary>
-        public const string ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE = "ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE";
+                    /// <summary>
+                    /// 專任教師承接學術研究計畫成效統計表
+                    /// </summary>
+                    public const string SIRD_TEACHER_RESEARCH_SPONSOR = "SIRD_TEACHER_RESEARCH_SPONSOR";
 
-        /// <summary>
-        /// 學校財務報表公告網址
-        /// </summary>
-        public const string ACCOUNTING_WEB_ADDRESS = "ACCOUNTING_WEB_ADDRESS";
+                    /// <summary>
+                    /// 學校及專任教師學術交流活動情形表
+                    /// </summary>
+                    public const string SirdFullTeacherAndForeignExpertAcadExchange = "SirdFullTeacherAndForeignExpertAcadExchange";
 
-        /// <summary>
-        /// 國立學校財務相關比率-以「校」統計
-        /// </summary>
-        public const string ACCOUNTING_RELATED_RATIO = "ACCOUNTING_RELATED_RATIO";
+                    /// <summary>
+                    /// 學校辦理國際及兩岸學術交流活動統計
+                    /// </summary>
+                    public const string SirdInternationalAndCorssStraitSeminar = "SirdInternationalAndCorssStraitSeminar";
 
-        /// <summary>
-        /// 查核公立各校財務狀況之結果-以「校」統計
-        /// </summary>
-        public const string ACCOUNTING_FINANCIAL_SITUATION = "ACCOUNTING_FINANCIAL_SITUATION";
+                    /// <summary>
+                    /// 專任教師展演活動
+                    /// </summary>
+                    public const string SirdRegularTeacherActivities = "SirdRegularTeacherActivities";
+                }
 
-        /// <summary>
-        /// 財務比率及燈號
-        /// </summary>
-        public const string ACCOUNTING_FINANCIAL_RATIO = "ACCOUNTING_FINANCIAL_RATIO";
+                public struct Stat
+                {
+                }
+            }
 
-        /// <summary>
-        /// 私校收支餘絀情形表
-        /// </summary>
-        public const string ACCOUNTING_BALANCE_OF_PAYMENTS = "ACCOUNTING_BALANCE_OF_PAYMENTS";
+            public struct Financial
+            {
+                public struct Accounting
+                {
+                    /// <summary>
+                    /// 可用資金與本年度現金及約當現金淨流入(出)數
+                    /// </summary>
+                    public const string ACCOUNTING_CASH_FLOWS_STATEMENT = "ACCOUNTING_CASH_FLOWS_STATEMENT";
 
-        #endregion 資訊公開支援統計處
+                    /// <summary>
+                    /// 學雜費占總收入比率
+                    /// </summary>
+                    public const string ACCOUNTING_TUITIONS_FEES_INCOME = "ACCOUNTING_TUITIONS_FEES_INCOME";
 
-        #endregion 資訊公開支援
+                    /// <summary>
+                    /// 負債占資產比例比率
+                    /// </summary>
+                    public const string ACCOUNTING_BALANCE_SHEET = "ACCOUNTING_BALANCE_SHEET";
+
+                    /// <summary>
+                    /// 私立大專校院各項收入情形
+                    /// </summary>
+                    public const string ACCOUNTING_PRIVATE_ALL_INCOMES = "ACCOUNTING_PRIVATE_ALL_INCOMES";
+
+                    /// <summary>
+                    /// 私立大專校院各項經常支出情形
+                    /// </summary>
+                    public const string ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE = "ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE";
+
+                    /// <summary>
+                    /// 私立大專校院資本支出情形
+                    /// </summary>
+                    public const string ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE = "ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE";
+
+                    /// <summary>
+                    /// 學校財務報表公告網址
+                    /// </summary>
+                    public const string ACCOUNTING_WEB_ADDRESS = "ACCOUNTING_WEB_ADDRESS";
+
+                    /// <summary>
+                    /// 國立學校財務相關比率-以「校」統計
+                    /// </summary>
+                    public const string ACCOUNTING_RELATED_RATIO = "ACCOUNTING_RELATED_RATIO";
+
+                    /// <summary>
+                    /// 查核公立各校財務狀況之結果-以「校」統計
+                    /// </summary>
+                    public const string ACCOUNTING_FINANCIAL_SITUATION = "ACCOUNTING_FINANCIAL_SITUATION";
+
+                    /// <summary>
+                    /// 財務比率及燈號
+                    /// </summary>
+                    public const string ACCOUNTING_FINANCIAL_RATIO = "ACCOUNTING_FINANCIAL_RATIO";
+
+                    /// <summary>
+                    /// 私校收支餘絀情形表
+                    /// </summary>
+                    public const string ACCOUNTING_BALANCE_OF_PAYMENTS = "ACCOUNTING_BALANCE_OF_PAYMENTS";
+                }
+            }
+        }
 
         #region
         public const string StatISCED_F = "StatISCED_F";

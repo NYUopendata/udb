@@ -8,6 +8,14 @@ namespace IP_Web.Damain.Entities.Ulist
 {
     public class Centre : Organize
     {
-        public string StatUniverstityID { get; set; }
+        /// <summary>
+        /// 獨立聘任教師
+        /// </summary>
+        public string HaveSelfEngageTeacher { get; set; }
+
+        /// <summary>
+        /// 獨立研究成效
+        /// </summary>
+        public string HaveSelfResearchResult { get; set; }
     }
 }

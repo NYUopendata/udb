@@ -8,15 +8,21 @@ namespace IP_Web.Damain.Entities.Ulist
 {
     public class Department : Organize
     {
-        public string StatUniverstityID { get; set; }
+        /// <summary>
+        /// 國際標準學科代碼
+        /// </summary>
+        public string IscedId { get; set; }
 
-        public string IscedID { get; set; }
-
-        public string StatDepartmentID { get; set; }
-
-        public string ExtenalDepartmentID { get; set; }
+        /// <summary>
+        /// 統計處代碼
+        /// </summary>
+        public string StatDepartmentId { get; set; }
 
         private readonly List<SchoolSystem> _SchoolSystem = new List<SchoolSystem>();
-        public List<SchoolSystem> SchoolSystem => _SchoolSystem;
+
+        /// <summary>
+        /// 學制清單
+        /// </summary>
+        public List<SchoolSystem> SchoolSystemList => _SchoolSystem;
     }
 }
