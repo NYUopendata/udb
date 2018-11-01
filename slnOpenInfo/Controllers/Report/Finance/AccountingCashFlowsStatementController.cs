@@ -66,18 +66,20 @@ namespace OpenData.Controllers.Report.Finance
         {
             get
             {
-                string[] sheet_header =  {this.FormName,"年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "國立學校可用資金(單位：千元)", "業務活動之淨現金流入(出)(單位：千元)", "投資活動之淨現金流入(出)(單位：千元)"
-                    , "融資活動之淨現金流入(出)(單位：千元)", "小計(單位：千元)" };
-                return sheet_header;
-            }
+                //string[] sheet_header =  {this.FormName,"年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "國立學校可用資金(單位：千元)", "業務活動之淨現金流入(出)(單位：千元)", "投資活動之淨現金流入(出)(單位：千元)"
+                //    , "融資活動之淨現金流入(出)(單位：千元)", "小計(單位：千元)" };
+                //return sheet_header;
+				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
+			}
         }
         public override string[] SheetColumn
         {
             get
             {
-                string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT" };
-                return columnList;
-            }
+                //string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT" };
+                //return columnList;
+				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+			}
         }
         public override IEnumerable<AccountingCashFlowsStatementViewModel> FilterExecuting(string Parameter)
         {

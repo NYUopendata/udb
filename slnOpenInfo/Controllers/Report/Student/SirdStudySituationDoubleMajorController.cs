@@ -72,19 +72,21 @@ namespace OpenData.Controllers.Report.Student
         {
             get
             {
-                string[] sheet_header =  {this.FormName,"學年度","學期", "設立別"
-                        , "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別", "修讀雙主修人次小計"
-                    , "修讀雙主修人次男", "修讀雙主修人次女" };
-                return sheet_header;
+				//string[] sheet_header =  {this.FormName,"學年度","學期", "設立別"
+				//        , "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別", "修讀雙主修人次小計"
+				//    , "修讀雙主修人次男", "修讀雙主修人次女" };
+				//return sheet_header;
+				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
             }
         }
         public override string[] SheetColumn
         {
             get
             {
-                string[] columnList = { "YEAR", "SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT" };
-                return columnList;
-            }
+				//string[] columnList = { "YEAR", "SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT" };
+				//return columnList;
+				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+			}
         }
         public override IEnumerable<SirdStudySituationDoubleMajorViewModel> FilterExecuting(string Parameter)
         {

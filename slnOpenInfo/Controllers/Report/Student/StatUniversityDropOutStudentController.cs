@@ -70,28 +70,30 @@ namespace OpenData.Controllers.Report.Student
         {
             get
             {
-                string[] sheet_header =  {this.FormName,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱", "學制班別", "性別", "在學學生數"
-                  , "退學人數小計"
-                    ,"因學業成績退學人數","因操行成績退學人數","因志趣不合退學人數"
-                    ,"因逾期未註冊退學人數","因休學逾期未復學退學人數","因懷孕退學人數"
-                    ,"因育嬰退學人數","因病退學人數","因工作需求退學人數"
-					,"因經濟困難退學人數","因生涯規劃退學人數"
-					,"其他退學人數" };
-                return sheet_header;
-            }
+     //           string[] sheet_header =  {this.FormName,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱", "學制班別", "性別", "在學學生數"
+     //             , "退學人數小計"
+     //               ,"因學業成績退學人數","因操行成績退學人數","因志趣不合退學人數"
+     //               ,"因逾期未註冊退學人數","因休學逾期未復學退學人數","因懷孕退學人數"
+     //               ,"因育嬰退學人數","因病退學人數","因工作需求退學人數"
+					//,"因經濟困難退學人數","因生涯規劃退學人數"
+					//,"其他退學人數" };
+     //           return sheet_header;
+				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
+			}
         }
         public override string[] SheetColumn
         {
             get
             {
-                string[] columnList = {"YEAR","SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-                        , "HEIP_SYSTEM_NAME", "GENDER_NAME"
-                        , "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT", "D_11_COUNT", "D_12_COUNT"
-                         , "D_13_COUNT", "D_14_COUNT", "D_15_COUNT", "D_16_COUNT", "D_17_COUNT"
-						 ,"D_19_COUNT","D_20_COUNT"
-						 , "D_18_COUNT"};
-                return columnList;
-            }
+       //         string[] columnList = {"YEAR","SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
+       //                 , "HEIP_SYSTEM_NAME", "GENDER_NAME"
+       //                 , "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT", "D_11_COUNT", "D_12_COUNT"
+       //                  , "D_13_COUNT", "D_14_COUNT", "D_15_COUNT", "D_16_COUNT", "D_17_COUNT"
+						 //,"D_19_COUNT","D_20_COUNT"
+						 //, "D_18_COUNT"};
+       //         return columnList;
+				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
+			}
         }
         public override IEnumerable<StatUniversityDropOutStudentViewModel> FilterExecuting(string Parameter)
         {

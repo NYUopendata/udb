@@ -67,18 +67,20 @@ namespace OpenData.Controllers.Report.Research
         {
             get
             {
-                string[] sheet_header =  {this.FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "專任教師數", "學校承接產學合作計畫經費小計", "政府部門資助"
-                    , "企業部門資助", "其他單位資助","專任教師每師平均承接產學合作計畫經費" };
-                return sheet_header;
-            }
+                //string[] sheet_header =  {this.FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "專任教師數", "學校承接產學合作計畫經費小計", "政府部門資助"
+                //    , "企業部門資助", "其他單位資助","專任教師每師平均承接產學合作計畫經費" };
+                //return sheet_header;
+				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
+			}
         }
         public override string[] SheetColumn
         {
             get
             {
-                string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT" };
-                return columnList;
-            }
+                //string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT" };
+                //return columnList;
+				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+			}
         }
         public override IEnumerable<SirdIndustryCooperativeResearchProjectViewModel> FilterExecuting(string Parameter)
         {

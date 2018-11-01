@@ -72,22 +72,24 @@ namespace OpenData.Controllers.Report.Student
         {
             get
             {
-                string[] sheet_header =  {
-                    this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-                    , "合作學校國家(地區)區域別", "建立跨國(境)學位合作(雙聯學制)學校數"
-                   };
-                return sheet_header;
-            }
+				//string[] sheet_header =  {
+				//    this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+				//    , "合作學校國家(地區)區域別", "建立跨國(境)學位合作(雙聯學制)學校數"
+				//   };
+				//return sheet_header;
+				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
+			}
         }
         public override string[] SheetColumn
         {
             get
             {
-                string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-                        , "AREA", "COOPERATION_SCHOOL"
-                };
-                return columnList;
-            }
+				//string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
+				//        , "AREA", "COOPERATION_SCHOOL"
+				//};
+				//return columnList;
+				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+			}
         }
         public override IEnumerable<SirdJointDualTransnationalDegreeViewModel> FilterExecuting(string Parameter)
         {

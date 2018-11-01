@@ -84,17 +84,33 @@ namespace IP_Web.Service.Finance.OpenData
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] arStats_Items =   {" "
+													  , "統計說明"
+													  , "一、年度別：係指【年度】為篩選條件。"
+													  , "二、設立別：係指【國立】大學校院等分類。"
+													  , "三、學校類別：係指【一般大學、技專校院】等。"
+													  , "四、學校名稱：係指【學校校名】。"
+													  , "五、學雜費收入：	係指國立學校【學雜費收入】，其中不包括學雜費減免金額。"
+													  , "六、總收入 ：係指國立學校【業務總收入】，為學校收支餘絀決算表之「業務收入」與「業務外收入」之合計數。"
+													  , "七、學雜費收入占總收入之比率：係指學校【學雜費收入占總收入比率】，係指學校收入來源中，仰賴學雜費收入之比率，其比率愈高，將顯示學校越容易受學生招生情形，影響學校整體收入。"
+													  , "八、備註："
+													  , "1.  國立清華大學及國立新竹教育大學於105年11月1日合併為國立清華大學，爰國立清華大學數據包括原國立新竹教育大學資料。"
+													  , "2.  本表之各項金額數據以新臺幣「千元」為統計單位。另本表不包括臺北市立大學資訊。"
+													  , "九、資料來源：資料由【教育部會計處】提供，並以學校決算數為主。"
+						};
+			return arStats_Items;
 		}
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] sheet_header = { "財1-2.國立學校學雜費收入占總收入比率-以「校」統計", "年度別", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "學雜費收入(單位：千元)", "業務總收入(總收入)(單位：千元)", "學雜費收入占總收入之比率" };
+			return sheet_header;
 		}
 
 		public override string[] ExportSheetColumn(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT" };
+			return columnList;
 		}
 	}
 }

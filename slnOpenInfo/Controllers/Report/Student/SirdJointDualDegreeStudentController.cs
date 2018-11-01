@@ -72,28 +72,30 @@ namespace OpenData.Controllers.Report.Student
         {
             get
             {
-                string[] sheet_header =  {
-                    this.FormName,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別(日間)"
-                    //,"在學學生數"
-					, "合作學校國家(地區)區域別"
-                    , "修讀雙聯學制學生人數本國學生小計","修讀雙聯學制學生人數本國學生男","修讀雙聯學制學生人數本國學生女"
-                    , "修讀雙聯學制學生人數外國學生小計","修讀雙聯學制學生人數外國學生男","修讀雙聯學制學生人數外國學生女"
-                };
-                return sheet_header;
-            }
+				//           string[] sheet_header =  {
+				//               this.FormName,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別(日間)"
+				//               //,"在學學生數"
+				//, "合作學校國家(地區)區域別"
+				//               , "修讀雙聯學制學生人數本國學生小計","修讀雙聯學制學生人數本國學生男","修讀雙聯學制學生人數本國學生女"
+				//               , "修讀雙聯學制學生人數外國學生小計","修讀雙聯學制學生人數外國學生男","修讀雙聯學制學生人數外國學生女"
+				//           };
+				//           return sheet_header;
+				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
+			}
         }
         public override string[] SheetColumn
         {
             get
             {
-                string[] columnList = { "YEAR","SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME"
-                        //,"SubTotal"
-						, "AREA"
-                        , "L_SubTotal","L_Male","L_Female"
-                        ,"F_SubTotal","F_Male","F_Female"
-                };
-                return columnList;
-            }
+				//          string[] columnList = { "YEAR","SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME"
+				//                  //,"SubTotal"
+				//, "AREA"
+				//                  , "L_SubTotal","L_Male","L_Female"
+				//                  ,"F_SubTotal","F_Male","F_Female"
+				//          };
+				//          return columnList;
+				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+			}
         }
         public override IEnumerable<SirdJointDualDegreeStudentViewModel> FilterExecuting(string Parameter)
         {

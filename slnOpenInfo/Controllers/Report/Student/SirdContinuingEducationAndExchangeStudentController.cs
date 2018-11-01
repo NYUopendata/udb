@@ -72,34 +72,37 @@ namespace OpenData.Controllers.Report.Student
         {
             get
             {
-                string[] sheet_header =  {this.FormName,"學年度","學期"
-                        , "設立別", "學校類別"
-                        ,"學校統計處代碼",  "學校名稱","系所代碼", "系所名稱", "學制班別(日間)"
-                    //,"在學學生數(日間)"
-						, "進修交流國家(地區)區域別"
-                    , "本國學生出國進修交流至少1學期(修讀學分)以上人數小計"
-                    ,"本國學生出國進修交流至少1學期(修讀學分)以上人數男"
-                    ,"本國學生出國進修交流至少1學期(修讀學分)以上人數女"
-                    ,"本國學生出國進修交流未滿1學期(修讀學分)以下人數小計"
-                    ,"本國學生出國進修交流未滿1學期(修讀學分)以下人數男"
-                    ,"本國學生出國進修交流未滿1學期(修讀學分)以下人數女"
-                };
-                return sheet_header;
-            }
+				//          string[] sheet_header =  {this.FormName,"學年度","學期"
+				//                  , "設立別", "學校類別"
+				//                  ,"學校統計處代碼",  "學校名稱","系所代碼", "系所名稱", "學制班別(日間)"
+				//              //,"在學學生數(日間)"
+				//, "進修交流國家(地區)區域別"
+				//              , "本國學生出國進修交流至少1學期(修讀學分)以上人數小計"
+				//              ,"本國學生出國進修交流至少1學期(修讀學分)以上人數男"
+				//              ,"本國學生出國進修交流至少1學期(修讀學分)以上人數女"
+				//              ,"本國學生出國進修交流未滿1學期(修讀學分)以下人數小計"
+				//              ,"本國學生出國進修交流未滿1學期(修讀學分)以下人數男"
+				//              ,"本國學生出國進修交流未滿1學期(修讀學分)以下人數女"
+				//          };
+				//          return sheet_header;
+				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
+
+			}
         }
         public override string[] SheetColumn
         {
             get
             {
-                string[] columnList = { "YEAR", "SEMESTER"
-                        , "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME"
-                        , "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME"
-						//,"D_6_COUNT"
-						, "AREA_NAME"						
-                        , "D_7_COUNT", "D_8_COUNT", "D_9_COUNT"
-                        , "D_10_COUNT", "D_11_COUNT", "D_12_COUNT" };
-                return columnList;
-            }
+				//          string[] columnList = { "YEAR", "SEMESTER"
+				//                  , "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME"
+				//                  , "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME"
+				////,"D_6_COUNT"
+				//, "AREA_NAME"						
+				//                  , "D_7_COUNT", "D_8_COUNT", "D_9_COUNT"
+				//                  , "D_10_COUNT", "D_11_COUNT", "D_12_COUNT" };
+				//          return columnList;
+				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+			}
         }
         public override IEnumerable<SirdContinuingEducationAndExchangeStudentViewModel> FilterExecuting(string Parameter)
         {
