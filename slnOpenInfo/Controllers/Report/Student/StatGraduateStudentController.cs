@@ -66,8 +66,8 @@ namespace OpenData.Controllers.Report.Student
         }
         public override string FormName
         {
-            get { return "學2-1.畢業生-以「系(所)」統計"; }
-        }
+            get { return "學2-1.畢業生-以「系(所)」統計"; }			
+		}
         public override string[] SheetHeader
         {
             get
@@ -79,14 +79,15 @@ namespace OpenData.Controllers.Report.Student
 				//};
 				//return sheet_header;
 
-				if (User.Identity.IsAuthenticated)
-				{
-					return Service.ExportSheetHeader(true);
-				}
-				else
-				{
-					return Service.ExportSheetHeader(false);
-				}			
+				//if (User.Identity.IsAuthenticated)
+				//{
+				//	return Service.ExportSheetHeader(true);
+				//}
+				//else
+				//{
+				//	return Service.ExportSheetHeader(false);
+				//}
+				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
 			}
         }
@@ -101,14 +102,15 @@ namespace OpenData.Controllers.Report.Student
 				//};
 				//return columnList;
 
-				if (User.Identity.IsAuthenticated)
-				{
-					return Service.ExportSheetColumn(true);
-				}
-				else
-				{
-					return Service.ExportSheetColumn(false);
-				}
+				//if (User.Identity.IsAuthenticated)
+				//{
+				//	return Service.ExportSheetColumn(true);
+				//}
+				//else
+				//{
+				//	return Service.ExportSheetColumn(false);
+				//}
+				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 			}
         }
         public override IEnumerable<StatGraduateStudentViewModel> FilterExecuting(string Parameter)
