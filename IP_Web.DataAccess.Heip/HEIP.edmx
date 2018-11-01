@@ -5605,6 +5605,34 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP_TEST.dbo.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="AREA" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="int" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="AREA" Type="varchar" MaxLength="16" Nullable="false" />
+          <Property Name="D_3_COUNT" Type="int" />
+          <Property Name="D_4_COUNT" Type="int" />
+          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+        </EntityType>
+        <!--產生期間發現錯誤:
 警告 6002: 資料表/檢視 'HEIP_TEST.dbo.OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW">
           <Key>
@@ -10034,6 +10062,22 @@
     [OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW] AS [OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" EntityType="Self.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW].[YEAR] AS [YEAR], 
+    [OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
+    [OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
+    [OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
+    [OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
+    [OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
+    [OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW].[AREA] AS [AREA], 
+    [OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW].[D_3_COUNT] AS [D_3_COUNT], 
+    [OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW].[D_4_COUNT] AS [D_4_COUNT], 
+    [OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
+    [OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
+    FROM [dbo].[OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW] AS [OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW" EntityType="Self.OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -18466,6 +18510,7 @@
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" />
         </EntityContainer>
         <EntityType Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT">
           <Key>
@@ -21685,6 +21730,32 @@
           <Property Name="D_5_COUNT" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
           <Property Name="D_6_COUNT" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="AREA" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="AREA" Type="String" Nullable="false" MaxLength="16" FixedLength="false" Unicode="false" />
+          <Property Name="D_3_COUNT" Type="Int32" />
+          <Property Name="D_4_COUNT" Type="Int32" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
@@ -29534,6 +29605,24 @@
                 <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
                 <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
                 <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="D_4_COUNT" ColumnName="D_4_COUNT" />
+                <ScalarProperty Name="D_3_COUNT" ColumnName="D_3_COUNT" />
+                <ScalarProperty Name="AREA" ColumnName="AREA" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
               </MappingFragment>
             </EntityTypeMapping>

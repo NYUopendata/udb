@@ -47,6 +47,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class1.cs" />
+    <Compile Include="OpenData\Interface\ISirdUniversityFullTeacherAndForeignExpertAcadExchangeService.cs" />
     <Compile Include="OpenData\Interface\ISirdFullTeacherAndForeignExpertAcadExchangeService.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityRegularTeacherActivitiesService.cs" />
     <Compile Include="OpenData\Interface\ISirdRegularTeacherActivitiesService.cs" />
@@ -57,6 +58,7 @@
     <Compile Include="OpenData\Interface\ISirdPatentAndAuthorizedCountRatioService.cs" />
     <Compile Include="OpenData\Interface\ISirdIntellectualPropertyUseService.cs" />
     <Compile Include="OpenData\Interface\ISirdIndustryCooperativeResearchProjectService.cs" />
+    <Compile Include="OpenData\SirdUniversityFullTeacherAndForeignExpertAcadExchangeService.cs" />
     <Compile Include="OpenData\SirdFullTeacherAndForeignExpertAcadExchangeService.cs" />
     <Compile Include="OpenData\SirdUniversityRegularTeacherActivitiesService.cs" />
     <Compile Include="OpenData\SirdRegularTeacherActivitiesService.cs" />
@@ -67,6 +69,7 @@
     <Compile Include="OpenData\SirdPatentAndAuthorizedCountRatioService.cs" />
     <Compile Include="OpenData\SirdIntellectualPropertyUseService.cs" />
     <Compile Include="OpenData\SirdIndustryCooperativeResearchProjectService.cs" />
+    <Compile Include="OpenData\ViewModel\SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdFullTeacherAndForeignExpertAcadExchangeViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdUniversityRegularTeacherActivitiesViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdRegularTeacherActivitiesViewModel.cs" />

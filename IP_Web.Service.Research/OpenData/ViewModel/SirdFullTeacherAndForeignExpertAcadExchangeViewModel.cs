@@ -34,7 +34,7 @@ namespace IP_Web.Service.Research.OpenData.ViewModel
 		[Display(Name = "系所名稱")]
 		public string ISCED_NAME { get; set; }
 
-		[Display(Name = "國家/地區別")]
+		[Display(Name = "國家(地區)區域別")]
         public string AREA { get; set; }
 
 		/// <summary>

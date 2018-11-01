@@ -47,6 +47,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class1.cs" />
+    <Compile Include="OpenData\Interface\ISirdUniversityFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\Interface\ISirdFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityRegularTeacherActivities.cs" />
     <Compile Include="OpenData\Interface\ISirdRegularTeacherActivities.cs" />
@@ -57,6 +58,7 @@
     <Compile Include="OpenData\Interface\ISirdPatentAndAuthorizedCountRatio.cs" />
     <Compile Include="OpenData\Interface\ISirdIntellectualPropertyUse.cs" />
     <Compile Include="OpenData\Interface\ISirdIndustryCooperativeResearchProject.cs" />
+    <Compile Include="OpenData\SirdUniversityFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\SirdFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\SirdUniversityRegularTeacherActivities.cs" />
     <Compile Include="OpenData\SirdRegularTeacherActivities.cs" />

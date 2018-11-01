@@ -285,6 +285,7 @@
     <Compile Include="Controllers\Report\Finance\AccountingTuitionsFeesIncomeController.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateCashFlowsStatementController.cs" />
     <Compile Include="Controllers\Report\ReportController.cs" />
+    <Compile Include="Controllers\Report\Research\SirdUniversityFullTeacherAndForeignExpertAcadExchangeController.cs" />
     <Compile Include="Controllers\Report\Research\SirdFullTeacherAndForeignExpertAcadExchangeController.cs" />
     <Compile Include="Controllers\Report\Research\SirdIndustryCooperativeResearchProjectCaseController.cs" />
     <Compile Include="Controllers\Report\Research\SirdUniversityRegularTeacherActivitiesController.cs" />
@@ -432,6 +433,7 @@
     <Compile Include="Models\PageParameter\Finance\AccountingCashFlowsStatementParameterRequest.cs" />
     <Compile Include="Models\PageParameter\Finance\AccountingTuitionsFeesIncomeParameterRequest.cs" />
     <Compile Include="Models\PageParameter\ParameterTranslate.cs" />
+    <Compile Include="Models\PageParameter\Research\SirdUniversityFullTeacherAndForeignExpertAcadExchangeParameterRequest.cs" />
     <Compile Include="Models\PageParameter\Research\SirdFullTeacherAndForeignExpertAcadExchangeParameterRequest.cs" />
     <Compile Include="Models\PageParameter\Research\SirdUniversityRegularTeacherActivitiesParameterRequest.cs" />
     <Compile Include="Models\PageParameter\Research\SirdRegularTeacherActivitiesParameterRequest.cs" />
@@ -2311,6 +2313,8 @@
     <Content Include="Views\Historical\_PartialDataDownload_From_106.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityUnqualifiedAcadDirectorList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityUnqualifiedAcadDirectorFilter.cshtml" />
+    <Content Include="Views\Report\Research\_PartialSirdUniversityFullTeacherAndForeignExpertAcadExchangeFilter.cshtml" />
+    <Content Include="Views\Report\Research\_PartialSirdUniversityFullTeacherAndForeignExpertAcadExchangeList.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -2769,7 +2773,6 @@
     <Content Include="Views\Report\School\_PartialSirdIRWebsiteListFilter.cshtml" />
     <Content Include="Views\Report\Finance\_PartialFinanceReportList.cshtml" />
     <Content Include="Views\Report\School\_PartialSchoolReportList_old.cshtml" />
-    <Content Include="Views\Report\Research\_PartialResearchReportList_old.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialTeacherReportList.cshtml" />
   </ItemGroup>
   <ItemGroup>
