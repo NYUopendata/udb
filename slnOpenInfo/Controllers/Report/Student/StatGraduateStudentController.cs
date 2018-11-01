@@ -79,7 +79,14 @@ namespace OpenData.Controllers.Report.Student
 				//};
 				//return sheet_header;
 
-				return Service.ExportSheetHeader();
+				if (User.Identity.IsAuthenticated)
+				{
+					return Service.ExportSheetHeader(true);
+				}
+				else
+				{
+					return Service.ExportSheetHeader(false);
+				}			
 
 			}
         }
@@ -93,8 +100,16 @@ namespace OpenData.Controllers.Report.Student
 				//		, "D_12_COUNT", "D_13_COUNT", "D_14_COUNT"
 				//};
 				//return columnList;
-				return Service.ExportSheetColumn();
-            }
+
+				if (User.Identity.IsAuthenticated)
+				{
+					return Service.ExportSheetColumn(true);
+				}
+				else
+				{
+					return Service.ExportSheetColumn(false);
+				}
+			}
         }
         public override IEnumerable<StatGraduateStudentViewModel> FilterExecuting(string Parameter)
         {

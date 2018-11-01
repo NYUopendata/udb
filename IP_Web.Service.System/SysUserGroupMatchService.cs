@@ -57,17 +57,17 @@ namespace IP_Web.Service.System
             return Lambdajoin.ToList();
         }
 
-		public override string[] ExportStatisticalDefinition()
+		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
 			throw new NotImplementedException();
 		}
 
-		public override string[] ExportSheetHeader()
+		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
 			throw new NotImplementedException();
 		}
 
-		public override string[] ExportSheetColumn()
+		public override string[] ExportSheetColumn(bool IsAuthenticated)
 		{
 			throw new NotImplementedException();
 		}

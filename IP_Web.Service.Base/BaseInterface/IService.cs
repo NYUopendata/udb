@@ -69,9 +69,9 @@ namespace IP_Web.Service.Base.BaseInterface
     public interface IService<M, T, E>
     {
 		//20181101 匯出檔案(統計說明,表頭、colum)改寫至各service取值
-		string[] ExportStatisticalDefinition();
-		string[] ExportSheetHeader();
-		string[] ExportSheetColumn();
+		string[] ExportStatisticalDefinition(bool IsAuthenticated);
+		string[] ExportSheetHeader(bool IsAuthenticated);
+		string[] ExportSheetColumn(bool IsAuthenticated);
 
 		T Find(Expression<Func<T, bool>> whereCondition);
         M GetSingle(Expression<Func<T, bool>> whereCondition);

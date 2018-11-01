@@ -500,9 +500,9 @@ namespace IP_Web.Service.Base.BaseModel
             return Entity.Load(Pk);
         }
 
-		public abstract string[] ExportStatisticalDefinition();
-		public abstract string[] ExportSheetHeader();
-		public abstract string[] ExportSheetColumn();
+		public abstract string[] ExportStatisticalDefinition(bool IsAuthenticated);
+		public abstract string[] ExportSheetHeader(bool IsAuthenticated);
+		public abstract string[] ExportSheetColumn(bool IsAuthenticated);
 	}
 
     public abstract class ServiceBase<TViewModel, TEntity, TRepository, TLog> : IService<TViewModel, TEntity, TRepository>, IServiceLog<TViewModel, TLog>
@@ -674,9 +674,9 @@ namespace IP_Web.Service.Base.BaseModel
             return Entity.GetSingle(whereCondition);
         }
 
-		public abstract string[] ExportStatisticalDefinition();
-		public abstract string[] ExportSheetHeader();
-		public abstract string[] ExportSheetColumn();
+		public abstract string[] ExportStatisticalDefinition(bool IsAuthenticated);
+		public abstract string[] ExportSheetHeader(bool IsAuthenticated);
+		public abstract string[] ExportSheetColumn(bool IsAuthenticated);
 	}
     //public abstract class BaseLog<M,T,L> : IServiceLog<M>
     //where L : RepositoryBase<T>
