@@ -97,26 +97,24 @@
         @{IPagination paging = (IPagination)Model.DataList; int seq = 1;}
         @foreach (var item in Model.DataList.ToList())
         {
-            string Class = string.Empty;
-            string checkStatus = string.Empty;
-            if (string.IsNullOrEmpty(item.CHECK_STATUS))
+            string Class, checkStatus,Section = string.Empty;
+            if(item.AuditResult.Count>0)
             {
-                checkStatus = "未檢核";
-            }
-            else if (item.CHECK_STATUS.Equals("已檢核"))
-            {
+                Class = "success";
                 checkStatus = "已檢核";
             }
-            switch (item.CHECK_STATUS)
+            else
             {
-                case "已檢核":
-                    Class = "success";
+                Class = "danger";
+                checkStatus = "未檢核";
+            }
+            switch(item.SECTION)
+            {
+                case "First":
+                    Section = "第一階段";
                     break;
-                case "N":
-                    Class = "danger";
-                    break;
-                default:
-                    Class = "danger";
+                case "Second":
+                    Section = "第二階段";
                     break;
             }
             <tr class="@Class">
@@ -127,7 +125,7 @@
                     @Html.DisplayFor(modelItem => item.YEAR)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.SECTION)
+                    @Html.DisplayFor(modelItem => Section)
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.REPORT_NAME)
@@ -136,7 +134,7 @@
                     @Html.DisplayFor(modelItem => checkStatus)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.COMMENT)
+                    @Html.DisplayFor(modelItem => item.AuditResult.FirstOrDefault().Comment)
                 </td>
                 <td>
                     @foreach (var itemList in item.ReportContact.Select(x => x.REPORT_SOURCE).Distinct())
@@ -146,7 +144,7 @@
                 </td>
                 <td>
                     @foreach (var itemList in item.ReportContact)
-                    {
+        {
                         <p>聯絡人:@Html.DisplayFor(modelItem => itemList.CONTACT)</p>
                         <p>聯絡電話：@Html.DisplayFor(modelItem => itemList.CONTACT_PHONE)</p>
                     }

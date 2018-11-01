@@ -45,11 +45,13 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Interface\IQaOpenDataCurrentStatus.cs" />
     <Compile Include="Interface\IQaOpenDataStatAuditResult.cs" />
     <Compile Include="Interface\IQaOpendataStatAuditSignature.cs" />
     <Compile Include="Interface\IQaOpenDataStatAuditForm.cs" />
     <Compile Include="Interface\IQcTeacherExpertise.cs" />
     <Compile Include="Interface\IQcTExpertiseError.cs" />
+    <Compile Include="QaOpenDataCurrentStatus.cs" />
     <Compile Include="QaOpenDataStatAuditResult.cs" />
     <Compile Include="QaOpendataStatAuditSignature.cs" />
     <Compile Include="QaOpenDataStatAuditForm.cs" />

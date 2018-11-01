@@ -1,0 +1,36 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace IP_Web.Service.ReportVerification.ViewModel
+{
+    public class QaOpenDataCurrentStatusViewModel
+    {
+        [Display(Name = "學年")]
+        [DataType(DataType.Text)]
+        public int YEAR { get; set; }
+
+        [Display(Name = "學校統計處代碼")]
+        [DataType(DataType.Text)]
+        public string UNIVERSITY_ID { get; set; }
+
+        [Display(Name = "學校名稱")]
+        [DataType(DataType.Text)]
+        public string UNIVERSITY_NAME { get; set; }
+
+        [Display(Name = "已檢核")]
+        [DataType(DataType.Text)]
+        public int FINISH_COUNT { get; set; }
+
+        [Display(Name = "未檢核")]
+        [DataType(DataType.Text)]
+        public int UNDONE_COUNT { get; set; }
+
+        [Display(Name = "是否完成")]
+        [DataType(DataType.Text)]
+        public string STATUS { get; set; }
+    }
+}

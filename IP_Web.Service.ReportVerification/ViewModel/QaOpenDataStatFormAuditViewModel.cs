@@ -95,6 +95,8 @@ namespace IP_Web.Service.ReportVerification.ViewModel
 
         public virtual IList<SBR_REPORT_DISPLAY_CONTACT> ReportContact { get; set; }
 
+        public virtual IList<AuditResult> AuditResult { get; set; }
+
         //[Display(Name = "控制器名稱")]
         //[DataType(DataType.Text)]
         //[Required(AllowEmptyStrings = false, ErrorMessage = "控制器名稱為必填欄位")]
@@ -114,5 +116,17 @@ namespace IP_Web.Service.ReportVerification.ViewModel
         [DataType(DataType.Text)]
         [StringLength(200, ErrorMessage = "檢核備註說明字串長度不可超出200個字元")]
         public string COMMENT { get; set; }
+    }
+
+    public class AuditResult
+    {
+        public string QaOpenDataStatReportKey { get; set; }
+        public string UserName { get; set; }
+        public string UniversityId { get; set; }
+
+        public string UniversityName { get; set; }
+
+        public string ErrorId { get; set; }
+        public string Comment { get; set; }
     }
 }
