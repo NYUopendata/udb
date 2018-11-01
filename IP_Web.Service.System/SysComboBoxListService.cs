@@ -23,7 +23,22 @@ namespace IP_Web.Service.System
             : base(rptgroup)
         { }
 
-        public override IResult Validation(SysComboBoxListViewModel entity)
+		public override string[] ExportSheetColumn()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetHeader()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportStatisticalDefinition()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override IResult Validation(SysComboBoxListViewModel entity)
         {
             Result Validationresult = new Result();
             if (Validationresult.InnerResults.Count == 0)

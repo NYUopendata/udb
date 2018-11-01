@@ -24,7 +24,22 @@ namespace IP_Web.Service.ReportBase
             : base(rptgroup, log)
         { }
 
-        public override IResult Validation(ReportImportViewModel entity)
+		public override string[] ExportSheetColumn()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetHeader()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportStatisticalDefinition()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override IResult Validation(ReportImportViewModel entity)
         {
             Result Validationresult = new Result();
             if (Validationresult.InnerResults.Count == 0)

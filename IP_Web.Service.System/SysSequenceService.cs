@@ -73,5 +73,20 @@ namespace IP_Web.Service.System
             result.Success = true;
             return result;
         }
-    }
+
+		public override string[] ExportStatisticalDefinition()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetHeader()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetColumn()
+		{
+			throw new NotImplementedException();
+		}
+	}
 }

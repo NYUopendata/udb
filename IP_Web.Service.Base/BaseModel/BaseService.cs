@@ -500,7 +500,10 @@ namespace IP_Web.Service.Base.BaseModel
             return Entity.Load(Pk);
         }
 
-    }
+		public abstract string[] ExportStatisticalDefinition();
+		public abstract string[] ExportSheetHeader();
+		public abstract string[] ExportSheetColumn();
+	}
 
     public abstract class ServiceBase<TViewModel, TEntity, TRepository, TLog> : IService<TViewModel, TEntity, TRepository>, IServiceLog<TViewModel, TLog>
     where TRepository : RepositoryBase<TEntity>
@@ -671,7 +674,10 @@ namespace IP_Web.Service.Base.BaseModel
             return Entity.GetSingle(whereCondition);
         }
 
-    }
+		public abstract string[] ExportStatisticalDefinition();
+		public abstract string[] ExportSheetHeader();
+		public abstract string[] ExportSheetColumn();
+	}
     //public abstract class BaseLog<M,T,L> : IServiceLog<M>
     //where L : RepositoryBase<T>
     //where T : class

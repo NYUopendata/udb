@@ -108,7 +108,22 @@ namespace IP_Web.Service.ReportVerification
             }
             return resultTable;
         }
-    }
+
+		public override string[] ExportStatisticalDefinition()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetHeader()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetColumn()
+		{
+			throw new NotImplementedException();
+		}
+	}
 
     public partial class QaOpenDataStatFormAuditStaticService
     {

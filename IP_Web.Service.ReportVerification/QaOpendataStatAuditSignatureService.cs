@@ -86,5 +86,20 @@ namespace IP_Web.Service.ReportVerification
             QaOpendataStatAuditSignatureViewModel model = this.GetAll(x => x.AUDIT_SIGNATURE_KEY.Equals(pk)).FirstOrDefault();
             return model;
         }
-    }
+
+		public override string[] ExportStatisticalDefinition()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetHeader()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetColumn()
+		{
+			throw new NotImplementedException();
+		}
+	}
 }

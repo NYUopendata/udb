@@ -23,7 +23,22 @@ namespace IP_Web.Service.System
             : base(universityMtl, universityMtllog)
         { }
 
-        public override IResult Validation(UniversityMtlViewModel entity)
+		public override string[] ExportSheetColumn()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetHeader()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportStatisticalDefinition()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override IResult Validation(UniversityMtlViewModel entity)
         {
             Result result = new Result();
             result.Success = true;

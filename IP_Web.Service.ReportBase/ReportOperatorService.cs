@@ -85,5 +85,20 @@ namespace IP_Web.Service.ReportBase
             ReportOperatorViewModel model = this.GetAll(x => x.REPORT_OPERATOR_KEY.Equals(pk)).FirstOrDefault();
             return model;
         }
-    }
+
+		public override string[] ExportStatisticalDefinition()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetHeader()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetColumn()
+		{
+			throw new NotImplementedException();
+		}
+	}
 }

@@ -15,7 +15,8 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class SirdUniversityFullTeacherLvUpAndRateService : ServiceBase<SirdUniversityFullTeacherLvUpAndRateViewModel, OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW, SirdUniversityFullTeacherLvUpAndRate>, ISirdUniversityFullTeacherLvUpAndRateService
+    public class 
+		SirdUniversityFullTeacherLvUpAndRateService : ServiceBase<SirdUniversityFullTeacherLvUpAndRateViewModel, OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW, SirdUniversityFullTeacherLvUpAndRate>, ISirdUniversityFullTeacherLvUpAndRateService
 	{
         public SirdUniversityFullTeacherLvUpAndRateService()
             : this(new SirdUniversityFullTeacherLvUpAndRate())
@@ -88,5 +89,20 @@ namespace IP_Web.Service.Teacher.OpenData
 			SirdUniversityFullTeacherLvUpAndRateViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
             return model;
         }
-    }
+
+		public override string[] ExportStatisticalDefinition()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetHeader()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetColumn()
+		{
+			throw new NotImplementedException();
+		}
+	}
 }

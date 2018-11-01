@@ -57,11 +57,26 @@ namespace IP_Web.Service.System
             return _resultList;
         }
 
-        public override IResult Validation(SysUserGroupViewModel entity)
+		public override string[] ExportStatisticalDefinition()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override IResult Validation(SysUserGroupViewModel entity)
         {
             Result result = new Result();
             result.Success = true;
             return result;
         }
-    }
+
+		public override string[] ExportSheetHeader()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetColumn()
+		{
+			throw new NotImplementedException();
+		}
+	}
 }

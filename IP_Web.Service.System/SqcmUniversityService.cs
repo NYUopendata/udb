@@ -218,5 +218,20 @@ namespace IP_Web.Service.System
             SqcmUniversityViewModel model = this.GetAll(x => x.QC_ENTITY_KEY.Equals(pk)).FirstOrDefault();
             return model;
         }
-    }
+
+		public override string[] ExportStatisticalDefinition()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetHeader()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetColumn()
+		{
+			throw new NotImplementedException();
+		}
+	}
 }

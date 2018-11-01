@@ -85,7 +85,8 @@ namespace OpenData.Controllers.ReportBase
         /// <param name="service"></param>
         public FilterBaseController(IService<M, T, E> service)
         {
-            Service = service;
+			//string[] ReportStatisticalDefinition = service.ReportStatisticalDefinition();
+			Service = service;
             FormModel = new FormModel<M>();
             result = new Result(true);
             FormModel.ControllerName = ControllerName;
@@ -94,7 +95,10 @@ namespace OpenData.Controllers.ReportBase
             FormModel.FormName = FormName;
             FormModel.RptType = RptType;
         }
-        public virtual IPagination<M> FilterExecuted(string Parameter)
+
+	
+
+		public virtual IPagination<M> FilterExecuted(string Parameter)
         {
             IEnumerable<M> FilterDate = FilterExecuting(Parameter);
             return FilterDate.AsPagination(CurrentPageNumber, CurrentPageSize);
@@ -216,8 +220,10 @@ namespace OpenData.Controllers.ReportBase
             TempData["Guid"] = handle;
             using (var memoryStream = new MemoryStream())
             {
-                ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", ReportDefinition.ReportStatisticalDefinition(ControllerName));
-                ExportFile.Save(memoryStream, fileType);
+				Service.ExportStatisticalDefinition();
+				ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", Service.ExportStatisticalDefinition());
+				//ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", ReportDefinition.ReportStatisticalDefinition(ControllerName));
+				ExportFile.Save(memoryStream, fileType);
                 //FileStream file = new FileStream(fullPath, FileMode.Create, FileAccess.Write);
                 //memoryStream.WriteTo(file);
 

@@ -23,7 +23,22 @@ namespace IP_Web.Service.System
             : base(obj, log)
         { }
 
-        public override IResult Validation(SysSystemDetailViewModel entity)
+		public override string[] ExportSheetColumn()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetHeader()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportStatisticalDefinition()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override IResult Validation(SysSystemDetailViewModel entity)
         {
             Result result = new Result();
             result.Success = true;

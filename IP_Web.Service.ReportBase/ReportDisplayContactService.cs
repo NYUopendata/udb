@@ -79,5 +79,20 @@ namespace IP_Web.Service.ReportBase
             ReportDisplayContactViewModel model = this.GetAll(x => x.DISPLAY_CONTACT_KEY.Equals(pk)).FirstOrDefault();
             return model;
         }
-    }
+
+		public override string[] ExportStatisticalDefinition()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetHeader()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetColumn()
+		{
+			throw new NotImplementedException();
+		}
+	}
 }

@@ -55,11 +55,26 @@ namespace IP_Web.Service.System
             return resultTable.ToList();
         }
 
-        public override IResult Validation(SysUserGroupFunctionViewModel entity)
+		public override string[] ExportStatisticalDefinition()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override IResult Validation(SysUserGroupFunctionViewModel entity)
         {
             Result result = new Result();
             result.Success = true;
             return result;
         }
-    }
+
+		public override string[] ExportSheetHeader()
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetColumn()
+		{
+			throw new NotImplementedException();
+		}
+	}
 }

@@ -68,7 +68,12 @@ namespace IP_Web.Service.Base.BaseInterface
     }
     public interface IService<M, T, E>
     {
-        T Find(Expression<Func<T, bool>> whereCondition);
+		//20181101 匯出檔案(統計說明,表頭、colum)改寫至各service取值
+		string[] ExportStatisticalDefinition();
+		string[] ExportSheetHeader();
+		string[] ExportSheetColumn();
+
+		T Find(Expression<Func<T, bool>> whereCondition);
         M GetSingle(Expression<Func<T, bool>> whereCondition);
 
         M GetSingle(string pk);
