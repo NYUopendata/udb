@@ -19,10 +19,10 @@
                 錯誤欄位
             </th>
             <th>
-               錯誤代碼
+                錯誤代碼
             </th>
             <th>
-               備註
+                備註
             </th>
             <th>
                 最後修改日期
@@ -36,6 +36,7 @@
                , htmlAttributes: new { data_modal = "", @class = "btn btn-primary pull-right" })
             </th>
         </tr>
+
         @if (Model.DataList.ToList().Count() > 0)
         {
             foreach (var item in Model.DataList.ToList())

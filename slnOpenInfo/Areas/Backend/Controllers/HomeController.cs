@@ -17,7 +17,7 @@ namespace OpenData.Areas.Backend.Controllers
         [CreateMenu]
         public ActionResult Index()
         {
-            if(User.IsUniversity())
+            if (User.IsUniversity())
             {
                 using (IPEntities db = (IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))
                 {
@@ -34,6 +34,18 @@ namespace OpenData.Areas.Backend.Controllers
                 }
             }
             return View();
+        }
+
+        public ActionResult OperationManualDownload(string FileName)
+        {
+            if (string.IsNullOrEmpty(FileName))
+                return View("Index");
+            FileName = string.Format("{0}.pptx", FileName);
+            string Path = "Download\\OperationManual\\";
+
+            Path = Path + FileName;
+
+            return new ExcelResult { Path = Path, FileName = FileName, ContentType = "pptx" };
         }
     }
 }

@@ -16,10 +16,10 @@ namespace OpenData.Controllers
                 return RedirectToAction("ReportCategories", "Report");
             FileName = string.Format("{0}.pdf", FileName);
             string Path = "Download\\" + ClassName + "\\";
-            
+
             Path = Path + FileName;
-            
-            return new ExcelResult { Path = Path, FileName = FileName ,ContentType= "pdf"};
-            }
+
+            return new ExcelResult { Path = Path, FileName = FileName, ContentType = "pdf" };
+        }
     }
 }
