@@ -24,7 +24,22 @@ namespace IP_Web.Service.Ulist
             : base(rptgroup, log)
         { }
 
-        public override IResult Validation(UniversityViewModel entity)
+		public override string[] ExportSheetColumn(bool IsAuthenticated)
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportSheetHeader(bool IsAuthenticated)
+		{
+			throw new NotImplementedException();
+		}
+
+		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+		{
+			throw new NotImplementedException();
+		}
+
+		public override IResult Validation(UniversityViewModel entity)
         {
             Result Validationresult = new Result();
             if (Validationresult.InnerResults.Count == 0)
