@@ -68,25 +68,27 @@ namespace OpenData.Controllers.Report.Teahcer
         {
             get
             {
-                string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "外籍專任教師-教師總數", "外籍專任教師-教師總數男"
-					, "外籍專任教師-教師總數女", "外籍專任教師-教授男","外籍專任教師-教授女","外籍專任教師-副教授男","外籍專任教師-副教授女","外籍專任教師-助理教授男","外籍專任教師-助理教授女","外籍專任教師-講師男","外籍專任教師-講師女"
-                    ,"外籍專任教師-其他教師男","外籍專任教師-其他教師女"
+				//           string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "外籍專任教師-教師總數", "外籍專任教師-教師總數男"
+				//, "外籍專任教師-教師總數女", "外籍專任教師-教授男","外籍專任教師-教授女","外籍專任教師-副教授男","外籍專任教師-副教授女","外籍專任教師-助理教授男","外籍專任教師-助理教授女","外籍專任教師-講師男","外籍專任教師-講師女"
+				//               ,"外籍專任教師-其他教師男","外籍專任教師-其他教師女"
 
-                };
-                return sheet_header;
-            }
+				//           };
+				//           return sheet_header;
+				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
+			}
         }
         public override string[] SheetColumn
         {
             get
             {
-                string[] columnList = { "YEAR","BUILD_TYPE_NAME","UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID","UNIVERSITY_NAME"
-                                          ,"D_5_COUNT","D_6_COUNT","D_7_COUNT","D_8_COUNT","D_9_COUNT","D_10_COUNT","D_11_COUNT","D_12_COUNT","D_13_COUNT"
-                                          ,"D_14_COUNT","D_15_COUNT","D_16_COUNT","D_17_COUNT"
-                                        
-                                       };
-                return columnList;
-            }
+				//string[] columnList = { "YEAR","BUILD_TYPE_NAME","UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID","UNIVERSITY_NAME"
+				//                          ,"D_5_COUNT","D_6_COUNT","D_7_COUNT","D_8_COUNT","D_9_COUNT","D_10_COUNT","D_11_COUNT","D_12_COUNT","D_13_COUNT"
+				//                          ,"D_14_COUNT","D_15_COUNT","D_16_COUNT","D_17_COUNT"
+
+				//                       };
+				//return columnList;
+				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+			}
         }
         public override IEnumerable<StatForeignTeacherUniversityViewModel> FilterExecuting(string Parameter)
         {

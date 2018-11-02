@@ -72,19 +72,21 @@ namespace OpenData.Controllers.Report.Student
         {
             get
             {
-                string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "學制班別", "在學學生數小計"
-                    , "在學學生數男", "在學學生數女" };
-                return sheet_header;
-            }
+                //string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "學制班別", "在學學生數小計"
+                //    , "在學學生數男", "在學學生數女" };
+                //return sheet_header;
+				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
+			}
         }
         public override string[] SheetColumn
         {
             get
             {
-                string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "HEIP_SYSTEM_NAME"
-                        , "D_6_COUNT", "D_7_COUNT", "D_8_COUNT" };
-                return columnList;
-            }
+                //string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "HEIP_SYSTEM_NAME"
+                //        , "D_6_COUNT", "D_7_COUNT", "D_8_COUNT" };
+                //return columnList;
+				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+			}
         }
         public override IEnumerable<StatUniversityStudentViewModel> FilterExecuting(string Parameter)
         {

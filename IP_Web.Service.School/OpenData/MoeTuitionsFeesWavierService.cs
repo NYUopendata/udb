@@ -88,17 +88,33 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] arStats_Items =   {" "
+													, "統計說明"
+													, "一、學年度[歷史資料]：係指【學年度】為篩選條件。"
+													, "二、學期：係指各學年度上、下學期，上學期為1；下學期為2。"
+													, "三、設立別：係指【公立、私立】大學校院等分類。"
+													, "四、學校類別：係指【一般大學、技專校院】等。"
+													, "五、學校名稱：係指【學校校名】。"
+													, "六、學雜費減免人數：係指學校各類就學優待減免學雜費補助對象，包括【低收入戶學生、中低收入戶學生、身心障礙學生及身心障礙人士子女、特殊境遇家庭之子女及原住民學生】等分類。"
+													, "七、資料來源：資料由【教育部高教司】、【教育部技職司】提供，並以每年10月提供前一學年度資料。"
+						};
+			return arStats_Items;
 		}
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] sheet_header =  {"校12.學雜費減免人數-以「校」統計","學年度", "學期", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+						,"小計","低收入戶學生","中低收入戶學生","身心障礙學生及身心障礙人士子女","特殊境遇家庭之子女","原住民學生"
+				};
+			return sheet_header;
 		}
 
 		public override string[] ExportSheetColumn(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] columnList = { "YEAR", "SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
+					, "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT"
+					};
+			return columnList;
 		}
 	}
 }

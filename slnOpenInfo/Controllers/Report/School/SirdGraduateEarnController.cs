@@ -71,22 +71,24 @@ namespace OpenData.Controllers.Report.School
         {
             get
             {
-                //畢業專業學分數	畢業通識/共同學分數	畢業實習學分數	畢業其他畢業學分數	畢業總學分數	專業選修實際開設學分數
-                string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼","系所名稱","學制班別(日間)"
-                        ,"畢業專業學分數","畢業通識/共同學分數","畢業實習學分數","畢業其他畢業學分數","畢業總學分數"
-                };
-                return sheet_header;
-            }
+				//畢業專業學分數	畢業通識/共同學分數	畢業實習學分數	畢業其他畢業學分數	畢業總學分數	專業選修實際開設學分數
+				//string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼","系所名稱","學制班別(日間)"
+				//        ,"畢業專業學分數","畢業通識/共同學分數","畢業實習學分數","畢業其他畢業學分數","畢業總學分數"
+				//};
+				//return sheet_header;
+				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
+			}
         }
         public override string[] SheetColumn
         {
             get
             {
-                string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID","ISCED_NAME","SYSTEM_NAME"
-                        , "D_5_COUNT", "D_6_COUNT","D_7_COUNT","D_8_COUNT","D_9_COUNT"
-                };
-                return columnList;
-            }
+				//string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID","ISCED_NAME","SYSTEM_NAME"
+				//        , "D_5_COUNT", "D_6_COUNT","D_7_COUNT","D_8_COUNT","D_9_COUNT"
+				//};
+				//return columnList;
+				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+			}
         }
         public override IEnumerable<SirdGraduateEarnViewModel> FilterExecuting(string Parameter)
         {

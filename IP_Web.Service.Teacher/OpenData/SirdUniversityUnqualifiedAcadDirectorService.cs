@@ -81,17 +81,36 @@ namespace IP_Web.Service.Teacher.OpenData
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] arStats_Items =  
+						{
+							 " "
+													  , "統計說明"
+													  , "一、學年度：係指【學年度】為篩選條件。"
+													  , "二、設立別：係指【公立、私立】大學校院等分類。"
+													  , "三、學校類別：係指【一般大學、技專校院】等。"
+													  , "四、學校名稱：係指【學校校名】。"
+													  ,"五、身分類別：係指該名主管之身分為【學術(學院)主管、學術(系所)主管、學術(學位學程)主管、學術(特殊專班)主管、學術(境外專班)主管】等類別。"
+													  ,"六、學術主管不符合聘任資格之單位名稱：係指學校該學院、系(所、學位學程)主管不符合聘任資格之單位名稱，亦即不符合大學法第13條規定職級之單位名稱。"
+													  ,"七、資料來源：資料由【教育部高教司大學校院校務資料庫】之「教1.專兼任教師明細表」、「職2. 校長、一級行政主管及學術主管明細資料表」【教育部技職司技專校院校務資料庫】之「表1-1.教師基本資料表」、「校長、一級行政主管、學術主管及各類中心主管明細資料表」提供，以每年10月15日為統計基準日。"
+
+						};
+			return arStats_Items;
 		}
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] sheet_header =  {"教13. 學校學術主管不符合聘任資格統計表-以「校」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+					,"身分類別","學術主管不符合聘任資格之單位名稱"
+				};
+			return sheet_header;
 		}
 
 		public override string[] ExportSheetColumn(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] columnList = { "YEAR","BUILD_TYPE_NAME","UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID","UNIVERSITY_NAME"
+										  ,"D_5_COUNT","D_6_COUNT"
+									   };
+			return columnList;
 		}
 	}
 }

@@ -67,21 +67,23 @@ namespace OpenData.Controllers.Report.Research
         {
             get
             {
-                //須繳交科發基金之金額	不須繳交科發基金之金額
-                //科技部 經濟部 中研院 其他部會
+				//須繳交科發基金之金額	不須繳交科發基金之金額
+				//科技部 經濟部 中研院 其他部會
 
-                string[] sheet_header =  {this.FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "須繳交科發基金之金額(單位：元)-科技部", "須繳交科發基金之金額(單位：元)-經濟部", "須繳交科發基金之金額(單位：元)-中研院","須繳交科發基金之金額(單位：元)-其他部會"
-                    , "不須繳交科發基金之金額(單位：元)" };
-                return sheet_header;
-            }
+				//string[] sheet_header =  {this.FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "須繳交科發基金之金額(單位：元)-科技部", "須繳交科發基金之金額(單位：元)-經濟部", "須繳交科發基金之金額(單位：元)-中研院","須繳交科發基金之金額(單位：元)-其他部會"
+				//    , "不須繳交科發基金之金額(單位：元)" };
+				//return sheet_header;
+				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
+			}
         }
         public override string[] SheetColumn
         {
             get
             {
-                string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE", "UNIVERSITY_ID", "UNIVERSITY_NAME", "Tech_Dollar", "Economic_Dollar", "Research_Total", "Other_Total", "Non_Total" };
-                return columnList;
-            }
+				//string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE", "UNIVERSITY_ID", "UNIVERSITY_NAME", "Tech_Dollar", "Economic_Dollar", "Research_Total", "Other_Total", "Non_Total" };
+				//return columnList;
+				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+			}
         }
         public override IEnumerable<SirdIntellectualPropertyUseViewModel> FilterExecuting(string Parameter)
         {

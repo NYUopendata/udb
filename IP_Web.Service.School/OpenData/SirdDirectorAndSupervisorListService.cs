@@ -91,17 +91,46 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] arStats_Items =  { " "
+													  , "統計說明"
+													  , "一、學年度：係指【學年度】為篩選條件。"
+													  , "二、設立別：係指【私立】大學校院等分類。"
+													  , "三、學校類別：係指【一般大學、技專校院】等。"
+													  , "四、學校名稱：係指【學校校名】。"
+													  ,"五、學校財團法人名稱：係指學校所屬之【財團法人名稱】，即為各法人捐助章程所訂名稱。"
+													  ,"六、類別：係指學校【董事、監察人、公益監察人】等類別。"
+													  ,"七、性別：係指學校董事、監察人、公益監察人之【男、女】別。"
+													  ,"八、姓名：係指學校之【董事、監察人、公益監察人】之【姓名】。"
+													  ,"九、屆次：係指學校之【董事】之屆次。"
+													  ,"十、任期起迄年月日：係指上述身分之【任期起迄年月日】。"
+													  ,"十一、資料來源：資料由【教育部高教司大學校院校務資料庫】之「校25.私立學校董事、監察人名單及其任期資訊統計」、【教育部技職司技專校院校務資料庫】之「表10-2.學校董事會暨財團法人現況明細表」提供，以每年10月15日為統計基準日。"
+													  ,"十二、備註：本表不包括一貫道崇德學院資訊。"
+						};
+			return arStats_Items;
 		}
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] sheet_header =  {"校13.私立學校董事、監察人名單及其任期資訊-以「校」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+						,"學校財團法人名稱"
+						,"類別"
+						,"性別"
+						,"姓名"
+						,"屆次"
+						,"任期起年月日"
+						,"任期迄年月日"
+						};
+			return sheet_header;
 		}
 
 		public override string[] ExportSheetColumn(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
+						, "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT"
+						, "D_10_COUNT", "D_11_COUNT"
+
+				};
+			return columnList;
 		}
 	}
 }

@@ -88,17 +88,41 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] arStats_Items = { " "
+													  , "統計說明"
+													  , "一、學年度：係指【學年度】為篩選條件。"
+													  , "二、設立別：係指【公立、私立】大學校院等分類。"
+													  , "三、學校類別：係指【一般大學、技專校院】等。"
+													  , "四、學校名稱：係指【學校校名】。"
+													  ,"五、系所名稱：係指【學校系、所、學位學程之名稱】。"
+													  ,"六、學制班別(日間)：係指日間【二專(日間)、五專、學士班(日間)】等學制班別；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
+													  ,"七、學費收費基準：學費收費基準。"
+													  ,"八、雜費收費基準：雜費收費基準。"
+													  ,"九、資料來源：資料由【教育部高教司大學校院校務資料庫】之「校24.日間學制班以下學費、雜費收費基準-以「系(所)」統計」、【教育部技職司技專校院校務資料庫】之「表13-8.學校學制資料表」提供，以每年10月15日為統計基準日。"
+						};
+			return arStats_Items;
 		}
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] sheet_header =  {"校1-1.日間學制班以下學費、雜費收費基準-以「系(所)」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+						,"系所名稱"
+						,"學制班別(日間)"
+						,"學費收費基準"
+						,"雜費收費基準"
+						};
+			return sheet_header;
 		}
 
 		public override string[] ExportSheetColumn(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_NAME","HEIP_SYSTEM_NAME"
+						, "D_5_COUNT", "D_6_COUNT"
+						//, "D_9_COUNT"
+                        //, "D_10_COUNT"
+
+                };
+			return columnList;
 		}
 	}
 }

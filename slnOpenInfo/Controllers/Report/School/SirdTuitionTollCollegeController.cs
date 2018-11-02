@@ -67,34 +67,36 @@ namespace OpenData.Controllers.Report.School
         {
             get
             {
-                string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-                        ,"日間學制學士班學雜費收費基準(單位：元)-醫學系"
-                        ,"日間學制學士班學雜費收費基準(單位：元)-牙醫學系"
-                        ,"日間學制學士班學雜費收費基準(單位：元)-醫學院"
-                        ,"日間學制學士班學雜費收費基準(單位：元)-工學院"
-                        ,"日間學制學士班學雜費收費基準(單位：元)-理農學院"
-                        ,"日間學制學士班學雜費收費基準(單位：元)-商學院"
-                        ,"日間學制學士班學雜費收費基準(單位：元)-文法學院"
-                        ,"日間學制學士班學雜費收費基準(單位：元)-其他"                      
-                        ,"日間學制副學士學雜費收費基準(五專後2年、二專)(單位：元)-工業類"
-                        ,"日間學制副學士學雜費收費基準(五專後2年、二專)(單位：元)-商管類"
-                        ,"日間學制副學士學雜費收費基準(五專後2年、二專)(單位：元)-醫護類"
-                        ,"日間學制副學士學雜費收費基準(五專後2年、二專)(單位：元)-其他"
-                };
-                return sheet_header;
-            }
+				//string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+				//        ,"日間學制學士班學雜費收費基準(單位：元)-醫學系"
+				//        ,"日間學制學士班學雜費收費基準(單位：元)-牙醫學系"
+				//        ,"日間學制學士班學雜費收費基準(單位：元)-醫學院"
+				//        ,"日間學制學士班學雜費收費基準(單位：元)-工學院"
+				//        ,"日間學制學士班學雜費收費基準(單位：元)-理農學院"
+				//        ,"日間學制學士班學雜費收費基準(單位：元)-商學院"
+				//        ,"日間學制學士班學雜費收費基準(單位：元)-文法學院"
+				//        ,"日間學制學士班學雜費收費基準(單位：元)-其他"                      
+				//        ,"日間學制副學士學雜費收費基準(五專後2年、二專)(單位：元)-工業類"
+				//        ,"日間學制副學士學雜費收費基準(五專後2年、二專)(單位：元)-商管類"
+				//        ,"日間學制副學士學雜費收費基準(五專後2年、二專)(單位：元)-醫護類"
+				//        ,"日間學制副學士學雜費收費基準(五專後2年、二專)(單位：元)-其他"
+				//};
+				//return sheet_header;
+				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
+			}
         }
         public override string[] SheetColumn
         {
             get
             {
-                string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-                        , "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT"
-                        , "D_10_COUNT", "D_11_COUNT", "D_12_COUNT", "D_13_COUNT", "D_14_COUNT", "D_15_COUNT", "D_16_COUNT"
+				//string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
+				//        , "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT"
+				//        , "D_10_COUNT", "D_11_COUNT", "D_12_COUNT", "D_13_COUNT", "D_14_COUNT", "D_15_COUNT", "D_16_COUNT"
 
-                };
-                return columnList;
-            }
+				//};
+				//return columnList;
+				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+			}
         }
         public override IEnumerable<SirdTuitionTollCollegeViewModel> FilterExecuting(string Parameter)
         {

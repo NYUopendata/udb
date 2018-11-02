@@ -67,20 +67,22 @@ namespace OpenData.Controllers.Report.Research
         {
             get
             {
-                string[] sheet_header =  {this.FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱"
-					, "展演活動名稱", "展演主辦單位","展演活動辦理國家(地區)區域別"
-					, "展演活動起迄日-開始日期", "展演活動起迄日-結束日期" };
-                return sheet_header;
-            }
+				//           string[] sheet_header =  {this.FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱"
+				//, "展演活動名稱", "展演主辦單位","展演活動辦理國家(地區)區域別"
+				//, "展演活動起迄日-開始日期", "展演活動起迄日-結束日期" };
+				//           return sheet_header;
+				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
+			}
         }
         public override string[] SheetColumn
         {
             get
             {
-                string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "ISCED_ID", "ISCED_NAME"
-						, "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT" };
-                return columnList;
-            }
+				//          string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "ISCED_ID", "ISCED_NAME"
+				//, "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT" };
+				//          return columnList;
+				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+			}
         }
         public override IEnumerable<SirdRegularTeacherActivitiesViewModel> FilterExecuting(string Parameter)
         {

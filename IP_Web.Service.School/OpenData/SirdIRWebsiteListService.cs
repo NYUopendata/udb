@@ -83,17 +83,39 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] arStats_Items =  {" "
+													  , "統計說明"
+													  , "一、學年度：係指【學年度】為篩選條件。"
+													  , "二、設立別：係指【公立、私立】大學校院等分類。"
+													  , "三、學校類別：係指【一般大學、技專校院】等。"
+													  , "四、學校名稱：係指【學校校名】。"
+													  ,"五、課程資訊公開網址：係指學校【課程資訊公開】之網址。"
+													  ,"六、採購案件公告網址：係指學校【採購案件公告】之網址。"
+													  ,"七、學校資訊公開網址：係指學校【校務資訊公開】之網址。"
+													  ,"八、資料來源：資料由【教育部高教司大學校院校務資料庫】之「校26.學校課程、採購及校務資訊公開網址」、【教育部技職司技專校院校務資料庫】之「表13-1.學校基本資料表」提供，以每年10月15日為統計基準日。"
+						};
+			return arStats_Items;
 		}
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] sheet_header =  {"校14.學校課程、採購及校務資訊公開網址-以「校」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+						,"課程資訊公開網址"
+						,"採購案件公告網址"
+						,"學校資訊公開網址"
+						};
+			return sheet_header;
 		}
 
 		public override string[] ExportSheetColumn(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
+						, "D_5_COUNT", "D_6_COUNT", "D_7_COUNT"
+						//, "D_8_COUNT", "D_9_COUNT"
+						//, "D_10_COUNT"
+
+                };
+			return columnList;
 		}
 	}
 }

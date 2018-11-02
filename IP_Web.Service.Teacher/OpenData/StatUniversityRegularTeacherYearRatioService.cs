@@ -87,17 +87,44 @@ namespace IP_Web.Service.Teacher.OpenData
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] arStats_Items =  {" "
+													, "統計說明"
+													, "一、學年度：係指【學年度】為篩選條件。"
+													, "二、設立別：係指【公立、私立】大學校院等分類。"
+													, "三、學校類別：係指【一般大學、技專校院】等。"
+													, "四、學校名稱：係指【學校校名】。"
+													, "五、專任教師人數："
+													,"1.	專任教師：係指學校依據「教師法」、「教育人員任用條例」、「大學聘任專業技術人員擔任教學辦法」、「國立大學校務基金進用教學人員研究人員及工作人員實施原則」、「學校教職員退休條例」、「學校法人及其所屬私立學校教職員退休撫卹離職資遣條例」、「公立專科以上學校辦理教授副教授延長服務案件處理要點」、學校制定「專任教師基本授課時數」等相關規定聘任之專任教師人數，包括任教中、帶職帶薪、留職停薪及借調到政府單位之專任教師，但不包括借調至他校或民間之專任教師。"
+													,"2.  專任教師人數資料由【教育部統計處】提供，以每年10月15日為統計基準日。"
+													, "六、專任教師人數增減比率：係指學校當學年專任教師人數與前一學年專任教師人數之差數占前一學年專任教師人數比率。例：學校105學年專任教師數增減比率＝(105學年專任教師人數－104學年專任教師人數) / 104學年專任教師人數。"
+													,"七、備註："
+													,"1.	國立屏東大學於103年8月1日由原國立屏東教育大學及國立屏東商業技術學院合併成立，該校102學年度專任教師人數由原國立屏東教育大學及國立屏東商業技術學院等2校之相加數為計算基準。"
+													,"2.  康寧大學於104年8月1日與康寧醫護管理暨專科學校合併，該校102學年度及103學年度專任教師人數為原康寧大學與康寧醫護管理暨專科學校等2校之相加數為計算基準。"
+													,"3.  中信金融管理學院於104年6月16日由原興國管理學院改名成立，尚無102學年度及103學年度學校專任教師人數資料。"
+													,"4.  法鼓文理學院於103年8月1日由原法鼓佛教學院與法鼓人文社會學院合併更名成立，尚無102學年度學校專任教師人數資料。"
+													,"八、資料來源：資料由【教育部統計處】提供，以每年10月15日為統計基準日。"
+
+						};
+			return arStats_Items;
 		}
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] sheet_header =  {"教6.近3年專任教師數增減比率-以「校」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+						,"專任教師數106學年度", "專任教師數105學年度" , "專任教師數104學年度",  "專任教師數103學年度"
+						 ,"專任教師增減比率(%) 106學年度", "專任教師增減比率(%) 105學年度" , "專任教師增減比率(%) 104學年度"
+
+				};
+			return sheet_header;
 		}
 
 		public override string[] ExportSheetColumn(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] columnList = { "YEAR","BUILD_TYPE_NAME","UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID","UNIVERSITY_NAME"
+										  ,"CURRENT_TEACHER_COUNT","NEARLY_1_TEACHER_COUNT","NEARLY_2_TEACHER_COUNT","NEARLY_3_TEACHER_COUNT"
+										  ,"CURRENT_GROWTH_RATE","NEARLY_1_GROWTH_RATE","NEARLY_2_GROWTH_RATE"
+									   };
+			return columnList;
 		}
 	}
 }

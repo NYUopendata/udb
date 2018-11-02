@@ -67,22 +67,24 @@ namespace OpenData.Controllers.Report.School
         {
             get
             {
-                //學期	設立別	學校類別	學校名稱	系所名稱	學制班別	專業必修實際開設學分數	專業選修實際開設學分數
-                string[] sheet_header =  {this.FormName,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼","系所名稱","學制班別"
-                        ,"專業必修實際開設學分數","專業選修實際開設學分數"
-                };
-                return sheet_header;
-            }
+				//學期	設立別	學校類別	學校名稱	系所名稱	學制班別	專業必修實際開設學分數	專業選修實際開設學分數
+				//string[] sheet_header =  {this.FormName,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼","系所名稱","學制班別"
+				//        ,"專業必修實際開設學分數","專業選修實際開設學分數"
+				//};
+				//return sheet_header;
+				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
+			}
         }
         public override string[] SheetColumn
         {
             get
             {
-                string[] columnList = { "YEAR","SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID","ISCED_NAME","SYSTEM_NAME"
-                        , "EARN_01", "EARN_02"
-                };
-                return columnList;
-            }
+				//string[] columnList = { "YEAR","SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID","ISCED_NAME","SYSTEM_NAME"
+				//        , "EARN_01", "EARN_02"
+				//};
+				//return columnList;
+				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+			}
         }
         public override IEnumerable<SirdRequiredElectiveSubjectEarnViewModel> FilterExecuting(string Parameter)
         {
