@@ -85,11 +85,7 @@ namespace IP_Web.Service.System
 
 			return resultTable.ToList();
         }
-
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
+			
 
 		public override IResult Validation(AccountingWebViewModel entity)
         {
@@ -98,14 +94,37 @@ namespace IP_Web.Service.System
             return result;
         }
 
+		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+		{
+			var webTable = ContextManager.GetObjectSet(new ACCOUNTING_WEB_ADDRESS(), ContextManager.DataAccessHeip).Where(x => x.ACTIVE.Equals("Y")).AsNoTracking().ToList();
+			string sUpdateTime = (from A in webTable
+									  // where A.CLASS_ID == sClass_ID
+								  orderby A.TRX_DATE descending
+								  select A.TRX_DATE).First().ToString();
+
+			string[] arStats_Items =   {" "
+													, "統計說明"
+													, "一、設立別：係指【私立】大學校院等分類。。"
+													, "二、學校類別：係指【一般大學、技專校院】等。"
+													, "三、學校名稱：係指【學校校名】。"
+													,"四、財務報表公告網址：係指學校財務報表公告網址。"
+													, "五、資料來源：資料由【教育部會計處】提供，並以學校決算數為主。"
+													, "六、備註："
+													,"七、資料更新時間 : "+sUpdateTime
+						};
+			return arStats_Items;
+		}
+
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] sheet_header = { "財2-4.私立學校財務報表公告網址", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "財務報告公告網址" };
+			return sheet_header;
 		}
 
 		public override string[] ExportSheetColumn(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			string[] columnList = { "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "URL" };
+			return columnList;
 		}
 	}
 }

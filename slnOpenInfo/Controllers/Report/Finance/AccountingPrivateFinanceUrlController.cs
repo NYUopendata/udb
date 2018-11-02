@@ -71,17 +71,19 @@ namespace OpenData.Controllers.Report.Finance
         {
             get
             {
-                string[] sheet_header =  {this.FormName, "設立別", "學校類別", "學校統計處代碼", "學校名稱", "財務報告公告網址" };
-                return sheet_header;
+				//string[] sheet_header =  {this.FormName, "設立別", "學校類別", "學校統計處代碼", "學校名稱", "財務報告公告網址" };
+				//return sheet_header;
+				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
             }
         }
         public override string[] SheetColumn
         {
             get
             {
-                string[] columnList = { "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "URL" };
-                return columnList;
-            }
+				//string[] columnList = { "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "URL" };
+				//return columnList;
+				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+			}
         }
         public override IEnumerable<AccountingFinanceUrlViewModel> FilterExecuting(string Parameter)
         {
