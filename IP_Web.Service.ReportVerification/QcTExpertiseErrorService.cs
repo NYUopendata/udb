@@ -19,8 +19,8 @@ namespace IP_Web.Service.ReportVerification
         public QcTExpertiseErrorService()
             : this(new QcTExpertiseError(), new QcTExpertiseErrorLog())
         {
-
         }
+
         public QcTExpertiseErrorService(QcTExpertiseError obj, QcTExpertiseErrorLog log)
             : base(obj, log)
         { }
@@ -38,7 +38,7 @@ namespace IP_Web.Service.ReportVerification
             using (IPEntities db = (IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))
             {
                 var query = (from QctError in db.QCT_EXPERTISE_ERROR.Where(whereCondition)
-                             join cc in db.SSYS_COMBOBOX_LIST.Where(x=>x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("CHECK_COLUMN")) on QctError.ERROR_COLUMN equals cc.DATA_ID
+                             join cc in db.SSYS_COMBOBOX_LIST.Where(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("CHECK_COLUMN")) on QctError.ERROR_COLUMN equals cc.DATA_ID
                              join ce in db.SSYS_COMBOBOX_LIST.Where(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("SKILL_ERROR_CODE")) on QctError.ERROR_ID equals ce.DATA_ID
                              join u in db.SYS_B_USER on QctError.TRX_USER_KEY equals u.USER_KEY
                              where QctError.ACTIVE.Equals("Y") && u.ACTIVE.Equals("Y")
@@ -58,7 +58,6 @@ namespace IP_Web.Service.ReportVerification
                                  TRX_DATE = QctError.TRX_DATE,
                                  TRX_USER_KEY = u.USER_KEY,
                                  TRX_USER_NAME = u.USER_NAME,
-
                              }).AsNoTracking();
                 resultTable = query.AsParallel().ToList();
             }
@@ -67,9 +66,9 @@ namespace IP_Web.Service.ReportVerification
 
         public override QcTExpertiseErrorViewModel GetSingle(string pk)
         {
-            var checkColumn = ContextManager.GetObjectSet(new SSYS_COMBOBOX_LIST(), "CHECK_COLUMN").Where(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("CHECK_COLUMN")).AsNoTracking().ToList();
-            var expertiseErrorCode = ContextManager.GetObjectSet(new SSYS_COMBOBOX_LIST(), "SKILL_ERROR_CODE").Where(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("SKILL_ERROR_CODE")).AsNoTracking().ToList();
-            var userTable = ContextManager.GetObjectSet(new SYS_B_USER(), typeof(SYS_B_USER).Name).Where(x => x.ACTIVE.Equals("Y")).AsNoTracking().ToList();
+            var checkColumn = ContextManager.GetObjectSet(new SSYS_COMBOBOX_LIST(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("CHECK_COLUMN")).AsNoTracking().ToList();
+            var expertiseErrorCode = ContextManager.GetObjectSet(new SSYS_COMBOBOX_LIST(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("SKILL_ERROR_CODE")).AsNoTracking().ToList();
+            var userTable = ContextManager.GetObjectSet(new SYS_B_USER(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).AsNoTracking().ToList();
             var resultTable = from QctError in Entity.GetAll(x => x.ACTIVE.Equals("Y"))
                               join cc in checkColumn on QctError.ERROR_COLUMN equals cc.DATA_ID
                               join ce in expertiseErrorCode on QctError.ERROR_ID equals ce.DATA_ID
@@ -95,19 +94,19 @@ namespace IP_Web.Service.ReportVerification
             return resultTable.FirstOrDefault();
         }
 
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        {
+            throw new NotImplementedException();
+        }
 
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
+        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        {
+            throw new NotImplementedException();
+        }
 
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-	}
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        {
+            throw new NotImplementedException();
+        }
+    }
 }

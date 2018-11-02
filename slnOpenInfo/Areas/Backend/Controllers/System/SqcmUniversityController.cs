@@ -98,7 +98,7 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public override string RptType => throw new NotImplementedException();
 
-        public override string ReturnUrl => throw new NotImplementedException();
+        public override string ReturnUrl => Url.Action("Index", MasterControllerName, new { PageSize = 10, PageNumber = 1 });
 
         protected override IResult ServiceAddNewCommit(SqcmUniversityViewModel obj)
         {

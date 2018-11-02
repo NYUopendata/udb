@@ -99,7 +99,7 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public override string RptType => throw new NotImplementedException();
 
-        public override string ReturnUrl => throw new NotImplementedException();
+        public override string ReturnUrl => Url.Action("Index", ControllerName, new { PageSize = 10, PageNumber = 1 });
 
         public override Result AfterConfirm(SysStepUserViewModel obj, FormMode mode)
         {
@@ -114,7 +114,7 @@ namespace OpenData.Areas.Backend.Controllers.System
         {
             Result BeforeAddorUpdateResult = new Result();
             FormModel.Entity = new SysStepUserViewModel();
-            FormModel.Entity.STEP_KEY = Parameter.PrimaryKey;
+            FormModel.Entity.STEP_KEY = Parameter.MasterPrimaryKey;
             var userTable = ContextManager.GetObjectSet(new SYS_B_USER(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).AsNoTracking().ToList();
             var stepUserTable = ContextManager.GetObjectSet(new SBRM_STEP_USER(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).AsNoTracking().ToList();
             IEnumerable UserDifference = (from user in userTable

@@ -229,10 +229,27 @@ namespace ImportExcel.OpenData
                         objRequirement.FactorList.Add(new Factor { FACTOR = "7", COUNT = int.Parse(cellValue) });
                         continue;
                     }
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("因修讀教育學程(學分學程)因素"))
+                    {
+                        objRequirement.FactorList.Add(new Factor { FACTOR = "8", COUNT = int.Parse(cellValue) });
+                        continue;
+                    }
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("因病因素"))
+                    {
+                        objRequirement.FactorList.Add(new Factor { FACTOR = "9", COUNT = int.Parse(cellValue) });
+                        continue;
+                    }
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("因個人因素"))
+                    {
+                        objRequirement.FactorList.Add(new Factor { FACTOR = "10", COUNT = int.Parse(cellValue) });
+                        continue;
+                    }
                 }
 
                 #endregion Cell填值
 
+                if (string.IsNullOrEmpty(objRequirement.DEPARTMENT_ID))
+                    objRequirement.DEPARTMENT_ID = "-";
                 requirementList.Add(objRequirement);
             }
             Execute(requirementList);

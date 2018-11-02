@@ -2,6 +2,7 @@
 using IP_Web.DataAccess.Repository.Interface;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.Entity;
 using System.Linq;
 using System.Linq.Expressions;
@@ -17,17 +18,23 @@ namespace IP_Web.DataAccess.Repository.Repository
             : this(new IPContextFactory())
         {
         }
+
         public RepositoryBase(IDbContextFactory repositoryContext)
         {
             repositoryContext = repositoryContext ?? new IPContextFactory();
             _objectSet = repositoryContext.GetObjectSet<TEntity>();
             _Context = repositoryContext;
         }
+
         public abstract Expression<Func<TEntity, bool>> SearchFilters(TEntity obj);
+
         public abstract Expression<Func<TEntity, bool>> SearchFiltersByPk(string pk);
+
         public abstract Expression<Func<TEntity, bool>> GetFilters();
+
         private readonly IDbSet<TEntity> _objectSet;
         private IDbContextFactory _Context;
+
         public IDbSet<TEntity> ObjectSet
         {
             get
@@ -52,7 +59,6 @@ namespace IP_Web.DataAccess.Repository.Repository
             //DbContext contect = _Context.GetDbContext();
             //_Context.GetObjectSet<TEntity>().Add(entity);
             //_Context.SaveChanges();
-
         }
 
         public void AddRange(ICollection<TEntity> entityList)
@@ -76,18 +82,17 @@ namespace IP_Web.DataAccess.Repository.Repository
             contect.Entry(entity).State = EntityState.Modified;
             contect.Entry(entity).CurrentValues.SetValues(NewEntity);
             contect.SaveChanges();
-                //using (var contect = _Context.GetDbContext())
-                //{
-                //    this.ObjectSet.Attach(entity);
-                //    contect.Entry(entity).State = EntityState.Modified;
-                //    contect.Entry(entity).CurrentValues.SetValues(NewEntity);
-                //    contect.SaveChanges();
-                //}
-            }
+            //using (var contect = _Context.GetDbContext())
+            //{
+            //    this.ObjectSet.Attach(entity);
+            //    contect.Entry(entity).State = EntityState.Modified;
+            //    contect.Entry(entity).CurrentValues.SetValues(NewEntity);
+            //    contect.SaveChanges();
+            //}
+        }
 
         public void Delete(TEntity entity)
         {
-
             //this.ObjectSet.Attach(entity);
             //int indexkey = _Context.ObjectContext.Entry(entity).CurrentValues.GetValue<int>("RPT_SEQ");
             //T delteobj = this.ObjectSet.SingleOrDefault(FilterByPk("000012835B6F"));
@@ -130,7 +135,8 @@ namespace IP_Web.DataAccess.Repository.Repository
             return this.ObjectSet.Where(whereCondition).LongCount<TEntity>();
         }
 
-        #endregion
+        #endregion IRepository Members
+
         protected abstract Expression<Func<TEntity, object>> pkFieldExpression
         {
             get;
@@ -149,7 +155,6 @@ namespace IP_Web.DataAccess.Repository.Repository
             return Expression.Lambda<Func<TEntity, bool>>(body, entity);
         }
 
-
         public virtual TEntity Load(object Pk)
         {
             //IEnumerable<T> table = this.ObjectSet.AsEnumerable<T>();
@@ -158,19 +163,22 @@ namespace IP_Web.DataAccess.Repository.Repository
             //   content => content.Tags.Any(tag => tags.Any(t => t.Name == tag.Name))
             //);
             TEntity ent = ObjectSet.SingleOrDefault(this.FilterByPk(Pk));
-            //T 
+            //T
             //return ObjectSet.SingleOrDefault(ent => this.pkFieldExpression == Pk);
             //this.Entity = ent;
             return ent;
         }
+
         #region IRepository Member witn Return Entities
+
         public TEntity Insert(TEntity entity, bool status)
         {
             this.ObjectSet.Add(entity);
             _Context.SaveChanges();
             return entity;
         }
-        #endregion
+
+        #endregion IRepository Member witn Return Entities
 
         public async Task<IList<TEntity>> GetAllAsync(Expression<Func<TEntity, bool>> whereCondition)
         {
@@ -186,7 +194,5 @@ namespace IP_Web.DataAccess.Repository.Repository
         {
             return await this.ObjectSet.Where(whereCondition).FirstOrDefaultAsync<TEntity>();
         }
-
-
     }
 }

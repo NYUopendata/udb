@@ -101,7 +101,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
 
         public override string RptType => throw new NotImplementedException();
 
-        public override string ReturnUrl => throw new NotImplementedException();
+        public override string ReturnUrl => Url.Action("Index", ControllerName, new { PageSize = 10, PageNumber = 1 });
 
         protected override IResult ServiceAddNewCommit(QcTExpertiseErrorViewModel obj)
         {

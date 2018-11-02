@@ -1,9 +1,11 @@
-﻿using IP_Web.DataAccess.Repository.Interface;
+﻿using IP_Web.DataAccess.IP;
+using IP_Web.DataAccess.Repository.Interface;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Data.Entity.Validation;
 using System.Linq;
+using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -84,14 +86,13 @@ namespace IP_Web.DataAccess.Repository.DbContextFactory
                     {
                         transaction.Rollback();
                     }
-
                 }
             }
             return success;
         }
     }
 
-    public class IPContextFactory : IDbContextFactory,IDisposable
+    public class IPContextFactory : IDbContextFactory
     {
         private const string OBJECT_CONTEXT_KEY = "IP.Web.DataAccess.IP";
         private readonly string _ConnectionString = "IPEntities";
@@ -102,14 +103,28 @@ namespace IP_Web.DataAccess.Repository.DbContextFactory
         {
             get
             {
-                if (this._dbContext == null)
-                {
-                    Type t = typeof(DbContext);
-                    this._dbContext =
-                        (DbContext)Activator.CreateInstance(t, this._ConnectionString);
-                }
+                //if (this._dbContext == null)
+                //{
+                Type t = typeof(DbContext);
+                this._dbContext =
+                    (DbContext)Activator.CreateInstance(t, this._ConnectionString);
+                //}
                 return _dbContext;
             }
+
+            //get
+            //{
+            //    //向線程緩存中查詢，如果返回的是null，則創建，同時存入到這個線程緩存中
+            //    //注意的是線程緩存CallContext，而不是我們熟悉的HttpRuntime.cache。意味著這個DbContext對象在這個線程內能被其他方法共享。
+            //    object efDbContext = CallContext.GetData("IPEntities");
+            //    //存入到這個線程緩存中
+            //    if (efDbContext == null)
+            //    {
+            //        efDbContext = new IPEntities();
+            //        CallContext.SetData("IPEntities", efDbContext);
+            //    }
+            //    return efDbContext as DbContext;
+            //}
         }
 
         public DbContext ObjectContext
@@ -135,7 +150,7 @@ namespace IP_Web.DataAccess.Repository.DbContextFactory
             return this.ObjectContext.SaveChanges();
         }
 
-        public  int TransactionSaveChanges()
+        public int TransactionSaveChanges()
         {
             int success = 0;
             using (DbContext context = GetDbContext())
@@ -147,11 +162,10 @@ namespace IP_Web.DataAccess.Repository.DbContextFactory
                         success = context.SaveChanges();
                         transaction.Commit();
                     }
-                    catch(DbEntityValidationException ex)
+                    catch (DbEntityValidationException ex)
                     {
                         transaction.Rollback();
                     }
-                   
                 }
             }
             return success;
@@ -160,11 +174,6 @@ namespace IP_Web.DataAccess.Repository.DbContextFactory
         public void Terminate()
         {
             IPContextManager.SetRepositoryContext(null, OBJECT_CONTEXT_KEY);
-        }
-
-        public void Dispose()
-        {
-            this.Dispose();
         }
 
         public TDbContext CreateDbContext<TDbContext>() where TDbContext : DbContext
@@ -233,7 +242,6 @@ namespace IP_Web.DataAccess.Repository.DbContextFactory
                     {
                         transaction.Rollback();
                     }
-
                 }
             }
             return success;

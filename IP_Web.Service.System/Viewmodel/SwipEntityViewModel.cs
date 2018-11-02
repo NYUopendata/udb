@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.System.ViewModel
 {
-    public  class SwipEntityViewModel : BaseViewModel
+    public class SwipEntityViewModel : BaseViewModel
     {
         [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
         public int RPT_SEQ { get; set; }
@@ -21,6 +21,12 @@ namespace IP_Web.Service.System.ViewModel
         [Display(Name = "識別碼")]
         [RegularExpression(@"(\S)+", ErrorMessage = "不可空白")]
         public string ENTITY_KEY { get; set; }
+
+        public int Year { get; set; }
+
+        public int Semester { get; set; }
+
+        public string ImportType { get; set; }
 
         [Required]
         [Display(Name = "修改次數")]
@@ -82,6 +88,5 @@ namespace IP_Web.Service.System.ViewModel
         public int FINISH_COUNT { get; set; }
 
         public virtual IPagination<SWIP_ENTITY> SwipEntityList { get; set; }
-
     }
 }

@@ -4,6 +4,7 @@
 <div>
     <div class="form-horizontal">
         @Html.HiddenFor(model => model.Entity.EXPERTISE_ERROR_KEY)
+        @Html.HiddenFor(model => model.Entity.EXPERTISE_ERROR_SERIAL_KEY)
         @Html.HiddenFor(model => model.Entity.TEACHER_KEY)
         <div class="form-group">
             @Html.LabelFor(model => model.Entity.ERROR_COLUMN_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
@@ -18,5 +19,4 @@
             </div>
         </div>
     </div>
-
 </div>

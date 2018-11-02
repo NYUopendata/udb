@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.DataAccess.IP
 {
-    public partial class IPEntities 
+    public partial class IPEntities
     {
         protected static IPEntities _Client;
 
@@ -26,10 +26,10 @@ namespace IP_Web.DataAccess.IP
 
         public IPEntities(bool SetConfiguration) : base("name=IPEntities")
         {
-            if(SetConfiguration)
-            { 
-            //調用SaveChange()時，追蹤異動狀態
-            this.Configuration.AutoDetectChangesEnabled = false;
+            if (SetConfiguration)
+            {
+                //調用SaveChange()時，追蹤異動狀態
+                this.Configuration.AutoDetectChangesEnabled = false;
                 //產生Proxy object，用來處理關聯式資料消極式載入 Lazy Loading
                 this.Configuration.ProxyCreationEnabled = false;
                 //消極式載入
@@ -84,7 +84,6 @@ namespace IP_Web.DataAccess.IP
             db.SaveChanges();
             return Keys.ToArray();
         }
-
     }
 
     //public partial class SBR_REPORT_GROUP

@@ -29,8 +29,8 @@ namespace ImportExcel.OpenData
         public string DataSource = string.Empty;
         public string Regular = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmSirdGraduateCreditStructure()
         {
@@ -112,7 +112,6 @@ namespace ImportExcel.OpenData
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
 
-
                 #region Cell填值
 
                 SIRD_GRADUATE_CREDIT_STRUCTURE objRequirement = new SIRD_GRADUATE_CREDIT_STRUCTURE();
@@ -132,7 +131,7 @@ namespace ImportExcel.OpenData
                         objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID.ToString());
                     }
 
-                    ///學院	學系代碼(舊制統計處)	學系代碼(新制統計處代碼)	
+                    ///學院	學系代碼(舊制統計處)	學系代碼(新制統計處代碼)
                     ///學系名稱	學制名稱	專業必修學分數	專業選修學分數
 
                     if (HeaderValue.Trim() == "學院名稱")
@@ -159,25 +158,25 @@ namespace ImportExcel.OpenData
                     {
                         objRequirement.SYSTEM_ID = Public.GetSchoolSystembyID(cellValue); ;
                     }
-                    ///畢業專業學分數必修	畢業專業學分數選修	
+                    ///畢業專業學分數必修	畢業專業學分數選修
                     ///畢業通識/共同學分數必修	畢業通識/共同學分數選修
-                    ///畢業實習學分數校內必修	畢業實習學分數校內選修	
+                    ///畢業實習學分數校內必修	畢業實習學分數校內選修
                     ///畢業實習學分數校外必修	畢業實習學分數校外選修
                     ///其他畢業學分數	畢業總學分數
 
-                //專業：Profession
-                //通識 / 共同：Common
-                //校內實習：InPractical
-                //校外實習：OutSidePractical
-                //其他：Other
-                //總學分：Total
-                //必修:Compulsory
-                //選修: Elective
-                //無：N
+                    //專業：Profession
+                    //通識 / 共同：Common
+                    //校內實習：InPractical
+                    //校外實習：OutSidePractical
+                    //其他：Other
+                    //總學分：Total
+                    //必修:Compulsory
+                    //選修: Elective
+                    //無：N
 
                     if (HeaderValue.Trim() == "畢業專業學分數必修")
                     {
-                        objRequirement.SubjectTypeList.Add(new SubjectType { CLASS = "Profession", SUBJECT_TYPE= "Compulsory", CREDITS = decimal.Parse(cellValue) });
+                        objRequirement.SubjectTypeList.Add(new SubjectType { CLASS = "Profession", SUBJECT_TYPE = "Compulsory", CREDITS = decimal.Parse(cellValue) });
                         continue;
                     }
                     if (HeaderValue.Trim() == "畢業專業學分數選修")
@@ -226,10 +225,12 @@ namespace ImportExcel.OpenData
                         continue;
                     }
                 }
+
                 #endregion Cell填值
 
+                if (string.IsNullOrEmpty(objRequirement.DEPARTMENT_ID))
+                    objRequirement.DEPARTMENT_ID = "-";
                 requirementList.Add(objRequirement);
-
             }
             Execute(requirementList);
             return true;

@@ -540,6 +540,11 @@ namespace ImportExcel
 
         #region 讀取excel資料
 
+        /// <summary>
+        /// 新增學校簡史
+        /// </summary>
+        /// <param name="datarow"></param>
+        /// <param name="headerRow"></param>
         private void AddUniversity(IRow datarow, IRow headerRow)
         {
             Univerty un = new Univerty();
@@ -642,6 +647,11 @@ namespace ImportExcel
             }
         }
 
+        /// <summary>
+        /// 新增沿革
+        /// </summary>
+        /// <param name="datarow"></param>
+        /// <param name="headerRow"></param>
         private void Details(IRow datarow, IRow headerRow)
         {
             Detail obj = new Detail();
@@ -705,6 +715,11 @@ namespace ImportExcel
             }
         }
 
+        /// <summary>
+        /// 新增校區
+        /// </summary>
+        /// <param name="datarow"></param>
+        /// <param name="headerRow"></param>
         private void AddUniverArea(IRow datarow, IRow headerRow)
         {
             Univerty_Area Area = new Univerty_Area();
@@ -739,8 +754,16 @@ namespace ImportExcel
                                 Area.Type = "1";
                                 break;
 
+                            case "分部/分校":
+                                Area.Type = "1";
+                                break;
+
                             case "校外教學":
                                 Area.Type = "2";
+                                break;
+
+                            case "校區":
+                                Area.Type = "3";
                                 break;
                         }
                     }
@@ -795,6 +818,11 @@ namespace ImportExcel
             }
         }
 
+        /// <summary>
+        /// 新增學院
+        /// </summary>
+        /// <param name="datarow"></param>
+        /// <param name="headerRow"></param>
         private void AddCollege(IRow datarow, IRow headerRow)
         {
             College objcollege = new College();
@@ -847,6 +875,11 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')"
             return Sql;
         }
 
+        /// <summary>
+        /// 行政單位、其他學術單位、各類中心
+        /// </summary>
+        /// <param name="datarow"></param>
+        /// <param name="headerRow"></param>
         private void AddUnit(IRow datarow, IRow headerRow)
         {
             Unit objUnit = new Unit();
@@ -944,6 +977,11 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')"
             }
         }
 
+        /// <summary>
+        /// 學系所
+        /// </summary>
+        /// <param name="datarow"></param>
+        /// <param name="headerRow"></param>
         private void AddDeppartment(IRow datarow, IRow headerRow)
         {
             Department objDep = new Department();
@@ -1073,6 +1111,11 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
             }
         }
 
+        /// <summary>
+        /// 新增學制
+        /// </summary>
+        /// <param name="datarow"></param>
+        /// <param name="headerRow"></param>
         private void AddDeppartment_Det(IRow datarow, IRow headerRow)
         {
             Educationalsystem objedu = new Educationalsystem();
