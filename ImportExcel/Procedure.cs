@@ -141,6 +141,11 @@ namespace ImportExcel
                     /// 專任研究人員及博士後研究人員表
                     /// </summary>
                     public const string SirdUniversityRegularResearchers = "SirdUniversityRegularResearchers";
+
+                    /// <summary>
+                    /// 專任教師升等通過人數及其通過比率
+                    /// </summary>
+                    public const string SirdRegularTeacherPromotionStatistics = "SirdRegularTeacherPromotionStatistics";
                 }
 
                 public struct Stat
@@ -185,6 +190,8 @@ namespace ImportExcel
                     /// 畢業學分結構表
                     /// </summary>
                     public const string SIRD_GRADUATE_CREDIT_STRUCTURE = "SIRD_GRADUATE_CREDIT_STRUCTURE";
+
+                    public const string SirdDirectorAndSupervisorList = "SirdDirectorAndSupervisorList";
                 }
 
                 public struct Stat

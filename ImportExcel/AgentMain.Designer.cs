@@ -176,6 +176,7 @@
             this.button63 = new System.Windows.Forms.Button();
             this.button62 = new System.Windows.Forms.Button();
             this.tabPage13 = new System.Windows.Forms.TabPage();
+            this.button123 = new System.Windows.Forms.Button();
             this.button125 = new System.Windows.Forms.Button();
             this.button124 = new System.Windows.Forms.Button();
             this.button122 = new System.Windows.Forms.Button();
@@ -234,6 +235,7 @@
             this.button82 = new System.Windows.Forms.Button();
             this.button81 = new System.Windows.Forms.Button();
             this.button80 = new System.Windows.Forms.Button();
+            this.button126 = new System.Windows.Forms.Button();
             this.tabPage9.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.tabPage7.SuspendLayout();
@@ -1858,6 +1860,8 @@
             // 
             // tabPage13
             // 
+            this.tabPage13.Controls.Add(this.button126);
+            this.tabPage13.Controls.Add(this.button123);
             this.tabPage13.Controls.Add(this.button125);
             this.tabPage13.Controls.Add(this.button124);
             this.tabPage13.Controls.Add(this.button122);
@@ -1889,6 +1893,18 @@
             this.tabPage13.TabIndex = 12;
             this.tabPage13.Text = "資訊公開高教技專";
             this.tabPage13.UseVisualStyleBackColor = true;
+            // 
+            // button123
+            // 
+            this.button123.BackColor = System.Drawing.Color.MediumTurquoise;
+            this.button123.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.button123.Location = new System.Drawing.Point(236, 115);
+            this.button123.Name = "button123";
+            this.button123.Size = new System.Drawing.Size(227, 50);
+            this.button123.TabIndex = 86;
+            this.button123.Text = "專任教師升等通過人數及其通過比率";
+            this.button123.UseVisualStyleBackColor = false;
+            this.button123.Click += new System.EventHandler(this.button123_Click);
             // 
             // button125
             // 
@@ -1954,7 +1970,7 @@
             // 
             this.button119.BackColor = System.Drawing.Color.Coral;
             this.button119.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.button119.Location = new System.Drawing.Point(236, 339);
+            this.button119.Location = new System.Drawing.Point(236, 394);
             this.button119.Name = "button119";
             this.button119.Size = new System.Drawing.Size(227, 50);
             this.button119.TabIndex = 79;
@@ -1966,7 +1982,7 @@
             // 
             this.button118.BackColor = System.Drawing.Color.Coral;
             this.button118.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.button118.Location = new System.Drawing.Point(236, 283);
+            this.button118.Location = new System.Drawing.Point(236, 339);
             this.button118.Name = "button118";
             this.button118.Size = new System.Drawing.Size(227, 50);
             this.button118.TabIndex = 78;
@@ -1978,7 +1994,7 @@
             // 
             this.button116.BackColor = System.Drawing.Color.Coral;
             this.button116.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.button116.Location = new System.Drawing.Point(236, 227);
+            this.button116.Location = new System.Drawing.Point(236, 283);
             this.button116.Name = "button116";
             this.button116.Size = new System.Drawing.Size(227, 50);
             this.button116.TabIndex = 76;
@@ -1990,7 +2006,7 @@
             // 
             this.button114.BackColor = System.Drawing.Color.Coral;
             this.button114.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.button114.Location = new System.Drawing.Point(236, 115);
+            this.button114.Location = new System.Drawing.Point(236, 171);
             this.button114.Name = "button114";
             this.button114.Size = new System.Drawing.Size(227, 50);
             this.button114.TabIndex = 75;
@@ -2002,7 +2018,7 @@
             // 
             this.button115.BackColor = System.Drawing.Color.Coral;
             this.button115.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.button115.Location = new System.Drawing.Point(236, 171);
+            this.button115.Location = new System.Drawing.Point(236, 227);
             this.button115.Name = "button115";
             this.button115.Size = new System.Drawing.Size(227, 50);
             this.button115.TabIndex = 74;
@@ -2491,6 +2507,18 @@
             this.button80.Text = "可用資金與本年度現金及約當現金淨流入(出)數";
             this.button80.UseVisualStyleBackColor = true;
             // 
+            // button126
+            // 
+            this.button126.BackColor = System.Drawing.Color.MediumTurquoise;
+            this.button126.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.button126.Location = new System.Drawing.Point(469, 227);
+            this.button126.Name = "button126";
+            this.button126.Size = new System.Drawing.Size(227, 50);
+            this.button126.TabIndex = 87;
+            this.button126.Text = "私立學校董事、監察人名單及其任期資訊";
+            this.button126.UseVisualStyleBackColor = false;
+            this.button126.Click += new System.EventHandler(this.button126_Click);
+            // 
             // AgentMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -2728,5 +2756,7 @@
         private System.Windows.Forms.Button button114;
         private System.Windows.Forms.Button button115;
         private System.Windows.Forms.Button button117;
+        private System.Windows.Forms.Button button123;
+        private System.Windows.Forms.Button button126;
     }
 }

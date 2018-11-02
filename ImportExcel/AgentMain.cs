@@ -960,5 +960,15 @@ namespace ImportExcel
         {
             ProcRptImportTime(Procedure.OpenData.Research.HedbAndTvedb.SirdRegularTeacherActivities);
         }
+
+        private void button123_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.HedbAndTvedb.SirdRegularTeacherPromotionStatistics);
+        }
+
+        private void button126_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.School.HedbAndTvedb.SirdDirectorAndSupervisorList);
+        }
     }
 }

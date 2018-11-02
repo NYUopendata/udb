@@ -339,6 +339,16 @@ namespace ImportExcel
                     SirdRegularTeacherActivities.ProcessSummary();
                     break;
 
+                case "SirdRegularTeacherPromotionStatistics":
+                    FrmSirdRegularTeacherPromotionStatistics SirdRegularTeacherPromotionStatistics = new FrmSirdRegularTeacherPromotionStatistics();
+                    SirdRegularTeacherPromotionStatistics.ProcessSummary();
+                    break;
+
+                case "SirdDirectorAndSupervisorList":
+                    FrmSirdDirectorAndSupervisorList SirdDirectorAndSupervisorList = new FrmSirdDirectorAndSupervisorList();
+                    SirdDirectorAndSupervisorList.ProcessSummary();
+                    break;
+
                 case "STAT_STUDENT_STATISTICS":
                     FrmStatStudentStatistics STAT_STUDENT_STATISTICS = new FrmStatStudentStatistics
                     {

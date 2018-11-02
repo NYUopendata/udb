@@ -240,6 +240,7 @@
     <Compile Include="OpenDataInputModel\BaseInputModel.cs" />
     <Compile Include="OpenDataInputModel\Financial\MOE_TUITION_FEE_STANDARD.cs" />
     <Compile Include="OpenDataInputModel\Financial\MOE_TUITION_REMISSION.cs" />
+    <Compile Include="OpenDataInputModel\Research\SirdDirectorAndSupervisorList.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdInternationalAndCorssStraitSeminar.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdRegularTeacherActivities.cs" />
@@ -256,6 +257,7 @@
     <Compile Include="OpenDataInputModel\Student\STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\Student\STAT_DROP_OUT_STUDENT_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\Student\STAT_FOREIGN_STUDENT_STATISTICS.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherPromotionStatistics.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdUniversityOutsideTeacherAndRate.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdUniversityOutsideTeachingStaffPayAndRate.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdUniversityOutsideTechnicianPayAndRate.cs" />
@@ -337,6 +339,12 @@
     </Compile>
     <Compile Include="OpenData\Financial\FrmAccountingWebAddress.Designer.cs">
       <DependentUpon>FrmAccountingWebAddress.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Research\FrmSirdDirectorAndSupervisorList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Research\FrmSirdDirectorAndSupervisorList.Designer.cs">
+      <DependentUpon>FrmSirdDirectorAndSupervisorList.cs</DependentUpon>
     </Compile>
     <Compile Include="OpenData\Research\FrmSirdFullTeacherAndForeignExpertAcadExchange.cs">
       <SubType>Form</SubType>
@@ -545,6 +553,12 @@
     </Compile>
     <Compile Include="OpenData\Student\FrmSirdStudySituationStatistics.Designer.cs">
       <DependentUpon>FrmSirdStudySituationStatistics.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmSirdRegularTeacherPromotionStatistics.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmSirdRegularTeacherPromotionStatistics.Designer.cs">
+      <DependentUpon>FrmSirdRegularTeacherPromotionStatistics.cs</DependentUpon>
     </Compile>
     <Compile Include="OpenData\Teacher\FrmSirdTeacherStatistics.cs">
       <SubType>Form</SubType>
