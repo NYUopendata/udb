@@ -16,8 +16,8 @@ namespace IP_Web.Domain.ReportVerification.Interface
         public QcTeacherExpertise()
             : this(new IPContextFactory())
         {
-
         }
+
         public QcTeacherExpertise(IDbContextFactory repositoryContext)
             : base(repositoryContext)
         {
@@ -49,8 +49,8 @@ namespace IP_Web.Domain.ReportVerification.Interface
         public QcTeacherExpertiseLog()
             : this(new IPContextFactory())
         {
-
         }
+
         public QcTeacherExpertiseLog(IDbContextFactory repositoryContext)
             : base(repositoryContext)
         {

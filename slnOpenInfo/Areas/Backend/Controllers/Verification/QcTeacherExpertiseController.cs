@@ -129,9 +129,9 @@ namespace OpenData.Areas.Backend.Controllers.Verification
 
             ///如應檢核工作全部完成，且無任何新的派單則顯示空
             if (!string.IsNullOrEmpty(CheckUniversity))
-                FormModel.DataList = Service.GetAll(x => x.UNIVERSITY_KEY.Equals(CheckUniversity) && x.CHECK_STATUS.Equals("N")).AsPagination(base.PageIndex);
+                FormModel.DataList = Service.GetAll(x => x.UNIVERSITY_KEY.Equals(CheckUniversity) && x.CHECK_STATUS.Equals("N")).OrderBy(x => x.RPT_SEQ).AsPagination(base.PageIndex);
             else
-                FormModel.DataList = Service.GetAll(x => x.UNIVERSITY_KEY.Equals("N") && x.CHECK_STATUS.Equals("N")).AsPagination(base.PageIndex);
+                FormModel.DataList = Service.GetAll(x => x.UNIVERSITY_KEY.Equals("N") && x.CHECK_STATUS.Equals("N")).OrderBy(x => x.RPT_SEQ).AsPagination(base.PageIndex);
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;
