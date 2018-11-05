@@ -92,7 +92,7 @@ namespace OpenData.Controllers.Report.Student
 						 //,"D_19_COUNT","D_20_COUNT"
 						 //, "D_18_COUNT"};
        //         return columnList;
-				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
+				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 			}
         }
         public override IEnumerable<StatUniversityDropOutStudentViewModel> FilterExecuting(string Parameter)
