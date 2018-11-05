@@ -14,20 +14,21 @@ namespace IP_Web.DataAccess.Heip
     
     public partial class OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW
     {
-        public int YEAR { get; set; }
+        public string YEAR { get; set; }
         public string UNIVERSITY_ID { get; set; }
         public string BUILD_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_ID { get; set; }
+        public string HEIP_SYSTEM_ID { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
         public string ISCED_ID { get; set; }
         public string ISCED_NAME { get; set; }
-        public string HEIP_SYSTEM_ID { get; set; }
         public string HEIP_SYSTEM_NAME { get; set; }
-        public Nullable<decimal> D_5_COUNT { get; set; }
-        public Nullable<decimal> D_6_COUNT { get; set; }
+        public string D_5_COUNT { get; set; }
+        public string D_6_COUNT { get; set; }
         public string ACTIVE { get; set; }
+        public Nullable<int> SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }
 }

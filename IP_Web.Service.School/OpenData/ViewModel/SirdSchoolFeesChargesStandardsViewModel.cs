@@ -10,7 +10,7 @@ namespace IP_Web.Service.School.OpenData.ViewModel
     public class SirdSchoolFeesChargesStandardsViewModel
 	{
         [Display(Name = "學年度")]
-        public int YEAR { get; set; }
+        public string YEAR { get; set; }
         [Display(Name = "學期")]
         public int SEMESTER { get; set; }
         [Display(Name = "學校代碼")]
@@ -42,11 +42,11 @@ namespace IP_Web.Service.School.OpenData.ViewModel
 
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "學費收費基準")]
-        public int D_5_COUNT { get; set; }
+        public string D_5_COUNT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "雜費收費基準")]
-        public int D_6_COUNT { get; set; }
+        public string D_6_COUNT { get; set; }
 		        
 
         [Display(Name = "有效資料")]

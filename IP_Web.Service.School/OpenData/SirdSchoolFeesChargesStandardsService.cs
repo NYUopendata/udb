@@ -54,8 +54,8 @@ namespace IP_Web.Service.School.OpenData
 								 ISCED_NAME=opendataStudent.ISCED_NAME,
 								 HEIP_SYSTEM_ID=opendataStudent.HEIP_SYSTEM_ID,
 								 HEIP_SYSTEM_NAME=opendataStudent.HEIP_SYSTEM_NAME,
-                                 D_5_COUNT = (int)opendataStudent.D_5_COUNT,
-                                 D_6_COUNT = (int)opendataStudent.D_6_COUNT,
+                                 D_5_COUNT = opendataStudent.D_5_COUNT,
+                                 D_6_COUNT = opendataStudent.D_6_COUNT,
                                
                                  
                                  ACTIVE = opendataStudent.ACTIVE

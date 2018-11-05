@@ -10,7 +10,7 @@ namespace IP_Web.Service.School.OpenData.ViewModel
     public class SirdDirectorAndSupervisorListViewModel
 	{
         [Display(Name = "學年度")]
-        public int YEAR { get; set; }
+        public string YEAR { get; set; }
         [Display(Name = "學期")]
         public int SEMESTER { get; set; }
         [Display(Name = "學校代碼")]

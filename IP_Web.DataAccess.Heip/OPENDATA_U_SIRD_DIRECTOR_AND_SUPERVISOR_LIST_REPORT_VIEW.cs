@@ -14,7 +14,7 @@ namespace IP_Web.DataAccess.Heip
     
     public partial class OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW
     {
-        public int YEAR { get; set; }
+        public string YEAR { get; set; }
         public string UNIVERSITY_ID { get; set; }
         public string BUILD_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_ID { get; set; }
