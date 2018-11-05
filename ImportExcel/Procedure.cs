@@ -191,7 +191,20 @@ namespace ImportExcel
                     /// </summary>
                     public const string SIRD_GRADUATE_CREDIT_STRUCTURE = "SIRD_GRADUATE_CREDIT_STRUCTURE";
 
+                    /// <summary>
+                    /// 私立學校董事、監察人名單及其任期資訊
+                    /// </summary>
                     public const string SirdDirectorAndSupervisorList = "SirdDirectorAndSupervisorList";
+
+                    /// <summary>
+                    /// 學校課程、採購及校務資訊公開網址
+                    /// </summary>
+                    public const string SirdOpenDataWebSiteList = "SirdOpenDataWebSiteList";
+
+                    /// <summary>
+                    /// 本國籍日間學士班以下學費、雜費收費基準
+                    /// </summary>
+                    public const string SirdSchoolFeesChargesStandards = "SirdSchoolFeesChargesStandards";
                 }
 
                 public struct Stat
@@ -266,6 +279,11 @@ namespace ImportExcel
                     /// 專任教師展演活動
                     /// </summary>
                     public const string SirdRegularTeacherActivities = "SirdRegularTeacherActivities";
+
+                    /// <summary>
+                    /// 學校建立跨國學位合作（雙聯學制）之校數-以「校」統計
+                    /// </summary>
+                    public const string SirdInternationalUniversityCollaboration = "SirdInternationalUniversityCollaboration";
                 }
 
                 public struct Stat

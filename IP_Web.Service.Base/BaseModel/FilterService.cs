@@ -11,38 +11,45 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Base.BaseModel
 {
-    public class FilterService<M, T, E> : IFilterBaseService<M, T, E>
-      where E : RepositoryBase<T>
-    where T : class
+    public abstract class FilterService<TViewModel, TEntity, TRepository> : IFilterBaseService<TViewModel, TEntity, TRepository>, IReportService
+      where TRepository : RepositoryBase<TEntity>
+    where TEntity : class
     {
-        public E Entity;
-        public FilterService(RepositoryBase<T> obj)
+        public abstract string[] ExportStatisticalDefinition(bool IsAuthenticated);
+
+        public abstract string[] ExportSheetHeader(bool IsAuthenticated);
+
+        public abstract string[] ExportSheetColumn(bool IsAuthenticated);
+
+        public TRepository Entity;
+
+        public FilterService(RepositoryBase<TEntity> obj)
         {
             Mapper.Initialize(cfg =>
             {
                 cfg.CreateMissingTypeMaps = true;
-                cfg.CreateMap<T, M>();
-                cfg.CreateMap<M, T>();
+                cfg.CreateMap<TEntity, TViewModel>();
+                cfg.CreateMap<TViewModel, TEntity>();
             });
-            Entity = (E)obj;
+            Entity = (TRepository)obj;
         }
 
-        public virtual List<M> GetAll(Expression<Func<T, bool>> whereCondition)
+        public virtual List<TViewModel> GetAll(Expression<Func<TEntity, bool>> whereCondition)
         {
-            return Entity.GetQueryable().Where(whereCondition).Select(Mapper.Map<T, M>).ToList();
+            return Entity.GetQueryable().Where(whereCondition).Select(Mapper.Map<TEntity, TViewModel>).ToList();
         }
 
-        public virtual List<M> GetAll()
+        public virtual List<TViewModel> GetAll()
         {
-            return Entity.GetQueryable().Select(Mapper.Map<T, M>).ToList();
+            return Entity.GetQueryable().Select(Mapper.Map<TEntity, TViewModel>).ToList();
         }
 
-        public IQueryable<T> Query(Expression<Func<T, bool>> whereCondition)
+        public IQueryable<TEntity> Query(Expression<Func<TEntity, bool>> whereCondition)
         {
             return Entity.GetQueryable().Where(whereCondition).AsQueryable();
         }
 
-        public long Count(Expression<Func<T, bool>> whereCondition)
+        public long Count(Expression<Func<TEntity, bool>> whereCondition)
         {
             return Entity.GetQueryable().Where(whereCondition).Count();
         }
@@ -52,10 +59,10 @@ namespace IP_Web.Service.Base.BaseModel
             return Entity.GetQueryable().Count();
         }
 
-        public List<M> GetAllbyMemory(string itemName, Expression<Func<T, bool>> whereCondition)
+        public List<TViewModel> GetAllbyMemory(string itemName, Expression<Func<TEntity, bool>> whereCondition)
         {
-            List<M> obj = new List<M>();
-            if (whereCondition!=null)
+            List<TViewModel> obj = new List<TViewModel>();
+            if (whereCondition != null)
                 obj = MemoryCache.Cache.Get(itemName, () => this.GetAll(whereCondition));
             else
                 obj = MemoryCache.Cache.Get(itemName, () => this.GetAll());

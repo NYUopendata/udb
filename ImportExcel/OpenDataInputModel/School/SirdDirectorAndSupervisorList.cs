@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ImportExcel.OpenDataInputModel.Research
+namespace ImportExcel.OpenDataInputModel.School
 {
     public class SirdDirectorAndSupervisorList
     {

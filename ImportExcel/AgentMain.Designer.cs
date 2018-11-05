@@ -176,6 +176,9 @@
             this.button63 = new System.Windows.Forms.Button();
             this.button62 = new System.Windows.Forms.Button();
             this.tabPage13 = new System.Windows.Forms.TabPage();
+            this.button128 = new System.Windows.Forms.Button();
+            this.button127 = new System.Windows.Forms.Button();
+            this.button126 = new System.Windows.Forms.Button();
             this.button123 = new System.Windows.Forms.Button();
             this.button125 = new System.Windows.Forms.Button();
             this.button124 = new System.Windows.Forms.Button();
@@ -235,7 +238,7 @@
             this.button82 = new System.Windows.Forms.Button();
             this.button81 = new System.Windows.Forms.Button();
             this.button80 = new System.Windows.Forms.Button();
-            this.button126 = new System.Windows.Forms.Button();
+            this.button129 = new System.Windows.Forms.Button();
             this.tabPage9.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.tabPage7.SuspendLayout();
@@ -1860,6 +1863,9 @@
             // 
             // tabPage13
             // 
+            this.tabPage13.Controls.Add(this.button129);
+            this.tabPage13.Controls.Add(this.button128);
+            this.tabPage13.Controls.Add(this.button127);
             this.tabPage13.Controls.Add(this.button126);
             this.tabPage13.Controls.Add(this.button123);
             this.tabPage13.Controls.Add(this.button125);
@@ -1893,6 +1899,42 @@
             this.tabPage13.TabIndex = 12;
             this.tabPage13.Text = "資訊公開高教技專";
             this.tabPage13.UseVisualStyleBackColor = true;
+            // 
+            // button128
+            // 
+            this.button128.BackColor = System.Drawing.Color.MediumTurquoise;
+            this.button128.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.button128.Location = new System.Drawing.Point(469, 227);
+            this.button128.Name = "button128";
+            this.button128.Size = new System.Drawing.Size(227, 50);
+            this.button128.TabIndex = 89;
+            this.button128.Text = "本國籍日間學士班以下學費、雜費收費基準";
+            this.button128.UseVisualStyleBackColor = false;
+            this.button128.Click += new System.EventHandler(this.button128_Click);
+            // 
+            // button127
+            // 
+            this.button127.BackColor = System.Drawing.Color.MediumTurquoise;
+            this.button127.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.button127.Location = new System.Drawing.Point(469, 339);
+            this.button127.Name = "button127";
+            this.button127.Size = new System.Drawing.Size(227, 50);
+            this.button127.TabIndex = 88;
+            this.button127.Text = "學校課程、採購及校務資訊公開網址";
+            this.button127.UseVisualStyleBackColor = false;
+            this.button127.Click += new System.EventHandler(this.button127_Click);
+            // 
+            // button126
+            // 
+            this.button126.BackColor = System.Drawing.Color.MediumTurquoise;
+            this.button126.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.button126.Location = new System.Drawing.Point(469, 283);
+            this.button126.Name = "button126";
+            this.button126.Size = new System.Drawing.Size(227, 50);
+            this.button126.TabIndex = 87;
+            this.button126.Text = "私立學校董事、監察人名單及其任期資訊";
+            this.button126.UseVisualStyleBackColor = false;
+            this.button126.Click += new System.EventHandler(this.button126_Click);
             // 
             // button123
             // 
@@ -2507,17 +2549,17 @@
             this.button80.Text = "可用資金與本年度現金及約當現金淨流入(出)數";
             this.button80.UseVisualStyleBackColor = true;
             // 
-            // button126
+            // button129
             // 
-            this.button126.BackColor = System.Drawing.Color.MediumTurquoise;
-            this.button126.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.button126.Location = new System.Drawing.Point(469, 227);
-            this.button126.Name = "button126";
-            this.button126.Size = new System.Drawing.Size(227, 50);
-            this.button126.TabIndex = 87;
-            this.button126.Text = "私立學校董事、監察人名單及其任期資訊";
-            this.button126.UseVisualStyleBackColor = false;
-            this.button126.Click += new System.EventHandler(this.button126_Click);
+            this.button129.BackColor = System.Drawing.Color.MediumTurquoise;
+            this.button129.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.button129.Location = new System.Drawing.Point(699, 395);
+            this.button129.Name = "button129";
+            this.button129.Size = new System.Drawing.Size(227, 50);
+            this.button129.TabIndex = 90;
+            this.button129.Text = "學校建立跨國學位合作（雙聯學制）之校數-以「校」統計";
+            this.button129.UseVisualStyleBackColor = false;
+            this.button129.Click += new System.EventHandler(this.button129_Click);
             // 
             // AgentMain
             // 
@@ -2758,5 +2800,8 @@
         private System.Windows.Forms.Button button117;
         private System.Windows.Forms.Button button123;
         private System.Windows.Forms.Button button126;
+        private System.Windows.Forms.Button button127;
+        private System.Windows.Forms.Button button128;
+        private System.Windows.Forms.Button button129;
     }
 }

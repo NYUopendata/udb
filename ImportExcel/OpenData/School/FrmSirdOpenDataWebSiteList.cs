@@ -1,5 +1,5 @@
 ﻿using ImportExcel.Interface;
-using ImportExcel.OpenDataInputModel.Research;
+using ImportExcel.OpenDataInputModel.School;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -12,9 +12,9 @@ using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 
-namespace ImportExcel.OpenData.Research
+namespace ImportExcel.OpenData.School
 {
-    public partial class FrmSirdDirectorAndSupervisorList : BaseForm, InputDataAction<SirdDirectorAndSupervisorList>
+    public partial class FrmSirdOpenDataWebSiteList : BaseForm, InputDataAction<SirdOpenDataWebSiteList>
     {
         public string DataSource = string.Empty;
         public string FileName = string.Empty;
@@ -23,12 +23,12 @@ namespace ImportExcel.OpenData.Research
         private XSSFWorkbook workbook;
         private ISheet ISheet;
 
-        public FrmSirdDirectorAndSupervisorList()
+        public FrmSirdOpenDataWebSiteList()
         {
             InitializeComponent();
         }
 
-        public FrmSirdDirectorAndSupervisorList(string strGet)
+        public FrmSirdOpenDataWebSiteList(string strGet)
         {
             InitializeComponent();
             this.strAuto = strGet;
@@ -99,7 +99,7 @@ namespace ImportExcel.OpenData.Research
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            List<SirdDirectorAndSupervisorList> requirementList = new List<SirdDirectorAndSupervisorList>();
+            List<SirdOpenDataWebSiteList> requirementList = new List<SirdOpenDataWebSiteList>();
             while (rows.MoveNext())
             {
                 //DataRow dr = dt.NewRow();
@@ -110,7 +110,7 @@ namespace ImportExcel.OpenData.Research
 
                 #region Cell填值
 
-                SirdDirectorAndSupervisorList objRequirement = new SirdDirectorAndSupervisorList();
+                SirdOpenDataWebSiteList objRequirement = new SirdOpenDataWebSiteList();
                 string PromoionType = string.Empty;
                 foreach (ICell cell in row.Cells)
                 {
@@ -129,111 +129,84 @@ namespace ImportExcel.OpenData.Research
                         objRequirement.UniversityId = cellValue.ToString().PadLeft(4, '0');
                         objRequirement.UniversityKey = Public.GetUniversityKey(objRequirement.UniversityId.ToString());
                     }
-                    if (HeaderValue.Trim() == "學校財團法人名稱")
-                    {
-                        objRequirement.CorporateName = cellValue.ToString();
-                    }
-                    if (HeaderValue.Trim() == "類別")
-                    {
-                        //董事：Director
-                        //監察人：Controller
-                        //公益監察人：PublicController
+                    //課程資訊公開：COURSE
+                    //採購案件公告：PURCHASE
+                    //學校資訊公開：IR
 
-                        switch (cellValue)
-                        {
-                            case "董事":
-                                objRequirement.Status = "Director";
-                                break;
-
-                            case "監察人":
-                                objRequirement.Status = "Controller";
-                                break;
-
-                            case "公益監察人":
-                                objRequirement.Status = "PublicController";
-                                break;
-
-                            default:
-                                objRequirement.Status = cellValue.ToString();
-                                break;
-                        }
-                    }
-                    if (HeaderValue.Trim() == "性別")
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("課程資訊公開網址"))
                     {
-                        switch (cellValue)
-                        {
-                            case "男":
-                                objRequirement.Gender = Public.Gender.Male.ToString();
-                                break;
-
-                            case "女":
-                                objRequirement.Gender = Public.Gender.Female.ToString();
-                                break;
-
-                            default:
-                                objRequirement.Gender = cellValue.ToString();
-                                break;
-                        }
+                        objRequirement.WebSiteList.Add(new WebSite { Category = "COURSE", WebAddress = cellValue });
+                        continue;
                     }
-                    if (HeaderValue.Trim() == "姓名")
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("採購案件公告網址"))
                     {
-                        objRequirement.Name = cellValue.ToString();
+                        objRequirement.WebSiteList.Add(new WebSite { Category = "PURCHASE", WebAddress = cellValue });
+                        continue;
                     }
-                    if (HeaderValue.Trim() == "本屆屆數")
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("採購案件公告網址2"))
                     {
-                        if (string.IsNullOrEmpty(cellValue))
-                            objRequirement.Period = "-";
-                        else
-                            objRequirement.Period = cellValue;
+                        objRequirement.WebSiteList.Add(new WebSite { Category = "PURCHASE", WebAddress = cellValue });
+                        continue;
                     }
-                    if (HeaderValue.Trim() == "本屆任期起日")
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學校資訊公開網址"))
                     {
-                        objRequirement.BeginDate = cellValue.ToString();
-                    }
-                    if (HeaderValue.Trim() == "本屆任期迄日")
-                    {
-                        objRequirement.EndDate = cellValue.ToString();
+                        objRequirement.WebSiteList.Add(new WebSite { Category = "IR", WebAddress = cellValue });
+                        continue;
                     }
                 }
 
                 #endregion Cell填值
 
+                if (objRequirement.WebSiteList.Any(x => x.Category.Equals("COURSE") && string.IsNullOrEmpty(x.WebAddress)))
+                {
+                    Console.WriteLine(string.Format("學校代碼：{0}；網址類別：{1}；網址：{2}", objRequirement.UniversityId, "課程資訊公開網址", "空白"));
+                    objRequirement.WebSiteList.Where(x => x.Category.Equals("COURSE")).FirstOrDefault().WebAddress = "-";
+                }
+                if (objRequirement.WebSiteList.Any(x => x.Category.Equals("PURCHASE") && string.IsNullOrEmpty(x.WebAddress)))
+                {
+                    Console.WriteLine(string.Format("學校代碼：{0}；網址類別：{1}；網址：{2}", objRequirement.UniversityId, "採購案件公告網址", "空白"));
+                    objRequirement.WebSiteList.Where(x => x.Category.Equals("PURCHASE")).FirstOrDefault().WebAddress = "-";
+                }
+                if (objRequirement.WebSiteList.Any(x => x.Category.Equals("IR") && string.IsNullOrEmpty(x.WebAddress)))
+                {
+                    Console.WriteLine(string.Format("學校代碼：{0}；網址類別：{1}；網址：{2}", objRequirement.UniversityId, "學校資訊公開網址", "空白"));
+                    objRequirement.WebSiteList.Where(x => x.Category.Equals("IR")).FirstOrDefault().WebAddress = "-";
+                }
                 requirementList.Add(objRequirement);
             }
             Execute(requirementList);
             return true;
         }
 
-        public void Execute(IEnumerable<SirdDirectorAndSupervisorList> dataList)
+        public void Execute(IEnumerable<SirdOpenDataWebSiteList> dataList)
         {
             dataList.ToList().ForEach(x => x.DataSource = DataSource);
             List<string> lstsql = new List<string>();
-            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count());
+            int dataRowCount = dataList.FirstOrDefault().WebSiteList.Count();
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
             int i = 0;
             DataTable insertDataTable = Data();
-            insertDataTable.TableName = "SIRD_DIRECTOR_AND_SUPERVISOR_LIST";
+            insertDataTable.TableName = "SIRD_OPENDATA_WEBSITE_LIST";
             foreach (var data in dataList)
             {
-                DataRow dr = insertDataTable.NewRow();
-                dr["DIRECTOR_AND_SUPERVISOR_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
-                dr["DIRECTOR_AND_SUPERVISOR_SERIAL_KEY"] = 1;
-                dr["YEAR"] = data.Year;
-                dr["DATA_SOURCE"] = data.DataSource;
-                dr["UNIVERSITY_KEY"] = data.UniversityKey;
-                dr["CORPORATE_NAME"] = data.CorporateName;
-                dr["STATUS"] = data.Status;
-                dr["GENDER"] = data.Gender;
-                dr["NAME"] = data.Name;
-                dr["PERIOD"] = data.Period;
-                dr["BEGIN_DATE"] = data.BeginDate;
-                dr["END_DATE"] = data.EndDate;
-                dr["HAVE_DATA"] = Public.YN.Y.ToString();
-                dr["ACTIVE"] = Public.YN.N.ToString();
-                dr["TRX_DATE"] = IPEntities.GetSysDateTime();
-                dr["TRX_USER_KEY"] = "Robot";
-                dr["TRX_USER_SERIAL_KEY"] = 1;
-                insertDataTable.Rows.Add(dr);
-                i++;
+                foreach (var website in data.WebSiteList)
+                {
+                    DataRow dr = insertDataTable.NewRow();
+                    dr["OPENDATA_WEBSITE_KEY"] = key[i];
+                    dr["OPENDATA_WEBSITE_SERIAL_KEY"] = 1;
+                    dr["YEAR"] = data.Year;
+                    dr["DATA_SOURCE"] = data.DataSource;
+                    dr["UNIVERSITY_KEY"] = data.UniversityKey;
+                    dr["CATEGORY"] = website.Category;
+                    dr["WEB_ADDRESS"] = website.WebAddress;
+                    dr["HAVE_DATA"] = Public.YN.Y.ToString();
+                    dr["ACTIVE"] = Public.YN.N.ToString();
+                    dr["TRX_DATE"] = IPEntities.GetSysDateTime();
+                    dr["TRX_USER_KEY"] = "Robot";
+                    dr["TRX_USER_SERIAL_KEY"] = 1;
+                    insertDataTable.Rows.Add(dr);
+                    i++;
+                }
             }
             Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
         }
@@ -243,18 +216,13 @@ namespace ImportExcel.OpenData.Research
             DataTable obj = new DataTable();
             DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
             dc.AutoIncrement = true;
-            obj.Columns.Add("DIRECTOR_AND_SUPERVISOR_KEY");
-            obj.Columns.Add("DIRECTOR_AND_SUPERVISOR_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("OPENDATA_WEBSITE_KEY");
+            obj.Columns.Add("OPENDATA_WEBSITE_SERIAL_KEY", typeof(int));
             obj.Columns.Add("YEAR", typeof(int));
             obj.Columns.Add("DATA_SOURCE");
             obj.Columns.Add("UNIVERSITY_KEY");
-            obj.Columns.Add("CORPORATE_NAME");
-            obj.Columns.Add("STATUS");
-            obj.Columns.Add("GENDER");
-            obj.Columns.Add("NAME");
-            obj.Columns.Add("PERIOD");
-            obj.Columns.Add("BEGIN_DATE");
-            obj.Columns.Add("END_DATE");
+            obj.Columns.Add("CATEGORY");
+            obj.Columns.Add("WEB_ADDRESS");
             obj.Columns.Add("HAVE_DATA");
             obj.Columns.Add("ACTIVE");
             obj.Columns.Add("TRX_DATE");

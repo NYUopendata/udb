@@ -13,59 +13,59 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Base.BaseModel
 {
-    public abstract class EditService<M, T, E> : IEditBaseService<M, T, E>
-        where E : RepositoryBase<T>
-        where T : class
+    public abstract class EditService<TViewModel, TEntity, TRepository> : IEditBaseService<TViewModel, TEntity, TRepository>
+        where TRepository : RepositoryBase<TEntity>
+        where TEntity : class
     {
-        public E Entity;
+        public TRepository Repository;
 
-        private IFilterBaseService<M, T, E> _filterModel;
-        public EditService(RepositoryBase<T> obj)
+        private IFilterBaseService<TViewModel, TEntity, TRepository> _filterModel;
+
+        public EditService(RepositoryBase<TEntity> obj)
         {
             ModelMapper(obj);
         }
 
-        public EditService(RepositoryBase<T> obj, FilterService<M, T, E> filterModel)
+        public EditService(RepositoryBase<TEntity> obj, FilterService<TViewModel, TEntity, TRepository> filterModel)
         {
             _filterModel = filterModel;
             ModelMapper(obj);
         }
 
-        public  void ModelMapper(RepositoryBase<T> obj)
+        public void ModelMapper(RepositoryBase<TEntity> obj)
         {
             Mapper.Initialize(cfg =>
             {
                 cfg.CreateMissingTypeMaps = true;
-                cfg.CreateMap<T, M>();
-                cfg.CreateMap<M, T>();
+                cfg.CreateMap<TEntity, TViewModel>();
+                cfg.CreateMap<TViewModel, TEntity>();
             });
-            Entity = (E)obj;
+            Repository = (TRepository)obj;
         }
 
-        public virtual M GetSingle(Expression<Func<T, bool>> whereCondition)
+        public virtual TViewModel GetSingle(Expression<Func<TEntity, bool>> whereCondition)
         {
-            var model = Entity.GetQueryable().Where(whereCondition).FirstOrDefault();
-            return Mapper.Map<T, M>(model);
-
+            var model = Repository.GetQueryable().Where(whereCondition).FirstOrDefault();
+            return Mapper.Map<TEntity, TViewModel>(model);
         }
 
-        public virtual M GetSingle(string pk)
+        public virtual TViewModel GetSingle(string pk)
         {
-            T model = Entity.GetQueryable().Where(Entity.SearchFiltersByPk(pk)).FirstOrDefault();
-            return Mapper.Map<T, M>(model);
+            TEntity model = Repository.GetQueryable().Where(Repository.SearchFiltersByPk(pk)).FirstOrDefault();
+            return Mapper.Map<TEntity, TViewModel>(model);
         }
 
-        public abstract IResult Validation(M entity);
+        public abstract IResult Validation(TViewModel entity);
 
-        public IResult Add(M entity)
+        public IResult Add(TViewModel entity)
         {
             IResult result = Validation(entity);
             if (result.Success)
             {
                 try
                 {
-                    var model = Mapper.Map<M, T>(entity);
-                    Entity.Add(model);
+                    var model = Mapper.Map<TViewModel, TEntity>(entity);
+                    Repository.Add(model);
                 }
                 catch (Exception ex)
                 {
@@ -82,16 +82,16 @@ namespace IP_Web.Service.Base.BaseModel
             return result;
         }
 
-        public IResult Delete(M entity)
+        public IResult Delete(TViewModel entity)
         {
             IResult result = Validation(entity);
             if (result.Success)
             {
                 try
                 {
-                    T model = Mapper.Map<M, T>(entity);
-                    T deleteobj = Entity.GetSingle(Entity.SearchFilters(model));
-                    Entity.Delete(deleteobj);
+                    TEntity model = Mapper.Map<TViewModel, TEntity>(entity);
+                    TEntity deleteobj = Repository.GetSingle(Repository.SearchFilters(model));
+                    Repository.Delete(deleteobj);
                 }
                 catch (Exception ex)
                 {
@@ -104,21 +104,20 @@ namespace IP_Web.Service.Base.BaseModel
                     if (result.Success)
                         result.Messages = "刪除成功";
                 }
-
             }
             return result;
         }
 
-        public IResult Update(M entity)
+        public IResult Update(TViewModel entity)
         {
             IResult result = Validation(entity);
             if (result.Success)
             {
                 try
                 {
-                    T model = Mapper.Map<M, T>(entity);
-                    T tEntity = Entity.GetSingle(Entity.SearchFilters(model));
-                    Entity.Update(tEntity, model);
+                    TEntity model = Mapper.Map<TViewModel, TEntity>(entity);
+                    TEntity tEntity = Repository.GetSingle(Repository.SearchFilters(model));
+                    Repository.Update(tEntity, model);
                 }
                 catch (Exception ex)
                 {
@@ -133,35 +132,34 @@ namespace IP_Web.Service.Base.BaseModel
                 }
             }
             return result;
-
-        }
-        public T Find(Expression<Func<T, bool>> whereCondition)
-        {
-            return Entity.GetSingle(whereCondition);
         }
 
-        public T Load(object Pk)
+        public TEntity Find(Expression<Func<TEntity, bool>> whereCondition)
         {
-            return Entity.Load(Pk);
+            return Repository.GetSingle(whereCondition);
         }
 
-        public virtual List<M> GetAll(Expression<Func<T, bool>> whereCondition)
+        public TEntity Load(object Pk)
         {
+            return Repository.Load(Pk);
+        }
 
+        public virtual List<TViewModel> GetAll(Expression<Func<TEntity, bool>> whereCondition)
+        {
             return _filterModel.GetAll(whereCondition);
         }
 
-        public virtual List<M> GetAll()
+        public virtual List<TViewModel> GetAll()
         {
             return _filterModel.GetAll();
         }
 
-        public IQueryable<T> Query(Expression<Func<T, bool>> whereCondition)
+        public IQueryable<TEntity> Query(Expression<Func<TEntity, bool>> whereCondition)
         {
             return _filterModel.Query(whereCondition);
         }
 
-        public long Count(Expression<Func<T, bool>> whereCondition)
+        public long Count(Expression<Func<TEntity, bool>> whereCondition)
         {
             return _filterModel.Count(whereCondition);
         }
@@ -171,7 +169,7 @@ namespace IP_Web.Service.Base.BaseModel
             return _filterModel.Count();
         }
 
-        public List<M> GetAllbyMemory(string itemName, Expression<Func<T, bool>> whereCondition)
+        public List<TViewModel> GetAllbyMemory(string itemName, Expression<Func<TEntity, bool>> whereCondition)
         {
             return _filterModel.GetAllbyMemory(itemName, whereCondition);
         }

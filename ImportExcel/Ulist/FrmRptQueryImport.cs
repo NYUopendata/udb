@@ -685,6 +685,16 @@ namespace ImportExcel
                                 obj.COMMENT = "改制科大";
                                 break;
 
+                            case "校名變更":
+                                obj.MODFIY_TYPE = "Modify";
+                                obj.COMMENT = "校名變更";
+                                break;
+
+                            case "改名科大":
+                                obj.MODFIY_TYPE = "Reform";
+                                obj.COMMENT = "改名科大";
+                                break;
+
                             default:
                                 obj.MODFIY_TYPE = datarow.GetCell(j).ToString().Trim().Replace("'", "''");
                                 break;

@@ -227,6 +227,10 @@ key
                     {
                         switch (cellValue.Trim())
                         {
+                            case "大專校院弱勢學生助學金":
+                                objRequirement.MEASURES_KIND = "A";
+                                break;
+
                             case "工讀助學金":
                                 objRequirement.MEASURES_KIND = "E";
                                 break;

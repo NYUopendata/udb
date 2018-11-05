@@ -2,6 +2,7 @@
 using ImportExcel.HEIP.Teacher;
 using ImportExcel.OpenData;
 using ImportExcel.OpenData.Research;
+using ImportExcel.OpenData.School;
 using ImportExcel.OpenData.Student;
 using ImportExcel.OpenData.Teacher;
 using ImportExcel.StatService;
@@ -347,6 +348,21 @@ namespace ImportExcel
                 case "SirdDirectorAndSupervisorList":
                     FrmSirdDirectorAndSupervisorList SirdDirectorAndSupervisorList = new FrmSirdDirectorAndSupervisorList();
                     SirdDirectorAndSupervisorList.ProcessSummary();
+                    break;
+
+                case "SirdOpenDataWebSiteList":
+                    FrmSirdOpenDataWebSiteList SirdOpenDataWebSiteList = new FrmSirdOpenDataWebSiteList();
+                    SirdOpenDataWebSiteList.ProcessSummary();
+                    break;
+
+                case "SirdSchoolFeesChargesStandards":
+                    FrmSirdSchoolFeesChargesStandards SirdSchoolFeesChargesStandards = new FrmSirdSchoolFeesChargesStandards();
+                    SirdSchoolFeesChargesStandards.ProcessSummary();
+                    break;
+
+                case "SirdInternationalUniversityCollaboration":
+                    FrmSirdInternationalUniversityCollaboration SirdInternationalUniversityCollaboration = new FrmSirdInternationalUniversityCollaboration();
+                    SirdInternationalUniversityCollaboration.ProcessSummary();
                     break;
 
                 case "STAT_STUDENT_STATISTICS":

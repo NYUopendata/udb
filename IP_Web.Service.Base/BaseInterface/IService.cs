@@ -15,27 +15,27 @@ namespace IP_Web.Service.Base.BaseInterface
         Dictionary<string, IRepository> Parameters { get; }
     }
 
-    public interface IService<T> : IDisposable where T : class
+    public interface IService<TEntity> : IDisposable where TEntity : class
     {
-        T Find(string key);
+        TEntity Find(string key);
 
-        T Find(Expression<Func<T, bool>> predicate);
+        TEntity Find(Expression<Func<TEntity, bool>> predicate);
 
-        IList<T> Select(Expression<Func<T, bool>> predicate = null,
-            Expression<Func<T, string>> orderBy = null,
+        IList<TEntity> Select(Expression<Func<TEntity, bool>> predicate = null,
+            Expression<Func<TEntity, string>> orderBy = null,
             string includeProperties = "");
 
-        IList<T> SelectAsQuery(Expression<Func<T, bool>> predicate = null, Expression<Func<T, string>> orderBy = null, string includeProperties = "");
+        IList<TEntity> SelectAsQuery(Expression<Func<TEntity, bool>> predicate = null, Expression<Func<TEntity, string>> orderBy = null, string includeProperties = "");
 
-        T Create(T obj);
+        TEntity Create(TEntity obj);
 
-        T Update(T obj);
+        TEntity Update(TEntity obj);
 
-        bool Delete(T obj);
+        bool Delete(TEntity obj);
 
         bool Delete(string key);
 
-        bool Delete(Expression<Func<T, bool>> predicate);
+        bool Delete(Expression<Func<TEntity, bool>> predicate);
     }
 
     public interface IService<T1, TView> : IServiceViewData<TView>, IDisposable
@@ -66,41 +66,46 @@ namespace IP_Web.Service.Base.BaseInterface
         //    Expression<Func<T1, string>> orderBy = null,
         //    string includeProperties = "");
     }
-    public interface IService<M, T, E>
+
+    public interface IService<TViewModel, TEntity, TRepository>
     {
-		//20181101 匯出檔案(統計說明,表頭、colum)改寫至各service取值
-		string[] ExportStatisticalDefinition(bool IsAuthenticated);
-		string[] ExportSheetHeader(bool IsAuthenticated);
-		string[] ExportSheetColumn(bool IsAuthenticated);
+        //20181101 匯出檔案(統計說明,表頭、colum)改寫至各service取值
+        string[] ExportStatisticalDefinition(bool IsAuthenticated);
 
-		T Find(Expression<Func<T, bool>> whereCondition);
-        M GetSingle(Expression<Func<T, bool>> whereCondition);
+        string[] ExportSheetHeader(bool IsAuthenticated);
 
-        M GetSingle(string pk);
+        string[] ExportSheetColumn(bool IsAuthenticated);
 
-        IResult Validation(M entity);
+        TEntity Find(Expression<Func<TEntity, bool>> whereCondition);
 
-        IResult Add(M entity);
+        TViewModel GetSingle(Expression<Func<TEntity, bool>> whereCondition);
 
-        IResult Delete(M entity);
+        TViewModel GetSingle(string pk);
 
-        IResult Update(M entity);
+        IResult Validation(TViewModel entity);
 
-        List<M> GetAll(Expression<Func<T, bool>> whereCondition);
+        IResult Add(TViewModel entity);
 
-        List<M> GetAll();
+        IResult Delete(TViewModel entity);
 
-        IQueryable<T> Query(Expression<Func<T, bool>> whereCondition);
+        IResult Update(TViewModel entity);
 
-        long Count(Expression<Func<T, bool>> whereCondition);
+        List<TViewModel> GetAll(Expression<Func<TEntity, bool>> whereCondition);
+
+        List<TViewModel> GetAll();
+
+        IQueryable<TEntity> Query(Expression<Func<TEntity, bool>> whereCondition);
+
+        long Count(Expression<Func<TEntity, bool>> whereCondition);
 
         long Count();
     }
 
-    public interface IServiceLog<M,L>
+    public interface IServiceLog<M, L>
     {
         void AddLog(M entity);
     }
+
     public interface IExcuteCommandService<T1, TView> : IDisposable
         where T1 : class
         where TView : class

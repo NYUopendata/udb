@@ -240,11 +240,14 @@
     <Compile Include="OpenDataInputModel\BaseInputModel.cs" />
     <Compile Include="OpenDataInputModel\Financial\MOE_TUITION_FEE_STANDARD.cs" />
     <Compile Include="OpenDataInputModel\Financial\MOE_TUITION_REMISSION.cs" />
-    <Compile Include="OpenDataInputModel\Research\SirdDirectorAndSupervisorList.cs" />
+    <Compile Include="OpenDataInputModel\Research\SirdInternationalUniversityCollaboration.cs" />
+    <Compile Include="OpenDataInputModel\School\SirdDirectorAndSupervisorList.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdInternationalAndCorssStraitSeminar.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdRegularTeacherActivities.cs" />
     <Compile Include="OpenDataInputModel\School\SATA_ACCOMMODATION_STATUS.cs" />
+    <Compile Include="OpenDataInputModel\School\SirdOpenDataWebSiteList.cs" />
+    <Compile Include="OpenDataInputModel\School\SirdSchoolFeesChargesStandards.cs" />
     <Compile Include="OpenDataInputModel\School\SIRD_COMPULSORY_COURSE_CREDITS.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdFreshmanSourceStatistics.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdParticipationStatisticscs.cs" />
@@ -340,10 +343,16 @@
     <Compile Include="OpenData\Financial\FrmAccountingWebAddress.Designer.cs">
       <DependentUpon>FrmAccountingWebAddress.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\Research\FrmSirdDirectorAndSupervisorList.cs">
+    <Compile Include="OpenData\Research\FrmSirdInternationalUniversityCollaboration.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\Research\FrmSirdDirectorAndSupervisorList.Designer.cs">
+    <Compile Include="OpenData\Research\FrmSirdInternationalUniversityCollaboration.Designer.cs">
+      <DependentUpon>FrmSirdInternationalUniversityCollaboration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\School\FrmSirdDirectorAndSupervisorList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\School\FrmSirdDirectorAndSupervisorList.Designer.cs">
       <DependentUpon>FrmSirdDirectorAndSupervisorList.cs</DependentUpon>
     </Compile>
     <Compile Include="OpenData\Research\FrmSirdFullTeacherAndForeignExpertAcadExchange.cs">
@@ -381,6 +390,18 @@
     </Compile>
     <Compile Include="OpenData\School\FrmSirdCompulsoryCourseCredits.Designer.cs">
       <DependentUpon>FrmSirdCompulsoryCourseCredits.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\School\FrmSirdOpenDataWebSiteList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\School\FrmSirdOpenDataWebSiteList.Designer.cs">
+      <DependentUpon>FrmSirdOpenDataWebSiteList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\School\FrmSirdSchoolFeesChargesStandards.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\School\FrmSirdSchoolFeesChargesStandards.Designer.cs">
+      <DependentUpon>FrmSirdSchoolFeesChargesStandards.cs</DependentUpon>
     </Compile>
     <Compile Include="OpenData\Student\FrmSirdDelayGraduation.cs">
       <SubType>Form</SubType>

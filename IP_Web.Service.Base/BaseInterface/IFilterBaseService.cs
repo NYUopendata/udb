@@ -7,17 +7,17 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Base.BaseInterface
 {
-    public interface IFilterBaseService<M, T, E>
+    public interface IFilterBaseService<TViewModel, TEntity, TRepository>
     {
-        List<M> GetAll(Expression<Func<T, bool>> whereCondition);
+        List<TViewModel> GetAll(Expression<Func<TEntity, bool>> whereCondition);
 
-        List<M> GetAll();
+        List<TViewModel> GetAll();
 
-        List<M> GetAllbyMemory(string itemName, Expression<Func<T, bool>> whereCondition);
+        List<TViewModel> GetAllbyMemory(string itemName, Expression<Func<TEntity, bool>> whereCondition);
 
-        IQueryable<T> Query(Expression<Func<T, bool>> whereCondition);
+        IQueryable<TEntity> Query(Expression<Func<TEntity, bool>> whereCondition);
 
-        long Count(Expression<Func<T, bool>> whereCondition);
+        long Count(Expression<Func<TEntity, bool>> whereCondition);
 
         long Count();
     }

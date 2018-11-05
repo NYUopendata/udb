@@ -1,5 +1,6 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
+using IP_Web.Damain.Helper.Extension;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -155,7 +156,7 @@ namespace ImportExcel.OpenData
                     //}
                     if (HeaderValue.Trim() == "姓名")
                     {
-                        objRequirement.NAME = cellValue.ToString().Replace("'", "''");
+                        objRequirement.NAME = cellValue.ToString().HtmlDecodeGenerateCorrectChineseWord().Replace("'", "''");
                         continue;
                     }
 

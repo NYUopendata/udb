@@ -1,5 +1,4 @@
-﻿
-@using IP_Web.ReportBase.Interface
+﻿@using IP_Web.ReportBase.Interface
 @model IFormInfo
 @{
     Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
@@ -7,33 +6,33 @@
 }
 @section css
 {
-<link href="~/Content/Select/bootstrap-select.css" rel="stylesheet">
-    
+    <link href="~/Content/Select/bootstrap-select.css" rel="stylesheet">
+
 }
 
 @*<link href="~/Content/BootstrapCrad.css" rel="stylesheet">*@
 }
 @section MainContent
 {
-@{ IFormDataRequest DataRequest = (IFormDataRequest)Model;  }
-        <div class="container">
-            <div class="path">
-                <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
-                    :::
-                </a>
-                網站尋覽列：
-                <a href="@Url.Action("Index","OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
-                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="/ReportCategories">資訊查詢</a>
-                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("DetailReportList","Report" ,new {RptType=@Model.RptType })">@Model.RptType</a>
-                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("Index",@Model.ControllerName)">@Model.FormName</a>
-               
-                @*<i class="fa fa-angle-double-right" aria-hidden="true"></i>
+    @{ IFormDataRequest DataRequest = (IFormDataRequest)Model; }
+    <div class="container">
+        <div class="path">
+            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+                :::
+            </a>
+            網站尋覽列：
+            <a href="@Url.Action("Index","OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            <a href="/ReportCategories">資訊查詢</a>
+            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            <a href="@Url.Action("DetailReportList","Report" ,new {RptType=@Model.RptType })">@Model.RptType</a>
+            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            <a href="@Url.Action("Index",@Model.ControllerName)">@Model.FormName</a>
+
+            @*<i class="fa fa-angle-double-right" aria-hidden="true"></i>
                 <a href="/Home/DataDownload?RptType=@sRptType"><i class="fa fa-download" aria-hidden="true"></i> 資料下載</a>*@
-            </div>
         </div>
+    </div>
     <div class="row">
         @if (!string.IsNullOrEmpty(Model.FilterForm))
         {
@@ -41,22 +40,21 @@
         }
     </div>
 
-          
     @*@using (Ajax.BeginForm("Read", new AjaxOptions { HttpMethod = "Post", UpdateTargetId = "replacetarget", InsertionMode = InsertionMode.Replace }))
-    {*@
-        @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
-        @Html.HiddenFor(p => DataRequest.PageNumber, new { id = "PageNumber" })
-        <div class="row" id="replacetarget">
-            @*@Html.Partial(string .Format("~/Views/ReportBase/{0}/{1}.cshtml",Model.ControllerName, Model.DisplayForm), Model)*@
-            @Html.Partial(Model.DisplayForm, Model)
-        </div>
+        {*@
+    @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
+    @Html.HiddenFor(p => DataRequest.PageNumber, new { id = "PageNumber" })
+    <div class="row" id="replacetarget">
+        @*@Html.Partial(string .Format("~/Views/ReportBase/{0}/{1}.cshtml",Model.ControllerName, Model.DisplayForm), Model)*@
+        @Html.Partial(Model.DisplayForm, Model)
+    </div>
     @*}*@
-    }
+}
 
 @section scripts
 {
 
-<script type="text/javascript">
+    <script type="text/javascript">
     $(function () {
         $.ajaxSetup({ cache: false });
         handledropdown();
@@ -68,7 +66,7 @@
 
         //    alert($(this).parents(".dropdown").find('.btn').val($(this).data('value')));
         //    alert($(this).data('value'));
-           
+
         //});
 
         $(".dropdown-menu li a").click(function () {
@@ -81,7 +79,7 @@
                     AjaxPageSize();
                 }
         });
-        $(".pagination a").on("click", function (e) {
+        $(".pagination a").on("click", function (event) {
             event.preventDefault(); /* prevent form submiting here */
             var pageindex = $(this).attr("value");
             AjaxPaging("&" + pageindex);
@@ -109,8 +107,6 @@
             }
         }
     });
-
-
 
     //function handledropdown() {
     //    $(".dropdown-menu li a").click(function () {
@@ -174,17 +170,17 @@
         event.preventDefault(); /* prevent form submiting here */
         $('#DataProcessModal').modal('show');
             $.ajax({
-            type: "POST",            
-            url: '@Url.Action("Filter", Model.ControllerName)',            
+            type: "POST",
+            url: '@Url.Action("Filter", Model.ControllerName)',
             data: {
-                parameters: GetFilterValue(1)                
+                parameters: GetFilterValue(1)
             },
             traditional: true,
             async: true,
             success: function (htmlVal) {//執行成功的話
                 //置換<div >裡的文字
-                $('#replacetarget').html(htmlVal);                
-                handledropdown();                
+                $('#replacetarget').html(htmlVal);
+                handledropdown();
                 $('#DataProcessModal').modal('hide');
                 }
                 ,
@@ -197,8 +193,6 @@
     //各表冊資料查詢鈕(放大鏡的圖示)
     function QueryData() {
         $('#DataProcessModal').modal('show');
-
-    
 
     }
     //匯出
@@ -222,8 +216,8 @@
                     //use window.location.href for redirect to download action for download the file
                     window.location.href = "@Url.RouteUrl(new
                                        { Controller = Model.ControllerName, Action = "Download"})/?fileGuid=" + data.handle + "&filename=" + data.fileName;
-                    
-                }                 
+
+                }
                 //+ '&filename=' + response.FileName;
                 //成功的話
                 $('#DataProcessModal').modal('hide');
@@ -234,5 +228,5 @@
             }
         });
     }
-</script>
+    </script>
 }

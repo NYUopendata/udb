@@ -66,6 +66,7 @@
   <ItemGroup>
     <Compile Include="BaseInterface\IEditBaseService.cs" />
     <Compile Include="BaseInterface\IFilterBaseService.cs" />
+    <Compile Include="BaseInterface\IReportService.cs" />
     <Compile Include="BaseInterface\IService.cs" />
     <Compile Include="BaseInterface\IViewFactory.cs" />
     <Compile Include="BaseModel\BaseService.cs" />

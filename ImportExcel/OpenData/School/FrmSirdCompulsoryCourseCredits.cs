@@ -188,6 +188,18 @@ namespace ImportExcel.OpenData
 
                 #endregion Cell填值
 
+                if (string.IsNullOrEmpty(objRequirement.ISCED_ID))
+                {
+                    Console.WriteLine(string.Format("學校代碼：{0}；學系代碼：{1}", objRequirement.UNIVERSITY_ID, "空白"));
+                    objRequirement.ISCED_ID = "-";
+                }
+
+                if (string.IsNullOrEmpty(objRequirement.DEPARTMENT_NAME))
+                {
+                    Console.WriteLine(string.Format("學校代碼：{0}；學系名稱：{1}", objRequirement.UNIVERSITY_ID, "空白"));
+                    objRequirement.DEPARTMENT_NAME = "-";
+                }
+
                 requirementList.Add(objRequirement);
             }
             Execute(requirementList);

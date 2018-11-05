@@ -9,19 +9,20 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Base.BaseInterface
 {
-    public interface IEditBaseService<M,T,E>
+    public interface IEditBaseService<TViewModel, TEntity, TRepository>
     {
-        T Find(Expression<Func<T, bool>> whereCondition);
-        M GetSingle(Expression<Func<T, bool>> whereCondition);
+        TEntity Find(Expression<Func<TEntity, bool>> whereCondition);
 
-        M GetSingle(string pk);
+        TViewModel GetSingle(Expression<Func<TEntity, bool>> whereCondition);
 
-        IResult Validation(M entity);
+        TViewModel GetSingle(string pk);
 
-        IResult Add(M entity);
+        IResult Validation(TViewModel entity);
 
-        IResult Delete(M entity);
+        IResult Add(TViewModel entity);
 
-        IResult Update(M entity);
+        IResult Delete(TViewModel entity);
+
+        IResult Update(TViewModel entity);
     }
 }
