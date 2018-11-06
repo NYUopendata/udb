@@ -176,14 +176,17 @@
 
     <div class="container">
         <div class="path">
-          <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
-           :::
+            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+                :::
             </a>
             網站尋覽列：
             @*<a href="/Home/Index"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>*@
             <a href="@Url.Action("Index", "OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
             <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="@Url.Action("DataDownload", "Home",new { RptType=sRptType})">@*<i class="fa fa-download" aria-hidden="true">*@</i> 歷史資訊(105學年度以前)</a>
+            <a href="@Url.Action("Index", "Historical")"><i class="fa fa-bullhorn" aria-hidden="true"></i> 歷史資訊</a>
+            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            @*<a href="@Url.Action("DataDownload", "Home",new { RptType=sRptType})"> 歷史資訊(105學年度以前)</a>*@
+            <a href="@Url.Action("DataDownload", "Historical",new {  Year = "105"})"> 歷史資訊(105學年度以前)</a>
         </div>
     </div>
 
