@@ -18,15 +18,11 @@ namespace OpenData
             //一開始只有網址https://udb.moe.edu.tw時,沒有Controller和action
             //就會載入下面第一條規則
 
-
-
-        
-
             ///首頁、資訊介紹
             routes.MapRoute(
                 name: "OpenData",
                 url: "{action}",
-                defaults: new { controller = "OpenData", action = "Index", id = UrlParameter.Optional }, constraints: new { action = "(Index|Introduction)" }, 
+                defaults: new { controller = "OpenData", action = "Index", id = UrlParameter.Optional }, constraints: new { action = "(Index|Introduction)" },
                 namespaces: new[] { "OpenData.Controllers" });
 
             ///相關連結、計畫緣起、網站導覽、聯絡我們、公告
@@ -69,7 +65,8 @@ namespace OpenData
             routes.MapRoute(
                 name: "StatCardList",
                 url: "StatCardList/{CardType}/{UNIVERSITY_KEY}/{UNIVERSITY_ID}/{UNIVERSITY_NAME}",
-                defaults: new { controller = "OpenData", action = "StatCardList", id = UrlParameter.Optional }, constraints: new {
+                defaults: new { controller = "OpenData", action = "StatCardList", id = UrlParameter.Optional }, constraints: new
+                {
                     CardType = "University",
                 }, namespaces: new[] { "OpenData.Controllers" });
 
@@ -81,24 +78,28 @@ namespace OpenData
                 {
                     CardType = "Area"
                     //AREA_ID = "(N|M|S|E|O)"
-                    ,action = "AreaStatCardList"
+                    ,
+                    action = "AreaStatCardList"
                 }, namespaces: new[] { "OpenData.Controllers" });
 
             ///學制=>統計卡片
             routes.MapRoute(
                 name: "EduSystemStatCardList",
                 url: "StatCardList/{CardType}/{UNIVERSITY_KEY}/{UNIVERSITY_NAME}/{UNIVERSITY_ID}/{HEIP_SYSTEM_NAME}/{HEIP_SYSTEM_ID}",
-                defaults: new { controller = "OpenData", action = "EduSystemStatCardList", id = UrlParameter.Optional }, constraints: new {
+                defaults: new { controller = "OpenData", action = "EduSystemStatCardList", id = UrlParameter.Optional }, constraints: new
+                {
                     CardType = "EduSystem",
                     HEIP_SYSTEM_ID = "(2R|2T|5|4R|4T|MR|MT|D)"
-                    ,action= "EduSystemStatCardList"
+                    ,
+                    action = "EduSystemStatCardList"
                 }, namespaces: new[] { "OpenData.Controllers" });
             ///學門、學類=>統計卡片
             routes.MapRoute(
                 name: "ISCEDStatCardList",
                 url: "StatCardList/{CardType}/{UNIVERSITY_KEY}/{UNIVERSITY_NAME}/{UNIVERSITY_ID}/{ISCED_NAME}/{ISCED_ID}",
-                defaults: new { controller = "OpenData", action = "ISCEDStatCardList", id = UrlParameter.Optional }, constraints: new {
-                    CardType= "ISCED",
+                defaults: new { controller = "OpenData", action = "ISCEDStatCardList", id = UrlParameter.Optional }, constraints: new
+                {
+                    CardType = "ISCED",
                     ISCED_ID = new ISCEDConstraint()
                 }, namespaces: new[] { "OpenData.Controllers" });
 
@@ -106,20 +107,22 @@ namespace OpenData
             routes.MapRoute(
                name: "ReportDownload",
                url: "{controller}/{ClassName}/{FileName}",
-               defaults: new { controller = "Download",  action = "StartDownload", id = UrlParameter.Optional }, constraints: new { }, namespaces: new[] { "OpenData.Controllers" });
+               defaults: new { controller = "Download", action = "StartDownload", id = UrlParameter.Optional }, constraints: new { }, namespaces: new[] { "OpenData.Controllers" });
 
             ///表冊分類
             routes.MapRoute(
                 name: "ReportCategories",
                 url: "{action}/{id}",
-                defaults: new { controller = "Report", action = "ReportCategories", id = UrlParameter.Optional }, constraints: new {
-                    action = "ReportCategories" }, namespaces: new[] { "OpenData.Controllers.Report" }
+                defaults: new { controller = "Report", action = "ReportCategories", id = UrlParameter.Optional }, constraints: new
+                {
+                    action = "ReportCategories"
+                }, namespaces: new[] { "OpenData.Controllers.Report" }
                 );
             ///表冊細項
             routes.MapRoute(
                 name: "DetailReportList"
-                ,url: "{action}/{RptType}"
-                ,defaults: new { controller = "Report", action = "DetailReportList", id = UrlParameter.Optional }, constraints: new { }, namespaces: new[] { "OpenData.Controllers.Report" });
+                , url: "{action}/{RptType}"
+                , defaults: new { controller = "Report", action = "DetailReportList", id = UrlParameter.Optional }, constraints: new { }, namespaces: new[] { "OpenData.Controllers.Report" });
             ///表冊初始
             routes.MapRoute(
                 name: "Report",
@@ -147,15 +150,17 @@ namespace OpenData
             routes.MapRoute(
                 name: "ReportPaging",
                 url: "DetailReportList/{RptType}/{controller}/Page",
-                defaults: new { action = "Read", id = UrlParameter.Optional }, constraints: new { RptType= "(學生類|教職類|校務類|研究類|財務類)" }, namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
+                defaults: new { action = "Read", id = UrlParameter.Optional }, constraints: new { RptType = "(學生類|教職類|校務類|研究類|財務類)" }, namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
 
             ///表冊下載
             routes.MapRoute(
                 name: "ReportExport",
                 url: "DetailReportList/{RptType}/{controller}/Export",
-                defaults: new { action = "Export", id = UrlParameter.Optional }, constraints: new {
+                defaults: new { action = "Export", id = UrlParameter.Optional }, constraints: new
+                {
                     RptType = "(學生類|教職類|校務類|研究類|財務類)"
-                    ,action = "(Export)"
+                    ,
+                    action = "(Export)"
                 }
                 , namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
 
@@ -171,36 +176,40 @@ namespace OpenData
                 }
                 , namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
 
-			///歷史資訊
-			routes.MapRoute(
-			name: "DataDownload"
-				, url: "{action}/{Year}"
-				, defaults: new { controller = "Historical", action = "DataDownload", id = UrlParameter.Optional }, constraints: new { }, namespaces: new[] { "OpenData.Controllers.Historical" });
+            ///歷史資訊
+            routes.MapRoute(
+            name: "DataDownload"
+                , url: "{action}/{Year}"
+                , defaults: new { controller = "Historical", action = "DataDownload", id = UrlParameter.Optional }
+                , constraints: new
+                {
+                    Year = new PeriodConstraint()
+                }
+                , namespaces: new[] { "OpenData.Controllers" });
 
-			//routes.MapRoute(
-			//   name: "HistoricalDataDownload",
-			//   url: "{action}/{year}",
-			//   defaults: new { controller = "Historical", action = "DataDownload", id = UrlParameter.Optional }, constraints: new
-			//   {
-			//	   action = "DataDownload"
-			//   }, namespaces: new[] { "OpenData.Controllers.Historical" }
-			//   );
+            //routes.MapRoute(
+            //   name: "HistoricalDataDownload",
+            //   url: "{action}/{year}",
+            //   defaults: new { controller = "Historical", action = "DataDownload", id = UrlParameter.Optional }, constraints: new
+            //   {
+            //	   action = "DataDownload"
+            //   }, namespaces: new[] { "OpenData.Controllers.Historical" }
+            //   );
 
-			///
-			//       routes.MapRoute(
-			//name: "CardExport",
-			//url: "{controller}/Export",
-			//defaults: new { action = "Export", id = UrlParameter.Optional }, constraints: new
-			//{
-			//    FileType = "(xlsx|ods|csv)"
-			//    ,
-			//    action = "(Export)"
-			//}
-			//, namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
+            ///
+            //       routes.MapRoute(
+            //name: "CardExport",
+            //url: "{controller}/Export",
+            //defaults: new { action = "Export", id = UrlParameter.Optional }, constraints: new
+            //{
+            //    FileType = "(xlsx|ods|csv)"
+            //    ,
+            //    action = "(Export)"
+            //}
+            //, namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
 
-
-			///Card下載
-			routes.MapRoute(
+            ///Card下載
+            routes.MapRoute(
                 name: "CardExport",
                 url: "DetailReport/{controller}/{action}/{FileType}/Parameter",
                 defaults: new { action = "Export", id = UrlParameter.Optional }, constraints: new
@@ -215,45 +224,50 @@ namespace OpenData
             routes.MapRoute(
                 name: "CardDownloadFile",
                 url: "DetailReport/{controller}/Download/{fileGuid}",
-                defaults: new { action = "Download", id = UrlParameter.Optional,httproute = true
+                defaults: new
+                {
+                    action = "Download",
+                    id = UrlParameter.Optional,
+                    httproute = true
                 }, constraints: new
                 {
-                    fileGuid ="(-)",
+                    fileGuid = "(-)",
                     action = "(Download)"
                 }
                 , namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
-
-
 
             ///TourCard
             routes.MapRoute(
              name: "ReportTourCard",
              url: "DetailReport/{controller}/TourCard/{Card}",
-             defaults: new { action = "TourCard", id = UrlParameter.Optional }, constraints: new {
+             defaults: new { action = "TourCard", id = UrlParameter.Optional }, constraints: new
+             {
                  //controller="StatStudent",
                  Card = "(Parameter|UniversityKey|UniversityId|UniversityName|IscedId|IscedName|EduSystemId|EduSystemName)",
                  action = "(TourCard)"
              }, namespaces: new[] { "OpenData.Controllers.Report" });
- //           routes.MapRoute(
- //name: "ReportTourCard",
- //url: "DetailReport/{controller}/{action}/{Parameter}",
- //defaults: new { action = "TourCard", id = UrlParameter.Optional }, constraints: new
- //{
- //    Parameter = "(Parameter|UniversityKey|UniversityId|UniversityName|IscedId|IscedName|EduSystemId|EduSystemName)",
- //    action = "(TourCard)"
- //}, namespaces: new[] { "OpenData.Controllers.Report" });
+            //           routes.MapRoute(
+            //name: "ReportTourCard",
+            //url: "DetailReport/{controller}/{action}/{Parameter}",
+            //defaults: new { action = "TourCard", id = UrlParameter.Optional }, constraints: new
+            //{
+            //    Parameter = "(Parameter|UniversityKey|UniversityId|UniversityName|IscedId|IscedName|EduSystemId|EduSystemName)",
+            //    action = "(TourCard)"
+            //}, namespaces: new[] { "OpenData.Controllers.Report" });
             ///CardList 詳細查詢
             routes.MapRoute(
                 name: "ReportTourFilter",
                 url: "DetailReport/{controller}/TourFilter/Parameter",
-                defaults: new { action = "TourFilter", id = UrlParameter.Optional }, constraints: new {
+                defaults: new { action = "TourFilter", id = UrlParameter.Optional }, constraints: new
+                {
                     action = "(TourFilter)"
                 }, namespaces: new[] { "OpenData.Controllers.Report" });
             ///CardList 詳細查詢分頁
             routes.MapRoute(
                 name: "ReportTourRead",
                 url: "DetailReport/{controller}/TourRead/Parameter",
-                defaults: new { action = "TourRead", id = UrlParameter.Optional }, constraints: new {
+                defaults: new { action = "TourRead", id = UrlParameter.Optional }, constraints: new
+                {
                     action = "(TourRead)"
                 }, namespaces: new[] { "OpenData.Controllers.Report" });
 
@@ -299,9 +313,6 @@ namespace OpenData
             //      defaults: new { controller = "Query", action = "Index", id = UrlParameter.Optional }
             //  );
 
-
-
-
             //2017/03/30 資料下載
             //public ActionResult FileDownload(string sDir_1, string sDir_2, string sFileName)
             //注意副檔名,也會影響Route
@@ -316,9 +327,8 @@ namespace OpenData
                 }
             );
             routes.MapRoute("Catch All", "{*path}", new { controller = "Error", action = "Index" });
-
-
         }
+
         public class ISCEDConstraint : IRouteConstraint
         {
             private readonly string[] _values;
@@ -333,14 +343,29 @@ namespace OpenData
             {
                 if (values.ContainsKey(parameterName))
                 {
-
                     string condition = values[parameterName].ToString();
                     bool isISCED = false;
-                    if(condition.Length==5)
+                    if (condition.Length == 5)
                         isISCED = true;
                     return isISCED;
                 }
                 return false;
+            }
+        }
+
+        public class PeriodConstraint : IRouteConstraint
+        {
+            public bool Match(HttpContextBase httpContext, Route route, string parameterName, RouteValueDictionary values, RouteDirection routeDirection)
+            {
+                bool isPeriod = false;
+                if (values.ContainsKey(parameterName))
+                {
+                    string condition = values[parameterName].ToString();
+                    int number;
+                    if (int.TryParse(condition, out number))
+                        isPeriod = true;
+                }
+                return isPeriod;
             }
         }
     }
