@@ -21,18 +21,16 @@
                 <a href="@Url.Action("Index", "Historical")"><i class="fa fa-bullhorn" aria-hidden="true"></i> 歷史資訊</a>
             </div>
 
-            <ul class="NoticeItem">
-                <li><a class="navbar-brand" href="/DataDownload"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>歷史資訊(105學年度以前)</a></li>
-
+            <ul class="NoticeItem">               
                 <li>
                     <i class="fa fa-link" aria-hidden="true"></i>
-                    <a href="@Url.Action("DataDownload", "Historical")" aria-hidden="true">
+                    <a href="@Url.Action("DataDownload", "Historical", new { id = "105" })" aria-hidden="true">
                         <span> 105</span>
                     </a>
                 </li>
                 <li>
                     <i class="fa fa-link" aria-hidden="true"></i>
-                    <a href="@Url.Action("DataDownload_From_106", "Historical")" aria-hidden="true">
+                    <a href="@Url.Action("DataDownload", "Historical", new { id = "106" })" aria-hidden="true">
                         <span> 106</span>
                     </a>
                 </li>

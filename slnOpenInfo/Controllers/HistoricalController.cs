@@ -17,22 +17,22 @@ namespace OpenData.Controllers
         }
 
 		[Route("DataDownload/{Year}")]
-		public ActionResult DataDownload(string RptType, string year)
+		public ActionResult DataDownload(/*string RptType,*/ string Year)
 		{
-			ViewBag.Message = "資料下載";
+			//ViewBag.Message = "資料下載";
 
-			//給View使用
-			ViewData["RptType"] = RptType;
+			////給View使用
+			//ViewData["RptType"] = RptType;
 
-			//給JS使用
-			ViewData["HideRptType"] = RptType;
+			////給JS使用
+			//ViewData["HideRptType"] = RptType;
 
-			if (year == "106")
+			if (Year == "106")
 			{
-				return PartialView("~/Views/Historical/_PartialDataDownload_From_106.cshtml");
+				return View("DataDownload_From_106");
 			}
 
-			return View();
+			return View("DataDownload_From_105");
 		}
 
 
