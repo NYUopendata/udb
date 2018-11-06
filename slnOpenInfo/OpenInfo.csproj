@@ -264,6 +264,7 @@
     <Compile Include="Controllers\DownloadController.cs" />
     <Compile Include="Controllers\ErrorController.cs" />
     <Compile Include="Controllers\FormController.cs" />
+    <Compile Include="Controllers\HistoricalController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\OpenDataController.cs" />
     <Compile Include="Controllers\QueryController.cs" />
@@ -2316,11 +2317,12 @@
     <Content Include="Views\Report\Finance\_PartialPrivateAccountingCashFlowsStatementList.cshtml" />
     <Content Include="Scripts\jquery-3.3.1.slim.min.map" />
     <Content Include="Scripts\jquery-3.3.1.min.map" />
-    <Content Include="Views\Historical\_PartialDataDownload_From_106.cshtml" />
+    <Content Include="Views\Historical\DataDownload_From_106.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityUnqualifiedAcadDirectorList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityUnqualifiedAcadDirectorFilter.cshtml" />
     <Content Include="Views\Report\Research\_PartialSirdUniversityFullTeacherAndForeignExpertAcadExchangeFilter.cshtml" />
     <Content Include="Views\Report\Research\_PartialSirdUniversityFullTeacherAndForeignExpertAcadExchangeList.cshtml" />
+    <Content Include="Views\Historical\Index.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -2571,7 +2573,7 @@
     <Content Include="Views\Form\_Student_17_2_Dialog.cshtml" />
     <Content Include="Views\Home\RelationLink.cshtml" />
     <Content Include="Views\Form\Explain_University.cshtml" />
-    <Content Include="Views\Home\DataDownload.cshtml" />
+    <Content Include="Views\Historical\DataDownload_From_105.cshtml" />
     <Content Include="Views\Home\MyView.cshtml" />
     <Content Include="Views\OpenData\Index.cshtml" />
     <Content Include="Views\OpenData\Introduction.cshtml" />
@@ -2793,6 +2795,7 @@
     <Folder Include="Views\Download\" />
     <Folder Include="Views\EditFormBase\" />
     <Folder Include="Views\FilterBase\" />
+    <Folder Include="Views\HistoricalS\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config">

@@ -1,0 +1,34 @@
+﻿
+@{ 
+    Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
+}
+<div class="container">
+    <div class="path">
+        <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+            :::
+        </a>
+        網站尋覽列：
+        @*<a href="/Home/Index"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>*@
+        <a href="@Url.Action("Index", "OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+        <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+        <a href="@Url.Action("DataDownload", "Home",new { RptType=""})">@*<i class="fa fa-download" aria-hidden="true"></i> *@歷史資訊(106學年度)</a>
+    </div>
+</div>
+@section MainContent
+    {
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-info">
+                <div id="iSearch" class="panel-heading ">
+                    <h6 class="h4Title"><i class="glyphicon glyphicon-search"></i> 快速搜尋</h6>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <a href="/DataDownload"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>歷史資訊(105學年度以前)</a><
+                        <a href="~/Views/Historical/_PartialDataDownload_From_106.cshtml"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>歷史資訊(106學年度)</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    }

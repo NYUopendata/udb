@@ -1,0 +1,44 @@
+﻿
+@{
+    ViewBag.Title = "大專校院校務資訊公開";
+    Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
+}
+@model OpenData.Models.ViewModel.BrowseViewModels
+@section MainContent
+{
+    @Html.Hidden("HideRptType")
+    <article>
+        <div class="container">
+
+            <div class="path">
+                <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+                    :::
+                </a>
+                網站尋覽列：
+                @*<a href="/Home/Index"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>*@
+                <a href="@Url.Action("Index", "OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="@Url.Action("Index", "Historical")"><i class="fa fa-bullhorn" aria-hidden="true"></i> 歷史資訊</a>
+            </div>
+
+            <ul class="NoticeItem">
+                <li><a class="navbar-brand" href="/DataDownload"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>歷史資訊(105學年度以前)</a></li>
+
+                <li>
+                    <i class="fa fa-link" aria-hidden="true"></i>
+                    <a href="@Url.Action("DataDownload", "Historical")" aria-hidden="true">
+                        <span> 105</span>
+                    </a>
+                </li>
+                <li>
+                    <i class="fa fa-link" aria-hidden="true"></i>
+                    <a href="@Url.Action("DataDownload_From_106", "Historical")" aria-hidden="true">
+                        <span> 106</span>
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+    </article>
+}

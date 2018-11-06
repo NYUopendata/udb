@@ -171,22 +171,36 @@ namespace OpenData
                 }
                 , namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
 
-        
-            ///
-     //       routes.MapRoute(
-     //name: "CardExport",
-     //url: "{controller}/Export",
-     //defaults: new { action = "Export", id = UrlParameter.Optional }, constraints: new
-     //{
-     //    FileType = "(xlsx|ods|csv)"
-     //    ,
-     //    action = "(Export)"
-     //}
-     //, namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
+			///歷史資訊
+			routes.MapRoute(
+			name: "DataDownload"
+				, url: "{action}/{Year}"
+				, defaults: new { controller = "Historical", action = "DataDownload", id = UrlParameter.Optional }, constraints: new { }, namespaces: new[] { "OpenData.Controllers.Historical" });
+
+			//routes.MapRoute(
+			//   name: "HistoricalDataDownload",
+			//   url: "{action}/{year}",
+			//   defaults: new { controller = "Historical", action = "DataDownload", id = UrlParameter.Optional }, constraints: new
+			//   {
+			//	   action = "DataDownload"
+			//   }, namespaces: new[] { "OpenData.Controllers.Historical" }
+			//   );
+
+			///
+			//       routes.MapRoute(
+			//name: "CardExport",
+			//url: "{controller}/Export",
+			//defaults: new { action = "Export", id = UrlParameter.Optional }, constraints: new
+			//{
+			//    FileType = "(xlsx|ods|csv)"
+			//    ,
+			//    action = "(Export)"
+			//}
+			//, namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
 
 
-                ///Card下載
-            routes.MapRoute(
+			///Card下載
+			routes.MapRoute(
                 name: "CardExport",
                 url: "DetailReport/{controller}/{action}/{FileType}/Parameter",
                 defaults: new { action = "Export", id = UrlParameter.Optional }, constraints: new
