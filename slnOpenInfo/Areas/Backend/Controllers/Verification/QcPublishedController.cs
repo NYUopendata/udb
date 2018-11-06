@@ -52,7 +52,20 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             int Page = 1;
             string UNIVERSITY_ID = string.Empty;
             //IPPager customPager = new IPPager();
-            var UniversityList = db.SYS_B_UNIVERSITY.Where(U => U.IMPORT_TYPE == "FIRST" && U.ACTIVE.Equals("N")).AsNoTracking().ToList();
+            var UniversityList = db.SYS_B_UNIVERSITY.Where(U => U.IMPORT_TYPE == "FIRST" && U.ACTIVE.Equals("N") && U.TRX_DATE.Contains("2018")).AsNoTracking().ToList();
+
+            //        var UniversityList = db.SYS_B_UNIVERSITY.Join(db.SYS_B_PERIOD
+            //, u => u.RPT_MST_KEY,//主表要join的值
+            //    p => p.PERIOD_KEY,//次表要join的值
+            //    (u, p) => new SYS_B_UNIVERSITY
+            //    {
+            //        UNIVERSITY_KEY = u.UNIVERSITY_KEY,
+            //        UNIVERSITY_ID = u.UNIVERSITY_ID,
+            //        UNIVERSITY_KIND = u.UNIVERSITY_KIND,
+            //        UNIVERSITY_TYPE = u.UNIVERSITY_TYPE,
+            //        UNIVERSITY_NAME = u.UNIVERSITY_NAME,
+            //    }).Where(U => U.IMPORT_TYPE == "FIRST" && U.ACTIVE.Equals("N")).AsNoTracking().ToList();
+
             if (string.IsNullOrEmpty(UNIVERSITY_ID))
             {
                 //customPager = new IPPager { PageIndex = Page, PageSize = PageSize, ItemTotalCount = UniversityList.AsQueryable().Count() };
@@ -75,7 +88,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         [PagingAttribute]
         public async Task<ActionResult> Read(FormDataRequest Parameter)
         {
-            var UniversityList = await db.SYS_B_UNIVERSITY.Where(U => U.IMPORT_TYPE == "FIRST" && U.ACTIVE.Equals("N")).AsNoTracking().ToListAsync();
+            var UniversityList = await db.SYS_B_UNIVERSITY.Where(U => U.IMPORT_TYPE == "FIRST" && U.ACTIVE.Equals("N") && U.TRX_DATE.Contains("2018")).AsNoTracking().ToListAsync();
             FormModel.DataList = UniversityList.AsParallel().OrderBy(p => p.UNIVERSITY_ID).AsPagination(Parameter.PageNumber);
             ViewData["Page"] = Parameter.PageNumber;
             ViewData["PageSize"] = PageSize;

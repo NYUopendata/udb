@@ -13,6 +13,9 @@ namespace ImportExcel.OpenDataInputModel.Teacher
             PromotionInfoList = new List<PromotionInfo>();
         }
 
+        public string TeacherPromotionKey { get; set; }
+        public int TeacherPromotionSerialKey { get; set; }
+
         public string DataSource { get; set; }
 
         public string Year { get; set; }

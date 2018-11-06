@@ -37,6 +37,186 @@ namespace IP_Web.Damain.Helper.Extension
         {
             return HtmlDecodeString.GenerateCorrect(param);
         }
+
+        public static string TransferPhoneAddDash(this string Number)
+        {
+            string strNumber = string.Empty;
+            strNumber = Number;
+            if (!string.IsNullOrEmpty(Number))
+            {
+                Number = Number.Replace("-", "");
+                if (Number.Contains("-"))
+                    strNumber = Number;
+                {
+                    if (Number.Contains("轉"))
+                    {
+                        string[] _N = Number.Split('轉');
+                        switch (_N[0].Length.ToString())
+                        {
+                            case "7":
+                                _N[0] = _N[0].Insert(3, "-");
+                                break;
+
+                            case "8":
+                                _N[0] = _N[0].Insert(4, "-");
+                                break;
+                        }
+                        strNumber = string.Join("轉", _N);
+                    }
+                    else
+                    {
+                        switch (Number.Length.ToString())
+                        {
+                            case "6":
+                                Number = Number.Insert(3, "-");
+                                strNumber = Number;
+                                break;
+
+                            case "7":
+                                Number = Number.Insert(3, "-");
+                                strNumber = Number;
+                                break;
+
+                            case "8":
+                                Number = Number.Insert(4, "-");
+                                strNumber = Number;
+                                break;
+                        }
+                    }
+                }
+            }
+            return strNumber;
+        }
+
+        private static bool CheckPhoneNumber(this string PhoneNumber)
+        {
+            bool Format = false;
+            string AreaNumber, Number = string.Empty;
+            if (string.IsNullOrEmpty(PhoneNumber))
+                return Format;
+            string[] strSplit = PhoneNumber.Split('-');
+            if (strSplit.Length < 1)
+                return Format;
+            AreaNumber = strSplit[0];
+            Number = strSplit[1];
+            if (string.IsNullOrEmpty(AreaNumber) && string.IsNullOrEmpty(Number))
+                return Format;
+            if (!string.IsNullOrEmpty(AreaNumber))
+            {
+                if (AreaNumber.Contains("無") || Number.Contains("無"))
+                    return true;
+            }
+            if (!string.IsNullOrEmpty(Number))
+            {
+                if (Number.Contains("無"))
+                    return true;
+            }
+            if (Number.Contains("轉"))
+                Number = Number.Substring(0, Number.IndexOf("轉"));
+            switch (AreaNumber)
+            {
+                case "02":
+                    if (Number.Replace("-", "").Length == 8) Format = true;
+                    break;
+
+                case "03":
+                    if (Number.Replace("-", "").Length == 7) Format = true;
+                    break;
+
+                case "037":
+                    if (Number.Replace("-", "").Length == 6) Format = true;
+                    break;
+
+                case "04":
+                    if (Number.StartsWith("2") || Number.StartsWith("3"))
+                        if (Number.Replace("-", "").Length == 8) Format = true;
+                    if (Number.StartsWith("7") || Number.StartsWith("8"))
+                        if (Number.Replace("-", "").Length == 7) Format = true;
+                    break;
+
+                case "049":
+                    if (Number.Replace("-", "").Length == 7) Format = true;
+                    break;
+
+                case "05":
+                    if (Number.Replace("-", "").Length == 7) Format = true;
+                    break;
+
+                case "06":
+                    if (Number.Replace("-", "").Length == 7) Format = true;
+                    break;
+
+                case "07":
+                    if (Number.Replace("-", "").Length == 7) Format = true;
+                    break;
+
+                case "089":
+                    if (Number.Replace("-", "").Length == 6) Format = true;
+                    break;
+
+                case "08":
+                    if (Number.Replace("-", "").Length == 7) Format = true;
+                    break;
+
+                case "082":
+                    if (Number.Replace("-", "").Length == 6) Format = true;
+                    break;
+            }
+            return Format;
+        }
+
+        public static string TranslateForeignIdenity(this string ForeignIdenity)
+        {
+            string ForeignIdenityCode = ForeignIdenity;
+            if (ForeignIdenity.Contains("外籍"))
+                ForeignIdenityCode = "Foreign";
+            if (ForeignIdenity.Contains("僑生"))
+                ForeignIdenityCode = "Overseas";
+            if (ForeignIdenity.Contains("港澳"))
+                ForeignIdenityCode = "Hk";
+            if (ForeignIdenity.Contains("大陸"))
+                ForeignIdenityCode = "China";
+            return ForeignIdenityCode;
+        }
+
+        public static string TranslateLanguageCode(this string language)
+        {
+            string code = string.Empty;
+            switch (language)
+            {
+                case "中文":
+                    code = CodeList.Language.C.ToString();
+                    break;
+
+                case "英文":
+                    code = CodeList.Language.E.ToString();
+                    break;
+
+                case "中文及英文":
+                    code = CodeList.Language.CE.ToString();
+                    break;
+
+                case "其他":
+                    code = CodeList.Language.O.ToString();
+                    break;
+
+                default:
+                    code = language;
+                    break;
+            }
+            return code;
+        }
+    }
+
+    internal static class CodeList
+    {
+        /// <summary>
+        /// 語言別
+        /// </summary>
+        internal enum Language
+        {
+            C, E, CE, O
+        }
     }
 
     internal class HtmlDecodeString

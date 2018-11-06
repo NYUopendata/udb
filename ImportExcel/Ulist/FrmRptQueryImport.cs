@@ -907,7 +907,27 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')"
                     if (headerRow.GetCell(j).ToString().Trim() == "單位名稱")
                         objUnit.Name = datarow.GetCell(j).ToString().Trim().Replace("'", "''");
                     if (headerRow.GetCell(j).ToString().Trim() == "單位類型")
-                        objUnit.TYPE = datarow.GetCell(j).ToString().Trim().Replace("'", "''");
+                    {
+                        switch (datarow.GetCell(j).ToString().Trim().Replace("'", "''"))
+                        {
+                            case "一級學術單位":
+                                objUnit.TYPE = "Science";
+                                break;
+
+                            case "一級行政單位":
+                                objUnit.TYPE = "Admin";
+                                break;
+
+                            case "其他單位":
+                                objUnit.TYPE = "Other";
+                                break;
+
+                            default:
+                                objUnit.TYPE = datarow.GetCell(j).ToString().Trim().Replace("'", "''");
+                                break;
+                        }
+                    }
+
                     if (headerRow.GetCell(j).ToString().Trim() == "網址")
                         objUnit.WEB_ADDRESS = datarow.GetCell(j).ToString().Trim().Replace("'", "''");
                     if (headerRow.GetCell(j).ToString().Trim() == "電話區碼")

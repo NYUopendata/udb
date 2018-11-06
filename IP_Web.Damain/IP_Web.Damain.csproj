@@ -35,6 +35,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EntityFramework">
+      <HintPath>..\IP_Web.Service.ReportVerification\bin\Debug\EntityFramework.dll</HintPath>
+    </Reference>
     <Reference Include="GemBox.Document, Version=29.0.35.1064, Culture=neutral, PublicKeyToken=b1b72c69714d4847, processorArchitecture=MSIL">
       <HintPath>..\packages\GemBox.Document.29.0.0.1064\lib\net35\GemBox.Document.dll</HintPath>
     </Reference>
@@ -90,6 +93,8 @@
     <Compile Include="Helper\Extension\IntExtension.cs" />
     <Compile Include="Helper\Extension\StringExtension.cs" />
     <Compile Include="Helper\Logging\Interface\IRequestCorrelationIdentifier.cs" />
+    <Compile Include="Helper\Result\Interface\IResult.cs" />
+    <Compile Include="Helper\Result\FormResult.cs" />
     <Compile Include="Helper\Validation\Interface\ISelfValidation.cs" />
     <Compile Include="Helper\Validation\Interface\ISpecification.cs" />
     <Compile Include="Helper\Validation\Interface\IValidation.cs" />
@@ -102,6 +107,7 @@
     <Compile Include="Repository\IAsyncRepository.cs" />
     <Compile Include="Repository\IReadOnlyRepository.cs" />
     <Compile Include="Repository\IRepository.cs" />
+    <Compile Include="Service\Interface\IService.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\IP_Web.Validation\IP_Web.Validation.csproj">
