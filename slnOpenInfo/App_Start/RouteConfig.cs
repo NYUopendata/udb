@@ -104,14 +104,19 @@ namespace OpenData
                     ISCED_ID = new ISCEDConstraint()
                 }, namespaces: new[] { "OpenData.Controllers" });
 
-            ///表冊下載
-            routes.MapRoute(
-               name: "ReportDownload",
-               url: "{controller}/{ClassName}/{FileName}",
-               defaults: new { controller = "Download", action = "StartDownload", id = UrlParameter.Optional }, constraints: new { }, namespaces: new[] { "OpenData.Controllers" });
+			///表冊下載
+			routes.MapRoute(
+			   name: "ReportDownload",
+			   url: "{controller}/{ClassName}/{FileName}",
+			   defaults: new { controller = "Download", action = "StartDownload", id = UrlParameter.Optional }
+			   , constraints: new
+			   {
 
-            ///表冊分類
-            routes.MapRoute(
+			   }
+			   , namespaces: new[] { "OpenData.Controllers" });
+
+			///表冊分類
+			routes.MapRoute(
                 name: "ReportCategories",
                 url: "{action}/{id}",
                 defaults: new { controller = "Report", action = "ReportCategories", id = UrlParameter.Optional }, constraints: new
@@ -123,7 +128,7 @@ namespace OpenData
             routes.MapRoute(
                 name: "DetailReportList"
                 , url: "{action}/{RptType}"
-                , defaults: new { controller = "Report", action = "DetailReportList", id = UrlParameter.Optional }, constraints: new { }, namespaces: new[] { "OpenData.Controllers.Report" });
+                , defaults: new { controller = "Report", action = "DetailReportList", id = UrlParameter.Optional }, constraints: new { RptType = "(學生類|教職類|校務類|研究類|財務類)" }, namespaces: new[] { "OpenData.Controllers.Report" });
             ///表冊初始
             routes.MapRoute(
                 name: "Report",
@@ -189,27 +194,27 @@ namespace OpenData
 				, namespaces: new[] { "OpenData.Controllers" });
 
 			routes.MapRoute(
-			name: "FileDownloadx"
+			name: "FileDownload"
 				, url: "{action}/{sFileCode}"
 				, defaults: new { controller = "Historical", action = "FileDownload", id = UrlParameter.Optional }
 				, constraints: new
 				{
-					sFileCode = ""
+					sFileCode ="" /*new FileCodeConstraint(),			*/		
 				}
 				, namespaces: new[] { "OpenData.Controllers" });
 
 			//2017/03/30 資料下載
 			//public ActionResult FileDownload(string sDir_1, string sDir_2, string sFileName)
 			//注意副檔名,也會影響Route
-			routes.MapRoute(
-				name: "FileDownload",
-				url: "Home/FileDownload/{sFileCode}",
-				defaults: new
-				{
-					controller = "Home",
-					action = "FileDownload",
-					sFileCode = ""
-				});
+			//routes.MapRoute(
+			//	name: "FileDownloadx",
+			//	url: "Home/FileDownload/{sFileCode}",
+			//	defaults: new
+			//	{
+			//		controller = "Home",
+			//		action = "FileDownload",
+			//		sFileCode = ""
+			//	});
 
 			//routes.MapRoute(
 			//   name: "HistoricalDataDownload",
@@ -390,5 +395,34 @@ namespace OpenData
                 return isPeriod;
             }
         }
-    }
+
+		public class FileCodeConstraint : IRouteConstraint
+		{
+			public bool Match(HttpContextBase httpContext, Route route, string parameterName, RouteValueDictionary values, RouteDirection routeDirection)
+			{
+				string pattern = @"[a-z]";
+				Regex regex = new Regex(pattern, RegexOptions.IgnoreCase);
+				bool isPeriod = false;
+				if (values.ContainsKey(parameterName))
+				{
+					string condition = values[parameterName].ToString();
+
+					
+					if (regex.IsMatch(condition))
+					{
+						isPeriod = true;
+					}
+					//int number;
+					//if (int.TryParse(condition, out number))
+					//	isPeriod = true;
+
+					//isPeriod = false;
+					//if (regex.IsMatch(condition))
+					//	isPeriod = true;
+
+				}
+				return isPeriod;
+			}
+		}
+	}
 }

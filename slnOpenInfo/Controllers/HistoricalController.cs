@@ -36,7 +36,7 @@ namespace OpenData.Controllers
 		}
 
 
-		[Route("Home/HistoricalDownload/{sFileName?}")]
+		[Route("Historical/HistoricalDownload/{sFileName?}")]
 		[LogActionFilterAttribute(UserID = "GuestHistorical")]
 		public ActionResult HistoricalDownload(string sFileName, string sFileType)
 		{
@@ -59,7 +59,7 @@ namespace OpenData.Controllers
 
 		//最後一個sFileCode不可以含有點(.),因為點會誤判成另一個路徑,而不進入此function
 		//[Route("Home/FileDownload/{sFileCode?}")]
-		[Route("FileDownloadx/{sFileCode?}")]
+		[Route("Historical/FileDownload/{sFileCode?}")]
 		[LogActionFilterAttribute(UserID = "GuestHistorical")]
 		public ActionResult FileDownload(string sFileCode)
 		{
