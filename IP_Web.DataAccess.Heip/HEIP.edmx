@@ -5621,7 +5621,7 @@
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="AREA" Type="varchar" MaxLength="16" Nullable="false" />
+          <Property Name="AREA" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="D_3_COUNT" Type="int" />
           <Property Name="D_4_COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
@@ -5652,6 +5652,203 @@
           <Property Name="AREA" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="D_7_COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP_TEST.dbo.OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="HEIP_SYSTEM_ID" />
+            <PropertyRef Name="CITY" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="int" />
+          <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="HEIP_SYSTEM_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="HEIP_SYSTEM_NAME" Type="nvarchar" MaxLength="12" />
+          <Property Name="CITY" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="TOWN" Type="varchar" MaxLength="100" />
+          <Property Name="D_6_COUNT" Type="int" />
+          <Property Name="D_7_COUNT" Type="int" />
+          <Property Name="D_8_COUNT" Type="int" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="SORTING_CODE" Type="int" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP_TEST.dbo.OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="ISCED_NAME" />
+            <PropertyRef Name="HEIP_SYSTEM_ID" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="int" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="ISCED_ID" Type="varchar" MaxLength="12" />
+          <Property Name="ISCED_NAME" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="HEIP_SYSTEM_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="HEIP_SYSTEM_NAME" Type="nvarchar" MaxLength="12" />
+          <Property Name="D_6_COUNT" Type="int" />
+          <Property Name="D_7_COUNT" Type="int" />
+          <Property Name="D_8_COUNT" Type="int" />
+          <Property Name="D_9_COUNT" Type="int" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="SORTING_CODE" Type="int" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP_TEST.dbo.OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="ISCED_ID" />
+            <PropertyRef Name="ISCED_NAME" />
+            <PropertyRef Name="HEIP_SYSTEM_ID" />
+            <PropertyRef Name="TRAINING_CREDIT" />
+            <PropertyRef Name="AREA_ID" />
+            <PropertyRef Name="AREA" />
+            <PropertyRef Name="TRAINING_AREA" />
+            <PropertyRef Name="TRAINING_PERIOD" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="int" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="ISCED_ID" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="ISCED_NAME" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="HEIP_SYSTEM_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="HEIP_SYSTEM_NAME" Type="nvarchar" MaxLength="12" />
+          <Property Name="TRAINING_CREDIT" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="AREA_ID" Type="varchar" MaxLength="3" Nullable="false" />
+          <Property Name="AREA" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="TRAINING_AREA" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="TRAINING_PERIOD" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="D_6_COUNT" Type="int" />
+          <Property Name="D_7_COUNT" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="SORTING_CODE" Type="int" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP_TEST.dbo.OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="HEIP_SYSTEM_ID" />
+            <PropertyRef Name="TRAINING_CREDIT" />
+            <PropertyRef Name="AREA_ID" />
+            <PropertyRef Name="AREA" />
+            <PropertyRef Name="TRAINING_AREA" />
+            <PropertyRef Name="TRAINING_PERIOD" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="int" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="HEIP_SYSTEM_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="HEIP_SYSTEM_NAME" Type="nvarchar" MaxLength="12" />
+          <Property Name="TRAINING_CREDIT" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="AREA_ID" Type="varchar" MaxLength="3" Nullable="false" />
+          <Property Name="AREA" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="TRAINING_AREA" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="TRAINING_PERIOD" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="D_6_COUNT" Type="int" />
+          <Property Name="D_7_COUNT" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="SORTING_CODE" Type="int" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP_TEST.dbo.OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="SEMESTER" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="ISCED_ID" />
+            <PropertyRef Name="HEIP_SYSTEM_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="ISCED_NAME" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="int" Nullable="false" />
+          <Property Name="SEMESTER" Type="int" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="ISCED_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="HEIP_SYSTEM_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="ISCED_NAME" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="HEIP_SYSTEM_NAME" Type="nvarchar" MaxLength="12" />
+          <Property Name="COLLEGE" Type="varchar" MaxLength="1" />
+          <Property Name="D_6_COUNT" Type="int" />
+          <Property Name="D_7_COUNT" Type="int" />
+          <Property Name="D_8_COUNT" Type="int" />
+          <Property Name="D_9_COUNT" Type="varchar" MaxLength="1" />
+          <Property Name="D_10_COUNT" Type="varchar" MaxLength="1" />
+          <Property Name="D_11_COUNT" Type="varchar" MaxLength="1" />
+          <Property Name="D_12_COUNT" Type="varchar" MaxLength="1" />
+          <Property Name="D_13_COUNT" Type="varchar" MaxLength="1" />
+          <Property Name="D_14_COUNT" Type="varchar" MaxLength="1" />
+          <Property Name="D_15_COUNT" Type="varchar" MaxLength="1" />
+          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
@@ -10086,6 +10283,127 @@
     [OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW] AS [OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW" EntityType="Self.OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW].[YEAR] AS [YEAR], 
+    [OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
+    [OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
+    [OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
+    [OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
+    [OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
+    [OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW].[HEIP_SYSTEM_ID] AS [HEIP_SYSTEM_ID], 
+    [OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW].[HEIP_SYSTEM_NAME] AS [HEIP_SYSTEM_NAME], 
+    [OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW].[CITY] AS [CITY], 
+    [OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW].[TOWN] AS [TOWN], 
+    [OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
+    [OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
+    [OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW].[D_8_COUNT] AS [D_8_COUNT], 
+    [OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
+    [OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
+    [OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE]
+    FROM [dbo].[OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW] AS [OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW" EntityType="Self.OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW].[YEAR] AS [YEAR], 
+    [OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
+    [OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
+    [OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
+    [OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
+    [OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
+    [OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW].[ISCED_ID] AS [ISCED_ID], 
+    [OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW].[ISCED_NAME] AS [ISCED_NAME], 
+    [OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW].[HEIP_SYSTEM_ID] AS [HEIP_SYSTEM_ID], 
+    [OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW].[HEIP_SYSTEM_NAME] AS [HEIP_SYSTEM_NAME], 
+    [OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
+    [OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
+    [OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW].[D_8_COUNT] AS [D_8_COUNT], 
+    [OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW].[D_9_COUNT] AS [D_9_COUNT], 
+    [OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
+    [OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
+    [OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE]
+    FROM [dbo].[OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW] AS [OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW" EntityType="Self.OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[YEAR] AS [YEAR], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[ISCED_ID] AS [ISCED_ID], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[ISCED_NAME] AS [ISCED_NAME], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[HEIP_SYSTEM_ID] AS [HEIP_SYSTEM_ID], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[HEIP_SYSTEM_NAME] AS [HEIP_SYSTEM_NAME], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[TRAINING_CREDIT] AS [TRAINING_CREDIT], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[AREA_ID] AS [AREA_ID], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[AREA] AS [AREA], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[TRAINING_AREA] AS [TRAINING_AREA], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[TRAINING_PERIOD] AS [TRAINING_PERIOD], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
+    [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE]
+    FROM [dbo].[OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW] AS [OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW" EntityType="Self.OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[YEAR] AS [YEAR], 
+    [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
+    [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
+    [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
+    [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
+    [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
+    [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[HEIP_SYSTEM_ID] AS [HEIP_SYSTEM_ID], 
+    [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[HEIP_SYSTEM_NAME] AS [HEIP_SYSTEM_NAME], 
+    [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[TRAINING_CREDIT] AS [TRAINING_CREDIT], 
+    [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[AREA_ID] AS [AREA_ID], 
+    [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[AREA] AS [AREA], 
+    [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[TRAINING_AREA] AS [TRAINING_AREA], 
+    [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[TRAINING_PERIOD] AS [TRAINING_PERIOD], 
+    [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
+    [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
+    [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
+    [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
+    [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE]
+    FROM [dbo].[OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW] AS [OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" EntityType="Self.OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[YEAR] AS [YEAR], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[SEMESTER] AS [SEMESTER], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[ISCED_ID] AS [ISCED_ID], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[HEIP_SYSTEM_ID] AS [HEIP_SYSTEM_ID], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[ISCED_NAME] AS [ISCED_NAME], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[HEIP_SYSTEM_NAME] AS [HEIP_SYSTEM_NAME], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[COLLEGE] AS [COLLEGE], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[D_8_COUNT] AS [D_8_COUNT], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[D_9_COUNT] AS [D_9_COUNT], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[D_10_COUNT] AS [D_10_COUNT], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[D_11_COUNT] AS [D_11_COUNT], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[D_12_COUNT] AS [D_12_COUNT], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[D_13_COUNT] AS [D_13_COUNT], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[D_14_COUNT] AS [D_14_COUNT], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[D_15_COUNT] AS [D_15_COUNT], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE], 
+    [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
+    FROM [dbo].[OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW] AS [OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="OPENDATA_SIRD_ACCOMMODATION_STATUS_REPORT_VIEW" EntityType="Self.OPENDATA_SIRD_ACCOMMODATION_STATUS_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -18493,7 +18811,6 @@
           <EntitySet Name="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW" />
@@ -18502,8 +18819,14 @@
           <EntitySet Name="OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" />
         </EntityContainer>
         <EntityType Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT">
           <Key>
@@ -21403,32 +21726,6 @@
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="AREA" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="AREA" Type="String" Nullable="false" MaxLength="16" FixedLength="false" Unicode="false" />
-          <Property Name="D_3_COUNT" Type="Int32" />
-          <Property Name="D_4_COUNT" Type="Int32" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -21687,6 +21984,33 @@
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
+        <EntityType Name="OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="AREA" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="AREA" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="D_5_COUNT" Type="Int32" />
+          <Property Name="D_6_COUNT" Type="Int32" />
+          <Property Name="D_7_COUNT" Type="Int32" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
         <EntityType Name="OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -21717,7 +22041,194 @@
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW">
+        <EntityType Name="OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="HEIP_SYSTEM_ID" />
+            <PropertyRef Name="CITY" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="HEIP_SYSTEM_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="HEIP_SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="CITY" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="TOWN" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="D_6_COUNT" Type="Int32" />
+          <Property Name="D_7_COUNT" Type="Int32" />
+          <Property Name="D_8_COUNT" Type="Int32" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="SORTING_CODE" Type="Int32" />
+        </EntityType>
+        <EntityType Name="OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="ISCED_NAME" />
+            <PropertyRef Name="HEIP_SYSTEM_ID" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="ISCED_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="ISCED_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="HEIP_SYSTEM_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="HEIP_SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="D_6_COUNT" Type="Int32" />
+          <Property Name="D_7_COUNT" Type="Int32" />
+          <Property Name="D_8_COUNT" Type="Int32" />
+          <Property Name="D_9_COUNT" Type="Int32" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="SORTING_CODE" Type="Int32" />
+        </EntityType>
+        <EntityType Name="OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="ISCED_ID" />
+            <PropertyRef Name="ISCED_NAME" />
+            <PropertyRef Name="HEIP_SYSTEM_ID" />
+            <PropertyRef Name="TRAINING_CREDIT" />
+            <PropertyRef Name="AREA_ID" />
+            <PropertyRef Name="AREA" />
+            <PropertyRef Name="TRAINING_AREA" />
+            <PropertyRef Name="TRAINING_PERIOD" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="ISCED_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="ISCED_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="HEIP_SYSTEM_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="HEIP_SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="TRAINING_CREDIT" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="AREA_ID" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="AREA" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="TRAINING_AREA" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="TRAINING_PERIOD" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="D_6_COUNT" Type="Int32" />
+          <Property Name="D_7_COUNT" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="SORTING_CODE" Type="Int32" />
+        </EntityType>
+        <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="HEIP_SYSTEM_ID" />
+            <PropertyRef Name="TRAINING_CREDIT" />
+            <PropertyRef Name="AREA_ID" />
+            <PropertyRef Name="AREA" />
+            <PropertyRef Name="TRAINING_AREA" />
+            <PropertyRef Name="TRAINING_PERIOD" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="HEIP_SYSTEM_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="HEIP_SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="TRAINING_CREDIT" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="AREA_ID" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="AREA" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="TRAINING_AREA" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="TRAINING_PERIOD" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="D_6_COUNT" Type="Int32" />
+          <Property Name="D_7_COUNT" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="SORTING_CODE" Type="Int32" />
+        </EntityType>
+        <EntityType Name="OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="SEMESTER" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="ISCED_ID" />
+            <PropertyRef Name="HEIP_SYSTEM_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="ISCED_NAME" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="SEMESTER" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="ISCED_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="HEIP_SYSTEM_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="ISCED_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="HEIP_SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="COLLEGE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="D_6_COUNT" Type="Int32" />
+          <Property Name="D_7_COUNT" Type="Int32" />
+          <Property Name="D_8_COUNT" Type="Int32" />
+          <Property Name="D_9_COUNT" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="D_10_COUNT" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="D_11_COUNT" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="D_12_COUNT" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="D_13_COUNT" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="D_14_COUNT" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="D_15_COUNT" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="SORTING_CODE" Type="Int32" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
             <PropertyRef Name="UNIVERSITY_ID" />
@@ -21738,9 +22249,8 @@
           <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
           <Property Name="AREA" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="D_5_COUNT" Type="Int32" />
-          <Property Name="D_6_COUNT" Type="Int32" />
-          <Property Name="D_7_COUNT" Type="Int32" />
+          <Property Name="D_3_COUNT" Type="Int32" />
+          <Property Name="D_4_COUNT" Type="Int32" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
@@ -29380,24 +29890,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="D_4_COUNT" ColumnName="D_4_COUNT" />
-                <ScalarProperty Name="D_3_COUNT" ColumnName="D_3_COUNT" />
-                <ScalarProperty Name="AREA" ColumnName="AREA" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW">
@@ -29574,6 +30066,25 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
+                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
+                <ScalarProperty Name="D_5_COUNT" ColumnName="D_5_COUNT" />
+                <ScalarProperty Name="AREA" ColumnName="AREA" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
@@ -29594,14 +30105,144 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+          <EntitySetMapping Name="OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW">
+                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
                 <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="D_8_COUNT" ColumnName="D_8_COUNT" />
                 <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
                 <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
-                <ScalarProperty Name="D_5_COUNT" ColumnName="D_5_COUNT" />
+                <ScalarProperty Name="TOWN" ColumnName="TOWN" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="HEIP_SYSTEM_NAME" ColumnName="HEIP_SYSTEM_NAME" />
+                <ScalarProperty Name="HEIP_SYSTEM_ID" ColumnName="HEIP_SYSTEM_ID" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW">
+                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="D_9_COUNT" ColumnName="D_9_COUNT" />
+                <ScalarProperty Name="D_8_COUNT" ColumnName="D_8_COUNT" />
+                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
+                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
+                <ScalarProperty Name="HEIP_SYSTEM_NAME" ColumnName="HEIP_SYSTEM_NAME" />
+                <ScalarProperty Name="HEIP_SYSTEM_ID" ColumnName="HEIP_SYSTEM_ID" />
+                <ScalarProperty Name="ISCED_NAME" ColumnName="ISCED_NAME" />
+                <ScalarProperty Name="ISCED_ID" ColumnName="ISCED_ID" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW">
+                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
+                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
+                <ScalarProperty Name="TRAINING_PERIOD" ColumnName="TRAINING_PERIOD" />
+                <ScalarProperty Name="TRAINING_AREA" ColumnName="TRAINING_AREA" />
+                <ScalarProperty Name="AREA" ColumnName="AREA" />
+                <ScalarProperty Name="AREA_ID" ColumnName="AREA_ID" />
+                <ScalarProperty Name="TRAINING_CREDIT" ColumnName="TRAINING_CREDIT" />
+                <ScalarProperty Name="HEIP_SYSTEM_NAME" ColumnName="HEIP_SYSTEM_NAME" />
+                <ScalarProperty Name="HEIP_SYSTEM_ID" ColumnName="HEIP_SYSTEM_ID" />
+                <ScalarProperty Name="ISCED_NAME" ColumnName="ISCED_NAME" />
+                <ScalarProperty Name="ISCED_ID" ColumnName="ISCED_ID" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW">
+                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
+                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
+                <ScalarProperty Name="TRAINING_PERIOD" ColumnName="TRAINING_PERIOD" />
+                <ScalarProperty Name="TRAINING_AREA" ColumnName="TRAINING_AREA" />
+                <ScalarProperty Name="AREA" ColumnName="AREA" />
+                <ScalarProperty Name="AREA_ID" ColumnName="AREA_ID" />
+                <ScalarProperty Name="TRAINING_CREDIT" ColumnName="TRAINING_CREDIT" />
+                <ScalarProperty Name="HEIP_SYSTEM_NAME" ColumnName="HEIP_SYSTEM_NAME" />
+                <ScalarProperty Name="HEIP_SYSTEM_ID" ColumnName="HEIP_SYSTEM_ID" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="D_15_COUNT" ColumnName="D_15_COUNT" />
+                <ScalarProperty Name="D_14_COUNT" ColumnName="D_14_COUNT" />
+                <ScalarProperty Name="D_13_COUNT" ColumnName="D_13_COUNT" />
+                <ScalarProperty Name="D_12_COUNT" ColumnName="D_12_COUNT" />
+                <ScalarProperty Name="D_11_COUNT" ColumnName="D_11_COUNT" />
+                <ScalarProperty Name="D_10_COUNT" ColumnName="D_10_COUNT" />
+                <ScalarProperty Name="D_9_COUNT" ColumnName="D_9_COUNT" />
+                <ScalarProperty Name="D_8_COUNT" ColumnName="D_8_COUNT" />
+                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
+                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
+                <ScalarProperty Name="COLLEGE" ColumnName="COLLEGE" />
+                <ScalarProperty Name="HEIP_SYSTEM_NAME" ColumnName="HEIP_SYSTEM_NAME" />
+                <ScalarProperty Name="ISCED_NAME" ColumnName="ISCED_NAME" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="HEIP_SYSTEM_ID" ColumnName="HEIP_SYSTEM_ID" />
+                <ScalarProperty Name="ISCED_ID" ColumnName="ISCED_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="D_4_COUNT" ColumnName="D_4_COUNT" />
+                <ScalarProperty Name="D_3_COUNT" ColumnName="D_3_COUNT" />
                 <ScalarProperty Name="AREA" ColumnName="AREA" />
                 <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
                 <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />

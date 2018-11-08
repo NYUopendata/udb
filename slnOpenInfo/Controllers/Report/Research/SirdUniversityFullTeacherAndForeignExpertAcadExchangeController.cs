@@ -67,23 +67,25 @@ namespace OpenData.Controllers.Report.Research
         {
             get
             {
-                string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-						,"國家/地區別"
-						,"境外學者來訪人次","專任教師參與人次"
-					
-				};
-                return sheet_header;
+				//            string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+				//		,"國家/地區別"
+				//		,"境外學者來訪人次","專任教師參與人次"
+
+				//};
+				//            return sheet_header;
+				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
             }
         }
         public override string[] SheetColumn
         {
             get
             {
-                string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-						,"AREA"
-						,"D_3_COUNT","D_4_COUNT"						
-						};
-                return columnList;
+				//          string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
+				//,"AREA"
+				//,"D_3_COUNT","D_4_COUNT"						
+				//};
+				//          return columnList;
+				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
             }
         }
         public override IEnumerable<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel> FilterExecuting(string Parameter)
