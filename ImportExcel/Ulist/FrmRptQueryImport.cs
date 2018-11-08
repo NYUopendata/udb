@@ -498,9 +498,9 @@ namespace ImportExcel
                         AddDeppartment(crow, headerRow);
                         break;
 
-                    case "一系多所":
-                        AddDepartment_Dep(crow, headerRow);
-                        break;
+                    //case "一系多所":
+                    //    AddDepartment_Dep(crow, headerRow);
+                    //    break;
 
                     case "學制":
                         AddDeppartment_Det(crow, headerRow);
@@ -720,9 +720,7 @@ namespace ImportExcel
             }
             //CheckDetail(obj);
             if (UniversityList.Any(x => x.Key.Equals(UniversityKey)))
-            {
                 UniversityList[UniversityKey].AddDetail(obj);
-            }
         }
 
         /// <summary>
@@ -813,16 +811,12 @@ namespace ImportExcel
                 }
             }
             //CheckArea(Area);
-            try
-            {
-                if (string.IsNullOrEmpty(Area.ID))
-                    Area.ID = Guid.NewGuid().ToString();
-                if (UniversityList.ContainsKey(Area.CUSTOMIEZ_UNIVERSITY_ID))
-                {
-                    UniversityList[Area.CUSTOMIEZ_UNIVERSITY_ID].AddUnivertyArea(Area.ID, Area);
-                }
-            }
-            catch (Exception ex)
+
+            if (string.IsNullOrEmpty(Area.ID))
+                Area.ID = Guid.NewGuid().ToString();
+            if (UniversityList.Any(u => u.Value.CUSTOMIEZ_UNIVERSITY_ID.Equals("Area.CUSTOMIEZ_UNIVERSITY_ID")))
+                UniversityList[Area.CUSTOMIEZ_UNIVERSITY_ID].AddUnivertyArea(Area.ID, Area);
+            else
             {
                 Console.Write(string.Format("UNIVERSITY_ID:{0};AREA_ID:{1};AREA_NAME:{2}", Area.CUSTOMIEZ_UNIVERSITY_ID, Area.Area_id, Area.Name));
             }
@@ -851,19 +845,10 @@ namespace ImportExcel
                         objcollege.Name = datarow.GetCell(j).ToString().Trim().Replace("'", "''");
                 }
             }
-            //CheckCol(objcollege);
-            try
-            {
-                if (UniversityList.Any(x => x.Key.Equals(objcollege.CUSTOMIEZ_UNIVERSITY_ID)))
-                    UniversityList[objcollege.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Add(objcollege.CUSTOMIEZ_COLLEGE_ID, objcollege);
-                else
-                {
-                    ErrorListSql.Add(AddWrongCollege(objcollege));
-                }
-            }
-            catch (Exception ex)
-            {
-            }
+            if (UniversityList.Any(x => x.Key.Equals(objcollege.CUSTOMIEZ_UNIVERSITY_ID)))
+                UniversityList[objcollege.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Add(objcollege.CUSTOMIEZ_COLLEGE_ID, objcollege);
+            else
+                ErrorListSql.Add(AddWrongCollege(objcollege));
         }
 
         /// <summary>
@@ -997,13 +982,12 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')"
                     }
                 }
             }
-            try
+            if (UniversityList.Any(x => x.Key.Equals(objUnit.CUSTOMIEZ_UNIVERSITY_ID)))
             {
-                if (UniversityList.Any(x => x.Key.Equals(objUnit.CUSTOMIEZ_UNIVERSITY_ID)))
+                if (!UniversityList[objUnit.CUSTOMIEZ_UNIVERSITY_ID].UnitList.Any(unit => unit.Key.Equals(objUnit.CUSTOMIEZ_UNIT_ID)))
+                {
                     UniversityList[objUnit.CUSTOMIEZ_UNIVERSITY_ID].UnitList.Add(objUnit.CUSTOMIEZ_UNIT_ID, objUnit);
-            }
-            catch (Exception ex)
-            {
+                }
             }
         }
 
@@ -1061,17 +1045,11 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')"
                     }
                 }
             }
-            try
-            {
-                if (UniversityList.Any(x => x.Key.Equals(objDep.CUSTOMIEZ_UNIVERSITY_ID)))
-                    if (UniversityList[objDep.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(c => c.Key.Equals(objDep.CUSTOMIEZ_COLLEGE_ID)))
-                        UniversityList[objDep.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objDep.CUSTOMIEZ_COLLEGE_ID].DepartmentList.Add(objDep.CUSTOMIEZ_DEPARTMENT_ID, objDep);
-                    else
-                        ErrorListSql.Add(AddWrongDepartment(objDep));
-            }
-            catch (Exception ex)
-            {
-            }
+            if (UniversityList.Any(x => x.Key.Equals(objDep.CUSTOMIEZ_UNIVERSITY_ID)))
+                if (UniversityList[objDep.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(c => c.Key.Equals(objDep.CUSTOMIEZ_COLLEGE_ID)))
+                    UniversityList[objDep.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objDep.CUSTOMIEZ_COLLEGE_ID].DepartmentList.Add(objDep.CUSTOMIEZ_DEPARTMENT_ID, objDep);
+                else
+                    ErrorListSql.Add(AddWrongDepartment(objDep));
         }
 
         /// <summary>
@@ -1127,6 +1105,14 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
                         DetDepartment_Name = datarow.GetCell(j).ToString().Trim();
                 }
             }
+            //if(UniversityList.Any(u=>u.Key.Equals(School)))
+            //{
+            //    if(UniversityList.Where(u => u.Key.Equals(School)).FirstOrDefault().Value.CollegeList.Any(c=>c.Key.Equals(Collegeid)))
+            //    {
+            //        UniversityList.Where(u => u.Key.Equals(School)).FirstOrDefault().Value.CollegeList.Where(c => c.Key.Equals(Collegeid)).FirstOrDefault().Value.DepartmentList.Where(d=>d.Value.CUSTOMIEZ_DEPARTMENT_ID.Equals (Departmentid) && d.Value.Department_Name.Equals(MasterDepartment_Name)).FirstOrDefault().Value
+            //    }
+            //}
+
             if (UniversityList.ContainsKey(School)
              && UniversityList[School].CollegeList.ContainsKey(Collegeid))
             {
@@ -1216,17 +1202,15 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
                    && UniversityList[objedu.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.ContainsKey(objedu.CUSTOMIEZ_COLLEGE_ID) &&
                    UniversityList[objedu.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objedu.CUSTOMIEZ_COLLEGE_ID].DepartmentList.ContainsKey(objedu.CUSTOMIEZ_DEPARTMENT_ID))
                 {
-                    bool IsRepeat = false;
-                    foreach (Educationalsystem edu in UniversityList[objedu.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objedu.CUSTOMIEZ_COLLEGE_ID].DepartmentList[objedu.CUSTOMIEZ_DEPARTMENT_ID].SystemList)
+                    if (UniversityList[objedu.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objedu.CUSTOMIEZ_COLLEGE_ID].DepartmentList[objedu.CUSTOMIEZ_DEPARTMENT_ID]
+                        .SystemList.Any(system => system.System_id.Equals(objedu.System_id) && system.Class_Name.Equals(objedu.Class_Name)))
                     {
-                        if (edu.System_id == objedu.System_id && edu.Class_Name == objedu.Class_Name)
-                        {
-                            IsRepeat = true;
-                            AddWrongSystem(objedu, "重複資料列");
-                        }
+                        AddWrongSystem(objedu, "重複資料列");
                     }
-                    if (!IsRepeat)
+                    else
+                    {
                         UniversityList[objedu.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objedu.CUSTOMIEZ_COLLEGE_ID].DepartmentList[objedu.CUSTOMIEZ_DEPARTMENT_ID].SystemList.Add(objedu);
+                    }
                 }
                 else
                 {
@@ -1652,13 +1636,11 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
             bool Teacher_Not_Find = false;
             if (UniversityList.ContainsKey(objTeacher.CUSTOMIEZ_UNIVERSITY_ID))
             {
-                foreach (College a in UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Values)
+                if (UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Values.Any(c => c.CUSTOMIEZ_COLLEGE_ID.Equals(objTeacher.CUSTOMIEZ_COLLEGE_ID)))
                 {
-                    if (a.CUSTOMIEZ_COLLEGE_ID == objTeacher.CUSTOMIEZ_COLLEGE_ID)
-                    {
-                        a.TeacherList.Add(objTeacher);
-                        Teacher_Not_Find = true;
-                    }
+                    UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Values
+                        .Where(c => c.CUSTOMIEZ_COLLEGE_ID.Equals(objTeacher.CUSTOMIEZ_COLLEGE_ID)).FirstOrDefault().TeacherList.Add(objTeacher);
+                    Teacher_Not_Find = true;
                 }
             }
             if (!Teacher_Not_Find)
@@ -1849,14 +1831,19 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
                     objTeacher.CUSTOMIEZ_TEACHER_ID = Seq.GetsysKey("SEQ_RPT");
                 if (UniversityList.ContainsKey(objTeacher.CUSTOMIEZ_UNIVERSITY_ID))
                 {
-                    foreach (College a in UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Values)
+                    if (UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Values.Any(c => c.DepartmentList.Keys.Equals(objTeacher.CUSTOMIEZ_DEPARTMENT_ID)))
                     {
-                        if (a.DepartmentList.ContainsKey(objTeacher.CUSTOMIEZ_DEPARTMENT_ID))
-                        {
-                            a.DepartmentList[objTeacher.CUSTOMIEZ_DEPARTMENT_ID].TeacherList.Add(objTeacher);
-                            Teacher_Not_Find = true;
-                        }
+                        UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Values.Where(c => c.DepartmentList.Keys.Equals(objTeacher.CUSTOMIEZ_DEPARTMENT_ID)).FirstOrDefault().TeacherList.Add(objTeacher);
+                        Teacher_Not_Find = true;
                     }
+                    //foreach (College a in UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Values)
+                    //{
+                    //    if (a.DepartmentList.ContainsKey(objTeacher.CUSTOMIEZ_DEPARTMENT_ID))
+                    //    {
+                    //        a.DepartmentList[objTeacher.CUSTOMIEZ_DEPARTMENT_ID].TeacherList.Add(objTeacher);
+                    //        Teacher_Not_Find = true;
+                    //    }
+                    //}
                 }
                 if (!Teacher_Not_Find)
                     ErrorListSql.Add(AddWrongTeacher(objTeacher));
@@ -2362,7 +2349,7 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
                                 }
                             }
                             ///學系無任何主管
-                            if (!DepNonmanager && dep.SystemList.Where(x => x.Stop == "Y").Count() > 0)
+                            if (!DepNonmanager && dep.SystemList.Any(x => x.Stop.Equals("Y")))
                                 lstsql.Add(InsertImportError(UniKey, depkey, "SYS_B_DEPARTMENT", "D_MANAGER", "ERROR_DEP_M", "學系無任何主管"));
 
                             #endregion 學系主管及教師

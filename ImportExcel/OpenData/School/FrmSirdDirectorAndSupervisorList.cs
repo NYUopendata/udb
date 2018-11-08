@@ -206,7 +206,19 @@ namespace ImportExcel.OpenData.School
                     Console.WriteLine(string.Format("學校代碼：{0}；本屆任期起日：{1}", objRequirement.UniversityId, "空白"));
                 if (string.IsNullOrEmpty(objRequirement.EndDate))
                     Console.WriteLine(string.Format("學校代碼：{0}；本屆任期迄日：{1}", objRequirement.UniversityId, "空白"));
-                requirementList.Add(objRequirement);
+                if (requirementList.Any(x => x.UniversityId.Equals(objRequirement.UniversityId) && x.Name.Equals(objRequirement.Name)
+                && x.Status.Equals(objRequirement.Status) && x.Gender.Equals(objRequirement.Gender) && x.Period.Equals(objRequirement.Period)))
+                {
+                    string ErrorMsg = string.Format("資料行：{0}行重覆", row.RowNum + 1, objRequirement.UniversityId);
+                    Console.WriteLine(ErrorMsg);
+                    Agent_Conn.ActiveucClient.SetErrMsg(ErrorMsg);
+                    Agent_Conn.ActiveucClient.WriteLog();
+                }
+                else
+                {
+                    if (objRequirement.Status.Equals("Director") || objRequirement.Status.Equals("Controller"))
+                        requirementList.Add(objRequirement);
+                }
             }
             Execute(requirementList);
             return true;

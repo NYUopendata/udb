@@ -33,5 +33,6 @@ namespace IP_Web.DataAccess.IP
         public int TRX_USER_SERIAL_KEY { get; set; }
         public string ORGAN_ID { get; set; }
         public string ORGAN_NAME { get; set; }
+        public string PWD { get; set; }
     }
 }

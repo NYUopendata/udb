@@ -206,6 +206,12 @@ namespace IP_Web.Damain.Helper.Extension
             }
             return code;
         }
+
+        public static bool ContainNumber(this string word)
+        {
+            Regex NumandEG = new Regex("[^A-Za-z0-9]");
+            return !NumandEG.IsMatch(word);
+        }
     }
 
     internal static class CodeList

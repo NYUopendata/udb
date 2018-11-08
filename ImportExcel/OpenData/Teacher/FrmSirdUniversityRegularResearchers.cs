@@ -1,5 +1,6 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel.Teacher;
+using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
@@ -118,33 +119,36 @@ namespace ImportExcel.OpenData.Teacher
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學期"))
                         objRequirement.Semester = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學校代碼"))
+                    {
                         objRequirement.UniversityId = cellValue;
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("國家(地區)區域別"))
+                        objRequirement.UniversityKey = Public.GetUniversityKey(objRequirement.UniversityId);
+                    }
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("國別代碼"))
                         objRequirement.NationArea = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("研究員"))
                     {
                         objRequirement.RegularResearcherList.Add(new RegularResearcher
-                        { Level = "研究員", Count = int.Parse(cellValue) });
+                        { Level = "1", Count = int.Parse(cellValue) });
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("副研究員"))
                     {
                         objRequirement.RegularResearcherList.Add(new RegularResearcher
-                        { Level = "副研究員", Count = int.Parse(cellValue) });
+                        { Level = "2", Count = int.Parse(cellValue) });
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("助理研究員"))
                     {
                         objRequirement.RegularResearcherList.Add(new RegularResearcher
-                        { Level = "助理研究員", Count = int.Parse(cellValue) });
+                        { Level = "3", Count = int.Parse(cellValue) });
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("研究助理"))
                     {
                         objRequirement.RegularResearcherList.Add(new RegularResearcher
-                        { Level = "研究助理", Count = int.Parse(cellValue) });
+                        { Level = "4", Count = int.Parse(cellValue) });
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("博士後研究人員數"))
                     {
                         objRequirement.RegularResearcherList.Add(new RegularResearcher
-                        { Level = "博士後研究", Count = int.Parse(cellValue) });
+                        { Level = "5", Count = int.Parse(cellValue) });
                     }
                 }
 
@@ -158,7 +162,67 @@ namespace ImportExcel.OpenData.Teacher
 
         public void Execute(IEnumerable<SirdUniversityRegularResearchers> dataList)
         {
-            throw new NotImplementedException();
+            string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().Year, dataList.FirstOrDefault().Semester);
+            dataList.ToList().ForEach(x => x.Period = Mstkey);
+            dataList.ToList().ForEach(x => x.DataSource = DataSource);
+            int dataRowCount = dataList.FirstOrDefault().RegularResearcherList.Count();
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
+            DataTable insertDataTable = Data();
+            insertDataTable.TableName = "SIRD_REGULAR_RESEARCHERS_STATISTICS";
+            int i = 0;
+            foreach (var data in dataList)
+            {
+                foreach (var item in data.RegularResearcherList)
+                {
+                    DataRow dr = insertDataTable.NewRow();
+                    dr["REGULAR_RESEARCHERS_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
+                    dr["REGULAR_RESEARCHERS_SERIAL_KEY"] = 1;
+                    dr["DATA_SOURCE"] = data.DataSource;
+                    dr["RPT_MST_KEY"] = data.Period;
+                    dr["UNIVERSITY_KEY"] = data.UniversityKey;
+                    dr["ISCED_ID"] = "-";
+                    dr["DEPARTMENT_NAME"] = "-";
+                    dr["RESEARCH_LEVEL"] = item.Level;
+                    dr["IS_PAY"] = "-";
+                    dr["GENDER"] = "-";
+                    dr["NATION"] = data.NationArea;
+                    dr["COUNT"] = item.Count;
+                    dr["HAVE_DATA"] = Public.YN.Y.ToString();
+                    dr["ACTIVE"] = Public.YN.N.ToString();
+                    dr["TRX_DATE"] = IPEntities.GetSysDateTime();
+                    dr["TRX_USER_KEY"] = "Robot";
+                    dr["TRX_USER_SERIAL_KEY"] = 1;
+                    insertDataTable.Rows.Add(dr);
+                    i++;
+                }
+            }
+            string Error = string.Empty;
+            Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
+        }
+
+        public DataTable Data()
+        {
+            DataTable obj = new DataTable();
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            obj.Columns.Add("REGULAR_RESEARCHERS_KEY");
+            obj.Columns.Add("REGULAR_RESEARCHERS_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("DATA_SOURCE");
+            obj.Columns.Add("RPT_MST_KEY");
+            obj.Columns.Add("UNIVERSITY_KEY");
+            obj.Columns.Add("ISCED_ID");
+            obj.Columns.Add("DEPARTMENT_NAME");
+            obj.Columns.Add("RESEARCH_LEVEL");
+            obj.Columns.Add("IS_PAY");
+            obj.Columns.Add("GENDER");
+            obj.Columns.Add("NATION");
+            obj.Columns.Add("COUNT", typeof(int));
+            obj.Columns.Add("HAVE_DATA");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            return obj;
         }
     }
 }

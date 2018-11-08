@@ -16,6 +16,8 @@ using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
 using System.Threading.Tasks;
 using System.Web;
 
@@ -247,8 +249,12 @@ namespace OpenData
         public async static Task<HeipUser> FindAsync(string id, string password)
         {
             ISysUserService userService = new SysUserService();
-            string userKey = userService.GetSingle(x => x.USER_ID.Equals(id) && x.PASSWORD.Equals(password)).USER_KEY;
-            List<SysUserAuthorizedFunctionViewModel> userData = await userService.GetAuthorizedUserFunctionList(x=>x.USER_KEY.Equals(userKey));
+            string userKey = string.Empty;
+            SHA256 sha256 = new SHA256CryptoServiceProvider();
+            string resultSha1 = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(password)));
+            if (userService.GetAll().Any(x => x.USER_ID.Equals(id) && x.PWD.Equals(resultSha1)))
+                userKey = userService.GetSingle(x => x.USER_ID == id && x.PWD == resultSha1).USER_KEY;
+            List<SysUserAuthorizedFunctionViewModel> userData = await userService.GetAuthorizedUserFunctionList(x => x.USER_KEY.Equals(userKey));
             HeipUser user;
             if (userData.Count > 0)
             {
@@ -267,7 +273,6 @@ namespace OpenData
 
         public static List<MenuList> CreatMenu(List<SysUserAuthorizedFunctionViewModel> functionList)
         {
-
             List<SysUserAuthorizedFunctionViewModel> queryList = functionList;
             List<MenuList> menuList = new List<MenuList>();
             foreach (var item in functionList.Where(x => x.ROOT_TYPE.Equals("Root") && x.FATHER_FUNCTION_KEY.Equals("N")).OrderBy(x => x.SEQUENCE))

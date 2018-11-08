@@ -156,7 +156,17 @@ namespace ImportExcel.OpenData
                     //}
                     if (HeaderValue.Trim() == "姓名")
                     {
-                        objRequirement.NAME = cellValue.ToString().HtmlDecodeGenerateCorrectChineseWord().Replace("'", "''");
+                        try
+                        {
+                            if (cellValue.ToString().ContainNumber() && cellValue.ToString().IsChinese())
+                                objRequirement.NAME = cellValue.ToString().HtmlDecodeGenerateCorrectChineseWord().Replace("'", "''");
+                            else
+                                objRequirement.NAME = cellValue.ToString().Replace("'", "''");
+                        }
+                        catch (Exception ex)
+                        {
+                            objRequirement.NAME = cellValue.ToString().Replace("'", "''");
+                        }
                         continue;
                     }
 

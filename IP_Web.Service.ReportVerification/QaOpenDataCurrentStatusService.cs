@@ -42,7 +42,7 @@ namespace IP_Web.Service.ReportVerification
                                  //where opendataStudent.ACTIVE.Equals("Y")
                              select new QaOpenDataCurrentStatusViewModel()
                              {
-                                 YEAR = opendataStudent.YEAR,
+                                 YEAR = opendataStudent.YEAR.Value,
                                  UNIVERSITY_ID = opendataStudent.STAT_UNIVERSITY_ID,
                                  UNIVERSITY_NAME = opendataStudent.UNIVERSITY_CHT_NAME,
                                  FINISH_COUNT = opendataStudent.FINISH_COUNT.Value,

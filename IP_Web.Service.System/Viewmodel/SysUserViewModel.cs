@@ -34,7 +34,6 @@ namespace IP_Web.Service.System.ViewModel
         [Display(Name = "使用者名稱")]
         [RegularExpression(@"(\S)+", ErrorMessage = "不可空白")]
         [MaxLength(80, ErrorMessage = "使用者名稱不可超過80個字元")]
-
         public string USER_NAME { get; set; }
 
         [Required]
@@ -60,6 +59,28 @@ namespace IP_Web.Service.System.ViewModel
         [MaxLength(40, ErrorMessage = "密碼不可超過40個字元")]
         [DataType(DataType.Text)]
         public string PASSWORD { get; set; }
+
+        [Display(Name = "新密碼")]
+        [RegularExpression("^\\+?[1-9][0-9]*$", ErrorMessage = "只能輸入非0的正整數 ")]
+        [MinLength(8, ErrorMessage = "密碼不可少於8個字元")]
+        [MaxLength(40, ErrorMessage = "密碼不可超過40個字元")]
+        [DataType(DataType.Text)]
+        public string NewPassWord { get; set; }
+
+        [Display(Name = "確認新密碼")]
+        [RegularExpression("^\\+?[1-9][0-9]*$", ErrorMessage = "只能輸入非0的正整數 ")]
+        [MinLength(8, ErrorMessage = "密碼不可少於8個字元")]
+        [MaxLength(40, ErrorMessage = "密碼不可超過40個字元")]
+        [DataType(DataType.Text)]
+        public string ConfirmPassWord { get; set; }
+
+        [Required]
+        [Display(Name = "密碼")]
+        [RegularExpression("^\\+?[1-9][0-9]*$", ErrorMessage = "只能輸入非0的正整數 ")]
+        [MinLength(8, ErrorMessage = "密碼不可少於8個字元")]
+        [MaxLength(40, ErrorMessage = "密碼不可超過40個字元")]
+        [DataType(DataType.Text)]
+        public string PWD { get; set; }
 
         [Display(Name = "電子郵件")]
         [MaxLength(100, ErrorMessage = "電子郵件不可超過100個字元")]

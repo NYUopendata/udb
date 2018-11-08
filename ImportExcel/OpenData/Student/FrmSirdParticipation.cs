@@ -123,13 +123,18 @@ namespace ImportExcel.OpenData.Student
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學校類別"))
                         objRequirement.UniversityType = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學校代碼"))
+                    {
                         objRequirement.UniversityId = cellValue;
+                        objRequirement.UniversityKey = Public.GetUniversityKey(objRequirement.UniversityId);
+                    }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學系代碼"))
                         objRequirement.IscedId = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("系所名稱"))
                         objRequirement.DepartmentName = cellValue;
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學制班別"))
-                        objRequirement.SchoolSystem = cellValue;
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學制代碼"))
+                        objRequirement.SchoolSystem = Public.GetSchoolSystembyID(cellValue); ;
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學制名稱"))
+                        objRequirement.SchoolSystem = Public.GetSchoolSystembyName(cellValue);
                     objRequirement.InSchool = "INSTUDY";
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("參與競獲獎人次"))
                     {
@@ -163,7 +168,7 @@ namespace ImportExcel.OpenData.Student
 
         public void Execute(IEnumerable<SirdParticipationStatisticscs> dataList)
         {
-            string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().Year, "0");
+            string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().Year, "2");
             dataList.ToList().ForEach(x => x.Period = Mstkey);
             dataList.ToList().ForEach(x => x.DataSource = DataSource);
             int dataRowCount = dataList.FirstOrDefault().ParticipationList.Count();
@@ -181,8 +186,8 @@ namespace ImportExcel.OpenData.Student
                     dr["RPT_MST_KEY"] = data.Period;
                     dr["DATA_SOURCE"] = data.DataSource;
                     dr["UNIVERSITY_KEY"] = data.UniversityKey;
-                    dr["ISCED_ID"] = data.SchoolSystem;
-                    dr["DEPARTMENT_NAME"] = data.SchoolSystem;
+                    dr["ISCED_ID"] = data.IscedId;
+                    dr["DEPARTMENT_NAME"] = data.DepartmentName;
                     dr["SYSTEM_ID"] = data.SchoolSystem;
                     dr["IN_SCHOOL"] = data.InSchool;
                     dr["ITEM"] = item.Item;

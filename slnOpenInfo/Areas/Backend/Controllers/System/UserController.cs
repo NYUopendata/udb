@@ -14,6 +14,8 @@ using OpenData.Controllers.ReportBase;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.ReportBase;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
@@ -23,12 +25,11 @@ namespace OpenData.Areas.Backend.Controllers.System
         public UserController()
             : this(new SysUserService())
         {
-
         }
+
         public UserController(SysUserService service)
             : base(service)
         {
-
         }
 
         public override string AddNewForm
@@ -65,7 +66,7 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public override string RptType => throw new NotImplementedException();
 
-        public override Result AfterConfirm( SysUserViewModel obj, FormMode mode)
+        public override Result AfterConfirm(SysUserViewModel obj, FormMode mode)
         {
             Result AfterConfirmResult = new Result();
             ///Check
@@ -75,7 +76,10 @@ namespace OpenData.Areas.Backend.Controllers.System
                     RandomPassword password = new RandomPassword();
                     obj.PASSWORD = password.GetRandomPassword(8);
                     break;
+
                 case FormMode.Modify:
+                    SHA256 sha256 = new SHA256CryptoServiceProvider();
+                    obj.PWD = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(obj.PWD)));
                     break;
             }
 

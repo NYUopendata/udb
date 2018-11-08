@@ -2115,6 +2115,7 @@
     <Content Include="Areas\Backend\Views\Verification\QcPublishedError\_Edit.cshtml" />
     <Content Include="Areas\Backend\Views\Verification\QcPublishedError\_Index.cshtml" />
     <Content Include="Areas\Backend\Views\Verification\QcPublishedError\_List.cshtml" />
+    <Content Include="Areas\Backend\Views\Account\_ChangePassWord.cshtml" />
     <None Include="Scripts\jquery-3.3.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.3.1.js" />
     <Content Include="Scripts\jquery-3.3.1.min.js" />

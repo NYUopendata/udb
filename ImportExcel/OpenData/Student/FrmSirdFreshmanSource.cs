@@ -124,10 +124,18 @@ namespace ImportExcel.OpenData.Student
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學校類別"))
                         objRequirement.UniversityType = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學校代碼"))
+                    {
                         objRequirement.UniversityId = cellValue;
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學制班別(日間)"))
-                        objRequirement.SchoolSystem = cellValue;
+                        objRequirement.UniversityKey = Public.GetUniversityKey(objRequirement.UniversityId);
+                    }
+
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學制代碼"))
+                        objRequirement.SchoolSystem = Public.GetSchoolSystembyID(cellValue); ;
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學制名稱"))
+                        objRequirement.SchoolSystem = Public.GetSchoolSystembyName(cellValue);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("縣市別"))
+                        objRequirement.County = Public.GetCountID(cellValue.Trim());
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("縣市別代碼"))
                         objRequirement.County = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("區/鄉/鎮/市"))
                         objRequirement.AdministrativeDistrict = cellValue;
@@ -153,7 +161,7 @@ namespace ImportExcel.OpenData.Student
 
         public void Execute(IEnumerable<SirdFreshmanSourceStatistics> dataList)
         {
-            string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().Year, "0");
+            string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().Year, "1");
             dataList.ToList().ForEach(x => x.Period = Mstkey);
             dataList.ToList().ForEach(x => x.DataSource = DataSource);
             int dataRowCount = dataList.FirstOrDefault().FreshmanList.Count();
@@ -166,9 +174,9 @@ namespace ImportExcel.OpenData.Student
                 foreach (var item in data.FreshmanList)
                 {
                     DataRow dr = insertDataTable.NewRow();
-                    dr["DELAY_GRADUATION_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
-                    dr["DELAY_GRADUATION_SERIAL_KEY"] = 1;
-                    dr["RPT_MST_KEY"] = data.Period;
+                    dr["FRESHMAN_SOURCE_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
+                    dr["FRESHMAN_SOURCE_SERIAL_KEY"] = 1;
+                    dr["RPT_MST_KEY"] = data.Year;
                     dr["DATA_SOURCE"] = data.DataSource;
                     dr["UNIVERSITY_KEY"] = data.UniversityKey;
                     dr["SYSTEM_ID"] = data.SchoolSystem;

@@ -15,8 +15,8 @@ namespace IP_Web.DataAccess.IP
     public partial class QA_OPENDATA_STAT_FORM_CURRENT_STATUS
     {
         public int ID { get; set; }
-        public int YEAR { get; set; }
-        public int SEMESTER { get; set; }
+        public Nullable<int> YEAR { get; set; }
+        public Nullable<int> SEMESTER { get; set; }
         public string STAT_UNIVERSITY_ID { get; set; }
         public string UNIVERSITY_CHT_NAME { get; set; }
         public Nullable<int> FINISH_COUNT { get; set; }

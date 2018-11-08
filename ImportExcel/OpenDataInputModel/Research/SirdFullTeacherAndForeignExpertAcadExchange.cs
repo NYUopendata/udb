@@ -8,6 +8,11 @@ namespace ImportExcel.OpenDataInputModel.Research
 {
     public class SirdFullTeacherAndForeignExpertAcadExchange
     {
+        public SirdFullTeacherAndForeignExpertAcadExchange()
+        {
+            ActivitiesList = new List<Activities>();
+        }
+
         public string Period { get; set; }
 
         public string DataSource { get; set; }
@@ -20,10 +25,19 @@ namespace ImportExcel.OpenDataInputModel.Research
 
         public string UniversityKey { get; set; }
 
+        public string IscedId { get; set; }
+
+        public string DepartmentName { get; set; }
+
         public string NationArea { get; set; }
 
-        public int ForeignVisit { get; set; }
+        public List<Activities> ActivitiesList { get; set; }
+    }
 
-        public int TeacherParticipate { get; set; }
+    public class Activities
+    {
+        public string Object { get; set; }
+        public string ItemName { get; set; }
+        public int Count { get; set; }
     }
 }

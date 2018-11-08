@@ -38,7 +38,7 @@
     <BootstrapperEnabled>true</BootstrapperEnabled>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
-    <PlatformTarget>x86</PlatformTarget>
+    <PlatformTarget>AnyCPU</PlatformTarget>
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
@@ -67,6 +67,7 @@
     <ErrorReport>prompt</ErrorReport>
     <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
     <Prefer32Bit>false</Prefer32Bit>
+    <Optimize>true</Optimize>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
     <OutputPath>bin\x64\Release\</OutputPath>
@@ -259,6 +260,7 @@
     <Compile Include="OpenDataInputModel\School\SIRD_COMPULSORY_COURSE_CREDITS.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdFreshmanSourceStatistics.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdParticipationStatisticscs.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudentOutSideSchoolTraining.cs" />
     <Compile Include="OpenDataInputModel\Student\SIRD_DELAY_GRADUATION_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\School\SIRD_GRADUATE_CREDIT_STRUCTURE.cs" />
     <Compile Include="OpenDataInputModel\Research\SIRD_INTELLECTUAL_PROPERTY_STATISTICS.cs" />
@@ -488,6 +490,12 @@
     </Compile>
     <Compile Include="OpenData\Student\FrmSirdParticipation.Designer.cs">
       <DependentUpon>FrmSirdParticipation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmSirdStudentOutSideSchoolTraining.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmSirdStudentOutSideSchoolTraining.Designer.cs">
+      <DependentUpon>FrmSirdStudentOutSideSchoolTraining.cs</DependentUpon>
     </Compile>
     <Compile Include="OpenData\Teacher\FrmSirdEmployMentCounselor.cs">
       <SubType>Form</SubType>

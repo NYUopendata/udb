@@ -1,5 +1,6 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel.Research;
+using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
@@ -113,19 +114,22 @@ namespace ImportExcel.OpenData.Research
                         break;
                     string cellValue = dataFormatter.FormatCellValue(cell).Trim();
 
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學年度"))
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("年度"))
                         objRequirement.Year = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學校代碼"))
+                    {
                         objRequirement.UniversityId = cellValue;
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("系所代碼"))
+                        objRequirement.UniversityKey = Public.GetUniversityKey(objRequirement.UniversityId);
+                    }
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("單位代碼"))
                         objRequirement.IscedId = cellValue;
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("系所名稱"))
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("單位名稱"))
                         objRequirement.DepartmentName = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("展演活動名稱"))
                         objRequirement.DisplayName = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("展演主辦單位"))
                         objRequirement.DisplayUnit = cellValue;
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("國家(地區)區域別"))
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("國別代碼"))
                         objRequirement.NationArea = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("開始日期"))
                         objRequirement.BeginDate = cellValue;
@@ -143,7 +147,63 @@ namespace ImportExcel.OpenData.Research
 
         public void Execute(IEnumerable<SirdRegularTeacherActivities> dataList)
         {
-            throw new NotImplementedException();
+            dataList.ToList().ForEach(x => x.DataSource = DataSource);
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count());
+            DataTable insertDataTable = Data();
+            insertDataTable.TableName = "SIRD_REGULAR_TEACHER_ACTIVITIES_STAISTICS";
+            int i = 0;
+            foreach (var data in dataList)
+            {
+                DataRow dr = insertDataTable.NewRow();
+                dr["ACTIVITIES_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
+                dr["ACTIVITIES_SERIAL_KEY"] = 1;
+                dr["DATA_SOURCE"] = data.DataSource;
+                dr["YEAR"] = data.Year;
+                dr["UNIVERSITY_KEY"] = data.UniversityKey;
+                dr["ISCED_ID"] = data.IscedId;
+                dr["DEPARTMENT_NAME"] = data.DepartmentName;
+                dr["TEACHER_NAME"] = "-";
+                dr["DISPLAY_NAME"] = data.DisplayName;
+                dr["DISPLAY_UNIT"] = data.DisplayUnit;
+                dr["DISPLAY_NATION"] = data.NationArea;
+                dr["BEGIN_DATE"] = data.BeginDate;
+                dr["END_DATE"] = data.EndDate;
+                dr["HAVE_DATA"] = Public.YN.Y.ToString();
+                dr["ACTIVE"] = Public.YN.N.ToString();
+                dr["TRX_DATE"] = IPEntities.GetSysDateTime();
+                dr["TRX_USER_KEY"] = "Robot";
+                dr["TRX_USER_SERIAL_KEY"] = 1;
+                insertDataTable.Rows.Add(dr);
+                i++;
+            }
+            string Error = string.Empty;
+            Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
+        }
+
+        public DataTable Data()
+        {
+            DataTable obj = new DataTable();
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            obj.Columns.Add("ACTIVITIES_KEY");
+            obj.Columns.Add("ACTIVITIES_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("DATA_SOURCE");
+            obj.Columns.Add("YEAR");
+            obj.Columns.Add("UNIVERSITY_KEY");
+            obj.Columns.Add("ISCED_ID");
+            obj.Columns.Add("DEPARTMENT_NAME");
+            obj.Columns.Add("TEACHER_NAME");
+            obj.Columns.Add("DISPLAY_NAME");
+            obj.Columns.Add("DISPLAY_UNIT");
+            obj.Columns.Add("DISPLAY_NATION");
+            obj.Columns.Add("BEGIN_DATE");
+            obj.Columns.Add("END_DATE");
+            obj.Columns.Add("HAVE_DATA");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            return obj;
         }
     }
 }

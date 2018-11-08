@@ -100,6 +100,11 @@ namespace ImportExcel
                     /// 在學學生參與競賽、論文出版等成效
                     /// </summary>
                     public const string SirdParticipationStatisticscs = "SirdParticipationStatisticscs";
+
+                    /// <summary>
+                    /// 高教日間學士班以下學生校外實習情形
+                    /// </summary>
+                    public const string SirdStudentOutSideSchoolTraining = "SirdStudentOutSideSchoolTraining";
                 }
             }
 

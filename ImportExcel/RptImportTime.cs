@@ -365,6 +365,11 @@ namespace ImportExcel
                     SirdInternationalUniversityCollaboration.ProcessSummary();
                     break;
 
+                case "SirdStudentOutSideSchoolTraining":
+                    FrmSirdStudentOutSideSchoolTraining SirdStudentOutSideSchoolTraining = new FrmSirdStudentOutSideSchoolTraining();
+                    SirdStudentOutSideSchoolTraining.ProcessSummary();
+                    break;
+
                 case "STAT_STUDENT_STATISTICS":
                     FrmStatStudentStatistics STAT_STUDENT_STATISTICS = new FrmStatStudentStatistics
                     {

@@ -28,6 +28,13 @@
         </div>
     </div>
     <div class="form-group">
+        @Html.LabelFor(model => model.Entity.PWD, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.PasswordFor(model => model.Entity.PWD, new { @class = "form-control" , @autocomplete = "off" })
+            @Html.ValidationMessageFor(model => model.Entity.PWD, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group">
         @Html.LabelFor(model => model.Entity.ORGAN_ID, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">
             @Html.EditorFor(model => model.Entity.ORGAN_ID, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
