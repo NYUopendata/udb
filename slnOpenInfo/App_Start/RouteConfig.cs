@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Routing;
@@ -176,40 +177,63 @@ namespace OpenData
                 }
                 , namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
 
-            ///歷史資訊
-            routes.MapRoute(
-            name: "DataDownload"
-                , url: "{action}/{Year}"
-                , defaults: new { controller = "Historical", action = "DataDownload", id = UrlParameter.Optional }
-                , constraints: new
-                {
-                    Year = new PeriodConstraint()
-                }
-                , namespaces: new[] { "OpenData.Controllers" });
+			///歷史資訊
+			routes.MapRoute(
+			name: "DataDownload"
+				, url: "{action}/{Year}"
+				, defaults: new { controller = "Historical", action = "DataDownload", id = UrlParameter.Optional }
+				, constraints: new
+				{
+					Year = new PeriodConstraint()
+				}
+				, namespaces: new[] { "OpenData.Controllers" });
 
-            //routes.MapRoute(
-            //   name: "HistoricalDataDownload",
-            //   url: "{action}/{year}",
-            //   defaults: new { controller = "Historical", action = "DataDownload", id = UrlParameter.Optional }, constraints: new
-            //   {
-            //	   action = "DataDownload"
-            //   }, namespaces: new[] { "OpenData.Controllers.Historical" }
-            //   );
+			routes.MapRoute(
+			name: "FileDownloadx"
+				, url: "{action}/{sFileCode}"
+				, defaults: new { controller = "Historical", action = "FileDownload", id = UrlParameter.Optional }
+				, constraints: new
+				{
+					sFileCode = ""
+				}
+				, namespaces: new[] { "OpenData.Controllers" });
 
-            ///
-            //       routes.MapRoute(
-            //name: "CardExport",
-            //url: "{controller}/Export",
-            //defaults: new { action = "Export", id = UrlParameter.Optional }, constraints: new
-            //{
-            //    FileType = "(xlsx|ods|csv)"
-            //    ,
-            //    action = "(Export)"
-            //}
-            //, namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
+			//2017/03/30 資料下載
+			//public ActionResult FileDownload(string sDir_1, string sDir_2, string sFileName)
+			//注意副檔名,也會影響Route
+			routes.MapRoute(
+				name: "FileDownload",
+				url: "Home/FileDownload/{sFileCode}",
+				defaults: new
+				{
+					controller = "Home",
+					action = "FileDownload",
+					sFileCode = ""
+				});
 
-            ///Card下載
-            routes.MapRoute(
+			//routes.MapRoute(
+			//   name: "HistoricalDataDownload",
+			//   url: "{action}/{year}",
+			//   defaults: new { controller = "Historical", action = "DataDownload", id = UrlParameter.Optional }, constraints: new
+			//   {
+			//	   action = "DataDownload"
+			//   }, namespaces: new[] { "OpenData.Controllers.Historical" }
+			//   );
+
+			///
+			//       routes.MapRoute(
+			//name: "CardExport",
+			//url: "{controller}/Export",
+			//defaults: new { action = "Export", id = UrlParameter.Optional }, constraints: new
+			//{
+			//    FileType = "(xlsx|ods|csv)"
+			//    ,
+			//    action = "(Export)"
+			//}
+			//, namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
+
+			///Card下載
+			routes.MapRoute(
                 name: "CardExport",
                 url: "DetailReport/{controller}/{action}/{FileType}/Parameter",
                 defaults: new { action = "Export", id = UrlParameter.Optional }, constraints: new
@@ -304,29 +328,18 @@ namespace OpenData
             routes.MapRoute(
               name: "Default",
               url: "{controller}/{action}/{id}",
-              defaults: new { controller = "OpenData", action = "Index", id = UrlParameter.Optional }
-          );
+              defaults: new { controller = "OpenData", action = "Index", id = UrlParameter.Optional });
 
-            //  routes.MapRoute(
-            //      name: "Query",
-            //      url: "{controller}/{action}/{id}",
-            //      defaults: new { controller = "Query", action = "Index", id = UrlParameter.Optional }
-            //  );
 
-            //2017/03/30 資料下載
-            //public ActionResult FileDownload(string sDir_1, string sDir_2, string sFileName)
-            //注意副檔名,也會影響Route
-            routes.MapRoute(
-                name: "FileDownload",
-                url: "Home/FileDownload/{sFileCode}",
-                defaults: new
-                {
-                    controller = "Home",
-                    action = "FileDownload",
-                    sFileCode = ""
-                }
-            );
-            routes.MapRoute("Catch All", "{*path}", new { controller = "Error", action = "Index" });
+			//  routes.MapRoute(
+			//      name: "Query",
+			//      url: "{controller}/{action}/{id}",
+			//      defaults: new { controller = "Query", action = "Index", id = UrlParameter.Optional }
+			//  );
+
+
+
+			routes.MapRoute("Catch All", "{*path}", new { controller = "Error", action = "Index" });
         }
 
         public class ISCEDConstraint : IRouteConstraint
@@ -357,6 +370,10 @@ namespace OpenData
         {
             public bool Match(HttpContextBase httpContext, Route route, string parameterName, RouteValueDictionary values, RouteDirection routeDirection)
             {
+				//string pattern = @"^\s*[";
+				//Regex regex = new Regex(pattern, RegexOptions.IgnoreCase);
+				
+
                 bool isPeriod = false;
                 if (values.ContainsKey(parameterName))
                 {
@@ -364,7 +381,12 @@ namespace OpenData
                     int number;
                     if (int.TryParse(condition, out number))
                         isPeriod = true;
-                }
+
+					//isPeriod = false;
+					//if (regex.IsMatch(condition))
+					//	isPeriod = true;
+
+				}
                 return isPeriod;
             }
         }

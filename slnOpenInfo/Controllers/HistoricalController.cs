@@ -58,7 +58,8 @@ namespace OpenData.Controllers
 		}
 
 		//最後一個sFileCode不可以含有點(.),因為點會誤判成另一個路徑,而不進入此function
-		[Route("Home/FileDownload/{sFileCode?}")]
+		//[Route("Home/FileDownload/{sFileCode?}")]
+		[Route("FileDownloadx/{sFileCode?}")]
 		[LogActionFilterAttribute(UserID = "GuestHistorical")]
 		public ActionResult FileDownload(string sFileCode)
 		{
