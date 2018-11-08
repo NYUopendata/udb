@@ -24,7 +24,7 @@ namespace IP_Web.DataAccess.Heip
         public string AREA { get; set; }
         public Nullable<int> D_5_COUNT { get; set; }
         public Nullable<int> D_6_COUNT { get; set; }
-        public Nullable<decimal> D_7_COUNT { get; set; }
+        public Nullable<int> D_7_COUNT { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }
