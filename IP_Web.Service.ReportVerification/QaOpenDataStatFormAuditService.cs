@@ -203,65 +203,45 @@ namespace IP_Web.Service.ReportVerification
                              join tblUser in db.SYS_B_USER on tblUserGroupMatch.USER_KEY equals tblUser.USER_KEY
                              join tblUniversityMtl in db.SBRD_UNIVERSITY_MTL on tblUser.ORGAN_ID equals tblUniversityMtl.STAT_UNIVERSITY_ID
                              where QaForm.ACTIVE.Equals("Y") && tblReportOperator.OPERATOR_STATUS.Equals("DataIdentifier") && tblUniversityMtl.UNIVERSITY_STATE.Equals("Current")
-                             select new
-                             {
-                                 QaForm.RPT_SEQ,
-                                 QaForm.QA_OPENDATA_STAT_KEY,
-                                 QaForm.QA_OPENDATA_STAT_SERIAL_KEY,
-                                 QaForm.PERIOD_KEY,
-                                 tblPeriod.YEAR,
-                                 tblPeriod.SEMESTER,
-                                 QaForm.SECTION,
-                                 tblUniversityMtl.UNIVERSITY_TYPE,
-                                 tblUniversityMtl.UNIVERSITY_KEY,
-                                 tblUniversityMtl.STAT_UNIVERSITY_ID,
-                                 tblUniversityMtl.UNIVERSITY_CHT_NAME,
-                                 tblReportDisplay.REPORT_DISPLAY_KEY,
-                                 tblReportDisplay.REPORT_ID,
-                                 tblReportDisplay.REPORT_SEQ,
-                                 tblReportGroup.GROUP_SEQ,
-                                 tblReportDisplay.REPORT_NAME,
-                                 QaForm.ACTIVE,
-                             } into viewColumns
-                             group viewColumns by new
-                             {
-                                 viewColumns.RPT_SEQ,
-                                 viewColumns.QA_OPENDATA_STAT_KEY,
-                                 viewColumns.QA_OPENDATA_STAT_SERIAL_KEY,
-                                 viewColumns.PERIOD_KEY,
-                                 viewColumns.YEAR,
-                                 viewColumns.SEMESTER,
-                                 viewColumns.SECTION,
-                                 viewColumns.UNIVERSITY_TYPE,
-                                 viewColumns.UNIVERSITY_KEY,
-                                 viewColumns.STAT_UNIVERSITY_ID,
-                                 viewColumns.UNIVERSITY_CHT_NAME,
-                                 viewColumns.REPORT_DISPLAY_KEY,
-                                 viewColumns.REPORT_ID,
-                                 viewColumns.REPORT_SEQ,
-                                 viewColumns.GROUP_SEQ,
-                                 viewColumns.REPORT_NAME,
-                                 viewColumns.ACTIVE,
-                             } into final
+                             //select new
+                             //{
+                             //    QaForm.RPT_SEQ,
+                             //    QaForm.QA_OPENDATA_STAT_KEY,
+                             //    QaForm.QA_OPENDATA_STAT_SERIAL_KEY,
+                             //    QaForm.PERIOD_KEY,
+                             //    tblPeriod.YEAR,
+                             //    tblPeriod.SEMESTER,
+                             //    QaForm.SECTION,
+                             //    tblUniversityMtl.UNIVERSITY_TYPE,
+                             //    tblUniversityMtl.UNIVERSITY_KEY,
+                             //    tblUniversityMtl.STAT_UNIVERSITY_ID,
+                             //    tblUniversityMtl.UNIVERSITY_CHT_NAME,
+                             //    tblReportDisplay.REPORT_DISPLAY_KEY,
+                             //    tblReportDisplay.REPORT_ID,
+                             //    tblReportDisplay.REPORT_SEQ,
+                             //    tblReportGroup.GROUP_SEQ,
+                             //    tblReportDisplay.REPORT_NAME,
+                             //    QaForm.ACTIVE,
+                             //} into viewColumns
                              select new QaOpenDataStatFormAuditViewModel()
                              {
-                                 RPT_SEQ = final.Key.RPT_SEQ,
-                                 QA_OPENDATA_STAT_KEY = final.Key.QA_OPENDATA_STAT_KEY,
-                                 QA_OPENDATA_STAT_SERIAL_KEY = final.Key.QA_OPENDATA_STAT_SERIAL_KEY,
-                                 PERIOD_KEY = final.Key.PERIOD_KEY,
-                                 YEAR = final.Key.YEAR,
-                                 SEMESTER = final.Key.SEMESTER,
-                                 SECTION = final.Key.SECTION,
-                                 OPENDATA_UNIVERSITY_KEY = final.Key.UNIVERSITY_KEY,
-                                 UNIVERSITY_TYPE = final.Key.UNIVERSITY_TYPE,
-                                 UNIVERSITY_ID = final.Key.STAT_UNIVERSITY_ID,
-                                 UNIVERSITY_NAME = final.Key.UNIVERSITY_CHT_NAME,
-                                 FORM_KEY = final.Key.REPORT_DISPLAY_KEY,
-                                 REPORT_ID = final.Key.REPORT_ID,
-                                 REPORT_SEQ = final.Key.REPORT_SEQ,
-                                 GROUP_SEQ = final.Key.GROUP_SEQ,
-                                 REPORT_NAME = final.Key.REPORT_NAME,
-                                 ReportContact = db.SBR_REPORT_DISPLAY_CONTACT.Where(x => x.REPORT_DISPLAY_KEY.Equals(final.Key.REPORT_DISPLAY_KEY)).ToList(),
+                                 RPT_SEQ = QaForm.RPT_SEQ,
+                                 QA_OPENDATA_STAT_KEY = QaForm.QA_OPENDATA_STAT_KEY,
+                                 QA_OPENDATA_STAT_SERIAL_KEY = QaForm.QA_OPENDATA_STAT_SERIAL_KEY,
+                                 PERIOD_KEY = QaForm.PERIOD_KEY,
+                                 YEAR = tblPeriod.YEAR,
+                                 SEMESTER = tblPeriod.SEMESTER,
+                                 SECTION = QaForm.SECTION,
+                                 OPENDATA_UNIVERSITY_KEY = tblUniversityMtl.UNIVERSITY_KEY,
+                                 UNIVERSITY_TYPE = tblUniversityMtl.UNIVERSITY_TYPE,
+                                 UNIVERSITY_ID = tblUniversityMtl.STAT_UNIVERSITY_ID,
+                                 UNIVERSITY_NAME = tblUniversityMtl.UNIVERSITY_CHT_NAME,
+                                 FORM_KEY = tblReportDisplay.REPORT_DISPLAY_KEY,
+                                 REPORT_ID = tblReportDisplay.REPORT_ID,
+                                 REPORT_SEQ = tblReportDisplay.REPORT_SEQ,
+                                 GROUP_SEQ = tblReportGroup.GROUP_SEQ,
+                                 REPORT_NAME = tblReportDisplay.REPORT_NAME,
+                                 ReportContact = db.SBR_REPORT_DISPLAY_CONTACT.Where(x => x.REPORT_DISPLAY_KEY.Equals(tblReportDisplay.REPORT_DISPLAY_KEY)).ToList(),
                                  AuditResult = db.QA_OPENDATA_STAT_AUDIT_RESULT.Join(db.SYS_B_USER,
     c => c.TRX_USER_KEY,//主表要join的值
     s => s.USER_KEY,//次表要join的值
@@ -273,8 +253,8 @@ namespace IP_Web.Service.ReportVerification
         UniversityName = s.ORGAN_NAME,
         ErrorId = c.ERROR_ID,
         Comment = c.COMMENT
-    }).Where(x => x.QaOpenDataStatReportKey.Equals(final.Key.QA_OPENDATA_STAT_KEY) && x.UniversityId.Equals(final.Key.STAT_UNIVERSITY_ID)).ToList(),
-                                 ACTIVE = final.Key.ACTIVE,
+    }).Where(x => x.QaOpenDataStatReportKey.Equals(QaForm.QA_OPENDATA_STAT_KEY) && x.UniversityId.Equals(tblUniversityMtl.STAT_UNIVERSITY_ID)).ToList(),
+                                 ACTIVE = QaForm.ACTIVE,
                              }).AsNoTracking();
                 resultTable = query.ToList();
                 //resultTable = query.Where(x => x.UNIVERSITY_ID.Equals("0047")).ToList();
