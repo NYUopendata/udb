@@ -4,6 +4,7 @@
 }
 @using IP_Web.ReportBase.FormModel
 @using IP_Web.Service.Student.OpenData.ViewModel
+@using IP_Web.Service.Student.OpenData.SelectModel
 @model FormModel<SirdFreshmanSourceViewModel>
 
 @section FormheadingContent
@@ -54,7 +55,7 @@
                 })
             </div>
         </div>
-        <hr />        
+        <hr />
         <div class="form-group">
             <label class="control-label col-sm-2" for="ddlEduSystem">學制班別：</label>
             <div class="col-sm-10">
@@ -66,7 +67,7 @@
             <div class="col-sm-10 pull-right">
                 <div class="submit">
                     @*<button type="button" class="btn btn-primary" id="QueryData" onclick="QueryData()" title="查詢" value="查詢" />*@
-                    <a href="#"  class="btn btn-primary" id="QueryData"  title="查詢"  onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </a>
+                    <a href="#" class="btn btn-primary" id="QueryData" title="查詢" onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </a>
                 </div>
             </div>
         </div>
@@ -182,6 +183,6 @@
             , PageNumber: pagenumber
         });
         return parameters;
-    }    
+    }
     </script>
 }

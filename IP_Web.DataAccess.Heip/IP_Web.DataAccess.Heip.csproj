@@ -336,9 +336,6 @@
     <Compile Include="OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
-    <Compile Include="OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW1.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
     <Compile Include="OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
