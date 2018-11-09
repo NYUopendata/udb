@@ -212,6 +212,11 @@ namespace IP_Web.Damain.Helper.Extension
             Regex NumandEG = new Regex("[^A-Za-z0-9]");
             return !NumandEG.IsMatch(word);
         }
+
+        public static string GetNumber(this string word)
+        {
+            return Regex.Replace(word, "[^0-9]", "");
+        }
     }
 
     internal static class CodeList

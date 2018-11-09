@@ -62,6 +62,17 @@ WHERE  SD.SCHOOL_SYSTEM='{0}'", Detid);
             return key;
         }
 
+        public static string GetSchoolSystembyDataBaseCode(string DataBaseCode)
+        {
+            string key = string.Empty;
+            string SQL = string.Format(@"SELECT * FROM SYS_SYSTEM_DET SD
+WHERE  SD.DATABASE_DATA_CODE='{0}'", DataBaseCode);
+            DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
+            if (dt.Rows.Count > 0)
+                key = dt.Rows[0]["SYSTEM_DET_KEY"].ToString().Trim();
+            return key;
+        }
+
         public static string GetSchoolSystembyName(string DetName)
         {
             string key = string.Empty;
@@ -173,12 +184,10 @@ WHERE  SD.SYSTEM_NAME='{0}'", DetName);
             intStr = Regex.Replace(msg, "[A-Za-z0-9]", "");
         }
 
-
         public enum ForeignIdenity
         {
             Foreign, Overseas, Hk, China
         }
-
 
         /// <summary>
         /// 語言別
@@ -209,7 +218,7 @@ WHERE  SD.SYSTEM_NAME='{0}'", DetName);
         /// </summary>
         public enum InOut
         {
-            IN,OUT
+            IN, OUT
         }
 
         /// <summary>
@@ -217,21 +226,23 @@ WHERE  SD.SYSTEM_NAME='{0}'", DetName);
         /// </summary>
         public enum YN
         {
-            Y,N
+            Y, N
         }
+
         /// <summary>
         /// 專兼任
         /// </summary>
         public enum RegularTeacher
         {
-            Full,Part
+            Full, Part
         }
+
         /// <summary>
         /// 性別
         /// </summary>
         public enum Gender
         {
-            Male,Female
+            Male, Female
         }
 
         /// <summary>
@@ -250,9 +261,9 @@ WHERE  SD.SYSTEM_NAME='{0}'", DetName);
         /// </summary>
         /// <param name="msg">統計處標準分類</param>
         /// <param name="intStr">統計處標準分類名稱</param>
-        public static string  getStrStatTreeNodeName(string msg, out string Code)
+        public static string getStrStatTreeNodeName(string msg, out string Code)
         {
-            Code = msg.Replace( Regex.Replace(msg, "領域|學門|學類|細學類", ""),"");
+            Code = msg.Replace(Regex.Replace(msg, "領域|學門|學類|細學類", ""), "");
             string transferCode = string.Empty;
             switch (Code)
             {
@@ -293,7 +304,7 @@ WHERE  SD.SYSTEM_NAME='{0}'", DetName);
             return reg.IsMatch(str);
         }
 
-        public  static bool IsEnglish(string str)
+        public static bool IsEnglish(string str)
         {
             Regex reg = new Regex(@"^.[A-Za-z]+$");
             return reg.IsMatch(str);
@@ -301,7 +312,6 @@ WHERE  SD.SYSTEM_NAME='{0}'", DetName);
 
         public static string TransFerHierarchyID(string code)
         {
-
             string level = string.Empty;
             string ChildNode = string.Empty;
             //if(code.Substring(0,1).Equals("0"))
@@ -318,7 +328,7 @@ WHERE  SD.SYSTEM_NAME='{0}'", DetName);
                 strArray.Add(int.Parse(numberArray.Current.ToString()).ToString());
             }
             level = string.Join("/", strArray);
-            return string.Format("/{0}/",level);
+            return string.Format("/{0}/", level);
         }
     }
 }
