@@ -134,5 +134,10 @@ namespace IP_Web.Service.Finance.OpenData
 				};
 			return columnList;
 		}
+
+		public override string ExportSheetFormName(bool IsAuthenticated)
+		{
+			throw new NotImplementedException();
+		}
 	}
 }

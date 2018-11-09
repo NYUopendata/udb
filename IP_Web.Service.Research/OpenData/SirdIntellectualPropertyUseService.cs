@@ -123,5 +123,10 @@ namespace IP_Web.Service.Research.OpenData
 			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE", "UNIVERSITY_ID", "UNIVERSITY_NAME", "Tech_Dollar", "Economic_Dollar", "Research_Total", "Other_Total", "Non_Total" };
 			return columnList;
 		}
+
+		public override string ExportSheetFormName(bool IsAuthenticated)
+		{
+			throw new NotImplementedException();
+		}
 	}
 }

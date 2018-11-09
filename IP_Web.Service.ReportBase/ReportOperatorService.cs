@@ -100,5 +100,10 @@ namespace IP_Web.Service.ReportBase
 		{
 			throw new NotImplementedException();
 		}
+
+		public override string ExportSheetFormName(bool IsAuthenticated)
+		{
+			throw new NotImplementedException();
+		}
 	}
 }

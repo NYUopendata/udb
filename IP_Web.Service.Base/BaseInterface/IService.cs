@@ -72,7 +72,9 @@ namespace IP_Web.Service.Base.BaseInterface
         //20181101 匯出檔案(統計說明,表頭、colum)改寫至各service取值
         string[] ExportStatisticalDefinition(bool IsAuthenticated);
 
-        string[] ExportSheetHeader(bool IsAuthenticated);
+		string ExportSheetFormName(bool IsAuthenticated);
+
+		string[] ExportSheetHeader(bool IsAuthenticated);
 
         string[] ExportSheetColumn(bool IsAuthenticated);
 

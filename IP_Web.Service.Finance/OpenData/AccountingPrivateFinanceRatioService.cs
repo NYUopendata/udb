@@ -157,5 +157,10 @@ namespace IP_Web.Service.Finance.OpenData
 			string[] columnList = { "YEAR"/*, "BUILD_TYPE_NAME""*/, "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT_LIGHT", "D_5_COUNT", "D_6_COUNT_LIGHT", "D_6_COUNT", "D_7_COUNT_LIGHT", "D_7_COUNT", "D_8_COUNT_LIGHT", "D_8_COUNT", "D_9_COUNT_LIGHT", "D_9_COUNT", "D_10_COUNT_LIGHT", "D_10_COUNT", "D_11_COUNT" };
 			return columnList;
 		}
+
+		public override string ExportSheetFormName(bool IsAuthenticated)
+		{
+			throw new NotImplementedException();
+		}
 	}
 }

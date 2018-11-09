@@ -148,5 +148,10 @@ namespace IP_Web.Service.Student.OpenData
 						, "D_10_COUNT", "D_11_COUNT", "D_12_COUNT" };
 			return columnList;
 		}
+
+		public override string ExportSheetFormName(bool IsAuthenticated)
+		{
+			throw new NotImplementedException();
+		}
 	}
 }

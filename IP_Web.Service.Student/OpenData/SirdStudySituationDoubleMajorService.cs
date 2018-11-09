@@ -118,5 +118,10 @@ namespace IP_Web.Service.Student.OpenData
 			string[] columnList = { "YEAR", "SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT" };
 			return columnList;
 		}
+
+		public override string ExportSheetFormName(bool IsAuthenticated)
+		{
+			throw new NotImplementedException();
+		}
 	}
 }

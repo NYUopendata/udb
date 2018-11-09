@@ -109,5 +109,10 @@ namespace IP_Web.Service.Research.OpenData
 						/*, "D_5_COUNT"*/, "D_6_COUNT", "D_7_COUNT" };
 			return columnList;
 		}
+
+		public override string ExportSheetFormName(bool IsAuthenticated)
+		{
+			throw new NotImplementedException();
+		}
 	}
 }
