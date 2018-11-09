@@ -16,7 +16,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class SirdFreshmanSourceService : ServiceBase<SirdFreshmanSourceViewModel, OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW, SirdFreshmanSource>, IsirdFreshmanSourceService
+    public class SirdFreshmanSourceService : ServiceBase<SirdFreshmanSourceViewModel, OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW, SirdFreshmanSource>, ISirdFreshmanSourceService
     {
         public SirdFreshmanSourceService()
             : this(new SirdFreshmanSource())

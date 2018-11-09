@@ -61,7 +61,7 @@
     <Compile Include="OpenData\Interface\IStatStudentForeignService.cs" />
     <Compile Include="OpenData\Interface\IStatForeignStudentService.cs" />
     <Compile Include="OpenData\Interface\ISirdJointDualDegreeCaseService.cs" />
-    <Compile Include="OpenData\Interface\IsirdFreshmanSourceService.cs" />
+    <Compile Include="OpenData\Interface\ISirdFreshmanSourceService.cs" />
     <Compile Include="OpenData\Interface\IStatUniversityGraduateStudentService.cs" />
     <Compile Include="OpenData\Interface\IStatGraduateStudentService.cs" />
     <Compile Include="OpenData\Interface\IStatStudentService.cs" />
