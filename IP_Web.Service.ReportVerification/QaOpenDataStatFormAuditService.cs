@@ -109,26 +109,26 @@ namespace IP_Web.Service.ReportVerification
             return resultTable;
         }
 
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        {
+            throw new NotImplementedException();
+        }
 
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
+        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        {
+            throw new NotImplementedException();
+        }
 
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        {
+            throw new NotImplementedException();
+        }
 
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-	}
+        public override string ExportSheetFormName(bool IsAuthenticated)
+        {
+            throw new NotImplementedException();
+        }
+    }
 
     public partial class QaOpenDataStatFormAuditStaticService
     {
@@ -276,7 +276,8 @@ namespace IP_Web.Service.ReportVerification
     }).Where(x => x.QaOpenDataStatReportKey.Equals(final.Key.QA_OPENDATA_STAT_KEY) && x.UniversityId.Equals(final.Key.STAT_UNIVERSITY_ID)).ToList(),
                                  ACTIVE = final.Key.ACTIVE,
                              }).AsNoTracking();
-                resultTable = query.Where(x => x.UNIVERSITY_ID.Equals("0047")).ToList();
+                resultTable = query.ToList();
+                //resultTable = query.Where(x => x.UNIVERSITY_ID.Equals("0047")).ToList();
                 db.Dispose();
             }
             return resultTable;
