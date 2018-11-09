@@ -67,7 +67,10 @@ namespace OpenData.Controllers.Report.Student
         public override string FormName
         {
             //get { return "學15.日間學制學士班(含副學士)一年級入學新生來源表-以「校(含學制班別)」統計"; }
-            get { return Service.ExportSheetFormName(User.Identity.IsAuthenticated); }
+            //get { return Service.ExportSheetFormName(User.Identity.IsAuthenticated); }
+            //在controller執行時，取得HttpContext.Request的資料：
+            //FilterBaseController的OnActionExecuted()執行ViewData["IsAuthenticated"] = HttpContext.Request.IsAuthenticated;
+            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
         }
         public override string[] SheetHeader
         {

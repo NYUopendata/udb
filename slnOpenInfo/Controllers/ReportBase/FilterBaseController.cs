@@ -110,6 +110,7 @@ namespace OpenData.Controllers.ReportBase
         [HttpGet]
         public ActionResult Index(int? PageNumber)
         {
+
             FormDataRequest Parameter = new FormDataRequest();
             int _PageIndex = 1;
             if (!PageNumber.Equals(null))
@@ -299,8 +300,14 @@ namespace OpenData.Controllers.ReportBase
                            }).ToList();
             ViewBag.universityList = new SelectList(resultTable.ToList(), "UNIVERSITY_KEY", "UNIVERSITY_NAME");
             return PartialView("_PartialUniversityList");
-        }		
-
+        }
+        //在Controller第一次執行時，強塞HttpContext.Request的資料
+        //資料來源：https://sujithin.wordpress.com/2014/06/24/accessing-httpcontext-request-in-a-controllers-constructor-asp-net-mvc/
+        protected override void OnActionExecuted(ActionExecutedContext ctx)
+        {
+            base.OnActionExecuted(ctx);
+            ViewData["IsAuthenticated"] = HttpContext.Request.IsAuthenticated;
+        }
     }
 	//public class DownloadLog : ActionFilterAttribute
 	//{

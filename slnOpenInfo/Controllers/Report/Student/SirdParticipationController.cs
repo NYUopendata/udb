@@ -36,12 +36,12 @@ namespace OpenData.Controllers.Report.Student
         public SirdParticipationController()
             : this(new SirdParticipationService())
         {
-
+            
         }
         public SirdParticipationController(SirdParticipationService service)
             : base(service)
         {
-
+            
         }
 
         // GET: StatStudentStatistics
@@ -64,10 +64,16 @@ namespace OpenData.Controllers.Report.Student
         {
             get { return "學生類"; }
         }
+                
         public override string FormName
         {
-            //get { return "學16.在學學生參與競賽、論文出版等成效-以「系(所)」統計"; }
-            get { return Service.ExportSheetFormName(User.Identity.IsAuthenticated); }
+            //get { return "學16.在學學生參與競賽、論文出版等成效-以「系(所)」統計"; }            
+            get {
+                //return Service.ExportSheetFormName(User.Identity.IsAuthenticated);
+                //在controller執行時，取得HttpContext.Request的資料：
+                //FilterBaseController的OnActionExecuted()執行ViewData["IsAuthenticated"] = HttpContext.Request.IsAuthenticated;
+                return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
+            }
         }
         public override string[] SheetHeader
         {
@@ -240,7 +246,7 @@ namespace OpenData.Controllers.Report.Student
         //}
 
         public override Result Initial(FormDataRequest Parameter)
-        {
+        {            
             Result InitialResult = new Result();
             
             //var PeriodList = ContextManager.GetObjectSet(new SYS_RPT_MST(), "RPT_MST")
