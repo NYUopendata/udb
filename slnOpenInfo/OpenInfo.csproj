@@ -2327,6 +2327,8 @@
     <Content Include="Views\Historical\Index.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdFreshmanSourceFilter.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdFreshmanSourceList.cshtml" />
+    <Content Include="Views\Report\Student\_PartialSirdParticipationFilter.cshtml" />
+    <Content Include="Views\Report\Student\_PartialSirdParticipationList.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

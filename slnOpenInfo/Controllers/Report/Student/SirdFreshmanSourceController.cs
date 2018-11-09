@@ -66,7 +66,8 @@ namespace OpenData.Controllers.Report.Student
         }
         public override string FormName
         {
-            get { return "學15.日間學制學士班(含副學士)一年級入學新生來源表-以「校(含學制班別)」統計"; }
+            //get { return "學15.日間學制學士班(含副學士)一年級入學新生來源表-以「校(含學制班別)」統計"; }
+            get { return Service.ExportSheetFormName(User.Identity.IsAuthenticated); }
         }
         public override string[] SheetHeader
         {
