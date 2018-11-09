@@ -58,6 +58,17 @@
     <Compile Include="OpenData\Interface\ISirdPatentAndAuthorizedCountRatioService.cs" />
     <Compile Include="OpenData\Interface\ISirdIntellectualPropertyUseService.cs" />
     <Compile Include="OpenData\Interface\ISirdIndustryCooperativeResearchProjectService.cs" />
+    <Compile Include="OpenData\PageParameter\SirdFullTeacherAndForeignExpertAcadExchangeParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdIndustryCooperativeResearchProjectCaseParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdIndustryCooperativeResearchProjectParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdIndustryCooperativeResearchProjectRatioParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdIntellectualPropertyUseParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdInternationalAndCorssStraitSeminarParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdPatentAndAuthorizedCountRatioParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdRegularTeacherActivitiesParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdRegularTeacherSurveyProjectFundsParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdUniversityFullTeacherAndForeignExpertAcadExchangeParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdUniversityRegularTeacherActivitiesParameterRequest.cs" />
     <Compile Include="OpenData\SirdUniversityFullTeacherAndForeignExpertAcadExchangeService.cs" />
     <Compile Include="OpenData\SirdFullTeacherAndForeignExpertAcadExchangeService.cs" />
     <Compile Include="OpenData\SirdUniversityRegularTeacherActivitiesService.cs" />

@@ -120,6 +120,27 @@
     <Compile Include="OpenData\ViewModel\StatUniversityStudentViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatUniversitySuspendStudentViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="OpenData\PageParameter\DepartmentRegistrationRateParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\ForeignStudentParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdContinuingEducationAndExchangeStudentParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdJointDualDegreeCaseParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdJointDualDegreeStudnetParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdJointDualTransnationalDegreeParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdProlongedStudyStudentParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdStudySituationDoubleMajorParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdStudySituationInterscholasticParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdStudySituationMinorParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatDropOutStudentParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatGraduateStudentParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatStudentChinaParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatStudentForeignParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatStudentOverseasHKParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatSuspendStudentParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatSystemRegistrationRateParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatUniversityGraduateStudentParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatUniversityRegistrationRateParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatUniversityStudentParmeterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StudentParameterRequest.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">

@@ -95,6 +95,21 @@
     <Compile Include="OpenData\ViewModel\StatUniversityRegularTeacherViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatRegularTeacherViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="OpenData\PageParameter\SirdEmplotmentCounselorParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdRegularResearchersParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdRegularTeacherClassHourParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdUniversityFullTeacherLvUpAndRateParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdUniversityOutsideTeacherAndRateParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdUniversityRegularResearchersParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdUniversityUnqualifiedAcadDirectorParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatForeignTeacherParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatForeignTeacherUniversityParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatPartTimeTeacherParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatRegularTeacherParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatUniversityPartTimeTeacherParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatUniversityRegularTeacherParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatUniversityRegularTeacherYearRatioParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatUniversityTeacherStudentRatioParameterRequest.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">
