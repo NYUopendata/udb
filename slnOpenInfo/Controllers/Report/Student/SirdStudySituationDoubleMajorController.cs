@@ -22,11 +22,13 @@ using System.IO;
 using System.Runtime.Serialization.Json;
 using System.Text;
 using OpenData.Models.ViewModel;
-using OpenData.Models.PageParameter.Student;
-using OpenData.Models.PageParameter;
+//using OpenData.Models.PageParameter.Student;
+//using OpenData.Models.PageParameter;
 using Newtonsoft.Json;
 using OpenData.Models.CardModel.Student;
 using OpenData.Models.ComBoBoxList;
+using IP_Web.Service.Student.OpenData.PageParameter;
+using IP_Web.Service.ReportBase.PageParameter;
 
 namespace OpenData.Controllers.Report.Student
 {
