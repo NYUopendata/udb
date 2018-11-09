@@ -66,7 +66,8 @@ namespace OpenData.Controllers.Report.Student
         }
         public override string FormName
         {
-            get { return "學16.在學學生參與競賽、論文出版等成效-以「系(所)」統計"; }
+            //get { return "學16.在學學生參與競賽、論文出版等成效-以「系(所)」統計"; }
+            get { return Service.ExportSheetFormName(User.Identity.IsAuthenticated); }
         }
         public override string[] SheetHeader
         {
