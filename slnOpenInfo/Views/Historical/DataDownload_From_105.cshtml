@@ -237,6 +237,10 @@
                                     <td headers="@sWCAG_Xlsx">
                                         @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
                                         @*sFileCode = 主檔名,編號,副檔名*@
+                                        @*<a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_01"] 下載]  @dicWCAG_File["StuFile_01"] .xlsx"
+                                           href="@Url.Action("FileDownload","Historical",new {sFileCode="STU_N010000_E01"})">
+                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx1
+                                        </a>*@
                                         <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_01"] 下載]  @dicWCAG_File["StuFile_01"] .xlsx"
                                            href="@Url.RouteUrl("FileDownload", new { controller = "Historical", action = "FileDownload", sFileCode = "STU_N010000_E01" })">
                                             <i class="fa fa-download" aria-hidden="true"></i> .xlsx
@@ -268,7 +272,7 @@
                                         @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件
                                 @*sFileCode = 主檔名,編號,副檔名*@
                                         <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_02"] 下載]  @dicWCAG_File["StuFile_02"] .xlsx"
-                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N020000_E01" })">
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Historical", action = "FileDownload", sFileCode = "STU_N020000_E01" })">
                                             <i class="fa fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
@@ -276,7 +280,7 @@
                                     @*csv*@
                                     <td headers="@sWCAG_Ods">
                                         <a class="btn btn-warning" title="[@dicWCAG_FileName["StuFileName_02"] 下載]  @dicWCAG_File["StuFile_02"] .ods"
-                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N020000_E03" })">
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Historical", action = "FileDownload", sFileCode = "STU_N020000_E03" })">
                                             <i class="fa fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
@@ -284,7 +288,7 @@
                                     @*ods*@
                                     <td headers="@sWCAG_Csv">
                                         <a  class="btn btn-primary" title="[@dicWCAG_FileName["StuFileName_02"] 下載]  @dicWCAG_File["StuFile_02"] .csv"
-                                           href="@Url.RouteUrl("FileDownload", new { controller = "Home", action = "FileDownload", sFileCode = "STU_N020000_E02" })">
+                                           href="@Url.RouteUrl("FileDownload", new { controller = "Historical", action = "FileDownload", sFileCode = "STU_N020000_E02" })">
                                             <i class="fa fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>

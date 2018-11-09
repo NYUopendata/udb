@@ -199,7 +199,8 @@ namespace OpenData
 				, defaults: new { controller = "Historical", action = "FileDownload", id = UrlParameter.Optional }
 				, constraints: new
 				{
-					sFileCode ="" /*new FileCodeConstraint(),			*/		
+					sFileCode =new FileCodeConstraint(),	
+					action="(FileDownload)"
 				}
 				, namespaces: new[] { "OpenData.Controllers" });
 
@@ -400,7 +401,7 @@ namespace OpenData
 		{
 			public bool Match(HttpContextBase httpContext, Route route, string parameterName, RouteValueDictionary values, RouteDirection routeDirection)
 			{
-				string pattern = @"[a-z]";
+				string pattern = @"[A-Za-z]";
 				Regex regex = new Regex(pattern, RegexOptions.IgnoreCase);
 				bool isPeriod = false;
 				if (values.ContainsKey(parameterName))
