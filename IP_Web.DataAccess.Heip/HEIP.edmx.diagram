@@ -340,6 +340,7 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW" Width="1.5" PointX="30.375" PointY="66.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="32.375" PointY="66.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" Width="1.5" PointX="66.375" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW1" Width="1.5" PointX="66.375" PointY="40.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

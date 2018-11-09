@@ -60,6 +60,7 @@
     <Compile Include="OpenData\Interface\IStatStudentForeignService.cs" />
     <Compile Include="OpenData\Interface\IStatForeignStudentService.cs" />
     <Compile Include="OpenData\Interface\ISirdJointDualDegreeCaseService.cs" />
+    <Compile Include="OpenData\Interface\IsirdFreshmanSourceService.cs" />
     <Compile Include="OpenData\Interface\IStatUniversityGraduateStudentService.cs" />
     <Compile Include="OpenData\Interface\IStatGraduateStudentService.cs" />
     <Compile Include="OpenData\Interface\IStatStudentService.cs" />
@@ -79,6 +80,7 @@
     <Compile Include="OpenData\StatStudentOverseasHKService.cs" />
     <Compile Include="OpenData\StatStudentChinaService.cs" />
     <Compile Include="OpenData\StatStudentForeignService.cs" />
+    <Compile Include="OpenData\SirdFreshmanSourceService.cs" />
     <Compile Include="OpenData\StatUniversityGraduateStudentService.cs" />
     <Compile Include="OpenData\StatGraduateStudentService.cs" />
     <Compile Include="OpenData\StatSuspendStudentService.cs" />
@@ -104,6 +106,7 @@
     <Compile Include="OpenData\ViewModel\StatStudentForeignViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatForeignStudentViewModel.cs" />
     <Compile Include="OpenData\StatForeignStudentService.cs" />
+    <Compile Include="OpenData\ViewModel\SirdFreshmanSourceViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatUniversityGraduateStudentViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatGraduateStudentViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatStudentViewModel.cs" />
