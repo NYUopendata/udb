@@ -9,6 +9,7 @@ using IP_Web.Service.BaseInterface;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.Entity;
 using System.Data.Entity.Validation;
 using System.Linq;
 using System.Linq.Expressions;
@@ -71,6 +72,7 @@ namespace IP_Web.Service.Base.BaseModel
         }
 
         public abstract object GenerateDataList();
+
         public virtual IList<T> Select(
             Expression<Func<T, bool>> predicate = null,
             Expression<Func<T, string>> orderBy = null,
@@ -86,6 +88,7 @@ namespace IP_Web.Service.Base.BaseModel
         {
             return this.Repository.SelectAsQuery(predicate, orderBy, includeProperties).ToList();
         }
+
         public virtual T Update(T obj)
         {
             return this.Repository.Update(obj);
@@ -113,6 +116,7 @@ namespace IP_Web.Service.Base.BaseModel
             get { return _OtherData; }
             set { value = _OtherData; }
         }
+
         public IResult Create(T1 obj)
         {
             IResult result = FormValidation();
@@ -270,6 +274,7 @@ namespace IP_Web.Service.Base.BaseModel
         {
             return Repository.Select(predicate, orderBy, includeProperties).ToList();
         }
+
         //public virtual TView CreateView<TInput, TView>(TInput input)
         //{
         //    throw new NotImplementedException();
@@ -283,7 +288,6 @@ namespace IP_Web.Service.Base.BaseModel
         //{
         //    throw new NotImplementedException();
         //}
-
     }
 
     public abstract class testBaseService
@@ -293,12 +297,14 @@ namespace IP_Web.Service.Base.BaseModel
     public abstract class testBaseService<T> : testBaseService, IService<T> where T : class
     {
         public IBaseRepository<T> Repository;
+
         public testBaseService(IBaseRepository<T> respository)
         {
             Repository = respository;
         }
 
         public T Business { get; set; }
+
         public T Create(T obj)
         {
             throw new NotImplementedException();
@@ -349,6 +355,7 @@ namespace IP_Web.Service.Base.BaseModel
         {
             return this.Repository.SelectAsQuery(predicate, orderBy, includeProperties).ToList();
         }
+
         public T Update(T obj)
         {
             throw new NotImplementedException();
@@ -360,6 +367,7 @@ namespace IP_Web.Service.Base.BaseModel
     where TEntity : class
     {
         public TRepository Entity;
+
         public ServiceBase(RepositoryBase<TEntity> obj)
         {
             Mapper.Initialize(cfg =>
@@ -375,7 +383,6 @@ namespace IP_Web.Service.Base.BaseModel
         {
             var model = Entity.GetQueryable().Where(whereCondition).FirstOrDefault();
             return Mapper.Map<TEntity, TViewModel>(model);
-
         }
 
         public virtual TViewModel GetSingle(string pk)
@@ -433,7 +440,6 @@ namespace IP_Web.Service.Base.BaseModel
                     if (result.Success)
                         result.Messages = "刪除成功";
                 }
-
             }
             return result;
         }
@@ -462,7 +468,6 @@ namespace IP_Web.Service.Base.BaseModel
                 }
             }
             return result;
-            
         }
 
         public virtual List<TViewModel> GetAll(Expression<Func<TEntity, bool>> whereCondition)
@@ -477,7 +482,7 @@ namespace IP_Web.Service.Base.BaseModel
 
         public IQueryable<TEntity> Query(Expression<Func<TEntity, bool>> whereCondition)
         {
-            return Entity.GetQueryable().Where(whereCondition).AsQueryable();
+            return Entity.GetQueryable().Where(whereCondition).AsQueryable().AsNoTracking();
         }
 
         public long Count(Expression<Func<TEntity, bool>> whereCondition)
@@ -500,11 +505,14 @@ namespace IP_Web.Service.Base.BaseModel
             return Entity.Load(Pk);
         }
 
-		public abstract string[] ExportStatisticalDefinition(bool IsAuthenticated);
-		public abstract string[] ExportSheetHeader(bool IsAuthenticated);
-		public abstract string[] ExportSheetColumn(bool IsAuthenticated);
-		public abstract string ExportSheetFormName(bool IsAuthenticated);
-	}
+        public abstract string[] ExportStatisticalDefinition(bool IsAuthenticated);
+
+        public abstract string[] ExportSheetHeader(bool IsAuthenticated);
+
+        public abstract string[] ExportSheetColumn(bool IsAuthenticated);
+
+        public abstract string ExportSheetFormName(bool IsAuthenticated);
+    }
 
     public abstract class ServiceBase<TViewModel, TEntity, TRepository, TLog> : IService<TViewModel, TEntity, TRepository>, IServiceLog<TViewModel, TLog>
     where TRepository : RepositoryBase<TEntity>
@@ -512,7 +520,8 @@ namespace IP_Web.Service.Base.BaseModel
     where TLog : class
     {
         public TRepository Entity;
-        IRepository<TLog> ILog;
+        private IRepository<TLog> ILog;
+
         public ServiceBase(RepositoryBase<TEntity> obj, RepositoryBase<TLog> objlog)
         {
             Mapper.Initialize(cfg =>
@@ -530,8 +539,8 @@ namespace IP_Web.Service.Base.BaseModel
         {
             var model = Entity.GetQueryable().Where(whereCondition).FirstOrDefault();
             return Mapper.Map<TEntity, TViewModel>(model);
-
         }
+
         public virtual TViewModel GetSingle(string pk)
         {
             TEntity model = Entity.GetQueryable().Where(Entity.SearchFiltersByPk(pk)).FirstOrDefault();
@@ -593,7 +602,6 @@ namespace IP_Web.Service.Base.BaseModel
                     }
                     AddLog(DeleteModel);
                     Entity.Delete(deleteobj);
-
                 }
                 catch (DbEntityValidationException ex)
                 {
@@ -606,7 +614,6 @@ namespace IP_Web.Service.Base.BaseModel
                     if (result.Success)
                         result.Messages = "刪除成功";
                 }
-
             }
             return result;
         }
@@ -636,7 +643,6 @@ namespace IP_Web.Service.Base.BaseModel
                 }
             }
             return result;
-
         }
 
         public virtual List<TViewModel> GetAll(System.Linq.Expressions.Expression<Func<TEntity, bool>> whereCondition)
@@ -675,11 +681,15 @@ namespace IP_Web.Service.Base.BaseModel
             return Entity.GetSingle(whereCondition);
         }
 
-		public abstract string[] ExportStatisticalDefinition(bool IsAuthenticated);
-		public abstract string[] ExportSheetHeader(bool IsAuthenticated);
-		public abstract string[] ExportSheetColumn(bool IsAuthenticated);
-		public abstract string ExportSheetFormName(bool IsAuthenticated);
-	}
+        public abstract string[] ExportStatisticalDefinition(bool IsAuthenticated);
+
+        public abstract string[] ExportSheetHeader(bool IsAuthenticated);
+
+        public abstract string[] ExportSheetColumn(bool IsAuthenticated);
+
+        public abstract string ExportSheetFormName(bool IsAuthenticated);
+    }
+
     //public abstract class BaseLog<M,T,L> : IServiceLog<M>
     //where L : RepositoryBase<T>
     //where T : class

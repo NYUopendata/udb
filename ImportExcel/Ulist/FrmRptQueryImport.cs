@@ -499,10 +499,6 @@ namespace ImportExcel
                         AddDeppartment(crow, headerRow);
                         break;
 
-                    //case "一系多所":
-                    //    AddDepartment_Dep(crow, headerRow);
-                    //    break;
-
                     case "學制":
                         AddDeppartment_Det(crow, headerRow);
                         break;
@@ -2308,6 +2304,76 @@ VALUES
         }
 
         #endregion 匯入資料庫
+
+        public void ExecuteUniversity(IEnumerable<Univerty> dataList)
+        {
+        }
+
+        public void ExecuteUniversityDetial(IEnumerable<Detail> dataList)
+        {
+        }
+
+        public void ExecuteUniversityArea(IEnumerable<Univerty_Area> dataList)
+        {
+        }
+
+        public void ExecuteCollege(IEnumerable<College> dataList)
+        {
+        }
+
+        public void ExecuteDepartment(IEnumerable<Department> dataList)
+        {
+        }
+
+        public void ExecuteSystem(IEnumerable<Educationalsystem> dataList)
+        {
+        }
+
+        public void ExecuteTeacher(IEnumerable<Teacher> dataList)
+        {
+            int dataRowCount = dataList.Count();
+            List<string> lstsql = new List<string>();
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count());
+            DataTable insertDataTable = Data();
+            int i = 0;
+            insertDataTable.TableName = "SYS_B_TEACHER";
+            foreach (var data in dataList)
+            {
+                DataRow dr = insertDataTable.NewRow();
+                //dr["TEACHER_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
+                //dr["TEACHER_SERIAL_KEY"] = 1;
+                //dr["RPT_MST_KEY"] = data.YEAR;
+                //dr["DATA_SOURCE"] = data.DATA_SOURCE;
+                //dr["CUSTOMIEZ_TEACHER_ID"] = data.CUSTOMIEZ_TEACHER_ID;
+                //dr["TEACHER_TYPE"] = data.TEACHER_TYPE;
+                //dr["TEACHER_NAME"] = data.TEACHER_NAME;
+                //dr["JOB_TITLE"] = data.JOB_TITLE;
+                //dr["RANK"] = data.RANK;
+                //dr["ORGAN"] = data.ORGAN;
+                //dr["EXPERTISE"] = data.EXPERTISE;
+                //dr["EDUCATION_SCHOOL"] = data.EDUCATION_SCHOOL;
+                //dr["EDUCATION_DEPARTMENT"] = data.EDUCATION_DEPARTMENT;
+                //dr["EDUCATION_RANK"] = data.EDUCATION_RANK;
+                //dr["OFFICE"] = data.OFFICE;
+                //dr["AREA_PHONE_NUMBER"] = data.AREA_PHONE_NUMBER;
+                //dr["PHONE"] = data.PHONE;
+                //dr["EXTENSION"] = data.EXTENSION;
+                //dr["AREA_FAX_NUMBER"] = data.AREA_FAX_NUMBER;
+                //dr["FAX"] = data.FAX;
+                //dr["EMAIL"] = data.EMAIL;
+                //dr["TRANSFER"] = data.TRANSFER;
+                //dr["IMPORT_TYPE"] = data.IMPORT_TYPE;
+                //dr["HAVE_DATA"] = Public.YN.Y.ToString();
+                //dr["ACTIVE"] = Public.YN.N.ToString();
+                //dr["TRX_DATE"] = IPEntities.GetSysDateTime();
+                //dr["TRX_USER_KEY"] = "Robot";
+                //dr["TRX_USER_SERIAL_KEY"] = 1;
+                insertDataTable.Rows.Add(dr);
+                i++;
+            }
+            string Error = string.Empty;
+            Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
+        }
 
         public void SqlExecute(DataTable data)
         {

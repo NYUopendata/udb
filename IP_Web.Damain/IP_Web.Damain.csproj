@@ -107,6 +107,7 @@
     <Compile Include="Repository\IAsyncRepository.cs" />
     <Compile Include="Repository\IReadOnlyRepository.cs" />
     <Compile Include="Repository\IRepository.cs" />
+    <Compile Include="Service\Interface\IReportService.cs" />
     <Compile Include="Service\Interface\IService.cs" />
   </ItemGroup>
   <ItemGroup>
