@@ -66,8 +66,9 @@ namespace OpenData.Controllers.Report.Student
         }
         public override string FormName
         {
-            get { return "學4.日間學士班以下申請延長修業年限之延修生數-以「系(所)」統計"; }
-        }
+			//get { return "學4.日間學士班以下申請延長修業年限之延修生數-以「系(所)」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

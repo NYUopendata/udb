@@ -113,7 +113,7 @@ namespace IP_Web.Service.Research.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"研8.學校承接產學計畫案件數表-以「校」統計","年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
 						, "政府部門-產學合作計畫", "政府部門-委訓計畫"
 						, "企業部門-產學合作計畫", "企業部門-委訓計畫"
 						, "其他單位-產學合作計畫", "其他單位-委訓計畫"

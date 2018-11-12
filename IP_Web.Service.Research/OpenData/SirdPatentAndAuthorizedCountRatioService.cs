@@ -122,7 +122,7 @@ namespace IP_Web.Service.Research.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"研3.學校申請專利、新品種及授權件數-以「校」統計","年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "中華民國有實體審查專利公告數與新品種數", "美國專利公告數","其他國家有實體審查專利公告數與新品種數", "已授權專利公告數與新品種數"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "中華民國有實體審查專利公告數與新品種數", "美國專利公告數","其他國家有實體審查專利公告數與新品種數", "已授權專利公告數與新品種數"
 				   };
 			return sheet_header;
 		}

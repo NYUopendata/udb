@@ -66,7 +66,8 @@ namespace OpenData.Controllers.Report.Student
         }
         public override string FormName
         {
-            get { return "學2-1.畢業生-以「系(所)」統計"; }			
+			//get { return "學2-1.畢業生-以「系(所)」統計"; }			
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
 		}
         public override string[] SheetHeader
         {

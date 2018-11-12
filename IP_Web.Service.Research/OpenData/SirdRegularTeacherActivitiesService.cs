@@ -105,7 +105,7 @@ namespace IP_Web.Service.Research.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"研9-1.專任教師展演活動-以「系(所)」統計","年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱"
 					, "展演活動名稱", "展演主辦單位","展演活動辦理國家(地區)區域別"
 					, "展演活動起迄日-開始日期", "展演活動起迄日-結束日期" };
 			return sheet_header;

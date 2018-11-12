@@ -107,7 +107,7 @@ namespace IP_Web.Service.Student.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"學16.在學學生參與競賽、論文出版等成效-以「系(所)」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "系所代碼", "系所名稱","學制班別", "參與競獲獎人次", "學生論文出版及展演活動篇數(場數)", "學生論文出版及展演活動人次"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "系所代碼", "系所名稱","學制班別", "參與競獲獎人次", "學生論文出版及展演活動篇數(場數)", "學生論文出版及展演活動人次"
                     , "在學學生出席國際會議人次" };
 			return sheet_header;
 		}

@@ -183,7 +183,7 @@ namespace IP_Web.Service.Student.OpenData
 			else//未登入
 			{
 				string[] sheet_header =  {
-					"學4.日間學士班以下申請延長修業年限之延修生數-以「系(所)」統計"
+					ExportSheetFormName(IsAuthenticated)
 					,"學年度"/*,"學期"*/, "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別", "性別"
 					, "申請延長修業年限因素之學生人數-小計"
 					,"申請延長修業年限因素之學生人數-因畢業學分未修滿因素"
@@ -212,7 +212,7 @@ namespace IP_Web.Service.Student.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "學4.日間學士班以下申請延長修業年限之延修生數-以「系(所)」統計";
 		}
 	}
 }

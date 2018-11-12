@@ -112,7 +112,7 @@ namespace IP_Web.Service.Finance.OpenData
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
 			//機械儀器及設備	圖書及博物	無形資產	土地及土地改良物	房屋及建築	其他動產及不動產	合計             
-			string[] sheet_header =  {"查核國立各校財務狀況之結果-以「校」統計", "查核年度","設立別","學校類別" , "學校統計處代碼","學校名稱"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated), "查核年度","設立別","學校類別" , "學校統計處代碼","學校名稱"
 						, "受查範圍(年度)" , "未發現重大異常情形","建議改進事項(件)", "更正事項(件)","收回事項(件)"
 						,"查明事項(件)","其他事項(件)","備註"
 				};

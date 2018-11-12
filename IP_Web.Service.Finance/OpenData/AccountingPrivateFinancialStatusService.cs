@@ -111,7 +111,7 @@ namespace IP_Web.Service.Finance.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"查核私立各校財務狀況之結果-以「校」統計", "查核年度","設立別","學校類別" , "學校統計處代碼","學校名稱"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated), "查核年度","設立別","學校類別" , "學校統計處代碼","學校名稱"
 						, "受查範圍(學年度)" , "未發現重大異常情形"
 						,"須持續追蹤改善(交易循環；建議改進事項、更正事項、收回事項、其他事項；件)"
                         //, "建議改進事項(件)", "更正事項(件)","收回事項(件)"

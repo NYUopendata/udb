@@ -68,8 +68,9 @@ namespace OpenData.Controllers.Report.Student
     }
     public override string FormName
     {
-        get { return "學8.修讀雙主修人次-以「系(所)」統計"; }
-    }
+			//get { return "學8.修讀雙主修人次-以「系(所)」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

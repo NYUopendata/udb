@@ -98,7 +98,7 @@ namespace IP_Web.Service.Research.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"研9-2.專任教師展演活動-以「校」統計","年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
 					/*, "展演活動辦理洲別"*/, "展演活動辦理國家(地區)區域別","展演活動數" };
 			return sheet_header;
 		}
@@ -112,7 +112,7 @@ namespace IP_Web.Service.Research.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			return "研6-2. 學校及專任教師學術交流活動情形表-以「校」統計";
+			return "研9-2.專任教師展演活動-以「校」統計";
 		}
 	}
 }

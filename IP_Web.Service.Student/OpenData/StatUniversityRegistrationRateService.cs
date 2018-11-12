@@ -138,13 +138,13 @@ namespace IP_Web.Service.Student.OpenData
 		{
 			if (IsAuthenticated)
 			{
-				string[] sheet_header =  {"學12-3.新生註冊率-以「校」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "當學年度全校總量內核定新生招生名額(A)"
+				string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "當學年度全校總量內核定新生招生名額(A)"
 					, "當學年度全校新生保留入學資格人數(B)", "當學年度全校總量內新生招生核定名額之實際註冊人數(C)","當學年度全校境外(新生)學生實際註冊人數（D）","當學年度全校新生註冊率(％)E=〔(C+D)/(A-B+D)〕*100％","全校招生特色說明" };
 				return sheet_header;
 			}
 			else
 			{
-				string[] sheet_header =  {"學12-3.新生註冊率-以「校」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "當學年度全校總量內核定新生招生名額(A)"
+				string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "當學年度全校總量內核定新生招生名額(A)"
 					, "當學年度全校新生保留入學資格人數(B)", "當學年度全校總量內新生招生核定名額之實際註冊人數(C)","當學年度全校新生註冊率(%)D=〔C/(A-B)〕＊100％","全校招生特色說明" };
 				return sheet_header;
 			}
@@ -169,7 +169,7 @@ namespace IP_Web.Service.Student.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "學12-3.新生註冊率-以「校」統計";
 		}
 	}
 }

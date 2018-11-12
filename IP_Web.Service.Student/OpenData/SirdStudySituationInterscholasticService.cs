@@ -109,7 +109,7 @@ namespace IP_Web.Service.Student.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"學6.修讀校際選課人次-以「系(所)」統計","學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別(日間)"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別(日間)"
 						, "修讀校際選課人次小計", "修讀校際選課人次男", "修讀校際選課人次女" };
 			return sheet_header;
 		}
@@ -123,7 +123,7 @@ namespace IP_Web.Service.Student.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "學6.修讀校際選課人次-以「系(所)」統計";
 		}
 	}
 }

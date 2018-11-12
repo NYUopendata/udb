@@ -101,7 +101,7 @@ namespace IP_Web.Service.Finance.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"財2-8.私立學校各項資本支出情形-以「校」統計", "學年度","學校類別", "學校統計處代碼", "學校"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated), "學年度","學校類別", "學校統計處代碼", "學校"
 						, "機械儀器及設備(單位：千元)" , "圖書及博物(單位：千元)"
 						, "無形資產(單位：千元)", "土地及土地改良物(單位：千元)"
 						,"房屋及建築(單位：千元)","其他動產及不動產(單位：千元)"

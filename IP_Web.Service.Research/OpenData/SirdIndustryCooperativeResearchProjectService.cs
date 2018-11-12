@@ -118,7 +118,7 @@ namespace IP_Web.Service.Research.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"研2.學校承接各單位資助「產學合作」計畫經費及其每師平均承接金額-以「校」統計","年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "專任教師數", "學校承接產學合作計畫經費小計", "政府部門資助"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "專任教師數", "學校承接產學合作計畫經費小計", "政府部門資助"
 					, "企業部門資助", "其他單位資助","專任教師每師平均承接產學合作計畫經費" };
 			return sheet_header;
 		}

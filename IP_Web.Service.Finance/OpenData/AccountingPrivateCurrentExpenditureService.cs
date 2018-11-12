@@ -119,7 +119,7 @@ namespace IP_Web.Service.Finance.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"財2-7.私立學校各項經常支出情形-以「校」統計", "學年度","學校類別", "學校統計處代碼", "學校"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated), "學年度","學校類別", "學校統計處代碼", "學校"
 						, "人事費支出(含退休撫卹+超額年金)金額(單位：千元)" , "人事費支出(含退休撫卹+超額年金)%"
 						, "業務費(不含折舊及攤銷)金額(單位：千元)", "業務費(不含折舊及攤銷)%"
 						,"折舊及攤銷金額(單位：千元)","折舊及攤銷%"

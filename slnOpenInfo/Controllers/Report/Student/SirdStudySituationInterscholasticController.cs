@@ -62,8 +62,9 @@ namespace OpenData.Controllers.Report.Student
         }
         public override string FormName
         {
-            get { return "學6.修讀校際選課人次-以「系(所)」統計"; }
-        }
+			//get { return "學6.修讀校際選課人次-以「系(所)」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

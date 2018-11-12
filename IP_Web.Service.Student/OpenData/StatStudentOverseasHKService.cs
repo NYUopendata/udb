@@ -113,7 +113,7 @@ namespace IP_Web.Service.Student.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"學3-3.僑生、港澳生數及其在學比率-以「系(所)」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別(日間)"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別(日間)"
 						, "僑生小計", "僑生男", "僑生女"
 						, "港澳生小計", "港澳生男", "港澳生女"
 						,"僑生及港澳生數之在學比率" };
@@ -133,7 +133,7 @@ namespace IP_Web.Service.Student.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "學3-3.僑生、港澳生數及其在學比率-以「系(所)」統計";
 		}
 	}
 }

@@ -103,7 +103,7 @@ namespace IP_Web.Service.Finance.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header = { "財1-4.國立學校財務報表公告網址", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "財務報告公告網址" };
+			string[] sheet_header = { ExportSheetFormName(IsAuthenticated), "設立別", "學校類別", "學校統計處代碼", "學校名稱", "財務報告公告網址" };
 			return sheet_header;
 		}
 

@@ -66,8 +66,9 @@ namespace OpenData.Controllers.Report.Student
         }
         public override string FormName
         {
-            get { return "學11.學校建立跨國學位合作（雙聯學制）之校數-以「校」統計"; }
-        }
+			//get { return "學11.學校建立跨國學位合作（雙聯學制）之校數-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

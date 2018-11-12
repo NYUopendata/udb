@@ -123,7 +123,7 @@ namespace IP_Web.Service.Student.OpenData
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
 			string[] sheet_header =  {
-					"學10.日間學制修讀雙聯學制學生數-以「系(所)」統計","學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別(日間)"
+					ExportSheetFormName(IsAuthenticated),"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別(日間)"
                     //,"在學學生數"
 					, "合作學校國家(地區)區域別"
 					, "修讀雙聯學制學生人數本國學生小計","修讀雙聯學制學生人數本國學生男","修讀雙聯學制學生人數本國學生女"
@@ -145,7 +145,7 @@ namespace IP_Web.Service.Student.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "學10.日間學制修讀雙聯學制學生數-以「系(所)」統計";
 		}
 	}
 }

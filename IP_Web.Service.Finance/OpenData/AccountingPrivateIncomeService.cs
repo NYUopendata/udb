@@ -112,7 +112,7 @@ namespace IP_Web.Service.Finance.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"財2-6.私立學校各項收入情形-以「校」統計", "學年度","學校類別", "學校統計處代碼", "學校"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated), "學年度","學校類別", "學校統計處代碼", "學校"
 						, "學雜費收入金額(單位：千元)", "學雜費收入%"
 						,"推廣及產學收入金額(單位：千元)","推廣及產學收入%"
 						,"補助收入金額(單位：千元)","補助收入%"

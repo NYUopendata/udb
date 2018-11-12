@@ -177,7 +177,7 @@ namespace IP_Web.Service.Student.OpenData
 		{
 			if (IsAuthenticated)
 			{
-				string[] sheet_header =  {"學14-2.退學人數-以「校」統計"
+				string[] sheet_header =  {ExportSheetFormName(IsAuthenticated)
 					,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱", "學制班別", "性別", "在學學生數"
 				  , "退學人數小計"
 					,"因學業成績退學人數","因操行成績退學人數","因志趣不合退學人數"
@@ -189,7 +189,7 @@ namespace IP_Web.Service.Student.OpenData
 			}
 			else
 			{
-				string[] sheet_header =  {"學14-2.退學人數-以「校」統計"
+				string[] sheet_header =  {ExportSheetFormName(IsAuthenticated)
 					,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱", "學制班別", "性別", "在學學生數"
 					, "退學人數小計"
 					,"因學業成績退學人數","因操行成績退學人數","因志趣不合退學人數"
@@ -225,7 +225,7 @@ namespace IP_Web.Service.Student.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "學14-2.退學人數-以「校」統計";
 		}
 	}
 }

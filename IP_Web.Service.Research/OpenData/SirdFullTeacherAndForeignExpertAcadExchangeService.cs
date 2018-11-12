@@ -132,7 +132,7 @@ namespace IP_Web.Service.Research.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"研6-1. 學校及專任教師學術交流活動情形表-以「系、所」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所名稱"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所名稱"
 						,"國家/地區別"
 						,"境外學者來訪人次","專任教師參與人次"
 					//, "境外學者來訪人次-國際學術研討會發表論文", "境外學者來訪人次-國際學術合作", "境外學者來訪人次-演講","境外學者來訪人次-研習活動","境外學者來訪人次-講學"

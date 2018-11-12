@@ -101,7 +101,7 @@ namespace IP_Web.Service.Student.OpenData
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
 			string[] sheet_header =  {
-					"學11.學校建立跨國學位合作（雙聯學制）之校數-以「校」統計"
+					ExportSheetFormName(IsAuthenticated)
 					,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
 					, "合作學校國家(地區)區域別", "建立跨國(境)學位合作(雙聯學制)學校數"
 				   };
@@ -118,7 +118,7 @@ namespace IP_Web.Service.Student.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "學11.學校建立跨國學位合作（雙聯學制）之校數-以「校」統計";
 		}
 	}
 }
