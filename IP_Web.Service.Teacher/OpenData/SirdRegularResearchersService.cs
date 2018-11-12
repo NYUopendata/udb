@@ -126,7 +126,7 @@ namespace IP_Web.Service.Teacher.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header = { "教16-1. 專任研究人員及博士後研究人員表-以「系、所」統計", "學年度", "學期", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "單位名稱", "國籍/地區別", "等級", "有支領彈性薪資之專任研究人員及博士後研究人員數-男", "有支領彈性薪資之專任研究人員及博士後研究人員數-女", "無支領彈性薪資之專任研究人員及博士後研究人員數-小計", "有支領彈性薪資之專任研究人員及博士後研究人員數-男", "無支領彈性薪資之專任研究人員及博士後研究人員數-女", "無支領彈性薪資之專任研究人員及博士後研究人員數-小計" };
+			string[] sheet_header = { ExportSheetFormName(IsAuthenticated), "學年度", "學期", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "單位名稱", "國籍/地區別", "等級", "有支領彈性薪資之專任研究人員及博士後研究人員數-男", "有支領彈性薪資之專任研究人員及博士後研究人員數-女", "無支領彈性薪資之專任研究人員及博士後研究人員數-小計", "有支領彈性薪資之專任研究人員及博士後研究人員數-男", "無支領彈性薪資之專任研究人員及博士後研究人員數-女", "無支領彈性薪資之專任研究人員及博士後研究人員數-小計" };
 
 			return sheet_header;
 		}
@@ -139,7 +139,7 @@ namespace IP_Web.Service.Teacher.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "教16-1. 專任研究人員及博士後研究人員表-以「系、所」統計";
 		}
 	}
 }

@@ -110,7 +110,7 @@ namespace IP_Web.Service.Teacher.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"教6.近3年專任教師數增減比率-以「校」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
 						,"專任教師數106學年度", "專任教師數105學年度" , "專任教師數104學年度",  "專任教師數103學年度"
 						 ,"專任教師增減比率(%) 106學年度", "專任教師增減比率(%) 105學年度" , "專任教師增減比率(%) 104學年度"
 
@@ -129,7 +129,7 @@ namespace IP_Web.Service.Teacher.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "教6.近3年專任教師數增減比率-以「校」統計";
 		}
 	}
 }

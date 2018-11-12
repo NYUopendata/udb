@@ -102,7 +102,7 @@ namespace IP_Web.Service.Teacher.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"教5.日間學制生師比-以「校」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
 					,"日間學生數","日間專任教師(含助教)", "日間生師比"
 				};
 			return sheet_header;
@@ -118,7 +118,7 @@ namespace IP_Web.Service.Teacher.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "教5.日間學制生師比-以「校」統計";
 		}
 	}
 }

@@ -108,7 +108,7 @@ namespace IP_Web.Service.Teacher.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"教10. 編制外專任教師數及其比率-以「校」統計","學年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱"
 						, "專任教師數"
 						, "編制外專任教師數-總數", "編制外專任教師數-教授", "編制外專任教師數-副教授", "編制外專任教師數-助理教授", "編制外專任教師數-講師"
 						//, "編制外專任教師數-專案教學人員小計", "編制外專任教師數-專案教學人員教授", "編制外專任教師數-專案教學人員副教授", "編制外專任教師數-專案教學人員助理教授", "編制外專任教師數-專案教學人員講師"
@@ -133,7 +133,7 @@ namespace IP_Web.Service.Teacher.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "教10. 編制外專任教師數及其比率-以「校」統計";
 		}
 	}
 }

@@ -63,8 +63,9 @@ namespace OpenData.Controllers.Report.Teahcer
         }
         public override string FormName
         {
-            get { return "教4-1.專任教師每週授課時數-以「系(所)」統計"; }
-        }
+			//get { return "教4-1.專任教師每週授課時數-以「系(所)」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

@@ -119,7 +119,7 @@ namespace IP_Web.Service.Teacher.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"教1-2.專任教師數-以「校」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱",  "教師總數", "教師總數男"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱",  "教師總數", "教師總數男"
 					, "教師總數女", "教授男","教授女","副教授男","副教授女","助理教授男","助理教授女","講師男","講師女"
 					,"其他教師男","其他教師女","專任助理教授以上總人數","專任助理教授以上總人數男","專任助理教授以上總人數女"
 					,"專任講師以上總人數","專任講師以上總人數男","專任講師以上總人數女"
@@ -139,7 +139,7 @@ namespace IP_Web.Service.Teacher.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "教1-2.專任教師數-以「校」統計";
 		}
 	}
 }

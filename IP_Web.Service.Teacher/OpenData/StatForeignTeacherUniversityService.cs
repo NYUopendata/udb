@@ -114,7 +114,7 @@ namespace IP_Web.Service.Teacher.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"教3-2.外籍專任教師數-以「校」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "外籍專任教師-教師總數", "外籍專任教師-教師總數男"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "外籍專任教師-教師總數", "外籍專任教師-教師總數男"
 					, "外籍專任教師-教師總數女", "外籍專任教師-教授男","外籍專任教師-教授女","外籍專任教師-副教授男","外籍專任教師-副教授女","外籍專任教師-助理教授男","外籍專任教師-助理教授女","外籍專任教師-講師男","外籍專任教師-講師女"
 					,"外籍專任教師-其他教師男","外籍專任教師-其他教師女"
 
@@ -134,7 +134,7 @@ namespace IP_Web.Service.Teacher.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "教3-2.外籍專任教師數-以「校」統計";
 		}
 	}
 }

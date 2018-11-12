@@ -65,8 +65,9 @@ namespace OpenData.Controllers.Report.Teahcer
         }
         public override string FormName
         {
-            get { return "教10. 編制外專任教師數及其比率-以「校」統計"; }
-        }
+			//get { return "教10. 編制外專任教師數及其比率-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

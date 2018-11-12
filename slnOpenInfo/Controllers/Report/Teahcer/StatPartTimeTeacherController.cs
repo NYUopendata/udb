@@ -63,8 +63,9 @@ namespace OpenData.Controllers.Report.Teahcer
         }
         public override string FormName
         {
-            get { return "教2-1.兼任教師數-以「系(所)」統計"; }
-        }
+			//get { return "教2-1.兼任教師數-以「系(所)」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

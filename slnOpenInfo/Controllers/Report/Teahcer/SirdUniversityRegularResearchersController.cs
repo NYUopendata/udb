@@ -65,8 +65,9 @@ namespace OpenData.Controllers.Report.Teahcer
         }
         public override string FormName
         {
-            get { return "教16-2. 專任研究人員及博士後研究人員表-以「校」統計"; }
-        }
+			//get { return "教16-2. 專任研究人員及博士後研究人員表-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

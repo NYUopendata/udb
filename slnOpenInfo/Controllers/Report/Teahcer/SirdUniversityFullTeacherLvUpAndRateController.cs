@@ -62,8 +62,9 @@ namespace OpenData.Controllers.Report.Teahcer
         }
         public override string FormName
         {
-            get { return "教7.專任教師升等通過人數及其通過比率-以「校」統計"; }
-        }
+			//get { return "教7.專任教師升等通過人數及其通過比率-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

@@ -62,8 +62,9 @@ namespace OpenData.Controllers.Report.Teahcer
         }
         public override string FormName
         {
-            get { return "教13. 學校學術主管不符合聘任資格統計表-以「校」統計"; }
-        }
+			//get { return "教13. 學校學術主管不符合聘任資格統計表-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

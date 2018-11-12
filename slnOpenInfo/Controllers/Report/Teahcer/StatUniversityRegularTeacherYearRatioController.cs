@@ -62,8 +62,9 @@ namespace OpenData.Controllers.Report.Teahcer
         }
         public override string FormName
         {
-            get { return "教6.近3年專任教師數增減比率-以「校」統計"; }
-        }
+			//get { return "教6.近3年專任教師數增減比率-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

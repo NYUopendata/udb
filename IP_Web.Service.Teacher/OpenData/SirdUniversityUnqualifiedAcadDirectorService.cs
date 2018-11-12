@@ -99,7 +99,7 @@ namespace IP_Web.Service.Teacher.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"教13. 學校學術主管不符合聘任資格統計表-以「校」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
 					,"身分類別","學術主管不符合聘任資格之單位名稱"
 				};
 			return sheet_header;
@@ -115,7 +115,7 @@ namespace IP_Web.Service.Teacher.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "教13. 學校學術主管不符合聘任資格統計表-以「校」統計";
 		}
 	}
 }
