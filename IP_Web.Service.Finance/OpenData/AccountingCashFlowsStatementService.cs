@@ -140,7 +140,7 @@ namespace IP_Web.Service.Finance.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "財1-1.國立學校可用資金、本年度現金增減情形-以「校」統計";
 		}
 	}
 }

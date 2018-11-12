@@ -119,7 +119,7 @@ namespace IP_Web.Service.Finance.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "財1-3.國立學校負債占總資產比率-以「校」統計";
 		}
 	}
 }

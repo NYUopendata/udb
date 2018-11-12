@@ -62,8 +62,9 @@ namespace OpenData.Controllers.Report.Finance
         }
         public override string FormName
         {
-            get { return "財1-2.國立學校學雜費收入占總收入比率-以「校」統計"; }
-        }
+			//get { return "財1-2.國立學校學雜費收入占總收入比率-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

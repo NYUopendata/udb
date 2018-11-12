@@ -126,7 +126,7 @@ namespace IP_Web.Service.Finance.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "財1-5.國立學校財務相關比率-以「校」統計";
 		}
 	}
 }

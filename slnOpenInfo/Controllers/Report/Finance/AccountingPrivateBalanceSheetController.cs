@@ -30,11 +30,11 @@ namespace OpenData.Controllers.Report.Finance
     {
         // GET: StatUniversityRegistrationRateStatistics
         public AccountingPrivateBalanceSheetController()
-            : this(new AccountingBalanceSheetService())
+            : this(new AccountingPrivateBalanceSheetService())
         {
 
         }
-        public AccountingPrivateBalanceSheetController(AccountingBalanceSheetService service)
+        public AccountingPrivateBalanceSheetController(AccountingPrivateBalanceSheetService service)
             : base(service)
         {
 
@@ -63,23 +63,26 @@ namespace OpenData.Controllers.Report.Finance
 
         public override string FormName
         {
-            get { return "財2-3.私立學校負債占總資產比率-以「校」統計"; }
-        }
+            //get { return "財2-3.私立學校負債占總資產比率-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get
             {
-                string[] sheet_header =  {this.FormName,"年度別", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "負債金額(單位：千元)", "總資產金額(單位：千元)", "負債占總資產比率" };
-                return sheet_header;
+				//string[] sheet_header =  {this.FormName,"年度別", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "負債金額(單位：千元)", "總資產金額(單位：千元)", "負債占總資產比率" };
+				//return sheet_header;
+				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
             }
         }
         public override string[] SheetColumn
         {
             get
             {
-                string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT" };
-                return columnList;
-            }
+				//string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT" };
+				//return columnList;
+				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+			}
         }
         public override IEnumerable<AccountingBalanceSheetViewModel> FilterExecuting(string Parameter)
         {

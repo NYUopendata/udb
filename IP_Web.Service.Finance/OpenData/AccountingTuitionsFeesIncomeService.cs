@@ -115,7 +115,7 @@ namespace IP_Web.Service.Finance.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "財1-2.國立學校學雜費收入占總收入比率-以「校」統計";
 		}
 	}
 }

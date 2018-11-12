@@ -64,8 +64,9 @@ namespace OpenData.Controllers.Report.Finance
 
         public override string FormName
         {
-            get { return "財1-4.國立學校財務報表公告網址"; }
-        }
+			//get { return "財1-4.國立學校財務報表公告網址"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

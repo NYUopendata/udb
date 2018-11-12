@@ -63,7 +63,8 @@ namespace OpenData.Controllers.Report.Finance
 
 		public override string FormName
 		{
-			get { return "財2-10.私立學校收支餘絀情形表-以「校」統計"; }
+			//get { return "財2-10.私立學校收支餘絀情形表-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
 		}
 		public override string[] SheetHeader
 		{

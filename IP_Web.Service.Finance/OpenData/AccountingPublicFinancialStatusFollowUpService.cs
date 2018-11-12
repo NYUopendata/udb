@@ -133,7 +133,7 @@ namespace IP_Web.Service.Finance.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "財1-6.查核國立各校財務狀況結果及追蹤辦理情形-以「校」統計";
 		}
 	}
 }

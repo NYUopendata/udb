@@ -32,11 +32,11 @@ namespace OpenData.Controllers.Report.Finance
     {
         // GET: StatUniversityRegistrationRateStatistics
         public AccountingPrivateFinanceUrlController()
-            : this(new AccountingFinanceUrlService())
+            : this(new AccountingPrivateFinanceUrlService())
         {
 
         }
-        public AccountingPrivateFinanceUrlController(AccountingFinanceUrlService service)
+        public AccountingPrivateFinanceUrlController(AccountingPrivateFinanceUrlService service)
             : base(service)
         {
 
@@ -65,8 +65,9 @@ namespace OpenData.Controllers.Report.Finance
 
         public override string FormName
         {
-            get { return "財2-4.私立學校財務報表公告網址"; }
-        }
+			//get { return "財2-4.私立學校財務報表公告網址"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

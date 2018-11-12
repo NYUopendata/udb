@@ -115,7 +115,7 @@ namespace IP_Web.Service.Finance.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "財1-4.國立學校財務報表公告網址";
 		}
 	}
 }

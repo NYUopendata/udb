@@ -137,7 +137,7 @@ namespace IP_Web.Service.Finance.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "財2-6.私立學校各項收入情形-以「校」統計";
 		}
 	}
 }

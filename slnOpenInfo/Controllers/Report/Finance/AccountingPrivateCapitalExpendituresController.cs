@@ -63,8 +63,9 @@ namespace OpenData.Controllers.Report.Finance
 
         public override string FormName
         {
-            get { return "財2-8.私立學校各項資本支出情形-以「校」統計"; }
-        }
+			//get { return "財2-8.私立學校各項資本支出情形-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

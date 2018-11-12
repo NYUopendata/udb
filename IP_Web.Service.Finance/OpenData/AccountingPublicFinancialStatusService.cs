@@ -129,7 +129,7 @@ namespace IP_Web.Service.Finance.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "查核國立各校財務狀況之結果-以「校」統計";
 		}
 	}
 }
