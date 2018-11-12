@@ -119,14 +119,14 @@ namespace IP_Web.Service.Student.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"學17-1.日間學士班以下學生校外實習情形-以「系(所)」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "系所代碼", "系所名稱","學制班別", "實習屬性", "實習場所國家(地區)區域別", "實習場所"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "系所代碼", "系所名稱","學制班別", "實習屬性", "實習場所國家(地區)區域別", "實習場所"
                     , "實習時間", "實習人數(次)", "實習總時數" };
 			return sheet_header;
 		}
 
 		public override string[] ExportSheetColumn(bool IsAuthenticated)
 		{
-			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "ISCED_ID", "ISCED_NAME","HEIP_SYSTEM_NAME","TRAINING_CREDIT","AREA_NAME"
+			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "ISCED_ID", "ISCED_NAME","HEIP_SYSTEM_NAME","TRAINING_CREDIT","AREA"
                         ,"TRAINING_AREA", "TRAINING_PERIOD", "D_6_COUNT", "D_7_COUNT" };
 			return columnList;
 		}
