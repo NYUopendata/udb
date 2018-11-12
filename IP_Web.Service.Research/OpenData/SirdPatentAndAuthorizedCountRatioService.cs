@@ -135,7 +135,7 @@ namespace IP_Web.Service.Research.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "研3.學校申請專利、新品種及授權件數-以「校」統計";
 		}
 	}
 }

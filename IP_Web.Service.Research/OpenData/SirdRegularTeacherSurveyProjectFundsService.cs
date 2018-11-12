@@ -124,7 +124,7 @@ namespace IP_Web.Service.Research.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "研5.專任教師獲資助「學術研究」計畫經費及其每師平均承接金額-以「校」統計";
 		}
 	}
 }

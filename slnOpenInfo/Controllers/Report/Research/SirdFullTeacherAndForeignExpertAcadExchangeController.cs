@@ -61,7 +61,8 @@ namespace OpenData.Controllers.Report.Research
         }
         public override string FormName
         {
-            get { return Service.ExportSheetFormName(User.Identity.IsAuthenticated); }
+			//get { return "研6-1. 學校及專任教師學術交流活動情形表-以「系、所」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
         }
         public override string[] SheetHeader
         {

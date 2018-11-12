@@ -126,7 +126,7 @@ namespace IP_Web.Service.Research.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "研4.學校各種智慧財產權衍生運用總金額-以「校」統計";
 		}
 	}
 }

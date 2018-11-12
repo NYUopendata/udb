@@ -61,8 +61,9 @@ namespace OpenData.Controllers.Report.Research
         }
         public override string FormName
         {
-            get { return "研1.學校承接各單位資助「各類計畫經費」及其每師平均承接金額-以「校」統計"; }
-        }
+			//get { return "研1.學校承接各單位資助「各類計畫經費」及其每師平均承接金額-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

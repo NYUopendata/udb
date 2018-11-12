@@ -115,7 +115,7 @@ namespace IP_Web.Service.Research.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "研7. 學校辦理國際及兩岸學術交流活動統計-以「校」統計";
 		}
 	}
 }

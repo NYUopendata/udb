@@ -61,8 +61,9 @@ namespace OpenData.Controllers.Report.Research
         }
         public override string FormName
         {
-            get { return "研4.學校各種智慧財產權衍生運用總金額-以「校」統計"; }
-        }
+			//get { return "研4.學校各種智慧財產權衍生運用總金額-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

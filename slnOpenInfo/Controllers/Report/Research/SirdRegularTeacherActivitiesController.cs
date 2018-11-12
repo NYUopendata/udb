@@ -61,8 +61,9 @@ namespace OpenData.Controllers.Report.Research
         }
         public override string FormName
         {
-            get { return "研9-1.專任教師展演活動-以「系(所)」統計"; }
-        }
+			//get { return "研9-1.專任教師展演活動-以「系(所)」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

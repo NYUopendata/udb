@@ -61,8 +61,9 @@ namespace OpenData.Controllers.Report.Research
         }
         public override string FormName
         {
-            get { return "研3.學校申請專利、新品種及授權件數-以「校」統計"; }
-        }
+			//get { return "研3.學校申請專利、新品種及授權件數-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

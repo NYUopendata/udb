@@ -134,7 +134,7 @@ namespace IP_Web.Service.Research.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "研1.學校承接各單位資助「各類計畫經費」及其每師平均承接金額-以「校」統計";
 		}
 	}
 }

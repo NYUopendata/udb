@@ -112,7 +112,7 @@ namespace IP_Web.Service.Research.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "研6-2. 學校及專任教師學術交流活動情形表-以「校」統計";
 		}
 	}
 }

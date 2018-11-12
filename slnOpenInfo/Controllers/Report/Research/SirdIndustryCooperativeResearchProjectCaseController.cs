@@ -61,8 +61,9 @@ namespace OpenData.Controllers.Report.Research
         }
         public override string FormName
         {
-            get { return "研8.學校承接產學計畫案件數表-以「校」統計"; }
-        }
+			//get { return "研8.學校承接產學計畫案件數表-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get
