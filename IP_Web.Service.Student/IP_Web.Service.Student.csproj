@@ -47,6 +47,7 @@
   <ItemGroup>
     <Compile Include="Class1.cs" />
     <Compile Include="OpenData\Interface\ISirdContinuingEducationAndExchangeStudentService.cs" />
+    <Compile Include="OpenData\Interface\ISirdUniversityStudentOutsideSchoolTrainingService.cs" />
     <Compile Include="OpenData\Interface\ISirdStudentOutsideSchoolTrainingService.cs" />
     <Compile Include="OpenData\Interface\ISirdParticipationService.cs" />
     <Compile Include="OpenData\Interface\ISirdJointDualTransnationalDegreeService.cs" />
@@ -73,6 +74,7 @@
     <Compile Include="OpenData\Interface\IStatUniversityStudentService.cs" />
     <Compile Include="OpenData\Interface\IStatUniversitySuspendStudentService.cs" />
     <Compile Include="OpenData\SirdContinuingEducationAndExchangeStudentService.cs" />
+    <Compile Include="OpenData\SirdUniversityStudentOutsideSchoolTrainingService.cs" />
     <Compile Include="OpenData\SirdStudentOutsideSchoolTrainingService.cs" />
     <Compile Include="OpenData\SirdParticipationService.cs" />
     <Compile Include="OpenData\SirdJointDualTransnationalDegreeService.cs" />
@@ -93,6 +95,7 @@
     <Compile Include="OpenData\StatUniversityStudentService.cs" />
     <Compile Include="OpenData\StatUniversitySuspendStudentService.cs" />
     <Compile Include="OpenData\ViewModel\SirdContinuingEducationAndExchangeStudentViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\SirdUniversityStudentOutsideSchoolTrainingViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdStudentOutsideSchoolTrainingViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdParticipationViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdJointDualTransnationalDegreeViewModel.cs" />

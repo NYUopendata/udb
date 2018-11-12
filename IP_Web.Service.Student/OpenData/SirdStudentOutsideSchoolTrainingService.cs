@@ -75,7 +75,7 @@ namespace IP_Web.Service.Student.OpenData
 
         public override List<SirdStudentOutsideSchoolTrainingViewModel> GetAll()
         {
-            return ReadData(x => x.ACTIVE.Equals("N"));            
+            return ReadData(x => x.ACTIVE.Equals("Y"));            
         }
 
         public override List<SirdStudentOutsideSchoolTrainingViewModel> GetAll(Expression<Func<OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW, bool>> whereCondition)
