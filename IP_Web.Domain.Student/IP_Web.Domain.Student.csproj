@@ -49,6 +49,7 @@
     <Compile Include="Domain\Entities\RptStatStudent.cs" />
     <Compile Include="Domain\Entities\RptStatStudentItem.cs" />
     <Compile Include="OpenData\Interface\ISirdContinuingEducationAndExchangeStudent.cs" />
+    <Compile Include="OpenData\Interface\ISirdStudentOutsideSchoolTraining.cs" />
     <Compile Include="OpenData\Interface\ISirdParticipation.cs" />
     <Compile Include="OpenData\Interface\ISirdJointDualTransnationalDegree.cs" />
     <Compile Include="OpenData\Interface\ISirdJointDualDegreeStudent.cs" />
@@ -59,7 +60,7 @@
     <Compile Include="OpenData\Interface\ISirdStudySituationMinor.cs" />
     <Compile Include="OpenData\Interface\IStatDepartmentRegistrationRate.cs" />
     <Compile Include="OpenData\Interface\IStatDropOutStudent.cs" />
-    <Compile Include="OpenData\Interface\IsirdFreshmanSource.cs" />
+    <Compile Include="OpenData\Interface\ISirdFreshmanSource.cs" />
     <Compile Include="OpenData\Interface\IStatStudentOverseasHK.cs" />
     <Compile Include="OpenData\Interface\IStatStudentChina.cs" />
     <Compile Include="OpenData\Interface\IStatStudentForeign.cs" />
@@ -74,6 +75,7 @@
     <Compile Include="OpenData\Interface\IStatUniversityStudent.cs" />
     <Compile Include="OpenData\Interface\IStatUniversitySuspendStudent.cs" />
     <Compile Include="OpenData\SirdContinuingEducationAndExchangeStudent.cs" />
+    <Compile Include="OpenData\SirdStudentOutsideSchoolTraining.cs" />
     <Compile Include="OpenData\SirdParticipation.cs" />
     <Compile Include="OpenData\SirdJointDualTransnationalDegree.cs" />
     <Compile Include="OpenData\SirdJointDualDegreeStudent.cs" />
