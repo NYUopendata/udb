@@ -133,7 +133,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"校5.圖書館統計-以「校」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
                         //圖書收藏冊數 總類	哲學類	宗教類	自然科學類	應用科學類	社會科學類	史地類(含世界史地類)	語言文學類	藝術類
                     , "圖書收藏冊數-中文圖書-總類", "圖書收藏冊數-中文圖書-哲學類", "圖書收藏冊數-中文圖書-宗教類", "圖書收藏冊數-中文圖書-自然科學類", "圖書收藏冊數-中文圖書-應用科學類", "圖書收藏冊數-中文圖書-社會科學類", "圖書收藏冊數-中文圖書-史地類(含世界史地類)", "圖書收藏冊數-中文圖書-語言文學類", "圖書收藏冊數-中文圖書-藝術類"
 					,"圖書收藏冊數-外文圖書","期刊合訂本(含未以圖書編目/冊數)"
@@ -156,7 +156,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "校5.圖書館統計-以「校」統計";
 		}
 	}
 }

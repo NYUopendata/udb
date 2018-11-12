@@ -67,8 +67,9 @@ namespace OpenData.Controllers.Report.School
         }
         public override string FormName
         {
-            get { return "校11.學校以「自籌經費」提供學生之助學金額-以「校」統計"; }
-        }
+			//get { return "校11.學校以「自籌經費」提供學生之助學金額-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

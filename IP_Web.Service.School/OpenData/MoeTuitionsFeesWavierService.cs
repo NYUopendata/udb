@@ -103,7 +103,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"校12.學雜費減免人數-以「校」統計","學年度", "學期", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "學期", "設立別", "學校類別","學校統計處代碼", "學校名稱"
 						,"小計","低收入戶學生","中低收入戶學生","身心障礙學生及身心障礙人士子女","特殊境遇家庭之子女","原住民學生"
 				};
 			return sheet_header;
@@ -119,7 +119,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "校12.學雜費減免人數-以「校」統計";
 		}
 	}
 }

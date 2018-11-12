@@ -61,8 +61,9 @@ namespace OpenData.Controllers.Report.School
         }
         public override string FormName
         {
-            get { return "校2. 日間學士班以下專業必、選修實際開設學分數-「以系(所)」統計"; }
-        }
+			//get { return "校2. 日間學士班以下專業必、選修實際開設學分數-「以系(所)」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

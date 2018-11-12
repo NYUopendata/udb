@@ -111,7 +111,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"校8.學生宿舍床位數及其比率-以「校」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","縣市別"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","縣市別"
 						,"申請學校宿舍人數(A)","學生實際住宿情形-自有宿舍住宿人數-小計(B)","學生實際住宿情形-自有宿舍住宿人數-男","學生實際住宿情形-自有宿舍住宿人數-女"
 						,"學生實際住宿情形-學校租賃宿舍住宿人數-小計(C)","學生實際住宿情形-學校租賃宿舍住宿人數-男","學生實際住宿情形-學校租賃宿舍住宿人數-女"
 						,"學校提供住宿之比率D=(B+C)/A"
@@ -133,7 +133,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "校8.學生宿舍床位數及其比率-以「校」統計";
 		}
 	}
 }

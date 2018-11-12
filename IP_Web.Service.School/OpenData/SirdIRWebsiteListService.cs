@@ -99,7 +99,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"校14.學校課程、採購及校務資訊公開網址-以「校」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
 						,"課程資訊公開網址"
 						,"採購案件公告網址"
 						,"學校資訊公開網址"
@@ -120,7 +120,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "校14.學校課程、採購及校務資訊公開網址-以「校」統計";
 		}
 	}
 }

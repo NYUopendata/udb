@@ -61,8 +61,9 @@ namespace OpenData.Controllers.Report.School
         }
         public override string FormName
         {
-            get { return "校14.學校課程、採購及校務資訊公開網址-以「校」統計"; }
-        }
+			//get { return "校14.學校課程、採購及校務資訊公開網址-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

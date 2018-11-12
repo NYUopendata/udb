@@ -105,7 +105,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"校11.學校以「自籌經費」提供學生之助學金額-以「校」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "生活助學金", "緊急紓困助學金", "住宿優惠"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "生活助學金", "緊急紓困助學金", "住宿優惠"
 					, "工讀助學金", "研究生獎助學金" };
 			return sheet_header;
 		}
@@ -118,7 +118,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "校11.學校以「自籌經費」提供學生之助學金額-以「校」統計";
 		}
 	}
 }

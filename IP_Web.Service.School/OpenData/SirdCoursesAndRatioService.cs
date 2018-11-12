@@ -114,7 +114,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"校4.日間學士班以下學校課程授課人數及其比率-以「校」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
 						,"學制班別(日間)"
 						,"科目類別"
 						,"必選修"
@@ -137,7 +137,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "校4.日間學士班以下學校課程授課人數及其比率-以「校」統計";
 		}
 	}
 }

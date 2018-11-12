@@ -111,7 +111,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"校13.私立學校董事、監察人名單及其任期資訊-以「校」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
 						,"學校財團法人名稱"
 						,"類別"
 						,"性別"
@@ -135,7 +135,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "校13.私立學校董事、監察人名單及其任期資訊-以「校」統計";
 		}
 	}
 }

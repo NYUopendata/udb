@@ -61,8 +61,9 @@ namespace OpenData.Controllers.Report.School
         }
         public override string FormName
         {
-            get { return "校6.近3年學校購買圖書資料費及其每生平均經費-以「校」統計"; }
-        }
+			//get { return "校6.近3年學校購買圖書資料費及其每生平均經費-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

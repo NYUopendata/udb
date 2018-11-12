@@ -61,8 +61,9 @@ namespace OpenData.Controllers.Report.School
         }
         public override string FormName
         {
-            get { return "校13.私立學校董事、監察人名單及其任期資訊-以「校」統計"; }
-        }
+			//get { return "校13.私立學校董事、監察人名單及其任期資訊-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

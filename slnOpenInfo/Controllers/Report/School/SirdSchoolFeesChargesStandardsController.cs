@@ -61,8 +61,9 @@ namespace OpenData.Controllers.Report.School
         }
         public override string FormName
         {
-            get { return "校1-1.日間學制班以下學費、雜費收費基準-以「系(所)」統計"; }
-        }
+			//get { return "校1-1.日間學制班以下學費、雜費收費基準-以「系(所)」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

@@ -104,7 +104,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated)
 						,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
 						, "在學學生數-小計"
 						, "在學學生數-男"
@@ -125,7 +125,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計";
 		}
 	}
 }

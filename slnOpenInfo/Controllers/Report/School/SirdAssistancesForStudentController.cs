@@ -61,8 +61,9 @@ namespace OpenData.Controllers.Report.School
         }
         public override string FormName
         {
-            get { return "校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計"; }
-        }
+			//get { return "校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

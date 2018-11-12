@@ -65,8 +65,9 @@ namespace OpenData.Controllers.Report.School
         }
         public override string FormName
         {
-            get { return "校3.日間學士班以下畢業學分結構-以「系(所)」統計"; }
-        }
+			//get { return "校3.日間學士班以下畢業學分結構-以「系(所)」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
         public override string[] SheetHeader
         {
             get

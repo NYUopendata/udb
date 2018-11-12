@@ -113,7 +113,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"校1-2.日間學士班以下學費、雜費收費基準-以「學院」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
 						,"日間學制學士班學雜費收費基準(單位：元)-醫學系"
 						,"日間學制學士班學雜費收費基準(單位：元)-牙醫學系"
 						,"日間學制學士班學雜費收費基準(單位：元)-醫學院"
@@ -142,7 +142,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "校1-2.日間學士班以下學費、雜費收費基準-以「學院」統計";
 		}
 	}
 }

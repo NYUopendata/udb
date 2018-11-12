@@ -69,8 +69,9 @@ namespace OpenData.Controllers.Report.School
         }
         public override string FormName
         {
-            get { return "校9.提供一年級學生住宿人數及其比率-以「校」統計"; }
-        }
+			//get { return "校9.提供一年級學生住宿人數及其比率-以「校」統計"; }
+			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+		}
 
         public override string[] SheetHeader
         {

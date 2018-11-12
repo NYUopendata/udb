@@ -111,7 +111,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {"校6.近3年學校購買圖書資料費及其每生平均經費-以「校」統計","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
 						,"104學年度購買圖書經費","104學年度學生數","104學年度每生平均圖書經費"
 						,"103學年度購買圖書經費","103學年度學生數","103學年度每生平均圖書經費"
 						,"102學年度購買圖書經費","102學年度學生數","102學年度每生平均圖書經費"
@@ -133,7 +133,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			throw new NotImplementedException();
+			return "校6.近3年學校購買圖書資料費及其每生平均經費-以「校」統計";
 		}
 	}
 }
