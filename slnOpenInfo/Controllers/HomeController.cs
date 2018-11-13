@@ -47,7 +47,7 @@ namespace OpenData.Controllers
 			
 			SysNoticeService sysNotice = new SysNoticeService();
 
-			IQueryable<SysNoticeViewModel> sysNoticeList = sysNotice.GetAll().Where(x => x.WEB_SITE.ToUpper().Contains("OPENDATA")).AsQueryable();
+			IQueryable<SysNoticeViewModel> sysNoticeList = sysNotice.GetAll().Where(x => x.WEB_SITE.ToUpper().Contains("OPENDATA")).OrderByDescending(x=>x.RPT_SEQ).AsQueryable();
 
 			var vNotice_List = await (from stat in HeipDb.SYS_OPENINFO_NOTICE_BOARD
 									  select new SYS_NOTICE_BOARD
