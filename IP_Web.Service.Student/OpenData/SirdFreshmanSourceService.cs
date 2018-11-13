@@ -34,50 +34,52 @@ namespace IP_Web.Service.Student.OpenData
             return result;
         }
 
-        private List<SirdFreshmanSourceViewModel> ReadData(Expression<Func<OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW, bool>> whereCondition)
-        {
-        List<SirdFreshmanSourceViewModel> resultTable;
-            using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("OpenDataSirdFreshmanSourceReportViewModel"))
-            {
-                var query = (from opendata in db.OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW.Where(whereCondition)
-                             //where opendataStudent.ACTIVE.Equals("Y") 
-                             select new SirdFreshmanSourceViewModel()
-                             {
-                                 YEAR = (int)opendata.YEAR,                                 
-                                 UNIVERSITY_ID = opendata.UNIVERSITY_ID,
-                                 UNIVERSITY_KEY = opendata.UNIVERSITY_KEY,
-                                 BUILD_TYPE_ID = opendata.BUILD_TYPE_ID,
-                                 UNIVERSITY_TYPE_ID = opendata.UNIVERSITY_TYPE_ID,                                 
-                                 HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID,
-                                 BUILD_TYPE_NAME = opendata.BUILD_TYPE_NAME,
-                                 UNIVERSITY_TYPE_NAME = opendata.UNIVERSITY_TYPE_NAME,
-                                 UNIVERSITY_NAME = opendata.UNIVERSITY_NAME,                                 
-                                 HEIP_SYSTEM_NAME = opendata.HEIP_SYSTEM_NAME,
-                                 CITY = opendata.CITY,
-                                 TOWN = opendata.TOWN,
-                                 D_6_COUNT = (int)opendata.D_6_COUNT,
-                                 D_7_COUNT = (int)opendata.D_7_COUNT,
-                                 D_8_COUNT = (int)opendata.D_8_COUNT,
-                                 ACTIVE = opendata.ACTIVE,
-                                 SORTING_CODE = (int)opendata.SORTING_CODE,
-                             }).OrderBy(x => x.YEAR)
-                             .ThenBy(x => x.UNIVERSITY_ID)
-                             .ThenBy(x => x.SORTING_CODE).AsNoTracking();
-                resultTable = query.ToList();
-                db.Dispose();
-            }
+        //private List<SirdFreshmanSourceViewModel> ReadData(Expression<Func<OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //List<SirdFreshmanSourceViewModel> resultTable;
+        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("OpenDataSirdFreshmanSourceReportViewModel"))
+        //    {
+        //        var query = (from opendata in db.OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW.Where(whereCondition)
+        //                     //where opendataStudent.ACTIVE.Equals("Y") 
+        //                     select new SirdFreshmanSourceViewModel()
+        //                     {
+        //                         YEAR = (int)opendata.YEAR,                                 
+        //                         UNIVERSITY_ID = opendata.UNIVERSITY_ID,
+        //                         UNIVERSITY_KEY = opendata.UNIVERSITY_KEY,
+        //                         BUILD_TYPE_ID = opendata.BUILD_TYPE_ID,
+        //                         UNIVERSITY_TYPE_ID = opendata.UNIVERSITY_TYPE_ID,                                 
+        //                         HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID,
+        //                         BUILD_TYPE_NAME = opendata.BUILD_TYPE_NAME,
+        //                         UNIVERSITY_TYPE_NAME = opendata.UNIVERSITY_TYPE_NAME,
+        //                         UNIVERSITY_NAME = opendata.UNIVERSITY_NAME,                                 
+        //                         HEIP_SYSTEM_NAME = opendata.HEIP_SYSTEM_NAME,
+        //                         CITY = opendata.CITY,
+        //                         TOWN = opendata.TOWN,
+        //                         D_6_COUNT = (int)opendata.D_6_COUNT,
+        //                         D_7_COUNT = (int)opendata.D_7_COUNT,
+        //                         D_8_COUNT = (int)opendata.D_8_COUNT,
+        //                         ACTIVE = opendata.ACTIVE,
+        //                         SORTING_CODE = (int)opendata.SORTING_CODE,
+        //                     }).OrderBy(x => x.YEAR)
+        //                     .ThenBy(x => x.UNIVERSITY_ID)
+        //                     .ThenBy(x => x.SORTING_CODE).AsNoTracking();
+        //        resultTable = query.ToList();
+        //        db.Dispose();
+        //    }
 
-            return resultTable.ToList();
-        }
+        //    return resultTable.ToList();
+        //}
 
         public override List<SirdFreshmanSourceViewModel> GetAll()
         {
-            return ReadData(x => x.ACTIVE.Equals("Y"));
+            return Entity.GetQueryable().Where(x => x.ACTIVE.Equals("Y")).Select(AutoMapper.Mapper.Map<OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW, SirdFreshmanSourceViewModel>).ToList();
+            //return ReadData(x => x.ACTIVE.Equals("Y"));
         }
 
         public override List<SirdFreshmanSourceViewModel> GetAll(Expression<Func<OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW, bool>> whereCondition)
         {
-            return ReadData(whereCondition);
+            return Entity.GetQueryable().Where(whereCondition).Select(AutoMapper.Mapper.Map<OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW, SirdFreshmanSourceViewModel>).ToList();
+            //return ReadData(whereCondition);
         }
 
         public override SirdFreshmanSourceViewModel GetSingle(string pk)
