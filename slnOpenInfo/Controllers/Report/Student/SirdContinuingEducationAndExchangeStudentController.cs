@@ -21,12 +21,14 @@ using System.IO;
 using System.Runtime.Serialization.Json;
 using System.Text;
 using OpenData.Models.ViewModel;
-using OpenData.Models.PageParameter.Student;
+
 using OpenData.Models.ComBoBoxList;
-using OpenData.Models.PageParameter;
+
 using Newtonsoft.Json;
 using OpenData.Models.CardModel.Student;
 using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Service.Student.OpenData.PageParameter;
+using IP_Web.ReportBase.PageParameter;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -107,7 +109,7 @@ namespace OpenData.Controllers.Report.Student
         }
         public override IEnumerable<SirdContinuingEducationAndExchangeStudentViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdContinuingEducationAndExchangeStudentViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<SirdContinuingEducationAndExchangeStudentViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdContinuingEducationAndExchangeStudentParameterRequest parameters = ParameterTranslate.Deserialize<SirdContinuingEducationAndExchangeStudentParameterRequest>(Parameter);
@@ -136,11 +138,11 @@ namespace OpenData.Controllers.Report.Student
                 base.CurrentPageNumber = parameters.PageNumber;
                 base.CurrentPageSize = parameters.PageSize;
 
-				FilterData.AsQueryable().OrderBy(x => x.YEAR)							 
-							            .ThenBy(x => x.UNIVERSITY_ID)
-							            .ThenBy(x=>x.ISCED_ID)
-							            .ThenBy(x=>x.SORTING_CODE)
-							            .AsNoTracking();
+				//FilterData.AsQueryable().OrderBy(x => x.YEAR)							 
+				//			            .ThenBy(x => x.UNIVERSITY_ID)
+				//			            .ThenBy(x=>x.ISCED_ID)
+				//			            .ThenBy(x=>x.SORTING_CODE)
+				//			            .AsNoTracking();
 			}
 			return FilterData;
         }
