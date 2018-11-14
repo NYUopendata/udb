@@ -13,8 +13,10 @@ namespace OpenData.Controllers
         // GET: Historical
         public ActionResult Index()
         {
-            return View();
-        }
+			// return View();
+			//2018/11/14 開會過後，維持原樣是跨年度查詢，不增加106年度下載
+			return View("DataDownload_From_105"); 
+		}
 
 		[Route("DataDownload/{Year}")]
 		public ActionResult DataDownload(/*string RptType,*/ string Year)
