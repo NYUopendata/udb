@@ -50,6 +50,12 @@ namespace ImportExcel
         private List<string> lstsql = new List<string>();
         private List<string> ErrorListSql = new List<string>();
 
+        private List<College> ErrorCollegeList = new List<College>();
+        private List<Department> ErrorDepartmentList = new List<Department>();
+        private List<Educationalsystem> ErrorSchoolSystemList = new List<Educationalsystem>();
+        private List<Teacher> ErrorTeacherList = new List<Teacher>();
+        private List<ReportImportErrorViewModel> ImportErrorList = new List<ReportImportErrorViewModel>();
+
         public FrmRptQueryImport()
         {
             InitializeComponent();
@@ -649,7 +655,7 @@ namespace ImportExcel
             if (!string.IsNullOrEmpty(strComment))
                 obj.COMMENT = strComment;
 
-            if (!UniversityList.Any(x => x.Key.Equals(UniversityKey)))
+            if (UniversityList.Any(x => x.Key.Equals(UniversityKey)))
                 UniversityList[UniversityKey].AddDetail(obj);
         }
 
@@ -737,7 +743,10 @@ namespace ImportExcel
             if (UniversityList.Any(x => x.Key.Equals(objcollege.CUSTOMIEZ_UNIVERSITY_ID)))
                 UniversityList[objcollege.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Add(objcollege.CUSTOMIEZ_COLLEGE_ID, objcollege);
             else
-                ErrorListSql.Add(AddWrongCollege(objcollege));
+            {
+                ErrorCollegeList.Add(objcollege);
+                //ErrorListSql.Add(AddWrongCollege(objcollege));
+            }
         }
 
         /// <summary>
@@ -886,7 +895,10 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')"
                 }
             }
             if (!IsAdded)
-                ErrorListSql.Add(AddWrongDepartment(objDep));
+            {
+                ErrorDepartmentList.Add(objDep);
+                //ErrorListSql.Add(AddWrongDepartment(objDep));
+            }
         }
 
         /// <summary>
@@ -1034,7 +1046,11 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
                 }
             }
             if (!SystemNotFind)
-                ErrorListSql.Add(AddWrongSystem(objedu, "無法匯入資料列"));
+            {
+                objedu.Comment = "無法匯入資料列";
+                ErrorSchoolSystemList.Add(objedu);
+                //ErrorListSql.Add(AddWrongSystem(objedu, "無法匯入資料列"));
+            }
         }
 
         /// <summary>
@@ -1204,55 +1220,59 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
             string AgentName = GetCellValue(datarow, headerRow, "代理人姓名");
             objTeacher.AGENT_NAME = AgentName == string.Empty ? "無" : AgentName;
 
-            try
+            bool Teacher_Not_Find = false;
+            if (Unit.Equals("Department"))
             {
-                bool Teacher_Not_Find = false;
-                if (Unit.Equals("Department"))
+                if (string.IsNullOrEmpty(objTeacher.CUSTOMIEZ_TEACHER_ID))
+                    objTeacher.CUSTOMIEZ_TEACHER_ID = Guid.NewGuid().ToString();
+                if (UniversityList.ContainsKey(objTeacher.CUSTOMIEZ_UNIVERSITY_ID))
                 {
-                    if (string.IsNullOrEmpty(objTeacher.CUSTOMIEZ_TEACHER_ID))
-                        objTeacher.CUSTOMIEZ_TEACHER_ID = Guid.NewGuid().ToString();
-                    if (UniversityList.ContainsKey(objTeacher.CUSTOMIEZ_UNIVERSITY_ID))
+                    if (UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(c => c.Key.Equals(objTeacher.CUSTOMIEZ_COLLEGE_ID)))
                     {
-                        if (UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(c => c.Key.Equals(objTeacher.CUSTOMIEZ_COLLEGE_ID)))
+                        if (UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].DepartmentList.Any(d => d.Key.Equals(objTeacher.CUSTOMIEZ_DEPARTMENT_ID)))
                         {
-                            if (UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].DepartmentList.Any(d => d.Key.Equals(objTeacher.CUSTOMIEZ_DEPARTMENT_ID)))
-                            {
-                                UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].DepartmentList[objTeacher.CUSTOMIEZ_DEPARTMENT_ID].TeacherList.Add(objTeacher);
-                                Teacher_Not_Find = true;
-                            }
+                            UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].DepartmentList[objTeacher.CUSTOMIEZ_DEPARTMENT_ID].TeacherList.Add(objTeacher);
+                            Teacher_Not_Find = true;
                         }
                     }
-                    if (!Teacher_Not_Find)
-                        ErrorListSql.Add(AddWrongTeacher(objTeacher));
                 }
-                if (Unit.Equals("College"))
+                if (!Teacher_Not_Find)
                 {
-                    if (string.IsNullOrEmpty(objTeacher.CUSTOMIEZ_TEACHER_ID))
-                        objTeacher.CUSTOMIEZ_TEACHER_ID = Guid.NewGuid().ToString();
-                    if (UniversityList.ContainsKey(objTeacher.CUSTOMIEZ_UNIVERSITY_ID))
-                    {
-                        if (UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(c => c.Key.Equals(objTeacher.CUSTOMIEZ_COLLEGE_ID)))
-                        {
-                            UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].TeacherList.Add(objTeacher);
-                        }
-                    }
-                    if (!Teacher_Not_Find)
-                        ErrorListSql.Add(AddWrongTeacher(objTeacher));
-                }
-                if (Unit.Equals("University"))
-                {
-                    if (string.IsNullOrEmpty(objTeacher.CUSTOMIEZ_TEACHER_ID))
-                        objTeacher.CUSTOMIEZ_TEACHER_ID = Guid.NewGuid().ToString();
-                    if (UniversityList.ContainsKey(objTeacher.CUSTOMIEZ_UNIVERSITY_ID))
-                    {
-                        UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].TeacherList.Add(objTeacher);
-                    }
-                    else
-                        ErrorListSql.Add(AddWrongTeacher(objTeacher));
+                    ErrorTeacherList.Add(objTeacher);
+                    //ErrorListSql.Add(AddWrongTeacher(objTeacher));
                 }
             }
-            catch (Exception ex)
+            if (Unit.Equals("College"))
             {
+                if (string.IsNullOrEmpty(objTeacher.CUSTOMIEZ_TEACHER_ID))
+                    objTeacher.CUSTOMIEZ_TEACHER_ID = Guid.NewGuid().ToString();
+                if (UniversityList.ContainsKey(objTeacher.CUSTOMIEZ_UNIVERSITY_ID))
+                {
+                    if (UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(c => c.Key.Equals(objTeacher.CUSTOMIEZ_COLLEGE_ID)))
+                    {
+                        UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].TeacherList.Add(objTeacher);
+                        Teacher_Not_Find = true;
+                    }
+                }
+                if (!Teacher_Not_Find)
+                {
+                    ErrorTeacherList.Add(objTeacher);
+                    //ErrorListSql.Add(AddWrongTeacher(objTeacher));
+                }
+            }
+            if (Unit.Equals("University"))
+            {
+                if (string.IsNullOrEmpty(objTeacher.CUSTOMIEZ_TEACHER_ID))
+                    objTeacher.CUSTOMIEZ_TEACHER_ID = Guid.NewGuid().ToString();
+                if (UniversityList.ContainsKey(objTeacher.CUSTOMIEZ_UNIVERSITY_ID))
+                {
+                    UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].TeacherList.Add(objTeacher);
+                }
+                else
+                {
+                    ErrorTeacherList.Add(objTeacher);
+                    //ErrorListSql.Add(AddWrongTeacher(objTeacher));
+                }
             }
         }
 
@@ -1441,6 +1461,76 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
             //return IsValid;
         }
 
+        private int KeyIndex = 0;
+
+        private string GetKey(string[] KeyList)
+        {
+            string Key = KeyList[KeyIndex];
+            KeyIndex++;
+            return Key;
+        }
+
+        public DataTable insertUniversityDataTable { get { return University(); } }
+
+        public DataTable University()
+        {
+            DataTable obj = new DataTable();
+            obj.TableName = "SYS_B_UNIVERSITY";
+            obj.Columns.Add("UNIVERSITY_KEY");
+            obj.Columns.Add("UNIVERSITY_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("RPT_MST_KEY");
+            obj.Columns.Add("CUSTOMIEZ_UNIVERSITY_ID");
+            obj.Columns.Add("UNIVERSITY_ID");
+            obj.Columns.Add("UNIVERSITY_TYPE");
+            obj.Columns.Add("UNIVERSITY_KIND");
+            obj.Columns.Add("UNIVERSITY_SORT");
+            obj.Columns.Add("IMPORT_TYPE");
+            obj.Columns.Add("UNIVERSITY_NAME");
+            obj.Columns.Add("SHORT_NAME");
+            obj.Columns.Add("ENGLISH_NAME");
+            obj.Columns.Add("WEB_ADDRESS");
+            obj.Columns.Add("COMMENT");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            return obj;
+        }
+
+        public void AddUniversityRow(Univerty objuniversity, string UniversityKey)
+        {
+            //DataRow drnew = University().NewRow();
+            //drnew["UNIVERSITY_KEY"] = UniversityKey;
+            //drnew["UNIVERSITY_SERIAL_KEY"] = 1;
+            //drnew["RPT_MST_KEY"] = objuniversity.Year;
+            //drnew["CUSTOMIEZ_UNIVERSITY_ID"] = objuniversity.DataSource;
+            //drnew["UNIVERSITY_ID"] = data.UniversityKey;
+            //drnew["UNIVERSITY_TYPE"] = data.SchoolSystem;
+            //drnew["UNIVERSITY_KIND"] = item.Gender;
+            //drnew["UNIVERSITY_SORT"] = data.County;
+            //drnew["IMPORT_TYPE"] = data.AdministrativeDistrict;
+            //drnew["UNIVERSITY_NAME"] = objuniversity.Univerty_Name;
+
+            //if (objuniversity.Univerty_Name.Contains("大學"))
+            //    Sort = "Uni";
+            //if (objuniversity.Univerty_Name.Contains("學院"))
+            //    Sort = "Col";
+            //if (objuniversity.Univerty_Name.Contains("專科"))
+            //    Sort = "Tra";
+
+            //drnew["SHORT_NAME"] = objuniversity.Sort
+            //drnew["ENGLISH_NAME"] = objuniversity.Eng_Univerty_Name;
+            //drnew["WEB_ADDRESS"] = objuniversity.WebAddress;
+            //drnew["COMMENT"] = Public.YN.Y.ToString();
+            //drnew["ACTIVE"] = Public.YN.N.ToString();
+            //drnew["TRX_DATE"] = IPEntities.GetSysDateTime();
+            //drnew["TRX_USER_KEY"] = "Robot";
+            //drnew["TRX_USER_SERIAL_KEY"] = 1;
+            //insertUniversityDataTable.Rows.Add(drnew);
+        }
+
         private bool ImportUniversity(Dictionary<string, Univerty> objList)
         {
             try
@@ -1450,13 +1540,28 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
                 string Error = string.Empty;
 
                 #region 匯入檢查
+                int UniversityCount = objList.Count;
+                int DetailCount = objList.Values.Sum(x => x.Details.Count);
+                int AreaCount = objList.Values.Sum(x => x.UnivertyArea.Count);
+                int UnitCount = objList.Values.Sum(x => x.UnitList.Count);
+                int UniversityTeacherCount = objList.Values.Sum(x => x.TeacherList.Count);
+                int CollegeCount = objList.Values.Sum(x => x.CollegeList.Count);
+                int CollegeTeacherCount = objList.Values.Sum(x => x.CollegeList.Values.Sum(c => c.TeacherList.Count));
+                int DepartmentCount = objList.Values.Sum(x => x.CollegeList.Values.Sum(c => c.DepartmentList.Count));
+                int DepartmentTeacherCount = objList.Values.Sum(x => x.CollegeList.Values.Sum(c => c.DepartmentList.Values.Sum(d => d.TeacherList.Count)));
+                int SchoolSystemCount = objList.Values.Sum(x => x.CollegeList.Values.Sum(c => c.DepartmentList.Values.Sum(d => d.SystemList.Count)));
+
+                int TotalDataCount = UniversityCount + DetailCount + AreaCount + UnitCount + UniversityTeacherCount + CollegeCount + CollegeTeacherCount + DepartmentCount + DepartmentTeacherCount + SchoolSystemCount;
+
+                string[] DatakeyList = IPEntities.GetsysKey("SEQ_RPT", TotalDataCount);
 
                 foreach (Univerty objuni in objList.Values)
                 {
                     lstsql.Clear();
-                    string UniKey = string.Empty;
+                    string Period = GetPeriod(objuni.Year);
+                    string UniKey = GetKey(DatakeyList);
                     ///新增學校
-                    IResult Result = InsertUniversity(objuni, out UniKey);
+                    IResult Result = InsertUniversity(objuni, UniKey, Period);
                     if (!Result.Success)
                         break;
                     CheckUniversityComment(objuni, UniKey);
@@ -1466,16 +1571,17 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
                     bool NonDate = false;
 
                     #region 創校沿革
-
                     foreach (Detail uniDet in objuni.Details)
                     {
-                        lstsql.Add(insertDetail(uniDet, UniKey));
+                        lstsql.Add(insertDetail(uniDet, UniKey, GetKey(DatakeyList)));
                         if (uniDet.MODFIY_TYPE == "Build")
                             NonDate = true;
                     }
                     ///無創校沿革
                     if (!NonDate)
+                    {
                         lstsql.Add(InsertImportError(UniKey, "", "SYS_B_UNIVERSITY_DETAIL", "U_DATE", "ERROR_DATE", "無創校沿革"));
+                    }
 
                     #endregion 創校沿革
 
@@ -1485,37 +1591,55 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
                     foreach (Teacher uniTea in objuni.TeacherList)
                     {
                         string uniTeakey = string.Empty;
-                        lstsql.Add(InsertTea(uniTea, out uniTeakey));
-                        lstsql.Add(InsertUnitoTea(uniTeakey, UniKey, uniTea.IS_REGULAR));
+                        lstsql.Add(InsertTea(uniTea, GetKey(DatakeyList), out uniTeakey));
+                        lstsql.Add(InsertUnitoTea(uniTeakey, GetKey(DatakeyList), UniKey, uniTea.IS_REGULAR));
                         if (uniTea.Type == "Manager")
                         {
                             UniNonmanager = true;
                             ///行政主管電話格式
                             if (!CheckPhoneNumber(uniTea.Area_Phone, uniTea.Phone))
+                            {
                                 lstsql.Add(InsertImportError(UniKey, uniTeakey, "SYS_B_UNI_TEA", "U_MANAGER", "ERROR_PHONE", "行政主管電話格式"));
+                            }
+
                             ///行政主管傳真格式
                             if (!CheckPhoneNumber(uniTea.Area_Fax, uniTea.Fax))
+                            {
                                 lstsql.Add(InsertImportError(UniKey, uniTeakey, "SYS_B_UNI_TEA", "U_MANAGER", "ERROR_FAX", "行政主管傳真格式"));
+                            }
+
                             ///行政主管電子郵件格式
                             if (!IsValid(uniTea.Email))
+                            {
                                 lstsql.Add(InsertImportError(UniKey, uniTeakey, "SYS_B_UNI_TEA", "U_MANAGER", "ERROR_MAIL", "行政主管電子郵件格式"));
+                            }
+
                             ///行政主管姓名亂碼
                             if (uniTea.Name.Contains("?") || uniTea.Name.Contains("&#"))
+                            {
                                 lstsql.Add(InsertImportError(UniKey, uniTeakey, "SYS_B_UNI_TEA", "U_MANAGER", "ERROR_STRING", "行政主管姓名亂碼"));
+                            }
                         }
                         if (uniTea.Type == "Teacher")
                         {
                             ///校聘教師姓名亂碼
                             if (uniTea.Name.Contains("?") || uniTea.Name.Contains("&#"))
+                            {
                                 lstsql.Add(InsertImportError(UniKey, uniTeakey, "SYS_B_UNI_TEA", "U_TEACHER", "ERROR_STRING", "校聘教師姓名亂碼"));
+                            }
+
                             ///校聘教師學術專長亂碼
                             if (!string.IsNullOrEmpty(uniTea.Expertise) && uniTea.Expertise.Contains("?"))
+                            {
                                 lstsql.Add(InsertImportError(UniKey, uniTeakey, "SYS_B_UNI_TEA", "U_TEACHER", "ERROR_STRING", "校聘教師學術專長亂碼"));
+                            }
                         }
                     }
                     ///學校無任何行政主管
                     if (!UniNonmanager)
+                    {
                         lstsql.Add(InsertImportError(UniKey, "", "SYS_B_UNI_TEA", "U_MANAGER", "ERROR_UNI_M", "學校無任何行政主管"));
+                    }
 
                     #endregion 行政主管
 
@@ -1523,23 +1647,36 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
 
                     ///學校無任何校區
                     if (objuni.UnivertyArea.Count == 0)
+                    {
                         lstsql.Add(InsertImportError(UniKey, "", "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_ADDRESS", "學校無任何校區"));
+                    }
+
                     foreach (Univerty_Area objArea in objuni.UnivertyArea.Values)
                     {
                         string AreaKey = string.Empty;
-                        lstsql.Add(InsertArea(objArea, UniKey, out AreaKey));
+                        lstsql.Add(InsertArea(objArea, GetKey(DatakeyList), UniKey, out AreaKey));
                         ///郵遞區號錯誤
                         if (string.IsNullOrEmpty(objArea.Area_id) || objArea.Area_id == "NULL")
+                        {
                             lstsql.Add(InsertImportError(UniKey, AreaKey, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_AREA_ID", "郵遞區號錯誤"));
+                        }
+
                         ///校區電話格式錯誤
                         if (!CheckPhoneNumber(objArea.Area_Phone, objArea.Phone))
+                        {
                             lstsql.Add(InsertImportError(UniKey, AreaKey, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_PHONE", "校區電話格式錯誤"));
+                        }
                         ///校區傳真格式錯誤
                         if (!CheckPhoneNumber(objArea.Area_Fax, objArea.Fax))
+                        {
                             lstsql.Add(InsertImportError(UniKey, AreaKey, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_FAX", "校區傳真格式錯誤"));
+                        }
+
                         ///校區地址亂碼
                         if (objArea.Address.Contains("?") || objArea.Name.Contains("&#"))
+                        {
                             lstsql.Add(InsertImportError(UniKey, AreaKey, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_STRING", "校區地址亂碼"));
+                        }
                     }
 
                     #endregion 校區
@@ -1549,19 +1686,30 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
                     foreach (Unit objunit in objuni.UnitList.Values)
                     {
                         string UnitKey = string.Empty;
-                        lstsql.Add(InsertUnit(objunit, UniKey, out UnitKey));
+                        lstsql.Add(InsertUnit(objunit, GetKey(DatakeyList), UniKey, out UnitKey));
                         ///單位電話格式
                         if (!CheckPhoneNumber(objunit.AREA_PHONE, objunit.PHONE))
+                        {
                             lstsql.Add(InsertImportError(UniKey, UnitKey, "SYS_B_UNIT", "U_UNIT", "ERROR_PHONE", "單位電話格式"));
+                        }
+
                         ///單位傳真格式
                         if (!CheckPhoneNumber(objunit.AREA_FAX, objunit.FAX))
+                        {
                             lstsql.Add(InsertImportError(UniKey, UnitKey, "SYS_B_UNIT", "U_UNIT", "ERROR_FAX", "單位傳真格式"));
+                        }
+
                         ///單位電子郵件格式
                         if (!IsValid(objunit.E_MAIL))
+                        {
                             lstsql.Add(InsertImportError(UniKey, UnitKey, "SYS_B_UNIT", "U_UNIT", "ERROR_MAIL", "單位電子郵件格式"));
+                        }
+
                         ///網址格式
                         if (!WebSiteIsValid(objunit.WEB_ADDRESS))
+                        {
                             lstsql.Add(InsertImportError(UniKey, UnitKey, "SYS_B_UNIT", "U_UNIT", "ERROR_WEBSITE", "網址格式錯誤"));
+                        }
                     }
 
                     #endregion 一級行政單位、一級學術單位及各類中心
@@ -1570,11 +1718,14 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
 
                     ///學校無任何學院
                     if (objuni.CollegeList.Count == 0)
+                    {
                         lstsql.Add(InsertImportError(UniKey, "", "SYS_B_COLLEGE", "U_COLLEGE", "ERROR_COL", "學校無任何學院"));
+                    }
+
                     foreach (College objcol in objuni.CollegeList.Values)
                     {
                         string colkey = string.Empty;
-                        lstsql.Add(InsertCol(objcol, UniKey, objuni.Univerty_ID, "", out colkey));
+                        lstsql.Add(InsertCol(objcol, GetKey(DatakeyList), UniKey, objuni.Univerty_ID, "", out colkey));
                         //lstsql.Add(InsertAreatoCol(AreaKey, colkey));
                         bool ColNonmanager = false;
 
@@ -1583,43 +1734,63 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
                         foreach (Teacher colTea in objcol.TeacherList)
                         {
                             string colTeakey = string.Empty;
-                            lstsql.Add(InsertTea(colTea, out colTeakey));
-                            lstsql.Add(InsertColtoTea(colTeakey, colkey, colTea));
+                            lstsql.Add(InsertTea(colTea, GetKey(DatakeyList), out colTeakey));
+                            lstsql.Add(InsertColtoTea(colTeakey, GetKey(DatakeyList), colkey, colTea));
                             if (colTea.Type == "Manager")
                             {
                                 ColNonmanager = true;
                                 ///學院主管電話格式
                                 if (!CheckPhoneNumber(colTea.Area_Phone, colTea.Phone))
+                                {
                                     lstsql.Add(InsertImportError(UniKey, colTeakey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_PHONE", "學院主管電話格式"));
+                                }
+
                                 ///學院主管傳真格式
                                 if (!CheckPhoneNumber(colTea.Area_Fax, colTea.Fax))
+                                {
                                     lstsql.Add(InsertImportError(UniKey, colTeakey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_FAX", "學院主管傳真格式"));
+                                }
+
                                 ///學院主管電子郵件格式
                                 if (!IsValid(colTea.Email))
+                                {
                                     lstsql.Add(InsertImportError(UniKey, colTeakey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_MAIL", "學院主管電子郵件格式"));
+                                }
+
                                 ///學院主管姓名亂碼
                                 if (colTea.Name.Contains("?") || colTea.Name.Contains("&#"))
+                                {
                                     lstsql.Add(InsertImportError(UniKey, colTeakey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_STRING", "學院主管姓名亂碼"));
+                                }
                             }
                             if (colTea.Type == "Teacher")
                             {
                                 ///學院聘教師姓名亂碼
                                 if (colTea.Name.Contains("?") || colTea.Name.Contains("&#"))
+                                {
                                     lstsql.Add(InsertImportError(UniKey, colTeakey, "SYS_B_COL_TEA", "C_TEACHER", "ERROR_STRING", "學院聘教師姓名亂碼"));
+                                }
+
                                 //學院聘教師學術專長亂碼
                                 if (!string.IsNullOrEmpty(colTea.Expertise) && colTea.Expertise.Contains("?"))
+                                {
                                     lstsql.Add(InsertImportError(UniKey, colkey, "SYS_B_COL_TEA", "C_TEACHER", "ERROR_STRING", "學院聘教師學術專長亂碼"));
+                                }
                             }
                         }
                         ///學院無任何學院主管
                         if (!ColNonmanager)
+                        {
                             lstsql.Add(InsertImportError(UniKey, colkey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_COL_M", "學院無任何學院主管"));
+                        }
 
                         #endregion 學院主管與學院聘任教師
 
                         ///學院無任何學系
                         if (objcol.DepartmentList.Count == 0)
+                        {
                             lstsql.Add(InsertImportError(UniKey, colkey, "SYS_B_COLLEGE_GROUP", "U_DEPARTMENT", "ERROR_COL_D", "學院無任何學系"));
+                        }
 
                         #region 學系
 
@@ -1628,19 +1799,31 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
                             #region 學系基本資料
 
                             string depkey = string.Empty;
-                            lstsql.Add(Insertdep(dep, colkey, out depkey));
+                            lstsql.Add(Insertdep(dep, GetKey(DatakeyList), colkey, out depkey));
                             ///網址格式錯誤
                             if (!WebSiteIsValid(dep.Web_Address))
+                            {
                                 lstsql.Add(InsertImportError(UniKey, depkey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_WEBSITE", "網址格式錯誤"));
+                            }
+
                             ///學系電話格式
                             if (!CheckPhoneNumber(dep.Area_Phone, dep.Phone))
+                            {
                                 lstsql.Add(InsertImportError(UniKey, depkey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_PHONE", "學系電話格式"));
+                            }
+
                             ///學系傳真格式
                             if (!CheckPhoneNumber(dep.Area_Fax, dep.Fax))
+                            {
                                 lstsql.Add(InsertImportError(UniKey, depkey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_FAX", "學系傳真格式"));
+                            }
+
                             ///學系電子郵件格式
                             if (!IsValid(dep.Email))
+                            {
                                 lstsql.Add(InsertImportError(UniKey, depkey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_MAIL", "學系電子郵件格式"));
+                            }
+
                             lstsql.Add(InsertColtoDep(colkey, depkey));
                             foreach (string RelDep in dep.Realation.Keys)
                             {
@@ -1656,32 +1839,48 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
                             foreach (Teacher tea in dep.TeacherList)
                             {
                                 string TeaKey = string.Empty;
-                                lstsql.Add(InsertTea(tea, out TeaKey));
-                                lstsql.Add(insertDettoTea(TeaKey, depkey, tea));
+                                lstsql.Add(InsertTea(tea, GetKey(DatakeyList), out TeaKey));
+                                lstsql.Add(insertDettoTea(TeaKey, GetKey(DatakeyList), depkey, tea));
                                 if (tea.Type == "Manager")
                                 {
                                     DepNonmanager = true;
                                     ///學系主管電話格式
                                     if (!CheckPhoneNumber(tea.Area_Phone, tea.Phone))
+                                    {
                                         lstsql.Add(InsertImportError(UniKey, TeaKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_PHONE", "學系主管電話格式"));
+                                    }
+
                                     ///學系主管傳真格式
                                     if (!CheckPhoneNumber(tea.Area_Fax, tea.Fax))
+                                    {
                                         lstsql.Add(InsertImportError(UniKey, TeaKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_FAX", "學系主管傳真格式"));
+                                    }
+
                                     ///學系主管電子郵件格式
                                     if (!IsValid(tea.Email))
+                                    {
                                         lstsql.Add(InsertImportError(UniKey, TeaKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_MAIL", "學系主管電子郵件格式"));
+                                    }
+
                                     ///學系主管姓名亂碼
                                     if (tea.Name.Contains("?") || tea.Name.Contains("&#"))
+                                    {
                                         lstsql.Add(InsertImportError(UniKey, TeaKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_STRING", "學系主管姓名亂碼"));
+                                    }
                                 }
                                 if (tea.Type == "Teacher")
                                 {
                                     ///學系聘教師姓名亂碼
                                     if (tea.Name.Contains("?") || tea.Name.Contains("&#"))
+                                    {
                                         lstsql.Add(InsertImportError(UniKey, TeaKey, "SYS_B_DEP_TEA", "D_TEACHER", "ERROR_STRING", "學系聘教師姓名亂碼"));
+                                    }
+
                                     ///學系聘教師學術專長亂碼
                                     if (!string.IsNullOrEmpty(tea.Expertise) && tea.Expertise.Contains("?"))
+                                    {
                                         lstsql.Add(InsertImportError(UniKey, TeaKey, "SYS_B_DEP_TEA", "D_TEACHER", "ERROR_STRING", "學系聘教師學術專長亂碼"));
+                                    }
 
                                     //if ( !string.IsNullOrEmpty(tea.Expertise)|| tea.Expertise.Contains("?"))
                                     //    lstsql.Add(InsertImportError(UniKey, TeaKey, "SYS_B_DEP_TEA", "D_TEACHER", "ERROR_EMPTY", ""));
@@ -1689,7 +1888,9 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
                             }
                             ///學系無任何主管
                             if (!DepNonmanager && dep.SystemList.Any(x => x.Stop.Equals("Y")))
+                            {
                                 lstsql.Add(InsertImportError(UniKey, depkey, "SYS_B_DEPARTMENT", "D_MANAGER", "ERROR_DEP_M", "學系無任何主管"));
+                            }
 
                             #endregion 學系主管及教師
 
@@ -1698,27 +1899,46 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
                             foreach (Educationalsystem edu in dep.SystemList)
                             {
                                 string dep_det_key = string.Empty;
-                                lstsql.Add(Insertedu(edu, depkey, out dep_det_key));
+                                lstsql.Add(Insertedu(edu, GetKey(DatakeyList), depkey, out dep_det_key));
                                 if (edu.Stop == "Y")
                                 {
                                     ///畢業學分或修業年限為0
                                     if (edu.Required_Year.Equals(decimal.Zero))
+                                    {
                                         lstsql.Add(InsertImportError(UniKey, dep_det_key, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0"));
+                                    }
+
                                     if (edu.Max_Required_Year.Equals(decimal.Zero))
+                                    {
                                         lstsql.Add(InsertImportError(UniKey, dep_det_key, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0"));
+                                    }
+
                                     if (edu.Required_Credit.Equals(decimal.Zero))
+                                    {
                                         lstsql.Add(InsertImportError(UniKey, dep_det_key, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0"));
+                                    }
+
                                     if (edu.Required_Year == 0)
+                                    {
                                         lstsql.Add(InsertImportError(UniKey, dep_det_key, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0"));
+                                    }
+
                                     if (edu.Max_Required_Year == 0)
+                                    {
                                         lstsql.Add(InsertImportError(UniKey, dep_det_key, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0"));
+                                    }
+
                                     if (edu.Required_Credit == 0)
+                                    {
                                         lstsql.Add(InsertImportError(UniKey, dep_det_key, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0"));
+                                    }
                                 }
                             }
                             ///學系無任何學制
                             if (dep.SystemList.Count == 0)
+                            {
                                 lstsql.Add(InsertImportError(UniKey, depkey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP", "學系無任何學制"));
+                            }
 
                             #endregion 學制
                         }
@@ -1764,14 +1984,17 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
             throw new Exception("No network adapters with an IPv4 address in the system!");
         }
 
-        private IResult InsertUniversity(Univerty objuni, out string uniKey)
+        private string GetPeriod(string Year)
         {
-            string Year = Agent_Conn.ActiveucClient.GetDataReader(string.Format(@"    SELECT PERIOD_KEY FROM SYS_B_PERIOD WHERE YEAR='{0}' AND SEMESTER=2", objuni.Year), "").Rows[0]["PERIOD_KEY"].ToString();
+            return Agent_Conn.ActiveucClient.GetDataReader(string.Format(@"    SELECT PERIOD_KEY FROM SYS_B_PERIOD WHERE YEAR='{0}' AND SEMESTER=2", Year), "").Rows[0]["PERIOD_KEY"].ToString();
+        }
+
+        private IResult InsertUniversity(Univerty objuni, string DataKey, string Period)
+        {
             UniversityViewModel university = new UniversityViewModel();
             UniversityService universityService = new UniversityService();
-            uniKey = Seq.GetsysKey("SEQ_RPT");
-            university.RPT_MST_KEY = Year;
-            university.UNIVERSITY_KEY = uniKey;
+            university.RPT_MST_KEY = Period;
+            university.UNIVERSITY_KEY = DataKey;
             university.UNIVERSITY_SERIAL_KEY = 1;
             university.CUSTOMIEZ_UNIVERSITY_ID = objuni.CUSTOMIEZ_UNIVERSITY_ID;
             university.UNIVERSITY_ID = objuni.Univerty_ID;
@@ -1968,7 +2191,267 @@ UPDATE SET U.DETAIL_SERIAL_KEY=U.DETAIL_SERIAL_KEY+1,U.DATE='{1}'", Dt.Rows[0]["
         {
         }
 
-        private string insertDetail(Detail objdet, string UniKey)
+        public DataTable UniversityDetial()
+        {
+            DataTable obj = new DataTable();
+            obj.TableName = "SYS_B_UNIVERSITY_DETAIL";
+            obj.Columns.Add("DETAIL_KEY");
+            obj.Columns.Add("DETAIL_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("UNIVERSITY_KEY");
+            obj.Columns.Add("MODFIY_TYPE");
+            obj.Columns.Add("DATE");
+            obj.Columns.Add("COMMENT");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            return obj;
+        }
+
+        public DataTable UniversityArea()
+        {
+            DataTable obj = new DataTable();
+            obj.TableName = "SYS_B_UNIVERSITY_AREA";
+            obj.Columns.Add("UNIVERSITY_AREA_KEY");
+            obj.Columns.Add("UNIVERSITY_AREA_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("UNIVERSITY_KEY");
+            obj.Columns.Add("AREA_NAME");
+            obj.Columns.Add("UNIVERSITY_TYPE");
+            obj.Columns.Add("ADDRESS_NUMBER");
+            obj.Columns.Add("ADDRESS");
+            obj.Columns.Add("AREA_PHONE_NUMBER");
+            obj.Columns.Add("PHONE");
+            obj.Columns.Add("WEB_ADDRESS");
+            obj.Columns.Add("AREA_FAX_NUMBER");
+            obj.Columns.Add("FAX");
+            obj.Columns.Add("EXTENSION");
+            obj.Columns.Add("COUNTY_ID");
+            obj.Columns.Add("COL_OF_LEETER");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            obj.Columns.Add("THIRD_DISTRICT");
+            return obj;
+        }
+
+        public DataTable Unit()
+        {
+            DataTable obj = new DataTable();
+            obj.TableName = "SYS_B_UNIT";
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            obj.Columns.Add("UNIT_KEY");
+            obj.Columns.Add("UNIT_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("UNIVERSITY_KEY");
+            obj.Columns.Add("CUSTOMIEZ_UNIT_ID");
+            obj.Columns.Add("UNIT_NAME");
+            obj.Columns.Add("UNIT_TYPE");
+            obj.Columns.Add("E_MAIL");
+            obj.Columns.Add("AREA_FAX_NUMBER");
+            obj.Columns.Add("FAX");
+            obj.Columns.Add("AREA_PHONE_NUMBER");
+            obj.Columns.Add("PHONE");
+            obj.Columns.Add("EXTENSION");
+            obj.Columns.Add("WEB_ADDRESS");
+            obj.Columns.Add("INDEPENDENT_ENGAGE");
+            obj.Columns.Add("INDEPENDENT_RESEARCH");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+
+            return obj;
+        }
+
+        public DataTable College()
+        {
+            DataTable obj = new DataTable();
+            obj.TableName = "SYS_B_COLLEGE";
+            obj.Columns.Add("COLLEGE_KEY");
+            obj.Columns.Add("COLLEGE_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("UNIVERSITY_KEY");
+            obj.Columns.Add("CUSTOMIEZ_COLLEGE_ID");
+            obj.Columns.Add("COLLEGE_NAME");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            return obj;
+        }
+
+        public DataTable CollegeGroup()
+        {
+            DataTable obj = new DataTable();
+            obj.TableName = "SYS_B_COLLEGE_GROUP";
+            obj.Columns.Add("COLLEGE_GROUP_KEY");
+            obj.Columns.Add("COLLEGE_GROUP_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("COLLEGE_KEY");
+            obj.Columns.Add("DEPARTMENT_KEY");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            return obj;
+        }
+
+        public DataTable Department()
+        {
+            DataTable obj = new DataTable();
+            obj.TableName = "SYS_B_DEPARTMENT";
+            obj.Columns.Add("DEPARTMENT_KEY");
+            obj.Columns.Add("DEPARTMENT_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("RPT_MST_KEY");
+            obj.Columns.Add("CUSTOMIEZ_DEPARTMENT_ID");
+            obj.Columns.Add("DEPARTMENT_NAME");
+            obj.Columns.Add("E_MAIL");
+            obj.Columns.Add("AREA_FAX_NUMBER");
+            obj.Columns.Add("FAX");
+            obj.Columns.Add("AREA_PHONE_NUMBER");
+            obj.Columns.Add("PHONE");
+            obj.Columns.Add("EXTENSION");
+            obj.Columns.Add("WEB_ADDRESS");
+            obj.Columns.Add("IMPORT_TYPE");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            obj.Columns.Add("ISCED_ID");
+            return obj;
+        }
+
+        public DataTable SchoolSystem()
+        {
+            DataTable obj = new DataTable();
+            obj.TableName = "SYS_B_DEP_DET";
+            obj.Columns.Add("DEP_DET_KEY");
+            obj.Columns.Add("DEP_DET_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("CUSTOMIEZ_SYSTEM_ID");
+            obj.Columns.Add("DEPARTMENT_KEY");
+            obj.Columns.Add("DEP_DET_ID");
+            obj.Columns.Add("DEP_CLASS_NAME");
+            obj.Columns.Add("DEP_DET_NAME");
+            obj.Columns.Add("STATUS");
+            obj.Columns.Add("DEGREE", typeof(int));
+            obj.Columns.Add("TOTAL_CLASS", typeof(int));
+            obj.Columns.Add("MAX_REQUIRED_CREDIT", typeof(decimal));
+            obj.Columns.Add("REQUIRED_CREDIT", typeof(decimal));
+            obj.Columns.Add("MAX_REQUIRED_YEAR", typeof(decimal));
+            obj.Columns.Add("REQUIRED_YEAR", typeof(decimal));
+            obj.Columns.Add("COMMENT");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            return obj;
+        }
+
+        public DataTable Teacher()
+        {
+            DataTable obj = new DataTable();
+            obj.TableName = "SYS_B_TEACHER";
+            obj.Columns.Add("TEACHER_KEY");
+            obj.Columns.Add("TEACHER_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("RPT_MST_KEY");
+            obj.Columns.Add("CUSTOMIEZ_TEACHER_ID");
+            obj.Columns.Add("TEACHER_TYPE");
+            obj.Columns.Add("TEACHER_NAME");
+            obj.Columns.Add("JOB_TITLE");
+            obj.Columns.Add("RANK");
+            obj.Columns.Add("ORGAN");
+            obj.Columns.Add("EXPERTISE");
+            obj.Columns.Add("EDUCATION_SCHOOL");
+            obj.Columns.Add("EDUCATION_DEPARTMENT");
+            obj.Columns.Add("EDUCATION_RANK");
+            obj.Columns.Add("OFFICE");
+            obj.Columns.Add("AREA_PHONE_NUMBER");
+            obj.Columns.Add("PHONE");
+            obj.Columns.Add("EXTENSION");
+            obj.Columns.Add("AREA_FAX_NUMBER");
+            obj.Columns.Add("FAX");
+            obj.Columns.Add("EMAIL");
+            obj.Columns.Add("TRANSFER");
+            obj.Columns.Add("IMPORT_TYPE");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            obj.Columns.Add("GENDER");
+            obj.Columns.Add("EMPLOYED_STATE");
+            obj.Columns.Add("IS_AGENT");
+            obj.Columns.Add("AGENT_NAME");
+            return obj;
+        }
+
+        public DataTable UniversityTeacher()
+        {
+            DataTable obj = new DataTable();
+            obj.TableName = "SYS_B_UNI_TEA";
+            obj.Columns.Add("UNI_TEA_KEY");
+            obj.Columns.Add("UNI_TEA_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("UNIVERSITY_KEY");
+            obj.Columns.Add("TEACHER_KEY");
+            obj.Columns.Add("REGULAR");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            return obj;
+        }
+
+        public DataTable CollegeTeacher()
+        {
+            DataTable obj = new DataTable();
+            obj.TableName = "SYS_B_COL_TEA";
+            obj.Columns.Add("COL_TEA_KEY");
+            obj.Columns.Add("COL_TEA_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("COLLEGE_KEY");
+            obj.Columns.Add("TEACHER_KEY");
+            obj.Columns.Add("REGULAR");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            return obj;
+        }
+
+        public DataTable DepartmentTeacher()
+        {
+            DataTable obj = new DataTable();
+            obj.TableName = "SYS_B_DEP_TEA";
+            obj.Columns.Add("DEP_TEA_KEY");
+            obj.Columns.Add("DEP_TEA_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("DEPARTMENT_KEY");
+            obj.Columns.Add("TEACHER_KEY");
+            obj.Columns.Add("REGULAR");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            return obj;
+        }
+
+        private string insertDetail(Detail objdet, string UniKey, string DataKey)
         {
             string Key = Seq.GetsysKey("SEQ_RPT");
             string sql = string.Format(@"  INSERT INTO SYS_B_UNIVERSITY_DETAIL
@@ -1978,15 +2461,15 @@ UPDATE SET U.DETAIL_SERIAL_KEY=U.DETAIL_SERIAL_KEY+1,U.DATE='{1}'", Dt.Rows[0]["
   VALUES
   ('{0}','{1}','{2}','{3}'
 ,'{4}','{5}','{6}'
-,'{7}','{8}','{9}')", Key, 1, UniKey.PadLeft(4, '0'), objdet.MODFIY_TYPE, objdet.DATE, objdet.COMMENT
+,'{7}','{8}','{9}')", DataKey, 1, UniKey.PadLeft(4, '0'), objdet.MODFIY_TYPE, objdet.DATE, objdet.COMMENT
                            , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return sql;
         }
 
-        private string InsertArea(Univerty_Area area, string unikey, out string areakey)
+        private string InsertArea(Univerty_Area area, string DataKey, string unikey, out string areakey)
         {
-            string Key = Seq.GetsysKey("SEQ_RPT");
-            areakey = Key;
+            //string Key = Seq.GetsysKey("SEQ_RPT");
+            areakey = DataKey;
             string Sql = string.Format(@"
    INSERT INTO SYS_B_UNIVERSITY_AREA
   (UNIVERSITY_AREA_KEY,UNIVERSITY_AREA_SERIAL_KEY
@@ -1997,17 +2480,17 @@ UPDATE SET U.DETAIL_SERIAL_KEY=U.DETAIL_SERIAL_KEY+1,U.DATE='{1}'", Dt.Rows[0]["
   ('{0}','{1}'
   ,'{2}',N'{3}','{4}'
   ,'{5}',N'{6}',N'{7}','{8}'
-  ,'{9}','{10}','{11}','{12}','{13}','{14}','{15}','{16}','{17}','{18}','{19}')", Key, 1, unikey, area.Name, area.Type
+  ,'{9}','{10}','{11}','{12}','{13}','{14}','{15}','{16}','{17}','{18}','{19}')", DataKey, 1, unikey, area.Name, area.Type
                                , area.Area_id, area.Address, area.Phone, area.WebAddress, area.County, area.Fax
                                , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1
                                , area.Area_Phone, area.Area_Fax, area.EXTENSION, area.Col_of_Leeter, area.THIRD_DISTRICT);
             return Sql;
         }
 
-        private string InsertCol(College objcol, string unikey, string uniid, string areakey, out string colKey)
+        private string InsertCol(College objcol, string DataKey, string unikey, string uniid, string areakey, out string colKey)
         {
-            string Key = Seq.GetsysKey("SEQ_RPT");
-            colKey = Key;
+            //string Key = Seq.GetsysKey("SEQ_RPT");
+            colKey = DataKey;
             string Sql = string.Format(@"
   INSERT INTO SYS_B_COLLEGE
   (COLLEGE_KEY,COLLEGE_SERIAL_KEY
@@ -2016,16 +2499,17 @@ UPDATE SET U.DETAIL_SERIAL_KEY=U.DETAIL_SERIAL_KEY+1,U.DATE='{1}'", Dt.Rows[0]["
   ,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
   VALUES
   ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}')"
-                , Key, 1, unikey, objcol.CUSTOMIEZ_COLLEGE_ID, objcol.Name, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
+                , DataKey, 1, unikey, objcol.CUSTOMIEZ_COLLEGE_ID, objcol.Name, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return Sql;
         }
 
-        private string InsertUnit(Unit objunit, string unikey, out string UnitKey)
+        private string InsertUnit(Unit objunit, string DataKey, string unikey, out string UnitKey)
         {
             UnitService Unitservice = new UnitService();
             UnitViewModel unit = new UnitViewModel();
-            UnitKey = Seq.GetsysKey("SEQ_RPT");
-            unit.UNIT_KEY = UnitKey;
+            //UnitKey = Seq.GetsysKey("SEQ_RPT");
+            UnitKey = DataKey;
+            unit.UNIT_KEY = DataKey;
             unit.UNIT_SERIAL_KEY = 1;
             unit.UNIVERSITY_KEY = unikey;
             unit.CUSTOMIEZ_UNIT_ID = objunit.CUSTOMIEZ_UNIT_ID;
@@ -2074,18 +2558,18 @@ UPDATE SET U.DETAIL_SERIAL_KEY=U.DETAIL_SERIAL_KEY+1,U.DATE='{1}'", Dt.Rows[0]["
             return Sql;
         }
 
-        private string Insertdep(Department objdep, string colkey, out string depkey)
+        private string Insertdep(Department objdep, string DataKey, string colkey, out string depkey)
         {
             string Year = Agent_Conn.ActiveucClient.GetDataReader(string.Format(@"    SELECT PERIOD_KEY FROM SYS_B_PERIOD WHERE YEAR='{0}' AND SEMESTER=2", objdep.Year), "").Rows[0]["PERIOD_KEY"].ToString();
-            string Key = Seq.GetsysKey("SEQ_RPT");
-            depkey = Key;
+            //string Key = Seq.GetsysKey("SEQ_RPT");
+            depkey = DataKey;
             string Sql = string.Format(@"  INSERT INTO SYS_B_DEPARTMENT
   (DEPARTMENT_KEY,DEPARTMENT_SERIAL_KEY,RPT_MST_KEY
   ,CUSTOMIEZ_DEPARTMENT_ID,DEPARTMENT_ID,DEPARTMENT_NAME,E_MAIL,FAX,PHONE,WEB_ADDRESS,EXTENSION
  ,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,AREA_PHONE_NUMBER,AREA_FAX_NUMBER,IMPORT_TYPE,ISCED_ID)
   VALUES
   ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}','{12}','{13}','{14}','{15}','{16}','{17}','{18}')",
-            Key, 1, Year, objdep.CUSTOMIEZ_DEPARTMENT_ID, objdep.Department_id, objdep.Department_Name
+            DataKey, 1, Year, objdep.CUSTOMIEZ_DEPARTMENT_ID, objdep.Department_id, objdep.Department_Name
             , objdep.Email, objdep.Fax, objdep.Phone, objdep.Web_Address, objdep.EXTENSION
             , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1, objdep.Area_Phone, objdep.Area_Fax, IMPORT_TYPE, objdep.ISCED_ID);
             return Sql;
@@ -2115,27 +2599,27 @@ UPDATE SET U.DETAIL_SERIAL_KEY=U.DETAIL_SERIAL_KEY+1,U.DATE='{1}'", Dt.Rows[0]["
             return Sql;
         }
 
-        private string Insertedu(Educationalsystem objedu, string depkey, out string dep_det_key)
+        private string Insertedu(Educationalsystem objedu, string DataKey, string depkey, out string dep_det_key)
         {
-            string Key = Seq.GetsysKey("SEQ_RPT");
-            dep_det_key = Key;
+            //string Key = Seq.GetsysKey("SEQ_RPT");
+            dep_det_key = DataKey;
             string Sql = string.Format(@" INSERT INTO SYS_B_DEP_DET
  (DEP_DET_KEY,DEP_DET_SERIAL_KEY
  ,CUSTOMIEZ_SYSTEM_ID,DEPARTMENT_KEY,DEP_DET_ID,DEP_CLASS_NAME,DEP_DET_NAME,TOTAL_CLASS,REQUIRED_CREDIT,MAX_REQUIRED_YEAR,REQUIRED_YEAR,STATUS,COMMENT
  ,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
  VALUES
- ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}','{12}','{13}','{14}','{15}','{16}')", Key, 1
+ ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}','{12}','{13}','{14}','{15}','{16}')", DataKey, 1
             , objedu.CUSTOMIEZ_SYSTEM_ID, depkey, objedu.System_id, objedu.Class_Name, objedu.System_Name, objedu.TotalClass
             , objedu.Required_Credit, objedu.Max_Required_Year, objedu.Required_Year, objedu.Stop
             , objedu.Comment, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return Sql;
         }
 
-        private string InsertTea(Teacher tea, out string TeacherKey)
+        private string InsertTea(Teacher tea, string DataKey, out string TeacherKey)
         {
             string Sql = string.Empty;
             string key = string.Empty;
-            key = Seq.GetsysKey("SEQ_RPT");
+            //key = Seq.GetsysKey("SEQ_RPT");
             TeacherKey = key;
             try
             {
@@ -2180,7 +2664,7 @@ VALUES
 ,N'{5}',N'{6}',N'{7}',N'{8}',N'{9}'
 ,N'{10}',N'{11}',N'{12}',N'{13}',N'{14}'
 ,N'{15}',N'{16}',N'{17}',N'{18}',N'{19}',N'{20}',N'{21}',N'{22}',N'{23}',N'{24}',N'{25}',N'{26}',N'{27}',N'{28}',N'{29}')",
-                                                                        key, 1, Year, tea.CUSTOMIEZ_TEACHER_ID == null ? Guid.NewGuid().ToString() : tea.CUSTOMIEZ_TEACHER_ID
+                                                                        DataKey, 1, Year, tea.CUSTOMIEZ_TEACHER_ID == null ? Guid.NewGuid().ToString() : tea.CUSTOMIEZ_TEACHER_ID
                                                                         , tea.Type
                                                                         , tea.Name
                                                                         , tea.Job_Title
@@ -2214,39 +2698,39 @@ WHERE CUSTOMIEZ_TEACHER_ID='{2}' AND TEACHER_NAME=N'{3}' AND TEACHER_TYPE='Teach
             return Sql;
         }
 
-        private string insertDettoTea(string TeaKey, string DepKey, Teacher Tea)
+        private string insertDettoTea(string TeaKey, string DataKey, string DepKey, Teacher Tea)
         {
-            string key = Seq.GetsysKey("SEQ_RPT");
+            //string key = Seq.GetsysKey("SEQ_RPT");
             string Sql = string.Format(@"INSERT INTO SYS_B_DEP_TEA
 (DEP_TEA_KEY,DEP_TEA_SERIAL_KEY,DEPARTMENT_KEY,TEACHER_KEY,REGULAR
 ,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
 VALUES
 ('{0}','{1}','{2}','{3}','{4}'
-,'{5}','{6}','{7}','{8}')", key, 1, DepKey, TeaKey, Tea.IS_REGULAR, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
+,'{5}','{6}','{7}','{8}')", DataKey, 1, DepKey, TeaKey, Tea.IS_REGULAR, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return Sql;
         }
 
-        private string InsertColtoTea(string colTeakey, string ColKey, Teacher Tea)
+        private string InsertColtoTea(string colTeakey, string DataKey, string ColKey, Teacher Tea)
         {
-            string key = Seq.GetsysKey("SEQ_RPT");
+            //string key = Seq.GetsysKey("SEQ_RPT");
             string sql = string.Format(@"INSERT INTO SYS_B_COL_TEA
 (COL_TEA_KEY,COL_TEA_SERIAL_KEY,COLLEGE_KEY,TEACHER_KEY,REGULAR
 ,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
 VALUES
 ('{0}','{1}','{2}','{3}'
-,'{4}','{5}','{6}','{7}','{8}')", key, 1, ColKey, colTeakey, Tea.IS_REGULAR, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
+,'{4}','{5}','{6}','{7}','{8}')", DataKey, 1, ColKey, colTeakey, Tea.IS_REGULAR, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return sql;
         }
 
-        private string InsertUnitoTea(string uniTeakey, string uniKey, string REGULAR)
+        private string InsertUnitoTea(string uniTeakey, string DataKey, string uniKey, string REGULAR)
         {
-            string key = Seq.GetsysKey("SEQ_RPT");
+            //string key = Seq.GetsysKey("SEQ_RPT");
             string sql = string.Format(@"INSERT INTO SYS_B_UNI_TEA
 (UNI_TEA_KEY,UNI_TEA_SERIAL_KEY,UNIVERSITY_KEY,TEACHER_KEY,REGULAR
 ,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
 VALUES
 ('{0}','{1}','{2}','{3}'
-,'{4}','{5}','{6}','{7}','{8}')", key, 1, uniKey, uniTeakey, REGULAR, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
+,'{4}','{5}','{6}','{7}','{8}')", DataKey, 1, uniKey, uniTeakey, REGULAR, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return sql;
         }
 
@@ -2271,6 +2755,7 @@ VALUES
                 LOCAL_HOST_IP = GetLocalIPAddress(),
                 LOCAL_HOST_NAME = Dns.GetHostName()
             };
+            ImportErrorList.Add(ImportError);
             ErrorService.Add(ImportError);
 
             string key = Seq.GetsysKey("SEQ_RPT");
