@@ -34,58 +34,60 @@ namespace IP_Web.Service.Student.OpenData
             return result;
         }
 
-        //private List<SirdStudentOutsideSchoolTrainingViewModel> ReadData(Expression<Func<OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    List<SirdStudentOutsideSchoolTrainingViewModel> resultTable;
-        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("OpenDataSirdStudentOutsideSchoolTrainingViewModel"))
-        //    {
-        //        var query = (from opendata in db.OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW.Where(whereCondition)
-        //                         //where opendataStudent.ACTIVE.Equals("Y") 
-        //                     select new SirdStudentOutsideSchoolTrainingViewModel()
-        //                     {
-        //                         YEAR = (int)opendata.YEAR,
-        //                         UNIVERSITY_ID = opendata.UNIVERSITY_ID,
-        //                         UNIVERSITY_KEY = opendata.UNIVERSITY_KEY,
-        //                         BUILD_TYPE_ID = opendata.BUILD_TYPE_ID,
-        //                         UNIVERSITY_TYPE_ID = opendata.UNIVERSITY_TYPE_ID,
-        //                         HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID,
-        //                         BUILD_TYPE_NAME = opendata.BUILD_TYPE_NAME,
-        //                         UNIVERSITY_TYPE_NAME = opendata.UNIVERSITY_TYPE_NAME,
-        //                         UNIVERSITY_NAME = opendata.UNIVERSITY_NAME,
-        //                         ISCED_ID = opendata.ISCED_ID,
-        //                         ISCED_NAME = opendata.ISCED_NAME,
-        //                         TRAINING_CREDIT = opendata.TRAINING_CREDIT,
-        //                         AREA = opendata.AREA,
-        //                         TRAINING_AREA = opendata.TRAINING_AREA,
-        //                         TRAINING_PERIOD = opendata.TRAINING_PERIOD,
-        //                         HEIP_SYSTEM_NAME = opendata.HEIP_SYSTEM_NAME,
-        //                         D_6_COUNT = (int)opendata.D_6_COUNT,
-        //                         D_7_COUNT = (float)opendata.D_7_COUNT,                                 
-        //                         ACTIVE = opendata.ACTIVE,
-        //                         SORTING_CODE = (int)opendata.SORTING_CODE,
-        //                     }).OrderBy(x => x.YEAR)
-        //                     .ThenBy(x => x.UNIVERSITY_ID)
-        //                     .ThenBy(x => x.SORTING_CODE).AsNoTracking();
-        //        resultTable = query.ToList();
-        //        db.Dispose();
-        //    }
+		//private List<SirdStudentOutsideSchoolTrainingViewModel> ReadData(Expression<Func<OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW, bool>> whereCondition)
+		//{
+		//    List<SirdStudentOutsideSchoolTrainingViewModel> resultTable;
+		//    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("OpenDataSirdStudentOutsideSchoolTrainingViewModel"))
+		//    {
+		//        var query = (from opendata in db.OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW.Where(whereCondition)
+		//                         //where opendataStudent.ACTIVE.Equals("Y") 
+		//                     select new SirdStudentOutsideSchoolTrainingViewModel()
+		//                     {
+		//                         YEAR = (int)opendata.YEAR,
+		//                         UNIVERSITY_ID = opendata.UNIVERSITY_ID,
+		//                         UNIVERSITY_KEY = opendata.UNIVERSITY_KEY,
+		//                         BUILD_TYPE_ID = opendata.BUILD_TYPE_ID,
+		//                         UNIVERSITY_TYPE_ID = opendata.UNIVERSITY_TYPE_ID,
+		//                         HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID,
+		//                         BUILD_TYPE_NAME = opendata.BUILD_TYPE_NAME,
+		//                         UNIVERSITY_TYPE_NAME = opendata.UNIVERSITY_TYPE_NAME,
+		//                         UNIVERSITY_NAME = opendata.UNIVERSITY_NAME,
+		//                         ISCED_ID = opendata.ISCED_ID,
+		//                         ISCED_NAME = opendata.ISCED_NAME,
+		//                         TRAINING_CREDIT = opendata.TRAINING_CREDIT,
+		//                         AREA = opendata.AREA,
+		//                         TRAINING_AREA = opendata.TRAINING_AREA,
+		//                         TRAINING_PERIOD = opendata.TRAINING_PERIOD,
+		//                         HEIP_SYSTEM_NAME = opendata.HEIP_SYSTEM_NAME,
+		//                         D_6_COUNT = (int)opendata.D_6_COUNT,
+		//                         D_7_COUNT = (float)opendata.D_7_COUNT,                                 
+		//                         ACTIVE = opendata.ACTIVE,
+		//                         SORTING_CODE = (int)opendata.SORTING_CODE,
+		//                     }).OrderBy(x => x.YEAR)
+		//                     .ThenBy(x => x.UNIVERSITY_ID)
+		//                     .ThenBy(x => x.SORTING_CODE).AsNoTracking();
+		//        resultTable = query.ToList();
+		//        db.Dispose();
+		//    }
 
-        //    return resultTable.ToList();
-        //}
+		//    return resultTable.ToList();
+		//}
 
-        //public override List<SirdStudentOutsideSchoolTrainingViewModel> GetAll()
-        //{
-        //    return Entity.GetQueryable().Where(x => x.ACTIVE.Equals("Y")).Select(AutoMapper.Mapper.Map<OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW, SirdStudentOutsideSchoolTrainingViewModel>).ToList();
-        //    //return ReadData(x => x.ACTIVE.Equals("Y"));            
-        //}
+        public override List<SirdStudentOutsideSchoolTrainingViewModel> GetAll()
+        {
+            return Entity.GetQueryable().Where(x => x.ACTIVE.Equals("Y")).Select(AutoMapper.Mapper.Map<OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW, SirdStudentOutsideSchoolTrainingViewModel>).ToList();
+            //return ReadData(x => x.ACTIVE.Equals("Y"));            
+        }
+		//}
 
-        //public override List<SirdStudentOutsideSchoolTrainingViewModel> GetAll(Expression<Func<OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW, bool>> whereCondition)
-        //{            
-        //    return Entity.GetQueryable().Where(whereCondition).Select(AutoMapper.Mapper.Map<OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW, SirdStudentOutsideSchoolTrainingViewModel>).ToList();
-        //    //return ReadData(whereCondition);            
-        //}
+        public override List<SirdStudentOutsideSchoolTrainingViewModel> GetAll(Expression<Func<OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW, bool>> whereCondition)
+        {            
+            return Entity.GetQueryable().Where(whereCondition).Select(AutoMapper.Mapper.Map<OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW, SirdStudentOutsideSchoolTrainingViewModel>).ToList();
+            //return ReadData(whereCondition);            
+        }
+		//}
 
-        public override SirdStudentOutsideSchoolTrainingViewModel GetSingle(string pk)
+		public override SirdStudentOutsideSchoolTrainingViewModel GetSingle(string pk)
         {
             SirdStudentOutsideSchoolTrainingViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
             return model;

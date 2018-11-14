@@ -105,7 +105,9 @@ namespace OpenData.Controllers.Report.Student
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StatDropOutStudentParameterRequest parameters = ParameterTranslate.Deserialize<StatDropOutStudentParameterRequest>(Parameter);
-                if (parameters.Year != null && parameters.Year.Length > 0)
+				if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+					FilterData = MemoryCache.Cache.Get(string.Format("{0}-{1}", "Audit", this.FormName), () => Service.GetAll(x => x.ACTIVE.Equals("N")));
+				if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.Semester != null && parameters.Semester.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Semester.Contains(x.SEMESTER.ToString()));

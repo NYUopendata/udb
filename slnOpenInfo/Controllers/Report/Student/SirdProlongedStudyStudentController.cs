@@ -107,7 +107,9 @@ namespace OpenData.Controllers.Report.Student
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdProlongedStudyStudentParameterRequest parameters = ParameterTranslate.Deserialize<SirdProlongedStudyStudentParameterRequest>(Parameter);
-                if (parameters.Year != null && parameters.Year.Length > 0)
+				if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+					FilterData = MemoryCache.Cache.Get(string.Format("{0}-{1}", "Audit", this.FormName), () => Service.GetAll(x => x.ACTIVE.Equals("N")));
+				if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.Year.ToString()));
            
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
@@ -148,7 +150,10 @@ namespace OpenData.Controllers.Report.Student
 
                 base.CurrentPageNumber = parameters.PageNumber;
                 base.CurrentPageSize = parameters.PageSize;
-            }
+
+				
+
+			}
             return FilterData;
         }
 
