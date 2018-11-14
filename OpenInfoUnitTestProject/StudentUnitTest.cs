@@ -69,6 +69,24 @@ namespace OpenInfoUnitTestProject
         }
 
         [TestMethod]
+        public void 學09_學校雙聯合作案件數_以系所統計()
+        {
+            //製作假的HttpContext
+            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+            var actual = new SirdJointDualDegreeCaseController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Contains("Other")).ToList();
+            //檢核是否有「不分學制」
+            Assert.AreNotEqual(0, actual.Count());
+
+
+            ////直接查詢全部結果
+            //var actual1 = new StatStudentController().FilterExecuting(combox.DefaultPamarter()).ToList();
+            ////直接勾選所有查詢條件，再查詢
+            //var actual2 = new StatStudentController().FilterExecuting("").ToList();
+            //Assert.AreEqual(actual1.Count(), actual2.Count());
+        }
+
+        [TestMethod]
         public void 學10_日間學制修讀雙聯學制學生數_以系所統計()
         {
             //製作假的HttpContext
