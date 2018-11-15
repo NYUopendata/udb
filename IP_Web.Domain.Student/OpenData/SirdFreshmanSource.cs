@@ -43,5 +43,11 @@ namespace IP_Web.Domain.Student.OpenData
         {
             return x => x.UNIVERSITY_ID == pk;
         }
-    }
+		public override IList<OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW> GetAll(Expression<Func<OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW, bool>> whereCondition)
+		{
+			return base.GetAll(whereCondition).OrderBy(x => x.YEAR)
+											  .ThenBy(x => x.UNIVERSITY_ID)
+											  .ThenBy(x => x.SORTING_CODE).ToList();;
+		}
+	}
 }

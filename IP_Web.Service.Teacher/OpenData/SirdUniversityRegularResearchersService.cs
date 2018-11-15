@@ -33,55 +33,55 @@ namespace IP_Web.Service.Teacher.OpenData
             return result;
         }
 
-        private List<SirdUniversityRegularResearchersViewModel> ReadData(Expression<Func<OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW, bool>> whereCondition)
-        {
-            List<SirdUniversityRegularResearchersViewModel> resultTable;
-            using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdUniversityRegularResearchersReportViewModel"))
-            {
-                var query = (from opendataStudent in db.OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW.Where(whereCondition)
-                                 //where opendataStudent.ACTIVE.Equals("Y") 
-                             select new SirdUniversityRegularResearchersViewModel()
-                             {
-                                 YEAR = opendataStudent.YEAR,
-                                 SEMESTER = opendataStudent.SEMESTER,
-                                 UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-                                 UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-                                 BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-                                 UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
+        //private List<SirdUniversityRegularResearchersViewModel> ReadData(Expression<Func<OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    List<SirdUniversityRegularResearchersViewModel> resultTable;
+        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdUniversityRegularResearchersReportViewModel"))
+        //    {
+        //        var query = (from opendataStudent in db.OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW.Where(whereCondition)
+        //                         //where opendataStudent.ACTIVE.Equals("Y") 
+        //                     select new SirdUniversityRegularResearchersViewModel()
+        //                     {
+        //                         YEAR = opendataStudent.YEAR,
+        //                         SEMESTER = opendataStudent.SEMESTER,
+        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
+        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
+        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
+        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
                                 
-                                 BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-                                 UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-                                 UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-								 AREA=opendataStudent.AREA,
-								 D_5_COUNT=opendataStudent.D_5_COUNT.Value,
-                                 D_6_COUNT = opendataStudent.D_6_COUNT.Value,
-                                 D_7_COUNT = opendataStudent.D_7_COUNT.Value,
-                                 D_8_COUNT = opendataStudent.D_8_COUNT.Value,
-                                 D_9_COUNT = opendataStudent.D_9_COUNT.Value,
+        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
+        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
+        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
+								// AREA=opendataStudent.AREA,
+								// D_5_COUNT=opendataStudent.D_5_COUNT.Value,
+        //                         D_6_COUNT = opendataStudent.D_6_COUNT.Value,
+        //                         D_7_COUNT = opendataStudent.D_7_COUNT.Value,
+        //                         D_8_COUNT = opendataStudent.D_8_COUNT.Value,
+        //                         D_9_COUNT = opendataStudent.D_9_COUNT.Value,
                                  
                                  
-                                 ACTIVE = opendataStudent.ACTIVE
-                             }).OrderBy(x => x.YEAR)
-                             .ThenBy(x => x.UNIVERSITY_ID)
-                             .ThenBy(x => x.SEMESTER)
+        //                         ACTIVE = opendataStudent.ACTIVE
+        //                     }).OrderBy(x => x.YEAR)
+        //                     .ThenBy(x => x.UNIVERSITY_ID)
+        //                     .ThenBy(x => x.SEMESTER)
                            
-							 .AsNoTracking();
-                resultTable = query.ToList();
-                db.Dispose();
-            }
+							 //.AsNoTracking();
+        //        resultTable = query.ToList();
+        //        db.Dispose();
+        //    }
 
-            return resultTable.ToList();
-        }
+        //    return resultTable.ToList();
+        //}
 
-        public override List<SirdUniversityRegularResearchersViewModel> GetAll()
-        {
-            return ReadData(x => x.ACTIVE.Equals("Y"));
-        }
+        //public override List<SirdUniversityRegularResearchersViewModel> GetAll()
+        //{
+        //    return ReadData(x => x.ACTIVE.Equals("Y"));
+        //}
 
-        public override List<SirdUniversityRegularResearchersViewModel> GetAll(Expression<Func<OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW, bool>> whereCondition)
-        {
-            return ReadData(whereCondition);
-        }
+        //public override List<SirdUniversityRegularResearchersViewModel> GetAll(Expression<Func<OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    return ReadData(whereCondition);
+        //}
 
         public override SirdUniversityRegularResearchersViewModel GetSingle(string pk)
         {

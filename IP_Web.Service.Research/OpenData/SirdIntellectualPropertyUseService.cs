@@ -33,49 +33,49 @@ namespace IP_Web.Service.Research.OpenData
             return result;
         }
 
-        private List<SirdIntellectualPropertyUseViewModel> ReadData(Expression<Func<OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW, bool>> whereCondition)
-        {
-            List<SirdIntellectualPropertyUseViewModel> resultTable;
-            using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdIntellectualPropertyUseReportViewModel"))
-            {
-                var query = (from opendataStudent in db.OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW.Where(whereCondition)
-                                 //where opendataStudent.ACTIVE.Equals("Y") 
-                             select new SirdIntellectualPropertyUseViewModel()
-                             {
-                                 YEAR = opendataStudent.YEAR,
-                                 UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-                                 UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-                                 BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-                                 UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-                                 BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-                                 UNIVERSITY_TYPE = opendataStudent.UNIVERSITY_TYPE,
-                                 UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-                                 Tech_Dollar=opendataStudent.Tech_Dollar.Value,
-                                 Economic_Dollar=opendataStudent.Economic_Dollar.Value,
-                                 Research_Total=opendataStudent.Research_Total.Value,
-                                 Other_Total=opendataStudent.Other_Total.Value,
-                                 Non_Total=opendataStudent.Non_Total.Value,
-                                 ACTIVE = opendataStudent.ACTIVE
-                             })
-                              .OrderBy(x => x.YEAR)
-                             .ThenBy(x => x.UNIVERSITY_ID)
-                             .AsNoTracking();
-                resultTable = query.ToList();
-                db.Dispose();
-            }
+        //private List<SirdIntellectualPropertyUseViewModel> ReadData(Expression<Func<OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    List<SirdIntellectualPropertyUseViewModel> resultTable;
+        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdIntellectualPropertyUseReportViewModel"))
+        //    {
+        //        var query = (from opendataStudent in db.OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW.Where(whereCondition)
+        //                         //where opendataStudent.ACTIVE.Equals("Y") 
+        //                     select new SirdIntellectualPropertyUseViewModel()
+        //                     {
+        //                         YEAR = opendataStudent.YEAR,
+        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
+        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
+        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
+        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
+        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
+        //                         UNIVERSITY_TYPE = opendataStudent.UNIVERSITY_TYPE,
+        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
+        //                         Tech_Dollar=opendataStudent.Tech_Dollar.Value,
+        //                         Economic_Dollar=opendataStudent.Economic_Dollar.Value,
+        //                         Research_Total=opendataStudent.Research_Total.Value,
+        //                         Other_Total=opendataStudent.Other_Total.Value,
+        //                         Non_Total=opendataStudent.Non_Total.Value,
+        //                         ACTIVE = opendataStudent.ACTIVE
+        //                     })
+        //                      .OrderBy(x => x.YEAR)
+        //                     .ThenBy(x => x.UNIVERSITY_ID)
+        //                     .AsNoTracking();
+        //        resultTable = query.ToList();
+        //        db.Dispose();
+        //    }
 
-            return resultTable.ToList();
-        }
+        //    return resultTable.ToList();
+        //}
 
-        public override List<SirdIntellectualPropertyUseViewModel> GetAll()
-        {
-            return ReadData(x => x.ACTIVE.Equals("Y"));
-        }
+        //public override List<SirdIntellectualPropertyUseViewModel> GetAll()
+        //{
+        //    return ReadData(x => x.ACTIVE.Equals("Y"));
+        //}
 
-        public override List<SirdIntellectualPropertyUseViewModel> GetAll(Expression<Func<OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW, bool>> whereCondition)
-        {
-            return ReadData(whereCondition);
-        }
+        //public override List<SirdIntellectualPropertyUseViewModel> GetAll(Expression<Func<OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    return ReadData(whereCondition);
+        //}
 
         public override SirdIntellectualPropertyUseViewModel GetSingle(string pk)
         {

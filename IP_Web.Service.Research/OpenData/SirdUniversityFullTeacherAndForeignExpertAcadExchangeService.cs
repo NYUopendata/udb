@@ -33,49 +33,49 @@ namespace IP_Web.Service.Research.OpenData
             return result;
         }
 
-        private List<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel> ReadData(Expression<Func<OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW, bool>> whereCondition)
-        {
-            List<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel> resultTable;
-            using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdUniversityFullTeacherAndForeignExpertAcadExchangeReportViewModel"))
-            {
-                var query = (from opendataStudent in db.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW.Where(whereCondition)
-                                 //where opendataStudent.ACTIVE.Equals("Y") 
-                             select new SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel()
-                             {
-                                 YEAR = opendataStudent.YEAR,
-                                 UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-                                 UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-                                 BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-                                 UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-                                 BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-                                 UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-                                 UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
+        //private List<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel> ReadData(Expression<Func<OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    List<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel> resultTable;
+        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdUniversityFullTeacherAndForeignExpertAcadExchangeReportViewModel"))
+        //    {
+        //        var query = (from opendataStudent in db.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW.Where(whereCondition)
+        //                         //where opendataStudent.ACTIVE.Equals("Y") 
+        //                     select new SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel()
+        //                     {
+        //                         YEAR = opendataStudent.YEAR,
+        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
+        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
+        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
+        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
+        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
+        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
+        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
 								 
-								 AREA=opendataStudent.AREA,
-								 D_3_COUNT=opendataStudent.D_3_COUNT.Value,
-								 D_4_COUNT=opendataStudent.D_4_COUNT.Value,
+								// AREA=opendataStudent.AREA,
+								// D_3_COUNT=opendataStudent.D_3_COUNT.Value,
+								// D_4_COUNT=opendataStudent.D_4_COUNT.Value,
         
-								 ACTIVE = opendataStudent.ACTIVE
-                             })
-                              .OrderBy(x => x.YEAR)
-                             .ThenBy(x => x.UNIVERSITY_ID)							
-                             .AsNoTracking();
-                resultTable = query.ToList();
-                db.Dispose();
-            }
+								// ACTIVE = opendataStudent.ACTIVE
+        //                     })
+        //                      .OrderBy(x => x.YEAR)
+        //                     .ThenBy(x => x.UNIVERSITY_ID)							
+        //                     .AsNoTracking();
+        //        resultTable = query.ToList();
+        //        db.Dispose();
+        //    }
 
-            return resultTable.ToList();
-        }
+        //    return resultTable.ToList();
+        //}
 
-        public override List<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel> GetAll()
-        {
-            return ReadData(x => x.ACTIVE.Equals("Y"));
-        }
+        //public override List<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel> GetAll()
+        //{
+        //    return ReadData(x => x.ACTIVE.Equals("Y"));
+        //}
 
-        public override List<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel> GetAll(Expression<Func<OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW, bool>> whereCondition)
-        {
-            return ReadData(whereCondition);
-        }
+        //public override List<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel> GetAll(Expression<Func<OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    return ReadData(whereCondition);
+        //}
 
         public override SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel GetSingle(string pk)
         {

@@ -33,52 +33,52 @@ namespace IP_Web.Service.Finance.OpenData
             return result;
         }
 
-        private List<AccountingPublicFinancialStatusViewModel> ReadData(Expression<Func<OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW, bool>> whereCondition)
-        {
-            List<AccountingPublicFinancialStatusViewModel> resultTable;
-            using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("AccountingPublicFinancialStatusViewModel"))
-            {
-                var query = (from opendataStudent in db.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW.Where(whereCondition)
-                                 //where opendataStudent.ACTIVE.Equals("Y") 
-                             select new AccountingPublicFinancialStatusViewModel()
-                             {
-                                 YEAR = opendataStudent.YEAR,                               
-                                 UNIVERSITY_KEY= opendataStudent.UNIVERSITY_KEY,
-                                 UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-                                 BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-                                 UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-                                 BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-                                 UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-                                 UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-                                 D_5_COUNT = opendataStudent.D_5_COUNT,
-                                 D_6_COUNT = opendataStudent.D_6_COUNT.Value,
-                                 D_7_COUNT = opendataStudent.D_7_COUNT.Value,
-                                 D_8_COUNT = opendataStudent.D_8_COUNT.Value,
-                                 D_9_COUNT = opendataStudent.D_9_COUNT.Value,
-                                 D_10_COUNT = opendataStudent.D_10_COUNT.Value,
-                                 D_11_COUNT = opendataStudent.D_11_COUNT.Value,
-                                 D_12_COUNT = opendataStudent.D_12_COUNT,
-                                 ACTIVE = opendataStudent.ACTIVE
-                             })
-                             .OrderBy(x => x.YEAR)
-                             .ThenBy(x => x.UNIVERSITY_ID)
-                             .AsNoTracking();
-                resultTable = query.ToList();
-                db.Dispose();
-            }
+        //private List<AccountingPublicFinancialStatusViewModel> ReadData(Expression<Func<OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    List<AccountingPublicFinancialStatusViewModel> resultTable;
+        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("AccountingPublicFinancialStatusViewModel"))
+        //    {
+        //        var query = (from opendataStudent in db.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW.Where(whereCondition)
+        //                         //where opendataStudent.ACTIVE.Equals("Y") 
+        //                     select new AccountingPublicFinancialStatusViewModel()
+        //                     {
+        //                         YEAR = opendataStudent.YEAR,                               
+        //                         UNIVERSITY_KEY= opendataStudent.UNIVERSITY_KEY,
+        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
+        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
+        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
+        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
+        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
+        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
+        //                         D_5_COUNT = opendataStudent.D_5_COUNT,
+        //                         D_6_COUNT = opendataStudent.D_6_COUNT.Value,
+        //                         D_7_COUNT = opendataStudent.D_7_COUNT.Value,
+        //                         D_8_COUNT = opendataStudent.D_8_COUNT.Value,
+        //                         D_9_COUNT = opendataStudent.D_9_COUNT.Value,
+        //                         D_10_COUNT = opendataStudent.D_10_COUNT.Value,
+        //                         D_11_COUNT = opendataStudent.D_11_COUNT.Value,
+        //                         D_12_COUNT = opendataStudent.D_12_COUNT,
+        //                         ACTIVE = opendataStudent.ACTIVE
+        //                     })
+        //                     .OrderBy(x => x.YEAR)
+        //                     .ThenBy(x => x.UNIVERSITY_ID)
+        //                     .AsNoTracking();
+        //        resultTable = query.ToList();
+        //        db.Dispose();
+        //    }
 
-            return resultTable.ToList();
-        }
+        //    return resultTable.ToList();
+        //}
 
-        public override List<AccountingPublicFinancialStatusViewModel> GetAll()
-        {
-            return ReadData(x => x.ACTIVE.Equals("Y"));
-        }
+        //public override List<AccountingPublicFinancialStatusViewModel> GetAll()
+        //{
+        //    return ReadData(x => x.ACTIVE.Equals("Y"));
+        //}
 
-        public override List<AccountingPublicFinancialStatusViewModel> GetAll(Expression<Func<OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW, bool>> whereCondition)
-        {
-            return ReadData(whereCondition);
-        }
+        //public override List<AccountingPublicFinancialStatusViewModel> GetAll(Expression<Func<OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    return ReadData(whereCondition);
+        //}
 
         public override AccountingPublicFinancialStatusViewModel GetSingle(string pk)
         {

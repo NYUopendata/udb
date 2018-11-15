@@ -34,48 +34,48 @@ namespace IP_Web.Service.Student.OpenData
             return result;
         }
 
-        private List<SirdJointDualTransnationalDegreeViewModel> ReadData(Expression<Func<OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW, bool>> whereCondition)
-        {
-            List<SirdJointDualTransnationalDegreeViewModel> resultTable;
-            using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdJointDualDegreeCaseViewModel"))
-            {
-                var query = (from opendataStudent in db.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW.Where(whereCondition)
-                                 //where opendataStudent.ACTIVE.Equals("Y") 
-                             select new SirdJointDualTransnationalDegreeViewModel()
-                             {
-                                 YEAR = opendataStudent.YEAR,
-                                 UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-                                 UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-                                 BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-                                 UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,                                
-                                 BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-                                 UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-                                 UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,                              
-                                 AREA_ID = opendataStudent.AREA_ID,
-                                 AREA=opendataStudent.AREA,
-                                 COOPERATION_SCHOOL = opendataStudent.COOPERATION_SCHOOL.Value,                                                                                      
-                                 ACTIVE = opendataStudent.ACTIVE,
-                                 //SORTING_CODE = opendataStudent.SORTING_CODE.Value,
-                             }).OrderBy(x => x.YEAR)
-                             .ThenBy(x => x.UNIVERSITY_ID)                            
-                            // .ThenBy(x => x.SORTING_CODE)
-                             .AsNoTracking();
-                resultTable = query.ToList();
-                db.Dispose();
-            }
+        //private List<SirdJointDualTransnationalDegreeViewModel> ReadData(Expression<Func<OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    List<SirdJointDualTransnationalDegreeViewModel> resultTable;
+        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdJointDualDegreeCaseViewModel"))
+        //    {
+        //        var query = (from opendataStudent in db.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW.Where(whereCondition)
+        //                         //where opendataStudent.ACTIVE.Equals("Y") 
+        //                     select new SirdJointDualTransnationalDegreeViewModel()
+        //                     {
+        //                         YEAR = opendataStudent.YEAR,
+        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
+        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
+        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
+        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,                                
+        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
+        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
+        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,                              
+        //                         AREA_ID = opendataStudent.AREA_ID,
+        //                         AREA=opendataStudent.AREA,
+        //                         COOPERATION_SCHOOL = opendataStudent.COOPERATION_SCHOOL.Value,                                                                                      
+        //                         ACTIVE = opendataStudent.ACTIVE,
+        //                         //SORTING_CODE = opendataStudent.SORTING_CODE.Value,
+        //                     }).OrderBy(x => x.YEAR)
+        //                     .ThenBy(x => x.UNIVERSITY_ID)                            
+        //                    // .ThenBy(x => x.SORTING_CODE)
+        //                     .AsNoTracking();
+        //        resultTable = query.ToList();
+        //        db.Dispose();
+        //    }
 
-            return resultTable.ToList();
-        }
+        //    return resultTable.ToList();
+        //}
 
-        public override List<SirdJointDualTransnationalDegreeViewModel> GetAll()
-        {
-            return ReadData(x => x.ACTIVE.Equals("Y"));
-        }
+        //public override List<SirdJointDualTransnationalDegreeViewModel> GetAll()
+        //{
+        //    return ReadData(x => x.ACTIVE.Equals("Y"));
+        //}
 
-        public override List<SirdJointDualTransnationalDegreeViewModel> GetAll(Expression<Func<OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW, bool>> whereCondition)
-        {
-            return ReadData(whereCondition);
-        }
+        //public override List<SirdJointDualTransnationalDegreeViewModel> GetAll(Expression<Func<OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    return ReadData(whereCondition);
+        //}
 
         public override SirdJointDualTransnationalDegreeViewModel GetSingle(string pk)
         {

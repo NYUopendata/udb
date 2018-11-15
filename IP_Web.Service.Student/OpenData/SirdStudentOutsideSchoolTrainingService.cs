@@ -73,19 +73,19 @@ namespace IP_Web.Service.Student.OpenData
 		//    return resultTable.ToList();
 		//}
 
-        public override List<SirdStudentOutsideSchoolTrainingViewModel> GetAll()
-        {
-            return Entity.GetQueryable().Where(x => x.ACTIVE.Equals("Y")).Select(AutoMapper.Mapper.Map<OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW, SirdStudentOutsideSchoolTrainingViewModel>).ToList();
-            //return ReadData(x => x.ACTIVE.Equals("Y"));            
-        }
-		//}
+  //      public override List<SirdStudentOutsideSchoolTrainingViewModel> GetAll()
+  //      {
+  //          return Entity.GetQueryable().Where(x => x.ACTIVE.Equals("Y")).Select(AutoMapper.Mapper.Map<OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW, SirdStudentOutsideSchoolTrainingViewModel>).ToList();
+  //          //return ReadData(x => x.ACTIVE.Equals("Y"));            
+  //      }
+		////}
 
-        public override List<SirdStudentOutsideSchoolTrainingViewModel> GetAll(Expression<Func<OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW, bool>> whereCondition)
-        {            
-            return Entity.GetQueryable().Where(whereCondition).Select(AutoMapper.Mapper.Map<OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW, SirdStudentOutsideSchoolTrainingViewModel>).ToList();
-            //return ReadData(whereCondition);            
-        }
-		//}
+  //      public override List<SirdStudentOutsideSchoolTrainingViewModel> GetAll(Expression<Func<OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW, bool>> whereCondition)
+  //      {            
+  //          return Entity.GetQueryable().Where(whereCondition).Select(AutoMapper.Mapper.Map<OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW, SirdStudentOutsideSchoolTrainingViewModel>).ToList();
+  //          //return ReadData(whereCondition);            
+  //      }
+		////}
 
 		public override SirdStudentOutsideSchoolTrainingViewModel GetSingle(string pk)
         {

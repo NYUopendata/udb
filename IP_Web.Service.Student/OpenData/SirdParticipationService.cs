@@ -34,52 +34,52 @@ namespace IP_Web.Service.Student.OpenData
             return result;
         }
 
-        private List<SirdParticipationViewModel> ReadData(Expression<Func<OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW, bool>> whereCondition)
-        {
-            List<SirdParticipationViewModel> resultTable;
-            using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("OpenDataSirdParticipationReportViewModel"))
-            {
-                var query = (from opendata in db.OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW.Where(whereCondition)
-                                 //where opendataStudent.ACTIVE.Equals("Y") 
-                             select new SirdParticipationViewModel()
-                             {
-                                 YEAR = (int)opendata.YEAR,
-                                 UNIVERSITY_ID = opendata.UNIVERSITY_ID,
-                                 UNIVERSITY_KEY = opendata.UNIVERSITY_KEY,
-                                 BUILD_TYPE_ID = opendata.BUILD_TYPE_ID,
-                                 UNIVERSITY_TYPE_ID = opendata.UNIVERSITY_TYPE_ID,
-                                 HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID,
-                                 BUILD_TYPE_NAME = opendata.BUILD_TYPE_NAME,
-                                 UNIVERSITY_TYPE_NAME = opendata.UNIVERSITY_TYPE_NAME,
-                                 UNIVERSITY_NAME = opendata.UNIVERSITY_NAME,
-                                 ISCED_ID = opendata.ISCED_ID,
-                                 ISCED_NAME = opendata.ISCED_NAME,
-                                 HEIP_SYSTEM_NAME = opendata.HEIP_SYSTEM_NAME,
-                                 D_6_COUNT = (int)opendata.D_6_COUNT,
-                                 D_7_COUNT = (int)opendata.D_7_COUNT,
-                                 D_8_COUNT = (int)opendata.D_8_COUNT,
-                                 D_9_COUNT = (int)opendata.D_9_COUNT,
-                                 ACTIVE = opendata.ACTIVE,
-                                 SORTING_CODE = (int)opendata.SORTING_CODE,
-                             }).OrderBy(x => x.YEAR)
-                             .ThenBy(x => x.UNIVERSITY_ID)
-                             .ThenBy(x => x.SORTING_CODE).AsNoTracking();
-                resultTable = query.ToList();
-                db.Dispose();
-            }
+        //private List<SirdParticipationViewModel> ReadData(Expression<Func<OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    List<SirdParticipationViewModel> resultTable;
+        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("OpenDataSirdParticipationReportViewModel"))
+        //    {
+        //        var query = (from opendata in db.OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW.Where(whereCondition)
+        //                         //where opendataStudent.ACTIVE.Equals("Y") 
+        //                     select new SirdParticipationViewModel()
+        //                     {
+        //                         YEAR = (int)opendata.YEAR,
+        //                         UNIVERSITY_ID = opendata.UNIVERSITY_ID,
+        //                         UNIVERSITY_KEY = opendata.UNIVERSITY_KEY,
+        //                         BUILD_TYPE_ID = opendata.BUILD_TYPE_ID,
+        //                         UNIVERSITY_TYPE_ID = opendata.UNIVERSITY_TYPE_ID,
+        //                         HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID,
+        //                         BUILD_TYPE_NAME = opendata.BUILD_TYPE_NAME,
+        //                         UNIVERSITY_TYPE_NAME = opendata.UNIVERSITY_TYPE_NAME,
+        //                         UNIVERSITY_NAME = opendata.UNIVERSITY_NAME,
+        //                         ISCED_ID = opendata.ISCED_ID,
+        //                         ISCED_NAME = opendata.ISCED_NAME,
+        //                         HEIP_SYSTEM_NAME = opendata.HEIP_SYSTEM_NAME,
+        //                         D_6_COUNT = (int)opendata.D_6_COUNT,
+        //                         D_7_COUNT = (int)opendata.D_7_COUNT,
+        //                         D_8_COUNT = (int)opendata.D_8_COUNT,
+        //                         D_9_COUNT = (int)opendata.D_9_COUNT,
+        //                         ACTIVE = opendata.ACTIVE,
+        //                         SORTING_CODE = (int)opendata.SORTING_CODE,
+        //                     }).OrderBy(x => x.YEAR)
+        //                     .ThenBy(x => x.UNIVERSITY_ID)
+        //                     .ThenBy(x => x.SORTING_CODE).AsNoTracking();
+        //        resultTable = query.ToList();
+        //        db.Dispose();
+        //    }
 
-            return resultTable.ToList();
-        }
+        //    return resultTable.ToList();
+        //}
 
-        public override List<SirdParticipationViewModel> GetAll()
-        {
-            return ReadData(x => x.ACTIVE.Equals("Y"));            
-        }
+        //public override List<SirdParticipationViewModel> GetAll()
+        //{
+        //    return ReadData(x => x.ACTIVE.Equals("Y"));            
+        //}
 
-        public override List<SirdParticipationViewModel> GetAll(Expression<Func<OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW, bool>> whereCondition)
-        {
-            return ReadData(whereCondition);            
-        }
+        //public override List<SirdParticipationViewModel> GetAll(Expression<Func<OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    return ReadData(whereCondition);            
+        //}
 
         public override SirdParticipationViewModel GetSingle(string pk)
         {

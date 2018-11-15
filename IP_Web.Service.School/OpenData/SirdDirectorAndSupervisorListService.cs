@@ -35,53 +35,53 @@ namespace IP_Web.Service.School.OpenData
 			return result;
         }
 
-        private List<SirdDirectorAndSupervisorListViewModel> ReadData(Expression<Func<OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW, bool>> whereCondition)
-        {
-            List<SirdDirectorAndSupervisorListViewModel> resultTable;
-            using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdDirectorAndSupervisorListReportViewModel"))
-            {
-                var query = (from opendataStudent in db.OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW.Where(whereCondition)
-                                 //where opendataStudent.ACTIVE.Equals("Y") 
-                             select new SirdDirectorAndSupervisorListViewModel()
-                             {
-                                 YEAR = opendataStudent.YEAR,
-                                 UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-                                 UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-                                 BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-                                 UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-                                 BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-                                 UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-                                 UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
+        //private List<SirdDirectorAndSupervisorListViewModel> ReadData(Expression<Func<OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    List<SirdDirectorAndSupervisorListViewModel> resultTable;
+        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdDirectorAndSupervisorListReportViewModel"))
+        //    {
+        //        var query = (from opendataStudent in db.OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW.Where(whereCondition)
+        //                         //where opendataStudent.ACTIVE.Equals("Y") 
+        //                     select new SirdDirectorAndSupervisorListViewModel()
+        //                     {
+        //                         YEAR = opendataStudent.YEAR,
+        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
+        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
+        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
+        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
+        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
+        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
+        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
 								
-                                 D_5_COUNT = opendataStudent.D_5_COUNT,
-                                 D_6_COUNT = opendataStudent.D_6_COUNT,
-								 D_7_COUNT = opendataStudent.D_7_COUNT,
-								 D_8_COUNT = opendataStudent.D_8_COUNT,
-								 D_9_COUNT = opendataStudent.D_9_COUNT,
-								 D_10_COUNT = opendataStudent.D_10_COUNT,
-								 D_11_COUNT = opendataStudent.D_11_COUNT,
+        //                         D_5_COUNT = opendataStudent.D_5_COUNT,
+        //                         D_6_COUNT = opendataStudent.D_6_COUNT,
+								// D_7_COUNT = opendataStudent.D_7_COUNT,
+								// D_8_COUNT = opendataStudent.D_8_COUNT,
+								// D_9_COUNT = opendataStudent.D_9_COUNT,
+								// D_10_COUNT = opendataStudent.D_10_COUNT,
+								// D_11_COUNT = opendataStudent.D_11_COUNT,
 
-								 ACTIVE = opendataStudent.ACTIVE
-                             })
-                             .OrderBy(x => x.YEAR)
-                             .ThenBy(x => x.UNIVERSITY_ID)
-                             .AsNoTracking();
-                resultTable = query.ToList();
-                db.Dispose();
-            }
+								// ACTIVE = opendataStudent.ACTIVE
+        //                     })
+        //                     .OrderBy(x => x.YEAR)
+        //                     .ThenBy(x => x.UNIVERSITY_ID)
+        //                     .AsNoTracking();
+        //        resultTable = query.ToList();
+        //        db.Dispose();
+        //    }
 
-            return resultTable.ToList();
-        }
+        //    return resultTable.ToList();
+        //}
 
-        public override List<SirdDirectorAndSupervisorListViewModel> GetAll()
-        {
-            return ReadData(x => x.ACTIVE.Equals("Y"));
-        }
+        //public override List<SirdDirectorAndSupervisorListViewModel> GetAll()
+        //{
+        //    return ReadData(x => x.ACTIVE.Equals("Y"));
+        //}
 
-        public override List<SirdDirectorAndSupervisorListViewModel> GetAll(Expression<Func<OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW, bool>> whereCondition)
-        {
-            return ReadData(whereCondition);
-        }
+        //public override List<SirdDirectorAndSupervisorListViewModel> GetAll(Expression<Func<OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    return ReadData(whereCondition);
+        //}
 
         public override SirdDirectorAndSupervisorListViewModel GetSingle(string pk)
         {

@@ -33,49 +33,49 @@ namespace IP_Web.Service.Finance.OpenData
             return result;
         }
 
-        private List<AccountingPrivateFinancialStatusFollowUpViewModel> ReadData(Expression<Func<OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW, bool>> whereCondition)
-        {
-            List<AccountingPrivateFinancialStatusFollowUpViewModel> resultTable;
-            using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("AccountingPrivateFinancialStatusFollowUpViewModel"))
-            {
-				var query = (from opendataStudent in db.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW.Where(whereCondition)
-								 //where opendataStudent.ACTIVE.Equals("Y") 
-							 select new AccountingPrivateFinancialStatusFollowUpViewModel()
-							 {
-								 YEAR = opendataStudent.YEAR,
-								 UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-								 UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-								 BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-								 UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-								 BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-								 UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-								 UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-								 AUDIT_RANGE = opendataStudent.AUDIT_RANGE,
-								 D_5_COUNT = opendataStudent.D_5_COUNT == 0 ? " " : opendataStudent.D_5_COUNT == 1 ? "V" : opendataStudent.D_5_COUNT.ToString(),
-								 D_6_COUNT = opendataStudent.D_6_COUNT,
-								 D_7_COUNT = opendataStudent.D_7_COUNT,
-								 D_8_COUNT = opendataStudent.D_8_COUNT,
-								 ACTIVE = opendataStudent.ACTIVE
-							 })
-							 .OrderBy(x => x.YEAR)
-							 .ThenBy(x => x.UNIVERSITY_ID)
-							 .AsNoTracking();
-                resultTable = query.ToList();
-                db.Dispose();
-            }
+    //    private List<AccountingPrivateFinancialStatusFollowUpViewModel> ReadData(Expression<Func<OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW, bool>> whereCondition)
+    //    {
+    //        List<AccountingPrivateFinancialStatusFollowUpViewModel> resultTable;
+    //        using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("AccountingPrivateFinancialStatusFollowUpViewModel"))
+    //        {
+				//var query = (from opendataStudent in db.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW.Where(whereCondition)
+				//				 //where opendataStudent.ACTIVE.Equals("Y") 
+				//			 select new AccountingPrivateFinancialStatusFollowUpViewModel()
+				//			 {
+				//				 YEAR = opendataStudent.YEAR,
+				//				 UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
+				//				 UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
+				//				 BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
+				//				 UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
+				//				 BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
+				//				 UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
+				//				 UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
+				//				 AUDIT_RANGE = opendataStudent.AUDIT_RANGE,
+				//				 D_5_COUNT = opendataStudent.D_5_COUNT == 0 ? " " : opendataStudent.D_5_COUNT == 1 ? "V" : opendataStudent.D_5_COUNT.ToString(),
+				//				 D_6_COUNT = opendataStudent.D_6_COUNT,
+				//				 D_7_COUNT = opendataStudent.D_7_COUNT,
+				//				 D_8_COUNT = opendataStudent.D_8_COUNT,
+				//				 ACTIVE = opendataStudent.ACTIVE
+				//			 })
+				//			 .OrderBy(x => x.YEAR)
+				//			 .ThenBy(x => x.UNIVERSITY_ID)
+				//			 .AsNoTracking();
+    //            resultTable = query.ToList();
+    //            db.Dispose();
+    //        }
 
-            return resultTable.ToList();
-        }
+    //        return resultTable.ToList();
+    //    }
 
-        public override List<AccountingPrivateFinancialStatusFollowUpViewModel> GetAll()
-        {
-            return ReadData(x => x.ACTIVE.Equals("Y"));
-        }
+    //    public override List<AccountingPrivateFinancialStatusFollowUpViewModel> GetAll()
+    //    {
+    //        return ReadData(x => x.ACTIVE.Equals("Y"));
+    //    }
 
-        public override List<AccountingPrivateFinancialStatusFollowUpViewModel> GetAll(Expression<Func<OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW, bool>> whereCondition)
-        {
-            return ReadData(whereCondition);
-        }
+    //    public override List<AccountingPrivateFinancialStatusFollowUpViewModel> GetAll(Expression<Func<OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW, bool>> whereCondition)
+    //    {
+    //        return ReadData(whereCondition);
+    //    }
 
         public override AccountingPrivateFinancialStatusFollowUpViewModel GetSingle(string pk)
         {

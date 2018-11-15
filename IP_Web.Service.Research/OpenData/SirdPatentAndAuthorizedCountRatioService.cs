@@ -33,51 +33,51 @@ namespace IP_Web.Service.Research.OpenData
             return result;
         }
 
-        private List<SirdPatentAndAuthorizedCountRatioViewModel> ReadData(Expression<Func<OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW, bool>> whereCondition)
-        {
-            List<SirdPatentAndAuthorizedCountRatioViewModel> resultTable;
-            using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdPatentAndAuthorizedCountRatioReportViewModel"))
-            {
-                var query = (from opendataStudent in db.OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW.Where(whereCondition)
-                                 //where opendataStudent.ACTIVE.Equals("Y") 
-                             select new SirdPatentAndAuthorizedCountRatioViewModel()
-                             {
-                                 YEAR = opendataStudent.YEAR,
-                                 UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-                                 UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-                                 BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-                                 UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-                                 BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE,
-                                 UNIVERSITY_TYPE = opendataStudent.UNIVERSITY_TYPE,
-                                 UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-                                 Roc_Total=opendataStudent.Roc_Total.Value,
-                                 Roc_New_Item=opendataStudent.Roc_New_Item.Value,
-                                 Us_Total=opendataStudent.Us_Total.Value,
-                                 Other_Total=opendataStudent.Other_Total.Value,
-                                 Other_New_Item=opendataStudent.Other_New_Item.Value,
-                                 Authorised_Total=opendataStudent.Authorised_Total.Value,
-                                 Authorised_New_Item=opendataStudent.Authorised_New_Item.Value,
-                                 ACTIVE = opendataStudent.ACTIVE
-                             })
-                              .OrderBy(x => x.YEAR)
-                             .ThenBy(x => x.UNIVERSITY_ID)
-                             .AsNoTracking();
-                resultTable = query.ToList();
-                db.Dispose();
-            }
+        //private List<SirdPatentAndAuthorizedCountRatioViewModel> ReadData(Expression<Func<OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    List<SirdPatentAndAuthorizedCountRatioViewModel> resultTable;
+        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdPatentAndAuthorizedCountRatioReportViewModel"))
+        //    {
+        //        var query = (from opendataStudent in db.OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW.Where(whereCondition)
+        //                         //where opendataStudent.ACTIVE.Equals("Y") 
+        //                     select new SirdPatentAndAuthorizedCountRatioViewModel()
+        //                     {
+        //                         YEAR = opendataStudent.YEAR,
+        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
+        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
+        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
+        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
+        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE,
+        //                         UNIVERSITY_TYPE = opendataStudent.UNIVERSITY_TYPE,
+        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
+        //                         Roc_Total=opendataStudent.Roc_Total.Value,
+        //                         Roc_New_Item=opendataStudent.Roc_New_Item.Value,
+        //                         Us_Total=opendataStudent.Us_Total.Value,
+        //                         Other_Total=opendataStudent.Other_Total.Value,
+        //                         Other_New_Item=opendataStudent.Other_New_Item.Value,
+        //                         Authorised_Total=opendataStudent.Authorised_Total.Value,
+        //                         Authorised_New_Item=opendataStudent.Authorised_New_Item.Value,
+        //                         ACTIVE = opendataStudent.ACTIVE
+        //                     })
+        //                      .OrderBy(x => x.YEAR)
+        //                     .ThenBy(x => x.UNIVERSITY_ID)
+        //                     .AsNoTracking();
+        //        resultTable = query.ToList();
+        //        db.Dispose();
+        //    }
 
-            return resultTable.ToList();
-        }
+        //    return resultTable.ToList();
+        //}
 
-        public override List<SirdPatentAndAuthorizedCountRatioViewModel> GetAll()
-        {
-            return ReadData(x => x.ACTIVE.Equals("Y"));
-        }
+        //public override List<SirdPatentAndAuthorizedCountRatioViewModel> GetAll()
+        //{
+        //    return ReadData(x => x.ACTIVE.Equals("Y"));
+        //}
 
-        public override List<SirdPatentAndAuthorizedCountRatioViewModel> GetAll(Expression<Func<OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW, bool>> whereCondition)
-        {
-            return ReadData(whereCondition);
-        }
+        //public override List<SirdPatentAndAuthorizedCountRatioViewModel> GetAll(Expression<Func<OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    return ReadData(whereCondition);
+        //}
 
         public override SirdPatentAndAuthorizedCountRatioViewModel GetSingle(string pk)
         {

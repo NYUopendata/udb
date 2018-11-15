@@ -33,48 +33,48 @@ namespace IP_Web.Service.Finance.OpenData
             return result;
         }
 
-        private List<AccountingPrivateBalanceOfPaymentsViewModel> ReadData(Expression<Func<OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW, bool>> whereCondition)
-        {
-            List<AccountingPrivateBalanceOfPaymentsViewModel> resultTable;
-            using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("AccountingBalanceSheetReportViewModel"))
-            {
-                var query = (from opendataStudent in db.OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW.Where(whereCondition)
-                                 //where opendataStudent.ACTIVE.Equals("Y") 
-                             select new AccountingPrivateBalanceOfPaymentsViewModel()
-                             {
-                                 YEAR = opendataStudent.YEAR,
-                                 //YEAR_TYPE = opendataStudent.YEAR_TYPE,
-                                 UNIVERSITY_KEY= opendataStudent.UNIVERSITY_KEY,
-                                 UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-                                 BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-                                 UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-                                 BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-                                 UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-                                 UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-                                 D_5_COUNT = opendataStudent.D_5_COUNT.Value,
-                                 D_6_COUNT = opendataStudent.D_6_COUNT.Value,
-                                 D_7_COUNT = opendataStudent.D_7_COUNT.Value,
-                                 ACTIVE = opendataStudent.ACTIVE
-                             })
-                             .OrderBy(x => x.YEAR)
-                             .ThenBy(x => x.UNIVERSITY_ID)
-                             .AsNoTracking();
-                resultTable = query.ToList();
-                db.Dispose();
-            }
+        //private List<AccountingPrivateBalanceOfPaymentsViewModel> ReadData(Expression<Func<OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    List<AccountingPrivateBalanceOfPaymentsViewModel> resultTable;
+        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("AccountingBalanceSheetReportViewModel"))
+        //    {
+        //        var query = (from opendataStudent in db.OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW.Where(whereCondition)
+        //                         //where opendataStudent.ACTIVE.Equals("Y") 
+        //                     select new AccountingPrivateBalanceOfPaymentsViewModel()
+        //                     {
+        //                         YEAR = opendataStudent.YEAR,
+        //                         //YEAR_TYPE = opendataStudent.YEAR_TYPE,
+        //                         UNIVERSITY_KEY= opendataStudent.UNIVERSITY_KEY,
+        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
+        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
+        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
+        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
+        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
+        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
+        //                         D_5_COUNT = opendataStudent.D_5_COUNT.Value,
+        //                         D_6_COUNT = opendataStudent.D_6_COUNT.Value,
+        //                         D_7_COUNT = opendataStudent.D_7_COUNT.Value,
+        //                         ACTIVE = opendataStudent.ACTIVE
+        //                     })
+        //                     .OrderBy(x => x.YEAR)
+        //                     .ThenBy(x => x.UNIVERSITY_ID)
+        //                     .AsNoTracking();
+        //        resultTable = query.ToList();
+        //        db.Dispose();
+        //    }
 
-            return resultTable.ToList();
-        }
+        //    return resultTable.ToList();
+        //}
 
-        public override List<AccountingPrivateBalanceOfPaymentsViewModel> GetAll()
-        {
-            return ReadData(x => x.ACTIVE.Equals("Y"));
-        }
+        //public override List<AccountingPrivateBalanceOfPaymentsViewModel> GetAll()
+        //{
+        //    return ReadData(x => x.ACTIVE.Equals("Y"));
+        //}
 
-        public override List<AccountingPrivateBalanceOfPaymentsViewModel> GetAll(Expression<Func<OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW, bool>> whereCondition)
-        {
-            return ReadData(whereCondition);
-        }
+        //public override List<AccountingPrivateBalanceOfPaymentsViewModel> GetAll(Expression<Func<OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    return ReadData(whereCondition);
+        //}
 
         public override AccountingPrivateBalanceOfPaymentsViewModel GetSingle(string pk)
         {

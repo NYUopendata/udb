@@ -33,48 +33,48 @@ namespace IP_Web.Service.Research.OpenData
             return result;
         }
 
-        private List<SirdInternationalAndCorssStraitSeminarViewModel> ReadData(Expression<Func<OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW, bool>> whereCondition)
-        {
-            List<SirdInternationalAndCorssStraitSeminarViewModel> resultTable;
-            using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdInternationalAndCorssStraitSeminarReportViewModel"))
-            {
-                var query = (from opendataStudent in db.OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW.Where(whereCondition)
-                                 //where opendataStudent.ACTIVE.Equals("Y") 
-                             select new SirdInternationalAndCorssStraitSeminarViewModel()
-                             {
-                                 YEAR = opendataStudent.YEAR,
-                                 UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-                                 UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-                                 BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-                                 UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-                                 BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-                                 UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-                                 UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-                                 AREA = opendataStudent.AREA,
-                                 D_5_COUNT = opendataStudent.D_5_COUNT.Value,
-                                 D_6_COUNT = opendataStudent.D_6_COUNT.Value,
-                                 D_7_COUNT = opendataStudent.D_7_COUNT.Value,                                 
-                                 ACTIVE = opendataStudent.ACTIVE
-                             })
-                              .OrderBy(x => x.YEAR)
-                             .ThenBy(x => x.UNIVERSITY_ID)
-                             .AsNoTracking();
-                resultTable = query.ToList();
-                db.Dispose();
-            }
+        //private List<SirdInternationalAndCorssStraitSeminarViewModel> ReadData(Expression<Func<OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    List<SirdInternationalAndCorssStraitSeminarViewModel> resultTable;
+        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdInternationalAndCorssStraitSeminarReportViewModel"))
+        //    {
+        //        var query = (from opendataStudent in db.OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW.Where(whereCondition)
+        //                         //where opendataStudent.ACTIVE.Equals("Y") 
+        //                     select new SirdInternationalAndCorssStraitSeminarViewModel()
+        //                     {
+        //                         YEAR = opendataStudent.YEAR,
+        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
+        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
+        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
+        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
+        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
+        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
+        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
+        //                         AREA = opendataStudent.AREA,
+        //                         D_5_COUNT = opendataStudent.D_5_COUNT.Value,
+        //                         D_6_COUNT = opendataStudent.D_6_COUNT.Value,
+        //                         D_7_COUNT = opendataStudent.D_7_COUNT.Value,                                 
+        //                         ACTIVE = opendataStudent.ACTIVE
+        //                     })
+        //                      .OrderBy(x => x.YEAR)
+        //                     .ThenBy(x => x.UNIVERSITY_ID)
+        //                     .AsNoTracking();
+        //        resultTable = query.ToList();
+        //        db.Dispose();
+        //    }
 
-            return resultTable.ToList();
-        }
+        //    return resultTable.ToList();
+        //}
 
-        public override List<SirdInternationalAndCorssStraitSeminarViewModel> GetAll()
-        {
-            return ReadData(x => x.ACTIVE.Equals("Y"));
-        }
+        //public override List<SirdInternationalAndCorssStraitSeminarViewModel> GetAll()
+        //{
+        //    return ReadData(x => x.ACTIVE.Equals("Y"));
+        //}
 
-        public override List<SirdInternationalAndCorssStraitSeminarViewModel> GetAll(Expression<Func<OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW, bool>> whereCondition)
-        {
-            return ReadData(whereCondition);
-        }
+        //public override List<SirdInternationalAndCorssStraitSeminarViewModel> GetAll(Expression<Func<OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    return ReadData(whereCondition);
+        //}
 
         public override SirdInternationalAndCorssStraitSeminarViewModel GetSingle(string pk)
         {

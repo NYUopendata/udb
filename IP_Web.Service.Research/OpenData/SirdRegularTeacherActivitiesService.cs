@@ -33,51 +33,51 @@ namespace IP_Web.Service.Research.OpenData
             return result;
         }
 
-        private List<SirdRegularTeacherActivitiesViewModel> ReadData(Expression<Func<OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW, bool>> whereCondition)
-        {
-            List<SirdRegularTeacherActivitiesViewModel> resultTable;
-            using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdRegularTeacherActivitiesReportViewModel"))
-            {
-                var query = (from opendataStudent in db.OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW.Where(whereCondition)
-                                 //where opendataStudent.ACTIVE.Equals("Y") 
-                             select new SirdRegularTeacherActivitiesViewModel()
-                             {
-                                 YEAR = opendataStudent.YEAR,
-                                 UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-                                 UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-                                 BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-                                 UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-                                 BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-                                 UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-                                 UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-								 ISCED_ID=opendataStudent.ISCED_ID,
-								 ISCED_NAME=opendataStudent.ISCED_NAME,
-                                 D_5_COUNT = opendataStudent.D_5_COUNT,
-                                 D_6_COUNT = opendataStudent.D_6_COUNT,
-                                 D_7_COUNT = opendataStudent.D_7_COUNT,
-                                 D_8_COUNT = opendataStudent.D_8_COUNT,
-                                 D_9_COUNT = opendataStudent.D_9_COUNT,
-                                 ACTIVE = opendataStudent.ACTIVE
-                             })
-                              .OrderBy(x => x.YEAR)
-                             .ThenBy(x => x.UNIVERSITY_ID)
-                             .AsNoTracking();
-                resultTable = query.ToList();
-                db.Dispose();
-            }
+        //private List<SirdRegularTeacherActivitiesViewModel> ReadData(Expression<Func<OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    List<SirdRegularTeacherActivitiesViewModel> resultTable;
+        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdRegularTeacherActivitiesReportViewModel"))
+        //    {
+        //        var query = (from opendataStudent in db.OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW.Where(whereCondition)
+        //                         //where opendataStudent.ACTIVE.Equals("Y") 
+        //                     select new SirdRegularTeacherActivitiesViewModel()
+        //                     {
+        //                         YEAR = opendataStudent.YEAR,
+        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
+        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
+        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
+        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
+        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
+        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
+        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
+								// ISCED_ID=opendataStudent.ISCED_ID,
+								// ISCED_NAME=opendataStudent.ISCED_NAME,
+        //                         D_5_COUNT = opendataStudent.D_5_COUNT,
+        //                         D_6_COUNT = opendataStudent.D_6_COUNT,
+        //                         D_7_COUNT = opendataStudent.D_7_COUNT,
+        //                         D_8_COUNT = opendataStudent.D_8_COUNT,
+        //                         D_9_COUNT = opendataStudent.D_9_COUNT,
+        //                         ACTIVE = opendataStudent.ACTIVE
+        //                     })
+        //                      .OrderBy(x => x.YEAR)
+        //                     .ThenBy(x => x.UNIVERSITY_ID)
+        //                     .AsNoTracking();
+        //        resultTable = query.ToList();
+        //        db.Dispose();
+        //    }
 
-            return resultTable.ToList();
-        }
+        //    return resultTable.ToList();
+        //}
 
-        public override List<SirdRegularTeacherActivitiesViewModel> GetAll()
-        {
-            return ReadData(x => x.ACTIVE.Equals("Y"));
-        }
+        //public override List<SirdRegularTeacherActivitiesViewModel> GetAll()
+        //{
+        //    return ReadData(x => x.ACTIVE.Equals("Y"));
+        //}
 
-        public override List<SirdRegularTeacherActivitiesViewModel> GetAll(Expression<Func<OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW, bool>> whereCondition)
-        {
-            return ReadData(whereCondition);
-        }
+        //public override List<SirdRegularTeacherActivitiesViewModel> GetAll(Expression<Func<OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    return ReadData(whereCondition);
+        //}
 
         public override SirdRegularTeacherActivitiesViewModel GetSingle(string pk)
         {

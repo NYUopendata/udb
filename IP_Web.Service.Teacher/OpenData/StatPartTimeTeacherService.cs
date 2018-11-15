@@ -33,66 +33,66 @@ namespace IP_Web.Service.Teacher.OpenData
             return result;
         }
 
-        private List<StatPartTimeTeacherViewModel> ReadData(Expression<Func<OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW, bool>> whereCondition)
-        {
-            List<StatPartTimeTeacherViewModel> resultTable;
-            using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("StatPartTimeTeacherStatisticsReportViewModel"))
-            {
-                var query = (from opendataStudent in db.OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW.Where(whereCondition)
-                                 //where opendataStudent.ACTIVE.Equals("Y") 
-                             select new StatPartTimeTeacherViewModel()
-                             {
-                                 YEAR = opendataStudent.YEAR,
-                                 SEMESTER = opendataStudent.SEMESTER,
-                                 UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-                                 UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-                                 BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-                                 UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-                                 ISCED_ID = opendataStudent.ISCED_ID,
-                                 BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-                                 UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-                                 UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-                                 ISCED_NAME = opendataStudent.ISCED_NAME,
-                                 D_5_COUNT = (int)opendataStudent.D_5_COUNT,
-                                 D_6_COUNT = (int)opendataStudent.D_6_COUNT,
-                                 D_7_COUNT = (int)opendataStudent.D_7_COUNT,
-                                 D_8_COUNT = (int)opendataStudent.D_8_COUNT,
-                                 D_9_COUNT = (int)opendataStudent.D_9_COUNT,
-                                 D_10_COUNT = (int)opendataStudent.D_10_COUNT,
-                                 D_11_COUNT = (int)opendataStudent.D_11_COUNT,
-                                 D_12_COUNT = (int)opendataStudent.D_12_COUNT,
-                                 D_13_COUNT = (int)opendataStudent.D_13_COUNT,
-                                 D_14_COUNT = (int)opendataStudent.D_14_COUNT,
-                                 D_15_COUNT = (int)opendataStudent.D_15_COUNT,
-                                 D_16_COUNT = (int)opendataStudent.D_16_COUNT,
-                                 D_17_COUNT = (int)opendataStudent.D_17_COUNT,
-                                 D_18_COUNT = (int)opendataStudent.D_18_COUNT,
-                                 D_19_COUNT = (int)opendataStudent.D_19_COUNT,
-                                 D_20_COUNT = (int)opendataStudent.D_20_COUNT,
-                                 D_21_COUNT = (int)opendataStudent.D_21_COUNT,
-                                 D_22_COUNT = (int)opendataStudent.D_22_COUNT,
-                                 D_23_COUNT = (int)opendataStudent.D_23_COUNT,
-                                 ACTIVE = opendataStudent.ACTIVE
-                             }).OrderBy(x => x.YEAR)
-                             .ThenBy(x => x.UNIVERSITY_ID)
-                             .ThenBy(x => x.SEMESTER)
-                             .ThenBy(x => x.ISCED_ID).AsNoTracking();
-                resultTable = query.ToList();
-                db.Dispose();
-            }
+        //private List<StatPartTimeTeacherViewModel> ReadData(Expression<Func<OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    List<StatPartTimeTeacherViewModel> resultTable;
+        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("StatPartTimeTeacherStatisticsReportViewModel"))
+        //    {
+        //        var query = (from opendataStudent in db.OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW.Where(whereCondition)
+        //                         //where opendataStudent.ACTIVE.Equals("Y") 
+        //                     select new StatPartTimeTeacherViewModel()
+        //                     {
+        //                         YEAR = opendataStudent.YEAR,
+        //                         SEMESTER = opendataStudent.SEMESTER,
+        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
+        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
+        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
+        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
+        //                         ISCED_ID = opendataStudent.ISCED_ID,
+        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
+        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
+        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
+        //                         ISCED_NAME = opendataStudent.ISCED_NAME,
+        //                         D_5_COUNT = (int)opendataStudent.D_5_COUNT,
+        //                         D_6_COUNT = (int)opendataStudent.D_6_COUNT,
+        //                         D_7_COUNT = (int)opendataStudent.D_7_COUNT,
+        //                         D_8_COUNT = (int)opendataStudent.D_8_COUNT,
+        //                         D_9_COUNT = (int)opendataStudent.D_9_COUNT,
+        //                         D_10_COUNT = (int)opendataStudent.D_10_COUNT,
+        //                         D_11_COUNT = (int)opendataStudent.D_11_COUNT,
+        //                         D_12_COUNT = (int)opendataStudent.D_12_COUNT,
+        //                         D_13_COUNT = (int)opendataStudent.D_13_COUNT,
+        //                         D_14_COUNT = (int)opendataStudent.D_14_COUNT,
+        //                         D_15_COUNT = (int)opendataStudent.D_15_COUNT,
+        //                         D_16_COUNT = (int)opendataStudent.D_16_COUNT,
+        //                         D_17_COUNT = (int)opendataStudent.D_17_COUNT,
+        //                         D_18_COUNT = (int)opendataStudent.D_18_COUNT,
+        //                         D_19_COUNT = (int)opendataStudent.D_19_COUNT,
+        //                         D_20_COUNT = (int)opendataStudent.D_20_COUNT,
+        //                         D_21_COUNT = (int)opendataStudent.D_21_COUNT,
+        //                         D_22_COUNT = (int)opendataStudent.D_22_COUNT,
+        //                         D_23_COUNT = (int)opendataStudent.D_23_COUNT,
+        //                         ACTIVE = opendataStudent.ACTIVE
+        //                     }).OrderBy(x => x.YEAR)
+        //                     .ThenBy(x => x.UNIVERSITY_ID)
+        //                     .ThenBy(x => x.SEMESTER)
+        //                     .ThenBy(x => x.ISCED_ID).AsNoTracking();
+        //        resultTable = query.ToList();
+        //        db.Dispose();
+        //    }
 
-            return resultTable.ToList();
-        }
+        //    return resultTable.ToList();
+        //}
 
-        public override List<StatPartTimeTeacherViewModel> GetAll()
-        {
-            return ReadData(x => x.ACTIVE.Equals("Y"));
-        }
+        //public override List<StatPartTimeTeacherViewModel> GetAll()
+        //{
+        //    return ReadData(x => x.ACTIVE.Equals("Y"));
+        //}
 
-        public override List<StatPartTimeTeacherViewModel> GetAll(Expression<Func<OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW, bool>> whereCondition)
-        {
-            return ReadData(whereCondition);
-        }
+        //public override List<StatPartTimeTeacherViewModel> GetAll(Expression<Func<OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW, bool>> whereCondition)
+        //{
+        //    return ReadData(whereCondition);
+        //}
 
         public override StatPartTimeTeacherViewModel GetSingle(string pk)
         {
