@@ -85,7 +85,7 @@ namespace OpenData.Controllers.Report.Research
         }
         public override IEnumerable<SirdIndustryCooperativeResearchProjectRatioViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdIndustryCooperativeResearchProjectRatioViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<SirdIndustryCooperativeResearchProjectRatioViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdIndustryCooperativeResearchProjectRatioParameterRequest parameters =

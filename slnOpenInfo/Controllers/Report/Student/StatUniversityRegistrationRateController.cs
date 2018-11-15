@@ -88,7 +88,7 @@ namespace OpenData.Controllers.Report.Student
         public override IEnumerable<StatUniversityRegistrationRateViewModel> FilterExecuting(string Parameter)
         {
             
-            IEnumerable<StatUniversityRegistrationRateViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<StatUniversityRegistrationRateViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StatUniversityRegistrationRateParameterRequest parameters = ParameterTranslate.Deserialize<StatUniversityRegistrationRateParameterRequest>(Parameter);

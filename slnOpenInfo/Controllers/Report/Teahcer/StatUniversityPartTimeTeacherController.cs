@@ -97,7 +97,7 @@ namespace OpenData.Controllers.Report.Teahcer
         public override IEnumerable<StatUniversityPartTimeTeacherViewModel> FilterExecuting(string Parameter)
         {
             
-            IEnumerable<StatUniversityPartTimeTeacherViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<StatUniversityPartTimeTeacherViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StatUniversityPartTimeTeacherParameterRequest parameters = ParameterTranslate.Deserialize<StatUniversityPartTimeTeacherParameterRequest>(Parameter);

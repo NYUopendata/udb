@@ -86,7 +86,7 @@ namespace OpenData.Controllers.Report.Research
         }
         public override IEnumerable<SirdRegularTeacherSurveyProjectFundsViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdRegularTeacherSurveyProjectFundsViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<SirdRegularTeacherSurveyProjectFundsViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdRegularTeacherSurveyProjectFundsParameterRequest parameters =

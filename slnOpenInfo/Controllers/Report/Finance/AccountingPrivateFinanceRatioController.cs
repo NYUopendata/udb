@@ -89,7 +89,7 @@ namespace OpenData.Controllers.Report.Finance
         public override IEnumerable<AccountingPrivateFinanceRatioViewModel> FilterExecuting(string Parameter)
         {
             
-            IEnumerable<AccountingPrivateFinanceRatioViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<AccountingPrivateFinanceRatioViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 AccountingPrivateFinanceRatioParameterRequest parameters = JsonConvert.DeserializeObject<AccountingPrivateFinanceRatioParameterRequest>(Parameter);

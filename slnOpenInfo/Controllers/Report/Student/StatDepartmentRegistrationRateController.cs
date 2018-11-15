@@ -86,7 +86,7 @@ namespace OpenData.Controllers.Report.Student
         }
         public override IEnumerable<StatDepartmentRegistrationRateViewModel> FilterExecuting(string Parameter)
         {			
-            IEnumerable<StatDepartmentRegistrationRateViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<StatDepartmentRegistrationRateViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 DepartmentRegistrationRateParameterRequest parameters = ParameterTranslate.Deserialize<DepartmentRegistrationRateParameterRequest>(Parameter);
@@ -160,7 +160,7 @@ namespace OpenData.Controllers.Report.Student
         public IEnumerable<StatDepartmentRegistrationRateViewModel> FilterAction(string Parameter)
         {
             TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<StatDepartmentRegistrationRateViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<StatDepartmentRegistrationRateViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (Param.UniversityId != null && Param.UniversityId.Length > 0)
                 FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(Param.UniversityKey));
             if (Param.IscedId != null && Param.IscedId.Length > 0 && Param.IscedId != "N")

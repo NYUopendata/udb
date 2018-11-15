@@ -98,7 +98,7 @@ namespace OpenData.Controllers.Report.Finance
         public override IEnumerable<AccountingPrivateFinancialStatusViewModel> FilterExecuting(string Parameter)
         {
             
-            IEnumerable<AccountingPrivateFinancialStatusViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<AccountingPrivateFinancialStatusViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 AccountingPrivateFinancialStatusParameterRequest parameters = JsonConvert.DeserializeObject<AccountingPrivateFinancialStatusParameterRequest>(Parameter);

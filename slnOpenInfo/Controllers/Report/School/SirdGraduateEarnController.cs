@@ -93,7 +93,7 @@ namespace OpenData.Controllers.Report.School
         }
         public override IEnumerable<SirdGraduateEarnViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdGraduateEarnViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<SirdGraduateEarnViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdGraduateEarnParameterRequest parameters = ParameterTranslate.Deserialize<SirdGraduateEarnParameterRequest>(Parameter);

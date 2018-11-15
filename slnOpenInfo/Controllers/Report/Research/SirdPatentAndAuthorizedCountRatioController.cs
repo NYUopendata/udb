@@ -90,7 +90,7 @@ namespace OpenData.Controllers.Report.Research
         }
         public override IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdPatentAndAuthorizedCountRatioParameterRequest parameters =

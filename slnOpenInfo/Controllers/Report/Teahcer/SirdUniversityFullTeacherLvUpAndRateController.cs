@@ -97,7 +97,7 @@ namespace OpenData.Controllers.Report.Teahcer
         }
         public override IEnumerable<SirdUniversityFullTeacherLvUpAndRateViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdUniversityFullTeacherLvUpAndRateViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<SirdUniversityFullTeacherLvUpAndRateViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
 				SirdUniversityFullTeacherLvUpAndRateParameterRequest parameters = ParameterTranslate.Deserialize<SirdUniversityFullTeacherLvUpAndRateParameterRequest>(Parameter);

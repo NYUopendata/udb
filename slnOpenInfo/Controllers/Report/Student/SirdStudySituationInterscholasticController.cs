@@ -89,7 +89,7 @@ namespace OpenData.Controllers.Report.Student
         {
             
 
-            IEnumerable<SirdStudySituationInterscholasticViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<SirdStudySituationInterscholasticViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdStudySituationInterscholasticParameterRequest parameters = ParameterTranslate.Deserialize<SirdStudySituationInterscholasticParameterRequest>(Parameter);

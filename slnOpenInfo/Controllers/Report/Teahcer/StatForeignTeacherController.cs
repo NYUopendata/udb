@@ -95,7 +95,7 @@ namespace OpenData.Controllers.Report.Teahcer
         }
         public override IEnumerable<StatForeignTeacherViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<StatForeignTeacherViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<StatForeignTeacherViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StatForeignTeacherParameterRequest parameters = ParameterTranslate.Deserialize<StatForeignTeacherParameterRequest>(Parameter);

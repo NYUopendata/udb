@@ -117,7 +117,7 @@ namespace OpenData.Controllers.Report.Student
         public override IEnumerable<StatGraduateStudentViewModel> FilterExecuting(string Parameter)
         {
             
-            IEnumerable<StatGraduateStudentViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<StatGraduateStudentViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StatGraduateStudentParameterRequest parameters = ParameterTranslate.Deserialize<StatGraduateStudentParameterRequest>(Parameter);

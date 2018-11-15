@@ -95,7 +95,7 @@ namespace OpenData.Controllers.Report.School
         }
         public override IEnumerable<StatSchoolBuildingsAndAreaViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<StatSchoolBuildingsAndAreaViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<StatSchoolBuildingsAndAreaViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StatSchoolBuildingsAndAreaParameterRequest parameters = ParameterTranslate.Deserialize<StatSchoolBuildingsAndAreaParameterRequest>(Parameter);

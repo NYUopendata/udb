@@ -91,7 +91,7 @@ namespace OpenData.Controllers.Report.Research
         }
         public override IEnumerable<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
 				SirdUniversityFullTeacherAndForeignExpertAcadExchangeParameterRequest parameters =

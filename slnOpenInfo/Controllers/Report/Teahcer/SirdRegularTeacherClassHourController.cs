@@ -88,7 +88,7 @@ namespace OpenData.Controllers.Report.Teahcer
         public override IEnumerable<SirdRegularTeacherClassHourViewModel> FilterExecuting(string Parameter)
         {
             
-            IEnumerable<SirdRegularTeacherClassHourViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<SirdRegularTeacherClassHourViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdRegularTeacherClassHourParameterRequest parameters = ParameterTranslate.Deserialize<SirdRegularTeacherClassHourParameterRequest>(Parameter);

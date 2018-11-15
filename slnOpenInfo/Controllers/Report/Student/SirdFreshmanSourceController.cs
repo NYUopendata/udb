@@ -96,7 +96,7 @@ namespace OpenData.Controllers.Report.Student
         {
 
             StudentParameterRequest parameters = null;
-            IEnumerable<SirdFreshmanSourceViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<SirdFreshmanSourceViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 parameters = ParameterTranslate.Deserialize<StudentParameterRequest>(Parameter);

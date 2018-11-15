@@ -87,7 +87,7 @@ namespace OpenData.Controllers.Report.Research
         }
         public override IEnumerable<SirdInternationalAndCorssStraitSeminarViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdInternationalAndCorssStraitSeminarViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<SirdInternationalAndCorssStraitSeminarViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
 				SirdInternationalAndCorssStraitSeminarParameterRequest parameters =

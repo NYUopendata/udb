@@ -84,7 +84,7 @@ namespace OpenData.Controllers.Report.Finance
         }
         public override IEnumerable<AccountingCashFlowsStatementViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<AccountingCashFlowsStatementViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.BUILD_TYPE_ID.Equals("Private")));
+            IEnumerable<AccountingCashFlowsStatementViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.BUILD_TYPE_ID.Equals("Private")&&x.ACTIVE.Equals("Y")));
 			FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Private"));
 			if (!string.IsNullOrEmpty(Parameter))
             { 

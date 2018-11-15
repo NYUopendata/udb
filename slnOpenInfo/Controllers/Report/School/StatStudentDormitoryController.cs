@@ -94,7 +94,7 @@ namespace OpenData.Controllers.Report.School
         }
         public override IEnumerable<StatStudentDormitoryViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<StatStudentDormitoryViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<StatStudentDormitoryViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StatStudentDormitoryParameterRequest parameters = ParameterTranslate.Deserialize<StatStudentDormitoryParameterRequest>(Parameter);

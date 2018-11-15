@@ -94,7 +94,7 @@ namespace OpenData.Controllers.Report.School
         }
         public override IEnumerable<StatLibaryBookInforMationFundingViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<StatLibaryBookInforMationFundingViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<StatLibaryBookInforMationFundingViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StatLibaryBookInforMationFundingParameterRequest parameters = ParameterTranslate.Deserialize<StatLibaryBookInforMationFundingParameterRequest>(Parameter);

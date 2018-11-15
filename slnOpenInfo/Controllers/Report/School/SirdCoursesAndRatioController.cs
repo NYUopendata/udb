@@ -95,7 +95,7 @@ namespace OpenData.Controllers.Report.School
         }
         public override IEnumerable<SirdCoursesAndRatioViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdCoursesAndRatioViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<SirdCoursesAndRatioViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
 				SirdCoursesAndRatioParameterRequest parameters = ParameterTranslate.Deserialize<SirdCoursesAndRatioParameterRequest>(Parameter);

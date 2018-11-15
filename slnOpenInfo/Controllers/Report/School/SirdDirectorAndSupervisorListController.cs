@@ -96,7 +96,7 @@ namespace OpenData.Controllers.Report.School
         }
         public override IEnumerable<SirdDirectorAndSupervisorListViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdDirectorAndSupervisorListViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<SirdDirectorAndSupervisorListViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
 				SirdDirectorAndSupervisorListParameterRequest parameters = ParameterTranslate.Deserialize<SirdDirectorAndSupervisorListParameterRequest>(Parameter);

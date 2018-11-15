@@ -103,7 +103,7 @@ namespace OpenData.Controllers.Report.School
         
         public override IEnumerable<StatLibaryViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<StatLibaryViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<StatLibaryViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StatLibaryParameterRequest parameters = JsonConvert.DeserializeObject<StatLibaryParameterRequest>(Parameter);

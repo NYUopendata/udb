@@ -89,7 +89,7 @@ namespace OpenData.Controllers.Report.Teahcer
         }
         public override IEnumerable<SirdRegularResearchersViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdRegularResearchersViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<SirdRegularResearchersViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
 				SirdRegularResearchersParameterRequest parameters = ParameterTranslate.Deserialize<SirdRegularResearchersParameterRequest>(Parameter);

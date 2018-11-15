@@ -93,7 +93,7 @@ namespace OpenData.Controllers.Report.School
         }
         public override IEnumerable<SirdIRWebsiteListViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdIRWebsiteListViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<SirdIRWebsiteListViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
 				SirdIRWebsiteListParameterRequest parameters = ParameterTranslate.Deserialize<SirdIRWebsiteListParameterRequest>(Parameter);

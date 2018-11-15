@@ -93,7 +93,7 @@ namespace OpenData.Controllers.Report.School
         }
         public override IEnumerable<SirdAssistancesForStudentViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdAssistancesForStudentViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<SirdAssistancesForStudentViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdAssistancesForStudentParameterRequest parameters = ParameterTranslate.Deserialize<SirdAssistancesForStudentParameterRequest>(Parameter);

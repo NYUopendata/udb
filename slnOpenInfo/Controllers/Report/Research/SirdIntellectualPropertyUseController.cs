@@ -88,7 +88,7 @@ namespace OpenData.Controllers.Report.Research
         }
         public override IEnumerable<SirdIntellectualPropertyUseViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdIntellectualPropertyUseViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<SirdIntellectualPropertyUseViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdIntellectualPropertyUseParameterRequest parameters =

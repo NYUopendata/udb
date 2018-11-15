@@ -100,7 +100,7 @@ namespace OpenData.Controllers.Report.Student
         }
         public override IEnumerable<SirdJointDualDegreeStudentViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdJointDualDegreeStudentViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<SirdJointDualDegreeStudentViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdJointDualDegreeStudentParameterRequest parameters = ParameterTranslate.Deserialize<SirdJointDualDegreeStudentParameterRequest>(Parameter);

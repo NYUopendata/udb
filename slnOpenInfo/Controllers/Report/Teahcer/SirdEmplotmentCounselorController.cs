@@ -85,7 +85,7 @@ namespace OpenData.Controllers.Report.Teahcer
         }
         public override IEnumerable<SirdEmplotmentCounselorViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdEmplotmentCounselorViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<SirdEmplotmentCounselorViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdEmplotmentCounselorParameterRequest parameters = ParameterTranslate.Deserialize<SirdEmplotmentCounselorParameterRequest>(Parameter);

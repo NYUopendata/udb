@@ -93,7 +93,7 @@ namespace OpenData.Controllers.Report.Teahcer
         }
         public override IEnumerable<StatRegularTeacherViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<StatRegularTeacherViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<StatRegularTeacherViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StatRegularTeacherParameterRequest parameters = ParameterTranslate.Deserialize<StatRegularTeacherParameterRequest>(Parameter);

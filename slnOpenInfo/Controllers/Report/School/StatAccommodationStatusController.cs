@@ -94,7 +94,7 @@ namespace OpenData.Controllers.Report.School
         
         public override IEnumerable<StatAccommodationStatusViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<StatAccommodationStatusViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<StatAccommodationStatusViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StatAccommodationStatusParameterRequest parameters = JsonConvert.DeserializeObject<StatAccommodationStatusParameterRequest>(Parameter);

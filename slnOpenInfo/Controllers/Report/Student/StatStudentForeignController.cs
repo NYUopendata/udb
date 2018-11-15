@@ -89,7 +89,7 @@ namespace OpenData.Controllers.Report.Student
         {
             
 
-            IEnumerable<StatStudentForeignViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<StatStudentForeignViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StatStudentForeignParameterRequest parameters = ParameterTranslate.Deserialize<StatStudentForeignParameterRequest>(Parameter);

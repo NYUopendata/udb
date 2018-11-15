@@ -88,7 +88,7 @@ namespace OpenData.Controllers.Report.Finance
         public override IEnumerable<AccountingPrivateBalanceOfPaymentsViewModel> FilterExecuting(string Parameter)
         {
             
-            IEnumerable<AccountingPrivateBalanceOfPaymentsViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<AccountingPrivateBalanceOfPaymentsViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
 			FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Private"));
 			if (!string.IsNullOrEmpty(Parameter))
             {
