@@ -1,10 +1,12 @@
-﻿using IP_Web.ReportBase.DataRequest;
+﻿using IP_Web.DataAccess.Heip;
+using IP_Web.ReportBase.DataRequest;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OpenData;
 using OpenData.Controllers.Report.Student;
 using System;
 using System.Linq;
 using System.Web;
+using static OpenInfoUnitTestProject.ClassForTesting;
 
 namespace OpenInfoUnitTestProject
 {
@@ -12,6 +14,7 @@ namespace OpenInfoUnitTestProject
     public class StudentUnitTest
     {
         InitialComboboxFilter combox = new InitialComboboxFilter();
+        private HEIPEntities HeipDb = new HEIPEntities();
 
         [TestMethod]
         public void 學01_1正式學籍在學學生人數_以系所統計()
@@ -163,23 +166,47 @@ namespace OpenInfoUnitTestProject
             var actual2 = new SirdProlongedStudyStudentController().FilterExecuting("").ToList();
             Assert.AreEqual(actual1.Count(), actual2.Count());
         }
-
+        
         [TestMethod]
         public void 學05_日間學制本國學生出國進修交流人數_以系所統計()
         {
-            //製作假的HttpContext
-            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+            var Actual = (from opendata in HeipDb.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW
+                              //select opendata
+                              select new OpenDataViewModelForTesting
+                              {
+                                  BUILD_TYPE_ID = opendata.BUILD_TYPE_ID,
+                                  UNIVERSITY_TYPE_ID = opendata.UNIVERSITY_TYPE_ID,
+                                  UNIVERSITY_KEY = opendata.UNIVERSITY_KEY,
+                                  ISCED_ID = opendata.ISCED_ID,
+                                  HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID
+                              }
+                          );
 
-            var actual = new SirdContinuingEducationAndExchangeStudentController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Contains("T")).ToList();
             //檢核是否有進修/夜間學制
-            Assert.AreEqual(0, actual.Count());
+            Assert.AreEqual(0, Actual.Where(X => X.HEIP_SYSTEM_ID.Equals("T")).Count());
+
+
+
+            //直接勾選所有查詢條件，再查詢            
+            var FilterData = combox.FilterExecuting(Actual, combox.DefaultPamarter());
+            Assert.AreEqual(Actual.Count(), FilterData.Count());
+
+            //關閉資料庫連線
+            HeipDb.Dispose();
+
+            ////製作假的HttpContext
+            //HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+            //var actual = new SirdContinuingEducationAndExchangeStudentController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Contains("T")).ToList();
+            ////檢核是否有進修/夜間學制
+            //Assert.AreEqual(0, actual.Count());
 
                         
-            //直接查詢全部結果
-            var actual1 = new SirdContinuingEducationAndExchangeStudentController().FilterExecuting(combox.DefaultPamarter()).ToList();
-            //直接勾選所有查詢條件，再查詢
-            var actual2 = new SirdContinuingEducationAndExchangeStudentController().FilterExecuting("").ToList();
-            Assert.AreEqual(actual1.Count(), actual2.Count());
+            ////直接查詢全部結果
+            //var actual1 = new SirdContinuingEducationAndExchangeStudentController().FilterExecuting(combox.DefaultPamarter()).ToList();
+            ////直接勾選所有查詢條件，再查詢
+            //var actual2 = new SirdContinuingEducationAndExchangeStudentController().FilterExecuting("").ToList();
+            //Assert.AreEqual(actual1.Count(), actual2.Count());
         }
 
 		[TestMethod]

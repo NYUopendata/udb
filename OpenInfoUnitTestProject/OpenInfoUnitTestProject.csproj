@@ -57,6 +57,7 @@
     <Reference Include="System.Web" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ClassForTesting.cs" />
     <Compile Include="FakeHttpContextManager.cs" />
     <Compile Include="FinanceUnitTest.cs" />
     <Compile Include="InitialComboboxFilter.cs" />
