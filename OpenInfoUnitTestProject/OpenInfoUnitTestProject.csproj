@@ -61,6 +61,7 @@
     <Compile Include="FinanceUnitTest.cs" />
     <Compile Include="InitialComboboxFilter.cs" />
     <Compile Include="ResearchUnitTest.cs" />
+    <Compile Include="TeacherUnitTest.cs" />
     <Compile Include="SchoolUnitTest.cs" />
     <Compile Include="StudentUnitTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
