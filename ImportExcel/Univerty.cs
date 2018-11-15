@@ -442,6 +442,8 @@ namespace ImportExcel
     /// </summary>
     public class College
     {
+        public string CollegeKey { get; set; }
+
         /// <summary>
         /// 自定義學校識別碼
         /// </summary>
@@ -516,6 +518,8 @@ namespace ImportExcel
 
     public class Unit
     {
+        public string UnitKey { get; set; }
+
         /// <summary>
         /// 自定義學校識別碼
         /// </summary>
@@ -693,6 +697,8 @@ namespace ImportExcel
         }
 
         #region 學系欄位
+
+        public string DepartmentKey { get; set; }
 
         /// <summary>
         /// 學年
@@ -904,6 +910,8 @@ namespace ImportExcel
     /// </summary>
     public class Educationalsystem
     {
+        public string SchoolSystemKey { get; set; }
+
         /// <summary>
         /// 自定義學校PK
         /// </summary>
@@ -1067,6 +1075,8 @@ namespace ImportExcel
     /// </summary>
     public class Teacher
     {
+        public string TeacherKey { get; set; }
+
         /// <summary>
         /// 學年度
         /// </summary>
