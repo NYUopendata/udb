@@ -36,7 +36,7 @@ namespace OpenInfoUnitTestProject
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
-            var actual = new SirdGraduateEarnController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
+            var actual = new SirdRequiredElectiveSubjectEarnController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
             //檢核是否僅有二專(日)、學士(日)、五專
             Assert.AreNotEqual(0, actual.Count());
 
