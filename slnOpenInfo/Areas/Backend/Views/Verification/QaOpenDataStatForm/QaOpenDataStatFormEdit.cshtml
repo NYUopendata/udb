@@ -140,11 +140,13 @@
             var UniversityKey ="@Model.DetialPrimaryKey";
             var UniversityId ="@Model.Entity.UNIVERSITY_ID";
             var pageSize = $("#PageSize").val();
+            var auditStatus = "Y";
             parameters = JSON.stringify({
                 UniversityKey: UniversityKey
                 , UniversityId: UniversityId
                 , PageSize: pageSize
                 , PageNumber: pagenumber
+                , AuditStatus: auditStatus
             });
             return parameters;
         }
