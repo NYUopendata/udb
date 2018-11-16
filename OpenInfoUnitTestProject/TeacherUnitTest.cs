@@ -182,24 +182,24 @@ namespace OpenInfoUnitTestProject
 			Assert.AreEqual(actual1.Count(), actual2.Count());
 		}
 
-		[TestMethod]
-		public void 教07_專任教師升等通過人數及其通過比率_以校統計()
-		{
-			//製作假的HttpContext
-			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+		//[TestMethod]
+		//public void 教07_專任教師升等通過人數及其通過比率_以校統計()
+		//{
+		//	//製作假的HttpContext
+		//	HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
-			//var actual = new StatUniversityTeacherStudentRatioController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
-			//檢核是否僅有二專(日)、學士(日)、五專
-			//Assert.AreNotEqual(0, actual.Count());
+		//	//var actual = new StatUniversityTeacherStudentRatioController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
+		//	//檢核是否僅有二專(日)、學士(日)、五專
+		//	//Assert.AreNotEqual(0, actual.Count());
 
 
 
-			//直接查詢全部結果
-			var actual1 = new SirdUniversityFullTeacherLvUpAndRateController().FilterExecuting(combox.DefaultPamarter()).ToList();
-			//直接勾選所有查詢條件，再查詢
-			var actual2 = new SirdUniversityFullTeacherLvUpAndRateController().FilterExecuting("").ToList();
-			Assert.AreEqual(actual1.Count(), actual2.Count());
-		}
+		//	//直接查詢全部結果
+		//	var actual1 = new SirdUniversityFullTeacherLvUpAndRateController().FilterExecuting(combox.DefaultPamarter()).ToList();
+		//	//直接勾選所有查詢條件，再查詢
+		//	var actual2 = new SirdUniversityFullTeacherLvUpAndRateController().FilterExecuting("").ToList();
+		//	Assert.AreEqual(actual1.Count(), actual2.Count());
+		//}
 
 		[TestMethod]
 		public void 教08_專兼任輔導人員數_以校統計()
@@ -239,43 +239,43 @@ namespace OpenInfoUnitTestProject
 			Assert.AreEqual(actual1.Count(), actual2.Count());
 		}
 
-		[TestMethod]
-		public void 教16_1_專任研究人員及博士後研究人員表_以系統計()
-		{
-			//製作假的HttpContext
-			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+		//[TestMethod]
+		//public void 教16_1_專任研究人員及博士後研究人員表_以系統計()
+		//{
+		//	//製作假的HttpContext
+		//	HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
-			//var actual = new StatUniversityTeacherStudentRatioController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
-			//檢核是否僅有二專(日)、學士(日)、五專
-			//Assert.AreNotEqual(0, actual.Count());
-
-
-
-			//直接查詢全部結果
-			var actual1 = new SirdRegularResearchersController().FilterExecuting(combox.DefaultPamarter()).ToList();
-			//直接勾選所有查詢條件，再查詢
-			var actual2 = new SirdRegularResearchersController().FilterExecuting("").ToList();
-			Assert.AreEqual(actual1.Count(), actual2.Count());
-		}
-
-		[TestMethod]
-		public void 教16_2_專任研究人員及博士後研究人員表_以校統計()
-		{
-			//製作假的HttpContext
-			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
-
-			//var actual = new StatUniversityTeacherStudentRatioController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
-			//檢核是否僅有二專(日)、學士(日)、五專
-			//Assert.AreNotEqual(0, actual.Count());
+		//	//var actual = new StatUniversityTeacherStudentRatioController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
+		//	//檢核是否僅有二專(日)、學士(日)、五專
+		//	//Assert.AreNotEqual(0, actual.Count());
 
 
 
-			//直接查詢全部結果
-			var actual1 = new SirdUniversityRegularResearchersController().FilterExecuting(combox.DefaultPamarter()).ToList();
-			//直接勾選所有查詢條件，再查詢
-			var actual2 = new SirdUniversityRegularResearchersController().FilterExecuting("").ToList();
-			Assert.AreEqual(actual1.Count(), actual2.Count());
-		}
+		//	//直接查詢全部結果
+		//	var actual1 = new SirdRegularResearchersController().FilterExecuting(combox.DefaultPamarter()).ToList();
+		//	//直接勾選所有查詢條件，再查詢
+		//	var actual2 = new SirdRegularResearchersController().FilterExecuting("").ToList();
+		//	Assert.AreEqual(actual1.Count(), actual2.Count());
+		//}
+
+		//[TestMethod]
+		//public void 教16_2_專任研究人員及博士後研究人員表_以校統計()
+		//{
+		//	//製作假的HttpContext
+		//	HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+		//	//var actual = new StatUniversityTeacherStudentRatioController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
+		//	//檢核是否僅有二專(日)、學士(日)、五專
+		//	//Assert.AreNotEqual(0, actual.Count());
+
+
+
+		//	//直接查詢全部結果
+		//	var actual1 = new SirdUniversityRegularResearchersController().FilterExecuting(combox.DefaultPamarter()).ToList();
+		//	//直接勾選所有查詢條件，再查詢
+		//	var actual2 = new SirdUniversityRegularResearchersController().FilterExecuting("").ToList();
+		//	Assert.AreEqual(actual1.Count(), actual2.Count());
+		//}
 
 	}
 }
