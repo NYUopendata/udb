@@ -20,8 +20,9 @@ namespace OpenInfoUnitTestProject
             //直接查詢全部結果
             var actual1 = new SirdIndustryCooperativeResearchProjectRatioController().FilterExecuting(combox.DefaultPamarter()).ToList();
             //直接勾選所有查詢條件，再查詢
-            var actual2 = new SirdIndustryCooperativeResearchProjectRatioController().FilterExecuting("").ToList();            
-            Assert.AreEqual(actual1.Count(), actual2.Count());
+            var actual2 = new SirdIndustryCooperativeResearchProjectRatioController().FilterExecuting("").ToList();
+			
+			Assert.AreEqual(actual1.Count(), actual2.Count());
         }
 
         [TestMethod]
@@ -36,5 +37,110 @@ namespace OpenInfoUnitTestProject
             var actual2 = new SirdIndustryCooperativeResearchProjectController().FilterExecuting("").ToList();            
             Assert.AreEqual(actual1.Count(), actual2.Count());
         }
-    }
+
+		[TestMethod]
+		public void 研03_學校申請專利新品種及授權件數_以校統計()
+		{
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+			//直接查詢全部結果
+			var actual1 = new SirdPatentAndAuthorizedCountRatioController().FilterExecuting(combox.DefaultPamarter()).ToList();
+			//直接勾選所有查詢條件，再查詢
+			var actual2 = new SirdPatentAndAuthorizedCountRatioController().FilterExecuting("").ToList();
+			Assert.AreEqual(actual1.Count(), actual2.Count());
+		}
+
+		[TestMethod]
+		public void 研04_學校各種智慧財產權衍生運用總金額_以校統計()
+		{
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+			//直接查詢全部結果
+			var actual1 = new SirdIntellectualPropertyUseController().FilterExecuting(combox.DefaultPamarter()).ToList();
+			//直接勾選所有查詢條件，再查詢
+			var actual2 = new SirdIntellectualPropertyUseController().FilterExecuting("").ToList();
+			Assert.AreEqual(actual1.Count(), actual2.Count());
+		}
+
+		[TestMethod]
+		public void 研05_專任教師獲資助學術研究計畫經費及其每師平均承接金額_以校統計()
+		{
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+			//直接查詢全部結果
+			var actual1 = new SirdRegularTeacherSurveyProjectFundsController().FilterExecuting(combox.DefaultPamarter()).ToList();
+			//直接勾選所有查詢條件，再查詢
+			var actual2 = new SirdRegularTeacherSurveyProjectFundsController().FilterExecuting("").ToList();
+			Assert.AreEqual(actual1.Count(), actual2.Count());
+		}
+
+		[TestMethod]
+		public void 研06_學校及專任教師學術交流活動情形表_以校統計()
+		{
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+			//直接查詢全部結果
+			var actual1 = new SirdFullTeacherAndForeignExpertAcadExchangeController().FilterExecuting(combox.DefaultPamarter()).ToList();
+			//直接勾選所有查詢條件，再查詢
+			var actual2 = new SirdFullTeacherAndForeignExpertAcadExchangeController().FilterExecuting("").ToList();
+			Assert.AreEqual(actual1.Count(), actual2.Count());
+		}
+
+
+		[TestMethod]
+		public void 研07_學校辦理國際及兩岸學術交流活動統計_以校統計()
+		{
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+			//直接查詢全部結果
+			var actual1 = new SirdInternationalAndCorssStraitSeminarController().FilterExecuting(combox.DefaultPamarter()).ToList();
+			//直接勾選所有查詢條件，再查詢
+			var actual2 = new SirdInternationalAndCorssStraitSeminarController().FilterExecuting("").ToList();
+			Assert.AreEqual(actual1.Count(), actual2.Count());
+		}
+
+		[TestMethod]
+		public void 研08_學校承接產學計畫案件數表_以校統計()
+		{
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+			//直接查詢全部結果
+			var actual1 = new SirdIndustryCooperativeResearchProjectCaseController().FilterExecuting(combox.DefaultPamarter()).ToList();
+			//直接勾選所有查詢條件，再查詢
+			var actual2 = new SirdIndustryCooperativeResearchProjectCaseController().FilterExecuting("").ToList();
+			Assert.AreEqual(actual1.Count(), actual2.Count());
+		}
+
+		[TestMethod]
+		public void 研09_1_專任教師展演活動_以系所統計()
+		{
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+			//直接查詢全部結果
+			var actual1 = new SirdRegularTeacherActivitiesController().FilterExecuting(combox.DefaultPamarter()).ToList();
+			//直接勾選所有查詢條件，再查詢
+			var actual2 = new SirdRegularTeacherActivitiesController().FilterExecuting("").ToList();
+			Assert.AreEqual(actual1.Count(), actual2.Count());
+		}
+
+		[TestMethod]
+		public void 研09_2_專任教師展演活動_以校統計()
+		{
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+			//直接查詢全部結果
+			var actual1 = new SirdUniversityRegularTeacherActivitiesController().FilterExecuting(combox.DefaultPamarter()).ToList();
+			//直接勾選所有查詢條件，再查詢
+			var actual2 = new SirdUniversityRegularTeacherActivitiesController().FilterExecuting("").ToList();
+			Assert.AreEqual(actual1.Count(), actual2.Count());
+		}
+	}
 }
