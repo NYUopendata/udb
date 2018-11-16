@@ -17,10 +17,6 @@ using System.Reflection;
 
 namespace IP_Web.Service.Base.BaseModel
 {
-    public interface ItestBusinessService
-    {
-        testBaseService GetReturn();
-    }
 
     public abstract class BaseService
     {
@@ -288,78 +284,6 @@ namespace IP_Web.Service.Base.BaseModel
         //{
         //    throw new NotImplementedException();
         //}
-    }
-
-    public abstract class testBaseService
-    {
-    }
-
-    public abstract class testBaseService<T> : testBaseService, IService<T> where T : class
-    {
-        public IBaseRepository<T> Repository;
-
-        public testBaseService(IBaseRepository<T> respository)
-        {
-            Repository = respository;
-        }
-
-        public T Business { get; set; }
-
-        public T Create(T obj)
-        {
-            throw new NotImplementedException();
-        }
-
-        public bool Delete(T obj)
-        {
-            throw new NotImplementedException();
-        }
-
-        public bool Delete(string key)
-        {
-            throw new NotImplementedException();
-        }
-
-        public bool Delete(Expression<Func<T, bool>> predicate)
-        {
-            throw new NotImplementedException();
-        }
-
-        public void Dispose()
-        {
-            throw new NotImplementedException();
-        }
-
-        public virtual T Find(string key)
-        {
-            return this.Repository.Find(key);
-        }
-
-        public virtual T Find(Expression<Func<T, bool>> predicate)
-        {
-            return this.Repository.Find(predicate);
-        }
-
-        public virtual IList<T> Select(
-            Expression<Func<T, bool>> predicate = null,
-            Expression<Func<T, string>> orderBy = null,
-            string includeProperties = "")
-        {
-            return this.Repository.Select(predicate, orderBy, includeProperties).ToList();
-        }
-
-        public virtual IList<T> SelectAsQuery(
-            Expression<Func<T, bool>> predicate = null,
-            Expression<Func<T, string>> orderBy = null,
-            string includeProperties = "")
-        {
-            return this.Repository.SelectAsQuery(predicate, orderBy, includeProperties).ToList();
-        }
-
-        public T Update(T obj)
-        {
-            throw new NotImplementedException();
-        }
     }
 
     public abstract class ServiceBase<TViewModel, TEntity, TRepository> : IService<TViewModel, TEntity, TRepository>

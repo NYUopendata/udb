@@ -2030,14 +2030,16 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
                 int UnitCount = objList.Values.Sum(x => x.UnitList.Count);
                 int UniversityTeacherCount = objList.Values.Sum(x => x.TeacherList.Count) * 2;
                 int CollegeCount = objList.Values.Sum(x => x.CollegeList.Count);
+
                 int CollegeTeacherCount = objList.Values.Sum(x => x.CollegeList.Values.Sum(c => c.TeacherList.Count)) * 2;
                 int DepartmentCount = objList.Values.Sum(x => x.CollegeList.Values.Sum(c => c.DepartmentList.Count));
+                int CollegeDepartmentRelation = CollegeCount * DepartmentCount;
                 int DepartmentTeacherCount = objList.Values.Sum(x => x.CollegeList.Values.Sum(c => c.DepartmentList.Values.Sum(d => d.TeacherList.Count))) * 2;
                 int SchoolSystemCount = objList.Values.Sum(x => x.CollegeList.Values.Sum(c => c.DepartmentList.Values.Sum(d => d.SystemList.Count)));
 
-                int TotalDataCount = UniversityCount + DetailCount + AreaCount + UnitCount + UniversityTeacherCount + CollegeCount + CollegeTeacherCount + DepartmentCount + DepartmentTeacherCount + SchoolSystemCount;
+                int TotalDataCount = UniversityCount + DetailCount + AreaCount + UnitCount + UniversityTeacherCount + CollegeCount + CollegeTeacherCount + DepartmentCount + DepartmentTeacherCount + SchoolSystemCount+ CollegeDepartmentRelation;
 
-                string[] DatakeyList = IPEntities.GetsysKey("SEQ_RPT", TotalDataCount*2);
+                string[] DatakeyList = IPEntities.GetsysKey("SEQ_RPT", TotalDataCount);
 
                 foreach (Univerty objuni in objList.Values)
                 {
