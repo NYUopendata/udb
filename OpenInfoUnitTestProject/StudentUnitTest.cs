@@ -276,11 +276,11 @@ namespace OpenInfoUnitTestProject
             Assert.AreNotEqual(0, actual.Count());
 
 
-            ////直接查詢全部結果
-            //var actual1 = new StatStudentController().FilterExecuting(combox.DefaultPamarter()).ToList();
-            ////直接勾選所有查詢條件，再查詢
-            //var actual2 = new StatStudentController().FilterExecuting("").ToList();
-            //Assert.AreEqual(actual1.Count(), actual2.Count());
+            //直接查詢全部結果
+            var actual1 = new StatStudentController().FilterExecuting(combox.DefaultPamarter()).ToList();
+            //直接勾選所有查詢條件，再查詢
+            var actual2 = new StatStudentController().FilterExecuting("").ToList();
+            Assert.AreEqual(actual1.Count(), actual2.Count());
         }
 
         [TestMethod]

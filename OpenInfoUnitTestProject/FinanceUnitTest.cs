@@ -195,11 +195,11 @@ namespace OpenInfoUnitTestProject
 
 
             //直接查詢全部結果
-            //var actual1 = new AccountingPrivateFinanceUrlController().FilterExecuting(combox.DefaultPamarter()).ToList();
+            var actual1 = new AccountingPrivateFinanceUrlController().FilterExecuting(combox.DefaultPamarter()).ToList();
             //直接勾選所有查詢條件，再查詢
-            //var actual2 = new AccountingPrivateFinanceUrlController().FilterExecuting("").ToList();
+            var actual2 = new AccountingPrivateFinanceUrlController().FilterExecuting("").ToList();
             //比對結果不一致：多了一間退場校"永達"
-            //Assert.AreEqual(actual1.Count(), actual2.Count());
+            Assert.AreEqual(actual1.Count(), actual2.Count());
         }
 
         [TestMethod]
@@ -217,8 +217,7 @@ namespace OpenInfoUnitTestProject
             //直接查詢全部結果
             var actual1 = new AccountingPrivateFinanceRatioController().FilterExecuting(combox.DefaultPamarter()).ToList();
             //直接勾選所有查詢條件，再查詢
-            var actual2 = new AccountingPrivateFinanceRatioController().FilterExecuting("").ToList();
-            //比對結果不一致：多了一間退場校"永達"
+            var actual2 = new AccountingPrivateFinanceRatioController().FilterExecuting("").ToList();            
             Assert.AreEqual(actual1.Count(), actual2.Count());
         }
 
@@ -237,8 +236,7 @@ namespace OpenInfoUnitTestProject
 			//直接查詢全部結果
 			var actual1 = new AccountingPrivateIncomeController().FilterExecuting(combox.DefaultPamarter()).ToList();
 			//直接勾選所有查詢條件，再查詢
-			var actual2 = new AccountingPrivateIncomeController().FilterExecuting("").ToList();
-			//比對結果不一致：多了一間退場校"永達"
+			var actual2 = new AccountingPrivateIncomeController().FilterExecuting("").ToList();			
 			Assert.AreEqual(actual1.Count(), actual2.Count());
 		}
 
@@ -258,8 +256,7 @@ namespace OpenInfoUnitTestProject
 			//直接查詢全部結果
 			var actual1 = new AccountingPrivateCurrentExpenditureController().FilterExecuting(combox.DefaultPamarter()).ToList();
 			//直接勾選所有查詢條件，再查詢
-			var actual2 = new AccountingPrivateCurrentExpenditureController().FilterExecuting("").ToList();
-			//比對結果不一致：多了一間退場校"永達"
+			var actual2 = new AccountingPrivateCurrentExpenditureController().FilterExecuting("").ToList();			
 			Assert.AreEqual(actual1.Count(), actual2.Count());
 		}
 
@@ -278,8 +275,7 @@ namespace OpenInfoUnitTestProject
 			//直接查詢全部結果
 			var actual1 = new AccountingPrivateCapitalExpendituresController().FilterExecuting(combox.DefaultPamarter()).ToList();
 			//直接勾選所有查詢條件，再查詢
-			var actual2 = new AccountingPrivateCapitalExpendituresController().FilterExecuting("").ToList();
-			//比對結果不一致：多了一間退場校"永達"
+			var actual2 = new AccountingPrivateCapitalExpendituresController().FilterExecuting("").ToList();			
 			Assert.AreEqual(actual1.Count(), actual2.Count());
 		}
 
