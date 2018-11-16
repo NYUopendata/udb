@@ -170,7 +170,7 @@ namespace OpenInfoUnitTestProject
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
             var actual = new AccountingPrivateFinanceUrlController().FilterExecuting("").Where(x => x.BUILD_TYPE_ID.Equals("Public"));
-            //檢核是否有私立學校
+            //檢核是否有公立學校
             Assert.AreEqual(0, actual.Count());
 
 
@@ -190,7 +190,7 @@ namespace OpenInfoUnitTestProject
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
             var actual = new AccountingPrivateFinanceRatioController().FilterExecuting("").Where(x => x.BUILD_TYPE_ID.Equals("Public"));
-            //檢核是否有私立學校
+            //檢核是否有公立學校
             Assert.AreEqual(0, actual.Count());
 
 
