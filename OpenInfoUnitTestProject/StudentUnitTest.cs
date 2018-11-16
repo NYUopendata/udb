@@ -15,7 +15,7 @@ namespace OpenInfoUnitTestProject
     {
         InitialComboboxFilter combox = new InitialComboboxFilter();
         private HEIPEntities HeipDb = new HEIPEntities();
-
+        
         [TestMethod]
         public void 學01_1正式學籍在學學生人數_以系所統計()
         {   
@@ -166,20 +166,20 @@ namespace OpenInfoUnitTestProject
             var actual2 = new SirdProlongedStudyStudentController().FilterExecuting("").ToList();
             Assert.AreEqual(actual1.Count(), actual2.Count());
         }
-        
+
         [TestMethod]
         public void 學05_日間學制本國學生出國進修交流人數_以系所統計()
         {
             var Actual = (from opendata in HeipDb.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW
                               //select opendata
-                              select new OpenDataViewModelForTesting
-                              {
-                                  BUILD_TYPE_ID = opendata.BUILD_TYPE_ID,
-                                  UNIVERSITY_TYPE_ID = opendata.UNIVERSITY_TYPE_ID,
-                                  UNIVERSITY_KEY = opendata.UNIVERSITY_KEY,
-                                  ISCED_ID = opendata.ISCED_ID,
-                                  HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID
-                              }
+                          select new OpenDataViewModelForTesting
+                          {
+                              BUILD_TYPE_ID = opendata.BUILD_TYPE_ID,
+                              UNIVERSITY_TYPE_ID = opendata.UNIVERSITY_TYPE_ID,
+                              UNIVERSITY_KEY = opendata.UNIVERSITY_KEY,
+                              ISCED_ID = opendata.ISCED_ID,
+                              HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID
+                          }
                           );
 
             //檢核是否有進修/夜間學制
@@ -201,7 +201,7 @@ namespace OpenInfoUnitTestProject
             ////檢核是否有進修/夜間學制
             //Assert.AreEqual(0, actual.Count());
 
-                        
+
             ////直接查詢全部結果
             //var actual1 = new SirdContinuingEducationAndExchangeStudentController().FilterExecuting(combox.DefaultPamarter()).ToList();
             ////直接勾選所有查詢條件，再查詢
@@ -209,7 +209,7 @@ namespace OpenInfoUnitTestProject
             //Assert.AreEqual(actual1.Count(), actual2.Count());
         }
 
-		[TestMethod]
+        [TestMethod]
 		public void 學06_修讀校際選課人次_以系所統計()
 		{
 			//製作假的HttpContext
