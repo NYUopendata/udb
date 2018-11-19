@@ -27,6 +27,10 @@ namespace IP_Web.Damain.Entities.Ulist
         /// 單位名稱
         /// </summary>
         public string OrganName { get; set; }
+        /// <summary>
+        /// 單位種類
+        /// </summary>
+        public string Category { get; set; }
 
         /// <summary>
         /// 單位型態
