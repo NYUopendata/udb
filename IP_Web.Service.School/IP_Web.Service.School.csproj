@@ -91,6 +91,8 @@
     <Compile Include="OpenData\SirdAssistancesForStudentService.cs" />
     <Compile Include="OpenData\SirdAssistancesForStudentResourceService.cs" />
     <Compile Include="OpenData\StatAccommodationStatusService.cs" />
+    <Compile Include="OpenData\ToruCard\SirdAssistancesForStudentResourceCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\StatAccommodationStatusCardModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdIRWebsiteListViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdCoursesAndRatioViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdDirectorAndSupervisorListViewModel.cs" />

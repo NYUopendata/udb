@@ -155,9 +155,10 @@ namespace OpenData.Controllers.Report.Student
             string jsonParameter = JsonConvert.SerializeObject(Param);
             IEnumerable<SirdContinuingEducationAndExchangeStudentViewModel> FilterCard = FilterAction(Parameter);
             SirdContinuingEducationAndExchangeStudentCardModel card = (from filterdata in FilterCard
-                                                           group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                                                           select new SirdContinuingEducationAndExchangeStudentCardModel()
-                                                           {
+                                                                       where filterdata.YEAR.Equals(105)
+                                                                       group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
+                                                                       select new SirdContinuingEducationAndExchangeStudentCardModel()
+                                                                       {
                                                                Year = TourCard.Key.YEAR,
                                                                ExpiredTerm = TourCard.Sum(x => x.D_7_COUNT),
                                                                UnexpiredTerm = TourCard.Sum(x => x.D_10_COUNT),

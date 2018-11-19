@@ -52,6 +52,7 @@
     <Compile Include="ActionFilter\PagingAttribute.cs" />
     <Compile Include="ActionFilter\RequireRequestValueAttribute.cs" />
     <Compile Include="ActionFilter\ThrottleAttribute.cs" />
+    <Compile Include="ToruCard\CardModel.cs" />
     <Compile Include="FormMode.cs" />
     <Compile Include="DataRequest\FormDataRequest.cs" />
     <Compile Include="IAuthorzation\IIPPrincipal.cs" />

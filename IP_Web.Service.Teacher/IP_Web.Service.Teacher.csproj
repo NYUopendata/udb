@@ -78,6 +78,12 @@
     <Compile Include="OpenData\StatPartTimeTeacherService.cs" />
     <Compile Include="OpenData\StatUniversityRegularTeacherService.cs" />
     <Compile Include="OpenData\StatRegularTeacherService.cs" />
+    <Compile Include="OpenData\ToruCard\SirdEmplotmentCounselorCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\StatForeignTeacherCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\StatPartTimeTeacherCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\StatRegularTeacherCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\StatUniversityTeacherStudentRatioCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\UniversityRegularTeacherClassHourCardModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdEmplotmentCounselorViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdUniversityFullTeacherLvUpAndRateViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdUniversityRegularResearchersViewModel.cs" />

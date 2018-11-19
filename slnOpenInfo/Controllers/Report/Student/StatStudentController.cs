@@ -24,9 +24,9 @@ using OpenData.Models.ViewModel;
 using OpenData.Models.PageParameter.Student;
 using OpenData.Models.CardModel.Student;
 using Newtonsoft.Json;
-using OpenData.Models.PageParameter;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.ReportBase.PageParameter;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -97,43 +97,13 @@ namespace OpenData.Controllers.Report.Student
         //[ChildActionOnly]
         public ActionResult TourCard(string Card ,string Parameter)
         {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            Param.PageNumber = base.DefaultPageNumber;
-            Param.PageSize = base.DefaultPageSize;
-            string jsonParameter = JsonConvert.SerializeObject(Param);
-            IEnumerable<StatStudentViewModel> FilterCard = FilterAction(Parameter);
-            StatStudentCardModel card = (from filterdata in FilterCard
-                                         group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                                         select new StatStudentCardModel() {
-                                             Year= TourCard.Key.YEAR,
-                                             Total = TourCard.Sum(x=>x.D_6_COUNT),
-                                             Definition ="",
-                                             ParameterRequest= jsonParameter,
-                                             ControllerName = this.ControllerName,
-                                             ActionName = "TourFilter"
-                                         }).SingleOrDefault();
-            return PartialView("_PartialStatStudentCard", card);
-        }
-
-        public IEnumerable<StatStudentViewModel> FilterAction(string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<StatStudentViewModel> FilterDate = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
-            if (Param.UniversityId != null && Param.UniversityId.Length > 0)
-                FilterDate = FilterDate.Where(x => x.UNIVERSITY_KEY.Equals(Param.UniversityKey));
-            if (Param.IscedId != null && Param.IscedId.Length > 0 && Param.IscedId != "N")
-                FilterDate = FilterDate.Where(x => x.ISCED_ID.StartsWith(Param.IscedId));
-            if (Param.EduSystemId != null && Param.EduSystemId.Length > 0 && Param.EduSystemId != "N")
-                FilterDate = FilterDate.Where(x => Param.EduSystemId.Contains(x.HEIP_SYSTEM_ID));
-            return FilterDate;
+            return PartialView("_PartialStatStudentCard", Service.GetTourCard(this.ControllerName,Parameter));
         }
 
         public ActionResult TourFilter(string Parameter)
         {
             TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-
-             IEnumerable<StatStudentViewModel> FilterDate = FilterAction(Parameter);
-
+             IEnumerable<StatStudentViewModel> FilterDate = Service.FilterExecuting(Parameter);
             FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
             FormModel.PageNumber = Param.PageNumber;
             FormModel.PageSize = Param.PageSize;
@@ -146,23 +116,6 @@ namespace OpenData.Controllers.Report.Student
             ViewData["ISCED_NAME"] = Param.IscedName == null ? "N" : Param.IscedName;
             ViewData["EDU_SYSTEM_ID"] = Param.EduSystemId == null ? "N" : Param.EduSystemId;
             ViewData["EDU_SYSTEM_NAME"] = Param.EduSystemName == null ? "N" : Param.EduSystemName;
-
-            //StudentParameterRequest student = new StudentParameterRequest();
-            //List<string> universitylist = new List<string>();
-            //universitylist.Add(Param.UniversityKey);
-            //student.UniversityList = universitylist.ToArray();
-
-            //List<string> iscedlist = new List<string>();
-            //iscedlist.Add(Param.IscedId);
-            //student.IscedId = Param.IscedId;
-
-            //List<string> edusystemlist = new List<string>();
-            //edusystemlist.Add(Param.EduSystemId);
-            //student.EduSystem = edusystemlist.ToArray();
-
-
-            //FormModel.FilterParameters = ParameterTranslate.Serialize(student);
-
             return View("TourReportBasePage", FormModel);
         }
 
@@ -171,12 +124,11 @@ namespace OpenData.Controllers.Report.Student
             try
             {
                 if (!string.IsNullOrEmpty(Parameter.FilterParameters))
-                    FormModel.DataList = FilterAction(Parameter.FilterParameters).AsPagination(Parameter.PageNumber, Parameter.PageSize);
+                    FormModel.DataList = Service.FilterExecuting(Parameter.FilterParameters).AsPagination(Parameter.PageNumber, Parameter.PageSize);
                 if (Parameter.PageSize == 0)
                     Parameter.PageSize = DefaultPageSize;
                 if (FormModel.DataList == null)
                 {
-
                     FormModel.DataList = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll()).AsPagination(Parameter.PageNumber, Parameter.PageSize);
                     //FormModel.DataList = Service.GetAll().AsPagination(_PageIndex);
                 }

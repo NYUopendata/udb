@@ -46,6 +46,17 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class1.cs" />
+    <Compile Include="OpenData\ToruCard\SirdContinuingEducationAndExchangeStudentCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\SirdStudySituationDoubleMajorCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\SirdStudySituationMinorCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\StatDepartmentRegistrationRateCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\StatDropOutStudentCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\StatForeignStudentCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\StatGraduateStudentCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\StatStudentCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\StatSuspendStudentCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\StatSystemRegistrationRateCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\StatUniversityRegistrationRateCardModel.cs" />
     <Compile Include="OpenData\Interface\ISirdContinuingEducationAndExchangeStudentService.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityStudentOutsideSchoolTrainingService.cs" />
     <Compile Include="OpenData\Interface\ISirdStudentOutsideSchoolTrainingService.cs" />

@@ -15,6 +15,9 @@ using System.Text;
 using System.Threading.Tasks;
 using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.ReportBase.PageParameter;
+using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Student.OpenData.ToruCard;
+using Newtonsoft.Json;
 
 namespace IP_Web.Service.Student.OpenData
 {
@@ -34,6 +37,29 @@ namespace IP_Web.Service.Student.OpenData
         //    StatStudentViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
         //    return model;
         //}
+
+        public override CardModel GetTourCard(string Card, string Parameter)
+        {
+            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
+            if (Param.PageNumber.Equals(0))
+                Param.PageNumber = 1;
+            if (Param.PageSize.Equals(0))
+                Param.PageSize = 10;
+            string jsonParameter = JsonConvert.SerializeObject(Param);
+            IEnumerable<StatStudentViewModel> FilterCard = FilterExecuting(Parameter);
+            StatStudentCardModel card = (from filterdata in FilterCard
+                                         group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
+                                         select new StatStudentCardModel()
+                                         {
+                                             Year = TourCard.Key.YEAR,
+                                             Total = TourCard.Sum(x => x.D_6_COUNT),
+                                             Definition = "",
+                                             ParameterRequest = jsonParameter,
+                                             ControllerName = Card,
+                                             ActionName = "TourFilter"
+                                         }).SingleOrDefault();
+            return card;
+        }
 
         public override IEnumerable<StatStudentViewModel> FilterExecuting(string Parameter)
         {

@@ -80,6 +80,7 @@
     <Compile Include="OpenData\SirdPatentAndAuthorizedCountRatioService.cs" />
     <Compile Include="OpenData\SirdIntellectualPropertyUseService.cs" />
     <Compile Include="OpenData\SirdIndustryCooperativeResearchProjectService.cs" />
+    <Compile Include="OpenData\ToruCard\SirdIndustryCooperativeResearchProjectCardModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdFullTeacherAndForeignExpertAcadExchangeViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdUniversityRegularTeacherActivitiesViewModel.cs" />

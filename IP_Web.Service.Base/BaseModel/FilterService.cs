@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using IP_Web.DataAccess.Repository.Repository;
 using IP_Web.ReportBase.MemoryCache;
+using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Base.BaseInterface;
 using System;
 using System.Collections.Generic;
@@ -78,6 +79,6 @@ namespace IP_Web.Service.Base.BaseModel
             return obj;
         }
 
-
+        public abstract CardModel GetTourCard(string Card, string Parameter);
     }
 }

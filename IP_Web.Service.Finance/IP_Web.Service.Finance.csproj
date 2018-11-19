@@ -92,6 +92,11 @@
     <Compile Include="OpenData\PageParameter\AccountingPublicFinancialStatusFollowUpParameterRequest.cs" />
     <Compile Include="OpenData\PageParameter\AccountingPublicFinancialStatusParameterRequest.cs" />
     <Compile Include="OpenData\PageParameter\AccountingTuitionsFeesIncomeParameterRequest.cs" />
+    <Compile Include="OpenData\ToruCard\AccountingBalanceSheetCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\AccountingCashFlowsStatementCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\AccountingFinanceUrlCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\AccountingTuitionsFeesIncomeCardModel.cs" />
+    <Compile Include="OpenData\ToruCard\PrivateAccountingCashFlowsStatementCardModel.cs" />
     <Compile Include="OpenData\ViewModel\AccountingPrivateBalanceOfPaymentsViewModel.cs" />
     <Compile Include="OpenData\ViewModel\AccountingPrivateFinancialStatusFollowUpViewModel.cs" />
     <Compile Include="OpenData\ViewModel\AccountingPrivateFinancialStatusViewModel.cs" />
