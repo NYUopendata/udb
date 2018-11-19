@@ -36,15 +36,15 @@ namespace OpenInfoUnitTestProject
             var actual2 = new StatStudentController().FilterExecuting("").ToList();            
             Assert.AreEqual(actual1.Count(), actual2.Count());
 
-			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
-			int actual3;
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致			
 			using (CheckDBDataContext obj = new CheckDBDataContext())
 			{
-				actual3 = (from a in obj.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW
-						   select a).AsQueryable().ToList().Count();
+				var actual3 = (from a in obj.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList();
+				Assert.AreEqual(0, actual3.Count());
 			}
-			Assert.AreEqual(0, actual3);
 		}
+		
 
 		[TestMethod]
 		public void 學01_2正式學籍在學學生人數_以校統計()
