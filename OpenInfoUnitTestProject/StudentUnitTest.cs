@@ -3,10 +3,12 @@ using IP_Web.ReportBase.DataRequest;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OpenData;
 using OpenData.Controllers.Report.Student;
+using OpenInfoUnitTestProject.DataBase;
 using System;
 using System.Linq;
 using System.Web;
 using static OpenInfoUnitTestProject.ClassForTesting;
+
 
 namespace OpenInfoUnitTestProject
 {
@@ -14,9 +16,10 @@ namespace OpenInfoUnitTestProject
     public class StudentUnitTest
     {
         InitialComboboxFilter combox = new InitialComboboxFilter();
-        private HEIPEntities HeipDb = new HEIPEntities();
-        
-        [TestMethod]
+        private HEIPEntities HeipDb = new HEIPEntities();		
+
+		
+		[TestMethod]
         public void 學01_1正式學籍在學學生人數_以系所統計()
         {   
             //製作假的HttpContext
@@ -25,13 +28,23 @@ namespace OpenInfoUnitTestProject
             var actual = new StatStudentController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")).ToList();
             //檢核是否有進設學院、附設進專資料
             Assert.AreEqual(0, actual.Count());
-                        
-            //直接查詢全部結果
-            var actual1 = new StatStudentController().FilterExecuting(combox.DefaultPamarter()).ToList();
+			
+
+			//直接查詢全部結果
+			var actual1 = new StatStudentController().FilterExecuting(combox.DefaultPamarter()).ToList();
             //直接勾選所有查詢條件，再查詢
             var actual2 = new StatStudentController().FilterExecuting("").ToList();            
             Assert.AreEqual(actual1.Count(), actual2.Count());
-        }
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
+		}
 
 		[TestMethod]
 		public void 學01_2正式學籍在學學生人數_以校統計()
@@ -48,6 +61,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new StatUniversityStudentController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_STAT_S_UNIVERSITY_STUDENT_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 
 		[TestMethod]
@@ -65,6 +87,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new StatGraduateStudentController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 		[TestMethod]
 		public void 學02_2畢業生數_以校統計()
@@ -81,6 +112,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new StatUniversityGraduateStudentController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 
 		[TestMethod]
@@ -98,6 +138,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new StatForeignStudentController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 		[TestMethod]
 		public void 學03_2外國學生數及其在學比率_以系統計()
@@ -114,6 +163,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new StatStudentForeignController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 		[TestMethod]
 		public void 學03_3僑生港澳生數及其在學比率_以系統計()
@@ -130,6 +188,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new StatStudentOverseasHKController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 		[TestMethod]
 		public void 學03_4大陸學位生數及其在學比率_以系統計()
@@ -146,6 +213,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new StatStudentChinaController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 
 
@@ -165,7 +241,16 @@ namespace OpenInfoUnitTestProject
             //直接勾選所有查詢條件，再查詢
             var actual2 = new SirdProlongedStudyStudentController().FilterExecuting("").ToList();
             Assert.AreEqual(actual1.Count(), actual2.Count());
-        }
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
+		}
 
         [TestMethod]
         public void 學05_日間學制本國學生出國進修交流人數_以系所統計()
@@ -194,20 +279,29 @@ namespace OpenInfoUnitTestProject
             //關閉資料庫連線
             HeipDb.Dispose();
 
-            ////製作假的HttpContext
-            //HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+			////製作假的HttpContext
+			//HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
-            //var actual = new SirdContinuingEducationAndExchangeStudentController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Contains("T")).ToList();
-            ////檢核是否有進修/夜間學制
-            //Assert.AreEqual(0, actual.Count());
+			//var actual = new SirdContinuingEducationAndExchangeStudentController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Contains("T")).ToList();
+			////檢核是否有進修/夜間學制
+			//Assert.AreEqual(0, actual.Count());
 
 
-            ////直接查詢全部結果
-            //var actual1 = new SirdContinuingEducationAndExchangeStudentController().FilterExecuting(combox.DefaultPamarter()).ToList();
-            ////直接勾選所有查詢條件，再查詢
-            //var actual2 = new SirdContinuingEducationAndExchangeStudentController().FilterExecuting("").ToList();
-            //Assert.AreEqual(actual1.Count(), actual2.Count());
-        }
+			////直接查詢全部結果
+			//var actual1 = new SirdContinuingEducationAndExchangeStudentController().FilterExecuting(combox.DefaultPamarter()).ToList();
+			////直接勾選所有查詢條件，再查詢
+			//var actual2 = new SirdContinuingEducationAndExchangeStudentController().FilterExecuting("").ToList();
+			//Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
+		}
 
         [TestMethod]
 		public void 學06_修讀校際選課人次_以系所統計()
@@ -225,6 +319,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new SirdStudySituationInterscholasticController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 
 		[TestMethod]
@@ -243,6 +346,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new SirdStudySituationMinorController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 
 
@@ -262,6 +374,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new SirdStudySituationDoubleMajorController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 
 
@@ -281,7 +402,16 @@ namespace OpenInfoUnitTestProject
             //直接勾選所有查詢條件，再查詢
             var actual2 = new StatStudentController().FilterExecuting("").ToList();
             Assert.AreEqual(actual1.Count(), actual2.Count());
-        }
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
+		}
 
         [TestMethod]
         public void 學10_日間學制修讀雙聯學制學生數_以系所統計()
@@ -300,7 +430,16 @@ namespace OpenInfoUnitTestProject
             //直接勾選所有查詢條件，再查詢
             var actual2 = new SirdJointDualDegreeStudentController().FilterExecuting("").ToList();
             Assert.AreEqual(actual1.Count(), actual2.Count());
-        }
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
+		}
 
 		[TestMethod]
 		public void 學11_學校建立跨國學位合作雙聯學制之校數_以系所統計()
@@ -319,6 +458,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new SirdJointDualTransnationalDegreeController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 
 
@@ -338,7 +486,16 @@ namespace OpenInfoUnitTestProject
             //直接勾選所有查詢條件，再查詢
             var actual2 = new StatDepartmentRegistrationRateController().FilterExecuting("").ToList();
             Assert.AreEqual(actual1.Count(), actual2.Count());
-        }
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
+		}
 
         [TestMethod]
         public void 學12_2新生註冊率_以校學制統計()
@@ -356,7 +513,16 @@ namespace OpenInfoUnitTestProject
             //直接勾選所有查詢條件，再查詢
             var actual2 = new StatSystemRegistrationRateController().FilterExecuting("").ToList();
             Assert.AreEqual(actual1.Count(), actual2.Count());
-        }
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
+		}
 
 		[TestMethod]
 		public void 學12_3新生註冊率_以校統計()
@@ -374,6 +540,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new StatUniversityRegistrationRateController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 
 
@@ -393,6 +568,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new StatSuspendStudentController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 
 		[TestMethod]
@@ -411,6 +595,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new StatUniversitySuspendStudentController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 
 		[TestMethod]
@@ -429,6 +622,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new StatDropOutStudentController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 
 		[TestMethod]
@@ -447,6 +649,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new StatUniversityDropOutStudentController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 
 	}

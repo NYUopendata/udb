@@ -1,6 +1,7 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OpenData;
 using OpenData.Controllers.Report.Finance;
+using OpenInfoUnitTestProject.DataBase;
 using System;
 using System.Linq;
 using System.Web;
@@ -22,14 +23,23 @@ namespace OpenInfoUnitTestProject
             //檢核是否有私立學校
             Assert.AreEqual(0, actual.Count());
 
-
             
             //直接查詢全部結果
             var actual1 = new AccountingCashFlowsStatementController().FilterExecuting(combox.DefaultPamarter()).ToList();
             //直接勾選所有查詢條件，再查詢
             var actual2 = new AccountingCashFlowsStatementController().FilterExecuting("").ToList();
             Assert.AreEqual(actual1.Count(), actual2.Count());
-        }
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW
+						   //where a.BUILD_TYPE_ID.Equals("Public")
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
+		}
 
         [TestMethod]
         public void 財01_2_國立學校學雜費收入占總收入比率_以校統計()
@@ -41,14 +51,21 @@ namespace OpenInfoUnitTestProject
             //檢核是否有私立學校
             Assert.AreEqual(0, actual.Count());
 
-
-
             //直接查詢全部結果
             var actual1 = new AccountingTuitionsFeesIncomeController().FilterExecuting(combox.DefaultPamarter()).ToList();
             //直接勾選所有查詢條件，再查詢
             var actual2 = new AccountingTuitionsFeesIncomeController().FilterExecuting("").ToList();
             Assert.AreEqual(actual1.Count(), actual2.Count());
-        }
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
+		}
 
         [TestMethod]
         public void 財01_3_國立學校負債占總資產比率_以校統計()
@@ -67,7 +84,16 @@ namespace OpenInfoUnitTestProject
             //直接勾選所有查詢條件，再查詢
             var actual2 = new AccountingBalanceSheetController().FilterExecuting("").ToList();
             Assert.AreEqual(actual1.Count(), actual2.Count());
-        }
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
+		}
 
         [TestMethod]
         public void 財01_4_國立學校財務報表公告網址()
@@ -79,16 +105,23 @@ namespace OpenInfoUnitTestProject
             //檢核是否有私立學校
             Assert.AreEqual(0, actual.Count());
 
-
-
             //直接查詢全部結果
             var actual1 = new AccountingFinanceUrlController().FilterExecuting(combox.DefaultPamarter()).ToList();
             //直接勾選所有查詢條件，再查詢
             var actual2 = new AccountingFinanceUrlController().FilterExecuting("").ToList();
             Assert.AreEqual(actual1.Count(), actual2.Count());
-        }
 
-        [TestMethod]
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW
+							select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);	
+		}
+
+		[TestMethod]
         public void 財01_5_國立學校財務相關比率_以校統計()
         {
             //製作假的HttpContext
@@ -105,7 +138,16 @@ namespace OpenInfoUnitTestProject
             //直接勾選所有查詢條件，再查詢
             var actual2 = new AccountingPublicFinanceRatioController().FilterExecuting("").ToList();
             Assert.AreEqual(actual1.Count(), actual2.Count());
-        }
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
+		}
 
 		[TestMethod]
 		public void 財01_6_查核國立各校財務狀況結果及追蹤辦理情形_以校統計()
@@ -124,6 +166,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new AccountingPublicFinancialStatusFollowUpController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 
 		[TestMethod]
@@ -142,7 +193,17 @@ namespace OpenInfoUnitTestProject
             //直接勾選所有查詢條件，再查詢
             var actual2 = new AccountingCashFlowsStatementController().FilterExecuting("").ToList();
             Assert.AreEqual(actual1.Count(), actual2.Count());
-        }
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW
+						   where a.BUILD_TYPE_ID.Equals("Private")
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
+		}
 
         [TestMethod]
         public void 財02_2_私立學校學雜費收入占總收入比率_以校統計()
@@ -161,7 +222,16 @@ namespace OpenInfoUnitTestProject
             //直接勾選所有查詢條件，再查詢
             var actual2 = new AccountingPrivateTuitionsFeesIncomeController().FilterExecuting("").ToList();
             Assert.AreEqual(actual1.Count(), actual2.Count());
-        }
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
+		}
 
         [TestMethod]
         public void 財02_3_私立學校負債占總資產比率_以校統計()
@@ -180,7 +250,16 @@ namespace OpenInfoUnitTestProject
             //直接勾選所有查詢條件，再查詢
             var actual2 = new AccountingPrivateBalanceSheetController().FilterExecuting("").ToList();
             Assert.AreEqual(actual1.Count(), actual2.Count());
-        }
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
+		}
 
         [TestMethod]
         public void 財02_4_私立學校財務報表公告網址()
@@ -200,7 +279,16 @@ namespace OpenInfoUnitTestProject
             var actual2 = new AccountingPrivateFinanceUrlController().FilterExecuting("").ToList();
             //比對結果不一致：多了一間退場校"永達"
             Assert.AreEqual(actual1.Count(), actual2.Count());
-        }
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
+		}
 
         [TestMethod]
         public void 財02_5_私立學校財務相關比率_以校統計()
@@ -219,7 +307,16 @@ namespace OpenInfoUnitTestProject
             //直接勾選所有查詢條件，再查詢
             var actual2 = new AccountingPrivateFinanceRatioController().FilterExecuting("").ToList();            
             Assert.AreEqual(actual1.Count(), actual2.Count());
-        }
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
+		}
 
 		[TestMethod]
 		public void 財02_6_私立學校各項收入情形_以校統計()
@@ -238,6 +335,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new AccountingPrivateIncomeController().FilterExecuting("").ToList();			
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 
 
@@ -258,6 +364,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new AccountingPrivateCurrentExpenditureController().FilterExecuting("").ToList();			
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 
 		[TestMethod]
@@ -277,6 +392,15 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new AccountingPrivateCapitalExpendituresController().FilterExecuting("").ToList();			
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 
 		[TestMethod]
@@ -297,6 +421,15 @@ namespace OpenInfoUnitTestProject
 			var actual2 = new AccountingPrivateFinancialStatusFollowUpController().FilterExecuting("").ToList();
 			//比對結果不一致：多了一間退場校"永達"
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 
 		[TestMethod]
@@ -317,6 +450,15 @@ namespace OpenInfoUnitTestProject
 			var actual2 = new AccountingPrivateBalanceOfPaymentsController().FilterExecuting("").ToList();
 			//比對結果不一致：多了一間退場校"永達"
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
 		}
 	}    
 }

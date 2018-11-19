@@ -1,0 +1,570 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 42, 47.25" name="CheckDB">
+  <DataContextMoniker Name="/CheckDBDataContext" />
+  <nestedChildShapes>
+    <classShape Id="4b1843ac-b2d0-4f33-a6c4-7f46a1f857c1" absoluteBounds="0.75, 0.75, 2, 2.6460697428385416">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="50231d6d-96dd-4c9a-99bd-cdb017c5a883" absoluteBounds="0.765, 1.21, 1.9700000000000002, 2.0860697428385415" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1bf8e7d2-feaa-4dc5-8a5d-95e8d3f1cbd4" absoluteBounds="3.75, 0.75, 2, 3.2004520670572916">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ce9892bb-7e37-44ae-9f45-e6d5a135069a" absoluteBounds="3.765, 1.21, 1.9700000000000002, 2.6404520670572915" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="fd008c20-bdee-403f-a2f7-7c5962a98bac" absoluteBounds="0.75, 4.75, 2, 3.5700402832031237">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f8f53fbd-9ac6-497d-9e50-a8c08c950308" absoluteBounds="0.765, 5.21, 1.9700000000000002, 3.010040283203125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6d152dfb-ec76-454b-8b58-04f523188667" absoluteBounds="3.75, 4.75, 2, 3.2004520670572916">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW1" />
+      <nestedChildShapes>
+        <elementListCompartment Id="cdee62e8-4999-4b88-b136-7c701d223e40" absoluteBounds="3.765, 5.21, 1.9700000000000002, 2.6404520670572915" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2bc3f0ce-2b23-413f-9080-0ba66f4d7921" absoluteBounds="6.75, 0.75, 2, 3.5700402832031246">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW1" />
+      <nestedChildShapes>
+        <elementListCompartment Id="adefbb6c-7be4-4f1e-a433-6eff310d4a30" absoluteBounds="6.765, 1.21, 1.9700000000000002, 3.010040283203125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f1285a07-2e53-47db-b59c-39920c087543" absoluteBounds="6.75, 5.75, 2, 2.6460697428385416">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW1" />
+      <nestedChildShapes>
+        <elementListCompartment Id="54f47da5-cbc6-464c-a8bd-9d438b4dd5aa" absoluteBounds="6.765, 6.21, 1.9700000000000002, 2.0860697428385415" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="62534e51-d247-4183-9657-48830b0dc1c2" absoluteBounds="9.75, 0.75, 2, 3.0156579589843755">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="211d0b1d-9b83-44a3-969f-1c9562c59442" absoluteBounds="9.765, 1.21, 1.9700000000000002, 2.455657958984375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a2ccfb19-13a4-4078-8a08-d25ccaec924b" absoluteBounds="0.75, 9.75, 2, 3.7548343912760416">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="01009372-6b85-4741-be33-69d2d5ff3d04" absoluteBounds="0.765, 10.21, 1.9700000000000002, 3.1948343912760415" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="69644a1e-2962-45b1-8471-18e65952fd31" absoluteBounds="3.75, 9.75, 2, 6.1571577962239559">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a7abca18-f436-4a64-91c0-42b5914d474c" absoluteBounds="3.765, 10.21, 1.9700000000000002, 5.597157796223958" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="047d0e3f-20b1-4080-9a3b-1dba360d9b75" absoluteBounds="9.75, 4.75, 2, 5.0483931477864576">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="836a5580-de53-4d3f-8462-6708fa568281" absoluteBounds="9.765, 5.21, 1.9700000000000002, 4.488393147786458" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6abbe7be-a086-4e56-adb7-cf275470fcc1" absoluteBounds="6.75, 10.75, 2, 3.3852461751302059">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c7b99583-6632-479e-8566-a0f1c50505f2" absoluteBounds="6.765, 11.21, 1.9700000000000002, 2.825246175130208" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="eb0f6432-ce6c-4d3d-a098-a1c3b48ade8e" absoluteBounds="9.75, 10.75, 2, 3.3852461751302059">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9fb9c745-6f5c-4507-a2fc-b92a385c65f9" absoluteBounds="9.765, 11.21, 1.9700000000000002, 2.825246175130208" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="34f182b7-d026-4bba-95aa-dfdb45043bda" absoluteBounds="12.75, 0.75, 2, 5.6027754720052076">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6d1ee4d9-bf66-4e9d-9e77-7636b99df8d3" absoluteBounds="12.765, 1.21, 1.9700000000000002, 5.042775472005208" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b990cc8a-563d-49cf-a8af-d51a60dc3dcb" absoluteBounds="12.75, 7.75, 2, 3.3852461751302068">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="bf1dc02a-e5f5-4fe3-9553-aeaf1356dcbc" absoluteBounds="12.765, 8.21, 1.9700000000000002, 2.825246175130208" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="912fd485-e639-40c9-b8e5-8cfafc69e3e2" absoluteBounds="12.75, 12.75, 2, 4.1244226074218737">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6346b59b-2790-4a47-9ed5-db572597eb45" absoluteBounds="12.765, 13.21, 1.9700000000000002, 3.564422607421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4c468aaa-0f29-4f73-a030-cd6253d70555" absoluteBounds="15.75, 0.75, 2, 4.1244226074218737">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="97926204-3fde-4742-a3a9-35e5216f8b08" absoluteBounds="15.765, 1.21, 1.9700000000000002, 3.564422607421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="5541daa4-fb99-4d4a-95a6-1e3d77e0223c" absoluteBounds="15.75, 5.75, 2, 3.2004520670572916">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="76a5f38a-195d-4ea2-9c09-ad3d09d6772e" absoluteBounds="15.765, 6.21, 1.9700000000000002, 2.6404520670572915" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6cd1ec04-bfc7-4414-ab54-0999b161de2f" absoluteBounds="6.75, 15.75, 2, 1.9068933105468755">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_B_EDU_SYSTEM" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7124e574-90bc-4a89-9d08-35d7e1fe8218" absoluteBounds="6.765, 16.21, 1.9700000000000002, 1.346893310546875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="114dcf10-7727-49cd-95e5-9b23a44d70ab" absoluteBounds="15.75, 9.75, 2, 1.9068933105468737">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3cc0bd0d-9418-4433-b9b8-c6c11098b1d2" absoluteBounds="15.765, 10.21, 1.9700000000000002, 1.346893310546875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="518793d3-df8a-481b-a93e-cd7efc62dfef" absoluteBounds="15.75, 12.75, 2, 3.9396284993489559">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="37462f74-ed5b-4a1d-931c-8065ee2a29b4" absoluteBounds="15.765, 13.21, 1.9700000000000002, 3.379628499348958" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="05a8d9fb-ffe7-4766-b01a-dfbff01f9de4" absoluteBounds="0.75, 16.75, 2, 3.3852461751302059">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8235d757-3fc9-4d94-b4d5-5b8b3350ff4e" absoluteBounds="0.765, 17.21, 1.9700000000000002, 2.825246175130208" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8dbc3e7e-26f9-4b2d-aebf-d7561d52dec7" absoluteBounds="9.75, 17.75, 2, 3.5700402832031273">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ad02306d-ce70-43e9-8a07-9ef2db0bd280" absoluteBounds="9.765, 18.21, 1.9700000000000002, 3.010040283203125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a61f7742-c95a-48bd-ad46-58dda2f314c1" absoluteBounds="12.75, 17.75, 2, 3.2004520670572916">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="efa97c69-55fc-4237-8104-2a3438456584" absoluteBounds="12.765, 18.21, 1.9700000000000002, 2.6404520670572915" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1c2bdc68-601b-41f7-bc05-ed111c2c9c1f" absoluteBounds="15.75, 17.75, 2, 3.7548343912760416">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6cad2bd3-a20c-426b-b573-31f0955bd4ff" absoluteBounds="15.765, 18.21, 1.9700000000000002, 3.1948343912760415" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ab103414-8165-4410-8b4c-2d894a6105bc" absoluteBounds="18.75, 0.75, 2, 3.0156579589843755">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="472cb8b1-ba74-4824-b46b-a893a0f5cc30" absoluteBounds="18.765, 1.21, 1.9700000000000002, 2.455657958984375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6590fcd0-7163-46cd-a230-7c38cb8816ea" absoluteBounds="3.75, 18.75, 2, 2.8308638509114559">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="061e9968-8927-4442-9571-387f5e707903" absoluteBounds="3.765, 19.21, 1.9700000000000002, 2.270863850911458" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c5342441-eb6d-4ec6-980f-90c42e99537c" absoluteBounds="18.75, 4.75, 2, 3.9396284993489568">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7d6a627e-65fc-4381-8bed-06e77e667494" absoluteBounds="18.765, 5.21, 1.9700000000000002, 3.379628499348958" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ea5b1a25-7426-4746-90c2-a70bfd4ff6fc" absoluteBounds="18.75, 9.75, 2, 4.1244226074218737">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a9601312-4f1f-4e90-959c-16254df2fff2" absoluteBounds="18.765, 10.21, 1.9700000000000002, 3.564422607421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="38bb4c41-4f72-4af3-8b1b-344c4c7aba8e" absoluteBounds="18.75, 14.75, 2, 4.6788049316406255">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="bc4a7be1-436e-4a56-955f-af04990fabdf" absoluteBounds="18.765, 15.21, 1.9700000000000002, 4.118804931640625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9fb461d9-0d50-4618-ab39-5554d2c73c8f" absoluteBounds="18.75, 20.75, 2, 4.3092167154947916">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="914884cb-2916-4c81-a698-fe8594ec4b51" absoluteBounds="18.765, 21.21, 1.9700000000000002, 3.749216715494792" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b3a83ed2-7175-471a-ae87-b11721cd911b" absoluteBounds="21.75, 0.75, 2, 5.6027754720052076">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2e79298f-074a-40ba-8acd-3865e65ecdd7" absoluteBounds="21.765, 1.21, 1.9700000000000002, 5.042775472005208" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="53959f95-7e17-4ca3-8cb5-2d0ab4d7c178" absoluteBounds="21.75, 7.75, 2, 3.3852461751302068">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_ACCOMMODATION_STATUS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5ebccfe9-e147-4af8-a18c-cc653e08d238" absoluteBounds="21.765, 8.21, 1.9700000000000002, 2.825246175130208" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="e34bc835-43b1-4b3e-a3d5-481661c8d1f1" absoluteBounds="21.75, 12.75, 2, 3.9396284993489559">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e2a517dd-3ea9-4c53-9bba-fa215a4ab98c" absoluteBounds="21.765, 13.21, 1.9700000000000002, 3.379628499348958" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="128f6837-9c75-493f-b4e6-e39f1e356921" absoluteBounds="21.75, 17.75, 2, 3.5700402832031273">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="87332d3a-31f9-4821-93ab-ba94198b4688" absoluteBounds="21.765, 18.21, 1.9700000000000002, 3.010040283203125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0324040b-66f5-4a97-8278-53868fc8d950" absoluteBounds="0.75, 22.75, 2, 5.2331872558593773">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="69113590-e377-41cd-8104-39cf9fdd00f9" absoluteBounds="0.765, 23.21, 1.9700000000000002, 4.673187255859375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1ab388c5-251c-40d2-abdf-5368ad927b00" absoluteBounds="3.75, 22.75, 2, 3.3852461751302059">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="fe89bcb5-f204-48d7-8d6b-1d889825fced" absoluteBounds="3.765, 23.21, 1.9700000000000002, 2.825246175130208" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b4d5ad2f-d7ed-4902-8681-2708507bb872" absoluteBounds="6.75, 22.75, 2, 3.5700402832031273">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ece53bc9-413e-416d-9d5a-e871916ffdaf" absoluteBounds="6.765, 23.21, 1.9700000000000002, 3.010040283203125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="86a90cf9-17df-4e19-9b81-02ce42df28d1" absoluteBounds="9.75, 22.75, 2, 3.9396284993489559">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_R_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="04efa5e2-153f-4464-a341-5e71707a9cd3" absoluteBounds="9.765, 23.21, 1.9700000000000002, 3.379628499348958" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8237d24e-fc0e-4bfd-8b51-80f0265182bb" absoluteBounds="12.75, 22.75, 2, 3.7548343912760416">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="12bd1218-0fec-4743-8617-801f5a0d948b" absoluteBounds="12.765, 23.21, 1.9700000000000002, 3.1948343912760415" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="61081faa-3086-4461-a6df-e1251fc7114c" absoluteBounds="21.75, 22.75, 2, 3.9396284993489559">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0a0ff23c-25cf-445b-a66f-903e8858dcf4" absoluteBounds="21.765, 23.21, 1.9700000000000002, 3.379628499348958" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a76071d1-ceeb-45f7-b9f4-8007c108e9d6" absoluteBounds="24.75, 0.75, 2, 4.1244226074218737">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5cf75c84-31be-43d4-b596-f3bbbfc03e6d" absoluteBounds="24.765, 1.21, 1.9700000000000002, 3.564422607421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9eb6fdd8-5672-41f7-8533-18c03e5672cf" absoluteBounds="24.75, 5.75, 2, 5.4179813639322916">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="04fee859-cd63-4f73-9649-bc61b0dad82b" absoluteBounds="24.765, 6.21, 1.9700000000000002, 4.8579813639322911" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="30638692-62a5-490a-a7d7-a9261d2da7a7" absoluteBounds="24.75, 12.75, 2, 3.0156579589843773">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_NEW_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8a2e516e-07a3-4977-93cc-8cf3bfaa289e" absoluteBounds="24.765, 13.21, 1.9700000000000002, 2.455657958984375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="89e40063-b8bd-4f6f-9f55-3ce50443d77c" absoluteBounds="24.75, 16.75, 2, 3.0156579589843773">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="bdc83e39-0805-489b-800b-4b61351483c8" absoluteBounds="24.765, 17.21, 1.9700000000000002, 2.455657958984375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="7d126cde-4af9-4111-8121-7c08dd6ec3ad" absoluteBounds="24.75, 20.75, 2, 5.4179813639322916">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a92d3e98-48f6-4eee-bb9e-cd9215969fee" absoluteBounds="24.765, 21.21, 1.9700000000000002, 4.8579813639322911" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="28c09634-232a-4209-9ec5-6dde3559a2a4" absoluteBounds="15.75, 26.75, 2, 4.1244226074218773">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3a6679c3-1da8-4250-8e06-664f5c848f2a" absoluteBounds="15.765, 27.21, 1.9700000000000002, 3.564422607421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f2c3b5a1-eb9a-4d60-b41c-50373274bc60" absoluteBounds="27.75, 0.75, 2, 4.1244226074218737">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6d406c2d-a448-488c-ae07-6c511d3c49e8" absoluteBounds="27.765, 1.21, 1.9700000000000002, 3.564422607421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c91c580b-53bb-4e15-9919-9d66b55d7624" absoluteBounds="3.75, 27.75, 2, 4.1244226074218773">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e74550fb-9bbc-4d53-bac4-8327cd51ea94" absoluteBounds="3.765, 28.21, 1.9700000000000002, 3.564422607421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a64e7241-6bb0-4d20-8d4b-61e4939395c7" absoluteBounds="27.75, 5.75, 2, 3.9396284993489568">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="21f7be98-e102-49f2-9fe1-697f492bc420" absoluteBounds="27.765, 6.21, 1.9700000000000002, 3.379628499348958" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8c630925-af8e-450a-b61a-48568bdb20ba" absoluteBounds="6.75, 27.75, 2, 3.7548343912760416">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="059fb5fe-8b8e-46ef-9402-03de5405f488" absoluteBounds="6.765, 28.21, 1.9700000000000002, 3.1948343912760415" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="3cf0a30d-255c-45cf-8882-85f27259cf88" absoluteBounds="9.75, 27.75, 2, 4.1244226074218773">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_U_CLASS_TEACHING_RATIO_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="43824473-c983-4882-bd30-0e381cb831da" absoluteBounds="9.765, 28.21, 1.9700000000000002, 3.564422607421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2fdaa535-a1f7-45d6-9e27-9614781f025b" absoluteBounds="27.75, 10.75, 2, 4.3092167154947916">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d8c103a7-9648-4d75-b7f2-b5db25d7e3f9" absoluteBounds="27.765, 11.21, 1.9700000000000002, 3.749216715494792" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="817dc1dc-d640-4896-b399-ada1c714945b" absoluteBounds="27.75, 16.75, 2, 3.5700402832031273">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_U_PRIVATE_BOARD_OF_DIRECTORS_INFORMATION_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c5210a74-b9cd-4bd3-b5bc-a5d6d655b4d1" absoluteBounds="27.765, 17.21, 1.9700000000000002, 3.010040283203125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8dbef7aa-af13-4793-b030-5a7d7234726d" absoluteBounds="18.75, 27.75, 2, 3.7548343912760416">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6cc53924-0495-49e4-90d4-00184c2cb14b" absoluteBounds="18.765, 28.21, 1.9700000000000002, 3.1948343912760415" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="60b17b1a-3467-4cfd-b4fa-d599c81935cf" absoluteBounds="27.75, 21.75, 2, 4.6788049316406273">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b2f1e17f-e4e0-4210-baaf-ca9f6165303b" absoluteBounds="27.765, 22.21, 1.9700000000000002, 4.118804931640625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d981f70d-a4b9-4460-9686-74b821c7be63" absoluteBounds="21.75, 27.75, 2, 3.3852461751302059">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_U_TUITION_TOLL_MISCELLANEOUS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d69739d4-5b06-4cd5-9b80-891acf3ddc53" absoluteBounds="21.765, 28.21, 1.9700000000000002, 2.825246175130208" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="36e4e24f-ec9d-4c4c-ad8d-4f77f4be9395" absoluteBounds="24.75, 27.75, 2, 3.5700402832031273">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="4dc42ceb-38a1-4b5e-a731-e90d6be28d5c" absoluteBounds="24.765, 28.21, 1.9700000000000002, 3.010040283203125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="53ef2674-fadd-436d-99e4-9ccb1a97e021" absoluteBounds="27.75, 27.75, 2, 4.4940108235677059">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="4d64014d-bde9-457b-843c-6bbc4a7dda04" absoluteBounds="27.765, 28.21, 1.9700000000000002, 3.934010823567708" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1fbbef53-5113-4e6c-9bb5-7ae5b735e5d2" absoluteBounds="30.75, 0.75, 2, 5.4179813639322916">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="aabdd1b8-9b33-4bc0-a725-98b68e971367" absoluteBounds="30.765, 1.21, 1.9700000000000002, 4.8579813639322911" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4fca624a-903e-4c37-9f04-c315aba35b65" absoluteBounds="30.75, 7.75, 2, 6.5267460123697916">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="55ca7de3-03a3-4f41-af3c-36f7901eacce" absoluteBounds="30.765, 8.21, 1.9700000000000002, 5.9667460123697911" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c887678a-db70-4c28-ad8b-76b9509cd112" absoluteBounds="30.75, 15.75, 2, 4.3092167154947916">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="56bcc64d-e12a-458e-baa1-c0fc086be2d8" absoluteBounds="30.765, 16.21, 1.9700000000000002, 3.749216715494792" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9fbae74c-b7cf-40fe-8499-0a463df788ce" absoluteBounds="30.75, 21.75, 2, 5.6027754720052059">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a8f6bc1d-0b5f-4ad7-86d0-d2960ef63f6a" absoluteBounds="30.765, 22.21, 1.9700000000000002, 5.042775472005208" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f14dbd54-6f6d-4e17-a2ba-75e202b0abc6" absoluteBounds="30.75, 28.75, 2, 6.526746012369788">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="851a0d56-d168-41ad-a5f6-5b88c7508c80" absoluteBounds="30.765, 29.21, 1.9700000000000002, 5.9667460123697911" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a0aae9f3-1485-412f-9331-65bee88573ac" absoluteBounds="12.75, 31.75, 2, 6.526746012369788">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d6cafee1-a9d7-4a80-801d-7893500cca75" absoluteBounds="12.765, 32.21, 1.9700000000000002, 5.9667460123697911" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4e84b590-98e9-45d5-8e74-61415fa0d3e4" absoluteBounds="0.75, 32.75, 2, 4.3092167154947845">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="071dbbe4-8ad2-4239-a03c-00a736f1b9c1" absoluteBounds="0.765, 33.21, 1.9700000000000002, 3.749216715494792" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ec78bd11-42db-4d6d-8963-5a5327d65202" absoluteBounds="3.75, 32.75, 2, 4.3092167154947845">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e246f56a-00d6-4645-b30a-a19539f628e4" absoluteBounds="3.765, 33.21, 1.9700000000000002, 3.749216715494792" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="fe74da35-7dc0-4496-b54c-a5c8a99942b5" absoluteBounds="6.75, 32.75, 2, 4.8635990397135345">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="aba5d558-db4a-46ad-9a02-c388558f439b" absoluteBounds="6.765, 33.21, 1.9700000000000002, 4.3035990397135411" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="3ac23a05-28fd-4571-87d9-1c09d99913dd" absoluteBounds="15.75, 32.75, 2, 5.0483931477864559">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ab2b62a7-9815-4e9c-b3ea-8e846e11ab6b" absoluteBounds="15.765, 33.21, 1.9700000000000002, 4.488393147786458" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1993a2d8-8972-47a0-8214-0770e88a5e65" absoluteBounds="18.75, 32.75, 2, 3.7548343912760345">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_S_UNIVERSITY_STUDENT_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e6350f54-9527-45cc-85c4-56d3f26038a2" absoluteBounds="18.765, 33.21, 1.9700000000000002, 3.1948343912760415" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8d893926-4f09-431e-8be3-40c9ea910fb4" absoluteBounds="21.75, 32.75, 2, 4.1244226074218773">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d3ecf933-3331-44a1-ae5d-71cd1365bcdb" absoluteBounds="21.765, 33.21, 1.9700000000000002, 3.564422607421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b9ac40be-6eab-4b11-9acf-aadcc792c1da" absoluteBounds="33.75, 0.75, 2, 9.6682458496093773">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9d25cade-dca3-440c-b941-1baa95bd42ee" absoluteBounds="33.765, 1.21, 1.9700000000000002, 9.108245849609375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a560b0b8-b3d5-4dc6-876d-ab49c404b6d2" absoluteBounds="33.75, 11.75, 2, 5.0483931477864559">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e2198391-c07c-4292-b32a-0286030b05b9" absoluteBounds="33.765, 12.21, 1.9700000000000002, 4.488393147786458" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9b2969c6-2a2d-442a-b3e0-7cac67340da6" absoluteBounds="33.75, 17.75, 2, 5.4179813639322916">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_T_FOREIGN_TEACHER_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c1b0fbcd-c5b6-4e9a-9705-193980b396d4" absoluteBounds="33.765, 18.21, 1.9700000000000002, 4.8579813639322911" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1782d665-d6a9-4a14-bac1-1ad5795a5af4" absoluteBounds="33.75, 24.75, 2, 6.1571577962239559">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_T_FOREIGN_TEACHER_UNIVERSITY_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="177c375e-0b51-443f-957d-f5c9dda89c56" absoluteBounds="33.765, 25.21, 1.9700000000000002, 5.597157796223958" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ee7eb62d-8563-4194-adde-98c95b0cd7db" absoluteBounds="24.75, 33.75, 2, 6.1571577962239559">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_T_UNIVERSITY_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="45898854-631e-441f-9172-fbd81f442fa1" absoluteBounds="24.765, 34.21, 1.9700000000000002, 5.597157796223958" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="50c56737-d775-405d-b6d8-0639bc62224b" absoluteBounds="33.75, 31.75, 2, 6.1571577962239559">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2db5dcf8-43fe-4634-8af2-c0cd42a9cd1b" absoluteBounds="33.765, 32.21, 1.9700000000000002, 5.597157796223958" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="50409953-ff3a-4ce9-b8ce-829e7d482706" absoluteBounds="36.75, 0.75, 2, 3.9396284993489576">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="fc2da32e-19e5-4671-b430-f0462a3a511a" absoluteBounds="36.765, 1.21, 1.9700000000000002, 3.379628499348958" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="91b1f0ad-53e3-44e1-8a92-8b3c270ab838" absoluteBounds="36.75, 5.75, 2, 3.2004520670572916">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDENT_RATIO_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b083cdd0-daeb-489c-af8e-41165bbdc6d5" absoluteBounds="36.765, 6.21, 1.9700000000000002, 2.6404520670572915" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="cef2c555-f747-49a6-af53-e580d1e03458" absoluteBounds="36.75, 9.75, 2, 4.4940108235677059">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_U_LIBARY_BOOK_INFORMATION_FUNDING_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="53202cb8-de3e-4e61-aa59-cb405d74dafd" absoluteBounds="36.765, 10.21, 1.9700000000000002, 3.934010823567708" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="aef89174-c515-49fc-b81e-b931e11a28b9" absoluteBounds="36.75, 15.75, 2, 6.8963342285156255">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6ef6a4d4-6fbf-4a15-83a9-5f870e56dd2b" absoluteBounds="36.765, 16.21, 1.9700000000000002, 6.336334228515625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="27c1766c-201b-4053-83f5-ef3908fbb6d2" absoluteBounds="36.75, 23.75, 2, 4.1244226074218773">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b7f9fab7-849d-44de-95f8-0340d0be8b81" absoluteBounds="36.765, 24.21, 1.9700000000000002, 3.564422607421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9a6424ae-9dc4-4ad0-ab6e-f7b59e78f463" absoluteBounds="27.75, 36.75, 2, 4.3092167154947845">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="100e99f8-c486-4308-ab22-cfa1eabb378e" absoluteBounds="27.765, 37.21, 1.9700000000000002, 3.749216715494792" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2d28e57c-c03f-4014-a794-d437efa4d149" absoluteBounds="36.75, 28.75, 2, 6.1571577962239559">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="709005a6-6098-46b9-81cd-f0110acf8715" absoluteBounds="36.765, 29.21, 1.9700000000000002, 5.597157796223958" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="95b8500c-f71a-4cc2-bd40-5a4c756f6268" absoluteBounds="36.75, 35.75, 2, 3.7548343912760345">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6cd8e464-f825-48a8-918c-1bedab1ccb1b" absoluteBounds="36.765, 36.21, 1.9700000000000002, 3.1948343912760415" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ec6dc261-9db4-4abf-a2b9-60e3f9a65591" absoluteBounds="18.75, 37.75, 2, 9.2986576334635345">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d9076742-0174-4526-8079-748369dfc559" absoluteBounds="18.765, 38.21, 1.9700000000000002, 8.7386576334635411" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f1beef3e-06b8-433d-9eee-183f200f2478" absoluteBounds="0.75, 38.75, 2, 4.4940108235677059">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d86be034-4637-4c0e-b05f-e9de2210e46e" absoluteBounds="0.765, 39.21, 1.9700000000000002, 3.934010823567708" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8318f0d0-87b5-4185-bb40-552926d09260" absoluteBounds="3.75, 38.75, 2, 3.9396284993489559">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a85bbedb-f455-4f48-89b2-ae34a191b5cc" absoluteBounds="3.765, 39.21, 1.9700000000000002, 3.379628499348958" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a45ab771-8656-448f-9d3a-6905a26de6e5" absoluteBounds="6.75, 38.75, 2, 3.9396284993489559">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="64e753c0-2c19-4e26-b9bb-8b5eb035383c" absoluteBounds="6.765, 39.21, 1.9700000000000002, 3.379628499348958" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="657af994-0b23-4d08-a9a9-6c47fd4b8ab2" absoluteBounds="30.75, 38.75, 2, 3.7548343912760345">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0847488f-4f76-46d8-9e82-b2a32d6f8588" absoluteBounds="30.765, 39.21, 1.9700000000000002, 3.1948343912760415" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="64ae8154-742c-478a-905f-fb56898d174b" absoluteBounds="39.75, 0.75, 2, 3.0156579589843755">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8ce8de65-8b40-4d0a-b9ee-e64460caff5e" absoluteBounds="39.765, 1.21, 1.9700000000000002, 2.455657958984375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b18f027c-4c09-40da-b389-23f471125c76" absoluteBounds="39.75, 4.75, 2, 3.9396284993489568">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="90d855d9-e9a9-4b47-8076-3792ed985b50" absoluteBounds="39.765, 5.21, 1.9700000000000002, 3.379628499348958" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="7c72c4b6-85a7-4a10-ba1e-ce8ce11ac28a" absoluteBounds="39.75, 9.75, 2, 3.7548343912760416">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="232dc2fd-502c-42c0-ba09-2b1b7fe5ffd4" absoluteBounds="39.765, 10.21, 1.9700000000000002, 3.1948343912760415" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ce8f18d5-0332-4866-8d9c-449459976548" absoluteBounds="9.75, 39.75, 2, 3.0156579589843773">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="51917582-2315-43e9-889b-49ef0d158e4e" absoluteBounds="9.765, 40.21, 1.9700000000000002, 2.455657958984375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="5cd9a223-7be2-4041-86c0-9a319571e634" absoluteBounds="12.75, 39.75, 2, 3.7548343912760345">
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d532add5-888e-4651-a76c-9a04ae70ddb2" absoluteBounds="12.765, 40.21, 1.9700000000000002, 3.1948343912760415" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

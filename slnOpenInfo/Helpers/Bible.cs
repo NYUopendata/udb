@@ -82,7 +82,44 @@ namespace OpenData.Helpers
 			}
 		}
 
-		public string ExecuteQuery(string sql)
+		public IQueryable QueryAsQueryable(string sql)
+		{
+			DataTable DtSqlView = GetDataReader(sql, "");			
+
+			return DtSqlView.AsEnumerable().AsQueryable();
+
+			
+		}
+
+		#region GetDataReader
+		public DataTable GetDataReader(string sql, string name)
+		{
+			try
+			{
+				DbConnection dbConnection = null;
+				dbConnection.Open();
+				DbCommand dbCommand = dbProviderFactory.CreateCommand();
+				dbCommand.Connection = dbConnection;
+				dbCommand.CommandText = sql;
+				dbCommand.CommandTimeout = 60;
+				DbDataReader DataReader = dbCommand.ExecuteReader(CommandBehavior.CloseConnection);
+				DataTable dt = new DataTable(name);
+				dt.Load(DataReader);
+				return dt;
+			}
+			catch (Exception ex)
+			{
+				throw ex;
+			}
+			finally
+			{
+				dbConnection.Close();
+			}
+		}
+		#endregion GetDataReader
+
+
+	public string ExecuteQuery(string sql)
 		{
 			string sResult = "";
 
