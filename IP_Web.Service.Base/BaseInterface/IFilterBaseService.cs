@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Base.BaseInterface
 {
-    public interface IFilterBaseService<TViewModel, TEntity, TRepository>
+    public interface IFilterBaseService<TViewModel, TEntity, TRepository> : IReportService<TViewModel>
     {
         List<TViewModel> GetAll(Expression<Func<TEntity, bool>> whereCondition);
 

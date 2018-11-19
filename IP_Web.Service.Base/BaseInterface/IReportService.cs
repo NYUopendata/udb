@@ -6,12 +6,19 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Base.BaseInterface
 {
-    public interface IReportService
+    public interface IReportService<TViewModel>
     {
+        int CurrentPageNumber { get; set; }
+        int CurrentPageSize { get; set; }
+
         string[] ExportStatisticalDefinition(bool IsAuthenticated);
 
         string[] ExportSheetHeader(bool IsAuthenticated);
 
         string[] ExportSheetColumn(bool IsAuthenticated);
+
+        string ExportSheetFormName(bool IsAuthenticated);
+
+        IEnumerable<TViewModel> FilterExecuting(string Parameter);
     }
 }

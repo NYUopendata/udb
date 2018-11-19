@@ -273,6 +273,7 @@
     <Compile Include="Controllers\ReportBase\EditFormBaseController.cs" />
     <Compile Include="Controllers\ReportBase\FilterBaseController.cs" />
     <Compile Include="Controllers\ReportBase\MasterBaseController.cs" />
+    <Compile Include="Controllers\ReportBase\ReportBaseController.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateBalanceOfPaymentsController.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateFinanceUrlController.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateBalanceSheetController.cs" />
@@ -2809,6 +2810,7 @@
     <Folder Include="Views\EditFormBase\" />
     <Folder Include="Views\FilterBase\" />
     <Folder Include="Views\HistoricalS\" />
+    <Folder Include="Views\ReportBase\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config">

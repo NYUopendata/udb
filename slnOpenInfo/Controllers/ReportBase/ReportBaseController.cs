@@ -1,0 +1,251 @@
+﻿using GemBox.Spreadsheet;
+using IP_Web.DataAccess.Repository.Repository;
+using IP_Web.Extension.Pagination;
+using IP_Web.ReportBase.ActionFilter;
+using IP_Web.ReportBase.DataRequest;
+using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.ReportBase.FormModel;
+using IP_Web.ReportBase.Interface;
+using IP_Web.ReportBase.MemoryCache;
+using IP_Web.Service.Base.BaseInterface;
+using OpenData.ActionFilter;
+using OpenData.Models.ComBoBoxList;
+using OpenData.Models.CustomResult;
+using OpenData.Models.ViewModel;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+
+namespace OpenData.Controllers.ReportBase
+{
+    public abstract class ReportBaseController<TViewModel, TEntity, TRepository> : Controller, IBaseController<TViewModel, TEntity, TRepository>, IReportFormAction<TViewModel>, IFilterFormInfo
+            where TEntity : class
+    {
+        /// <summary>
+        /// 控制器名稱
+        /// </summary>
+        public abstract string ControllerName { get; }
+        /// <summary>
+        /// 顯示頁面
+        /// </summary>
+        public abstract string DisplayForm { get; }
+        /// <summary>
+        /// 查詢條件介面
+        /// </summary>
+        public abstract string FilterForm { get; }
+        /// <summary>
+        /// 表冊種類
+        /// </summary>
+        public abstract string RptType { get; }
+        /// <summary>
+        /// 功能名稱
+        /// </summary>
+        public abstract string FormName { get; }
+        /// <summary>
+        /// 匯出檔案表頭
+        /// </summary>
+        public abstract string[] SheetHeader { get; }
+        /// <summary>
+        /// 匯出檔案欄位
+        /// </summary>
+        public abstract string[] SheetColumn { get; }
+        /// <summary>
+        /// 頁面Model
+        /// </summary>
+        public FormModel<TViewModel> FormModel { get; set; }
+
+        /// <summary>
+        /// 表冊邏輯
+        /// </summary>
+        protected IFilterBaseService<TViewModel, TEntity, TRepository> Service;
+        /// <summary>
+        /// 執行結果
+        /// </summary>
+        protected Result result;
+
+        protected int DefaultPageNumber = 1;
+
+        protected int DefaultPageSize = 10;
+
+        /// <summary>
+        /// 建構子
+        /// </summary>
+        /// <param name="service"></param>
+        public ReportBaseController(IFilterBaseService<TViewModel, TEntity, TRepository> service)
+        {
+            //string[] ReportStatisticalDefinition = service.ReportStatisticalDefinition();
+            Service = service;
+            FormModel = new FormModel<TViewModel>();
+            result = new Result(true);
+            FormModel.ControllerName = ControllerName;
+            FormModel.DisplayForm = DisplayForm;
+            FormModel.FilterForm = FilterForm;
+            FormModel.FormName = FormName;
+            FormModel.RptType = RptType;
+        }
+
+
+        public virtual IPagination<TViewModel> FilterExecuted(string Parameter)
+        {
+            IEnumerable<TViewModel> FilterDate = Service.FilterExecuting(Parameter);
+            return FilterDate.AsPagination(Service.CurrentPageNumber, Service.CurrentPageSize);
+        }
+
+        public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter);
+        public abstract Result Initial(FormDataRequest Parameter);
+
+        [HttpGet]
+        public ActionResult Index(int? PageNumber)
+        {
+
+            FormDataRequest Parameter = new FormDataRequest();
+            int _PageIndex = 1;
+            if (!PageNumber.Equals(null))
+                _PageIndex = (int)PageNumber;
+            Initial(Parameter);
+            FormModel.PageNumber = DefaultPageNumber;
+            FormModel.PageSize = DefaultPageSize;
+            try
+            {
+                if (FormModel.DataList == null)
+                {
+                    //MemoryCache.Cache.Get(this.FormName, () => Service.GetAll()).AsPagination(_PageIndex);
+
+                }
+            }
+            catch (Exception ex)
+            {
+                result.InnerResults.Add(new Result() { Exception = ex, Messages = ex.Message, Success = false });
+                throw ex;
+            }
+            return View("ReportBasePage", FormModel);
+        }
+
+        [HttpPost]
+        public ActionResult Filter(string parameters)
+        {
+            FormModel.FilterParameters = parameters;
+            FormModel.DataList = FilterExecuted(parameters);
+            FormModel.PageNumber = FormModel.DataList.PageNumber;
+            FormModel.PageSize = FormModel.DataList.PageSize;
+            return PartialView(FormModel.DisplayForm, FormModel);
+        }
+
+        [PagingAttribute]
+        public virtual ActionResult Read(FormDataRequest Parameter)
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(Parameter.FilterParameters))
+                    FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
+                if (Service.CurrentPageSize == 0)
+                    Service.CurrentPageSize = DefaultPageSize;
+                if (FormModel.DataList == null)
+                {
+                    FormModel.DataList = Service.GetAllbyMemory(FormName, null).AsPagination(Service.CurrentPageNumber,Service.CurrentPageSize) ;
+                    //FormModel.DataList = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll()).AsPagination(Parameter.PageNumber, Parameter.PageSize);
+                }
+                FormModel.PageNumber = Parameter.PageNumber;
+                FormModel.PageSize = Parameter.PageSize;
+            }
+            catch (Exception ex)
+            {
+                result.InnerResults.Add(new Result() { Exception = ex, Messages = ex.Message, Success = false });
+            }
+            return PartialView(FormModel.DisplayForm, FormModel);
+        }
+
+        [HttpPost]
+        //[LogActionFilter(UserID = "Guest", RptName = "123")]
+        [LogActionFilter(UserID = "Guest", RptName = "")]
+        [Throttle(TimeUnit = TimeUnit.Second, Count = 1)]
+        public JsonResult Export(string FileType, string Parameter)
+        {
+            ViewData["fileName"] = this.FormName + "." + FileType;
+            IEnumerable<TViewModel> FilterDate = Service.FilterExecuting(Parameter);
+            //通知UI所撈的資料是否為空
+            bool FilterDateResult = true;
+            if (FilterDate.Count() == 0)
+                FilterDateResult = false;
+            string exportFileName = string.Empty;
+            SaveOptions fileType;
+            switch (FileType)
+            {
+                case "xlsx":
+                    fileType = SaveOptions.XlsxDefault;
+                    break;
+                case "ods":
+                    fileType = SaveOptions.OdsDefault;
+                    break;
+                case "csv":
+                    fileType = SaveOptions.CsvDefault;
+                    break;
+                default:
+                    fileType = SaveOptions.XlsxDefault;
+                    break;
+            }
+            var fileName = string.Format("{0}.{1}", this.FormName, FileType);
+            string fullPath = Path.Combine(Server.MapPath("~/Temp"), fileName);
+            string handle = Guid.NewGuid().ToString();
+            TempData["Guid"] = handle;
+            using (var memoryStream = new MemoryStream())
+            {
+                ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", Service.ExportStatisticalDefinition(User.Identity.IsAuthenticated));
+                ExportFile.Save(memoryStream, fileType);
+                TempData[handle] = memoryStream.ToArray();
+                memoryStream.Close();
+            }
+            return Json(new { handle = handle, fileName = fileName, fileResult = FilterDateResult });
+        }
+
+        [HttpGet]
+        //[DeleteFileAttribute] 
+        public ActionResult Download(string fileGuid, string filename)
+        {
+            if (TempData["Guid"] != null)
+                fileGuid = TempData["Guid"].ToString();
+            if (TempData[fileGuid] != null)
+            {
+                byte[] data = TempData[fileGuid] as byte[];
+                TempData.Remove(fileGuid);  // Cleanup session data
+                                            //excel
+                return File(data, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", filename);
+            }
+            else
+            {
+                return new EmptyResult();
+            }
+        }
+
+        public ActionResult CreateUniversityList(string[] BuildType, string[] UniversityType)
+        {
+            IEnumerable<UniversityListViewModel> resultTable = DropDownList.GetUniversityList();
+
+            if (BuildType != null)
+                resultTable = resultTable.Where(x => BuildType.Contains(x.UNIVERSITY_KIND.ToUpper()));
+            if (UniversityType != null)
+                resultTable = resultTable.Where(x => UniversityType.Contains(x.UNIVERSITY_TYPE));
+
+            resultTable = (from build in resultTable
+                           select new UniversityListViewModel()
+                           {
+                               UNIVERSITY_KEY = build.UNIVERSITY_KEY,
+                               UNIVERSITY_ID = build.UNIVERSITY_ID,
+                               UNIVERSITY_NAME = build.UNIVERSITY_NAME,
+                           }).ToList();
+            ViewBag.universityList = new SelectList(resultTable.ToList(), "UNIVERSITY_KEY", "UNIVERSITY_NAME");
+            return PartialView("_PartialUniversityList");
+        }
+        //在Controller第一次執行時，強塞HttpContext.Request的資料
+        //資料來源：https://sujithin.wordpress.com/2014/06/24/accessing-httpcontext-request-in-a-controllers-constructor-asp-net-mvc/
+        protected override void OnActionExecuted(ActionExecutedContext ctx)
+        {
+            base.OnActionExecuted(ctx);
+            ViewData["IsAuthenticated"] = HttpContext.Request.IsAuthenticated;
+        }
+    }
+
+}

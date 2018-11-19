@@ -11,17 +11,24 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Base.BaseModel
 {
-    public abstract class FilterService<TViewModel, TEntity, TRepository> : IFilterBaseService<TViewModel, TEntity, TRepository>, IReportService
+    public abstract class FilterService<TViewModel, TEntity, TRepository> : IFilterBaseService<TViewModel, TEntity, TRepository>
       where TRepository : RepositoryBase<TEntity>
     where TEntity : class
     {
+
+
         public abstract string[] ExportStatisticalDefinition(bool IsAuthenticated);
 
         public abstract string[] ExportSheetHeader(bool IsAuthenticated);
 
         public abstract string[] ExportSheetColumn(bool IsAuthenticated);
 
+        public abstract string ExportSheetFormName(bool IsAuthenticated);
+
         public TRepository Entity;
+
+        public int CurrentPageNumber { get ; set ; }
+        public int CurrentPageSize { get ; set ; }
 
         public FilterService(RepositoryBase<TEntity> obj)
         {
@@ -33,6 +40,8 @@ namespace IP_Web.Service.Base.BaseModel
             });
             Entity = (TRepository)obj;
         }
+
+        public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter);
 
         public virtual List<TViewModel> GetAll(Expression<Func<TEntity, bool>> whereCondition)
         {
@@ -68,5 +77,7 @@ namespace IP_Web.Service.Base.BaseModel
                 obj = MemoryCache.Cache.Get(itemName, () => this.GetAll());
             return obj;
         }
+
+
     }
 }
