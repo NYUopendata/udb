@@ -46,6 +46,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class1.cs" />
+    <Compile Include="OpenData\Interface\StatForeignGraduateStudentService.cs" />
+    <Compile Include="OpenData\PageParameter\StatForeignGraduateStudentParameterRequest.cs" />
+    <Compile Include="OpenData\StatForeignGraduateStudentService.cs" />
     <Compile Include="OpenData\ToruCard\SirdContinuingEducationAndExchangeStudentCardModel.cs" />
     <Compile Include="OpenData\ToruCard\SirdStudySituationDoubleMajorCardModel.cs" />
     <Compile Include="OpenData\ToruCard\SirdStudySituationMinorCardModel.cs" />
@@ -121,6 +124,7 @@
     <Compile Include="OpenData\StatDepartmentRegistrationRateService.cs" />
     <Compile Include="OpenData\ViewModel\StatDropOutStudentViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdStudySituationInterscholasticViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\StatForeignGraduateStudentViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatStudentOverseasHKViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatStudentChinaViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatStudentForeignViewModel.cs" />
