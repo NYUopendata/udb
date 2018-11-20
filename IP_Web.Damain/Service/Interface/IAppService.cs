@@ -13,7 +13,7 @@ namespace IP_Web.Damain.Service.Interface
         TEntity Get(int PrimaryKey, bool @readonly = false);
         IEnumerable<TEntity> GetAll(bool @readonly = false);
 
-        IEnumerable<TEntity> GetAll(bool @readonly = false,Expression < Func<TEntity, bool>> whereCondition);
+        IEnumerable<TEntity> GetAll(Expression < Func<TEntity, bool>>whereCondition, bool @readonly = false);
 
         IEnumerable<TEntity> Find(Expression<Func<TEntity, bool>> predicate, bool @readonly = false);
     }
