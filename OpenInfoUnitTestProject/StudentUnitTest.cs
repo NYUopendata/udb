@@ -42,9 +42,9 @@ namespace OpenInfoUnitTestProject
             ////取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
             //using (CheckDBDataContext obj = new CheckDBDataContext())
             //{
-            //	var actual3 = (from a in obj.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW
-            //			   select a).AsQueryable().ToList();
-            //	Assert.AreEqual(0, actual3.Count());
+            //    var actual3 = (from a in obj.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW
+            //                   select a).AsQueryable().ToList();
+            //    Assert.AreEqual(0, actual3.Count());
             //}
             var Actual = (from opendata in HeipDb.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW
                           select new OpenDataViewModelForTesting
@@ -59,7 +59,7 @@ namespace OpenInfoUnitTestProject
                               HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID,
                               D_6_COUNT = opendata.D_6_COUNT.ToString(),
                               D_7_COUNT = opendata.D_7_COUNT.ToString(),
-                              D_8_COUNT = opendata.D_8_COUNT.ToString(),                              
+                              D_8_COUNT = opendata.D_8_COUNT.ToString(),
                               ACTIVE = opendata.ACTIVE
                           }
                          );
@@ -76,7 +76,7 @@ namespace OpenInfoUnitTestProject
                                   HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID,
                                   D_6_COUNT = opendata.D_6_COUNT.ToString(),
                                   D_7_COUNT = opendata.D_7_COUNT.ToString(),
-                                  D_8_COUNT = opendata.D_8_COUNT.ToString(),                                  
+                                  D_8_COUNT = opendata.D_8_COUNT.ToString(),
                                   ACTIVE = opendata.ACTIVE
                               }
                             );

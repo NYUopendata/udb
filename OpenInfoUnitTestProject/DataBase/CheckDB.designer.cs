@@ -35,6 +35,7 @@ namespace OpenInfoUnitTestProject.DataBase
 		public CheckDBDataContext() : 
 				base(global::OpenInfoUnitTestProject.Properties.Settings.Default.Check_DataConnectionString, mappingSource)
 		{
+            this.CommandTimeout = 360;
 			OnCreated();
 		}
 		
