@@ -38,17 +38,55 @@ namespace OpenInfoUnitTestProject
             var actual2 = new StatStudentController().FilterExecuting("").ToList();            
             Assert.AreEqual(actual1.Count(), actual2.Count());
 
-			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致			
-			using (CheckDBDataContext obj = new CheckDBDataContext())
-			{
-				var actual3 = (from a in obj.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW
-						   select a).AsQueryable().ToList();
-				Assert.AreEqual(0, actual3.Count());
-			}
-		}
-		
+            #region 比對兩個資料庫之sql_view是否一致
+            ////取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+            //using (CheckDBDataContext obj = new CheckDBDataContext())
+            //{
+            //	var actual3 = (from a in obj.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW
+            //			   select a).AsQueryable().ToList();
+            //	Assert.AreEqual(0, actual3.Count());
+            //}
+            var Actual = (from opendata in HeipDb.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW
+                          select new OpenDataViewModelForTesting
+                          {
+                              YEAR = opendata.YEAR.ToString(),
+                              BUILD_TYPE_ID = opendata.BUILD_TYPE_ID,
+                              UNIVERSITY_TYPE_ID = opendata.UNIVERSITY_TYPE_ID,
+                              UNIVERSITY_KEY = opendata.UNIVERSITY_KEY,
+                              UNIVERSITY_NAME = opendata.UNIVERSITY_NAME,
+                              ISCED_ID = opendata.ISCED_ID,
+                              ISCED_NAME = opendata.ISCED_NAME,
+                              HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID,
+                              D_6_COUNT = opendata.D_6_COUNT.ToString(),
+                              D_7_COUNT = opendata.D_7_COUNT.ToString(),
+                              D_8_COUNT = opendata.D_8_COUNT.ToString(),                              
+                              ACTIVE = opendata.ACTIVE
+                          }
+                         );
+            var ActualTest = (from opendata in HeipTestDb.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW
+                              select new OpenDataViewModelForTesting
+                              {
+                                  YEAR = opendata.YEAR.ToString(),
+                                  BUILD_TYPE_ID = opendata.BUILD_TYPE_ID,
+                                  UNIVERSITY_TYPE_ID = opendata.UNIVERSITY_TYPE_ID,
+                                  UNIVERSITY_KEY = opendata.UNIVERSITY_KEY,
+                                  UNIVERSITY_NAME = opendata.UNIVERSITY_NAME,
+                                  ISCED_ID = opendata.ISCED_ID,
+                                  ISCED_NAME = opendata.ISCED_NAME,
+                                  HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID,
+                                  D_6_COUNT = opendata.D_6_COUNT.ToString(),
+                                  D_7_COUNT = opendata.D_7_COUNT.ToString(),
+                                  D_8_COUNT = opendata.D_8_COUNT.ToString(),                                  
+                                  ACTIVE = opendata.ACTIVE
+                              }
+                            );
 
-		[TestMethod]
+            Assert.IsTrue(Actual.ToList().SequenceEqual(ActualTest.ToList(), new DtEqualityComparer()));
+            #endregion
+        }
+
+
+        [TestMethod]
 		public void 學01_2正式學籍在學學生人數_以校統計()
 		{
 			//製作假的HttpContext
