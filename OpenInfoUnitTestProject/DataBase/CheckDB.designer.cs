@@ -41,7 +41,7 @@ namespace OpenInfoUnitTestProject.DataBase
 		
 		public CheckDBDataContext(string connection) : 
 				base(connection, mappingSource)
-		{
+		{			
 			OnCreated();
 		}
 		
