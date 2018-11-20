@@ -126,6 +126,59 @@ namespace OpenInfoUnitTestProject
 		}
 
 		[TestMethod]
+		public void 學02_3境外學生畢業生數_以系所統計()
+		{
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+			var actual = new StatForeignGraduateStudentController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")).ToList();
+			//檢核是否有進設學院、附設進專資料
+			Assert.AreEqual(0, actual.Count());
+
+			//直接查詢全部結果
+			var actual1 = new StatForeignGraduateStudentController().FilterExecuting(combox.DefaultPamarter()).ToList();
+			//直接勾選所有查詢條件，再查詢
+			var actual2 = new StatForeignGraduateStudentController().FilterExecuting("").ToList();
+			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
+		}
+
+		[TestMethod]
+		public void 學02_4境外學生畢業生數_以校統計()
+		{
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+			var actual = new StatUniversityForeignGraduateStudentController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")).ToList();
+			//檢核是否有進設學院、附設進專資料
+			Assert.AreEqual(0, actual.Count());
+
+			//直接查詢全部結果
+			var actual1 = new StatUniversityForeignGraduateStudentController().FilterExecuting(combox.DefaultPamarter()).ToList();
+			//直接勾選所有查詢條件，再查詢
+			var actual2 = new StatUniversityForeignGraduateStudentController().FilterExecuting("").ToList();
+			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
+		}
+
+
+		[TestMethod]
 		public void 學03_1境外學位生數及其在學比率_以系統計()
 		{
 			//製作假的HttpContext
@@ -694,6 +747,33 @@ namespace OpenInfoUnitTestProject
 			using (CheckDBDataContext obj = new CheckDBDataContext())
 			{
 				actual3 = (from a in obj.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW
+						   select a).AsQueryable().ToList().Count();
+			}
+			Assert.AreEqual(0, actual3);
+		}
+
+		[TestMethod]
+		public void 學15_在學學生參與競賽論文出版等成效_以校學制統計()
+		{
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+			var actual = new SirdUniversityParticipationController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")).ToList();
+			//檢核是否有進設學院、附設進專資料
+			Assert.AreEqual(0, actual.Count());
+
+
+
+			//直接查詢全部結果
+			var actual1 = new SirdUniversityParticipationController().FilterExecuting(combox.DefaultPamarter()).ToList();
+			//直接勾選所有查詢條件，再查詢
+			var actual2 = new SirdUniversityParticipationController().FilterExecuting("").ToList();
+			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致
+			int actual3;
+			using (CheckDBDataContext obj = new CheckDBDataContext())
+			{
+				actual3 = (from a in obj.OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW
 						   select a).AsQueryable().ToList().Count();
 			}
 			Assert.AreEqual(0, actual3);

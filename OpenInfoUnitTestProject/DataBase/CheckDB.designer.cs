@@ -35,8 +35,6 @@ namespace OpenInfoUnitTestProject.DataBase
 		public CheckDBDataContext() : 
 				base(global::OpenInfoUnitTestProject.Properties.Settings.Default.Check_DataConnectionString, mappingSource)
 		{
-			this.CommandTimeout = 3600;
-
 			OnCreated();
 		}
 		
@@ -813,6 +811,30 @@ namespace OpenInfoUnitTestProject.DataBase
 			get
 			{
 				return this.GetTable<OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW>();
+			}
+		}
+		
+		public System.Data.Linq.Table<OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW> OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW
+		{
+			get
+			{
+				return this.GetTable<OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW>();
+			}
+		}
+		
+		public System.Data.Linq.Table<OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW> OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW
+		{
+			get
+			{
+				return this.GetTable<OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW>();
+			}
+		}
+		
+		public System.Data.Linq.Table<OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW> OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW
+		{
+			get
+			{
+				return this.GetTable<OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW>();
 			}
 		}
 	}
@@ -33466,6 +33488,1329 @@ namespace OpenInfoUnitTestProject.DataBase
 				if ((this._UNIVERSITY_KEY != value))
 				{
 					this._UNIVERSITY_KEY = value;
+				}
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW")]
+	public partial class OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW
+	{
+		
+		private int _YEAR;
+		
+		private string _UNIVERSITY_ID;
+		
+		private string _BUILD_TYPE_ID;
+		
+		private string _UNIVERSITY_TYPE_ID;
+		
+		private string _ISCED_ID;
+		
+		private string _HEIP_SYSTEM_ID;
+		
+		private string _BUILD_TYPE_NAME;
+		
+		private string _UNIVERSITY_TYPE_NAME;
+		
+		private string _UNIVERSITY_NAME;
+		
+		private string _ISCED_NAME;
+		
+		private string _HEIP_SYSTEM_NAME;
+		
+		private System.Nullable<int> _D_5_COUNT;
+		
+		private System.Nullable<int> _D_6_COUNT;
+		
+		private System.Nullable<int> _D_7_COUNT;
+		
+		private System.Nullable<int> _D_8_COUNT;
+		
+		private System.Nullable<int> _D_9_COUNT;
+		
+		private System.Nullable<int> _D_10_COUNT;
+		
+		private System.Nullable<int> _D_11_COUNT;
+		
+		private System.Nullable<int> _D_12_COUNT;
+		
+		private System.Nullable<int> _D_13_COUNT;
+		
+		private System.Nullable<int> _D_14_COUNT;
+		
+		private System.Nullable<int> _D_15_COUNT;
+		
+		private System.Nullable<int> _D_16_COUNT;
+		
+		private System.Nullable<int> _D_17_COUNT;
+		
+		private System.Nullable<int> _D_18_COUNT;
+		
+		private System.Nullable<int> _D_19_COUNT;
+		
+		private string _ACTIVE;
+		
+		private System.Nullable<int> _SORTING_CODE;
+		
+		private string _UNIVERSITY_KEY;
+		
+		public OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_YEAR", DbType="Int NOT NULL")]
+		public int YEAR
+		{
+			get
+			{
+				return this._YEAR;
+			}
+			set
+			{
+				if ((this._YEAR != value))
+				{
+					this._YEAR = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UNIVERSITY_ID", DbType="NVarChar(12) NOT NULL", CanBeNull=false)]
+		public string UNIVERSITY_ID
+		{
+			get
+			{
+				return this._UNIVERSITY_ID;
+			}
+			set
+			{
+				if ((this._UNIVERSITY_ID != value))
+				{
+					this._UNIVERSITY_ID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BUILD_TYPE_ID", DbType="NVarChar(12) NOT NULL", CanBeNull=false)]
+		public string BUILD_TYPE_ID
+		{
+			get
+			{
+				return this._BUILD_TYPE_ID;
+			}
+			set
+			{
+				if ((this._BUILD_TYPE_ID != value))
+				{
+					this._BUILD_TYPE_ID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UNIVERSITY_TYPE_ID", DbType="NVarChar(12) NOT NULL", CanBeNull=false)]
+		public string UNIVERSITY_TYPE_ID
+		{
+			get
+			{
+				return this._UNIVERSITY_TYPE_ID;
+			}
+			set
+			{
+				if ((this._UNIVERSITY_TYPE_ID != value))
+				{
+					this._UNIVERSITY_TYPE_ID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ISCED_ID", DbType="NVarChar(12) NOT NULL", CanBeNull=false)]
+		public string ISCED_ID
+		{
+			get
+			{
+				return this._ISCED_ID;
+			}
+			set
+			{
+				if ((this._ISCED_ID != value))
+				{
+					this._ISCED_ID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HEIP_SYSTEM_ID", DbType="NVarChar(12) NOT NULL", CanBeNull=false)]
+		public string HEIP_SYSTEM_ID
+		{
+			get
+			{
+				return this._HEIP_SYSTEM_ID;
+			}
+			set
+			{
+				if ((this._HEIP_SYSTEM_ID != value))
+				{
+					this._HEIP_SYSTEM_ID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BUILD_TYPE_NAME", DbType="VarChar(800) NOT NULL", CanBeNull=false)]
+		public string BUILD_TYPE_NAME
+		{
+			get
+			{
+				return this._BUILD_TYPE_NAME;
+			}
+			set
+			{
+				if ((this._BUILD_TYPE_NAME != value))
+				{
+					this._BUILD_TYPE_NAME = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UNIVERSITY_TYPE_NAME", DbType="VarChar(800) NOT NULL", CanBeNull=false)]
+		public string UNIVERSITY_TYPE_NAME
+		{
+			get
+			{
+				return this._UNIVERSITY_TYPE_NAME;
+			}
+			set
+			{
+				if ((this._UNIVERSITY_TYPE_NAME != value))
+				{
+					this._UNIVERSITY_TYPE_NAME = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UNIVERSITY_NAME", DbType="NVarChar(80) NOT NULL", CanBeNull=false)]
+		public string UNIVERSITY_NAME
+		{
+			get
+			{
+				return this._UNIVERSITY_NAME;
+			}
+			set
+			{
+				if ((this._UNIVERSITY_NAME != value))
+				{
+					this._UNIVERSITY_NAME = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ISCED_NAME", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string ISCED_NAME
+		{
+			get
+			{
+				return this._ISCED_NAME;
+			}
+			set
+			{
+				if ((this._ISCED_NAME != value))
+				{
+					this._ISCED_NAME = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HEIP_SYSTEM_NAME", DbType="NVarChar(12)")]
+		public string HEIP_SYSTEM_NAME
+		{
+			get
+			{
+				return this._HEIP_SYSTEM_NAME;
+			}
+			set
+			{
+				if ((this._HEIP_SYSTEM_NAME != value))
+				{
+					this._HEIP_SYSTEM_NAME = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_5_COUNT", DbType="Int")]
+		public System.Nullable<int> D_5_COUNT
+		{
+			get
+			{
+				return this._D_5_COUNT;
+			}
+			set
+			{
+				if ((this._D_5_COUNT != value))
+				{
+					this._D_5_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_6_COUNT", DbType="Int")]
+		public System.Nullable<int> D_6_COUNT
+		{
+			get
+			{
+				return this._D_6_COUNT;
+			}
+			set
+			{
+				if ((this._D_6_COUNT != value))
+				{
+					this._D_6_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_7_COUNT", DbType="Int")]
+		public System.Nullable<int> D_7_COUNT
+		{
+			get
+			{
+				return this._D_7_COUNT;
+			}
+			set
+			{
+				if ((this._D_7_COUNT != value))
+				{
+					this._D_7_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_8_COUNT", DbType="Int")]
+		public System.Nullable<int> D_8_COUNT
+		{
+			get
+			{
+				return this._D_8_COUNT;
+			}
+			set
+			{
+				if ((this._D_8_COUNT != value))
+				{
+					this._D_8_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_9_COUNT", DbType="Int")]
+		public System.Nullable<int> D_9_COUNT
+		{
+			get
+			{
+				return this._D_9_COUNT;
+			}
+			set
+			{
+				if ((this._D_9_COUNT != value))
+				{
+					this._D_9_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_10_COUNT", DbType="Int")]
+		public System.Nullable<int> D_10_COUNT
+		{
+			get
+			{
+				return this._D_10_COUNT;
+			}
+			set
+			{
+				if ((this._D_10_COUNT != value))
+				{
+					this._D_10_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_11_COUNT", DbType="Int")]
+		public System.Nullable<int> D_11_COUNT
+		{
+			get
+			{
+				return this._D_11_COUNT;
+			}
+			set
+			{
+				if ((this._D_11_COUNT != value))
+				{
+					this._D_11_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_12_COUNT", DbType="Int")]
+		public System.Nullable<int> D_12_COUNT
+		{
+			get
+			{
+				return this._D_12_COUNT;
+			}
+			set
+			{
+				if ((this._D_12_COUNT != value))
+				{
+					this._D_12_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_13_COUNT", DbType="Int")]
+		public System.Nullable<int> D_13_COUNT
+		{
+			get
+			{
+				return this._D_13_COUNT;
+			}
+			set
+			{
+				if ((this._D_13_COUNT != value))
+				{
+					this._D_13_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_14_COUNT", DbType="Int")]
+		public System.Nullable<int> D_14_COUNT
+		{
+			get
+			{
+				return this._D_14_COUNT;
+			}
+			set
+			{
+				if ((this._D_14_COUNT != value))
+				{
+					this._D_14_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_15_COUNT", DbType="Int")]
+		public System.Nullable<int> D_15_COUNT
+		{
+			get
+			{
+				return this._D_15_COUNT;
+			}
+			set
+			{
+				if ((this._D_15_COUNT != value))
+				{
+					this._D_15_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_16_COUNT", DbType="Int")]
+		public System.Nullable<int> D_16_COUNT
+		{
+			get
+			{
+				return this._D_16_COUNT;
+			}
+			set
+			{
+				if ((this._D_16_COUNT != value))
+				{
+					this._D_16_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_17_COUNT", DbType="Int")]
+		public System.Nullable<int> D_17_COUNT
+		{
+			get
+			{
+				return this._D_17_COUNT;
+			}
+			set
+			{
+				if ((this._D_17_COUNT != value))
+				{
+					this._D_17_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_18_COUNT", DbType="Int")]
+		public System.Nullable<int> D_18_COUNT
+		{
+			get
+			{
+				return this._D_18_COUNT;
+			}
+			set
+			{
+				if ((this._D_18_COUNT != value))
+				{
+					this._D_18_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_19_COUNT", DbType="Int")]
+		public System.Nullable<int> D_19_COUNT
+		{
+			get
+			{
+				return this._D_19_COUNT;
+			}
+			set
+			{
+				if ((this._D_19_COUNT != value))
+				{
+					this._D_19_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ACTIVE", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string ACTIVE
+		{
+			get
+			{
+				return this._ACTIVE;
+			}
+			set
+			{
+				if ((this._ACTIVE != value))
+				{
+					this._ACTIVE = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SORTING_CODE", DbType="Int")]
+		public System.Nullable<int> SORTING_CODE
+		{
+			get
+			{
+				return this._SORTING_CODE;
+			}
+			set
+			{
+				if ((this._SORTING_CODE != value))
+				{
+					this._SORTING_CODE = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UNIVERSITY_KEY", DbType="VarChar(12) NOT NULL", CanBeNull=false)]
+		public string UNIVERSITY_KEY
+		{
+			get
+			{
+				return this._UNIVERSITY_KEY;
+			}
+			set
+			{
+				if ((this._UNIVERSITY_KEY != value))
+				{
+					this._UNIVERSITY_KEY = value;
+				}
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW")]
+	public partial class OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW
+	{
+		
+		private int _YEAR;
+		
+		private string _UNIVERSITY_ID;
+		
+		private string _BUILD_TYPE_ID;
+		
+		private string _UNIVERSITY_TYPE_ID;
+		
+		private string _HEIP_SYSTEM_ID;
+		
+		private string _BUILD_TYPE_NAME;
+		
+		private string _UNIVERSITY_TYPE_NAME;
+		
+		private string _UNIVERSITY_NAME;
+		
+		private string _HEIP_SYSTEM_NAME;
+		
+		private System.Nullable<int> _D_5_COUNT;
+		
+		private System.Nullable<int> _D_6_COUNT;
+		
+		private System.Nullable<int> _D_7_COUNT;
+		
+		private System.Nullable<int> _D_8_COUNT;
+		
+		private System.Nullable<int> _D_9_COUNT;
+		
+		private System.Nullable<int> _D_10_COUNT;
+		
+		private System.Nullable<int> _D_11_COUNT;
+		
+		private System.Nullable<int> _D_12_COUNT;
+		
+		private System.Nullable<int> _D_13_COUNT;
+		
+		private System.Nullable<int> _D_14_COUNT;
+		
+		private System.Nullable<int> _D_15_COUNT;
+		
+		private System.Nullable<int> _D_16_COUNT;
+		
+		private System.Nullable<int> _D_17_COUNT;
+		
+		private System.Nullable<int> _D_18_COUNT;
+		
+		private System.Nullable<int> _D_19_COUNT;
+		
+		private string _ACTIVE;
+		
+		private System.Nullable<int> _SORTING_CODE;
+		
+		private string _UNIVERSITY_KEY;
+		
+		public OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_YEAR", DbType="Int NOT NULL")]
+		public int YEAR
+		{
+			get
+			{
+				return this._YEAR;
+			}
+			set
+			{
+				if ((this._YEAR != value))
+				{
+					this._YEAR = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UNIVERSITY_ID", DbType="NVarChar(12) NOT NULL", CanBeNull=false)]
+		public string UNIVERSITY_ID
+		{
+			get
+			{
+				return this._UNIVERSITY_ID;
+			}
+			set
+			{
+				if ((this._UNIVERSITY_ID != value))
+				{
+					this._UNIVERSITY_ID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BUILD_TYPE_ID", DbType="NVarChar(12) NOT NULL", CanBeNull=false)]
+		public string BUILD_TYPE_ID
+		{
+			get
+			{
+				return this._BUILD_TYPE_ID;
+			}
+			set
+			{
+				if ((this._BUILD_TYPE_ID != value))
+				{
+					this._BUILD_TYPE_ID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UNIVERSITY_TYPE_ID", DbType="NVarChar(12) NOT NULL", CanBeNull=false)]
+		public string UNIVERSITY_TYPE_ID
+		{
+			get
+			{
+				return this._UNIVERSITY_TYPE_ID;
+			}
+			set
+			{
+				if ((this._UNIVERSITY_TYPE_ID != value))
+				{
+					this._UNIVERSITY_TYPE_ID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HEIP_SYSTEM_ID", DbType="NVarChar(12) NOT NULL", CanBeNull=false)]
+		public string HEIP_SYSTEM_ID
+		{
+			get
+			{
+				return this._HEIP_SYSTEM_ID;
+			}
+			set
+			{
+				if ((this._HEIP_SYSTEM_ID != value))
+				{
+					this._HEIP_SYSTEM_ID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BUILD_TYPE_NAME", DbType="VarChar(800) NOT NULL", CanBeNull=false)]
+		public string BUILD_TYPE_NAME
+		{
+			get
+			{
+				return this._BUILD_TYPE_NAME;
+			}
+			set
+			{
+				if ((this._BUILD_TYPE_NAME != value))
+				{
+					this._BUILD_TYPE_NAME = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UNIVERSITY_TYPE_NAME", DbType="VarChar(800) NOT NULL", CanBeNull=false)]
+		public string UNIVERSITY_TYPE_NAME
+		{
+			get
+			{
+				return this._UNIVERSITY_TYPE_NAME;
+			}
+			set
+			{
+				if ((this._UNIVERSITY_TYPE_NAME != value))
+				{
+					this._UNIVERSITY_TYPE_NAME = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UNIVERSITY_NAME", DbType="NVarChar(80) NOT NULL", CanBeNull=false)]
+		public string UNIVERSITY_NAME
+		{
+			get
+			{
+				return this._UNIVERSITY_NAME;
+			}
+			set
+			{
+				if ((this._UNIVERSITY_NAME != value))
+				{
+					this._UNIVERSITY_NAME = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HEIP_SYSTEM_NAME", DbType="NVarChar(12)")]
+		public string HEIP_SYSTEM_NAME
+		{
+			get
+			{
+				return this._HEIP_SYSTEM_NAME;
+			}
+			set
+			{
+				if ((this._HEIP_SYSTEM_NAME != value))
+				{
+					this._HEIP_SYSTEM_NAME = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_5_COUNT", DbType="Int")]
+		public System.Nullable<int> D_5_COUNT
+		{
+			get
+			{
+				return this._D_5_COUNT;
+			}
+			set
+			{
+				if ((this._D_5_COUNT != value))
+				{
+					this._D_5_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_6_COUNT", DbType="Int")]
+		public System.Nullable<int> D_6_COUNT
+		{
+			get
+			{
+				return this._D_6_COUNT;
+			}
+			set
+			{
+				if ((this._D_6_COUNT != value))
+				{
+					this._D_6_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_7_COUNT", DbType="Int")]
+		public System.Nullable<int> D_7_COUNT
+		{
+			get
+			{
+				return this._D_7_COUNT;
+			}
+			set
+			{
+				if ((this._D_7_COUNT != value))
+				{
+					this._D_7_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_8_COUNT", DbType="Int")]
+		public System.Nullable<int> D_8_COUNT
+		{
+			get
+			{
+				return this._D_8_COUNT;
+			}
+			set
+			{
+				if ((this._D_8_COUNT != value))
+				{
+					this._D_8_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_9_COUNT", DbType="Int")]
+		public System.Nullable<int> D_9_COUNT
+		{
+			get
+			{
+				return this._D_9_COUNT;
+			}
+			set
+			{
+				if ((this._D_9_COUNT != value))
+				{
+					this._D_9_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_10_COUNT", DbType="Int")]
+		public System.Nullable<int> D_10_COUNT
+		{
+			get
+			{
+				return this._D_10_COUNT;
+			}
+			set
+			{
+				if ((this._D_10_COUNT != value))
+				{
+					this._D_10_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_11_COUNT", DbType="Int")]
+		public System.Nullable<int> D_11_COUNT
+		{
+			get
+			{
+				return this._D_11_COUNT;
+			}
+			set
+			{
+				if ((this._D_11_COUNT != value))
+				{
+					this._D_11_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_12_COUNT", DbType="Int")]
+		public System.Nullable<int> D_12_COUNT
+		{
+			get
+			{
+				return this._D_12_COUNT;
+			}
+			set
+			{
+				if ((this._D_12_COUNT != value))
+				{
+					this._D_12_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_13_COUNT", DbType="Int")]
+		public System.Nullable<int> D_13_COUNT
+		{
+			get
+			{
+				return this._D_13_COUNT;
+			}
+			set
+			{
+				if ((this._D_13_COUNT != value))
+				{
+					this._D_13_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_14_COUNT", DbType="Int")]
+		public System.Nullable<int> D_14_COUNT
+		{
+			get
+			{
+				return this._D_14_COUNT;
+			}
+			set
+			{
+				if ((this._D_14_COUNT != value))
+				{
+					this._D_14_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_15_COUNT", DbType="Int")]
+		public System.Nullable<int> D_15_COUNT
+		{
+			get
+			{
+				return this._D_15_COUNT;
+			}
+			set
+			{
+				if ((this._D_15_COUNT != value))
+				{
+					this._D_15_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_16_COUNT", DbType="Int")]
+		public System.Nullable<int> D_16_COUNT
+		{
+			get
+			{
+				return this._D_16_COUNT;
+			}
+			set
+			{
+				if ((this._D_16_COUNT != value))
+				{
+					this._D_16_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_17_COUNT", DbType="Int")]
+		public System.Nullable<int> D_17_COUNT
+		{
+			get
+			{
+				return this._D_17_COUNT;
+			}
+			set
+			{
+				if ((this._D_17_COUNT != value))
+				{
+					this._D_17_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_18_COUNT", DbType="Int")]
+		public System.Nullable<int> D_18_COUNT
+		{
+			get
+			{
+				return this._D_18_COUNT;
+			}
+			set
+			{
+				if ((this._D_18_COUNT != value))
+				{
+					this._D_18_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_19_COUNT", DbType="Int")]
+		public System.Nullable<int> D_19_COUNT
+		{
+			get
+			{
+				return this._D_19_COUNT;
+			}
+			set
+			{
+				if ((this._D_19_COUNT != value))
+				{
+					this._D_19_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ACTIVE", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string ACTIVE
+		{
+			get
+			{
+				return this._ACTIVE;
+			}
+			set
+			{
+				if ((this._ACTIVE != value))
+				{
+					this._ACTIVE = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SORTING_CODE", DbType="Int")]
+		public System.Nullable<int> SORTING_CODE
+		{
+			get
+			{
+				return this._SORTING_CODE;
+			}
+			set
+			{
+				if ((this._SORTING_CODE != value))
+				{
+					this._SORTING_CODE = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UNIVERSITY_KEY", DbType="VarChar(12) NOT NULL", CanBeNull=false)]
+		public string UNIVERSITY_KEY
+		{
+			get
+			{
+				return this._UNIVERSITY_KEY;
+			}
+			set
+			{
+				if ((this._UNIVERSITY_KEY != value))
+				{
+					this._UNIVERSITY_KEY = value;
+				}
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW")]
+	public partial class OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW
+	{
+		
+		private int _YEAR;
+		
+		private string _BUILD_TYPE_ID;
+		
+		private string _UNIVERSITY_TYPE_ID;
+		
+		private string _BUILD_TYPE_NAME;
+		
+		private string _UNIVERSITY_TYPE_NAME;
+		
+		private string _UNIVERSITY_ID;
+		
+		private string _UNIVERSITY_NAME;
+		
+		private string _HEIP_SYSTEM_ID;
+		
+		private string _HEIP_SYSTEM_NAME;
+		
+		private System.Nullable<int> _D_6_COUNT;
+		
+		private System.Nullable<int> _D_7_COUNT;
+		
+		private System.Nullable<int> _D_8_COUNT;
+		
+		private System.Nullable<int> _D_9_COUNT;
+		
+		private string _UNIVERSITY_KEY;
+		
+		private string _ACTIVE;
+		
+		private System.Nullable<int> _SORTING_CODE;
+		
+		public OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_YEAR", DbType="Int NOT NULL")]
+		public int YEAR
+		{
+			get
+			{
+				return this._YEAR;
+			}
+			set
+			{
+				if ((this._YEAR != value))
+				{
+					this._YEAR = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BUILD_TYPE_ID", DbType="NVarChar(12) NOT NULL", CanBeNull=false)]
+		public string BUILD_TYPE_ID
+		{
+			get
+			{
+				return this._BUILD_TYPE_ID;
+			}
+			set
+			{
+				if ((this._BUILD_TYPE_ID != value))
+				{
+					this._BUILD_TYPE_ID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UNIVERSITY_TYPE_ID", DbType="NVarChar(12) NOT NULL", CanBeNull=false)]
+		public string UNIVERSITY_TYPE_ID
+		{
+			get
+			{
+				return this._UNIVERSITY_TYPE_ID;
+			}
+			set
+			{
+				if ((this._UNIVERSITY_TYPE_ID != value))
+				{
+					this._UNIVERSITY_TYPE_ID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BUILD_TYPE_NAME", DbType="VarChar(800) NOT NULL", CanBeNull=false)]
+		public string BUILD_TYPE_NAME
+		{
+			get
+			{
+				return this._BUILD_TYPE_NAME;
+			}
+			set
+			{
+				if ((this._BUILD_TYPE_NAME != value))
+				{
+					this._BUILD_TYPE_NAME = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UNIVERSITY_TYPE_NAME", DbType="VarChar(800) NOT NULL", CanBeNull=false)]
+		public string UNIVERSITY_TYPE_NAME
+		{
+			get
+			{
+				return this._UNIVERSITY_TYPE_NAME;
+			}
+			set
+			{
+				if ((this._UNIVERSITY_TYPE_NAME != value))
+				{
+					this._UNIVERSITY_TYPE_NAME = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UNIVERSITY_ID", DbType="NVarChar(12) NOT NULL", CanBeNull=false)]
+		public string UNIVERSITY_ID
+		{
+			get
+			{
+				return this._UNIVERSITY_ID;
+			}
+			set
+			{
+				if ((this._UNIVERSITY_ID != value))
+				{
+					this._UNIVERSITY_ID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UNIVERSITY_NAME", DbType="NVarChar(80) NOT NULL", CanBeNull=false)]
+		public string UNIVERSITY_NAME
+		{
+			get
+			{
+				return this._UNIVERSITY_NAME;
+			}
+			set
+			{
+				if ((this._UNIVERSITY_NAME != value))
+				{
+					this._UNIVERSITY_NAME = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HEIP_SYSTEM_ID", DbType="NVarChar(12) NOT NULL", CanBeNull=false)]
+		public string HEIP_SYSTEM_ID
+		{
+			get
+			{
+				return this._HEIP_SYSTEM_ID;
+			}
+			set
+			{
+				if ((this._HEIP_SYSTEM_ID != value))
+				{
+					this._HEIP_SYSTEM_ID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HEIP_SYSTEM_NAME", DbType="NVarChar(12)")]
+		public string HEIP_SYSTEM_NAME
+		{
+			get
+			{
+				return this._HEIP_SYSTEM_NAME;
+			}
+			set
+			{
+				if ((this._HEIP_SYSTEM_NAME != value))
+				{
+					this._HEIP_SYSTEM_NAME = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_6_COUNT", DbType="Int")]
+		public System.Nullable<int> D_6_COUNT
+		{
+			get
+			{
+				return this._D_6_COUNT;
+			}
+			set
+			{
+				if ((this._D_6_COUNT != value))
+				{
+					this._D_6_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_7_COUNT", DbType="Int")]
+		public System.Nullable<int> D_7_COUNT
+		{
+			get
+			{
+				return this._D_7_COUNT;
+			}
+			set
+			{
+				if ((this._D_7_COUNT != value))
+				{
+					this._D_7_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_8_COUNT", DbType="Int")]
+		public System.Nullable<int> D_8_COUNT
+		{
+			get
+			{
+				return this._D_8_COUNT;
+			}
+			set
+			{
+				if ((this._D_8_COUNT != value))
+				{
+					this._D_8_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_D_9_COUNT", DbType="Int")]
+		public System.Nullable<int> D_9_COUNT
+		{
+			get
+			{
+				return this._D_9_COUNT;
+			}
+			set
+			{
+				if ((this._D_9_COUNT != value))
+				{
+					this._D_9_COUNT = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UNIVERSITY_KEY", DbType="VarChar(12) NOT NULL", CanBeNull=false)]
+		public string UNIVERSITY_KEY
+		{
+			get
+			{
+				return this._UNIVERSITY_KEY;
+			}
+			set
+			{
+				if ((this._UNIVERSITY_KEY != value))
+				{
+					this._UNIVERSITY_KEY = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ACTIVE", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string ACTIVE
+		{
+			get
+			{
+				return this._ACTIVE;
+			}
+			set
+			{
+				if ((this._ACTIVE != value))
+				{
+					this._ACTIVE = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SORTING_CODE", DbType="Int")]
+		public System.Nullable<int> SORTING_CODE
+		{
+			get
+			{
+				return this._SORTING_CODE;
+			}
+			set
+			{
+				if ((this._SORTING_CODE != value))
+				{
+					this._SORTING_CODE = value;
 				}
 			}
 		}

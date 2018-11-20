@@ -2143,4 +2143,88 @@
       <Column Name="UNIVERSITY_KEY" Type="System.String" DbType="VarChar(12) NOT NULL" CanBeNull="false" />
     </Type>
   </Table>
+  <Table Name="dbo.OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" Member="OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW">
+    <Type Name="OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW">
+      <Column Name="YEAR" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="UNIVERSITY_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
+      <Column Name="BUILD_TYPE_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
+      <Column Name="UNIVERSITY_TYPE_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
+      <Column Name="ISCED_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
+      <Column Name="HEIP_SYSTEM_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
+      <Column Name="BUILD_TYPE_NAME" Type="System.String" DbType="VarChar(800) NOT NULL" CanBeNull="false" />
+      <Column Name="UNIVERSITY_TYPE_NAME" Type="System.String" DbType="VarChar(800) NOT NULL" CanBeNull="false" />
+      <Column Name="UNIVERSITY_NAME" Type="System.String" DbType="NVarChar(80) NOT NULL" CanBeNull="false" />
+      <Column Name="ISCED_NAME" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="HEIP_SYSTEM_NAME" Type="System.String" DbType="NVarChar(12)" CanBeNull="true" />
+      <Column Name="D_5_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_6_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_7_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_8_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_9_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_10_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_11_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_12_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_13_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_14_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_15_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_16_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_17_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_18_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_19_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ACTIVE" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="SORTING_CODE" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UNIVERSITY_KEY" Type="System.String" DbType="VarChar(12) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" Member="OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW">
+    <Type Name="OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW">
+      <Column Name="YEAR" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="UNIVERSITY_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
+      <Column Name="BUILD_TYPE_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
+      <Column Name="UNIVERSITY_TYPE_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
+      <Column Name="HEIP_SYSTEM_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
+      <Column Name="BUILD_TYPE_NAME" Type="System.String" DbType="VarChar(800) NOT NULL" CanBeNull="false" />
+      <Column Name="UNIVERSITY_TYPE_NAME" Type="System.String" DbType="VarChar(800) NOT NULL" CanBeNull="false" />
+      <Column Name="UNIVERSITY_NAME" Type="System.String" DbType="NVarChar(80) NOT NULL" CanBeNull="false" />
+      <Column Name="HEIP_SYSTEM_NAME" Type="System.String" DbType="NVarChar(12)" CanBeNull="true" />
+      <Column Name="D_5_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_6_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_7_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_8_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_9_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_10_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_11_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_12_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_13_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_14_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_15_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_16_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_17_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_18_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_19_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ACTIVE" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="SORTING_CODE" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UNIVERSITY_KEY" Type="System.String" DbType="VarChar(12) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW" Member="OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW">
+    <Type Name="OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW">
+      <Column Name="YEAR" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="BUILD_TYPE_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
+      <Column Name="UNIVERSITY_TYPE_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
+      <Column Name="BUILD_TYPE_NAME" Type="System.String" DbType="VarChar(800) NOT NULL" CanBeNull="false" />
+      <Column Name="UNIVERSITY_TYPE_NAME" Type="System.String" DbType="VarChar(800) NOT NULL" CanBeNull="false" />
+      <Column Name="UNIVERSITY_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
+      <Column Name="UNIVERSITY_NAME" Type="System.String" DbType="NVarChar(80) NOT NULL" CanBeNull="false" />
+      <Column Name="HEIP_SYSTEM_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
+      <Column Name="HEIP_SYSTEM_NAME" Type="System.String" DbType="NVarChar(12)" CanBeNull="true" />
+      <Column Name="D_6_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_7_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_8_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="D_9_COUNT" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UNIVERSITY_KEY" Type="System.String" DbType="VarChar(12) NOT NULL" CanBeNull="false" />
+      <Column Name="ACTIVE" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="SORTING_CODE" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
 </Database>
