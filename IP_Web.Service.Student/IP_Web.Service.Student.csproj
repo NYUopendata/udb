@@ -46,8 +46,14 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class1.cs" />
+    <Compile Include="OpenData\Interface\ISirdUniversityParticipationService.cs" />
+    <Compile Include="OpenData\Interface\IStatUniversityForeignGraduateStudentService.cs" />
     <Compile Include="OpenData\Interface\StatForeignGraduateStudentService.cs" />
+    <Compile Include="OpenData\PageParameter\StatUniversityForeignGraduateStudentParameterRequest.cs" />
     <Compile Include="OpenData\PageParameter\StatForeignGraduateStudentParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdUniversityParticipationParameterRequest.cs" />
+    <Compile Include="OpenData\SirdUniversityParticipationService.cs" />
+    <Compile Include="OpenData\StatUniversityForeignGraduateStudentService.cs" />
     <Compile Include="OpenData\StatForeignGraduateStudentService.cs" />
     <Compile Include="OpenData\ToruCard\SirdContinuingEducationAndExchangeStudentCardModel.cs" />
     <Compile Include="OpenData\ToruCard\SirdStudySituationDoubleMajorCardModel.cs" />
@@ -109,6 +115,7 @@
     <Compile Include="OpenData\StatUniversityStudentService.cs" />
     <Compile Include="OpenData\StatUniversitySuspendStudentService.cs" />
     <Compile Include="OpenData\ViewModel\SirdContinuingEducationAndExchangeStudentViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\SirdUniversityParticipationViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdUniversityStudentOutsideSchoolTrainingViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdStudentOutsideSchoolTrainingViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdParticipationViewModel.cs" />
@@ -124,6 +131,7 @@
     <Compile Include="OpenData\StatDepartmentRegistrationRateService.cs" />
     <Compile Include="OpenData\ViewModel\StatDropOutStudentViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdStudySituationInterscholasticViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\StatUniversityForeignGraduateStudentViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatForeignGraduateStudentViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatStudentOverseasHKViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatStudentChinaViewModel.cs" />

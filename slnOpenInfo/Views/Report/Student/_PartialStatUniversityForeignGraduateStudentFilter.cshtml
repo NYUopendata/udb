@@ -1,0 +1,188 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_LayoutFormFilter.cshtml";
+}
+@using IP_Web.ReportBase.FormModel
+@using IP_Web.Service.Student.OpenData.ViewModel
+@model FormModel<StatUniversityForeignGraduateStudentViewModel>
+
+@section FormheadingContent
+{
+    <h3 class="panel-title">@Model.FormName</h3>
+}
+
+
+@section FilterContent
+{
+    <div class="form-horizontal">
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="ddlYearList">學年度：</label>
+            <div class="col-sm-10">
+                @*@Html.DropDownList("ddlPeriodList", ViewBag.PeriodList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "請選擇" })*@
+                <select id="ddlYearList" class="selectpicker" multiple title="請選擇">
+                    <option value="105">105</option>
+                </select>
+            </div>
+        </div>
+        <hr />
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="ddlBuildTypeList">設立別：</label>
+            <div class="col-sm-10">
+                @Html.DropDownList("ddlBuildTypeList", ViewBag.BuildTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
+
+            </div>
+        </div>
+        <hr />
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="ddlUniversityType">學校類別：</label>
+            <div class="col-sm-10">
+                @Html.DropDownList("ddlUniversityType", ViewBag.universityTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
+            </div>
+        </div>
+        <hr />
+        <div class="form-group" id="replacetargetComboBox">
+            <label class="control-label col-sm-2" for="ddluniversityList">學校名稱：</label>
+            <div class="col-sm-10">
+                @Html.DropDownList("ddluniversityList", ViewBag.universityList as SelectList, new
+                {
+                    @class = "selectpicker",
+                    @multiple = string.Empty,
+                    @data_selected_text_format = "count>3",
+                    @data_live_search = "true",
+                    @data_actions_box = "true",
+                    @title = "請選擇"
+                })
+            </div>
+        </div>
+        <hr />
+       
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="ddlEduSystem">學制班別：</label>
+            <div class="col-sm-10">
+                @Html.DropDownList("ddlEduSystem", ViewBag.heipEduSystemList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
+            </div>
+        </div>
+        <hr />
+        <div class="form-group">
+            <div class="col-sm-10 pull-right">
+                <div class="submit">
+                    @*<button type="button" class="btn btn-primary" id="QueryData" onclick="QueryData()" title="查詢" value="查詢" />*@
+                    <a href="#"  class="btn btn-primary" id="QueryData"  title="查詢"  onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+}
+
+@section FilterScriptContent
+{
+    <script src="~/Scripts/Select/bootstrap-select.js"></script>
+    <script type="text/javascript">
+    //$('.selectpicker').selectpicker();
+    //$('#ddluniversityList').on('click', function () {
+    //    alert($(this).val());
+    //    console.log($(this).val());
+    //});
+    $(function () {
+        $.ajaxSetup({ cache: false });
+        //handledropdown();
+        //handlebutton();
+            //$('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選" });
+    });
+
+    $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
+    $('#ddlUniversityType').on('changed.bs.select', function (e) {
+        var buildType = $('#ddlBuildTypeList').selectpicker('val');
+        var universityType = $('#ddlUniversityType').selectpicker('val');
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("CreateUniversityList", Model.ControllerName)',
+            data:
+                {
+                    BuildType: buildType,
+                    UniversityType: universityType
+                },
+            traditional: true,
+            async: true,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#replacetargetComboBox').html(htmlVal);
+                $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
+                $('#ddluniversityList').selectpicker(
+                  {
+                      selectAllText: "全選", deselectAllText: "取消全選",
+                      countSelectedText: function (num) {
+                          if (num == 1) {
+                              return "{0} 間學校";
+                          } else {
+                              return "{0} 間學校";
+                          }
+                      }
+                  });
+                //$('.selectpicker').selectpicker();
+                //handlebutton();
+                //handledropdown();
+            }
+        });
+        //alert("123");
+    });
+    $('#ddlBuildTypeList').on('changed.bs.select', function (e) {
+        var buildType = $('#ddlBuildTypeList').selectpicker('val');
+        var universityType = $('#ddlUniversityType').selectpicker('val');
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("CreateUniversityList", Model.ControllerName)',
+            data:
+                {
+                    BuildType: buildType,
+                    UniversityType: universityType
+                },
+            traditional: true,
+            async: true,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#replacetargetComboBox').html(htmlVal);
+                $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
+                $('#ddluniversityList').selectpicker(
+                  {
+                      selectAllText: "全選", deselectAllText: "取消全選",
+                      countSelectedText: function (num) {
+                          if (num == 1) {
+                              return "{0} 間學校";
+                          } else {
+                              return "{0} 間學校";
+                          }
+                      }
+                  });
+                //$('.selectpicker').selectpicker();
+                //handlebutton();
+                //handledropdown();
+            }
+        });
+        //alert("123");
+    });
+    function GetFilterValue(pagenumber)
+    {
+        var year = $('#ddlYearList').selectpicker('val');
+        var buildType = $('#ddlBuildTypeList').selectpicker('val');
+        var universityType = $('#ddlUniversityType').selectpicker('val');
+        var universityList = $('#ddluniversityList').selectpicker('val');
+        var departmentName = $("#DepartmentName").val();
+        var eduSystemList = $('#ddlEduSystem').selectpicker('val');
+        var pageSize = $("#PageSize").val();
+        parameters = JSON.stringify({
+            Year: year
+            , BuildType: buildType
+            , UniversityType: universityType
+            , UniversityList: universityList
+            //, DepartmentName: departmentName
+            , EduSystem: eduSystemList
+            , PageSize: pageSize
+            , PageNumber: pagenumber
+        });
+        return parameters;
+    }    
+    </script>
+}

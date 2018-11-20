@@ -14,11 +14,7 @@ namespace IP_Web.Service.Student.OpenData.ViewModel
         /// </summary>
         [Display(Name = "學年度")]
         public int YEAR { get; set; }
-        /// <summary>
-        /// 學期
-        /// </summary>
-        [Display(Name = "學期")]
-        public int SEMESTER { get; set; }
+     
         /// <summary>
         /// 學校代碼
         /// </summary>
