@@ -29,8 +29,8 @@ namespace OpenInfoUnitTestProject
 
         public class OpenDataViewModelForTesting
         {            
-            public int YEAR { get; set; }
-            public int SEMESTER { get; set; }
+            public string YEAR { get; set; }
+            public string SEMESTER { get; set; }
             public string UNIVERSITY_ID { get; set; }            
             public string UNIVERSITY_KEY { get; set; }            
 
@@ -71,6 +71,7 @@ namespace OpenInfoUnitTestProject
                 && x.UNIVERSITY_KEY == y.UNIVERSITY_KEY
                 && x.UNIVERSITY_NAME == y.UNIVERSITY_NAME
                 && x.ISCED_ID == y.ISCED_ID
+                && x.ISCED_NAME == y.ISCED_NAME
                 && x.HEIP_SYSTEM_ID == y.HEIP_SYSTEM_ID
                 && x.D_6_COUNT == y.D_6_COUNT
                 && x.D_7_COUNT == y.D_7_COUNT
