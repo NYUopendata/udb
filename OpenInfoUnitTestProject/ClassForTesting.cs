@@ -48,6 +48,9 @@ namespace OpenInfoUnitTestProject
             public string HEIP_SYSTEM_ID { get; set; }
             public string HEIP_SYSTEM_NAME { get; set; }
 
+            public string AREA_ID { get; set; }
+            public string AREA_NAME { get; set; }
+             
             public string D_6_COUNT { get; set; }
             public string D_7_COUNT { get; set; }
             public string D_8_COUNT { get; set; }
@@ -73,6 +76,8 @@ namespace OpenInfoUnitTestProject
                 && x.ISCED_ID == y.ISCED_ID
                 && x.ISCED_NAME == y.ISCED_NAME
                 && x.HEIP_SYSTEM_ID == y.HEIP_SYSTEM_ID
+                && x.AREA_ID == y.AREA_ID
+                && x.AREA_NAME == y.AREA_NAME
                 && x.D_6_COUNT == y.D_6_COUNT
                 && x.D_7_COUNT == y.D_7_COUNT
                 && x.D_8_COUNT == y.D_8_COUNT
