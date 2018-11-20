@@ -1,5 +1,4 @@
-﻿@using OpenData.Models.PageParameter
-@using OpenData.Models.CardModel.Finance
+﻿@using IP_Web.Service.Finance.OpenData.ToruCard;
 @model AccountingCashFlowsStatementCardModel
 <div class="card h-100">
     <div class="card-body">
@@ -16,11 +15,11 @@
                 <br />
                 <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Math.Round(double.Parse(Model.AvailableFunds.ToString()), MidpointRounding.AwayFromZero))  (千元)</span>
             }
- 
+
         </h2>
         <p align="justify">
             <strong>說明：</strong>
-            <br />            
+            <br />
             係指學校短期內可自由運用之資金，依國立大學校務基金管理及監督辦法第10條第2項規定，可用資金指現金(含銀行存款)加上短期可變現資產及扣除短期須償還負債之合計數。
         </p>
     </div>

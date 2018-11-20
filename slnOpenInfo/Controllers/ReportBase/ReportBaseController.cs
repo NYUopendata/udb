@@ -144,10 +144,7 @@ namespace OpenData.Controllers.ReportBase
                 if (Service.CurrentPageSize == 0)
                     Service.CurrentPageSize = DefaultPageSize;
                 if (FormModel.DataList == null)
-                {
                     FormModel.DataList = Service.GetAllbyMemory(FormName, null).AsPagination(Service.CurrentPageNumber,Service.CurrentPageSize) ;
-                    //FormModel.DataList = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll()).AsPagination(Parameter.PageNumber, Parameter.PageSize);
-                }
                 FormModel.PageNumber = Parameter.PageNumber;
                 FormModel.PageSize = Parameter.PageSize;
             }

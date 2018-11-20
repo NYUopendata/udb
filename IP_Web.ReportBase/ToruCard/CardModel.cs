@@ -9,5 +9,9 @@ namespace IP_Web.ReportBase.ToruCard
     {
         public string ControllerName { get; set; }
         public string ActionName { get; set; }
+
+        public string ParameterRequest { get; set; }
+
+        public List<CardModel> CardList { get; set; }
     }
 }

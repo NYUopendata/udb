@@ -30,10 +30,11 @@ using System.Runtime.Serialization.Json;
 using System.Text;
 using System.Web;
 using System.Web.Mvc;
+using IP_Web.ReportBase.ToruCard;
 
 namespace OpenData.Controllers.Report.School
 {
-    public class StatAccommodationStatusController : FilterBaseController<StatAccommodationStatusViewModel, OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW, IStatAccommodationStatus>
+    public class StatAccommodationStatusController : ReportBaseController<StatAccommodationStatusViewModel, OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW, IStatAccommodationStatus>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public StatAccommodationStatusController()
@@ -94,61 +95,22 @@ namespace OpenData.Controllers.Report.School
         
         public override IEnumerable<StatAccommodationStatusViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<StatAccommodationStatusViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
-            if (!string.IsNullOrEmpty(Parameter))
-            {
-                StatAccommodationStatusParameterRequest parameters = JsonConvert.DeserializeObject<StatAccommodationStatusParameterRequest>(Parameter);
-                if (parameters.Year != null && parameters.Year.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
-                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
-                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
-                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
-                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
-            }
-            return FilterData;
+            return Service.FilterExecuting(Parameter);
         }
 
         //[ChildActionOnly]
-        public ActionResult TourCard(string Parameter)
+        public ActionResult TourCard(string Card, string Parameter)
         {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            Param.PageNumber = base.DefaultPageNumber;
-            Param.PageSize = base.DefaultPageSize;
-            string jsonParameter = JsonConvert.SerializeObject(Param);
-            IEnumerable<StatAccommodationStatusViewModel> FilterCard = FilterAction(Parameter);
-            List<StatAccommodationStatusCardModel> card = (from filterdata in FilterCard
-                                                               select new StatAccommodationStatusCardModel()
-                                                               {
-                                                                   Year = filterdata.YEAR,
-                                                                   CountyName= filterdata.COUNTY_NAME,
-                                                                   AccommodationRate = filterdata.D_12_COUNT,
-                                                                   Definition = "",
-                                                                   ParameterRequest = jsonParameter,
-                                                                   ControllerName = this.ControllerName,
-                                                                   ActionName = "TourFilter"
-                                                               }).ToList();
+            CardModel card = Service.GetTourCard(Card, Parameter);
+            card.ControllerName = this.ControllerName;
+            card.ActionName = "TourFilter";
             return PartialView("_PartialStatAccommodationStatusCard", card);
-        }
-
-        public IEnumerable<StatAccommodationStatusViewModel> FilterAction(string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<StatAccommodationStatusViewModel> FilterDate = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
-            if (Param.UniversityId != null && Param.UniversityId.Length > 0)
-                FilterDate = FilterDate.Where(x => x.UNIVERSITY_KEY.Equals(Param.UniversityKey));
-            return FilterDate;
         }
 
         public ActionResult TourFilter(string Parameter)
         {
             TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<StatAccommodationStatusViewModel> FilterDate = FilterAction(Parameter);
+            IEnumerable<StatAccommodationStatusViewModel> FilterDate = Service.FilterExecuting(Parameter);
             FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
             FormModel.PageNumber = Param.PageNumber;
             FormModel.PageSize = Param.PageSize;
@@ -162,28 +124,6 @@ namespace OpenData.Controllers.Report.School
             ViewData["EDU_SYSTEM_ID"] = Param.EduSystemId == null ? "N" : Param.EduSystemId;
             ViewData["EDU_SYSTEM_NAME"] = Param.EduSystemName == null ? "N" : Param.EduSystemName;
             return View("TourReportBasePage", FormModel);
-        }
-
-        public ActionResult TourRead(FormDataRequest Parameter)
-        {
-            try
-            {
-                if (!string.IsNullOrEmpty(Parameter.FilterParameters))
-                    FormModel.DataList = FilterAction(Parameter.FilterParameters).AsPagination(Parameter.PageNumber, Parameter.PageSize);
-                if (Parameter.PageSize == 0)
-                    Parameter.PageSize = DefaultPageSize;
-                if (FormModel.DataList == null)
-                {
-                    FormModel.DataList = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll()).AsPagination(Parameter.PageNumber, Parameter.PageSize);
-                }
-                FormModel.PageNumber = Parameter.PageNumber;
-                FormModel.PageSize = Parameter.PageSize;
-            }
-            catch (Exception ex)
-            {
-                result.InnerResults.Add(new Result() { Exception = ex, Messages = ex.Message, Success = false });
-            }
-            return PartialView(FormModel.DisplayForm, FormModel);
         }
 
         public override Result Initial(FormDataRequest Parameter)

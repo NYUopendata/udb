@@ -2,9 +2,14 @@
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Finance.OpenData;
 using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.ReportBase.PageParameter;
+using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.Finance.OpenData.Interface;
+using IP_Web.Service.Finance.OpenData.PageParameter;
+using IP_Web.Service.Finance.OpenData.ToruCard;
 using IP_Web.Service.Finance.OpenData.ViewModel;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
@@ -15,7 +20,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Finance.OpenData
 {
-    public class AccountingBalanceSheetService : ServiceBase<AccountingBalanceSheetViewModel, OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW, AccountingBalanceSheet>, IAccountingBalanceSheetService
+    public class AccountingBalanceSheetService : FilterService<AccountingBalanceSheetViewModel, OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW, AccountingBalanceSheet>, IAccountingBalanceSheetService
     {
         public AccountingBalanceSheetService()
             : this(new AccountingBalanceSheet())
@@ -25,62 +30,6 @@ namespace IP_Web.Service.Finance.OpenData
         public AccountingBalanceSheetService(AccountingBalanceSheet obj)
             : base(obj)
         { }
-
-        public override IResult Validation(AccountingBalanceSheetViewModel entity)
-        {
-            Result result = new Result();
-            result.Success = true;
-            return result;
-        }
-
-        //private List<AccountingBalanceSheetViewModel> ReadData(Expression<Func<OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    List<AccountingBalanceSheetViewModel> resultTable;
-        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("AccountingBalanceSheetReportViewModel"))
-        //    {
-        //        var query = (from opendataStudent in db.OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW.Where(whereCondition)
-        //                         //where opendataStudent.ACTIVE.Equals("Y") 
-        //                     select new AccountingBalanceSheetViewModel()
-        //                     {
-        //                         YEAR = opendataStudent.YEAR,
-        //                         YEAR_TYPE = opendataStudent.YEAR_TYPE,
-        //                         UNIVERSITY_KEY= opendataStudent.UNIVERSITY_KEY,
-        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-        //                         D_5_COUNT = opendataStudent.D_5_COUNT.Value,
-        //                         D_6_COUNT = opendataStudent.D_6_COUNT.Value,
-        //                         D_7_COUNT = opendataStudent.D_7_COUNT.Value,
-        //                         ACTIVE = opendataStudent.ACTIVE
-        //                     })
-        //                     .OrderBy(x => x.YEAR)
-        //                     .ThenBy(x => x.UNIVERSITY_ID)
-        //                     .AsNoTracking();
-        //        resultTable = query.ToList();
-        //        db.Dispose();
-        //    }
-
-        //    return resultTable.ToList();
-        //}
-
-        //public override List<AccountingBalanceSheetViewModel> GetAll()
-        //{
-        //    return ReadData(x => x.ACTIVE.Equals("Y"));
-        //}
-
-        //public override List<AccountingBalanceSheetViewModel> GetAll(Expression<Func<OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    return ReadData(whereCondition);
-        //}
-
-        public override AccountingBalanceSheetViewModel GetSingle(string pk)
-        {
-            AccountingBalanceSheetViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-            return model;
-        }
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
@@ -121,5 +70,57 @@ namespace IP_Web.Service.Finance.OpenData
 		{
 			return "財1-3.國立學校負債占總資產比率-以「校」統計";
 		}
-	}
+
+        public override IEnumerable<AccountingBalanceSheetViewModel> FilterExecuting(string Parameter)
+        {
+            IEnumerable<AccountingBalanceSheetViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+
+            if (!string.IsNullOrEmpty(Parameter))
+            {
+                AccountingBalanceSheetParameterRequest parameters = JsonConvert.DeserializeObject<AccountingBalanceSheetParameterRequest>(Parameter);
+                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Public"));
+                if (parameters.Year != null && parameters.Year.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                if (parameters.ComputationYear != null && parameters.ComputationYear.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.ComputationYear.Contains(x.YEAR_TYPE));
+                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                base.CurrentPageNumber = parameters.PageNumber;
+                base.CurrentPageSize = parameters.PageSize;
+            }
+            else
+                FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Public"));
+
+            return FilterData;
+        }
+
+        public override CardModel GetTourCard(string Card, string Parameter)
+        {
+            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
+            if (Param.PageNumber.Equals(0))
+                Param.PageNumber = 1;
+            if (Param.PageSize.Equals(0))
+                Param.PageSize = 10;
+            string jsonParameter = JsonConvert.SerializeObject(Param);
+            IEnumerable<AccountingBalanceSheetViewModel> FilterCard = FilterExecuting(Parameter);
+            AccountingBalanceSheetCardModel card = (from filterdata in FilterCard
+                                                    where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
+                                                    select new AccountingBalanceSheetCardModel()
+                                                    {
+                                                        Year = filterdata.YEAR,
+                                                        DebtsRatio = filterdata.D_7_COUNT,
+                                                        Definition = "",
+                                                    }).SingleOrDefault();
+            card.ParameterRequest = jsonParameter;
+            return card;
+        }
+    }
 }

@@ -1,6 +1,6 @@
 ﻿@{
-	ViewBag.Title = "統計資訊一覽";
-	Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
+    ViewBag.Title = "統計資訊一覽";
+    Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
 }
 @using Newtonsoft.Json;
 @using OpenData.Models.PageParameter
@@ -8,312 +8,312 @@
 @model OpenData.Models.ViewModel.OpenData_School_Sum
 
 @*@model IEnumerable<OpenData.Models.Tbl_Student_01_View>
-	@using OpenData.Helpers
-	@using OpenData.Models*@
+    @using OpenData.Helpers
+    @using OpenData.Models*@
 
 @section css
 {
-	<link href="~/Content/BootstrapCrad.css" rel="stylesheet">
+    <link href="~/Content/BootstrapCrad.css" rel="stylesheet">
 }
 
 @section MainContent
 {
-@{
-	string Header = Model.UNIVERSITY_NAME;
-	if (!string.IsNullOrEmpty(Model.EDU_SYSTEM_NAME))
-	{
-		Header = string.Format("{0}-{1}", Model.UNIVERSITY_NAME, Model.EDU_SYSTEM_NAME);
-	}
-	if (!string.IsNullOrEmpty(Model.ISCED_NAME))
-	{
-		Header = string.Format("{0}-{1}細學類", Model.UNIVERSITY_NAME, Model.ISCED_NAME);
-	}
-}
+    @{
+        string Header = Model.UNIVERSITY_NAME;
+        if (!string.IsNullOrEmpty(Model.EDU_SYSTEM_NAME))
+        {
+            Header = string.Format("{0}-{1}", Model.UNIVERSITY_NAME, Model.EDU_SYSTEM_NAME);
+        }
+        if (!string.IsNullOrEmpty(Model.ISCED_NAME))
+        {
+            Header = string.Format("{0}-{1}細學類", Model.UNIVERSITY_NAME, Model.ISCED_NAME);
+        }
+    }
 
-	<div class="container">
-		<div class="path">
-			<a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
-				:::
-			</a>
-			網站尋覽列：
-			@*<a href="@Url.Action("Index", "OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>*@
-			@if (!string.IsNullOrEmpty(Model.EDU_SYSTEM_NAME))
-			{
-				<a href="@Url.Action("Index","OpenData",new { TabPageIndex="Degree" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
-				<i class="fa fa-angle-double-right" aria-hidden="true"></i>
-				<a href="@Url.Action("EDU_SYSTEM","OpenData",new { HEIP_SYSTEM_ID=Model.EDU_SYSTEM, HEIP_SYSTEM_NAME=Model.EDU_SYSTEM_NAME})">@Model.EDU_SYSTEM_NAME</a>
-			}
-			else if (!string.IsNullOrEmpty(Model.ISCED_NAME))
-			{
-				<a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
-				<i class="fa fa-angle-double-right" aria-hidden="true"></i>
-				<a href="@Url.Action("Discpline_List","Query",new { sDep_ID=Model.ISCED_ID.Substring(0, 3) })">@(Model.ISCED_NAME)學門</a>
-				<i class="fa fa-angle-double-right" aria-hidden="true"></i>
-				<a href="@Url.Action("Discpline_To_Sch","Query",new { Dis_ID= Model.ISCED_ID.Substring(0, 3),Dis_Name="N",sClass_ID=Model.ISCED_ID,sClass_Name=Model.ISCED_NAME })">@(Model.ISCED_NAME)細學類</a>
-			}
-			else if (!string.IsNullOrEmpty(Model.AREA_ID))
-			{
-				<a href="@Url.Action("Index","OpenData",new { TabPageIndex="Area" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以地區查詢)</a>
-				<i class="fa fa-angle-double-right" aria-hidden="true"></i>
-				<a href="@Url.Action("Area_School","OpenData",new { City_id= Model.AREA_ID,City_name=Model.AREA_NAME})">@(Model.AREA_NAME)</a>
-			}
-			else
-			{
-				<a href="@Url.Action("Index","OpenData",new { TabPageIndex="School" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學校設立別查詢)</a>
-			}
-			<i class="fa fa-angle-double-right" aria-hidden="true"></i>
-			<a href="#"> 統計資訊一覽</a>
-			@*<i class="fa fa-angle-double-right" aria-hidden="true"></i>
-				<a href="/Home/DataDownload?RptType=@sRptType"><i class="fa fa-download" aria-hidden="true"></i> 資料下載</a>*@
-		</div>
-	</div>
-	<article>
+    <div class="container">
+        <div class="path">
+            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+                :::
+            </a>
+            網站尋覽列：
+            @*<a href="@Url.Action("Index", "OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>*@
+            @if (!string.IsNullOrEmpty(Model.EDU_SYSTEM_NAME))
+            {
+                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Degree" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="@Url.Action("EDU_SYSTEM","OpenData",new { HEIP_SYSTEM_ID=Model.EDU_SYSTEM, HEIP_SYSTEM_NAME=Model.EDU_SYSTEM_NAME})">@Model.EDU_SYSTEM_NAME</a>
+            }
+            else if (!string.IsNullOrEmpty(Model.ISCED_NAME))
+            {
+                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="@Url.Action("Discpline_List","Query",new { sDep_ID=Model.ISCED_ID.Substring(0, 3) })">@(Model.ISCED_NAME)學門</a>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="@Url.Action("Discpline_To_Sch","Query",new { Dis_ID= Model.ISCED_ID.Substring(0, 3),Dis_Name="N",sClass_ID=Model.ISCED_ID,sClass_Name=Model.ISCED_NAME })">@(Model.ISCED_NAME)細學類</a>
+            }
+            else if (!string.IsNullOrEmpty(Model.AREA_ID))
+            {
+                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Area" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以地區查詢)</a>
+                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="@Url.Action("Area_School","OpenData",new { City_id= Model.AREA_ID,City_name=Model.AREA_NAME})">@(Model.AREA_NAME)</a>
+            }
+            else
+            {
+                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="School" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學校設立別查詢)</a>
+            }
+            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            <a href="#"> 統計資訊一覽</a>
+            @*<i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                <a href="/Home/DataDownload?RptType=@sRptType"><i class="fa fa-download" aria-hidden="true"></i> 資料下載</a>*@
+        </div>
+    </div>
+    <article>
 
-		<div class="container">
-			<div class="panel-group">
-				<div class="panel panel-success">
-					<div class="panel-heading">
-					<h2>
-						<string>@Header</string>
+        <div class="container">
+            <div class="panel-group">
+                <div class="panel panel-success">
+                    <div class="panel-heading">
+                        <h2>
+                            <string>@Header</string>
 
-						 </h2>
-					</div>
-					<div class="panel-body">
-						@*TabPage*@
-						<div class="bordered-tab-contents">
+                        </h2>
+                    </div>
+                    <div class="panel-body">
+                        @*TabPage*@
+                        <div class="bordered-tab-contents">
 
-							<ul id="Query_Tab" class="nav nav-tabs">
-								<li id="StudentClass" class="active">
-									<a data-toggle="pill" href="#Student_List">學生類</a>
-								</li>
-								@if (string.IsNullOrEmpty(Model.EDU_SYSTEM))
-								{
-									<li id="TeacherClass">
-										<a data-toggle="pill" href="#Teacher_List">教職類</a>
-									</li>
-								}
-								@if (string.IsNullOrEmpty(Model.ISCED_ID) && string.IsNullOrEmpty(Model.EDU_SYSTEM))
-								{
-									<li id="ResearchClass">
-										<a data-toggle="pill" href="#Research_List">研究類</a>
-									</li>
+                            <ul id="Query_Tab" class="nav nav-tabs">
+                                <li id="StudentClass" class="active">
+                                    <a data-toggle="pill" href="#Student_List">學生類</a>
+                                </li>
+                                @if (string.IsNullOrEmpty(Model.EDU_SYSTEM))
+                                {
+                                    <li id="TeacherClass">
+                                        <a data-toggle="pill" href="#Teacher_List">教職類</a>
+                                    </li>
+                                }
+                                @if (string.IsNullOrEmpty(Model.ISCED_ID) && string.IsNullOrEmpty(Model.EDU_SYSTEM))
+                                {
+                                    <li id="ResearchClass">
+                                        <a data-toggle="pill" href="#Research_List">研究類</a>
+                                    </li>
 
-									<li id="SchoolClass">
-										<a data-toggle="pill" href="#School_List">校務類</a>
-									</li>
+                                    <li id="SchoolClass">
+                                        <a data-toggle="pill" href="#School_List">校務類</a>
+                                    </li>
 
-									<li id="FinanceClass">
-										<a data-toggle="pill" href="#Finance_List">財務類</a>
-									</li>
-								}
+                                    <li id="FinanceClass">
+                                        <a data-toggle="pill" href="#Finance_List">財務類</a>
+                                    </li>
+                                }
 
-							</ul>
+                            </ul>
 
-							<div class="tab-content">
-								<div id="Student_List" class="tab-pane fade in active">
-								
-									<div class="row">
-										@*@Ajax.BeginForm("TourCard", "StatStudent",new { Card = "Parameter", Parameter = Model.Parameter },new AjaxOptions { })*@
-										<div class="col-md-4 mb-4 " id="replaceCardtarget" >
-												<div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-											@*@Html.Action("TourCard", "StatStudent", new { Parameter = Model.Parameter })*@
-											@*@{Html.RenderAction("TourCard", "StatStudent", new{Parameter =Model.Parameter });}*@
-										</div>
-										<div class="col-md-4 mb-4" id="StatGraduateStudentCard">
-											<div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-											@*@{Html.RenderAction("TourCard", "StatGraduateStudent", new { Parameter = Model.Parameter });}*@
-										</div>
-										<div class="col-md-4 mb-4" id="StatForeignStudentCard">
-											<div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-											@*@{Html.RenderAction("TourCard", "StatForeignStudent", new { Parameter = Model.Parameter });}*@
-										</div>
-									</div>
-									<hr />
-									<div class="row">
-										<div class="col-md-4 mb-4" id="SirdContinuingEducationAndExchangeStudentCard">
-											<div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-											@*@{Html.RenderAction("TourCard", "SirdStudySituationMinor", new { Parameter = Model.Parameter });}*@
-										</div>
-										<div class="col-md-4 mb-4" id="SirdStudySituationMinorCard">
-											<div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-											@*@{Html.RenderAction("TourCard", "SirdStudySituationMinor", new { Parameter = Model.Parameter });}*@
-										</div>
-										<div class="col-md-4 mb-4" id="SirdStudySituationDoubleMajorCard">
-											<div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-											@*@{Html.RenderAction("TourCard", "SirdStudySituationDoubleMajor", new { Parameter = Model.Parameter });}*@
-										</div>
-									</div>
-									<hr/>
-									<div class="row ">
-										<div class="col-md-4 mb-4" id="StatSuspendStudentCard">
-											<div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-											@*@{Html.RenderAction("TourCard", "StatSuspendStudent", new { Parameter = Model.Parameter });}*@
-										</div>
-										<div class="col-md-4 mb-4" id="StatDropOutStudentCard">
-											<div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-											@*@{Html.RenderAction("TourCard", "StatDropOutStudent", new { Parameter = Model.Parameter });}*@
-										</div>
-										@if (string.IsNullOrEmpty(Model.ISCED_ID) && string.IsNullOrEmpty(Model.EDU_SYSTEM))
-										{
-										<div class="col-md-4 mb-4"  id="StatUniversityRegistrationRateCard">
-											<div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-											@*@{Html.RenderAction("TourCard", "StatUniversityRegistrationRate", new { Parameter = Model.Parameter });}*@
-										</div>
-												}
-												else if (!string.IsNullOrEmpty(Model.ISCED_ID))
-												{
-											<div class="col-md-4 mb-4" id="StatDepartmentRegistrationRateCard">
-												<div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-												@*@{Html.RenderAction("TourCard", "StatDepartmentRegistrationRate", new { Parameter = Model.Parameter });}*@
-											</div>
-													}
-													else if (!string.IsNullOrEmpty(Model.EDU_SYSTEM))
-													{
-											<div class="col-md-4 mb-4" id="StatSystemRegistrationRateCard">
-												<div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-												@*@{Html.RenderAction("TourCard", "StatSystemRegistrationRate", new { Parameter = Model.Parameter });}*@
-											</div>
-													}
-									</div>
-								</div>
-								@if (string.IsNullOrEmpty(Model.EDU_SYSTEM))
-								{
-									<div id="Teacher_List" class="tab-pane fade">
+                            <div class="tab-content">
+                                <div id="Student_List" class="tab-pane fade in active">
 
-										<div class="row ">
-											<!-- 專任教師 -->
-											<div class="col-md-4 mb-4" id="StatRegularTeacherCard">
-												<div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-												@*@{Html.RenderAction("TourCard", "StatRegularTeacher", new { Parameter = Model.Parameter });}*@
-											</div>
-											<!-- 兼任教師 -->
-											<div class="col-md-4 mb-4" id="StatPartTimeTeacherCard">
-												<div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-												@*@{Html.RenderAction("TourCard", "StatPartTimeTeacher", new { Parameter = Model.Parameter });}*@
-											</div>
-									
-
-											@if (string.IsNullOrEmpty(Model.ISCED_ID) && string.IsNullOrEmpty(Model.EDU_SYSTEM))
-											{
-										<!-- 具專業證照輔導人員 -->
-												<div class="col-md-4 mb-4" id="SirdEmplotmentCounselorCard">
-													<div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-													@*@{Html.RenderAction("TourCard", "SirdEmplotmentCounselor", new { Parameter = Model.Parameter });}*@
-												</div>
-														}
-										</div>
-										<hr />
-										@if (!string.IsNullOrEmpty(Model.ISCED_ID))
-										{
-											<!-- 每週授課時數以系統計 -->
-											@*<div class="row row-eq-height">
-												
-												<div class="col-md-12 mb-12" id="SirdRegularTeacherClassHourCard">
-													<div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-													
-												</div>
-											</div>*@
-											@*@{Html.RenderAction("TourCard", "SirdRegularTeacherClassHour", new { Parameter = Model.Parameter });}*@
-										}
-										@if (string.IsNullOrEmpty(Model.ISCED_ID) && string.IsNullOrEmpty(Model.EDU_SYSTEM))
-										{
-											<div class="row "  >
-												<!-- 每週授課時數 -->
-												<div class="col-md-12 mb-12" id="SirdUniversityRegularTeacherClassHourCard">
-													<div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-													@*@{Html.RenderAction("TourCard", "SirdUniversityRegularTeacherClassHour", new { Parameter = Model.Parameter });}*@
-												</div>
-											</div>
-														}
-									</div>
-								}
-
-
-
-								@if (string.IsNullOrEmpty(Model.ISCED_ID) && string.IsNullOrEmpty(Model.EDU_SYSTEM))
-								{
-								<div id="Research_List" class="tab-pane fade" >
-									<div class="row">
-										<div class="col-md-12 mb-12" id="SirdIndustryCooperativeResearchProjectCard">
-											<div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-											@*@{Html.RenderAction("TourCard", "SirdIndustryCooperativeResearchProject", new { Parameter = Model.Parameter });}*@
-										</div>
-									</div>
-								</div>
-
-								<div id="School_List" class="tab-pane fade">
-
-									<div class="row">
-
-										<div class="col-md-4 mb-4"  id="StatAccommodationStatusCard">
-											<div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-											@*@{Html.RenderAction("TourCard", "StatAccommodationStatus", new { Parameter = Model.Parameter });}*@
-										</div>
-										<div class="col-md-8 mb-8"  id="SirdAssistancesForStudentResourceCard">
-											<div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-											@*@{Html.RenderAction("TourCard", "SirdAssistancesForStudentResource", new { Parameter = Model.Parameter });}*@
-										</div>
-									</div>
-
-								</div>
-
-								<div id="Finance_List" class="tab-pane fade">
                                     <div class="row">
-                                        @if (DropDownList.GetUniversityList().Where(x => x.UNIVERSITY_ID.Equals(Model.UNIVERSITY_ID)).Select(x => new { x.UNIVERSITY_KIND }).SingleOrDefault().UNIVERSITY_KIND.Equals("Public"))
-    {
-                                    <div class="col-md-4 mb-4" id="AccountingCashFlowsStatementCard">
-                                        <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                        @*@{Html.RenderAction("TourCard", "AccountingCashFlowsStatement", new { Parameter = Model.Parameter });}*@
+                                        @*@Ajax.BeginForm("TourCard", "StatStudent",new { Card = "Parameter", Parameter = Model.Parameter },new AjaxOptions { })*@
+                                        <div class="col-md-4 mb-4 " id="replaceCardtarget">
+                                            <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                            @*@Html.Action("TourCard", "StatStudent", new { Parameter = Model.Parameter })*@
+                                            @*@{Html.RenderAction("TourCard", "StatStudent", new{Parameter =Model.Parameter });}*@
+                                        </div>
+                                        <div class="col-md-4 mb-4" id="StatGraduateStudentCard">
+                                            <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                            @*@{Html.RenderAction("TourCard", "StatGraduateStudent", new { Parameter = Model.Parameter });}*@
+                                        </div>
+                                        <div class="col-md-4 mb-4" id="StatForeignStudentCard">
+                                            <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                            @*@{Html.RenderAction("TourCard", "StatForeignStudent", new { Parameter = Model.Parameter });}*@
+                                        </div>
+                                    </div>
+                                    <hr />
+                                    <div class="row">
+                                        <div class="col-md-4 mb-4" id="SirdContinuingEducationAndExchangeStudentCard">
+                                            <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                            @*@{Html.RenderAction("TourCard", "SirdStudySituationMinor", new { Parameter = Model.Parameter });}*@
+                                        </div>
+                                        <div class="col-md-4 mb-4" id="SirdStudySituationMinorCard">
+                                            <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                            @*@{Html.RenderAction("TourCard", "SirdStudySituationMinor", new { Parameter = Model.Parameter });}*@
+                                        </div>
+                                        <div class="col-md-4 mb-4" id="SirdStudySituationDoubleMajorCard">
+                                            <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                            @*@{Html.RenderAction("TourCard", "SirdStudySituationDoubleMajor", new { Parameter = Model.Parameter });}*@
+                                        </div>
+                                    </div>
+                                    <hr />
+                                    <div class="row ">
+                                        <div class="col-md-4 mb-4" id="StatSuspendStudentCard">
+                                            <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                            @*@{Html.RenderAction("TourCard", "StatSuspendStudent", new { Parameter = Model.Parameter });}*@
+                                        </div>
+                                        <div class="col-md-4 mb-4" id="StatDropOutStudentCard">
+                                            <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                            @*@{Html.RenderAction("TourCard", "StatDropOutStudent", new { Parameter = Model.Parameter });}*@
+                                        </div>
+                                        @if (string.IsNullOrEmpty(Model.ISCED_ID) && string.IsNullOrEmpty(Model.EDU_SYSTEM))
+                                        {
+                                            <div class="col-md-4 mb-4" id="StatUniversityRegistrationRateCard">
+                                                <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                                @*@{Html.RenderAction("TourCard", "StatUniversityRegistrationRate", new { Parameter = Model.Parameter });}*@
+                                            </div>
+                                        }
+                                        else if (!string.IsNullOrEmpty(Model.ISCED_ID))
+                                        {
+                                            <div class="col-md-4 mb-4" id="StatDepartmentRegistrationRateCard">
+                                                <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                                @*@{Html.RenderAction("TourCard", "StatDepartmentRegistrationRate", new { Parameter = Model.Parameter });}*@
+                                            </div>
+                                        }
+                                        else if (!string.IsNullOrEmpty(Model.EDU_SYSTEM))
+                                        {
+                                            <div class="col-md-4 mb-4" id="StatSystemRegistrationRateCard">
+                                                <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                                @*@{Html.RenderAction("TourCard", "StatSystemRegistrationRate", new { Parameter = Model.Parameter });}*@
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                                @if (string.IsNullOrEmpty(Model.EDU_SYSTEM))
+                                {
+                                    <div id="Teacher_List" class="tab-pane fade">
+
+                                        <div class="row ">
+                                            <!-- 專任教師 -->
+                                            <div class="col-md-4 mb-4" id="StatRegularTeacherCard">
+                                                <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                                @*@{Html.RenderAction("TourCard", "StatRegularTeacher", new { Parameter = Model.Parameter });}*@
+                                            </div>
+                                            <!-- 兼任教師 -->
+                                            <div class="col-md-4 mb-4" id="StatPartTimeTeacherCard">
+                                                <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                                @*@{Html.RenderAction("TourCard", "StatPartTimeTeacher", new { Parameter = Model.Parameter });}*@
+                                            </div>
+
+
+                                            @if (string.IsNullOrEmpty(Model.ISCED_ID) && string.IsNullOrEmpty(Model.EDU_SYSTEM))
+                                            {
+                                                <!-- 具專業證照輔導人員 -->
+                                                <div class="col-md-4 mb-4" id="SirdEmplotmentCounselorCard">
+                                                    <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                                    @*@{Html.RenderAction("TourCard", "SirdEmplotmentCounselor", new { Parameter = Model.Parameter });}*@
+                                                </div>
+                                            }
+                                        </div>
+                                        <hr />
+                                        @if (!string.IsNullOrEmpty(Model.ISCED_ID))
+                                        {
+                                            <!-- 每週授課時數以系統計 -->
+                                            @*<div class="row row-eq-height">
+
+                                                    <div class="col-md-12 mb-12" id="SirdRegularTeacherClassHourCard">
+                                                        <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+
+                                                    </div>
+                                                </div>*@
+                                            @*@{Html.RenderAction("TourCard", "SirdRegularTeacherClassHour", new { Parameter = Model.Parameter });}*@
+                                        }
+                                        @if (string.IsNullOrEmpty(Model.ISCED_ID) && string.IsNullOrEmpty(Model.EDU_SYSTEM))
+                                        {
+                                            <div class="row ">
+                                                <!-- 每週授課時數 -->
+                                                <div class="col-md-12 mb-12" id="SirdUniversityRegularTeacherClassHourCard">
+                                                    <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                                    @*@{Html.RenderAction("TourCard", "SirdUniversityRegularTeacherClassHour", new { Parameter = Model.Parameter });}*@
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                }
+
+
+
+                                @if (string.IsNullOrEmpty(Model.ISCED_ID) && string.IsNullOrEmpty(Model.EDU_SYSTEM))
+                                {
+                                    <div id="Research_List" class="tab-pane fade">
+                                        <div class="row">
+                                            <div class="col-md-12 mb-12" id="SirdIndustryCooperativeResearchProjectCard">
+                                                <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                                @*@{Html.RenderAction("TourCard", "SirdIndustryCooperativeResearchProject", new { Parameter = Model.Parameter });}*@
+                                            </div>
+                                        </div>
                                     </div>
 
-                                    <div class="col-md-4 mb-4" id="AccountingTuitionsFeesIncomeCard">
-                                        <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                        @*@{Html.RenderAction("TourCard", "AccountingTuitionsFeesIncome", new { Parameter = Model.Parameter });}*@
+                                    <div id="School_List" class="tab-pane fade">
+
+                                        <div class="row">
+
+                                            <div class="col-md-4 mb-4" id="StatAccommodationStatusCard">
+                                                <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                                @*@{Html.RenderAction("TourCard", "StatAccommodationStatus", new { Parameter = Model.Parameter });}*@
+                                            </div>
+                                            <div class="col-md-8 mb-8" id="SirdAssistancesForStudentResourceCard">
+                                                <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                                @*@{Html.RenderAction("TourCard", "SirdAssistancesForStudentResource", new { Parameter = Model.Parameter });}*@
+                                            </div>
+                                        </div>
+
                                     </div>
-                                    <div class="col-md-4 mb-4" id="AccountingBalanceSheetCard">
-                                        <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                        @*@{Html.RenderAction("TourCard", "AccountingBalanceSheet", new { Parameter = Model.Parameter });}*@
-                                    </div>
-}
-else
-{
-                                    <div class="col-md-4 mb-4" id="PriavteAccountingCashFlowsStatementCard">
-                                        <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                        @*@{Html.RenderAction("TourCard", "PriavteAccountingCashFlowsStatement", new { Parameter = Model.Parameter });}*@
-                                    </div>
-                                    <div class="col-md-4 mb-4" id="AccountingPrivateTuitionsFeesIncomeCard">
-                                        <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                        @*@{Html.RenderAction("TourCard", "AccountingTuitionsFeesIncome", new { Parameter = Model.Parameter });}*@
-                                    </div>
-                                    <div class="col-md-4 mb-4" id="AccountingPrivateBalanceSheetCard">
-                                        <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                        @*@{Html.RenderAction("TourCard", "AccountingBalanceSheet", new { Parameter = Model.Parameter });}*@
-                                    </div>
-}
+
+                                    <div id="Finance_List" class="tab-pane fade">
+                                        <div class="row">
+                                            @if (DropDownList.GetUniversityList().Where(x => x.UNIVERSITY_ID.Equals(Model.UNIVERSITY_ID)).Select(x => new { x.UNIVERSITY_KIND }).SingleOrDefault().UNIVERSITY_KIND.Equals("Public"))
+                                            {
+                                                <div class="col-md-4 mb-4" id="AccountingCashFlowsStatementCard">
+                                                    <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                                    @*@{Html.RenderAction("TourCard", "AccountingCashFlowsStatement", new { Parameter = Model.Parameter });}*@
+                                                </div>
+
+                                                <div class="col-md-4 mb-4" id="AccountingTuitionsFeesIncomeCard">
+                                                    <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                                    @*@{Html.RenderAction("TourCard", "AccountingTuitionsFeesIncome", new { Parameter = Model.Parameter });}*@
+                                                </div>
+                                                <div class="col-md-4 mb-4" id="AccountingBalanceSheetCard">
+                                                    <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                                    @*@{Html.RenderAction("TourCard", "AccountingBalanceSheet", new { Parameter = Model.Parameter });}*@
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="col-md-4 mb-4" id="PriavteAccountingCashFlowsStatementCard">
+                                                    <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                                    @*@{Html.RenderAction("TourCard", "PriavteAccountingCashFlowsStatement", new { Parameter = Model.Parameter });}*@
+                                                </div>
+                                                <div class="col-md-4 mb-4" id="AccountingPrivateTuitionsFeesIncomeCard">
+                                                    <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                                    @*@{Html.RenderAction("TourCard", "AccountingTuitionsFeesIncome", new { Parameter = Model.Parameter });}*@
+                                                </div>
+                                                <div class="col-md-4 mb-4" id="AccountingPrivateBalanceSheetCard">
+                                                    <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                                    @*@{Html.RenderAction("TourCard", "AccountingBalanceSheet", new { Parameter = Model.Parameter });}*@
+                                                </div>
+                                            }
 
 
 
+                                        </div>
                                     </div>
-								</div>
-												}
-							</div>
+                                }
+                            </div>
 
-						</div>
-					</div>
-				</div>
-				@*<div class="panel panel-default">
-						<div class="panel-body">Panel Content</div>
-					</div>*@
-			</div>
+                        </div>
+                    </div>
+                </div>
+                @*<div class="panel panel-default">
+                        <div class="panel-body">Panel Content</div>
+                    </div>*@
+            </div>
 
-		</div>
-	</article>
+        </div>
+    </article>
 }
 
 @section scripts
 {
 
-<script type="text/javascript">
+        <script type="text/javascript">
 	$(function () {
 		$.ajaxSetup({ cache: false });
 		DisplayStatStudentCard();
@@ -334,9 +334,9 @@ else
 		DisplaySirdUniversityRegularTeacherClassHourCard();
 		DisplaySirdIndustryCooperativeResearchProjectCard();
 		DisplayStatAccommodationStatusCard();
-		DisplaySirdAssistancesForStudentResourceCard();
-		DisplayAccountingCashFlowsStatementCard();
-		DisplayPriavteAccountingCashFlowsStatementCard();
+        DisplaySirdAssistancesForStudentResourceCard();
+        DisplayAccountingCashFlowsStatementCard();
+        DisplayPriavteAccountingCashFlowsStatementCard();
         DisplayAccountingTuitionsFeesIncomeCard();
         DisplayAccountingPrivateTuitionsFeesIncomeCard();
         DisplayAccountingBalanceSheetCard();
@@ -378,7 +378,7 @@ else
 			async: true,
 			success: function (htmlVal) {//執行成功的話
 				//置換<div >裡的文字
-                $('#StatGraduateStudentCard').load(htmlVal);
+                $('#StatGraduateStudentCard').html(htmlVal);
 			}
 		});
 	}
@@ -391,12 +391,12 @@ else
 			async: true,
 			success: function (htmlVal) {//執行成功的話
 				//置換<div >裡的文字
-                $('#SirdContinuingEducationAndExchangeStudentCard').load(htmlVal);
+                $('#SirdContinuingEducationAndExchangeStudentCard').html(htmlVal);
 			}
 		});
 	}
 
-	
+
 	function DisplaySirdStudySituationMinorCard() {
 		$.ajax({
 			url: '@Url.Action("TourCard", "SirdStudySituationMinor", new { Card = "Parameter", Parameter = Model.Parameter })',
@@ -596,10 +596,9 @@ else
 				//置換<div >裡的文字
 				$('#SirdAssistancesForStudentResourceCard').html(htmlVal);
 			}
-		});
-	}
-
-	function DisplayAccountingCashFlowsStatementCard() {
+        });
+            }
+            function DisplayAccountingCashFlowsStatementCard() {
 		$.ajax({
 			url: '@Url.Action("TourCard", "AccountingCashFlowsStatement", new { Card = "Parameter", Parameter = Model.Parameter })',
             type: "GET",
@@ -614,7 +613,7 @@ else
 	}
 	function DisplayPriavteAccountingCashFlowsStatementCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "PriavteAccountingCashFlowsStatement", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "AccountingPrivateCashFlowsStatement", new { Card = "Parameter", Parameter = Model.Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -682,5 +681,5 @@ else
 		});
 	}
 
- </script>
-}
+        </script>
+    }

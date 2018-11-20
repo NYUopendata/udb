@@ -1,6 +1,4 @@
-﻿
-
-@using OpenData.Models.CardModel.Student
+﻿@using IP_Web.Service.Student.OpenData.ToruCard;
 @model StatDepartmentRegistrationRateCardModel
 
 
@@ -14,7 +12,7 @@
                 <br />
                 <strong>新生註冊率</strong>
                 <br />
-                        <span style="font-size:24px"> 無相關數據</span>
+                <span style="font-size:24px"> 無相關數據</span>
             }
             else
             {
@@ -23,7 +21,7 @@
                 <br />
                 <strong>新生註冊率</strong>
                 @*<br />
-                        <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.RegistrationRate)%</span>*@
+                    <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.RegistrationRate)%</span>*@
             }
 
         </h2>

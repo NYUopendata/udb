@@ -1,5 +1,4 @@
-﻿@using OpenData.Models.PageParameter
-@using OpenData.Models.CardModel.Teacher
+﻿@using IP_Web.Service.Teacher.OpenData.ToruCard;
 @model SirdEmplotmentCounselorCardModel
 <div class="card h-100">
     <div class="card-body">
@@ -20,13 +19,13 @@
                 <br />
                 <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.JobTotal)人</span>
             }
-        
+
         </h2>
         <p align="justify">
             <strong>輔導人員數：</strong>
             <br />
             @*@Model.Definition*@
-            係指學校聘任「具專業證照」之【專任；兼任】輔導人員(以「員額」統計)，其工作內容主要以輔助、引導、扶助、幫助學生為主。            
+            係指學校聘任「具專業證照」之【專任；兼任】輔導人員(以「員額」統計)，其工作內容主要以輔助、引導、扶助、幫助學生為主。
         </p>
         <p align="justify">
             <strong>就業輔導人員數：</strong>

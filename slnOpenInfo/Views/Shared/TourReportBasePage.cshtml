@@ -225,7 +225,7 @@
         page = page.split("&");
         var pageSize = $("#PageSize").val();
         $.ajax({
-            url: '@Url.Action("TourRead", Model.ControllerName)',
+            url: '@Url.Action("Read", Model.ControllerName)',
             data: {
                 PageNumber: page[1],
                 PageSize: pageSize,
@@ -249,7 +249,7 @@
         //var PageIndex = $("#PageIndex").val();
         var PageSize = $("#PageSize").val();
         $.ajax({
-            url: '@Url.Action("TourRead", Model.ControllerName)',
+            url: '@Url.Action("Read", Model.ControllerName)',
             data: {
                 //Filter: Filter,
                 PageSize: PageSize,

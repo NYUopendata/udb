@@ -12,81 +12,25 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Student.OpenData.PageParameter;
+using IP_Web.ReportBase.PageParameter;
+using Newtonsoft.Json;
+using IP_Web.Service.Student.OpenData.ToruCard;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class SirdStudySituationDoubleMajorService : ServiceBase<SirdStudySituationDoubleMajorViewModel, OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW, SirdStudySituationDoubleMajor>, ISirdStudySituationDoubleMajorService
+    public class SirdStudySituationDoubleMajorService : FilterService<SirdStudySituationDoubleMajorViewModel, OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW, SirdStudySituationDoubleMajor>, ISirdStudySituationDoubleMajorService
     {
         public SirdStudySituationDoubleMajorService()
             : this(new SirdStudySituationDoubleMajor())
         {
 
         }
+
         public SirdStudySituationDoubleMajorService(SirdStudySituationDoubleMajor obj)
             : base(obj)
         { }
-
-        public override IResult Validation(SirdStudySituationDoubleMajorViewModel entity)
-        {
-            Result result = new Result();
-            result.Success = true;
-            return result;
-        }
-
-        //private List<SirdStudySituationDoubleMajorViewModel> ReadData(Expression<Func<OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    List<SirdStudySituationDoubleMajorViewModel> resultTable;
-        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdStudySituationDoubleMajorStatisticsReportViewModel"))
-        //    {
-        //        var query = (from opendataStudent in db.OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW.Where(whereCondition)
-        //                         //where opendataStudent.ACTIVE.Equals("Y") 
-        //                     select new SirdStudySituationDoubleMajorViewModel()
-        //                     {
-        //                         YEAR = opendataStudent.YEAR,
-        //                         SEMESTER = opendataStudent.SEMESTER,
-        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-        //                         ISCED_ID = opendataStudent.ISCED_ID,
-        //                         HEIP_SYSTEM_ID = opendataStudent.HEIP_SYSTEM_ID,
-        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-        //                         ISCED_NAME = opendataStudent.ISCED_NAME,
-        //                         HEIP_SYSTEM_NAME = opendataStudent.HEIP_SYSTEM_NAME,
-        //                         D_6_COUNT = opendataStudent.D_6_COUNT.Value,
-        //                         D_7_COUNT = opendataStudent.D_7_COUNT.Value,
-        //                         D_8_COUNT = opendataStudent.D_8_COUNT.Value,
-        //                         ACTIVE = opendataStudent.ACTIVE,
-        //                         SORTING_CODE = opendataStudent.SORTING_CODE.Value,
-        //                     }).OrderBy(x=>x.YEAR)
-        //                     .ThenBy(x => x.UNIVERSITY_ID)
-        //                     .ThenBy(x=>x.SEMESTER)
-        //                     .ThenBy(x=>x.ISCED_ID)
-        //                     .ThenBy(x=>x.SORTING_CODE).AsNoTracking();
-        //        resultTable = query.ToList();
-        //        db.Dispose();
-        //    }
-
-        //    return resultTable.ToList();
-        //}
-
-        //public override List<SirdStudySituationDoubleMajorViewModel> GetAll()
-        //{
-        //    return ReadData(x => x.ACTIVE.Equals("Y"));
-        //}
-
-        //public override List<SirdStudySituationDoubleMajorViewModel> GetAll(Expression<Func<OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    return ReadData(whereCondition);
-        //}
-
-        public override SirdStudySituationDoubleMajorViewModel GetSingle(string pk)
-        {
-            SirdStudySituationDoubleMajorViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-            return model;
-        }
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
@@ -123,5 +67,78 @@ namespace IP_Web.Service.Student.OpenData
 		{
 			return "學8.修讀雙主修人次-以「系(所)」統計";
 		}
-	}
+
+        public override IEnumerable<SirdStudySituationDoubleMajorViewModel> FilterExecuting(string Parameter)
+        {
+            IEnumerable<SirdStudySituationDoubleMajorViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+            if (!string.IsNullOrEmpty(Parameter))
+            {
+                SirdStudySituationDoubleMajorParameterRequest parameters = ParameterTranslate.Deserialize<SirdStudySituationDoubleMajorParameterRequest>(Parameter);
+                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                if (parameters.Year != null && parameters.Year.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+                if (parameters.Semester != null && parameters.Semester.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.Semester.Contains(x.SEMESTER.ToString()));
+                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
+                    FilterData = FilterData.Where(x => x.ISCED_ID.StartsWith(parameters.IscedId));
+                if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
+                    FilterData = FilterData.Where(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
+                if (!string.IsNullOrEmpty(parameters.DepartmentName))
+                {
+                    FilterData = FilterData.Where(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
+                    /// 模糊比對，待修正，需計算字符編輯距離，才能得出最正確結果
+                    //List<string> strArray = new List<string>();
+                    //IEnumerator stringArray = parameters.DepartmentName.GetEnumerator();
+                    //while (stringArray.MoveNext())
+                    //{
+                    //    //政{ 1,1}|\n | 資{ 1,1}|\n | 管{ 1,1}|\n
+                    //    string strregexmatch = "{1,1}|\n";
+                    //    strArray.Add(string.Format("{0}{1}", stringArray.Current.ToString(), strregexmatch));
+                    //}
+                    //string regexparameter = string.Join("|", strArray.ToArray());
+                    //var rx = new Regex(regexparameter, RegexOptions.IgnoreCase);
+
+                    //var deviceIds = FilterDate.Select(x => x.D_4_COUNT).AsEnumerable();
+                    //var matchingIds = deviceIds.Where(name => rx.IsMatch(name)).ToList();
+                    //FilterDate = FilterDate.Where(x => matchingIds.Contains(x.D_4_COUNT));
+                }
+                if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+                base.CurrentPageNumber = parameters.PageNumber;
+                base.CurrentPageSize = parameters.PageSize;
+            }
+            return FilterData;
+        }
+
+        public override CardModel GetTourCard(string Card, string Parameter)
+        {
+            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
+            if (Param.PageNumber.Equals(0))
+                Param.PageNumber = 1;
+            if (Param.PageSize.Equals(0))
+                Param.PageSize = 10;
+            string jsonParameter = JsonConvert.SerializeObject(Param);
+            IEnumerable<SirdStudySituationDoubleMajorViewModel> FilterCard = FilterExecuting(Parameter);
+            SirdStudySituationDoubleMajorCardModel card = (from filterdata in FilterCard
+                                                           where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR)) && filterdata.SEMESTER.Equals(2)
+                                                           group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
+                                                           select new SirdStudySituationDoubleMajorCardModel()
+                                                           {
+                                                               Year = TourCard.Key.YEAR,
+                                                               Total = TourCard.Sum(x => x.D_6_COUNT),
+                                                               Definition = "",
+                                                           }).SingleOrDefault();
+            card.ParameterRequest = jsonParameter;
+            return card;
+        }
+    }
 }

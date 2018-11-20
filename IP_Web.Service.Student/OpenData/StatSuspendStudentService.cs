@@ -12,10 +12,15 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Student.OpenData.PageParameter;
+using IP_Web.ReportBase.PageParameter;
+using Newtonsoft.Json;
+using IP_Web.Service.Student.OpenData.ToruCard;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatSuspendStudentService : ServiceBase<StatSuspendStudentViewModel, OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW, StatSuspendStudent>, IStatSuspendStudentService
+    public class StatSuspendStudentService : FilterService<StatSuspendStudentViewModel, OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW, StatSuspendStudent>, IStatSuspendStudentService
     {
         public StatSuspendStudentService()
             : this(new StatSuspendStudent())
@@ -25,99 +30,6 @@ namespace IP_Web.Service.Student.OpenData
         public StatSuspendStudentService(StatSuspendStudent obj)
             : base(obj)
         { }
-
-        public override IResult Validation(StatSuspendStudentViewModel entity)
-        {
-            Result result = new Result();
-            result.Success = true;
-            return result;
-        }
-
-        //private List<StatSuspendStudentViewModel> ReadData(Expression<Func<OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    List<StatSuspendStudentViewModel> resultTable;
-        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("StatSuspendStudentStatisticsReportViewModel"))
-        //    {
-        //        var query = (from opendata in db.OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW.Where(whereCondition)
-        //                         //where opendataStudent.ACTIVE.Equals("Y") 
-        //                     select new StatSuspendStudentViewModel()
-        //                     {
-        //                         YEAR = opendata.YEAR,
-        //                         SEMESTER = opendata.SEMESTER,
-        //                         UNIVERSITY_ID = opendata.UNIVERSITY_ID,
-        //                         UNIVERSITY_KEY = opendata.UNIVERSITY_KEY,
-        //                         BUILD_TYPE_ID = opendata.BUILD_TYPE_ID,
-        //                         UNIVERSITY_TYPE_ID = opendata.UNIVERSITY_TYPE_ID,
-        //                         ISCED_ID = opendata.ISCED_ID,
-        //                         GENDER_ID = opendata.GENDER_ID,
-        //                         HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID,
-        //                         BUILD_TYPE_NAME = opendata.BUILD_TYPE_NAME,
-        //                         UNIVERSITY_TYPE_NAME = opendata.UNIVERSITY_TYPE_NAME,
-        //                         UNIVERSITY_NAME = opendata.UNIVERSITY_NAME,
-        //                         ISCED_NAME = opendata.ISCED_NAME,
-        //                         HEIP_SYSTEM_NAME = opendata.HEIP_SYSTEM_NAME,
-        //                         GENDER_NAME = opendata.GENDER_NAME,
-        //                         D_7_COUNT = opendata.D_7_COUNT.Value,
-        //                         D_8_COUNT = opendata.D_8_COUNT.Value,
-        //                         D_9_COUNT = opendata.D_9_COUNT.Value,
-        //                         D_10_COUNT = opendata.D_10_COUNT.Value,
-        //                         D_11_COUNT = opendata.D_11_COUNT.Value,
-        //                         D_12_COUNT = opendata.D_12_COUNT.Value,
-        //                         D_13_COUNT = opendata.D_13_COUNT.Value,
-        //                         D_14_COUNT = opendata.D_14_COUNT.Value,
-        //                         D_15_COUNT = opendata.D_15_COUNT.Value,
-        //                         D_16_COUNT = opendata.D_16_COUNT.Value,
-        //                         D_17_COUNT = opendata.D_17_COUNT.Value,
-        //                         D_18_COUNT = opendata.D_18_COUNT.Value,
-        //                         D_19_COUNT = opendata.D_19_COUNT.Value,
-        //                         D_20_COUNT = opendata.D_20_COUNT.Value,
-        //                         D_21_COUNT = opendata.D_21_COUNT.Value,
-        //                         D_22_COUNT = opendata.D_22_COUNT.Value,
-        //                         D_23_COUNT = opendata.D_23_COUNT.Value,
-        //                         D_24_COUNT = opendata.D_24_COUNT.Value,
-        //                         D_25_COUNT = opendata.D_25_COUNT.Value,
-								// D_26_COUNT = opendata.D_26_COUNT,
-								// D_27_COUNT = opendata.D_27_COUNT,
-								// D_28_COUNT = opendata.D_28_COUNT,
-								// D_29_COUNT = opendata.D_29_COUNT,
-								// D_30_COUNT = opendata.D_30_COUNT,
-								// D_31_COUNT = opendata.D_31_COUNT,
-								// D_32_COUNT = opendata.D_32_COUNT,
-								// D_33_COUNT = opendata.D_33_COUNT,
-								// D_34_COUNT = opendata.D_34_COUNT,
-								// D_35_COUNT = opendata.D_35_COUNT,
-								// D_36_COUNT = opendata.D_36_COUNT,
-								// D_37_COUNT = opendata.D_37_COUNT,
-								// ACTIVE = opendata.ACTIVE,
-        //                         SORTING_CODE = opendata.SORTING_CODE.Value
-        //                     }).OrderBy(x => x.YEAR)
-        //                     .ThenBy(x => x.UNIVERSITY_ID)
-        //                     .ThenBy(x => x.SEMESTER)
-        //                     .ThenBy(x => x.ISCED_ID)
-        //                     .ThenBy(x => x.SORTING_CODE).AsNoTracking();
-        //        resultTable = query.ToList();
-        //        db.Dispose();
-        //    }
-
-        //    return resultTable.ToList();
-        //}
-
-        //public override List<StatSuspendStudentViewModel> GetAll()
-        //{
-        //    return ReadData(x => x.ACTIVE.Equals("Y"));
-        //}
-
-        //public override List<StatSuspendStudentViewModel> GetAll(Expression<Func<OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    return ReadData(whereCondition);
-        //}
-
-        public override StatSuspendStudentViewModel GetSingle(string pk)
-        {
-            StatSuspendStudentViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-            return model;
-        }
-
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
 			if (IsAuthenticated)
@@ -260,5 +172,93 @@ namespace IP_Web.Service.Student.OpenData
 		{
 			return "學13-1.休學人數-以「系(所)」統計";
 		}
-	}
+
+        public override IEnumerable<StatSuspendStudentViewModel> FilterExecuting(string Parameter)
+        {
+            IEnumerable<StatSuspendStudentViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+            if (!string.IsNullOrEmpty(Parameter))
+            {
+                StatSuspendStudentParameterRequest parameters = ParameterTranslate.Deserialize<StatSuspendStudentParameterRequest>(Parameter);
+                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                if (parameters.Year != null && parameters.Year.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+                if (parameters.Semester != null && parameters.Semester.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.Semester.Contains(x.SEMESTER.ToString()));
+                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+
+
+                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
+                    FilterData = FilterData.Where(x => x.ISCED_ID.StartsWith(parameters.IscedId));
+                if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
+                    FilterData = FilterData.Where(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
+
+                if (!string.IsNullOrEmpty(parameters.DepartmentName))
+                {
+                    FilterData = FilterData.Where(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
+                    /// 模糊比對，待修正，需計算字符編輯距離，才能得出最正確結果
+                    //List<string> strArray = new List<string>();
+                    //IEnumerator stringArray = parameters.DepartmentName.GetEnumerator();
+                    //while (stringArray.MoveNext())
+                    //{
+                    //    //政{ 1,1}|\n | 資{ 1,1}|\n | 管{ 1,1}|\n
+                    //    string strregexmatch = "{1,1}|\n";
+                    //    strArray.Add(string.Format("{0}{1}", stringArray.Current.ToString(), strregexmatch));
+                    //}
+                    //string regexparameter = string.Join("|", strArray.ToArray());
+                    //var rx = new Regex(regexparameter, RegexOptions.IgnoreCase);
+
+                    //var deviceIds = FilterDate.Select(x => x.D_4_COUNT).AsEnumerable();
+                    //var matchingIds = deviceIds.Where(name => rx.IsMatch(name)).ToList();
+                    //FilterDate = FilterDate.Where(x => matchingIds.Contains(x.D_4_COUNT));
+                }
+                if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+                if (parameters.Gender != null && parameters.Gender.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.Gender.Contains(x.GENDER_ID));
+                base.CurrentPageNumber = parameters.PageNumber;
+                base.CurrentPageSize = parameters.PageSize;
+            }
+            return FilterData;
+        }
+
+        public override CardModel GetTourCard(string Card, string Parameter)
+        {
+            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
+            if (Param.PageNumber.Equals(0))
+                Param.PageNumber = 1;
+            if (Param.PageSize.Equals(0))
+                Param.PageSize = 10;
+            string jsonParameter = JsonConvert.SerializeObject(Param);
+            IEnumerable<StatSuspendStudentViewModel> FilterCard = FilterExecuting(Parameter);
+            StatSuspendStudentCardModel card = new StatSuspendStudentCardModel();
+            card.ParameterRequest = jsonParameter;
+            card .CardList= (from filterdata in FilterCard
+                                                      where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
+                                                      group filterdata by new { filterdata.YEAR, filterdata.SEMESTER, filterdata.UNIVERSITY_KEY, } into TourCard
+                                                      select new StatSuspendStudentCardModel()
+                                                      {
+                                                          Year = TourCard.Key.YEAR,
+                                                          Semester = TourCard.Key.SEMESTER == 1 ? "上" : "下",
+                                                          Total = TourCard.Sum(x => x.D_17_COUNT),
+                                                          Sick = TourCard.Sum(x => x.D_18_COUNT),
+                                                          Economic = TourCard.Sum(x => x.D_19_COUNT),
+                                                          Academic = TourCard.Sum(x => x.D_20_COUNT),
+                                                          Interest = TourCard.Sum(x => x.D_21_COUNT),
+                                                          Work = TourCard.Sum(x => x.D_22_COUNT),
+                                                          Pregnancy = TourCard.Sum(x => x.D_23_COUNT),
+                                                          MaternityLeave = TourCard.Sum(x => x.D_24_COUNT),
+                                                          Other = TourCard.Sum(x => x.D_25_COUNT),
+                                                          Definition = "",
+                                                      }).OrderBy(x => x.Semester).ToList<CardModel>();
+            return card;
+        }
+    }
 }

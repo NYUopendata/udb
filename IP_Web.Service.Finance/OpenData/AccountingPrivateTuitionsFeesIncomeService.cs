@@ -2,9 +2,14 @@
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Finance.OpenData;
 using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.ReportBase.PageParameter;
+using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.Finance.OpenData.Interface;
+using IP_Web.Service.Finance.OpenData.PageParameter;
+using IP_Web.Service.Finance.OpenData.ToruCard;
 using IP_Web.Service.Finance.OpenData.ViewModel;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
@@ -15,74 +20,20 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Finance.OpenData
 {
-    public class AccountingPrivateTuitionsFeesIncomeService : ServiceBase<AccountingTuitionsFeesIncomeViewModel, OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW, AccountingTuitionsFeesIncome>, IAccountingTuitionsFeesIncomeService
+    public class AccountingPrivateTuitionsFeesIncomeService : FilterService<AccountingTuitionsFeesIncomeViewModel, OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW, AccountingTuitionsFeesIncome>, IAccountingTuitionsFeesIncomeService
     {
         public AccountingPrivateTuitionsFeesIncomeService()
             : this(new AccountingTuitionsFeesIncome())
         {
 
         }
+
         public AccountingPrivateTuitionsFeesIncomeService(AccountingTuitionsFeesIncome obj)
-            : base(obj)
+    : base(obj)
         { }
 
-        public override IResult Validation(AccountingTuitionsFeesIncomeViewModel entity)
-        {
-            Result result = new Result();
-            result.Success = true;
-            return result;
-        }
 
-        //private List<AccountingTuitionsFeesIncomeViewModel> ReadData(Expression<Func<OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    List<AccountingTuitionsFeesIncomeViewModel> resultTable;
-        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("AccountingTuitionsFeesIncomeReportViewModel"))
-        //    {
-        //        var query = (from opendataStudent in db.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW.Where(whereCondition)
-        //                         //where opendataStudent.ACTIVE.Equals("Y") 
-        //                     select new AccountingTuitionsFeesIncomeViewModel()
-        //                     {
-        //                         YEAR = opendataStudent.YEAR,
-        //                         YEAR_TYPE = opendataStudent.YEAR_TYPE,
-        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-        //                         D_5_COUNT = opendataStudent.D_5_COUNT.Value,
-        //                         D_6_COUNT = opendataStudent.D_6_COUNT.Value,
-        //                         D_7_COUNT = opendataStudent.D_7_COUNT.Value,
-        //                         ACTIVE = opendataStudent.ACTIVE
-        //                     })
-        //                     .OrderBy(x => x.YEAR)
-        //                     .ThenBy(x => x.UNIVERSITY_ID)
-        //                     .AsNoTracking();
-        //        resultTable = query.ToList();
-        //        db.Dispose();
-        //    }
-
-        //    return resultTable.ToList();
-        //}
-
-        //public override List<AccountingTuitionsFeesIncomeViewModel> GetAll()
-        //{
-        //    return ReadData(x => x.ACTIVE.Equals("Y"));
-        //}
-
-        //public override List<AccountingTuitionsFeesIncomeViewModel> GetAll(Expression<Func<OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    return ReadData(whereCondition);
-        //}
-
-        public override AccountingTuitionsFeesIncomeViewModel GetSingle(string pk)
-        {
-            AccountingTuitionsFeesIncomeViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-            return model;
-        }
-
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
 			string[] arStats_Items =   {" "
 													  , "統計說明"
@@ -115,5 +66,54 @@ namespace IP_Web.Service.Finance.OpenData
 		{
 			return "財2-2.私立學校學雜費收入占總收入比率-以「校」統計";
 		}
-	}
+
+        public override IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterExecuting(string Parameter)
+        {
+            IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+            FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Private"));
+            if (!string.IsNullOrEmpty(Parameter))
+            {
+                AccountingTuitionsFeesIncomeParameterRequest parameters = JsonConvert.DeserializeObject<AccountingTuitionsFeesIncomeParameterRequest>(Parameter);
+                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Private"));
+                if (parameters.Year != null && parameters.Year.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                if (parameters.ComputationYear != null && parameters.ComputationYear.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.ComputationYear.Contains(x.YEAR_TYPE));
+                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                base.CurrentPageNumber = parameters.PageNumber;
+                base.CurrentPageSize = parameters.PageSize;
+            }
+            return FilterData;
+        }
+
+        public override CardModel GetTourCard(string Card, string Parameter)
+        {
+            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
+            if (Param.PageNumber.Equals(0))
+                Param.PageNumber = 1;
+            if (Param.PageSize.Equals(0))
+                Param.PageSize = 10;
+            string jsonParameter = JsonConvert.SerializeObject(Param);
+            IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterCard = FilterExecuting(Parameter);
+            AccountingTuitionsFeesIncomeCardModel card = (from filterdata in FilterCard
+                                                          where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
+                                                          select new AccountingTuitionsFeesIncomeCardModel()
+                                                          {
+                                                              Year = filterdata.YEAR,
+                                                              TuitionsRatio = filterdata.D_7_COUNT,
+                                                              Definition = "",
+                                                          }).SingleOrDefault();
+            card.ParameterRequest = jsonParameter;
+            return card;
+        }
+    }
 }

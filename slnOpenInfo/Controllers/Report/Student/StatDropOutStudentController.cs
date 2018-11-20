@@ -27,10 +27,11 @@ using OpenData.Models.ComBoBoxList;
 using OpenData.Models.PageParameter;
 using Newtonsoft.Json;
 using OpenData.Models.CardModel.Student;
+using IP_Web.ReportBase.ToruCard;
 
 namespace OpenData.Controllers.Report.Student
 {
-    public class StatDropOutStudentController : FilterBaseController<StatDropOutStudentViewModel, OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW, IStatDropOutStudent>
+    public class StatDropOutStudentController : ReportBaseController<StatDropOutStudentViewModel, OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW, IStatDropOutStudent>
     {
 
         public StatDropOutStudentController()
@@ -101,99 +102,23 @@ namespace OpenData.Controllers.Report.Student
         }
         public override IEnumerable<StatDropOutStudentViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<StatDropOutStudentViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
-            if (!string.IsNullOrEmpty(Parameter))
-            {
-                StatDropOutStudentParameterRequest parameters = ParameterTranslate.Deserialize<StatDropOutStudentParameterRequest>(Parameter);
-				if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-					FilterData = MemoryCache.Cache.Get(string.Format("{0}-{1}", "Audit", this.FormName), () => Service.GetAll(x => x.ACTIVE.Equals("N")));
-				if (parameters.Year != null && parameters.Year.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
-                if (parameters.Semester != null && parameters.Semester.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.Semester.Contains(x.SEMESTER.ToString()));
-                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
-                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
-                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
-                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
-                    FilterData = FilterData.Where(x => x.ISCED_ID.StartsWith(parameters.IscedId));
-                if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
-                    FilterData = FilterData.Where(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
-                if (!string.IsNullOrEmpty(parameters.DepartmentName))
-                {
-                    FilterData = FilterData.Where(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
-                    /// 模糊比對，待修正，需計算字符編輯距離，才能得出最正確結果
-                    //List<string> strArray = new List<string>();
-                    //IEnumerator stringArray = parameters.DepartmentName.GetEnumerator();
-                    //while (stringArray.MoveNext())
-                    //{
-                    //    //政{ 1,1}|\n | 資{ 1,1}|\n | 管{ 1,1}|\n
-                    //    string strregexmatch = "{1,1}|\n";
-                    //    strArray.Add(string.Format("{0}{1}", stringArray.Current.ToString(), strregexmatch));
-                    //}
-                    //string regexparameter = string.Join("|", strArray.ToArray());
-                    //var rx = new Regex(regexparameter, RegexOptions.IgnoreCase);
-
-                    //var deviceIds = FilterDate.Select(x => x.D_4_COUNT).AsEnumerable();
-                    //var matchingIds = deviceIds.Where(name => rx.IsMatch(name)).ToList();
-                    //FilterDate = FilterDate.Where(x => matchingIds.Contains(x.D_4_COUNT));
-                }
-                if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
-                if (parameters.Gender != null && parameters.Gender.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.Gender.Contains(x.GENDER_ID));
-
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
-            }
-            return FilterData;
+            return Service.FilterExecuting(Parameter);
         }
 
         //[ChildActionOnly]
-        public ActionResult TourCard(string Parameter)
+        public ActionResult TourCard(string Card, string Parameter)
         {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            Param.PageNumber = base.DefaultPageNumber;
-            Param.PageSize = base.DefaultPageSize;
-            string jsonParameter = JsonConvert.SerializeObject(Param);
-            IEnumerable<StatDropOutStudentViewModel> FilterCard = FilterAction(Parameter);
-            List<StatDropOutStudentCardModel> card = (from filterdata in FilterCard
-                                                group filterdata by new { filterdata.YEAR, filterdata.SEMESTER, filterdata.UNIVERSITY_KEY, } into TourCard
-                                                select new StatDropOutStudentCardModel()
-                                                {
-                                                    Year = TourCard.Key.YEAR,
-                                                    Semester= TourCard.Key.SEMESTER==1?"上":"下",
-                                                    Total = TourCard.Sum(x => x.D_8_COUNT),
-                                                    Definition = "",
-                                                    ParameterRequest = jsonParameter,
-                                                    ControllerName = this.ControllerName,
-                                                    ActionName = "TourFilter"
-                                                }).OrderBy(x=>x.Year).OrderBy(x=>x.Semester).ToList();
+            CardModel card = Service.GetTourCard(Card, Parameter);
+            card.ControllerName = this.ControllerName;
+            card.ActionName = "TourFilter";
             return PartialView("_PartialStatDropOutStudentCard", card);
-        }
-
-        public IEnumerable<StatDropOutStudentViewModel> FilterAction(string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<StatDropOutStudentViewModel> FilterDate = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
-            if (Param.UniversityId != null && Param.UniversityId.Length > 0)
-                FilterDate = FilterDate.Where(x => x.UNIVERSITY_KEY.Equals(Param.UniversityKey));
-            if (Param.IscedId != null && Param.IscedId.Length > 0 && Param.IscedId != "N")
-                FilterDate = FilterDate.Where(x => x.ISCED_ID.StartsWith(Param.IscedId));
-            if (Param.EduSystemId != null && Param.EduSystemId.Length > 0 && Param.EduSystemId != "N")
-                FilterDate = FilterDate.Where(x => Param.EduSystemId.Contains(x.HEIP_SYSTEM_ID));
-            return FilterDate;
         }
 
         public ActionResult TourFilter(string Parameter)
         {
             TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
 
-            IEnumerable<StatDropOutStudentViewModel> FilterDate = FilterAction(Parameter);
+            IEnumerable<StatDropOutStudentViewModel> FilterDate = Service.FilterExecuting(Parameter);
 
             FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
             FormModel.PageNumber = Param.PageNumber;
@@ -225,31 +150,6 @@ namespace OpenData.Controllers.Report.Student
             //FormModel.FilterParameters = ParameterTranslate.Serialize(SuspendStudent);
 
             return View("TourReportBasePage", FormModel);
-        }
-
-        public ActionResult TourRead(FormDataRequest Parameter)
-        {
-            try
-            {
-                if (!string.IsNullOrEmpty(Parameter.FilterParameters))
-                    FormModel.DataList = FilterAction(Parameter.FilterParameters).AsPagination(Parameter.PageNumber, Parameter.PageSize);
-                if (Parameter.PageSize == 0)
-                    Parameter.PageSize = DefaultPageSize;
-                if (FormModel.DataList == null)
-                {
-
-                    FormModel.DataList = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll()).AsPagination(Parameter.PageNumber, Parameter.PageSize);
-                    //FormModel.DataList = Service.GetAll().AsPagination(_PageIndex);
-                }
-                FormModel.PageNumber = Parameter.PageNumber;
-                FormModel.PageSize = Parameter.PageSize;
-                //FormModel.DataList = Service.GetAll().AsPagination(Parameter.PageNumber, Parameter.PageSize);
-            }
-            catch (Exception ex)
-            {
-                result.InnerResults.Add(new Result() { Exception = ex, Messages = ex.Message, Success = false });
-            }
-            return PartialView(FormModel.DisplayForm, FormModel);
         }
 
         public override Result Initial(FormDataRequest Parameter)

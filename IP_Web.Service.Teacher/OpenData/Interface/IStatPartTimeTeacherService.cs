@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Teacher.OpenData.Interface
 {
-    public interface IStatPartTimeTeacherService : IService<StatPartTimeTeacherViewModel, OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW, IStatPartTimeTeacher>
+    public interface IStatPartTimeTeacherService : IFilterBaseService<StatPartTimeTeacherViewModel, OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW, IStatPartTimeTeacher>
     {
 
     }

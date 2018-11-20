@@ -12,10 +12,15 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using IP_Web.ReportBase.ToruCard;
+using IP_Web.ReportBase.PageParameter;
+using IP_Web.Service.Student.OpenData.PageParameter;
+using IP_Web.Service.Student.OpenData.ToruCard;
+using Newtonsoft.Json;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatUniversityRegistrationRateService : ServiceBase<StatUniversityRegistrationRateViewModel, OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW, StatUniversityRegistrationRate>, IStatUniversityRegistrationRateService
+    public class StatUniversityRegistrationRateService : FilterService<StatUniversityRegistrationRateViewModel, OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW, StatUniversityRegistrationRate>, IStatUniversityRegistrationRateService
         {
         public StatUniversityRegistrationRateService()
             : this(new StatUniversityRegistrationRate())
@@ -25,66 +30,6 @@ namespace IP_Web.Service.Student.OpenData
         public StatUniversityRegistrationRateService(StatUniversityRegistrationRate obj)
             : base(obj)
         { }
-
-        public override IResult Validation(StatUniversityRegistrationRateViewModel entity)
-        {
-            Result result = new Result();
-            result.Success = true;
-            return result;
-        }
-
-        //private List<StatUniversityRegistrationRateViewModel> ReadData(Expression<Func<OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    List<StatUniversityRegistrationRateViewModel> resultTable;
-        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("StatUniversityRegistrationRateStatisticsReportViewModel"))
-        //    {
-        //        var query = (from opendataStudent in db.OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW.Where(whereCondition)
-        //                         //where opendataStudent.ACTIVE.Equals("Y") 
-        //                     select new StatUniversityRegistrationRateViewModel()
-        //                     {
-        //                         YEAR = opendataStudent.YEAR,
-        //                         SEMESTER = opendataStudent.SEMESTER,
-        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-        //                         D_5_COUNT = opendataStudent.D_5_COUNT,
-        //                         D_6_COUNT =opendataStudent.D_6_COUNT,
-        //                         D_7_COUNT =opendataStudent.D_7_COUNT,
-								// D_10_COUNT=opendataStudent.D_10_COUNT,
-        //                         D_8_COUNT = opendataStudent.D_8_COUNT.Value,
-        //                         D_9_COUNT = opendataStudent.D_9_COUNT,
-        //                         ACTIVE = opendataStudent.ACTIVE
-        //                     }).OrderBy(x => x.YEAR)
-        //                     .ThenBy(x => x.UNIVERSITY_ID)
-        //                     .ThenBy(x => x.SEMESTER)
-        //                     .AsNoTracking();
-        //        resultTable = query.ToList();
-        //        db.Dispose();
-        //    }
-
-        //    return resultTable.ToList();
-        //}
-
-        //public override List<StatUniversityRegistrationRateViewModel> GetAll()
-        //{
-        //    return ReadData(x => x.ACTIVE.Equals("Y"));
-        //}
-
-        //public override List<StatUniversityRegistrationRateViewModel> GetAll(Expression<Func<OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    return ReadData(whereCondition);
-        //}
-
-        public override StatUniversityRegistrationRateViewModel GetSingle(string pk)
-        {
-            StatUniversityRegistrationRateViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-            return model;
-        }
-
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
 			if (IsAuthenticated)
@@ -171,5 +116,50 @@ namespace IP_Web.Service.Student.OpenData
 		{
 			return "學12-3.新生註冊率-以「校」統計";
 		}
-	}
+
+        public override IEnumerable<StatUniversityRegistrationRateViewModel> FilterExecuting(string Parameter)
+        {
+            IEnumerable<StatUniversityRegistrationRateViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+            if (!string.IsNullOrEmpty(Parameter))
+            {
+                StatUniversityRegistrationRateParameterRequest parameters = ParameterTranslate.Deserialize<StatUniversityRegistrationRateParameterRequest>(Parameter);
+                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                if (parameters.Year != null && parameters.Year.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                base.CurrentPageNumber = parameters.PageNumber;
+                base.CurrentPageSize = parameters.PageSize;
+            }
+            return FilterData;
+        }
+
+        public override CardModel GetTourCard(string Card, string Parameter)
+        {
+            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
+            if (Param.PageNumber.Equals(0))
+                Param.PageNumber = 1;
+            if (Param.PageSize.Equals(0))
+                Param.PageSize = 10;
+            string jsonParameter = JsonConvert.SerializeObject(Param);
+            IEnumerable<StatUniversityRegistrationRateViewModel> FilterCard = FilterExecuting(Parameter);
+            StatUniversityRegistrationRateCardModel card = (from filterdata in FilterCard
+                                                            select new StatUniversityRegistrationRateCardModel()
+                                                            {
+                                                                Year = filterdata.YEAR,
+                                                                RegistrationRate = filterdata.D_8_COUNT,
+                                                                Definition = "",
+                                                                ParameterRequest = jsonParameter,
+                                                            }).SingleOrDefault();
+            card.ParameterRequest = jsonParameter;
+            return card;
+        }
+    }
 }

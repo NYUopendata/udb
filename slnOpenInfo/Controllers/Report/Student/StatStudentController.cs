@@ -22,11 +22,11 @@ using System.Runtime.Serialization.Json;
 using System.Text;
 using OpenData.Models.ViewModel;
 using OpenData.Models.PageParameter.Student;
-using OpenData.Models.CardModel.Student;
 using Newtonsoft.Json;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.ReportBase.PageParameter;
+using IP_Web.ReportBase.ToruCard;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -95,9 +95,12 @@ namespace OpenData.Controllers.Report.Student
         }
 
         //[ChildActionOnly]
-        public ActionResult TourCard(string Card ,string Parameter)
+        public ActionResult TourCard(string Card , string Parameter)
         {
-            return PartialView("_PartialStatStudentCard", Service.GetTourCard(this.ControllerName,Parameter));
+            CardModel card = Service.GetTourCard(Card, Parameter);
+            card.ControllerName = this.ControllerName;
+            card.ActionName = "TourFilter";
+            return PartialView("_PartialStatStudentCard", card);
         }
 
         public ActionResult TourFilter(string Parameter)
@@ -117,30 +120,6 @@ namespace OpenData.Controllers.Report.Student
             ViewData["EDU_SYSTEM_ID"] = Param.EduSystemId == null ? "N" : Param.EduSystemId;
             ViewData["EDU_SYSTEM_NAME"] = Param.EduSystemName == null ? "N" : Param.EduSystemName;
             return View("TourReportBasePage", FormModel);
-        }
-
-        public  ActionResult TourRead(FormDataRequest Parameter)
-        {
-            try
-            {
-                if (!string.IsNullOrEmpty(Parameter.FilterParameters))
-                    FormModel.DataList = Service.FilterExecuting(Parameter.FilterParameters).AsPagination(Parameter.PageNumber, Parameter.PageSize);
-                if (Parameter.PageSize == 0)
-                    Parameter.PageSize = DefaultPageSize;
-                if (FormModel.DataList == null)
-                {
-                    FormModel.DataList = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll()).AsPagination(Parameter.PageNumber, Parameter.PageSize);
-                    //FormModel.DataList = Service.GetAll().AsPagination(_PageIndex);
-                }
-                FormModel.PageNumber = Parameter.PageNumber;
-                FormModel.PageSize = Parameter.PageSize;
-                //FormModel.DataList = Service.GetAll().AsPagination(Parameter.PageNumber, Parameter.PageSize);
-            }
-            catch (Exception ex)
-            {
-                result.InnerResults.Add(new Result() { Exception = ex, Messages = ex.Message, Success = false });
-            }
-            return PartialView(FormModel.DisplayForm, FormModel);
         }
 
         public override Result Initial(FormDataRequest Parameter)

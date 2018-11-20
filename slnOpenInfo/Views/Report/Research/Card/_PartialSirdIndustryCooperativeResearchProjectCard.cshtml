@@ -1,5 +1,4 @@
-﻿@using OpenData.Models.PageParameter
-@using OpenData.Models.CardModel.Research
+﻿@using IP_Web.Service.Research.OpenData.ToruCard;
 @model SirdIndustryCooperativeResearchProjectCardModel
 <div class="card h-100">
     <div class="card-body">
@@ -23,10 +22,10 @@
             <br />
             @*@Model.Definition*@
         </p>
-        <p align="justify">            
+        <p align="justify">
             <br />
             係指學校承接產學計畫之經費來源為【政府部門資助、企業部門資助及其他單位資助】之經費。
-        </p>        
+        </p>
 
     </div>
     @if (Model != null)

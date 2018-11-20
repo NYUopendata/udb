@@ -1,22 +1,21 @@
-﻿@using OpenData.Models.PageParameter
-@using OpenData.Models.CardModel.Student
-@model List<StatSuspendStudentCardModel>
+﻿@using IP_Web.Service.Student.OpenData.ToruCard;
+@model StatSuspendStudentCardModel
 <div class="card h-100">
     <div class="card-body">
         <h2 class="card-title">
-            @if (Model == null||Model.Count()==0)
+            @if (Model == null || Model.CardList.Count() == 0)
             {
                 <strong>至學期底總休學人數</strong>
                 <br />
-                        <span style="font-size:24px"> 無相關數據</span>
+                <span style="font-size:24px"> 無相關數據</span>
             }
             else
             {
                 <strong>至學期底總休學人數</strong>
                 <br />
-                foreach (var data in Model)
+                foreach (StatSuspendStudentCardModel data in Model.CardList)
                 {
-                    <span style="font-size:24px">@string.Format("{0}學期 總計：",data.Semester )@String.Format("{0:#,##0.#####}", double.Parse(data.Total.ToString())) 人</span><br />
+                    <span style="font-size:24px">@string.Format("{0}學期 總計：", data.Semester)@String.Format("{0:#,##0.#####}", double.Parse(data.Total.ToString())) 人</span><br />
                 }
 
             }
@@ -27,13 +26,13 @@
             @*@Model.Definition*@
             係指至學期底仍為「休學」之學生數，亦即除學期內新增辦理休學人數外，尚包括以前學期休學尚未復學之人數。
         </p>
-        </div>
-        @if (Model != null&&Model.Count()>0)
-        {
-            <div class="card-footer">
-                <a href="@Url.Action(Model.FirstOrDefault().ActionName, Model.FirstOrDefault().ControllerName,new {Parameter=Model.FirstOrDefault().ParameterRequest })" class="btn btn-primary">看更多</a>
-            </div>
-        }
     </div>
+    @if (Model != null && Model.CardList.Count() > 0)
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>
 
 

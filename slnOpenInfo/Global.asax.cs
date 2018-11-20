@@ -105,12 +105,12 @@ namespace OpenData
             //當Action執行時, 發生錯誤時, 會進到此Function
             if (Context.Response.StatusCode == 401)
             { // this is important, because the 401 is not an error by default!!!
-                throw new HttpException(401, "You are not authorised");
+                //throw new HttpException(401, "You are not authorised");
             }
             if (Context.Response.StatusCode == 404)
             { // this is important, because the 401 is not an error by default!!!
                 //Context.Response.TrySkipIisCustomErrors = true;
-                throw new HttpException(404, "Http 404 not Found");
+                //throw new HttpException(404, "Http 404 not Found");
             }
             if (Context.Response.StatusCode != 200 && Context.Response.StatusCode != 304)
             {

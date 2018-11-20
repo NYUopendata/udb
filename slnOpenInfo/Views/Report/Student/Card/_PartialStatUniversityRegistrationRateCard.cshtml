@@ -1,29 +1,28 @@
-﻿
-
-@using OpenData.Models.CardModel.Student
+﻿@using IP_Web.Service.Student.OpenData.ToruCard;
 @model StatUniversityRegistrationRateCardModel
 
 
 <div class="card h-100">
     <div class="card-body">
-                <h2 class="card-title">
-                    @if (Model == null)
-                    {
-                        <strong>全校新生註冊率</strong>
-                        <br />
-                        <span style="font-size:24px"> 無相關數據</span>
-                    }
-                    else
-                    {
-                        <strong>全校新生註冊率</strong>
-                        <br />
-                        <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.RegistrationRate)%</span>
-                    }
-       
-                </h2>
+        <h2 class="card-title">
+            @if (Model == null)
+            {
+                <strong>全校新生註冊率</strong>
+                <br />
+                <span style="font-size:24px"> 無相關數據</span>
+            }
+            else
+            {
+                <strong>全校新生註冊率</strong>
+                <br />
+                <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.RegistrationRate)%</span>
+            }
+
+        </h2>
         <p align="justify">
-        <strong>說明：</strong>
-        <br />係指學校日間及進修學制【新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)／核定招生名額(不含各類外加名額人數、保留入學資格人數)】，同一系(所)，不論分組或分部資料，均合併計算。</p>
+            <strong>說明：</strong>
+            <br />係指學校日間及進修學制【新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)／核定招生名額(不含各類外加名額人數、保留入學資格人數)】，同一系(所)，不論分組或分部資料，均合併計算。
+        </p>
     </div>
     @if (Model != null)
     {

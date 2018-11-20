@@ -2,10 +2,15 @@
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Finance.OpenData;
 using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.ReportBase.PageParameter;
+using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.BaseInterface;
 using IP_Web.Service.Finance.OpenData.Interface;
+using IP_Web.Service.Finance.OpenData.PageParameter;
+using IP_Web.Service.Finance.OpenData.ToruCard;
 using IP_Web.Service.Finance.OpenData.ViewModel;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
@@ -17,7 +22,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Finance.OpenData
 {
-    public class AccountingCashFlowsStatementService : ServiceBase<AccountingCashFlowsStatementViewModel, OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW, AccountingCashFlowsStatement>, IAccountingCashFlowsStatementService
+    public class AccountingCashFlowsStatementService : FilterService<AccountingCashFlowsStatementViewModel, OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW, AccountingCashFlowsStatement>, IAccountingCashFlowsStatementService
     {
         public AccountingCashFlowsStatementService()
             : this(new AccountingCashFlowsStatement())
@@ -27,63 +32,6 @@ namespace IP_Web.Service.Finance.OpenData
         public AccountingCashFlowsStatementService(AccountingCashFlowsStatement obj)
             : base(obj)
         { }
-
-        public override IResult Validation(AccountingCashFlowsStatementViewModel entity)
-        {
-            Result result = new Result();
-            result.Success = true;
-            return result;
-        }
-
-        //private List<AccountingCashFlowsStatementViewModel> ReadData(Expression<Func<OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    List<AccountingCashFlowsStatementViewModel> resultTable = new List<ViewModel.AccountingCashFlowsStatementViewModel>();
-            
-        //        using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("AccountingCashFlowsStatementReportViewModel"))
-        //        {
-        //            var query = (from opendataStudent in db.OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW.Where(whereCondition)
-        //                         select new AccountingCashFlowsStatementViewModel()
-        //                         {
-        //                             YEAR = opendataStudent.YEAR,
-        //                             YEAR_TYPE = opendataStudent.YEAR_TYPE,
-        //                             UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-        //                             UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-        //                             BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-        //                             UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-        //                             BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-        //                             UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-        //                             UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-        //                             D_5_COUNT = opendataStudent.D_5_COUNT.Value,
-        //                             D_6_COUNT = opendataStudent.D_6_COUNT.Value,
-        //                             D_7_COUNT = opendataStudent.D_7_COUNT.Value,
-        //                             D_8_COUNT = opendataStudent.D_8_COUNT.Value,
-        //                             D_9_COUNT = opendataStudent.D_9_COUNT.Value,
-        //                             ACTIVE = opendataStudent.ACTIVE
-        //                         })
-        //                         .OrderBy(x => x.YEAR)
-        //                     .ThenBy(x => x.UNIVERSITY_ID)
-        //                     .AsNoTracking();
-        //            resultTable = query.ToList();
-        //            db.Dispose();
-        //    }
-        //    return resultTable.ToList();
-        //}
-
-        //public override List<AccountingCashFlowsStatementViewModel> GetAll()
-        //{
-        //    return ReadData(x => x.ACTIVE.Equals("Y"));
-        //}
-
-        //public override List<AccountingCashFlowsStatementViewModel> GetAll(Expression<Func<OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    return ReadData(whereCondition);
-        //}
-
-        public override AccountingCashFlowsStatementViewModel GetSingle(string pk)
-        {
-            AccountingCashFlowsStatementViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-            return model;
-        }
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
@@ -142,5 +90,52 @@ namespace IP_Web.Service.Finance.OpenData
 		{
 			return "財1-1.國立學校可用資金、本年度現金增減情形-以「校」統計";
 		}
-	}
+
+        public override IEnumerable<AccountingCashFlowsStatementViewModel> FilterExecuting(string Parameter)
+        {
+            
+            IEnumerable<AccountingCashFlowsStatementViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x=>x.ACTIVE.Equals("Y"));
+            if (!string.IsNullOrEmpty(Parameter))
+            {
+                AccountingCashFlowsStatementParameterRequest parameters = JsonConvert.DeserializeObject<AccountingCashFlowsStatementParameterRequest>(Parameter);
+                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Public"));
+                if (parameters.Year != null && parameters.Year.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                base.CurrentPageNumber = parameters.PageNumber;
+                base.CurrentPageSize = parameters.PageSize;
+            }
+            else
+                FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Public"));
+            return FilterData;
+        }
+
+        public override CardModel GetTourCard(string Card, string Parameter)
+        {
+            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
+            if (Param.PageNumber.Equals(0))
+                Param.PageNumber = 1;
+            if (Param.PageSize.Equals(0))
+                Param.PageSize = 10;
+            string jsonParameter = JsonConvert.SerializeObject(Param);
+            IEnumerable<AccountingCashFlowsStatementViewModel> FilterCard = FilterExecuting(Parameter);
+            AccountingCashFlowsStatementCardModel card = (from filterdata in FilterCard
+                                                          where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
+                                                          select new AccountingCashFlowsStatementCardModel()
+                                                          {
+                                                              Year = filterdata.YEAR,
+                                                              AvailableFunds = filterdata.D_5_COUNT,
+                                                              Definition = "",
+                                                          }).SingleOrDefault();
+            card.ParameterRequest = jsonParameter;
+            return card;
+        }
+    }
 }

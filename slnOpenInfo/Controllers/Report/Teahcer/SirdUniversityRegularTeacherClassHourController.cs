@@ -24,10 +24,11 @@ using System.Runtime.Serialization.Json;
 using System.Text;
 using System.Web;
 using System.Web.Mvc;
+using IP_Web.ReportBase.ToruCard;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class SirdUniversityRegularTeacherClassHourController : FilterBaseController<SirdUniversiytRegularTeacherClassHourViewModel, OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW, ISirdUniversiytRegularTeacherClassHour>
+    public class SirdUniversityRegularTeacherClassHourController : ReportBaseController<SirdUniversiytRegularTeacherClassHourViewModel, OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW, ISirdUniversiytRegularTeacherClassHour>
     {
 
         public SirdUniversityRegularTeacherClassHourController()
@@ -87,65 +88,22 @@ namespace OpenData.Controllers.Report.Teahcer
         }
         public override IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterExecuting(string Parameter)
         {
-            
-            IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
-            if (!string.IsNullOrEmpty(Parameter))
-            {
-                SirdRegularTeacherClassHourParameterRequest parameters = ParameterTranslate.Deserialize<SirdRegularTeacherClassHourParameterRequest>(Parameter);
-                if (parameters.Year != null && parameters.Year.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
-                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
-                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
-                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
-                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
-            }
-            return FilterData;
+            return Service.FilterExecuting(Parameter);
         }
 
         //[ChildActionOnly]
-        public ActionResult TourCard(string Parameter)
+        public ActionResult TourCard(string Card, string Parameter)
         {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            Param.PageNumber = base.DefaultPageNumber;
-            Param.PageSize = base.DefaultPageSize;
-            string jsonParameter = JsonConvert.SerializeObject(Param);
-            IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterCard = FilterAction(Parameter);
-            UniversityRegularTeacherClassHourCardModel card = (from filterdata in FilterCard
-                                                     select new UniversityRegularTeacherClassHourCardModel()
-                                                     {
-                                                         Year = filterdata.YEAR,
-                                                         Professor = filterdata.D_5_COUNT,
-                                                         AssociateProfessor = filterdata.D_6_COUNT,
-                                                         AssistantProfessor= filterdata.D_7_COUNT,
-                                                         Lecturer = filterdata.D_8_COUNT,
-                                                         Other = filterdata.D_9_COUNT,
-                                                         Definition = "",
-                                                         ParameterRequest = jsonParameter,
-                                                         ControllerName = this.ControllerName,
-                                                         ActionName = "TourFilter"
-                                                     }).SingleOrDefault();
+            CardModel card = Service.GetTourCard(Card, Parameter);
+            card.ControllerName = this.ControllerName;
+            card.ActionName = "TourFilter";
             return PartialView("_PartialUniversityRegularTeacherClassHourCard", card);
-        }
-
-        public IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterAction(string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterDate = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
-            if (Param.UniversityId != null && Param.UniversityId.Length > 0)
-                FilterDate = FilterDate.Where(x => x.UNIVERSITY_KEY.Equals(Param.UniversityKey));
-            return FilterDate;
         }
 
         public ActionResult TourFilter(string Parameter)
         {
             TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterDate = FilterAction(Parameter);
+            IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterDate = Service.FilterExecuting(Parameter);
             FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
             FormModel.PageNumber = Param.PageNumber;
             FormModel.PageSize = Param.PageSize;
@@ -167,31 +125,6 @@ namespace OpenData.Controllers.Report.Teahcer
             //FormModel.FilterParameters = ParameterTranslate.Serialize(RegularTeacherClassHour);
 
             return View("TourReportBasePage", FormModel);
-        }
-
-        public ActionResult TourRead(FormDataRequest Parameter)
-        {
-            try
-            {
-                if (!string.IsNullOrEmpty(Parameter.FilterParameters))
-                    FormModel.DataList = FilterAction(Parameter.FilterParameters).AsPagination(Parameter.PageNumber, Parameter.PageSize);
-                if (Parameter.PageSize == 0)
-                    Parameter.PageSize = DefaultPageSize;
-                if (FormModel.DataList == null)
-                {
-
-                    FormModel.DataList = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll()).AsPagination(Parameter.PageNumber, Parameter.PageSize);
-                    //FormModel.DataList = Service.GetAll().AsPagination(_PageIndex);
-                }
-                FormModel.PageNumber = Parameter.PageNumber;
-                FormModel.PageSize = Parameter.PageSize;
-                //FormModel.DataList = Service.GetAll().AsPagination(Parameter.PageNumber, Parameter.PageSize);
-            }
-            catch (Exception ex)
-            {
-                result.InnerResults.Add(new Result() { Exception = ex, Messages = ex.Message, Success = false });
-            }
-            return PartialView(FormModel.DisplayForm, FormModel);
         }
 
         public override Result Initial(FormDataRequest Parameter)

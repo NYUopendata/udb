@@ -1,35 +1,35 @@
-﻿@using OpenData.Models.PageParameter
-@using OpenData.Models.CardModel.Student
+﻿@using IP_Web.Service.Student.OpenData.ToruCard;
 @model StatGraduateStudentCardModel
 <div class="card h-100">
-    <div class="card-body">
-        <h2 class="card-title">
-            @if (Model == null)
-            {
-                <strong>畢業生數</strong>
+        <div class="card-body">
+            <h2 class="card-title">
+                @if (Model == null)
+                {
+                    <strong>畢業生數</strong>
+                    <br />
+                    <span style="font-size:24px"> 無相關數據</span>
+                }
+                else
+                {
+                    <strong>畢業生數</strong>
+                    <br />
+                    <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", double.Parse(Model.Total.ToString())) 人</span>
+                }
+            </h2>
+            <p align="justify">
+                <strong>說明：</strong>
                 <br />
-                <span style="font-size:24px"> 無相關數據</span>
-            }
-            else
-            {
-                <strong>畢業生數</strong>
-                <br />
-                <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", double.Parse(Model.Total.ToString())) 人</span>
-            }
-        </h2>
-        <p align="justify">
-            <strong>說明：</strong>
-            <br />
-            @*@Model.Definition*@
-            係指學校前一學年度畢業學生人數，包括原住民畢業生、畢業僑生等。例如106學年度統計105學年度畢業生數
-        </p>
-    </div>
-    @if (Model != null)
-    {
-        <div class="card-footer">
-            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+                係指學校前一學年度畢業學生人數，包括原住民畢業生、畢業僑生等。例如106學年度統計105學年度畢業生數
+            </p>
         </div>
-    }
+        @if (Model != null)
+        {
+            <div class="card-footer">
+                <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+            </div>
+        }
 </div>
+
+
 
 
