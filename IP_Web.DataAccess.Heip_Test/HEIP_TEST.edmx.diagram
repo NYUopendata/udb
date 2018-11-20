@@ -5,7 +5,6 @@
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
       <Diagram DiagramId="14ba18e2c0da452c9e42166bcfef5494" Name="Diagram1">
-        <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW" Width="1.5" PointX="3.75" PointY="0.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW" Width="1.5" PointX="5.75" PointY="0.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW" Width="1.5" PointX="3.75" PointY="5.75" />
@@ -99,6 +98,7 @@
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW" Width="1.5" PointX="8.75" PointY="33.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VIEW" Width="1.5" PointX="10.75" PointY="33.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW" Width="1.5" PointX="33.75" PointY="11.75" />
+        <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW" Width="1.5" PointX="0.75" PointY="0.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

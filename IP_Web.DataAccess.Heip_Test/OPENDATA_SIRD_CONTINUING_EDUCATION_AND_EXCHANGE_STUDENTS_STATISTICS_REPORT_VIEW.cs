@@ -27,7 +27,6 @@ namespace IP_Web.DataAccess.Heip_Test
         public string UNIVERSITY_NAME { get; set; }
         public string ISCED_NAME { get; set; }
         public string HEIP_SYSTEM_NAME { get; set; }
-        public string D_6_COUNT { get; set; }
         public string AREA_NAME { get; set; }
         public Nullable<int> D_7_COUNT { get; set; }
         public Nullable<int> D_8_COUNT { get; set; }
