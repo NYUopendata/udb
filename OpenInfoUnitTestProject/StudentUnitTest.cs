@@ -2,6 +2,7 @@
 using IP_Web.DataAccess.Heip_Test;
 using IP_Web.ReportBase.DataRequest;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Newtonsoft.Json;
 using OpenData;
 using OpenData.Controllers.Report.Student;
 using OpenInfoUnitTestProject.DataBase;
@@ -47,41 +48,12 @@ namespace OpenInfoUnitTestProject
             //    Assert.AreEqual(0, actual3.Count());
             //}
             var Actual = (from opendata in HeipDb.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW
-                          select new OpenDataViewModelForTesting
-                          {
-                              YEAR = opendata.YEAR.ToString(),
-                              BUILD_TYPE_ID = opendata.BUILD_TYPE_ID,
-                              UNIVERSITY_TYPE_ID = opendata.UNIVERSITY_TYPE_ID,
-                              UNIVERSITY_KEY = opendata.UNIVERSITY_KEY,
-                              UNIVERSITY_NAME = opendata.UNIVERSITY_NAME,
-                              ISCED_ID = opendata.ISCED_ID,
-                              ISCED_NAME = opendata.ISCED_NAME,
-                              HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID,
-                              D_6_COUNT = opendata.D_6_COUNT.ToString(),
-                              D_7_COUNT = opendata.D_7_COUNT.ToString(),
-                              D_8_COUNT = opendata.D_8_COUNT.ToString(),
-                              ACTIVE = opendata.ACTIVE
-                          }
-                         );
+                          select opendata);
             var ActualTest = (from opendata in HeipTestDb.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW
-                              select new OpenDataViewModelForTesting
-                              {
-                                  YEAR = opendata.YEAR.ToString(),
-                                  BUILD_TYPE_ID = opendata.BUILD_TYPE_ID,
-                                  UNIVERSITY_TYPE_ID = opendata.UNIVERSITY_TYPE_ID,
-                                  UNIVERSITY_KEY = opendata.UNIVERSITY_KEY,
-                                  UNIVERSITY_NAME = opendata.UNIVERSITY_NAME,
-                                  ISCED_ID = opendata.ISCED_ID,
-                                  ISCED_NAME = opendata.ISCED_NAME,
-                                  HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID,
-                                  D_6_COUNT = opendata.D_6_COUNT.ToString(),
-                                  D_7_COUNT = opendata.D_7_COUNT.ToString(),
-                                  D_8_COUNT = opendata.D_8_COUNT.ToString(),
-                                  ACTIVE = opendata.ACTIVE
-                              }
-                            );
-
-            Assert.IsTrue(Actual.ToList().SequenceEqual(ActualTest.ToList(), new DtEqualityComparer()));
+                              select opendata);
+            Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+            //關閉資料庫連線
+            HeipDb.Dispose();
             #endregion
         }
 
@@ -348,37 +320,38 @@ namespace OpenInfoUnitTestProject
         [TestMethod]
         public void 學05_日間學制本國學生出國進修交流人數_以系所統計()
         {
-            var Actual = (from opendata in HeipDb.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW
-                                    select new OpenDataViewModelForTesting
-                                    {
-                                        YEAR = opendata.YEAR.ToString(),
-                                        BUILD_TYPE_ID = opendata.BUILD_TYPE_ID,
-                                        UNIVERSITY_TYPE_ID = opendata.UNIVERSITY_TYPE_ID,
-                                        UNIVERSITY_KEY = opendata.UNIVERSITY_KEY,
-                                        UNIVERSITY_NAME = opendata.UNIVERSITY_NAME,
-                                        ISCED_ID = opendata.ISCED_ID,
-                                        ISCED_NAME = opendata.ISCED_NAME,
-                                        HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID,
-                                        AREA_ID = opendata.AREA_ID,
-                                        AREA_NAME = opendata.AREA_NAME,
-                                        D_7_COUNT = opendata.D_7_COUNT.ToString(),
-                                        D_8_COUNT = opendata.D_8_COUNT.ToString(),
-                                        D_9_COUNT = opendata.D_9_COUNT.ToString(),
-                                        D_10_COUNT = opendata.D_10_COUNT.ToString(),
-                                        D_11_COUNT = opendata.D_11_COUNT.ToString(),
-                                        D_12_COUNT = opendata.D_12_COUNT.ToString(),
-                                        ACTIVE = opendata.ACTIVE
-                                    }
+            var ActualForFilter = (from opendata in HeipDb.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW
+                              //select opendata);
+                          select new OpenDataViewModelForTesting
+                          {
+                              YEAR = opendata.YEAR.ToString(),
+                              BUILD_TYPE_ID = opendata.BUILD_TYPE_ID,
+                              UNIVERSITY_TYPE_ID = opendata.UNIVERSITY_TYPE_ID,
+                              UNIVERSITY_KEY = opendata.UNIVERSITY_KEY,
+                              UNIVERSITY_NAME = opendata.UNIVERSITY_NAME,
+                              ISCED_ID = opendata.ISCED_ID,
+                              ISCED_NAME = opendata.ISCED_NAME,
+                              HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID,
+                              AREA_ID = opendata.AREA_ID,
+                              AREA_NAME = opendata.AREA_NAME,
+                              D_7_COUNT = opendata.D_7_COUNT.ToString(),
+                              D_8_COUNT = opendata.D_8_COUNT.ToString(),
+                              D_9_COUNT = opendata.D_9_COUNT.ToString(),
+                              D_10_COUNT = opendata.D_10_COUNT.ToString(),
+                              D_11_COUNT = opendata.D_11_COUNT.ToString(),
+                              D_12_COUNT = opendata.D_12_COUNT.ToString(),
+                              ACTIVE = opendata.ACTIVE
+                          }
                             );
 
             //檢核是否有進修/夜間學制
-            Assert.AreEqual(0, Actual.Where(X => X.HEIP_SYSTEM_ID.Equals("T")).Count());
+            Assert.AreEqual(0, ActualForFilter.Where(X => X.HEIP_SYSTEM_ID.Equals("T")).Count());
 
 
 
             //直接勾選所有查詢條件，再查詢            
-            var FilterData = combox.FilterExecuting(Actual, combox.DefaultPamarter());
-            Assert.AreEqual(Actual.Count(), FilterData.Count());
+            var FilterData = combox.FilterExecuting(ActualForFilter.ToList(), combox.DefaultPamarter());
+            Assert.AreEqual(ActualForFilter.Count(), FilterData.Count());
 
 
 
@@ -404,31 +377,12 @@ namespace OpenInfoUnitTestProject
             //	actual3 = (from a in obj.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW
             //			   select a).AsQueryable().ToList().Count();
             //}
-            //Assert.AreEqual(0, actual3);            
+            //Assert.AreEqual(0, actual3);
+            var Actual = (from opendata in HeipDb.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW
+                              select opendata);
             var ActualTest = (from opendata in HeipTestDb.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW
-                              select new OpenDataViewModelForTesting
-                              {
-                                  YEAR = opendata.YEAR.ToString(),
-                                  BUILD_TYPE_ID = opendata.BUILD_TYPE_ID,
-                                  UNIVERSITY_TYPE_ID = opendata.UNIVERSITY_TYPE_ID,
-                                  UNIVERSITY_KEY = opendata.UNIVERSITY_KEY,
-                                  UNIVERSITY_NAME = opendata.UNIVERSITY_NAME,
-                                  ISCED_ID = opendata.ISCED_ID,
-                                  ISCED_NAME = opendata.ISCED_NAME,
-                                  HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID,
-                                  AREA_ID = opendata.AREA_ID,
-                                  AREA_NAME = opendata.AREA_NAME,
-                                  D_7_COUNT = opendata.D_7_COUNT.ToString(),
-                                  D_8_COUNT = opendata.D_8_COUNT.ToString(),
-                                  D_9_COUNT = opendata.D_9_COUNT.ToString(),
-                                  D_10_COUNT = opendata.D_10_COUNT.ToString(),
-                                  D_11_COUNT = opendata.D_11_COUNT.ToString(),
-                                  D_12_COUNT = opendata.D_12_COUNT.ToString(),
-                                  ACTIVE = opendata.ACTIVE
-                              }
-                            );
-            
-            Assert.IsTrue(Actual.ToList().SequenceEqual(ActualTest.ToList(), new DtEqualityComparer()));
+                              select opendata);
+            Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
             #endregion
 
             //關閉資料庫連線
