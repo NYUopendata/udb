@@ -97,11 +97,11 @@ namespace IP_Web.Service.School.OpenData
                 if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
                     FilterData = FilterData.Where(x => x.ISCED_ID.StartsWith(parameters.IscedId));
                 if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
-                    FilterData = FilterData.Where(x => x.SYSTEM_ID.Equals(parameters.EduSystemId));
+                    FilterData = FilterData.Where(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
                 if (!string.IsNullOrEmpty(parameters.DepartmentName))
                     FilterData = FilterData.Where(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.SYSTEM_ID));
+                    FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
                 base.CurrentPageNumber = parameters.PageNumber;
                 base.CurrentPageSize = parameters.PageSize;
             }
