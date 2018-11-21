@@ -57,10 +57,7 @@ namespace OpenData.Controllers.ReportBase
         /// </summary>
         public FormModel<TViewModel> FormModel { get; set; }
 
-        /// <summary>
-        /// 表冊邏輯
-        /// </summary>
-        protected IFilterBaseService<TViewModel, TEntity, TRepository> Service;
+        protected IReportService<TViewModel> Service;
         /// <summary>
         /// 執行結果
         /// </summary>
@@ -74,10 +71,11 @@ namespace OpenData.Controllers.ReportBase
         /// 建構子
         /// </summary>
         /// <param name="service"></param>
-        public ReportBaseController(IFilterBaseService<TViewModel, TEntity, TRepository> service)
+        public ReportBaseController(IFilterBaseService<TViewModel, TEntity, TRepository> objService)
         {
             //string[] ReportStatisticalDefinition = service.ReportStatisticalDefinition();
-            Service = service;
+            Service = objService;
+            //IReportService = objService;
             FormModel = new FormModel<TViewModel>();
             result = new Result(true);
             FormModel.ControllerName = ControllerName;
