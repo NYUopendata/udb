@@ -13,10 +13,13 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Student.OpenData.PageParameter;
+using IP_Web.ReportBase.PageParameter;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class SirdJointDualDegreeStudentService : ServiceBase<SirdJointDualDegreeStudentViewModel, OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW, SirdJointDualDegreeStudent>, ISirdJointDualDegreeStudentService
+    public class SirdJointDualDegreeStudentService : FilterService<SirdJointDualDegreeStudentViewModel, OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW, SirdJointDualDegreeStudent>, ISirdJointDualDegreeStudentService
     {
         public SirdJointDualDegreeStudentService()
             : this(new SirdJointDualDegreeStudent())
@@ -27,74 +30,13 @@ namespace IP_Web.Service.Student.OpenData
             : base(obj)
         { }
 
-        public override IResult Validation(SirdJointDualDegreeStudentViewModel entity)
-        {
-            Result result = new Result();
-            result.Success = true;
-            return result;
-        }
-
-        //private List<SirdJointDualDegreeStudentViewModel> ReadData(Expression<Func<OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW, bool>> whereCondition)
+       
+        
+        //public override SirdJointDualDegreeStudentViewModel GetSingle(string pk)
         //{
-        //    List<SirdJointDualDegreeStudentViewModel> resultTable;
-        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdJointDualDegreeCaseViewModel"))
-        //    {
-        //        var query = (from opendataStudent in db.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW.Where(whereCondition)
-        //                         //where opendataStudent.ACTIVE.Equals("Y") 
-        //                     select new SirdJointDualDegreeStudentViewModel()
-        //                     {
-        //                         YEAR = opendataStudent.YEAR,
-        //                         SEMESTER = opendataStudent.SEMESTER,
-        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-        //                         ISCED_ID = opendataStudent.ISCED_ID,
-        //                         HEIP_SYSTEM_ID = opendataStudent.HEIP_SYSTEM_ID,
-        //                         // AREA_ID = opendataStudent.AREA_ID,
-        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,                                
-        //                         ISCED_NAME = opendataStudent.ISCED_NAME,
-        //                         HEIP_SYSTEM_NAME = opendataStudent.HEIP_SYSTEM_NAME,  
-        //                         SubTotal=opendataStudent.S1_COUNT,                         
-        //                         AREA_ID = opendataStudent.AREA_ID,
-        //                         AREA=opendataStudent.AREA,
-        //                         L_SubTotal=opendataStudent.L_SubTotal.Value,
-        //                         L_Male=opendataStudent.L_Male.Value,
-        //                         L_Female=opendataStudent.L_Female.Value,
-        //                         F_SubTotal=opendataStudent.F_SubTotal.Value,
-        //                         F_Male=opendataStudent.F_Male.Value,
-        //                         F_Female=opendataStudent.F_Female.Value,                                                       
-        //                         ACTIVE = opendataStudent.ACTIVE,
-        //                        // SORTING_CODE = opendataStudent.SORTING_CODE.Value,
-        //                     }).OrderBy(x => x.YEAR)
-        //                     .ThenBy(x => x.UNIVERSITY_ID)
-        //                     .ThenBy(x => x.ISCED_ID)
-        //                     //.ThenBy(x => x.SORTING_CODE)
-        //                     .AsNoTracking();
-        //        resultTable = query.ToList();
-        //        db.Dispose();
-        //    }
-
-        //    return resultTable.ToList();
+        //    SirdJointDualDegreeStudentViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
+        //    return model;
         //}
-
-        //public override List<SirdJointDualDegreeStudentViewModel> GetAll()
-        //{
-        //    return ReadData(x => x.ACTIVE.Equals("Y"));
-        //}
-
-        //public override List<SirdJointDualDegreeStudentViewModel> GetAll(Expression<Func<OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    return ReadData(whereCondition);
-        //}
-
-        public override SirdJointDualDegreeStudentViewModel GetSingle(string pk)
-        {
-            SirdJointDualDegreeStudentViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-            return model;
-        }
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
@@ -146,6 +88,67 @@ namespace IP_Web.Service.Student.OpenData
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
 			return "學10.日間學制修讀雙聯學制學生數-以「系(所)」統計";
+		}
+
+		public override IEnumerable<SirdJointDualDegreeStudentViewModel> FilterExecuting(string Parameter)
+		{
+			IEnumerable<SirdJointDualDegreeStudentViewModel> FilterData =GetAllbyMemory(ExportSheetFormName(true),(x => x.ACTIVE.Equals("Y")));
+			if (!string.IsNullOrEmpty(Parameter))
+			{
+				SirdJointDualDegreeStudentParameterRequest parameters = ParameterTranslate.Deserialize<SirdJointDualDegreeStudentParameterRequest>(Parameter);
+				if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+					FilterData = GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)),(x => x.ACTIVE.Equals("N")));
+				if (parameters.Year != null && parameters.Year.Length > 0)
+					FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+				if (parameters.Semester != null && parameters.Semester.Length > 0)
+					FilterData = FilterData.Where(x => parameters.Semester.Contains(x.SEMESTER.ToString()));
+
+
+				if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+					FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+				if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+					FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+				if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+					FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+				if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+					FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+				if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
+					FilterData = FilterData.Where(x => x.ISCED_NAME.StartsWith(parameters.IscedId));
+				if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
+					FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+				if (!string.IsNullOrEmpty(parameters.DepartmentName))
+				{
+					FilterData = FilterData.Where(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
+					/// 模糊比對，待修正，需計算字符編輯距離，才能得出最正確結果
+					//List<string> strArray = new List<string>();
+					//IEnumerator stringArray = parameters.DepartmentName.GetEnumerator();
+					//while (stringArray.MoveNext())
+					//{
+					//    //政{ 1,1}|\n | 資{ 1,1}|\n | 管{ 1,1}|\n
+					//    string strregexmatch = "{1,1}|\n";
+					//    strArray.Add(string.Format("{0}{1}", stringArray.Current.ToString(), strregexmatch));
+					//}
+					//string regexparameter = string.Join("|", strArray.ToArray());
+					//var rx = new Regex(regexparameter, RegexOptions.IgnoreCase);
+
+					//var deviceIds = FilterDate.Select(x => x.D_4_COUNT).AsEnumerable();
+					//var matchingIds = deviceIds.Where(name => rx.IsMatch(name)).ToList();
+					//FilterDate = FilterDate.Where(x => matchingIds.Contains(x.D_4_COUNT));
+				}
+				//if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
+				//    FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+				//if (parameters.Gender != null && parameters.Gender.Length > 0)
+				//    FilterData = FilterData.Where(x => parameters.Gender.Contains(x.Gender_ID));
+
+				base.CurrentPageNumber = parameters.PageNumber;
+				base.CurrentPageSize = parameters.PageSize;
+			}
+			return FilterData;
+		}
+
+		public override CardModel GetTourCard(string Card, string Parameter)
+		{
+			throw new NotImplementedException();
 		}
 	}
 }

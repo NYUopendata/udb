@@ -12,10 +12,13 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Student.OpenData.PageParameter;
+using IP_Web.ReportBase.PageParameter;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatUniversityDropOutStudentService : ServiceBase<StatUniversityDropOutStudentViewModel, OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW, StatUniversityDropOutStudent>, IStatUniversityDropOutStudentService
+    public class StatUniversityDropOutStudentService : FilterService<StatUniversityDropOutStudentViewModel, OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW, StatUniversityDropOutStudent>, IStatUniversityDropOutStudentService
     {
         public StatUniversityDropOutStudentService()
             : this(new StatUniversityDropOutStudent())
@@ -26,77 +29,13 @@ namespace IP_Web.Service.Student.OpenData
             : base(obj)
         { }
 
-        public override IResult Validation(StatUniversityDropOutStudentViewModel entity)
-        {
-            Result result = new Result();
-            result.Success = true;
-            return result;
-        }
+        
 
-        //private List<StatUniversityDropOutStudentViewModel> ReadData(Expression<Func<OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW, bool>> whereCondition)
+        //public override StatUniversityDropOutStudentViewModel GetSingle(string pk)
         //{
-        //    List<StatUniversityDropOutStudentViewModel> resultTable;
-        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("StatUniversityDropOutStudentViewModel"))
-        //    {
-        //        var query = (from opendata in db.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW.Where(whereCondition)
-        //                         //where opendataStudent.ACTIVE.Equals("Y") 
-        //                     select new StatUniversityDropOutStudentViewModel()
-        //                     {
-        //                         YEAR = opendata.YEAR,
-        //                         SEMESTER = opendata.SEMESTER,
-        //                         BUILD_TYPE_ID = opendata.BUILD_TYPE_ID,
-        //                         UNIVERSITY_TYPE_ID = opendata.UNIVERSITY_TYPE_ID,
-        //                         UNIVERSITY_ID = opendata.UNIVERSITY_ID,
-        //                         UNIVERSITY_KEY = opendata.UNIVERSITY_KEY,
-        //                         GENDER_ID = opendata.GENDER_ID,
-        //                         HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID,
-        //                         BUILD_TYPE_NAME = opendata.BUILD_TYPE_NAME,
-        //                         UNIVERSITY_TYPE_NAME = opendata.UNIVERSITY_TYPE_NAME,
-        //                         UNIVERSITY_NAME = opendata.UNIVERSITY_NAME,
-        //                         HEIP_SYSTEM_NAME = opendata.HEIP_SYSTEM_NAME,
-        //                         GENDER_NAME = opendata.GENDER_NAME,
-        //                         D_7_COUNT = opendata.D_7_COUNT.Value,
-        //                         D_8_COUNT = opendata.D_8_COUNT.Value,
-        //                         D_9_COUNT = opendata.D_9_COUNT.Value,
-        //                         D_10_COUNT = opendata.D_10_COUNT.Value,
-        //                         D_11_COUNT = opendata.D_11_COUNT.Value,
-        //                         D_12_COUNT = opendata.D_12_COUNT.Value,
-        //                         D_13_COUNT = opendata.D_13_COUNT.Value,
-        //                         D_14_COUNT = opendata.D_14_COUNT.Value,
-        //                         D_15_COUNT = opendata.D_15_COUNT.Value,
-        //                         D_16_COUNT = opendata.D_16_COUNT.Value,
-        //                         D_17_COUNT = opendata.D_17_COUNT.Value,
-        //                         D_18_COUNT = opendata.D_18_COUNT.Value,
-								// D_19_COUNT=opendata.D_19_COUNT,
-								// D_20_COUNT=opendata.D_20_COUNT,
-								// ACTIVE = opendata.ACTIVE,
-        //                         SORTING_CODE = opendata.SORTING_CODE.Value
-        //                     }).OrderBy(x => x.YEAR)
-        //                     .ThenBy(x => x.UNIVERSITY_ID)
-        //                     .ThenBy(x => x.SEMESTER)
-        //                     .ThenBy(x => x.SORTING_CODE).AsNoTracking();
-        //        resultTable = query.ToList();
-        //        db.Dispose();
-        //    }
-
-        //    return resultTable.ToList();
+        //    StatUniversityDropOutStudentViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
+        //    return model;
         //}
-
-        //public override List<StatUniversityDropOutStudentViewModel> GetAll()
-        //{
-        //    return ReadData(x => x.ACTIVE.Equals("Y"));
-        //}
-
-        //public override List<StatUniversityDropOutStudentViewModel> GetAll(Expression<Func<OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    return ReadData(whereCondition);
-        //}
-
-        public override StatUniversityDropOutStudentViewModel GetSingle(string pk)
-        {
-            StatUniversityDropOutStudentViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-            return model;
-        }
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
@@ -226,6 +165,42 @@ namespace IP_Web.Service.Student.OpenData
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
 			return "學14-2.退學人數-以「校」統計";
+		}
+
+		public override IEnumerable<StatUniversityDropOutStudentViewModel> FilterExecuting(string Parameter)
+		{
+			IEnumerable<StatUniversityDropOutStudentViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
+			if (!string.IsNullOrEmpty(Parameter))
+			{
+				StatDropOutStudentParameterRequest parameters = ParameterTranslate.Deserialize<StatDropOutStudentParameterRequest>(Parameter);
+				if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+					FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), (x => x.ACTIVE.Equals("N")));
+				if (parameters.Year != null && parameters.Year.Length > 0)
+					FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+				if (parameters.Semester != null && parameters.Semester.Length > 0)
+					FilterData = FilterData.Where(x => parameters.Semester.Contains(x.SEMESTER.ToString()));
+				if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+					FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+				if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+					FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+				if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+					FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+				if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
+					FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+				if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+					FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+				if (parameters.Gender != null && parameters.Gender.Length > 0)
+					FilterData = FilterData.Where(x => parameters.Gender.Contains(x.GENDER_ID));
+
+				base.CurrentPageNumber = parameters.PageNumber;
+				base.CurrentPageSize = parameters.PageSize;
+			}
+			return FilterData;
+		}
+
+		public override CardModel GetTourCard(string Card, string Parameter)
+		{
+			throw new NotImplementedException();
 		}
 	}
 }

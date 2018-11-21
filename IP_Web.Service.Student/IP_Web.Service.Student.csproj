@@ -49,9 +49,14 @@
     <Compile Include="OpenData\Interface\ISirdUniversityParticipationService.cs" />
     <Compile Include="OpenData\Interface\IStatUniversityForeignGraduateStudentService.cs" />
     <Compile Include="OpenData\Interface\StatForeignGraduateStudentService.cs" />
+    <Compile Include="OpenData\PageParameter\SirdStudentOutsideSchoolTrainingParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdParticipationParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdFreshmanSourceParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatUniversitySuspendStudentParameterRequest.cs" />
     <Compile Include="OpenData\PageParameter\StatUniversityForeignGraduateStudentParameterRequest.cs" />
     <Compile Include="OpenData\PageParameter\StatForeignGraduateStudentParameterRequest.cs" />
     <Compile Include="OpenData\PageParameter\SirdUniversityParticipationParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\SirdUniversityStudentOutsideSchoolTrainingParameterRequest.cs" />
     <Compile Include="OpenData\SirdUniversityParticipationService.cs" />
     <Compile Include="OpenData\StatUniversityForeignGraduateStudentService.cs" />
     <Compile Include="OpenData\StatForeignGraduateStudentService.cs" />
@@ -152,7 +157,7 @@
     <Compile Include="OpenData\ViewModel\StatUniversityStudentViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatUniversitySuspendStudentViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="OpenData\PageParameter\DepartmentRegistrationRateParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatDepartmentRegistrationRatParameterRequest.cs" />
     <Compile Include="OpenData\PageParameter\ForeignStudentParameterRequest.cs" />
     <Compile Include="OpenData\PageParameter\SirdContinuingEducationAndExchangeStudentParameterRequest.cs" />
     <Compile Include="OpenData\PageParameter\SirdJointDualDegreeCaseParameterRequest.cs" />
@@ -171,7 +176,7 @@
     <Compile Include="OpenData\PageParameter\StatSystemRegistrationRateParameterRequest.cs" />
     <Compile Include="OpenData\PageParameter\StatUniversityGraduateStudentParameterRequest.cs" />
     <Compile Include="OpenData\PageParameter\StatUniversityRegistrationRateParameterRequest.cs" />
-    <Compile Include="OpenData\PageParameter\StatUniversityStudentParmeterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StatUniversityStudentParameterRequest.cs" />
     <Compile Include="OpenData\PageParameter\StudentParameterRequest.cs" />
   </ItemGroup>
   <ItemGroup>

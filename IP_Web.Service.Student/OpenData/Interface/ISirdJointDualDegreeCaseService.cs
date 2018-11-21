@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Student.OpenData.Interface
 {
-    public interface ISirdJointDualDegreeCaseService : IService<SirdJointDualDegreeCaseViewModel, OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW, ISirdJointDualDegreeCase>
+    public interface ISirdJointDualDegreeCaseService : IFilterBaseService<SirdJointDualDegreeCaseViewModel, OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW, ISirdJointDualDegreeCase>
     {
     }
 }

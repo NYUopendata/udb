@@ -30,7 +30,7 @@ using IP_Web.ReportBase.ExecuteResult;
 
 namespace OpenData.Controllers.Report.Student
 {
-    public class SirdUniversityStudentOutsideSchoolTrainingController : FilterBaseController<SirdUniversityStudentOutsideSchoolTrainingViewModel, OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW, ISirdUniversityStudentOutsideSchoolTraining>
+    public class SirdUniversityStudentOutsideSchoolTrainingController : ReportBaseController<SirdUniversityStudentOutsideSchoolTrainingViewModel, OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW, ISirdUniversityStudentOutsideSchoolTraining>
     {
 
         public SirdUniversityStudentOutsideSchoolTrainingController()
@@ -97,55 +97,7 @@ namespace OpenData.Controllers.Report.Student
         }
         public override IEnumerable<SirdUniversityStudentOutsideSchoolTrainingViewModel> FilterExecuting(string Parameter)
         {
-
-            StudentParameterRequest parameters = null;
-            IEnumerable<SirdUniversityStudentOutsideSchoolTrainingViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
-            if (!string.IsNullOrEmpty(Parameter))
-            {
-                parameters = ParameterTranslate.Deserialize<StudentParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                    FilterData = MemoryCache.Cache.Get(string.Format("{0}-{1}", "Audit", this.FormName), () => Service.GetAll(x => x.ACTIVE.Equals("N")));
-                //StudentParameterRequest parameters = ParameterTranslate.Deserialize<StudentParameterRequest>(Parameter);
-                if (parameters.Year != null && parameters.Year.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
-                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
-                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
-                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
-                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                //if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
-                    //FilterData = FilterData.Where(x => x.ISCED_ID.StartsWith(parameters.IscedId));
-                if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
-                    FilterData = FilterData.Where(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
-
-                //if (!string.IsNullOrEmpty(parameters.DepartmentName))
-                //{
-                    //FilterData = FilterData.Where(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
-                    /// 模糊比對，待修正，需計算字符編輯距離，才能得出最正確結果
-                    //List<string> strArray = new List<string>();
-                    //IEnumerator stringArray = parameters.DepartmentName.GetEnumerator();
-                    //while (stringArray.MoveNext())
-                    //{
-                    //    //政{ 1,1}|\n | 資{ 1,1}|\n | 管{ 1,1}|\n
-                    //    string strregexmatch = "{1,1}|\n";
-                    //    strArray.Add(string.Format("{0}{1}", stringArray.Current.ToString(), strregexmatch));
-                    //}
-                    //string regexparameter = string.Join("|", strArray.ToArray());
-                    //var rx = new Regex(regexparameter, RegexOptions.IgnoreCase);
-
-                    //var deviceIds = FilterDate.Select(x => x.D_4_COUNT).AsEnumerable();
-                    //var matchingIds = deviceIds.Where(name => rx.IsMatch(name)).ToList();
-                    //FilterDate = FilterDate.Where(x => matchingIds.Contains(x.D_4_COUNT));
-                //}
-                if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
-            }
-            return FilterData;
+			return Service.FilterExecuting(Parameter);			
         }
 
         //[ChildActionOnly]

@@ -6,12 +6,13 @@ using System.Web;
 
 namespace IP_Web.Service.Student.OpenData.PageParameter
 {
-    public class DepartmentRegistrationRateParameterRequest : ParameterRequest
+    public class SirdFreshmanSourceParameterRequest : ParameterRequest
     {
         public string[] Year { get; set; }
         public string[] BuildType { get; set; }
         public string[] UniversityType { get; set; }
         public string[] UniversityList { get; set; }
+
         public string UniversityKey { get; set; }
         /// <summary>
         /// 國際標準學科分類

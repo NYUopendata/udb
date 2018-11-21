@@ -12,10 +12,13 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Student.OpenData.PageParameter;
+using IP_Web.ReportBase.PageParameter;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatUniversityStudentService : ServiceBase<StatUniversityStudentViewModel, OPENDATA_STAT_S_UNIVERSITY_STUDENT_STATISTICS_REPORT_VIEW, StatUniversityStudent>, IStatUniversityStudentService
+    public class StatUniversityStudentService : FilterService<StatUniversityStudentViewModel, OPENDATA_STAT_S_UNIVERSITY_STUDENT_STATISTICS_REPORT_VIEW, StatUniversityStudent>, IStatUniversityStudentService
     {
         public StatUniversityStudentService()
             : this(new StatUniversityStudent())
@@ -25,68 +28,13 @@ namespace IP_Web.Service.Student.OpenData
         public StatUniversityStudentService(StatUniversityStudent obj)
             : base(obj)
         { }
+		        
 
-        public override IResult Validation(StatUniversityStudentViewModel entity)
-        {
-            Result result = new Result();
-            result.Success = true;
-            return result;
-        }
-
-        //private List<StatUniversityStudentViewModel> ReadData(Expression<Func<OPENDATA_STAT_S_UNIVERSITY_STUDENT_STATISTICS_REPORT_VIEW, bool>> whereCondition)
+        //public override StatUniversityStudentViewModel GetSingle(string pk)
         //{
-        //    List<StatUniversityStudentViewModel> resultTable;
-        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("OpenDataStatStudentStatisticsReportViewModel"))
-        //    {
-        //        var query = (from opendataStudent in db.OPENDATA_STAT_S_UNIVERSITY_STUDENT_STATISTICS_REPORT_VIEW.Where(whereCondition)
-        //                         //where opendataStudent.ACTIVE.Equals("Y") 
-        //                     select new StatUniversityStudentViewModel()
-        //                     {
-        //                         YEAR = opendataStudent.YEAR,
-        //                         SEMESTER = opendataStudent.SEMESTER,
-        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-        //                         //ISCED_ID = opendataStudent.ISCED_ID,
-        //                         HEIP_SYSTEM_ID = opendataStudent.HEIP_SYSTEM_ID,
-        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-        //                        //Z ISCED_NAME = opendataStudent.ISCED_NAME,
-        //                         HEIP_SYSTEM_NAME = opendataStudent.HEIP_SYSTEM_NAME,
-        //                         D_6_COUNT = (int)opendataStudent.D_6_COUNT,
-        //                         D_7_COUNT = (int)opendataStudent.D_7_COUNT,
-        //                         D_8_COUNT = (int)opendataStudent.D_8_COUNT,
-        //                         ACTIVE = opendataStudent.ACTIVE,
-        //                         SORTING_CODE = (int)opendataStudent.SORTING_CODE,
-        //                     }).OrderBy(x => x.YEAR)
-        //                     .ThenBy(x => x.UNIVERSITY_ID)
-        //                     .ThenBy(x => x.SEMESTER)
-        //                     //.ThenBy(x => x.ISCED_ID)
-        //                     .ThenBy(x => x.SORTING_CODE).AsNoTracking();
-        //        resultTable = query.ToList();
-        //        db.Dispose();
-        //    }
-
-        //    return resultTable.ToList();
+        //    StatUniversityStudentViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
+        //    return model;
         //}
-
-        //public override List<StatUniversityStudentViewModel> GetAll()
-        //{
-        //    return ReadData(x => x.ACTIVE.Equals("Y"));
-        //}
-
-        //public override List<StatUniversityStudentViewModel> GetAll(Expression<Func<OPENDATA_STAT_S_UNIVERSITY_STUDENT_STATISTICS_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    return ReadData(whereCondition);
-        //}
-
-        public override StatUniversityStudentViewModel GetSingle(string pk)
-        {
-            StatUniversityStudentViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-            return model;
-        }
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
@@ -124,6 +72,40 @@ namespace IP_Web.Service.Student.OpenData
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
 			return "學1-2.正式學籍在學學生人數-以「校(含學制班別)」統計";
+		}
+
+		public override IEnumerable<StatUniversityStudentViewModel> FilterExecuting(string Parameter)
+		{
+			IEnumerable<StatUniversityStudentViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
+			if (!string.IsNullOrEmpty(Parameter))
+			{
+				StatUniversityStudentParameterRequest parameters = ParameterTranslate.Deserialize<StatUniversityStudentParameterRequest>(Parameter);
+				if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+					FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), (x => x.ACTIVE.Equals("N")));
+				if (parameters.Year != null && parameters.Year.Length > 0)
+					FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+				if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+					FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+				if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+					FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+				if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+					FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+				if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+					FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+				if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
+					FilterData = FilterData.Where(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
+
+				if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
+					FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+				base.CurrentPageNumber = parameters.PageNumber;
+				base.CurrentPageSize = parameters.PageSize;
+			}
+			return FilterData;
+		}
+
+		public override CardModel GetTourCard(string Card, string Parameter)
+		{
+			throw new NotImplementedException();
 		}
 	}
 }

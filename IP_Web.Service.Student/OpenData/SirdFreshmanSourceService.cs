@@ -13,10 +13,13 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Student.OpenData.PageParameter;
+using IP_Web.ReportBase.PageParameter;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class SirdFreshmanSourceService : ServiceBase<SirdFreshmanSourceViewModel, OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW, SirdFreshmanSource>, ISirdFreshmanSourceService
+    public class SirdFreshmanSourceService : FilterService<SirdFreshmanSourceViewModel, OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW, SirdFreshmanSource>, ISirdFreshmanSourceService
     {
         public SirdFreshmanSourceService()
             : this(new SirdFreshmanSource())
@@ -27,66 +30,13 @@ namespace IP_Web.Service.Student.OpenData
             : base(obj)
         { }
 
-        public override IResult Validation(SirdFreshmanSourceViewModel entity)
-        {
-            Result result = new Result();
-            result.Success = true;
-            return result;
-        }
+      
 
-		//private List<SirdFreshmanSourceViewModel> ReadData(Expression<Func<OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW, bool>> whereCondition)
-		//{
-		//List<SirdFreshmanSourceViewModel> resultTable;
-		//    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("OpenDataSirdFreshmanSourceReportViewModel"))
-		//    {
-		//        var query = (from opendata in db.OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW.Where(whereCondition)
-		//                     //where opendataStudent.ACTIVE.Equals("Y") 
-		//                     select new SirdFreshmanSourceViewModel()
-		//                     {
-		//                         YEAR = (int)opendata.YEAR,                                 
-		//                         UNIVERSITY_ID = opendata.UNIVERSITY_ID,
-		//                         UNIVERSITY_KEY = opendata.UNIVERSITY_KEY,
-		//                         BUILD_TYPE_ID = opendata.BUILD_TYPE_ID,
-		//                         UNIVERSITY_TYPE_ID = opendata.UNIVERSITY_TYPE_ID,                                 
-		//                         HEIP_SYSTEM_ID = opendata.HEIP_SYSTEM_ID,
-		//                         BUILD_TYPE_NAME = opendata.BUILD_TYPE_NAME,
-		//                         UNIVERSITY_TYPE_NAME = opendata.UNIVERSITY_TYPE_NAME,
-		//                         UNIVERSITY_NAME = opendata.UNIVERSITY_NAME,                                 
-		//                         HEIP_SYSTEM_NAME = opendata.HEIP_SYSTEM_NAME,
-		//                         CITY = opendata.CITY,
-		//                         TOWN = opendata.TOWN,
-		//                         D_6_COUNT = (int)opendata.D_6_COUNT,
-		//                         D_7_COUNT = (int)opendata.D_7_COUNT,
-		//                         D_8_COUNT = (int)opendata.D_8_COUNT,
-		//                         ACTIVE = opendata.ACTIVE,
-		//                         SORTING_CODE = (int)opendata.SORTING_CODE,
-		//                     }).OrderBy(x => x.YEAR)
-		//                     .ThenBy(x => x.UNIVERSITY_ID)
-		//                     .ThenBy(x => x.SORTING_CODE).AsNoTracking();
-		//        resultTable = query.ToList();
-		//        db.Dispose();
-		//    }
-
-		//    return resultTable.ToList();
-		//}
-
-		//public override List<SirdFreshmanSourceViewModel> GetAll()
-		//{
-		//	return Entity.GetQueryable().Where(x => x.ACTIVE.Equals("Y")).Select(AutoMapper.Mapper.Map<OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW, SirdFreshmanSourceViewModel>).ToList();
-		//	//return ReadData(x => x.ACTIVE.Equals("Y"));
-		//}
-
-		//public override List<SirdFreshmanSourceViewModel> GetAll(Expression<Func<OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW, bool>> whereCondition)
-		//{
-		//    return Entity.GetQueryable().Where(whereCondition).Select(AutoMapper.Mapper.Map<OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW, SirdFreshmanSourceViewModel>).ToList();
-		//    //return ReadData(whereCondition);
-		//}
-
-		public override SirdFreshmanSourceViewModel GetSingle(string pk)
-        {
-            SirdFreshmanSourceViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-            return model;
-        }
+		//public override SirdFreshmanSourceViewModel GetSingle(string pk)
+  //      {
+  //          SirdFreshmanSourceViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
+  //          return model;
+  //      }
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
@@ -123,5 +73,62 @@ namespace IP_Web.Service.Student.OpenData
 		{
             return "學15.日間學制學士班(含副學士)一年級入學新生來源表-以「校(含學制班別)」統計";
         }
+
+		public override IEnumerable<SirdFreshmanSourceViewModel> FilterExecuting(string Parameter)
+		{
+			SirdFreshmanSourceParameterRequest parameters = null;
+			IEnumerable<SirdFreshmanSourceViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true),(x => x.ACTIVE.Equals("Y")));
+			if (!string.IsNullOrEmpty(Parameter))
+			{
+				parameters = ParameterTranslate.Deserialize<SirdFreshmanSourceParameterRequest>(Parameter);
+				if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+					FilterData =GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), (x => x.ACTIVE.Equals("N")));
+				//StudentParameterRequest parameters = ParameterTranslate.Deserialize<StudentParameterRequest>(Parameter);
+				if (parameters.Year != null && parameters.Year.Length > 0)
+					FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+				if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+					FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+				if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+					FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+				if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+					FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+				if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+					FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+				//if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
+				//FilterData = FilterData.Where(x => x.ISCED_ID.StartsWith(parameters.IscedId));
+				if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
+					FilterData = FilterData.Where(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
+
+				//if (!string.IsNullOrEmpty(parameters.DepartmentName))
+				//{
+				//FilterData = FilterData.Where(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
+				/// 模糊比對，待修正，需計算字符編輯距離，才能得出最正確結果
+				//List<string> strArray = new List<string>();
+				//IEnumerator stringArray = parameters.DepartmentName.GetEnumerator();
+				//while (stringArray.MoveNext())
+				//{
+				//    //政{ 1,1}|\n | 資{ 1,1}|\n | 管{ 1,1}|\n
+				//    string strregexmatch = "{1,1}|\n";
+				//    strArray.Add(string.Format("{0}{1}", stringArray.Current.ToString(), strregexmatch));
+				//}
+				//string regexparameter = string.Join("|", strArray.ToArray());
+				//var rx = new Regex(regexparameter, RegexOptions.IgnoreCase);
+
+				//var deviceIds = FilterDate.Select(x => x.D_4_COUNT).AsEnumerable();
+				//var matchingIds = deviceIds.Where(name => rx.IsMatch(name)).ToList();
+				//FilterDate = FilterDate.Where(x => matchingIds.Contains(x.D_4_COUNT));
+				//}
+				if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
+					FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+				base.CurrentPageNumber = parameters.PageNumber;
+				base.CurrentPageSize = parameters.PageSize;
+			}
+			return FilterData;
+		}
+
+		public override CardModel GetTourCard(string Card, string Parameter)
+		{
+			throw new NotImplementedException();
+		}
 	}
 }

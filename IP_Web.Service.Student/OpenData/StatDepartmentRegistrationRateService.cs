@@ -12,10 +12,13 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Student.OpenData.PageParameter;
+using IP_Web.ReportBase.PageParameter;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatDepartmentRegistrationRateService : ServiceBase<StatDepartmentRegistrationRateViewModel, OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW, StatDepartmentRegistrationRate>, IStatDepartmentRegistrationRateService
+    public class StatDepartmentRegistrationRateService : FilterService<StatDepartmentRegistrationRateViewModel, OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW, StatDepartmentRegistrationRate>, IStatDepartmentRegistrationRateService
     {
         public StatDepartmentRegistrationRateService()
             : this(new StatDepartmentRegistrationRate())
@@ -25,75 +28,13 @@ namespace IP_Web.Service.Student.OpenData
         public StatDepartmentRegistrationRateService(StatDepartmentRegistrationRate obj)
             : base(obj)
         { }
+		       
 
-        public override IResult Validation(StatDepartmentRegistrationRateViewModel entity)
-        {
-            Result result = new Result();
-            result.Success = true;
-            return result;
-        }
-
-        //private List<StatDepartmentRegistrationRateViewModel> ReadData(Expression<Func<OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW, bool>> whereCondition)
+        //public override StatDepartmentRegistrationRateViewModel GetSingle(string pk)
         //{
-        //    List<StatDepartmentRegistrationRateViewModel> resultTable;
-        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("StatDepartmentRegistrationRateStatisticsReportViewModel"))
-        //    {
-        //        var query = (from opendataStudent in db.OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW.Where(whereCondition)
-        //                         //where opendataStudent.ACTIVE.Equals("Y") 
-        //                     select new StatDepartmentRegistrationRateViewModel()
-        //                     {
-        //                         YEAR = opendataStudent.YEAR,
-        //                         SEMESTER = opendataStudent.SEMESTER,
-        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-        //                         ISCED_ID = opendataStudent.ISCED_ID,
-        //                         DNS_ID = opendataStudent.DNS_ID,
-        //                         LEVEL_ID = opendataStudent.LEVEL_ID,
-        //                         HEIP_SYSTEM_ID = opendataStudent.HEIP_SYSTEM_ID,
-        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-        //                         ISCED_NAME = opendataStudent.ISCED_NAME,
-        //                         HEIP_SYSTEM_NAME = opendataStudent.HEIP_SYSTEM_NAME,
-        //                         DNS_NAME = opendataStudent.DNS_NAME,
-        //                         LEVEL_NAME = opendataStudent.LEVEL_NAME,
-        //                         D_5_COUNT =opendataStudent.D_5_COUNT,
-        //                         D_6_COUNT =opendataStudent.D_6_COUNT,
-        //                         D_7_COUNT = opendataStudent.D_7_COUNT,
-        //                         D_8_COUNT =opendataStudent.D_8_COUNT.Value,
-        //                         D_9_COUNT =opendataStudent.D_9_COUNT,
-        //                         D_10_COUNT = opendataStudent.D_10_COUNT,
-        //                         ACTIVE = opendataStudent.ACTIVE,
-        //                         SORTING_CODE = opendataStudent.SORTING_CODE.Value,
-        //                     }).OrderBy(x => x.YEAR)
-        //                     .ThenBy(x => x.UNIVERSITY_ID)
-        //                     .ThenBy(x => x.SEMESTER)
-        //                     .ThenBy(x => x.ISCED_ID)
-        //                     .ThenBy(x => x.SORTING_CODE).AsNoTracking();
-        //        resultTable = query.ToList();
-        //        db.Dispose();
-        //    }
-
-        //    return resultTable.ToList();
+        //    StatDepartmentRegistrationRateViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
+        //    return model;
         //}
-
-        //public override List<StatDepartmentRegistrationRateViewModel> GetAll()
-        //{
-        //    return ReadData(x => x.ACTIVE.Equals("Y"));
-        //}
-
-        //public override List<StatDepartmentRegistrationRateViewModel> GetAll(Expression<Func<OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    return ReadData(whereCondition);
-        //}
-
-        public override StatDepartmentRegistrationRateViewModel GetSingle(string pk)
-        {
-            StatDepartmentRegistrationRateViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-            return model;
-        }
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
@@ -139,6 +80,63 @@ namespace IP_Web.Service.Student.OpenData
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
 			return "學12-1.新生註冊率-以「系(所)」統計";
+		}
+
+		public override IEnumerable<StatDepartmentRegistrationRateViewModel> FilterExecuting(string Parameter)
+		{
+			IEnumerable<StatDepartmentRegistrationRateViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
+			if (!string.IsNullOrEmpty(Parameter))
+			{
+				StatDepartmentRegistrationRatParameterRequest parameters = ParameterTranslate.Deserialize<StatDepartmentRegistrationRatParameterRequest>(Parameter);
+				if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+					FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), (x => x.ACTIVE.Equals("N")));
+				if (parameters.Year != null && parameters.Year.Length > 0)
+					FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+				if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+					FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+				if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+					FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+				if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+					FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+				if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+					FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+				if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
+					FilterData = FilterData.Where(x => x.ISCED_ID.StartsWith(parameters.IscedId));
+				if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
+					FilterData = FilterData.Where(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
+				if (!string.IsNullOrEmpty(parameters.DepartmentName))
+				{
+					FilterData = FilterData.Where(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
+					/// 模糊比對，待修正，需計算字符編輯距離，才能得出最正確結果
+					//List<string> strArray = new List<string>();
+					//IEnumerator stringArray = departmentName.GetEnumerator();
+					//while (stringArray.MoveNext())
+					//{
+					//    //政{ 1,1}|\n | 資{ 1,1}|\n | 管{ 1,1}|\n
+					//    string strregexmatch = "{1,1}|\n";
+					//    strArray.Add(string.Format("{0}{1}", stringArray.Current.ToString(), strregexmatch));
+					//}
+					//string regexparameter = string.Join("|", strArray.ToArray());
+					//var rx = new Regex(regexparameter, RegexOptions.IgnoreCase);
+
+					//var deviceIds = FilterDate.Select(x => x.D_4_COUNT).AsEnumerable();
+					//var matchingIds = deviceIds.Where(name => rx.IsMatch(name)).ToList();
+					//FilterDate = FilterDate.Where(x => matchingIds.Contains(x.D_4_COUNT));
+				}
+				if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
+					FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+
+
+				base.CurrentPageNumber = parameters.PageNumber;
+				base.CurrentPageSize = parameters.PageSize;
+			}
+
+			return FilterData;
+		}
+
+		public override CardModel GetTourCard(string Card, string Parameter)
+		{
+			throw new NotImplementedException();
 		}
 	}
 }

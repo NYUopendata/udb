@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Student.OpenData.Interface
 {
-    public interface IStatSystemRegistrationRateService : IService<StatSystemRegistrationRateViewModel, OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW, IStatSystemRegistrationRate>
+    public interface IStatSystemRegistrationRateService : IFilterBaseService<StatSystemRegistrationRateViewModel, OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW, IStatSystemRegistrationRate>
     {
     }
 }
