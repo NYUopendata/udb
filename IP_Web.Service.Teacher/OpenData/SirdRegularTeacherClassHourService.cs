@@ -12,10 +12,13 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Teacher.PageParameter;
+using IP_Web.ReportBase.PageParameter;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class SirdRegularTeacherClassHourService : ServiceBase<SirdRegularTeacherClassHourViewModel, OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW, SirdRegularTeacherClassHour>, ISirdRegularTeacherClassHourService
+    public class SirdRegularTeacherClassHourService : FilterService<SirdRegularTeacherClassHourViewModel, OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW, SirdRegularTeacherClassHour>, ISirdRegularTeacherClassHourService
     {
         public SirdRegularTeacherClassHourService()
             : this(new SirdRegularTeacherClassHour())
@@ -26,65 +29,12 @@ namespace IP_Web.Service.Teacher.OpenData
             : base(obj)
         { }
 
-        public override IResult Validation(SirdRegularTeacherClassHourViewModel entity)
-        {
-            Result result = new Result();
-            result.Success = true;
-            return result;
-        }
-
-        //private List<SirdRegularTeacherClassHourViewModel> ReadData(Expression<Func<OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW, bool>> whereCondition)
+       
+        //public override SirdRegularTeacherClassHourViewModel GetSingle(string pk)
         //{
-        //    List<SirdRegularTeacherClassHourViewModel> resultTable;
-        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdRegularTeacherStatisticsClassHourReportViewModel"))
-        //    {
-        //        var query = (from opendataStudent in db.OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW.Where(whereCondition)
-        //                         //where opendataStudent.ACTIVE.Equals("Y") 
-        //                     select new SirdRegularTeacherClassHourViewModel()
-        //                     {
-        //                         YEAR = opendataStudent.YEAR,
-        //                         SEMESTER = opendataStudent.SEMESTER,
-        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-        //                         ISCED_ID = opendataStudent.ISCED_ID,
-        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-        //                         ISCED_NAME = opendataStudent.ISCED_NAME,
-        //                         D_5_COUNT = opendataStudent.D_5_COUNT.Value,
-        //                         D_6_COUNT = opendataStudent.D_6_COUNT.Value,
-        //                         D_7_COUNT = opendataStudent.D_7_COUNT.Value,
-        //                         D_8_COUNT = opendataStudent.D_8_COUNT.Value,
-        //                         D_9_COUNT = opendataStudent.D_9_COUNT.Value,
-        //                         ACTIVE = opendataStudent.ACTIVE
-        //                     }).OrderBy(x => x.YEAR)
-        //                     .ThenBy(x => x.UNIVERSITY_ID)
-        //                     .ThenBy(x => x.SEMESTER)
-        //                     .ThenBy(x => x.ISCED_ID).AsNoTracking();
-        //        resultTable = query.ToList();
-        //        db.Dispose();
-        //    }
-
-        //    return resultTable.ToList();
+        //    SirdRegularTeacherClassHourViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
+        //    return model;
         //}
-
-        //public override List<SirdRegularTeacherClassHourViewModel> GetAll()
-        //{
-        //    return ReadData(x => x.ACTIVE.Equals("Y"));
-        //}
-
-        //public override List<SirdRegularTeacherClassHourViewModel> GetAll(Expression<Func<OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    return ReadData(whereCondition);
-        //}
-
-        public override SirdRegularTeacherClassHourViewModel GetSingle(string pk)
-        {
-            SirdRegularTeacherClassHourViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-            return model;
-        }
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
@@ -122,6 +72,56 @@ namespace IP_Web.Service.Teacher.OpenData
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
 			return "教4-1.專任教師每週授課時數-以「系(所)」統計";
+		}
+
+		public override IEnumerable<SirdRegularTeacherClassHourViewModel> FilterExecuting(string Parameter)
+		{
+			IEnumerable<SirdRegularTeacherClassHourViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
+			if (!string.IsNullOrEmpty(Parameter))
+			{
+				SirdRegularTeacherClassHourParameterRequest parameters = ParameterTranslate.Deserialize<SirdRegularTeacherClassHourParameterRequest>(Parameter);
+				if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+					FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+				if (parameters.Year != null && parameters.Year.Length > 0)
+					FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+				if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+					FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+				if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+					FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+				if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+					FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+				if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+					FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+				if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
+					FilterData = FilterData.Where(x => x.ISCED_ID.StartsWith(parameters.IscedId));
+				if (!string.IsNullOrEmpty(parameters.DepartmentName))
+				{
+					FilterData = FilterData.Where(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
+					/// 模糊比對，待修正，需計算字符編輯距離，才能得出最正確結果
+					//List<string> strArray = new List<string>();
+					//IEnumerator stringArray = departmentName.GetEnumerator();
+					//while (stringArray.MoveNext())
+					//{
+					//    //政{ 1,1}|\n | 資{ 1,1}|\n | 管{ 1,1}|\n
+					//    string strregexmatch = "{1,1}|\n";
+					//    strArray.Add(string.Format("{0}{1}", stringArray.Current.ToString(), strregexmatch));
+					//}
+					//string regexparameter = string.Join("|", strArray.ToArray());
+					//var rx = new Regex(regexparameter, RegexOptions.IgnoreCase);
+
+					//var deviceIds = FilterDate.Select(x => x.D_4_COUNT).AsEnumerable();
+					//var matchingIds = deviceIds.Where(name => rx.IsMatch(name)).ToList();
+					//FilterDate = FilterDate.Where(x => matchingIds.Contains(x.D_4_COUNT));
+				}
+				base.CurrentPageNumber = parameters.PageNumber;
+				base.CurrentPageSize = parameters.PageSize;
+			}
+			return FilterData;
+		}
+
+		public override CardModel GetTourCard(string Card, string Parameter)
+		{
+			throw new NotImplementedException();
 		}
 	}
 }

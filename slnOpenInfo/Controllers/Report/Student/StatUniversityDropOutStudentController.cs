@@ -96,10 +96,7 @@ namespace OpenData.Controllers.Report.Student
 				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 			}
         }
-        public override IEnumerable<StatUniversityDropOutStudentViewModel> FilterExecuting(string Parameter)
-        {
-			return Service.FilterExecuting(Parameter);			
-        }
+     
 
         public override Result Initial(FormDataRequest Parameter)
         {

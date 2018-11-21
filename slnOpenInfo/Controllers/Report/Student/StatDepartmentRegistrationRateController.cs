@@ -84,11 +84,7 @@ namespace OpenData.Controllers.Report.Student
 				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
             }
         }
-        public override IEnumerable<StatDepartmentRegistrationRateViewModel> FilterExecuting(string Parameter)
-        {
-			return Service.FilterExecuting(Parameter);			
-        }
-
+       
         //[ChildActionOnly]
         public ActionResult TourCard(string Parameter)
         {
@@ -158,7 +154,7 @@ namespace OpenData.Controllers.Report.Student
                     Parameter.PageSize = DefaultPageSize;
                 if (FormModel.DataList == null)
                 {
-                    FormModel.DataList = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll()).AsPagination(Parameter.PageNumber, Parameter.PageSize);
+                    FormModel.DataList = MemoryCache.Cache.Get(Service.ExportSheetFormName(true), () => Service.GetAll()).AsPagination(Parameter.PageNumber, Parameter.PageSize);
                 }
                 FormModel.PageNumber = Parameter.PageNumber;
                 FormModel.PageSize = Parameter.PageSize;

@@ -84,10 +84,7 @@ namespace OpenData.Controllers.Report.Teahcer
                 return columnList;
             }
         }
-        public override IEnumerable<SirdEmplotmentCounselorViewModel> FilterExecuting(string Parameter)
-        {
-            return Service.FilterExecuting(Parameter);
-        }
+    
 
         //[ChildActionOnly]
         public ActionResult TourCard(string Card, string Parameter)
@@ -101,7 +98,7 @@ namespace OpenData.Controllers.Report.Teahcer
         public ActionResult TourFilter(string Parameter)
         {
             TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<SirdEmplotmentCounselorViewModel> FilterDate = Service.FilterExecuting(Parameter);
+            IEnumerable<SirdEmplotmentCounselorViewModel> FilterDate = FilterExecuting(Parameter);
             FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
             FormModel.PageNumber = Param.PageNumber;
             FormModel.PageSize = Param.PageSize;

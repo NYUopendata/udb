@@ -85,10 +85,7 @@ namespace OpenData.Controllers.Report.Student
 				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 			}
         }
-        public override IEnumerable<StatStudentChinaViewModel> FilterExecuting(string Parameter)
-        {
-			return Service.FilterExecuting(Parameter);			
-        }
+        
 
         //[ChildActionOnly]
         public ActionResult TourCard(string Parameter)
@@ -115,7 +112,7 @@ namespace OpenData.Controllers.Report.Student
         public IEnumerable<StatStudentChinaViewModel> FilterAction(string Parameter)
         {
             TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<StatStudentChinaViewModel> FilterDate = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
+            IEnumerable<StatStudentChinaViewModel> FilterDate = MemoryCache.Cache.Get(Service.ExportSheetFormName(true), () => Service.GetAll());
             if (Param.UniversityId != null && Param.UniversityId.Length > 0)
                 FilterDate = FilterDate.Where(x => x.UNIVERSITY_KEY.Equals(Param.UniversityKey));
             if (Param.IscedId != null && Param.IscedId.Length > 0 && Param.IscedId != "N")

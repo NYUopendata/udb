@@ -104,10 +104,7 @@ namespace OpenData.Controllers.Report.Student
 				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
             }
         }
-        public override IEnumerable<StatSuspendStudentViewModel> FilterExecuting(string Parameter)
-        {
-            return Service.FilterExecuting(Parameter);
-        }
+     
 
         //[ChildActionOnly]
         public ActionResult TourCard(string Card, string Parameter)
@@ -122,7 +119,7 @@ namespace OpenData.Controllers.Report.Student
         {
             TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
 
-            IEnumerable<StatSuspendStudentViewModel> FilterDate = Service.FilterExecuting(Parameter);
+            IEnumerable<StatSuspendStudentViewModel> FilterDate = FilterExecuting(Parameter);
 
             FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
             FormModel.PageNumber = Param.PageNumber;

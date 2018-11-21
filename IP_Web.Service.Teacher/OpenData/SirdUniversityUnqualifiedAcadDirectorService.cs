@@ -12,10 +12,13 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Teacher.PageParameter;
+using IP_Web.ReportBase.PageParameter;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class SirdUniversityUnqualifiedAcadDirectorService : ServiceBase<SirdUniversityUnqualifiedAcadDirectorViewModel, OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW, SirdUniversityUnqualifiedAcadDirector>, ISirdUniversityUnqualifiedAcadDirectorService
+    public class SirdUniversityUnqualifiedAcadDirectorService : FilterService<SirdUniversityUnqualifiedAcadDirectorViewModel, OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW, SirdUniversityUnqualifiedAcadDirector>, ISirdUniversityUnqualifiedAcadDirectorService
 	{
         public SirdUniversityUnqualifiedAcadDirectorService()
             : this(new SirdUniversityUnqualifiedAcadDirector())
@@ -26,58 +29,12 @@ namespace IP_Web.Service.Teacher.OpenData
             : base(obj)
         { }
 
-        public override IResult Validation(SirdUniversityUnqualifiedAcadDirectorViewModel entity)
-        {
-            Result result = new Result();
-            result.Success = true;
-            return result;
-        }
-
-        //private List<SirdUniversityUnqualifiedAcadDirectorViewModel> ReadData(Expression<Func<OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    List<SirdUniversityUnqualifiedAcadDirectorViewModel> resultTable;
-        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdUniversityUnqualifiedAcadDirectorViewModel"))
-        //    {
-        //        var query = (from opendataStudent in db.OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW.Where(whereCondition)
-        //                         //where opendataStudent.ACTIVE.Equals("Y") 
-        //                     select new SirdUniversityUnqualifiedAcadDirectorViewModel()
-        //                     {
-        //                         YEAR = opendataStudent.YEAR,                                 
-        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,                                 
-        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-        //                         D_5_COUNT=opendataStudent.D_5_COUNT,
-        //                         D_6_COUNT=opendataStudent.D_6_COUNT,                                 
-                                
-        //                         ACTIVE = opendataStudent.ACTIVE
-        //                     }).OrderBy(x => x.YEAR)
-        //                     .ThenBy(x => x.UNIVERSITY_ID).AsNoTracking();
-        //        resultTable = query.ToList();
-        //        db.Dispose();
-        //    }
-
-        //    return resultTable.ToList();
-        //}
-
-        //public override List<SirdUniversityUnqualifiedAcadDirectorViewModel> GetAll()
-        //{
-        //    return ReadData(x => x.ACTIVE.Equals("Y"));
-        //}
-
-        //public override List<SirdUniversityUnqualifiedAcadDirectorViewModel> GetAll(Expression<Func<OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    return ReadData(whereCondition);
-        //}
-
-        public override SirdUniversityUnqualifiedAcadDirectorViewModel GetSingle(string pk)
-        {
-			SirdUniversityUnqualifiedAcadDirectorViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-            return model;
-        }
+        
+   //     public override SirdUniversityUnqualifiedAcadDirectorViewModel GetSingle(string pk)
+   //     {
+			//SirdUniversityUnqualifiedAcadDirectorViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
+   //         return model;
+   //     }
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
@@ -116,6 +73,36 @@ namespace IP_Web.Service.Teacher.OpenData
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
 			return "教13. 學校學術主管不符合聘任資格統計表-以「校」統計";
+		}
+
+		public override IEnumerable<SirdUniversityUnqualifiedAcadDirectorViewModel> FilterExecuting(string Parameter)
+		{
+			IEnumerable<SirdUniversityUnqualifiedAcadDirectorViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
+			if (!string.IsNullOrEmpty(Parameter))
+			{
+				SirdUniversityUnqualifiedAcadDirectorParameterRequest parameters = ParameterTranslate.Deserialize<SirdUniversityUnqualifiedAcadDirectorParameterRequest>(Parameter);
+				if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+					FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+				if (parameters.Year != null && parameters.Year.Length > 0)
+					FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+				if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+					FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+				if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+					FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+				if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+					FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+				if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+					FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+
+				base.CurrentPageNumber = parameters.PageNumber;
+				base.CurrentPageSize = parameters.PageSize;
+			}
+			return FilterData;
+		}
+
+		public override CardModel GetTourCard(string Card, string Parameter)
+		{
+			throw new NotImplementedException();
 		}
 	}
 }

@@ -92,11 +92,7 @@ namespace OpenData.Controllers.Report.Student
 				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 			}
         }
-        public override IEnumerable<StatUniversityGraduateStudentViewModel> FilterExecuting(string Parameter)
-        {
-			return Service.FilterExecuting(Parameter);
-			
-        }
+       
 
         //[ChildActionOnly]
         public ActionResult TourCard(string Parameter)

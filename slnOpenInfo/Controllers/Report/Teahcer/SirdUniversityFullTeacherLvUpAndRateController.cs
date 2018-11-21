@@ -26,7 +26,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class SirdUniversityFullTeacherLvUpAndRateController : FilterBaseController<SirdUniversityFullTeacherLvUpAndRateViewModel, OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW, ISirdUniversityFullTeacherLvUpAndRate>
+    public class SirdUniversityFullTeacherLvUpAndRateController : ReportBaseController<SirdUniversityFullTeacherLvUpAndRateViewModel, OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW, ISirdUniversityFullTeacherLvUpAndRate>
     {
 
         public SirdUniversityFullTeacherLvUpAndRateController()
@@ -95,48 +95,7 @@ namespace OpenData.Controllers.Report.Teahcer
 				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 			}
         }
-        public override IEnumerable<SirdUniversityFullTeacherLvUpAndRateViewModel> FilterExecuting(string Parameter)
-        {
-            IEnumerable<SirdUniversityFullTeacherLvUpAndRateViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
-            if (!string.IsNullOrEmpty(Parameter))
-            {
-				SirdUniversityFullTeacherLvUpAndRateParameterRequest parameters = ParameterTranslate.Deserialize<SirdUniversityFullTeacherLvUpAndRateParameterRequest>(Parameter);
-                if (parameters.Year != null && parameters.Year.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
-                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
-                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
-                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
-                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                //if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
-                //    FilterData = FilterData.Where(x => x.ISCED_ID.StartsWith(parameters.IscedId));
-                //if (!string.IsNullOrEmpty(parameters.DepartmentName))
-                //{
-                //    FilterData = FilterData.Where(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
-                //    /// 模糊比對，待修正，需計算字符編輯距離，才能得出最正確結果
-                //    //List<string> strArray = new List<string>();
-                //    //IEnumerator stringArray = departmentName.GetEnumerator();
-                //    //while (stringArray.MoveNext())
-                //    //{
-                //    //    //政{ 1,1}|\n | 資{ 1,1}|\n | 管{ 1,1}|\n
-                //    //    string strregexmatch = "{1,1}|\n";
-                //    //    strArray.Add(string.Format("{0}{1}", stringArray.Current.ToString(), strregexmatch));
-                //    //}
-                //    //string regexparameter = string.Join("|", strArray.ToArray());
-                //    //var rx = new Regex(regexparameter, RegexOptions.IgnoreCase);
-
-                //    //var deviceIds = FilterDate.Select(x => x.D_4_COUNT).AsEnumerable();
-                //    //var matchingIds = deviceIds.Where(name => rx.IsMatch(name)).ToList();
-                //    //FilterDate = FilterDate.Where(x => matchingIds.Contains(x.D_4_COUNT));
-                //}
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
-            }
-            return FilterData;
-        }
+     
 
         //[ChildActionOnly]
         public ActionResult TourCard(string Parameter)

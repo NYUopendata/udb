@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Teacher.OpenData.Interface
 {
-    public interface ISirdRegularTeacherClassHourService : IService<SirdRegularTeacherClassHourViewModel, OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW, ISirdRegularTeacherClassHour>
+    public interface ISirdRegularTeacherClassHourService : IFilterBaseService<SirdRegularTeacherClassHourViewModel, OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW, ISirdRegularTeacherClassHour>
     {
 
     }

@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Teacher.OpenData.Interface
 {
-    public interface ISirdUniversityUnqualifiedAcadDirectorService : IService<SirdUniversityUnqualifiedAcadDirectorViewModel, OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW, ISirdUniversityUnqualifiedAcadDirector>
+    public interface ISirdUniversityUnqualifiedAcadDirectorService : IFilterBaseService<SirdUniversityUnqualifiedAcadDirectorViewModel, OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW, ISirdUniversityUnqualifiedAcadDirector>
     {
     }
 }

@@ -12,10 +12,13 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Teacher.PageParameter;
+using IP_Web.ReportBase.PageParameter;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class StatUniversityRegularTeacherYearRatioService : ServiceBase<StatUniversityRegularTeacherYearRatioViewModel, OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW, StatUniversityRegularTeacherYearRatio>, IStatUniversityRegularTeacherYearRatioService
+    public class StatUniversityRegularTeacherYearRatioService : FilterService<StatUniversityRegularTeacherYearRatioViewModel, OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW, StatUniversityRegularTeacherYearRatio>, IStatUniversityRegularTeacherYearRatioService
     {
         public StatUniversityRegularTeacherYearRatioService()
             : this(new StatUniversityRegularTeacherYearRatio())
@@ -26,64 +29,7 @@ namespace IP_Web.Service.Teacher.OpenData
             : base(obj)
         { }
 
-        public override IResult Validation(StatUniversityRegularTeacherYearRatioViewModel entity)
-        {
-            Result result = new Result();
-            result.Success = true;
-            return result;
-        }
-
-        //private List<StatUniversityRegularTeacherYearRatioViewModel> ReadData(Expression<Func<OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    List<StatUniversityRegularTeacherYearRatioViewModel> resultTable;
-        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("StatUniversityRegularTeacherYearRatioStatisticsReportViewModel"))
-        //    {
-        //        var query = (from opendataStudent in db.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW.Where(whereCondition)
-        //                         //where opendataStudent.ACTIVE.Equals("Y") 
-        //                     select new StatUniversityRegularTeacherYearRatioViewModel()
-        //                     {
-        //                         YEAR = opendataStudent.YEAR,                                
-        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,                                 
-        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-        //                         CURRENT_TEACHER_COUNT=opendataStudent.CURRENT_TEACHER_COUNT,
-        //                         NEARLY_1_TEACHER_COUNT=opendataStudent.NEARLY_1_TEACHER_COUNT,
-        //                         NEARLY_2_TEACHER_COUNT = opendataStudent.NEARLY_2_TEACHER_COUNT,
-        //                         NEARLY_3_TEACHER_COUNT = opendataStudent.NEARLY_3_TEACHER_COUNT,
-        //                         CURRENT_GROWTH_RATE = opendataStudent.CURRENT_GROWTH_RATE,
-        //                         NEARLY_1_GROWTH_RATE = opendataStudent.NEARLY_1_GROWTH_RATE,
-        //                         NEARLY_2_GROWTH_RATE = opendataStudent.NEARLY_2_GROWTH_RATE,
-                                
-        //                         ACTIVE = opendataStudent.ACTIVE
-        //                     }).OrderBy(x => x.YEAR)
-        //                     .ThenBy(x => x.UNIVERSITY_ID)                             
-        //                     .AsNoTracking();
-        //        resultTable = query.ToList();
-        //        db.Dispose();
-        //    }
-
-        //    return resultTable.ToList();
-        //}
-
-        //public override List<StatUniversityRegularTeacherYearRatioViewModel> GetAll()
-        //{
-        //    return ReadData(x => x.ACTIVE.Equals("Y"));
-        //}
-
-        //public override List<StatUniversityRegularTeacherYearRatioViewModel> GetAll(Expression<Func<OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    return ReadData(whereCondition);
-        //}
-
-        public override StatUniversityRegularTeacherYearRatioViewModel GetSingle(string pk)
-        {
-            StatUniversityRegularTeacherYearRatioViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-            return model;
-        }
+       
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
@@ -130,6 +76,36 @@ namespace IP_Web.Service.Teacher.OpenData
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
 			return "教6.近3年專任教師數增減比率-以「校」統計";
+		}
+
+		public override IEnumerable<StatUniversityRegularTeacherYearRatioViewModel> FilterExecuting(string Parameter)
+		{
+			IEnumerable<StatUniversityRegularTeacherYearRatioViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
+			if (!string.IsNullOrEmpty(Parameter))
+			{
+				StatUniversityRegularTeacherYearRatioParameterRequest parameters = ParameterTranslate.Deserialize<StatUniversityRegularTeacherYearRatioParameterRequest>(Parameter);
+				if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+					FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+				if (parameters.Year != null && parameters.Year.Length > 0)
+					FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+				if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+					FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+				if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+					FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+				if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+					FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+				if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+					FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+
+				base.CurrentPageNumber = parameters.PageNumber;
+				base.CurrentPageSize = parameters.PageSize;
+			}
+			return FilterData;
+		}
+
+		public override CardModel GetTourCard(string Card, string Parameter)
+		{
+			throw new NotImplementedException();
 		}
 	}
 }
