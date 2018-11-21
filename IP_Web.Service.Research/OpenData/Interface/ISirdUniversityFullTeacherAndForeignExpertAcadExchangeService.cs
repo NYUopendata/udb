@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Research.OpenData.Interface
 {
-    public interface ISirdUniversityFullTeacherAndForeignExpertAcadExchangeService : IService<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel, OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW, ISirdUniversityFullTeacherAndForeignExpertAcadExchange>
+    public interface ISirdUniversityFullTeacherAndForeignExpertAcadExchangeService : IFilterBaseService<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel, OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW, ISirdUniversityFullTeacherAndForeignExpertAcadExchange>
     {
     }
 }

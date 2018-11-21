@@ -2,8 +2,11 @@
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Research.OpenData;
 using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.ReportBase.PageParameter;
+using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.Research.OpenData.Interface;
+using IP_Web.Service.Research.OpenData.PageParameter;
 using IP_Web.Service.Research.OpenData.ViewModel;
 using System;
 using System.Collections.Generic;
@@ -15,7 +18,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Research.OpenData
 {
-    public class SirdPatentAndAuthorizedCountRatioService : ServiceBase<SirdPatentAndAuthorizedCountRatioViewModel, OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW, SirdPatentAndAuthorizedCountRatio>, ISirdPatentAndAuthorizedCountRatioService
+    public class SirdPatentAndAuthorizedCountRatioService : FilterService<SirdPatentAndAuthorizedCountRatioViewModel, OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW, SirdPatentAndAuthorizedCountRatio>, ISirdPatentAndAuthorizedCountRatioService
     {
         public SirdPatentAndAuthorizedCountRatioService()
             : this(new SirdPatentAndAuthorizedCountRatio())
@@ -25,65 +28,6 @@ namespace IP_Web.Service.Research.OpenData
         public SirdPatentAndAuthorizedCountRatioService(SirdPatentAndAuthorizedCountRatio obj)
             : base(obj)
         { }
-
-        public override IResult Validation(SirdPatentAndAuthorizedCountRatioViewModel entity)
-        {
-            Result result = new Result();
-            result.Success = true;
-            return result;
-        }
-
-        //private List<SirdPatentAndAuthorizedCountRatioViewModel> ReadData(Expression<Func<OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    List<SirdPatentAndAuthorizedCountRatioViewModel> resultTable;
-        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdPatentAndAuthorizedCountRatioReportViewModel"))
-        //    {
-        //        var query = (from opendataStudent in db.OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW.Where(whereCondition)
-        //                         //where opendataStudent.ACTIVE.Equals("Y") 
-        //                     select new SirdPatentAndAuthorizedCountRatioViewModel()
-        //                     {
-        //                         YEAR = opendataStudent.YEAR,
-        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE,
-        //                         UNIVERSITY_TYPE = opendataStudent.UNIVERSITY_TYPE,
-        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-        //                         Roc_Total=opendataStudent.Roc_Total.Value,
-        //                         Roc_New_Item=opendataStudent.Roc_New_Item.Value,
-        //                         Us_Total=opendataStudent.Us_Total.Value,
-        //                         Other_Total=opendataStudent.Other_Total.Value,
-        //                         Other_New_Item=opendataStudent.Other_New_Item.Value,
-        //                         Authorised_Total=opendataStudent.Authorised_Total.Value,
-        //                         Authorised_New_Item=opendataStudent.Authorised_New_Item.Value,
-        //                         ACTIVE = opendataStudent.ACTIVE
-        //                     })
-        //                      .OrderBy(x => x.YEAR)
-        //                     .ThenBy(x => x.UNIVERSITY_ID)
-        //                     .AsNoTracking();
-        //        resultTable = query.ToList();
-        //        db.Dispose();
-        //    }
-
-        //    return resultTable.ToList();
-        //}
-
-        //public override List<SirdPatentAndAuthorizedCountRatioViewModel> GetAll()
-        //{
-        //    return ReadData(x => x.ACTIVE.Equals("Y"));
-        //}
-
-        //public override List<SirdPatentAndAuthorizedCountRatioViewModel> GetAll(Expression<Func<OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    return ReadData(whereCondition);
-        //}
-
-        public override SirdPatentAndAuthorizedCountRatioViewModel GetSingle(string pk)
-        {
-            SirdPatentAndAuthorizedCountRatioViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-            return model;
-        }
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
@@ -137,5 +81,35 @@ namespace IP_Web.Service.Research.OpenData
 		{
 			return "研3.學校申請專利、新品種及授權件數-以「校」統計";
 		}
-	}
+
+        public override IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> FilterExecuting(string Parameter)
+        {
+            IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+            if (!string.IsNullOrEmpty(Parameter))
+            {
+                SirdPatentAndAuthorizedCountRatioParameterRequest parameters =
+              ParameterTranslate.Deserialize<SirdPatentAndAuthorizedCountRatioParameterRequest>(Parameter);
+                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                if (parameters.Year != null && parameters.Year.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                base.CurrentPageNumber = parameters.PageNumber;
+                base.CurrentPageSize = parameters.PageSize;
+            }
+            return FilterData;
+        }
+
+        public override CardModel GetTourCard(string Card, string Parameter)
+        {
+            throw new NotImplementedException();
+        }
+    }
 }

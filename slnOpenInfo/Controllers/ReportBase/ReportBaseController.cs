@@ -90,11 +90,14 @@ namespace OpenData.Controllers.ReportBase
 
         public virtual IPagination<TViewModel> FilterExecuted(string Parameter)
         {
-            IEnumerable<TViewModel> FilterDate = Service.FilterExecuting(Parameter);
+            IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
             return FilterDate.AsPagination(Service.CurrentPageNumber, Service.CurrentPageSize);
         }
 
-        public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter);
+        public virtual IEnumerable<TViewModel> FilterExecuting(string Parameter)
+        {
+            return Service.FilterExecuting(Parameter);
+        }
         public abstract Result Initial(FormDataRequest Parameter);
 
         [HttpGet]
@@ -144,7 +147,7 @@ namespace OpenData.Controllers.ReportBase
                 if (Service.CurrentPageSize == 0)
                     Service.CurrentPageSize = DefaultPageSize;
                 if (FormModel.DataList == null)
-                    FormModel.DataList = Service.GetAllbyMemory(FormName, null).AsPagination(Service.CurrentPageNumber,Service.CurrentPageSize) ;
+                    FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
                 FormModel.PageNumber = Parameter.PageNumber;
                 FormModel.PageSize = Parameter.PageSize;
             }

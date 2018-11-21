@@ -25,7 +25,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Research
 {
-    public class SirdPatentAndAuthorizedCountRatioController : FilterBaseController<SirdPatentAndAuthorizedCountRatioViewModel, OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW, ISirdPatentAndAuthorizedCountRatio>
+    public class SirdPatentAndAuthorizedCountRatioController : ReportBaseController<SirdPatentAndAuthorizedCountRatioViewModel, OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW, ISirdPatentAndAuthorizedCountRatio>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdPatentAndAuthorizedCountRatioController()
@@ -87,106 +87,6 @@ namespace OpenData.Controllers.Report.Research
 				//return columnList;
 				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 			}
-        }
-        public override IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> FilterExecuting(string Parameter)
-        {
-            IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
-            if (!string.IsNullOrEmpty(Parameter))
-            {
-                SirdPatentAndAuthorizedCountRatioParameterRequest parameters =
-              ParameterTranslate.Deserialize<SirdPatentAndAuthorizedCountRatioParameterRequest>(Parameter);
-                if (parameters.Year != null && parameters.Year.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
-                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
-                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
-                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
-                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
-            }
-            return FilterData;
-        }
-
-        //[ChildActionOnly]
-        public ActionResult TourCard(string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            Param.PageNumber = base.DefaultPageNumber;
-            Param.PageSize = base.DefaultPageSize;
-            string jsonParameter = JsonConvert.SerializeObject(Param);
-            IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> FilterCard = FilterAction(Parameter);
-            SirdIndustryCooperativeResearchProjectCardModel card = (from filterdata in FilterCard
-                                                                    group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                                                                    select new SirdIndustryCooperativeResearchProjectCardModel()
-                                                            {
-                                                                Year = TourCard.Key.YEAR,
-                                                                        Total = TourCard.Sum(x => x.Roc_Total),
-                                                                Definition = "",
-                                                                ParameterRequest = jsonParameter,
-                                                                ControllerName = this.ControllerName,
-                                                                ActionName = "TourFilter"
-                                                            }).SingleOrDefault();
-            return PartialView("_PartialSirdIndustryCooperativeResearchProjectCard", card);
-        }
-
-        public IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> FilterAction(string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> FilterDate = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
-            if (Param.UniversityId != null && Param.UniversityId.Length > 0)
-                FilterDate = FilterDate.Where(x => x.UNIVERSITY_KEY.Equals(Param.UniversityKey));
-            return FilterDate;
-        }
-
-        public ActionResult TourFilter(string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> FilterDate = FilterAction(Parameter);
-            FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
-            FormModel.PageNumber = Param.PageNumber;
-            FormModel.PageSize = Param.PageSize;          
-            ViewData["UNIVERSITY_KEY"] = Param.UniversityKey;
-            ViewData["UNIVERSITY_ID"] = Param.UniversityId;
-            ViewData["UNIVERSITY_NAME"] = Param.UniversityName;
-            ViewData["ISCED_ID"] = Param.IscedId == null ? "N" : Param.IscedId;
-            ViewData["ISCED_NAME"] = Param.IscedName == null ? "N" : Param.IscedName;
-            ViewData["EDU_SYSTEM_ID"] = Param.EduSystemId == null ? "N" : Param.EduSystemId;
-            ViewData["EDU_SYSTEM_NAME"] = Param.EduSystemName == null ? "N" : Param.EduSystemName;
-
-            //SirdIndustryCooperativeResearchProjectParameterRequest IndustryCooperativeResearchProject = new SirdIndustryCooperativeResearchProjectParameterRequest();
-            //List<string> universitylist = new List<string>();
-            //universitylist.Add(Param.UniversityKey);
-            //IndustryCooperativeResearchProject.UniversityList = universitylist.ToArray();
-
-            //FormModel.FilterParameters = ParameterTranslate.Serialize(IndustryCooperativeResearchProject);
-
-            return View("TourReportBasePage", FormModel);
-        }
-
-        public ActionResult TourRead(FormDataRequest Parameter)
-        {
-            try
-            {
-                if (!string.IsNullOrEmpty(Parameter.FilterParameters))
-                    FormModel.DataList = FilterAction(Parameter.FilterParameters).AsPagination(Parameter.PageNumber, Parameter.PageSize);
-                if (Parameter.PageSize == 0)
-                    Parameter.PageSize = DefaultPageSize;
-                if (FormModel.DataList == null)
-                {
-                    FormModel.DataList = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll()).AsPagination(Parameter.PageNumber, Parameter.PageSize);
-                }
-                FormModel.PageNumber = Parameter.PageNumber;
-                FormModel.PageSize = Parameter.PageSize;
-            }
-            catch (Exception ex)
-            {
-                result.InnerResults.Add(new Result() { Exception = ex, Messages = ex.Message, Success = false });
-            }
-            return PartialView(FormModel.DisplayForm, FormModel);
         }
 
         public override Result Initial(FormDataRequest Parameter)

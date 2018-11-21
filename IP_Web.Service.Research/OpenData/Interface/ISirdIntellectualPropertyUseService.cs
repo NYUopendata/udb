@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Research.OpenData.Interface
 {
-    public interface ISirdIntellectualPropertyUseService : IService<SirdIntellectualPropertyUseViewModel, OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW, ISirdIntellectualPropertyUse>
+    public interface ISirdIntellectualPropertyUseService : IFilterBaseService<SirdIntellectualPropertyUseViewModel, OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW, ISirdIntellectualPropertyUse>
     {
     }
 }

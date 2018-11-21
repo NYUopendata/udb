@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Finance.OpenData.Interface
 {
-    public interface IAccountingPublicFinanceRatioService : IService<AccountingPublicFinanceRatioViewModel, OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW, IAccountingPublicFinanceRatio>
+    public interface IAccountingPublicFinanceRatioService : IFilterBaseService<AccountingPublicFinanceRatioViewModel, OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW, IAccountingPublicFinanceRatio>
     {
     }
 }

@@ -2,9 +2,12 @@
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.School.OpenData;
 using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.ReportBase.PageParameter;
+using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.School.OpenData.Interface;
 using IP_Web.Service.School.OpenData.ViewModel;
+using IP_Web.Service.School.OpenDataPageParameter;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
@@ -15,7 +18,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class SirdAssistancesForStudentService : ServiceBase<SirdAssistancesForStudentViewModel, OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW, SirdAssistancesForStudent>, ISirdAssistancesForStudentService
+    public class SirdAssistancesForStudentService : FilterService<SirdAssistancesForStudentViewModel, OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW, SirdAssistancesForStudent>, ISirdAssistancesForStudentService
     {
         public SirdAssistancesForStudentService()
             : this(new SirdAssistancesForStudent())
@@ -25,66 +28,6 @@ namespace IP_Web.Service.School.OpenData
         public SirdAssistancesForStudentService(SirdAssistancesForStudent obj)
             : base(obj)
         { }
-
-        public override IResult Validation(SirdAssistancesForStudentViewModel entity)
-        {
-            Result result = new Result();
-            result.Success = true;
-            return result;
-        }
-
-        //private List<SirdAssistancesForStudentViewModel> ReadData(Expression<Func<OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    List<SirdAssistancesForStudentViewModel> resultTable;
-        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdAssistancesForStudentReportViewModel"))
-        //    {
-        //        var query = (from opendataStudent in db.OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW.Where(whereCondition)
-        //                         //where opendataStudent.ACTIVE.Equals("Y") 
-        //                     select new SirdAssistancesForStudentViewModel()
-        //                     {
-        //                         YEAR = opendataStudent.YEAR,
-        //                         //SEMESTER = opendataStudent.SEMESTER,
-        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-        //                         D_5_COUNT = opendataStudent.Total_Count.Value,
-        //                         D_6_COUNT = opendataStudent.Male.Value,
-        //                         D_7_COUNT = opendataStudent.Female.Value,
-        //                         D_8_COUNT = opendataStudent.Week_Total_Count.Value,
-        //                         D_9_COUNT = opendataStudent.Week_Male.Value,
-        //                         D_10_COUNT = opendataStudent.Week_Female.Value,
-        //                         D_11_COUNT = opendataStudent.Proportion.Value,
-        //                         ACTIVE = opendataStudent.ACTIVE
-        //                     })
-        //                     .OrderBy(x => x.YEAR)
-        //                     .ThenBy(x => x.UNIVERSITY_ID)
-        //                     .AsNoTracking();
-        //        resultTable = query.ToList();
-        //        db.Dispose();
-        //    }
-
-        //    return resultTable.ToList();
-        //}
-
-        //public override List<SirdAssistancesForStudentViewModel> GetAll()
-        //{
-        //    return ReadData(x => x.ACTIVE.Equals("Y"));
-        //}
-
-        //public override List<SirdAssistancesForStudentViewModel> GetAll(Expression<Func<OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    return ReadData(whereCondition);
-        //}
-
-        public override SirdAssistancesForStudentViewModel GetSingle(string pk)
-        {
-            SirdAssistancesForStudentViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-            return model;
-        }
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
@@ -127,5 +70,36 @@ namespace IP_Web.Service.School.OpenData
 		{
 			return "校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計";
 		}
-	}
+
+        public override IEnumerable<SirdAssistancesForStudentViewModel> FilterExecuting(string Parameter)
+        {
+            IEnumerable<SirdAssistancesForStudentViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+            if (!string.IsNullOrEmpty(Parameter))
+            {
+                SirdAssistancesForStudentParameterRequest parameters = ParameterTranslate.Deserialize<SirdAssistancesForStudentParameterRequest>(Parameter);
+                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                if (parameters.Year != null && parameters.Year.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+                //if (parameters.Semester != null && parameters.Semester.Length > 0)
+                //    FilterData = FilterData.Where(x => parameters.Semester.Contains(x.SEMESTER.ToString()));
+                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                base.CurrentPageNumber = parameters.PageNumber;
+                base.CurrentPageSize = parameters.PageSize;
+            }
+            return FilterData;
+        }
+
+        public override CardModel GetTourCard(string Card, string Parameter)
+        {
+            throw new NotImplementedException();
+        }
+    }
 }

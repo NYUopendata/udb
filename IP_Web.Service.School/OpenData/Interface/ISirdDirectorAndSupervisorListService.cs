@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.School.OpenData.Interface
 {
-    public interface ISirdDirectorAndSupervisorListService : IService<SirdDirectorAndSupervisorListViewModel, OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW, ISirdDirectorAndSupervisorList>
+    public interface ISirdDirectorAndSupervisorListService : IFilterBaseService<SirdDirectorAndSupervisorListViewModel, OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW, ISirdDirectorAndSupervisorList>
     {
     }
 }

@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.School.OpenData.Interface
 {
-    public interface ISirdCoursesAndRatioService : IService<SirdCoursesAndRatioViewModel, OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW, ISirdCoursesAndRatio>
+    public interface ISirdCoursesAndRatioService : IFilterBaseService<SirdCoursesAndRatioViewModel, OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW, ISirdCoursesAndRatio>
     {
     }
 }

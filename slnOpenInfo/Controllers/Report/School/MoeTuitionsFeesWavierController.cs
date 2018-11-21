@@ -25,7 +25,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.School
 {
-    public class MoeTuitionsFeesWavierController : FilterBaseController<MoeTuitionsFeesWavierViewModel, OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW, IMoeTuitionsFeesWavier>
+    public class MoeTuitionsFeesWavierController : ReportBaseController<MoeTuitionsFeesWavierViewModel, OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW, IMoeTuitionsFeesWavier>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public MoeTuitionsFeesWavierController()
@@ -85,31 +85,6 @@ namespace OpenData.Controllers.Report.School
 				//return columnList;
 				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 			}
-        }
-        public override IEnumerable<MoeTuitionsFeesWavierViewModel> FilterExecuting(string Parameter)
-        {
-
-            IEnumerable<MoeTuitionsFeesWavierViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x=>x.ACTIVE.Equals("Y")));
-            if (!string.IsNullOrEmpty(Parameter))
-            {
-                MoeTuitionsFeesWavierParameterRequest parameters = ParameterTranslate.Deserialize<MoeTuitionsFeesWavierParameterRequest>(Parameter);
-                if (parameters.Year != null && parameters.Year.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
-                if (parameters.Semester != null && parameters.Semester.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.Semester.Contains(x.SEMESTER.ToString()));
-                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
-                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
-                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
-                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
-            }
-            return FilterData;
-
         }
 
         public override Result Initial(FormDataRequest Parameter)

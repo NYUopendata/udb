@@ -26,7 +26,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Finance
 {
-    public class AccountingPrivateFinancialStatusFollowUpController : FilterBaseController<AccountingPrivateFinancialStatusFollowUpViewModel, OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW, IAccountingPrivateFinancialStatusFollowUp>
+    public class AccountingPrivateFinancialStatusFollowUpController : ReportBaseController<AccountingPrivateFinancialStatusFollowUpViewModel, OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW, IAccountingPrivateFinancialStatusFollowUp>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public AccountingPrivateFinancialStatusFollowUpController()
@@ -92,103 +92,6 @@ namespace OpenData.Controllers.Report.Finance
 				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 			}
         }
-        public override IEnumerable<AccountingPrivateFinancialStatusFollowUpViewModel> FilterExecuting(string Parameter)
-        {
-            
-            IEnumerable<AccountingPrivateFinancialStatusFollowUpViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
-            if (!string.IsNullOrEmpty(Parameter))
-            {
-                AccountingPrivateFinancialStatusFollowUpParameterRequest parameters = JsonConvert.DeserializeObject<AccountingPrivateFinancialStatusFollowUpParameterRequest>(Parameter);
-                if (parameters.Year != null && parameters.Year.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
-                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
-                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
-                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
-                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
-            }
-             
-            return FilterData;
-        }
-
-        //[ChildActionOnly]
-        public ActionResult TourCard(string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            Param.PageNumber = base.DefaultPageNumber;
-            Param.PageSize = base.DefaultPageSize;
-            string jsonParameter = JsonConvert.SerializeObject(Param);
-            IEnumerable<AccountingPrivateFinancialStatusFollowUpViewModel> FilterCard = FilterAction(Parameter);
-            AccountingBalanceSheetCardModel card = (from filterdata in FilterCard
-                                                                    select new AccountingBalanceSheetCardModel()
-                                                                    {
-                                                                        Year = filterdata.YEAR,
-                                                                        Definition = "",
-                                                                        ParameterRequest = jsonParameter,
-                                                                        ControllerName = this.ControllerName,
-                                                                        ActionName = "TourFilter"
-                                                                    }).SingleOrDefault();
-            return PartialView("_PartialAccountingBalanceSheetCard", card);
-        }
-
-        public IEnumerable<AccountingPrivateFinancialStatusFollowUpViewModel> FilterAction(string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<AccountingPrivateFinancialStatusFollowUpViewModel> FilterDate = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll());
-            if (Param.UniversityId != null && Param.UniversityId.Length > 0)
-                FilterDate = FilterDate.Where(x => x.UNIVERSITY_KEY.Equals(Param.UniversityKey));
-            return FilterDate;
-        }
-
-        public ActionResult TourFilter(string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<AccountingPrivateFinancialStatusFollowUpViewModel> FilterDate = FilterAction(Parameter);
-            FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
-            FormModel.PageNumber = Param.PageNumber;
-            FormModel.PageSize = Param.PageSize;           
-            ViewData["UNIVERSITY_KEY"] = Param.UniversityKey;
-            ViewData["UNIVERSITY_ID"] = Param.UniversityId;
-            ViewData["UNIVERSITY_NAME"] = Param.UniversityName;
-            
-
-            //AccountingBalanceSheetParameterRequest AccountingBalanceSheet = new AccountingBalanceSheetParameterRequest();
-            //List<string> universitylist = new List<string>();
-            //universitylist.Add(Param.UniversityKey);
-            //AccountingBalanceSheet.UniversityList = universitylist.ToArray();
-
-            //FormModel.FilterParameters = ParameterTranslate.Serialize(AccountingBalanceSheet);
-
-            return View("TourReportBasePage", FormModel);
-        }
-
-        public ActionResult TourRead(FormDataRequest Parameter)
-        {
-            try
-            {
-                if (!string.IsNullOrEmpty(Parameter.FilterParameters))
-                    FormModel.DataList = FilterAction(Parameter.FilterParameters).AsPagination(Parameter.PageNumber, Parameter.PageSize);
-                if (Parameter.PageSize == 0)
-                    Parameter.PageSize = DefaultPageSize;
-                if (FormModel.DataList == null)
-                {
-                    FormModel.DataList = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll()).AsPagination(Parameter.PageNumber, Parameter.PageSize);
-                }
-                FormModel.PageNumber = Parameter.PageNumber;
-                FormModel.PageSize = Parameter.PageSize;
-            }
-            catch (Exception ex)
-            {
-                result.InnerResults.Add(new Result() { Exception = ex, Messages = ex.Message, Success = false });
-            }
-            return PartialView(FormModel.DisplayForm, FormModel);
-        }
-
         public override Result Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();

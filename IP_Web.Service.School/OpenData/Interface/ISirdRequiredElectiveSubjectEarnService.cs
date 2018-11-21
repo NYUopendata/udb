@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.School.OpenData.Interface
 {
-    public interface ISirdRequiredElectiveSubjectEarnService : IService<SirdRequiredElectiveSubjectEarnViewModel, OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW, ISirdRequiredElectiveSubjectEarn>
+    public interface ISirdRequiredElectiveSubjectEarnService : IFilterBaseService<SirdRequiredElectiveSubjectEarnViewModel, OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW, ISirdRequiredElectiveSubjectEarn>
     {
     }
 }

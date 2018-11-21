@@ -2,9 +2,12 @@
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.School.OpenData;
 using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.ReportBase.PageParameter;
+using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.School.OpenData.Interface;
 using IP_Web.Service.School.OpenData.ViewModel;
+using IP_Web.Service.School.OpenDataPageParameter;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
@@ -15,7 +18,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class SirdTuitionTollCollegeService : ServiceBase<SirdTuitionTollCollegeViewModel, OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW, SirdTuitionTollCollege>, ISirdTuitionTollCollegeService
+    public class SirdTuitionTollCollegeService : FilterService<SirdTuitionTollCollegeViewModel, OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW, SirdTuitionTollCollege>, ISirdTuitionTollCollegeService
     {
         public SirdTuitionTollCollegeService()
             : this(new SirdTuitionTollCollege())
@@ -25,70 +28,6 @@ namespace IP_Web.Service.School.OpenData
         public SirdTuitionTollCollegeService(SirdTuitionTollCollege obj)
             : base(obj)
         { }
-
-        public override IResult Validation(SirdTuitionTollCollegeViewModel entity)
-        {
-            Result result = new Result();
-            result.Success = true;
-            return result;
-        }
-
-        //private List<SirdTuitionTollCollegeViewModel> ReadData(Expression<Func<OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    List<SirdTuitionTollCollegeViewModel> resultTable;
-        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SirdTuitionTollCollegeReportViewModel"))
-        //    {
-        //        var query = (from opendataStudent in db.OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW.Where(whereCondition)
-        //                         //where opendataStudent.ACTIVE.Equals("Y") 
-        //                     select new SirdTuitionTollCollegeViewModel()
-        //                     {
-        //                         YEAR = opendataStudent.YEAR,                                
-        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-        //                         D_5_COUNT = opendataStudent.D_5_COUNT,
-        //                         D_6_COUNT = opendataStudent.D_6_COUNT,
-        //                         D_7_COUNT = opendataStudent.D_7_COUNT,
-        //                         D_8_COUNT = opendataStudent.D_8_COUNT,
-        //                         D_9_COUNT = opendataStudent.D_9_COUNT,
-        //                         D_10_COUNT = opendataStudent.D_10_COUNT,
-        //                         D_11_COUNT = opendataStudent.D_11_COUNT,
-        //                         D_12_COUNT = opendataStudent.D_12_COUNT,
-        //                         D_13_COUNT = opendataStudent.D_13_COUNT,
-        //                         D_14_COUNT = opendataStudent.D_14_COUNT,
-        //                         D_15_COUNT = opendataStudent.D_15_COUNT,
-        //                         D_16_COUNT = opendataStudent.D_16_COUNT,
-        //                         ACTIVE = opendataStudent.ACTIVE
-        //                     })
-        //                     .OrderBy(x => x.YEAR)
-        //                     .ThenBy(x => x.UNIVERSITY_ID)
-        //                     .AsNoTracking();
-        //        resultTable = query.ToList();
-        //        db.Dispose();
-        //    }
-
-        //    return resultTable.ToList();
-        //}
-
-        //public override List<SirdTuitionTollCollegeViewModel> GetAll()
-        //{
-        //    return ReadData(x => x.ACTIVE.Equals("Y"));
-        //}
-
-        //public override List<SirdTuitionTollCollegeViewModel> GetAll(Expression<Func<OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    return ReadData(whereCondition);
-        //}
-
-        public override SirdTuitionTollCollegeViewModel GetSingle(string pk)
-        {
-            SirdTuitionTollCollegeViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-            return model;
-        }
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
@@ -144,5 +83,34 @@ namespace IP_Web.Service.School.OpenData
 		{
 			return "校1-2.日間學士班以下學費、雜費收費基準-以「學院」統計";
 		}
-	}
+
+        public override IEnumerable<SirdTuitionTollCollegeViewModel> FilterExecuting(string Parameter)
+        {
+            IEnumerable<SirdTuitionTollCollegeViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+            if (!string.IsNullOrEmpty(Parameter))
+            {
+                SirdTuitionTollCollegeParameterRequest parameters = ParameterTranslate.Deserialize<SirdTuitionTollCollegeParameterRequest>(Parameter);
+                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                if (parameters.Year != null && parameters.Year.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                base.CurrentPageNumber = parameters.PageNumber;
+                base.CurrentPageSize = parameters.PageSize;
+            }
+            return FilterData;
+        }
+
+        public override CardModel GetTourCard(string Card, string Parameter)
+        {
+            throw new NotImplementedException();
+        }
+    }
 }

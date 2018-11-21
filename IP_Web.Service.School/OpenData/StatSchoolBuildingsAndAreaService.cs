@@ -2,9 +2,12 @@
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.School.OpenData;
 using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.ReportBase.PageParameter;
+using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.School.OpenData.Interface;
 using IP_Web.Service.School.OpenData.ViewModel;
+using IP_Web.Service.School.OpenDataPageParameter;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
@@ -15,7 +18,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class StatSchoolBuildingsAndAreaService : ServiceBase<StatSchoolBuildingsAndAreaViewModel, OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW, StatSchoolBuildingsAndArea>, IStatSchoolBuildingsAndAreaService
+    public class StatSchoolBuildingsAndAreaService : FilterService<StatSchoolBuildingsAndAreaViewModel, OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW, StatSchoolBuildingsAndArea>, IStatSchoolBuildingsAndAreaService
     {
         public StatSchoolBuildingsAndAreaService()
             : this(new StatSchoolBuildingsAndArea())
@@ -25,67 +28,6 @@ namespace IP_Web.Service.School.OpenData
         public StatSchoolBuildingsAndAreaService(StatSchoolBuildingsAndArea obj)
             : base(obj)
         { }
-
-        public override IResult Validation(StatSchoolBuildingsAndAreaViewModel entity)
-        {
-            Result result = new Result();
-            result.Success = true;
-            return result;
-        }
-
-        //private List<StatSchoolBuildingsAndAreaViewModel> ReadData(Expression<Func<OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    List<StatSchoolBuildingsAndAreaViewModel> resultTable;
-        //    using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("StatSchoolBuildingsAndAreaReportViewModel"))
-        //    {
-        //        var query = (from opendataStudent in db.OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW.Where(whereCondition)
-        //                         //where opendataStudent.ACTIVE.Equals("Y") 
-        //                     select new StatSchoolBuildingsAndAreaViewModel()
-        //                     {
-        //                         YEAR = opendataStudent.YEAR,                                
-        //                         UNIVERSITY_ID = opendataStudent.UNIVERSITY_ID,
-        //                         UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
-        //                         BUILD_TYPE_ID = opendataStudent.BUILD_TYPE_ID,
-        //                         UNIVERSITY_TYPE_ID = opendataStudent.UNIVERSITY_TYPE_ID,
-        //                         BUILD_TYPE_NAME = opendataStudent.BUILD_TYPE_NAME,
-        //                         UNIVERSITY_TYPE_NAME = opendataStudent.UNIVERSITY_TYPE_NAME,
-        //                         UNIVERSITY_NAME = opendataStudent.UNIVERSITY_NAME,
-        //                         CITY=opendataStudent.CITY,
-        //                         D_5_COUNT = opendataStudent.D_5_COUNT.Value,
-        //                         D_6_COUNT = opendataStudent.D_6_COUNT.Value,
-        //                         D_7_COUNT = opendataStudent.D_7_COUNT.Value,
-        //                         D_8_COUNT = opendataStudent.D_8_COUNT.Value,
-        //                         D_9_COUNT = opendataStudent.D_9_COUNT.Value,
-        //                         D_10_COUNT = opendataStudent.D_10_COUNT.Value,
-        //                         D_11_COUNT = opendataStudent.D_11_COUNT.Value,
-                               
-        //                         ACTIVE = opendataStudent.ACTIVE
-        //                     })
-        //                     .OrderBy(x => x.YEAR)
-        //                     .ThenBy(x => x.UNIVERSITY_ID)
-        //                     .AsNoTracking();
-        //        resultTable = query.ToList();
-        //        db.Dispose();
-        //    }
-
-        //    return resultTable.ToList();
-        //}
-
-        //public override List<StatSchoolBuildingsAndAreaViewModel> GetAll()
-        //{
-        //    return ReadData(x => x.ACTIVE.Equals("Y"));
-        //}
-
-        //public override List<StatSchoolBuildingsAndAreaViewModel> GetAll(Expression<Func<OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW, bool>> whereCondition)
-        //{
-        //    return ReadData(whereCondition);
-        //}
-
-        public override StatSchoolBuildingsAndAreaViewModel GetSingle(string pk)
-        {
-            StatSchoolBuildingsAndAreaViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-            return model;
-        }
 
 		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
 		{
@@ -135,5 +77,34 @@ namespace IP_Web.Service.School.OpenData
 		{
 			return "校7.校舍及校地面積-以「校」統計";
 		}
-	}
+
+        public override IEnumerable<StatSchoolBuildingsAndAreaViewModel> FilterExecuting(string Parameter)
+        {
+            IEnumerable<StatSchoolBuildingsAndAreaViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+            if (!string.IsNullOrEmpty(Parameter))
+            {
+                StatSchoolBuildingsAndAreaParameterRequest parameters = ParameterTranslate.Deserialize<StatSchoolBuildingsAndAreaParameterRequest>(Parameter);
+                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                if (parameters.Year != null && parameters.Year.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                base.CurrentPageNumber = parameters.PageNumber;
+                base.CurrentPageSize = parameters.PageSize;
+            }
+            return FilterData;
+        }
+
+        public override CardModel GetTourCard(string Card, string Parameter)
+        {
+            throw new NotImplementedException();
+        }
+    }
 }
