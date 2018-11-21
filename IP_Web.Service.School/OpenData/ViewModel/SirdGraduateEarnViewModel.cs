@@ -32,9 +32,9 @@ namespace IP_Web.Service.School.OpenData.ViewModel
         [Display(Name = "系所名稱")]
         public string ISCED_NAME { get; set; }
         [Display(Name = "學制代碼")]
-        public string SYSTEM_ID { get; set; }
+        public string HEIP_SYSTEM_ID { get; set; }
         [Display(Name = "學制班別(日間)")]
-        public string SYSTEM_NAME { get; set; }
+        public string HEIP_SYSTEM_NAME { get; set; }
 
         //畢業專業學分數	畢業通識/共同學分數	畢業實習學分數	畢業其他畢業學分數	畢業總學分數
         [DisplayFormat(DataFormatString = "{0:0,0}")]
