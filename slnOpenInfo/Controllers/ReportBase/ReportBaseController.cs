@@ -163,7 +163,7 @@ namespace OpenData.Controllers.ReportBase
         public JsonResult Export(string FileType, string Parameter)
         {
             ViewData["fileName"] = this.FormName + "." + FileType;
-            IEnumerable<TViewModel> FilterDate = Service.FilterExecuting(Parameter);
+            IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
             //通知UI所撈的資料是否為空
             bool FilterDateResult = true;
             if (FilterDate.Count() == 0)
