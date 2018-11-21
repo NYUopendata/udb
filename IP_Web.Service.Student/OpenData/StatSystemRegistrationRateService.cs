@@ -15,6 +15,7 @@ using System.Threading.Tasks;
 using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.ReportBase.PageParameter;
+using IP_Web.Service.Student.OpenData.ToruCard;
 
 namespace IP_Web.Service.Student.OpenData
 {
@@ -172,7 +173,16 @@ namespace IP_Web.Service.Student.OpenData
 
 		public override CardModel GetTourCard(string Card, string Parameter)
 		{
-			throw new NotImplementedException();
-		}
+            IEnumerable<StatSystemRegistrationRateViewModel> FilterCard = FilterExecuting(Parameter);
+            StatSystemRegistrationRateCardModel card;
+                            card = (from filterdata in FilterCard
+                                     select new StatSystemRegistrationRateCardModel()
+                                     {
+                                         Year = filterdata.YEAR,
+                                         RegistrationRate = filterdata.D_8_COUNT,
+                                         Definition = "",
+                                     }).FirstOrDefault();
+            return card;
+        }
 	}
 }

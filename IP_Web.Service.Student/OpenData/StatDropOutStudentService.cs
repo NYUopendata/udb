@@ -235,15 +235,8 @@ namespace IP_Web.Service.Student.OpenData
 
         public override CardModel GetTourCard(string Card, string Parameter)
         {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            if (Param.PageNumber.Equals(0))
-                Param.PageNumber = 1;
-            if (Param.PageSize.Equals(0))
-                Param.PageSize = 10;
-            string jsonParameter = JsonConvert.SerializeObject(Param);
             IEnumerable<StatDropOutStudentViewModel> FilterCard = FilterExecuting(Parameter);
             StatDropOutStudentCardModel card = new StatDropOutStudentCardModel();
-            card.ParameterRequest = jsonParameter;
             card.CardList = (from filterdata in FilterCard
                              where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                              group filterdata by new { filterdata.YEAR, filterdata.SEMESTER, filterdata.UNIVERSITY_KEY, } into TourCard

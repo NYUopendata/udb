@@ -15,9 +15,5 @@ namespace IP_Web.Service.Finance.OpenData.ToruCard
         /// 定義
         /// </summary>
         public string Url { get; set; }
-        /// <summary>
-        /// 參數
-        /// </summary>
-        public string ParameterRequest { get; set; }
     }
 }

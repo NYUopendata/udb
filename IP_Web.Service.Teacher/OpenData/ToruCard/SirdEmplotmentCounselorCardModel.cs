@@ -21,9 +21,5 @@ namespace IP_Web.Service.Teacher.OpenData.ToruCard
         /// 定義
         /// </summary>
         public string Definition { get; set; }
-        /// <summary>
-        /// 參數
-        /// </summary>
-        public string ParameterRequest { get; set; }
     }
 }

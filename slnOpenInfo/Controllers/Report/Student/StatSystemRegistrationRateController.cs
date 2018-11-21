@@ -27,6 +27,7 @@ using OpenData.Models.ComBoBoxList;
 using OpenData.Models.PageParameter;
 using Newtonsoft.Json;
 using OpenData.Models.CardModel.Student;
+using IP_Web.ReportBase.ToruCard;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -91,60 +92,28 @@ namespace OpenData.Controllers.Report.Student
       
 
         //[ChildActionOnly]
-        public ActionResult TourCard(string Parameter)
+        public ActionResult TourCard(string Card, string Parameter)
         {
             TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            Param.PageNumber = base.DefaultPageNumber;
-            Param.PageSize = base.DefaultPageSize;
+            if (Param.PageNumber.Equals(0))
+                Param.PageNumber = 1;
+            if (Param.PageSize.Equals(0))
+                Param.PageSize = 10;
             string jsonParameter = JsonConvert.SerializeObject(Param);
-            IEnumerable<StatSystemRegistrationRateViewModel> FilterCard = FilterAction(Parameter);
-            StatSystemRegistrationRateCardModel card;
-            if (FilterCard.Count()>1)
+            CardModel card = Service.GetTourCard(Card, Parameter);
+            if (card != null)
             {
-
-                card = (from filterdata in FilterCard
-                        select new StatSystemRegistrationRateCardModel()
-                        {
-                            Year = filterdata.YEAR,
-                            RegistrationRate = filterdata.D_8_COUNT,
-                            Definition = "",
-                            ParameterRequest = jsonParameter,
-                            ControllerName = this.ControllerName,
-                            ActionName = "TourFilter"
-                        }).FirstOrDefault();
+                card.ControllerName = this.ControllerName;
+                card.ActionName = "TourFilter";
+                card.ParameterRequest = jsonParameter;
             }
-            else
-            {
-                 card = (from filterdata in FilterCard
-                                                            select new StatSystemRegistrationRateCardModel()
-                                                            {
-                                                                Year = filterdata.YEAR,
-                                                                RegistrationRate = filterdata.D_8_COUNT,
-                                                                Definition = "",
-                                                                ParameterRequest = jsonParameter,
-                                                                ControllerName = this.ControllerName,
-                                                                ActionName = "TourFilter"
-                                                            }).SingleOrDefault();
-            }
-
             return PartialView("_PartialStatSystemRegistrationRateCard", card);
-        }
-
-        public IEnumerable<StatSystemRegistrationRateViewModel> FilterAction(string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<StatSystemRegistrationRateViewModel> FilterData = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll(x => x.ACTIVE.Equals("Y")));
-            if (Param.UniversityId != null && Param.UniversityId.Length > 0)
-                FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(Param.UniversityKey));
-            if (Param.EduSystemId != null && Param.EduSystemId.Length > 0 && Param.EduSystemId != "N")
-                FilterData = FilterData.Where(x => x.HEIP_SYSTEM_ID.Equals(Param.EduSystemId));
-            return FilterData;
         }
 
         public ActionResult TourFilter(string Parameter)
         {
             TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<StatSystemRegistrationRateViewModel> FilterDate = FilterAction(Parameter);
+            IEnumerable<StatSystemRegistrationRateViewModel> FilterDate = FilterExecuting(Parameter);
             FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
             FormModel.PageNumber = Param.PageNumber;
             FormModel.PageSize = Param.PageSize;
@@ -166,28 +135,6 @@ namespace OpenData.Controllers.Report.Student
             //FormModel.FilterParameters = ParameterTranslate.Serialize(UniversityRegistrationRate);
 
             return View("TourReportBasePage", FormModel);
-        }
-
-        public ActionResult TourRead(FormDataRequest Parameter)
-        {
-            try
-            {
-                if (!string.IsNullOrEmpty(Parameter.FilterParameters))
-                    FormModel.DataList = FilterAction(Parameter.FilterParameters).AsPagination(Parameter.PageNumber, Parameter.PageSize);
-                if (Parameter.PageSize == 0)
-                    Parameter.PageSize = DefaultPageSize;
-                if (FormModel.DataList == null)
-                {
-                    FormModel.DataList = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll()).AsPagination(Parameter.PageNumber, Parameter.PageSize);
-                }
-                FormModel.PageNumber = Parameter.PageNumber;
-                FormModel.PageSize = Parameter.PageSize;
-            }
-            catch (Exception ex)
-            {
-                result.InnerResults.Add(new Result() { Exception = ex, Messages = ex.Message, Success = false });
-            }
-            return PartialView(FormModel.DisplayForm, FormModel);
         }
 
         public override Result Initial(FormDataRequest Parameter)

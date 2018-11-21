@@ -111,9 +111,19 @@ namespace OpenData.Controllers.Report.Student
 
         public ActionResult TourCard(string Card, string Parameter)
         {
+            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
+            if (Param.PageNumber.Equals(0))
+                Param.PageNumber = 1;
+            if (Param.PageSize.Equals(0))
+                Param.PageSize = 10;
+            string jsonParameter = JsonConvert.SerializeObject(Param);
             CardModel card = Service.GetTourCard(Card, Parameter);
-            card.ControllerName = this.ControllerName;
-            card.ActionName = "TourFilter";
+            if (card != null)
+            {
+                card.ControllerName = this.ControllerName;
+                card.ActionName = "TourFilter";
+                card.ParameterRequest = jsonParameter;
+            }
             return PartialView("_PartialSirdContinuingEducationAndExchangeStudentCard", card);
         }
 
