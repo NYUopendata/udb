@@ -1,4 +1,7 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using IP_Web.DataAccess.Heip;
+using IP_Web.DataAccess.Heip_Test;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Newtonsoft.Json;
 using OpenData.Controllers.Report.Teahcer;
 using System;
 using System.Linq;
@@ -10,12 +13,23 @@ namespace OpenInfoUnitTestProject
     public class TeacherUnitTest
     {
         InitialComboboxFilter combox = new InitialComboboxFilter();
+		private HEIPEntities HeipDb = new HEIPEntities();
+		private HEIP_TEST_Entities HeipTestDb = new HEIP_TEST_Entities();
 
-        [TestMethod]
+
+		[TestMethod]
         public void 教01_1_專任教師數_以系所統計()
         {
-            //製作假的HttpContext
-            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+			#endregion
+
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
             //var actual = new StatRegularTeacherController().FilterExecuting("").Where(x => x..SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
             //檢核是否僅有二專(日)、學士(日)、五專
@@ -28,13 +42,25 @@ namespace OpenInfoUnitTestProject
             //直接勾選所有查詢條件，再查詢
             var actual2 = new StatRegularTeacherController().FilterExecuting("").ToList();
             Assert.AreEqual(actual1.Count(), actual2.Count());
-        }
+
+
+			//關閉資料庫連線
+			HeipDb.Dispose();HeipTestDb.Dispose();
+		}
 
         [TestMethod]
         public void 教01_2_專任教師數_以校統計()
         {
-            //製作假的HttpContext
-            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+			#endregion
+
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
             //var actual = new StatUniversityRegularTeacherController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
             //檢核是否僅有二專(日)、學士(日)、五專
@@ -47,11 +73,23 @@ namespace OpenInfoUnitTestProject
             //直接勾選所有查詢條件，再查詢
             var actual2 = new StatUniversityRegularTeacherController().FilterExecuting("").ToList();
             Assert.AreEqual(actual1.Count(), actual2.Count());
-        }
+
+
+			//關閉資料庫連線
+			HeipDb.Dispose();HeipTestDb.Dispose();
+		}
 
 		[TestMethod]
 		public void 教02_1_兼任教師數_以系統計()
 		{
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+			#endregion
+
 			//製作假的HttpContext
 			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
@@ -60,17 +98,28 @@ namespace OpenInfoUnitTestProject
 			//Assert.AreNotEqual(0, actual.Count());
 
 
-
 			//直接查詢全部結果
 			var actual1 = new StatPartTimeTeacherController().FilterExecuting(combox.DefaultPamarter()).ToList();
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new StatPartTimeTeacherController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+
+			//關閉資料庫連線
+			HeipDb.Dispose();HeipTestDb.Dispose();
 		}
 
 		[TestMethod]
 		public void 教02_2_兼任教師數_以校統計()
 		{
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_STAT_T_UNIVERSITY_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_STAT_T_UNIVERSITY_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+			#endregion
+
 			//製作假的HttpContext
 			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
@@ -85,11 +134,22 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new StatUniversityPartTimeTeacherController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//關閉資料庫連線
+			HeipDb.Dispose();HeipTestDb.Dispose();
 		}
 
 		[TestMethod]
 		public void 教03_1_外籍專任教師數_以系統計()
 		{
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_STAT_T_FOREIGN_TEACHER_STATISTICS_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_STAT_T_FOREIGN_TEACHER_STATISTICS_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+			#endregion
+
 			//製作假的HttpContext
 			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
@@ -104,11 +164,22 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new StatForeignTeacherController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//關閉資料庫連線
+			HeipDb.Dispose();HeipTestDb.Dispose();
 		}
 
 		[TestMethod]
 		public void 教03_2_外籍專任教師數_以校統計()
 		{
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_STAT_T_FOREIGN_TEACHER_UNIVERSITY_STATISTICS_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_STAT_T_FOREIGN_TEACHER_UNIVERSITY_STATISTICS_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+			#endregion
+
 			//製作假的HttpContext
 			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
@@ -123,11 +194,22 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new StatForeignTeacherUniversityController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//關閉資料庫連線
+			HeipDb.Dispose();HeipTestDb.Dispose();
 		}
 
 		[TestMethod]
 		public void 教04_1_專任教師每週授課時數_以系統計()
 		{
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+			#endregion
+
 			//製作假的HttpContext
 			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
@@ -142,11 +224,22 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new SirdRegularTeacherClassHourController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//關閉資料庫連線
+			HeipDb.Dispose();HeipTestDb.Dispose();
 		}
 
 		[TestMethod]
 		public void 教05_日間學制生師比_以校統計()
 		{
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDENT_RATIO_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDENT_RATIO_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+			#endregion
+
 			//製作假的HttpContext
 			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
@@ -161,11 +254,22 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new StatUniversityTeacherStudentRatioController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//關閉資料庫連線
+			HeipDb.Dispose();HeipTestDb.Dispose();
 		}
 
 		[TestMethod]
 		public void 教06_近3年專任教師數增減比率_以校統計()
 		{
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+			#endregion
+
 			//製作假的HttpContext
 			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
@@ -180,6 +284,9 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new StatUniversityRegularTeacherYearRatioController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//關閉資料庫連線
+			HeipDb.Dispose();HeipTestDb.Dispose();
 		}
 
 		//[TestMethod]
@@ -204,6 +311,14 @@ namespace OpenInfoUnitTestProject
 		[TestMethod]
 		public void 教08_專兼任輔導人員數_以校統計()
 		{
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+			#endregion
+
 			//製作假的HttpContext
 			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
@@ -218,11 +333,22 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new SirdEmplotmentCounselorController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//關閉資料庫連線
+			HeipDb.Dispose();HeipTestDb.Dispose();
 		}
 
 		[TestMethod]
 		public void 教10_編制外專任教師數及其比率_以校統計()
 		{
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+			#endregion
+
 			//製作假的HttpContext
 			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
@@ -237,6 +363,9 @@ namespace OpenInfoUnitTestProject
 			//直接勾選所有查詢條件，再查詢
 			var actual2 = new SirdUniversityOutsideTeacherAndRateController().FilterExecuting("").ToList();
 			Assert.AreEqual(actual1.Count(), actual2.Count());
+
+			//關閉資料庫連線
+			HeipDb.Dispose();HeipTestDb.Dispose();
 		}
 
 		//[TestMethod]

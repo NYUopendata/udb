@@ -58,7 +58,7 @@ namespace OpenInfoUnitTestProject
             
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
 
@@ -98,7 +98,7 @@ namespace OpenInfoUnitTestProject
             
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
 
         }
 
@@ -137,7 +137,7 @@ namespace OpenInfoUnitTestProject
             
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
         [TestMethod]
 		public void 學02_2畢業生數_以校統計()
@@ -172,7 +172,7 @@ namespace OpenInfoUnitTestProject
 			Assert.AreEqual(actual1.Count(), actual2.Count());
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
         [TestMethod]
@@ -210,7 +210,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
 		[TestMethod]
@@ -246,7 +246,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
 
@@ -283,7 +283,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 		[TestMethod]
 		public void 學03_2外國學生數及其在學比率_以系統計()
@@ -318,7 +318,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 		[TestMethod]
 		public void 學03_3僑生港澳生數及其在學比率_以系統計()
@@ -353,7 +353,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 		[TestMethod]
 		public void 學03_4大陸學位生數及其在學比率_以系統計()
@@ -388,7 +388,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
 
@@ -426,7 +426,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
         [TestMethod]
@@ -498,7 +498,7 @@ namespace OpenInfoUnitTestProject
             #endregion
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
         [TestMethod]
@@ -536,7 +536,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
 		[TestMethod]
@@ -573,7 +573,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
 
@@ -612,7 +612,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
 
@@ -651,7 +651,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
         [TestMethod]
@@ -690,7 +690,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
 		[TestMethod]
@@ -728,7 +728,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
 
@@ -766,7 +766,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
         [TestMethod]
@@ -803,7 +803,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
 		[TestMethod]
@@ -841,7 +841,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
 
@@ -880,7 +880,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
 		[TestMethod]
@@ -918,7 +918,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
 		[TestMethod]
@@ -955,7 +955,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
 		[TestMethod]
@@ -992,7 +992,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
 		[TestMethod]
@@ -1030,7 +1030,7 @@ namespace OpenInfoUnitTestProject
 
 
             //關閉資料庫連線
-            HeipDb.Dispose();
+            HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
 	}

@@ -1,4 +1,7 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using IP_Web.DataAccess.Heip;
+using IP_Web.DataAccess.Heip_Test;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Newtonsoft.Json;
 using OpenData;
 using OpenData.Controllers.Report.Finance;
 using OpenInfoUnitTestProject.DataBase;
@@ -12,12 +15,22 @@ namespace OpenInfoUnitTestProject
     public class FinanceUnitTest
     {
         InitialComboboxFilter combox = new InitialComboboxFilter();
+		private HEIPEntities HeipDb = new HEIPEntities();
+		private HEIP_TEST_Entities HeipTestDb = new HEIP_TEST_Entities();
 
-        [TestMethod]
+		[TestMethod]
         public void 財01_1國立學校可用資金_本年度現金增減情形_以校統計()
         {
-            //製作假的HttpContext
-            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+			#endregion
+
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
                         
             var actual = new AccountingCashFlowsStatementController().FilterExecuting("").Where(x => x.BUILD_TYPE_ID.Equals("Private"));            
             //檢核是否有私立學校
@@ -39,13 +52,24 @@ namespace OpenInfoUnitTestProject
 						   select a).AsQueryable().ToList().Count();
 			}
 			Assert.AreEqual(0, actual3);
+
+			//關閉資料庫連線
+			HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
         [TestMethod]
         public void 財01_2_國立學校學雜費收入占總收入比率_以校統計()
         {
-            //製作假的HttpContext
-            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+
+			#endregion
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
             var actual = new AccountingTuitionsFeesIncomeController().FilterExecuting("").Where(x => x.BUILD_TYPE_ID.Equals("Private"));
             //檢核是否有私立學校
@@ -65,13 +89,24 @@ namespace OpenInfoUnitTestProject
 						   select a).AsQueryable().ToList().Count();
 			}
 			Assert.AreEqual(0, actual3);
+
+			//關閉資料庫連線
+			HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
         [TestMethod]
         public void 財01_3_國立學校負債占總資產比率_以校統計()
         {
-            //製作假的HttpContext
-            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+
+			#endregion
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
             var actual = new AccountingBalanceSheetController().FilterExecuting("").Where(x => x.BUILD_TYPE_ID.Equals("Private"));
             //檢核是否有私立學校
@@ -93,13 +128,24 @@ namespace OpenInfoUnitTestProject
 						   select a).AsQueryable().ToList().Count();
 			}
 			Assert.AreEqual(0, actual3);
+
+			//關閉資料庫連線
+			HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
         [TestMethod]
         public void 財01_4_國立學校財務報表公告網址()
         {
-            //製作假的HttpContext
-            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+
+			#endregion
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
             var actual = new AccountingFinanceUrlController().FilterExecuting("").Where(x => x.BUILD_TYPE_ID.Equals("Private"));
             //檢核是否有私立學校
@@ -118,14 +164,25 @@ namespace OpenInfoUnitTestProject
 				actual3 = (from a in obj.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW
 							select a).AsQueryable().ToList().Count();
 			}
-			Assert.AreEqual(0, actual3);	
+			Assert.AreEqual(0, actual3);
+
+			//關閉資料庫連線
+			HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
 		[TestMethod]
         public void 財01_5_國立學校財務相關比率_以校統計()
         {
-            //製作假的HttpContext
-            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+
+			#endregion
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
             var actual = new AccountingPublicFinanceRatioController().FilterExecuting("").Where(x => x.BUILD_TYPE_ID.Equals("Private"));
             //檢核是否有私立學校
@@ -147,11 +204,22 @@ namespace OpenInfoUnitTestProject
 						   select a).AsQueryable().ToList().Count();
 			}
 			Assert.AreEqual(0, actual3);
+
+			//關閉資料庫連線
+			HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
 		[TestMethod]
 		public void 財01_6_查核國立各校財務狀況結果及追蹤辦理情形_以校統計()
 		{
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+
+			#endregion
 			//製作假的HttpContext
 			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
@@ -175,12 +243,23 @@ namespace OpenInfoUnitTestProject
 						   select a).AsQueryable().ToList().Count();
 			}
 			Assert.AreEqual(0, actual3);
+
+			//關閉資料庫連線
+			HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
 		[TestMethod]
         public void 財02_1私立學校可用資金_本學年現金增減情形_以校統計()
-        {            
-            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+        {
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+			#endregion
+
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
             var actual = new AccountingPrivateCashFlowsStatementController().FilterExecuting("").Where(x => x.BUILD_TYPE_ID.Equals("Public"));
             //檢核是否有公立學校
@@ -203,13 +282,24 @@ namespace OpenInfoUnitTestProject
 						   select a).AsQueryable().ToList().Count();
 			}
 			Assert.AreEqual(0, actual3);
+
+			//關閉資料庫連線
+			HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
         [TestMethod]
         public void 財02_2_私立學校學雜費收入占總收入比率_以校統計()
         {
-            //製作假的HttpContext
-            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+
+			#endregion
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
             var actual = new AccountingPrivateTuitionsFeesIncomeController().FilterExecuting("").Where(x => x.BUILD_TYPE_ID.Equals("Public"));
             //檢核是否有私立學校
@@ -231,13 +321,24 @@ namespace OpenInfoUnitTestProject
 						   select a).AsQueryable().ToList().Count();
 			}
 			Assert.AreEqual(0, actual3);
+
+			//關閉資料庫連線
+			HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
         [TestMethod]
         public void 財02_3_私立學校負債占總資產比率_以校統計()
         {
-            //製作假的HttpContext
-            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+
+			#endregion
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
             var actual = new AccountingPrivateBalanceSheetController().FilterExecuting("").Where(x => x.BUILD_TYPE_ID.Equals("Public"));
             //檢核是否有私立學校
@@ -259,13 +360,24 @@ namespace OpenInfoUnitTestProject
 						   select a).AsQueryable().ToList().Count();
 			}
 			Assert.AreEqual(0, actual3);
+
+			//關閉資料庫連線
+			HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
         [TestMethod]
         public void 財02_4_私立學校財務報表公告網址()
         {
-            //製作假的HttpContext
-            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+
+			#endregion
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
             var actual = new AccountingPrivateFinanceUrlController().FilterExecuting("").Where(x => x.BUILD_TYPE_ID.Equals("Public"));
             //檢核是否有公立學校
@@ -288,13 +400,24 @@ namespace OpenInfoUnitTestProject
 						   select a).AsQueryable().ToList().Count();
 			}
 			Assert.AreEqual(0, actual3);
+
+			//關閉資料庫連線
+			HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
         [TestMethod]
         public void 財02_5_私立學校財務相關比率_以校統計()
         {
-            //製作假的HttpContext
-            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+
+			#endregion
+			//製作假的HttpContext
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
             var actual = new AccountingPrivateFinanceRatioController().FilterExecuting("").Where(x => x.BUILD_TYPE_ID.Equals("Public"));
             //檢核是否有公立學校
@@ -316,11 +439,22 @@ namespace OpenInfoUnitTestProject
 						   select a).AsQueryable().ToList().Count();
 			}
 			Assert.AreEqual(0, actual3);
+
+			//關閉資料庫連線
+			HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
 		[TestMethod]
 		public void 財02_6_私立學校各項收入情形_以校統計()
 		{
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+
+			#endregion
 			//製作假的HttpContext
 			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
@@ -344,12 +478,23 @@ namespace OpenInfoUnitTestProject
 						   select a).AsQueryable().ToList().Count();
 			}
 			Assert.AreEqual(0, actual3);
+
+			//關閉資料庫連線
+			HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
 
 		[TestMethod]
 		public void 財02_7_私立學校各項經常支出情形_以校統計()
 		{
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+
+			#endregion
 			//製作假的HttpContext
 			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
@@ -373,11 +518,22 @@ namespace OpenInfoUnitTestProject
 						   select a).AsQueryable().ToList().Count();
 			}
 			Assert.AreEqual(0, actual3);
+
+			//關閉資料庫連線
+			HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
 		[TestMethod]
 		public void 財02_8_私立學校各項資本支出情形_以校統計()
 		{
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+			#endregion
+
 			//製作假的HttpContext
 			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
@@ -401,11 +557,22 @@ namespace OpenInfoUnitTestProject
 						   select a).AsQueryable().ToList().Count();
 			}
 			Assert.AreEqual(0, actual3);
+
+			//關閉資料庫連線
+			HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
 		[TestMethod]
 		public void 財02_9_查核私立各校財務狀況結果及追蹤辦理情形_以校統計()
 		{
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+			#endregion
+
 			//製作假的HttpContext
 			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
@@ -430,11 +597,22 @@ namespace OpenInfoUnitTestProject
 						   select a).AsQueryable().ToList().Count();
 			}
 			Assert.AreEqual(0, actual3);
+
+			//關閉資料庫連線
+			HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
 		[TestMethod]
 		public void 財02_10_私立學校收支餘絀情形表_以校統計()
 		{
+			#region 比對兩個資料庫之sql_view是否一致			
+			var Actual = (from opendata in HeipDb.OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW
+						  select opendata);
+			var ActualTest = (from opendata in HeipTestDb.OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW
+							  select opendata);
+			Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+			#endregion
+
 			//製作假的HttpContext
 			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
@@ -459,6 +637,9 @@ namespace OpenInfoUnitTestProject
 						   select a).AsQueryable().ToList().Count();
 			}
 			Assert.AreEqual(0, actual3);
+
+			//關閉資料庫連線
+			HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 	}    
 }
