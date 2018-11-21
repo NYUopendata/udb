@@ -58,6 +58,7 @@
     <Compile Include="CityService.cs" />
     <Compile Include="ComboBoxService.cs" />
     <Compile Include="DepartmentCodeService.cs" />
+    <Compile Include="Email\EmailService.cs" />
     <Compile Include="NoticeService.cs" />
     <Compile Include="RptGeoupService.cs" />
     <Compile Include="Interface\IRptGroupService.cs" />

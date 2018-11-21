@@ -120,7 +120,7 @@ namespace IP_Web.DataAccess.Repository.Repository
             this.ObjectSet.Attach(entity);
         }
 
-        public IQueryable<TEntity> GetQueryable()
+        public virtual IQueryable<TEntity> GetQueryable()
         {
             return this.ObjectSet.AsQueryable<TEntity>();
         }

@@ -43,5 +43,10 @@ namespace IP_Web.Domain.School.OpenData
         {
             return x => x.UNIVERSITY_ID == pk;
         }
+
+        public override IQueryable<OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW> GetQueryable()
+        {
+            return base.GetQueryable().OrderBy(x=>x.UNIVERSITY_ID).ThenBy(x=>x.ISCED_ID).ThenBy(x=>x.SORTING_CODE);
+        }
     }
 }
