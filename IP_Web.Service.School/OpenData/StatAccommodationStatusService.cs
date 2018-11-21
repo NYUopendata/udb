@@ -96,12 +96,6 @@ namespace IP_Web.Service.School.OpenData
 
         public override CardModel GetTourCard(string Card, string Parameter)
         {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            if (Param.PageNumber.Equals(0))
-                Param.PageNumber = 1;
-            if (Param.PageSize.Equals(0))
-                Param.PageSize = 10;
-            string jsonParameter = JsonConvert.SerializeObject(Param);
             IEnumerable<StatAccommodationStatusViewModel> FilterCard = FilterExecuting(Parameter);
             StatAccommodationStatusCardModel card = new StatAccommodationStatusCardModel();
             card.CardList  = (from filterdata in FilterCard
@@ -113,7 +107,6 @@ namespace IP_Web.Service.School.OpenData
                                                                AccommodationRate = filterdata.D_12_COUNT,
                                                                Definition = "",
                                                            }).ToList<CardModel>();
-            card.ParameterRequest = jsonParameter;
             return card;
         }
     }

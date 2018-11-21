@@ -108,12 +108,6 @@ namespace IP_Web.Service.Research.OpenData
 
         public override CardModel GetTourCard(string Card, string Parameter)
         {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            if (Param.PageNumber.Equals(0))
-                Param.PageNumber = 1;
-            if (Param.PageSize.Equals(0))
-                Param.PageSize = 10;
-            string jsonParameter = JsonConvert.SerializeObject(Param);
             IEnumerable<SirdIndustryCooperativeResearchProjectViewModel> FilterCard = FilterExecuting(Parameter);
             SirdIndustryCooperativeResearchProjectCardModel card = (from filterdata in FilterCard
                                                                     group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
@@ -123,7 +117,6 @@ namespace IP_Web.Service.Research.OpenData
                                                                         Total = TourCard.Sum(x => x.D_6_COUNT),
                                                                         Definition = "",
                                                                     }).SingleOrDefault();
-            card.ParameterRequest = jsonParameter;
             return card;
         }
     }

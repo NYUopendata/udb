@@ -97,12 +97,6 @@ namespace IP_Web.Service.Finance.OpenData
 
         public override CardModel GetTourCard(string Card, string Parameter)
         {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            if (Param.PageNumber.Equals(0))
-                Param.PageNumber = 1;
-            if (Param.PageSize.Equals(0))
-                Param.PageSize = 10;
-            string jsonParameter = JsonConvert.SerializeObject(Param);
             IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterCard = FilterExecuting(Parameter);
             AccountingTuitionsFeesIncomeCardModel card = (from filterdata in FilterCard
                                                           where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
@@ -112,7 +106,6 @@ namespace IP_Web.Service.Finance.OpenData
                                                               TuitionsRatio = filterdata.D_7_COUNT,
                                                               Definition = "",
                                                           }).SingleOrDefault();
-            card.ParameterRequest = jsonParameter;
             return card;
         }
     }
