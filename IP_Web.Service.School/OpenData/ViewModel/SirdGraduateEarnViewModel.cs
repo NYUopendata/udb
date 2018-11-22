@@ -55,5 +55,11 @@ namespace IP_Web.Service.School.OpenData.ViewModel
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
+
+        /// <summary>
+        /// 學制排序
+        /// </summary>
+        [Display(Name = "學制排序")]
+        public int SORTING_CODE { get; set; }
     }
 }

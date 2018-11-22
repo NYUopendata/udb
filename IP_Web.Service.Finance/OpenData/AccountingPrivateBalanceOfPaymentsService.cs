@@ -97,7 +97,7 @@ namespace IP_Web.Service.Finance.OpenData
             else
                 FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Private"));
 
-            return FilterData;
+            return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
         }
 
         public override CardModel GetTourCard(string Card, string Parameter)

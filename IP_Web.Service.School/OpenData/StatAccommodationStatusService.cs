@@ -91,22 +91,24 @@ namespace IP_Web.Service.School.OpenData
                 base.CurrentPageNumber = parameters.PageNumber;
                 base.CurrentPageSize = parameters.PageSize;
             }
-            return FilterData;
+            return FilterData.OrderBy(x=>x.YEAR).ThenBy(x=>x.UNIVERSITY_ID);
         }
 
         public override CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<StatAccommodationStatusViewModel> FilterCard = FilterExecuting(Parameter);
-            StatAccommodationStatusCardModel card = new StatAccommodationStatusCardModel();
-            card.CardList  = (from filterdata in FilterCard
-                              where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
-                              select new StatAccommodationStatusCardModel()
-                                                           {
-                                                               Year = filterdata.YEAR,
-                                                               CountyName = filterdata.COUNTY_NAME,
-                                                               AccommodationRate = filterdata.D_12_COUNT,
-                                                               Definition = "",
-                                                           }).ToList<CardModel>();
+            StatAccommodationStatusCardModel card = new StatAccommodationStatusCardModel
+            {
+                CardList = (from filterdata in FilterCard
+                            where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
+                            select new StatAccommodationStatusCardModel()
+                            {
+                                Year = filterdata.YEAR,
+                                CountyName = filterdata.COUNTY_NAME,
+                                AccommodationRate = filterdata.D_12_COUNT,
+                                Definition = "",
+                            }).ToList<CardModel>()
+            };
             return card;
         }
     }

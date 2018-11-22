@@ -102,12 +102,12 @@ namespace IP_Web.DataAccess.Repository.Repository
 
         public virtual IList<TEntity> GetAll()
         {
-            return this.ObjectSet.ToList<TEntity>();
+            return this.ObjectSet.AsNoTracking().ToList<TEntity>();
         }
 
         public virtual IList<TEntity> GetAll(Expression<Func<TEntity, bool>> whereCondition)
         {
-            return this.ObjectSet.Where(whereCondition).ToList<TEntity>();
+            return this.ObjectSet.Where(whereCondition).AsNoTracking().ToList<TEntity>();
         }
 
         public TEntity GetSingle(Expression<Func<TEntity, bool>> whereCondition)
@@ -122,7 +122,7 @@ namespace IP_Web.DataAccess.Repository.Repository
 
         public virtual IQueryable<TEntity> GetQueryable()
         {
-            return this.ObjectSet.AsQueryable<TEntity>();
+            return this.ObjectSet.AsQueryable<TEntity>().AsNoTracking();
         }
 
         public long Count()
