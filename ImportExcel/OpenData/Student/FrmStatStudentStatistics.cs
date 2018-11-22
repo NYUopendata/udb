@@ -288,54 +288,6 @@ namespace ImportExcel.OpenData
             return true;
         }
 
-        public string CreateSql(STAT_STUDENT_STATISTICS obj, StatStudent detail, string key)
-        {
-            string ExecuteSql = string.Format(@"INSERT INTO STAT_STUDENT_STATISTICS
-            (
-            STAT_STUDENT_KEY
-            ,STAT_STUDENT_SERIAL_KEY
-            ,RPT_MST_KEY
-            ,DATA_SOURCE
-            ,UNIVERSITY_KEY
-            ,DEPARTMENT_ID
- ,DEPARTMENT_NAME
- ,LEVEL
- ,DNS
- ,STATUS
- ,COUNTY_ID
- ,GENDER
- ,GRADE
- ,COUNT
-            ,HAVE_DATA
-            ,ACTIVE
-            ,TRX_DATE
-            ,TRX_USER_KEY
-            ,TRX_USER_SERIAL_KEY)
-            VALUES
-            ('{0}','{1}','{2}','{3}'
-            ,'{4}',N'{5}','{6}','{7}','{8}'
-            ,'{9}','{10}','{11}','{12}','{13}','{14}'
-            ,'{15}','{16}','{17}'
-            ,'{18}')",
-key
-, 1
-, obj.RPT_MST_KEY
-, obj.DATA_SOURCE
-, obj.UNIVERSITY_KEY
-, obj.DEPARTMENT_ID
-, obj.DEPARTMENT_NAME
-, obj.LEVEL
-, obj.DNS
-, obj.STATUS
-, obj.COUNTY_ID
-, detail.GENDER
-, detail.GRADE
-, detail.COUNT
-, 'Y'
-, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
-            return ExecuteSql;
-        }
-
         public void Execute(IEnumerable<STAT_STUDENT_STATISTICS> dataList)
         {
             string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().YEAR, dataList.FirstOrDefault().SEMESTER);

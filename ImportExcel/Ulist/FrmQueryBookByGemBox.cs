@@ -71,7 +71,7 @@ namespace ImportExcel.Ulist
                     document.ExportUlistBook(path);
                     ////停止計時
                     s.Stop();
-                    var e = string.Format("GenerateTable It takes {0}", s.Elapsed.ToString());
+                    var e =$"GenerateTable It takes : { s.Elapsed.ToString()}";
                     Trace.WriteLine(e);
                     s.Reset();
                 }

@@ -111,11 +111,6 @@ namespace OpenData.Controllers.ReportBase
             FormModel.PageSize = DefaultPageSize;
             try
             {
-                if (FormModel.DataList == null)
-                {
-                    //MemoryCache.Cache.Get(this.FormName, () => Service.GetAll()).AsPagination(_PageIndex);
-
-                }
             }
             catch (Exception ex)
             {
@@ -144,8 +139,7 @@ namespace OpenData.Controllers.ReportBase
                     FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
                 if (Service.CurrentPageSize == 0)
                     Service.CurrentPageSize = DefaultPageSize;
-                if (FormModel.DataList == null)
-                    FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
+                FormModel.DataList=FormModel.DataList??FilterExecuted(Parameter.FilterParameters);
                 FormModel.PageNumber = Parameter.PageNumber;
                 FormModel.PageSize = Parameter.PageSize;
             }
