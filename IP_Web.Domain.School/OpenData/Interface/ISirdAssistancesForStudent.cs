@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.School.OpenData.Interface
 {
-    public interface ISirdAssistancesForStudent : IRepository<OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW>
+    public interface ISirdAssistancesForStudent : IRepository<OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW>
     {
     }
 }

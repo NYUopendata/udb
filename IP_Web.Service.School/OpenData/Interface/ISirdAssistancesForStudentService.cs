@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.School.OpenData.Interface
 {
-    public interface ISirdAssistancesForStudentService : IFilterBaseService<SirdAssistancesForStudentViewModel, OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW, ISirdAssistancesForStudent>
+    public interface ISirdAssistancesForStudentService : IFilterBaseService<SirdAssistancesForStudentViewModel, OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW, ISirdAssistancesForStudent>
     {
     }
 }

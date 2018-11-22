@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.School.OpenData
 {
-    public class SirdAssistancesForStudent : RepositoryBase<OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW>, ISirdAssistancesForStudent
+    public class SirdAssistancesForStudent : RepositoryBase<OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW>, ISirdAssistancesForStudent
     {
         public SirdAssistancesForStudent()
             : this(new HeipContextFactory())
@@ -24,22 +24,22 @@ namespace IP_Web.Domain.School.OpenData
         {
         }
 
-        protected override Expression<Func<OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW, object>> pkFieldExpression
+        protected override Expression<Func<OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW, object>> pkFieldExpression
         {
             get { return ent => ent.UNIVERSITY_ID; }
         }
 
-        public override Expression<Func<OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW, bool>> GetFilters()
+        public override Expression<Func<OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW, bool>> GetFilters()
         {
             return x => x.ACTIVE.Equals("Y");
         }
 
-        public override Expression<Func<OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW, bool>> SearchFilters(OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW obj)
+        public override Expression<Func<OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW, bool>> SearchFilters(OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW obj)
         {
             return x => x.UNIVERSITY_ID == obj.UNIVERSITY_ID;
         }
 
-        public override Expression<Func<OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW, bool>> SearchFiltersByPk(string pk)
+        public override Expression<Func<OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW, bool>> SearchFiltersByPk(string pk)
         {
             return x => x.UNIVERSITY_ID == pk;
         }

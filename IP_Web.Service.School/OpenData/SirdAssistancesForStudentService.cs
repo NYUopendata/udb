@@ -18,7 +18,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class SirdAssistancesForStudentService : FilterService<SirdAssistancesForStudentViewModel, OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW, SirdAssistancesForStudent>, ISirdAssistancesForStudentService
+    public class SirdAssistancesForStudentService : FilterService<SirdAssistancesForStudentViewModel, OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW, SirdAssistancesForStudent>, ISirdAssistancesForStudentService
     {
         public SirdAssistancesForStudentService()
             : this(new SirdAssistancesForStudent())
