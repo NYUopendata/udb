@@ -478,9 +478,9 @@ namespace OpenInfoUnitTestProject
                 //    Assert.AreEqual(0, actual3);
                 //}
                 var Actual = (from opendata in HeipDb.OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW
-                              select opendata);
+                              select opendata).OrderBy(x => x.Year).ThenBy(x => x.University_ID).ThenBy(x => x.SORTING_CODE).ThenBy(x => x.Gender_ID);
                 var ActualTest = (from opendata in HeipTestDb.OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW
-                                  select opendata);
+                                  select opendata).OrderBy(x => x.Year).ThenBy(x => x.University_ID).ThenBy(x => x.SORTING_CODE).ThenBy(x => x.Gender_ID);
                 Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
                 #endregion
             }
@@ -750,9 +750,9 @@ namespace OpenInfoUnitTestProject
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
-            var actual = new SirdJointDualDegreeCaseController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Contains("Other")).ToList();
             //檢核是否有「不分學制」
-            Assert.AreNotEqual(0, actual.Count());
+            Assert.IsTrue(new SirdJointDualDegreeCaseController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Contains("Other")));
+            
 
             if(combox.compareAllFilter)
             {
@@ -1197,13 +1197,15 @@ namespace OpenInfoUnitTestProject
 
 
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+            			
+            //檢核是否有進設學院、附設進專資料
+            Assert.IsTrue(new SirdUniversityParticipationController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")));
 
-			var actual = new SirdUniversityParticipationController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")).ToList();
-			//檢核是否有進設學院、附設進專資料
-			Assert.AreEqual(0, actual.Count());
+            //檢核是否有「不分學制」
+            Assert.IsTrue(new SirdJointDualDegreeCaseController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Contains("Other")));
 
 
-            if(combox.compareAllFilter)
+            if (combox.compareAllFilter)
             {
                 //直接查詢全部結果
                 var actual1 = new SirdUniversityParticipationController().FilterExecuting(combox.DefaultPamarter()).ToList();
