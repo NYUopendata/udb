@@ -100,8 +100,12 @@ namespace OpenInfoUnitTestProject
             {
                 #region 比對兩個資料庫之sql_view是否一致			
                 var Actual = (from opendata in HeipDb.OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW
+                              where opendata.ACTIVE.Equals("Y")
+                              orderby opendata.YEAR,opendata.UNIVERSITY_ID,opendata.ISCED_ID
                               select opendata);
                 var ActualTest = (from opendata in HeipTestDb.OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW
+                                  where opendata.ACTIVE.Equals("Y")
+                                  orderby opendata.YEAR, opendata.UNIVERSITY_ID, opendata.ISCED_ID
                                   select opendata);
                 Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
                 #endregion
