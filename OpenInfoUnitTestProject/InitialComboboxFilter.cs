@@ -13,7 +13,11 @@ using static OpenInfoUnitTestProject.ClassForTesting;
 namespace OpenInfoUnitTestProject
 {
     public class InitialComboboxFilter
-    {        
+    {
+        //比對兩個資料庫之sql_view是否一致
+        public bool compareDB { get { return true; } }
+        //直接查詢全部結果 Vs. 直接勾選所有查詢條件，再查詢
+        public bool compareAllFilter { get { return false; } }
         //全選網頁上所有checkbox
         public string DefaultPamarter()
         {
