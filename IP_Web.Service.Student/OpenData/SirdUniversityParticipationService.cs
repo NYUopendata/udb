@@ -59,7 +59,8 @@ namespace IP_Web.Service.Student.OpenData
 				base.CurrentPageNumber = parameters.PageNumber;
 				base.CurrentPageSize = parameters.PageSize;
 			}
-			return FilterData;
+			return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID)
+                    .ThenBy(x => x.SORTING_CODE);
 		}
 
 

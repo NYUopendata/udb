@@ -219,7 +219,8 @@ namespace IP_Web.Service.Student.OpenData
 				base.CurrentPageNumber = parameters.PageNumber;
 				base.CurrentPageSize = parameters.PageSize;
 			}
-			return FilterData;
+			return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
+                    .ThenByDescending(x => x.GENDER_ID).ThenBy(x => x.SORTING_CODE); ;
 		}
 
 		public override CardModel GetTourCard(string Card, string Parameter)

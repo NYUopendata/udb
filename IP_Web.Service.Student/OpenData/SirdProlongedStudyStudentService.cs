@@ -207,7 +207,8 @@ namespace IP_Web.Service.Student.OpenData
 
 
 			}
-			return FilterData;
+			return FilterData.OrderBy(x => x.Year).ThenBy(x => x.University_ID)
+                    .ThenBy(x => x.Department_ID).ThenBy(x => x.Department_Name).ThenByDescending(x => x.Gender_ID);
 		}
 
 		public override CardModel GetTourCard(string Card, string Parameter)
