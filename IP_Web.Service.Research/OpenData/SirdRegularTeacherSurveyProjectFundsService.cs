@@ -61,7 +61,7 @@ namespace IP_Web.Service.Research.OpenData
 
 		public override string[] ExportSheetColumn(bool IsAuthenticated)
 		{
-			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "Teacher_Count", "Detials_Total", "Gov_Total", "Ent_Total", "Other_Total", "Sch_Dollar", "Geo_Each_Teacher", "S_Each_Teacher" };
+			string[] columnList = { "YEAR", "BUILD_TYPE", "UNIVERSITY_TYPE", "UNIVERSITY_ID", "UNIVERSITY_NAME", "Teacher_Count", "Detials_Total", "Gov_Total", "Ent_Total", "Other_Total", "Sch_Dollar", "Geo_Each_Teacher", "S_Each_Teacher" };
 			return columnList;
 		}
 
@@ -82,7 +82,7 @@ namespace IP_Web.Service.Research.OpenData
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE.ToUpper()));
                 if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
                     FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
                 if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
