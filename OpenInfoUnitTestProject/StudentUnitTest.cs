@@ -8,6 +8,7 @@ using OpenData;
 using OpenData.Controllers.Report.Student;
 using OpenInfoUnitTestProject.DataBase;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using static OpenInfoUnitTestProject.ClassForTesting;
@@ -1154,6 +1155,8 @@ namespace OpenInfoUnitTestProject
                               select opendata);
                 var ActualTest = (from opendata in HeipTestDb.OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW
                                   select opendata);
+
+
                 Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
                 #endregion
             }
@@ -1175,10 +1178,10 @@ namespace OpenInfoUnitTestProject
                 //直接勾選所有查詢條件，再查詢
                 var actual2 = new SirdUniversityParticipationController().FilterExecuting("").ToList();
 
+                //判斷是否有不分學制
                 Assert.IsTrue(actual2.Any(x => x.HEIP_SYSTEM_ID.Equals("Other")));
+                actual2.RemoveAll(x=>x.HEIP_SYSTEM_ID.Equals("Other"));
 
-                SirdUniversityParticipationViewModel Targetobj = actual2.Where(x => x.HEIP_SYSTEM_ID.Equals("Other")).FirstOrDefault();
-                actual2.Remove(Targetobj);
 
                 //比對結果不一致：有不分學制"
                 Assert.AreEqual(actual1.Count(), actual2.Count());                

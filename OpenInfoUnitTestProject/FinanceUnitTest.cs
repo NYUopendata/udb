@@ -602,11 +602,9 @@ namespace OpenInfoUnitTestProject
                 //直接勾選所有查詢條件，再查詢
                 var actual2 = new AccountingPrivateFinancialStatusFollowUpController().FilterExecuting("").ToList();
 
-
+                //判斷是有永達
                 Assert.IsTrue(actual2.Any(x => x.UNIVERSITY_NAME.Contains("永達")));
-
-                AccountingPrivateFinancialStatusFollowUpViewModel Targetobj = actual2.Where(x => x.UNIVERSITY_NAME.Contains("永達")).FirstOrDefault();
-                actual2.Remove(Targetobj);
+                actual2.RemoveAll(x => x.UNIVERSITY_NAME.Contains("永達"));
 
                 //比對結果不一致：多了一間退場校"永達"
                 Assert.AreEqual(actual1.Count(), actual2.Count());

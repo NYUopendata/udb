@@ -176,6 +176,7 @@
             this.button63 = new System.Windows.Forms.Button();
             this.button62 = new System.Windows.Forms.Button();
             this.tabPage13 = new System.Windows.Forms.TabPage();
+            this.button130 = new System.Windows.Forms.Button();
             this.button129 = new System.Windows.Forms.Button();
             this.button128 = new System.Windows.Forms.Button();
             this.button127 = new System.Windows.Forms.Button();
@@ -239,7 +240,6 @@
             this.button82 = new System.Windows.Forms.Button();
             this.button81 = new System.Windows.Forms.Button();
             this.button80 = new System.Windows.Forms.Button();
-            this.button130 = new System.Windows.Forms.Button();
             this.tabPage9.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.tabPage7.SuspendLayout();
@@ -1902,6 +1902,18 @@
             this.tabPage13.Text = "資訊公開高教技專";
             this.tabPage13.UseVisualStyleBackColor = true;
             // 
+            // button130
+            // 
+            this.button130.BackColor = System.Drawing.Color.Coral;
+            this.button130.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.button130.Location = new System.Drawing.Point(0, 394);
+            this.button130.Name = "button130";
+            this.button130.Size = new System.Drawing.Size(227, 50);
+            this.button130.TabIndex = 91;
+            this.button130.Text = "日間學士班以下學生校外實習情形";
+            this.button130.UseVisualStyleBackColor = false;
+            this.button130.Click += new System.EventHandler(this.button130_Click);
+            // 
             // button129
             // 
             this.button129.BackColor = System.Drawing.Color.MediumTurquoise;
@@ -2036,7 +2048,7 @@
             // 
             // button118
             // 
-            this.button118.BackColor = System.Drawing.Color.Coral;
+            this.button118.BackColor = System.Drawing.Color.Red;
             this.button118.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.button118.Location = new System.Drawing.Point(236, 339);
             this.button118.Name = "button118";
@@ -2048,7 +2060,7 @@
             // 
             // button116
             // 
-            this.button116.BackColor = System.Drawing.Color.Coral;
+            this.button116.BackColor = System.Drawing.Color.Red;
             this.button116.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.button116.Location = new System.Drawing.Point(236, 283);
             this.button116.Name = "button116";
@@ -2060,7 +2072,7 @@
             // 
             // button114
             // 
-            this.button114.BackColor = System.Drawing.Color.Coral;
+            this.button114.BackColor = System.Drawing.Color.Red;
             this.button114.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.button114.Location = new System.Drawing.Point(236, 171);
             this.button114.Name = "button114";
@@ -2072,7 +2084,7 @@
             // 
             // button115
             // 
-            this.button115.BackColor = System.Drawing.Color.Coral;
+            this.button115.BackColor = System.Drawing.Color.Red;
             this.button115.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.button115.Location = new System.Drawing.Point(236, 227);
             this.button115.Name = "button115";
@@ -2264,7 +2276,7 @@
             // 
             // button117
             // 
-            this.button117.BackColor = System.Drawing.Color.Coral;
+            this.button117.BackColor = System.Drawing.Color.Lime;
             this.button117.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.button117.Location = new System.Drawing.Point(236, 227);
             this.button117.Name = "button117";
@@ -2562,18 +2574,6 @@
             this.button80.TabIndex = 47;
             this.button80.Text = "可用資金與本年度現金及約當現金淨流入(出)數";
             this.button80.UseVisualStyleBackColor = true;
-            // 
-            // button130
-            // 
-            this.button130.BackColor = System.Drawing.Color.Coral;
-            this.button130.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.button130.Location = new System.Drawing.Point(0, 394);
-            this.button130.Name = "button130";
-            this.button130.Size = new System.Drawing.Size(227, 50);
-            this.button130.TabIndex = 91;
-            this.button130.Text = "日間學士班以下學生校外實習情形";
-            this.button130.UseVisualStyleBackColor = false;
-            this.button130.Click += new System.EventHandler(this.button130_Click);
             // 
             // AgentMain
             // 
