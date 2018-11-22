@@ -112,20 +112,24 @@ namespace OpenData.Controllers.Report.Student
 
         public ActionResult TourFilter(string Parameter)
         {
+
+
             TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
              IEnumerable<StatStudentViewModel> FilterDate = FilterExecuting(Parameter);
+            ViewData["AREA_ID"] = Param.AreaId??"N";
+
             FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
             FormModel.PageNumber = Param.PageNumber;
             FormModel.PageSize = Param.PageSize;
             ViewData["AREA_ID"] = Param.AreaId == null ? "N" : Param.AreaId;
-            ViewData["AREA_NAME"] = Param.AreaName == null ? "N" : Param.AreaName;
+            ViewData["AREA_NAME"] = Param.AreaName??"N";
             ViewData["UNIVERSITY_KEY"] = Param.UniversityKey;
             ViewData["UNIVERSITY_ID"] = Param.UniversityId;
             ViewData["UNIVERSITY_NAME"] = Param.UniversityName;
             ViewData["ISCED_ID"] = Param.IscedId==null?"N": Param.IscedId;
-            ViewData["ISCED_NAME"] = Param.IscedName == null ? "N" : Param.IscedName;
-            ViewData["EDU_SYSTEM_ID"] = Param.EduSystemId == null ? "N" : Param.EduSystemId;
-            ViewData["EDU_SYSTEM_NAME"] = Param.EduSystemName == null ? "N" : Param.EduSystemName;
+            ViewData["ISCED_NAME"] =Param.IscedName??"N";
+            ViewData["EDU_SYSTEM_ID"] =Param.EduSystemId??"N";
+            ViewData["EDU_SYSTEM_NAME"] = Param.EduSystemName??"N";
             return View("TourReportBasePage", FormModel);
         }
 
