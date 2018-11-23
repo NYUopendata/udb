@@ -2294,8 +2294,6 @@
     <Content Include="Areas\Backend\Views\Verification\QaOpendataStatAuditSignature\QaOpendataStatAuditSignatureAddNew.cshtml" />
     <Content Include="Areas\Backend\Views\Verification\QaOpendataStatAuditSignature\QaOpendataStatAuditSignatureDelete.cshtml" />
     <Content Include="Areas\Backend\Views\Verification\QaOpendataStatAuditSignature\QaOpenDataStatAuditSignatureEdit.cshtml" />
-    <Content Include="Views\Report\Teacher\_PartialSirdUniversityOutsideTeacherAndRateFilter.cshtml" />
-    <Content Include="Views\Report\Teacher\_PartialSirdUniversityOutsideTeacherAndRateList.cshtml" />
     <Content Include="Areas\Backend\Views\System\SysFile\_SysFileList.cshtml" />
     <Content Include="Areas\Backend\Views\System\SysFile\_SysFileDelete.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityFullTeacherLvUpAndRateFilter.cshtml" />

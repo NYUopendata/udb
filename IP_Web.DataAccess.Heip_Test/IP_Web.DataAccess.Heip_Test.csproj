@@ -325,9 +325,6 @@
     <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW.cs">
       <DependentUpon>HEIP_TEST.tt</DependentUpon>
     </Compile>
-    <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW.cs">
-      <DependentUpon>HEIP_TEST.tt</DependentUpon>
-    </Compile>
     <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW.cs">
       <DependentUpon>HEIP_TEST.tt</DependentUpon>
     </Compile>
