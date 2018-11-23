@@ -15,8 +15,8 @@ namespace OpenInfoUnitTestProject
         InitialComboboxFilter combox = new InitialComboboxFilter();
 		private HEIPEntities HeipDb = new HEIPEntities();
 		private HEIP_TEST_Entities HeipTestDb = new HEIP_TEST_Entities();
-
-		[TestMethod]
+        
+        [TestMethod]
 		public void 校01_1_日間學制班以下學費雜費收費基準_以系所統計()
 		{
             if(combox.compareDB)
@@ -33,16 +33,11 @@ namespace OpenInfoUnitTestProject
 
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+            			
+            //不該出現進修/夜間學制
+            Assert.IsFalse(new SirdSchoolFeesChargesStandardsController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Contains("T")));
 
-			//var actual = new SirdSchoolFeesChargesStandardsController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
-			////檢核是否僅有二專(日)、學士(日)、五專
-			//Assert.AreNotEqual(0, actual.Count());
-
-			var actual = new SirdSchoolFeesChargesStandardsController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Contains("T")).ToList();
-			//檢核是否有進修/夜間學制
-			Assert.AreEqual(0, actual.Count());
-
-            if(combox.compareAllFilter)
+            if (combox.compareAllFilter)
             {
                 //直接查詢全部結果
                 var actual1 = new SirdSchoolFeesChargesStandardsController().FilterExecuting(combox.DefaultPamarter()).ToList();
@@ -76,14 +71,6 @@ namespace OpenInfoUnitTestProject
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
-			//var actual = new SirdTuitionTollCollegeController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
-			////檢核是否僅有二專(日)、學士(日)、五專
-			//Assert.AreNotEqual(0, actual.Count());
-
-			//var actual = new SirdTuitionTollCollegeController().FilterExecuting("").Where(x => x..HEIP_SYSTEM_ID.Contains("T")).ToList();
-			////檢核是否有進修/夜間學制
-			//Assert.AreEqual(0, actual.Count());
-
             if(combox.compareAllFilter)
             {
                 //直接查詢全部結果
@@ -115,16 +102,11 @@ namespace OpenInfoUnitTestProject
 
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+                        
+            //不能出現「二專(日)、學士(日)、五專」以外的學制
+            Assert.IsFalse(new SirdRequiredElectiveSubjectEarnController().FilterExecuting("").Any(x => !x.SYSTEM_ID.Equals("2R") & !x.SYSTEM_ID.Equals("4R") & !x.SYSTEM_ID.Equals("5")));
 
-			var actual = new SirdRequiredElectiveSubjectEarnController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
-			//檢核是否僅有二專(日)、學士(日)、五專
-			Assert.AreNotEqual(0, actual.Count());
-
-			//var actua3 = new SirdRequiredElectiveSubjectEarnController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Contains("T")).ToList();
-			////檢核是否有進修/夜間學制
-			//Assert.AreEqual(0, actual3.Count());
-
-            if(combox.compareAllFilter)
+            if (combox.compareAllFilter)
             {
                 //直接查詢全部結果
                 var actual1 = new SirdRequiredElectiveSubjectEarnController().FilterExecuting(combox.DefaultPamarter()).ToList();
@@ -155,16 +137,15 @@ namespace OpenInfoUnitTestProject
 
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+                        
+            //不能出現「二專(日)、學士(日)、五專」以外的學制
+            Assert.IsFalse(new SirdRequiredElectiveSubjectEarnController().FilterExecuting("").Any(x => !x.SYSTEM_ID.Equals("2R") & !x.SYSTEM_ID.Equals("4R") & !x.SYSTEM_ID.Equals("5")));
 
-            var actual = new SirdRequiredElectiveSubjectEarnController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
-            //檢核是否僅有二專(日)、學士(日)、五專
-            Assert.AreNotEqual(0, actual.Count());
+            //var actual = new SirdRequiredElectiveSubjectEarnController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Contains("T")).ToList();
+            ////檢核是否有進修/夜間學制
+            //Assert.AreEqual(0, actual.Count());
 
-			//var actual = new SirdRequiredElectiveSubjectEarnController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Contains("T")).ToList();
-			////檢核是否有進修/夜間學制
-			//Assert.AreEqual(0, actual.Count());
-
-            if(combox.compareAllFilter)
+            if (combox.compareAllFilter)
             {
                 //直接查詢全部結果
                 var actual1 = new SirdRequiredElectiveSubjectEarnController().FilterExecuting(combox.DefaultPamarter()).ToList();
@@ -195,16 +176,11 @@ namespace OpenInfoUnitTestProject
 
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+            						
+            //不能出現進修/夜間學制
+            Assert.IsFalse(new SirdCoursesAndRatioController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Contains("T")));
 
-			//var actual = new SirdCoursesAndRatioController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
-			////檢核是否僅有二專(日)、學士(日)、五專
-			//Assert.AreNotEqual(0, actual.Count());
-
-			var actual = new SirdCoursesAndRatioController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Contains("T")).ToList();
-			//檢核是否有進修/夜間學制
-			Assert.AreEqual(0, actual.Count());
-
-            if(combox.compareAllFilter)
+            if (combox.compareAllFilter)
             {
                 //直接查詢全部結果
                 var actual1 = new SirdCoursesAndRatioController().FilterExecuting(combox.DefaultPamarter()).ToList();
@@ -234,11 +210,7 @@ namespace OpenInfoUnitTestProject
 
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
-
-			//var actual = new StatLibaryController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
-			////檢核是否僅有二專(日)、學士(日)、五專
-			//Assert.AreNotEqual(0, actual.Count());
-					
+            					
             if(combox.compareAllFilter)
             {
                 //直接查詢全部結果
@@ -270,12 +242,7 @@ namespace OpenInfoUnitTestProject
 
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
-
-			//var actual = new StatLibaryBookInforMationFundingController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
-			////檢核是否僅有二專(日)、學士(日)、五專
-			//Assert.AreNotEqual(0, actual.Count());
-
-
+            
             if(combox.compareAllFilter)
             {
                 //直接查詢全部結果
@@ -308,11 +275,6 @@ namespace OpenInfoUnitTestProject
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
-			//var actual = new StatSchoolBuildingsAndAreaController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
-			////檢核是否僅有二專(日)、學士(日)、五專
-			//Assert.AreNotEqual(0, actual.Count());
-
-
             if(combox.compareAllFilter)
             {
                 //直接查詢全部結果
@@ -344,10 +306,6 @@ namespace OpenInfoUnitTestProject
 
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
-
-			//var actual = new StatStudentDormitoryController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
-			////檢核是否僅有二專(日)、學士(日)、五專
-			//Assert.AreNotEqual(0, actual.Count());
 
 
             if(combox.compareAllFilter)
@@ -382,11 +340,6 @@ namespace OpenInfoUnitTestProject
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
-			//var actual = new StatAccommodationStatusController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
-			////檢核是否僅有二專(日)、學士(日)、五專
-			//Assert.AreNotEqual(0, actual.Count());
-
-
             if(combox.compareAllFilter)
             {
                 //直接查詢全部結果
@@ -418,12 +371,7 @@ namespace OpenInfoUnitTestProject
 
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
-
-			//var actual = new SirdAssistancesForStudentController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
-			////檢核是否僅有二專(日)、學士(日)、五專
-			//Assert.AreNotEqual(0, actual.Count());
-
-
+            			
             if(combox.compareAllFilter)
             {
                 //直接查詢全部結果
@@ -455,12 +403,7 @@ namespace OpenInfoUnitTestProject
 
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
-
-			//var actual = new SirdAssistancesForStudentResourceController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
-			////檢核是否僅有二專(日)、學士(日)、五專
-			//Assert.AreNotEqual(0, actual.Count());
-
-
+            
             if(combox.compareAllFilter)
             {
                 //直接查詢全部結果
@@ -492,11 +435,7 @@ namespace OpenInfoUnitTestProject
 
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
-
-			//var actual = new MoeTuitionsFeesWavierController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
-			////檢核是否僅有二專(日)、學士(日)、五專
-			//Assert.AreNotEqual(0, actual.Count());
-            
+                        
             if(combox.compareAllFilter)
             {
                 //直接查詢全部結果
@@ -528,12 +467,7 @@ namespace OpenInfoUnitTestProject
 
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
-
-			//var actual = new SirdDirectorAndSupervisorListController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
-			////檢核是否僅有二專(日)、學士(日)、五專
-			//Assert.AreNotEqual(0, actual.Count());
-
-
+            
             if(combox.compareAllFilter)
             {
                 //直接查詢全部結果
@@ -565,12 +499,7 @@ namespace OpenInfoUnitTestProject
 
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
-
-			//var actual = new SirdIRWebsiteListController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
-			////檢核是否僅有二專(日)、學士(日)、五專
-			//Assert.AreNotEqual(0, actual.Count());
-
-
+            
             if(combox.compareAllFilter)
             {
                 //直接查詢全部結果
