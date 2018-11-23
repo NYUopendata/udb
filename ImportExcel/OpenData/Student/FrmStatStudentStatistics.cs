@@ -355,6 +355,7 @@ namespace ImportExcel.OpenData
             obj.Columns.Add("DEPARTMENT_NAME");
             obj.Columns.Add("LEVEL");
             obj.Columns.Add("DNS");
+            obj.Columns.Add("CLASS");
             obj.Columns.Add("STATUS");
             obj.Columns.Add("GRADE", typeof(int));
             obj.Columns.Add("GENDER");
@@ -365,7 +366,7 @@ namespace ImportExcel.OpenData
             obj.Columns.Add("TRX_DATE");
             obj.Columns.Add("TRX_USER_KEY");
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
-            obj.Columns.Add("CLASS");
+
             return obj;
         }
     }
