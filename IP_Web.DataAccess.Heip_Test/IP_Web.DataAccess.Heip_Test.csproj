@@ -190,9 +190,6 @@
     <Compile Include="OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW.cs">
       <DependentUpon>HEIP_TEST.tt</DependentUpon>
     </Compile>
-    <Compile Include="OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW.cs">
-      <DependentUpon>HEIP_TEST.tt</DependentUpon>
-    </Compile>
     <Compile Include="OPENDATA_SIRD_U_CLASS_TEACHING_RATIO_REPORT_VIEW.cs">
       <DependentUpon>HEIP_TEST.tt</DependentUpon>
     </Compile>
@@ -323,6 +320,9 @@
       <DependentUpon>HEIP_TEST.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW.cs">
+      <DependentUpon>HEIP_TEST.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW.cs">
       <DependentUpon>HEIP_TEST.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW.cs">

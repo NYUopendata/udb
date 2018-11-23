@@ -76,9 +76,9 @@
           <Property Name="WEB_ADDRESS_SERIAL_KEY" Type="int" Nullable="false" />
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="DATA_SOURCE" Type="varchar" MaxLength="12" Nullable="false" />
-          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="WEB_ADDRESS" Type="varchar" MaxLength="500" Nullable="false" />
-          <Property Name="HAVE_DATA" Type="varchar" MaxLength="1" />
+          <Property Name="HAVE_DATA" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="TRX_DATE" Type="varchar" MaxLength="19" Nullable="false" />
           <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
@@ -93,9 +93,9 @@
           <Property Name="WEB_ADDRESS_SERIAL_KEY" Type="int" Nullable="false" />
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="DATA_SOURCE" Type="varchar" MaxLength="12" Nullable="false" />
-          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="WEB_ADDRESS" Type="varchar" MaxLength="500" Nullable="false" />
-          <Property Name="HAVE_DATA" Type="varchar" MaxLength="1" />
+          <Property Name="HAVE_DATA" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="TRX_DATE" Type="varchar" MaxLength="19" Nullable="false" />
           <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
@@ -1459,7 +1459,7 @@ warning 6005: The data type 'hierarchyid' is currently not supported for the tar
           <Property Name="UNIVERSITY_SORT" Type="nvarchar" MaxLength="12" />
           <Property Name="UNIVERSITY_KIND" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="WEB_ADDRESS" Type="nvarchar" MaxLength="100" />
-          <Property Name="COMMENT" Type="nvarchar" MaxLength="1000" />
+          <Property Name="COMMENT" Type="nvarchar" MaxLength="800" />
           <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
           <Property Name="TRX_DATE" Type="nvarchar" MaxLength="19" Nullable="false" />
           <Property Name="TRX_USER_KEY" Type="nvarchar" MaxLength="12" Nullable="false" />
@@ -5033,14 +5033,14 @@ warning 6002: The table/view 'HEIP_TEST.dbo.OPENDATA_ACCOUNTING_FINANCE_URL_UPDA
             <PropertyRef Name="WEB_ADDRESS_SERIAL_KEY" />
             <PropertyRef Name="YEAR" />
             <PropertyRef Name="DATA_SOURCE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
             <PropertyRef Name="WEB_ADDRESS" />
+            <PropertyRef Name="HAVE_DATA" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="TRX_DATE" />
             <PropertyRef Name="TRX_USER_KEY" />
             <PropertyRef Name="TRX_USER_SERIAL_KEY" />
             
-            <PropertyRef Name="UNIVERSITY_KEY" />
-            <PropertyRef Name="HAVE_DATA" />
           </Key>
           <Property Name="RPT_SEQ" Type="int" Nullable="false" />
           <Property Name="WEB_ADDRESS_KEY" Type="varchar" MaxLength="12" Nullable="false" />
@@ -6582,35 +6582,6 @@ warning 6002: The table/view 'HEIP_TEST.dbo.OPENDATA_SIRD_TEACHER_STATISTICS_CLA
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'HEIP_TEST.dbo.OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
-        <EntityType Name="OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="int" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="Total_Count" Type="int" />
-          <Property Name="Male" Type="int" />
-          <Property Name="Female" Type="int" />
-          <Property Name="Week_Total_Count" Type="int" />
-          <Property Name="Week_Male" Type="int" />
-          <Property Name="Week_Female" Type="int" />
-          <Property Name="Proportion" Type="numeric" Precision="7" Scale="2" />
-          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
-          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
-        </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'HEIP_TEST.dbo.OPENDATA_SIRD_U_CLASS_TEACHING_RATIO_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="OPENDATA_SIRD_U_CLASS_TEACHING_RATIO_REPORT_VIEW">
@@ -6751,8 +6722,8 @@ warning 6002: The table/view 'HEIP_TEST.dbo.OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SU
           <Property Name="ISCED_NAME" Type="nvarchar" MaxLength="100" Nullable="false" />
           <Property Name="SYSTEM_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="SYSTEM_NAME" Type="nvarchar" MaxLength="12" />
-          <Property Name="EARN_01" Type="decimal" Precision="5" Scale="2" />
-          <Property Name="EARN_02" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="EARN_01" Type="decimal" Precision="6" Scale="2" />
+          <Property Name="EARN_02" Type="decimal" Precision="6" Scale="2" />
           <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
@@ -7500,7 +7471,6 @@ warning 6002: The table/view 'HEIP_TEST.dbo.OPENDATA_STAT_SYSTEM_REGISTRATION_RA
             <PropertyRef Name="D_5_COUNT" />
             <PropertyRef Name="D_6_COUNT" />
             <PropertyRef Name="D_7_COUNT" />
-            
             <PropertyRef Name="D_9_COUNT" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
@@ -7522,7 +7492,7 @@ warning 6002: The table/view 'HEIP_TEST.dbo.OPENDATA_STAT_SYSTEM_REGISTRATION_RA
           <Property Name="D_5_COUNT" Type="int" Nullable="false" />
           <Property Name="D_6_COUNT" Type="int" Nullable="false" />
           <Property Name="D_7_COUNT" Type="int" Nullable="false" />
-          <Property Name="D_10_COUNT" Type="varchar" MaxLength="6" Nullable="false" />
+          <Property Name="D_10_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="D_8_COUNT" Type="decimal" Precision="5" Scale="2" />
           <Property Name="D_9_COUNT" Type="nvarchar" MaxLength="600" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
@@ -8132,8 +8102,8 @@ warning 6002: The table/view 'HEIP_TEST.dbo.OPENDATA_T_SIRD_UNIVERSITY_FULL_TEAC
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="D_5_COUNT" />
-            <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="ACTIVE" />
           </Key>
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
@@ -8150,8 +8120,50 @@ warning 6002: The table/view 'HEIP_TEST.dbo.OPENDATA_T_SIRD_UNIVERSITY_FULL_TEAC
           <Property Name="D_10_COUNT" Type="int" />
           <Property Name="D_11_COUNT" Type="int" />
           <Property Name="D_12_COUNT" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'HEIP_TEST.dbo.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="TEACHER_TYPE" />
+            <PropertyRef Name="D_6_COUNT" />
+            <PropertyRef Name="D_7_COUNT" />
+            <PropertyRef Name="D_8_COUNT" />
+            <PropertyRef Name="D_9_COUNT" />
+            <PropertyRef Name="D_10_COUNT" />
+            <PropertyRef Name="D_11_COUNT" />
+            <PropertyRef Name="D_12_COUNT" />
+            <PropertyRef Name="D_13_COUNT" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="int" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="TEACHER_TYPE" Type="varchar" MaxLength="8" Nullable="false" />
+          <Property Name="D_6_COUNT" Type="int" Nullable="false" />
+          <Property Name="D_7_COUNT" Type="int" Nullable="false" />
+          <Property Name="D_8_COUNT" Type="int" Nullable="false" />
+          <Property Name="D_9_COUNT" Type="int" Nullable="false" />
+          <Property Name="D_10_COUNT" Type="int" Nullable="false" />
+          <Property Name="D_11_COUNT" Type="int" Nullable="false" />
+          <Property Name="D_12_COUNT" Type="int" Nullable="false" />
+          <Property Name="D_13_COUNT" Type="int" Nullable="false" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'HEIP_TEST.dbo.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -8320,7 +8332,7 @@ warning 6002: The table/view 'HEIP_TEST.dbo.OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVI
           <Property Name="D_9_COUNT" Type="nvarchar" MaxLength="3" Nullable="false" />
           <Property Name="D_10_COUNT" Type="nvarchar" MaxLength="100" Nullable="false" />
           <Property Name="D_11_COUNT" Type="nvarchar" MaxLength="100" Nullable="false" />
-          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--Errors Found During Generation:
@@ -8350,7 +8362,7 @@ warning 6002: The table/view 'HEIP_TEST.dbo.OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPO
           <Property Name="D_5_COUNT" Type="nvarchar" MaxLength="250" Nullable="false" />
           <Property Name="D_6_COUNT" Type="nvarchar" MaxLength="250" Nullable="false" />
           <Property Name="D_7_COUNT" Type="nvarchar" MaxLength="250" Nullable="false" />
-          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--Errors Found During Generation:
@@ -8385,7 +8397,7 @@ warning 6002: The table/view 'HEIP_TEST.dbo.OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_
           <Property Name="HEIP_SYSTEM_NAME" Type="nvarchar" MaxLength="12" />
           <Property Name="D_5_COUNT" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="D_6_COUNT" Type="varchar" MaxLength="100" Nullable="false" />
-          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
@@ -10994,26 +11006,6 @@ warning 6002: The table/view 'HEIP_TEST.dbo.UNIVERSITY_HISTORY_LIST' does not ha
     [OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW] AS [OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
-          <EntitySet Name="OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW" EntityType="Self.OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW].[YEAR] AS [YEAR], 
-    [OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
-    [OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
-    [OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
-    [OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
-    [OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
-    [OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW].[Total_Count] AS [Total_Count], 
-    [OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW].[Male] AS [Male], 
-    [OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW].[Female] AS [Female], 
-    [OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW].[Week_Total_Count] AS [Week_Total_Count], 
-    [OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW].[Week_Male] AS [Week_Male], 
-    [OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW].[Week_Female] AS [Week_Female], 
-    [OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW].[Proportion] AS [Proportion], 
-    [OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
-    [OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
-    FROM [dbo].[OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW] AS [OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW]</DefiningQuery>
-          </EntitySet>
           <EntitySet Name="OPENDATA_SIRD_U_CLASS_TEACHING_RATIO_REPORT_VIEW" EntityType="Self.OPENDATA_SIRD_U_CLASS_TEACHING_RATIO_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [OPENDATA_SIRD_U_CLASS_TEACHING_RATIO_REPORT_VIEW].[YEAR] AS [YEAR], 
@@ -12007,9 +11999,31 @@ warning 6002: The table/view 'HEIP_TEST.dbo.UNIVERSITY_HISTORY_LIST' does not ha
     [OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW].[D_10_COUNT] AS [D_10_COUNT], 
     [OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW].[D_11_COUNT] AS [D_11_COUNT], 
     [OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW].[D_12_COUNT] AS [D_12_COUNT], 
-    [OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
-    [OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
+    [OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
+    [OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW].[ACTIVE] AS [ACTIVE]
     FROM [dbo].[OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW] AS [OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" EntityType="Self.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW].[YEAR] AS [YEAR], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW].[TEACHER_TYPE] AS [TEACHER_TYPE], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW].[D_8_COUNT] AS [D_8_COUNT], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW].[D_9_COUNT] AS [D_9_COUNT], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW].[D_10_COUNT] AS [D_10_COUNT], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW].[D_11_COUNT] AS [D_11_COUNT], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW].[D_12_COUNT] AS [D_12_COUNT], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW].[D_13_COUNT] AS [D_13_COUNT], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW].[ACTIVE] AS [ACTIVE]
+    FROM [dbo].[OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW] AS [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" EntityType="Self.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -14050,7 +14064,7 @@ warning 6002: The table/view 'HEIP_TEST.dbo.UNIVERSITY_HISTORY_LIST' does not ha
           <Property Name="UNIVERSITY_SORT" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="UNIVERSITY_KIND" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="WEB_ADDRESS" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="COMMENT" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="COMMENT" Type="String" MaxLength="800" FixedLength="false" Unicode="true" />
           <Property Name="ACTIVE" Type="String" MaxLength="1" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="TRX_DATE" Type="String" MaxLength="19" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="TRX_USER_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
@@ -18987,7 +19001,6 @@ warning 6002: The table/view 'HEIP_TEST.dbo.UNIVERSITY_HISTORY_LIST' does not ha
           <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_SIRD_R_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_R_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW" />
@@ -19033,6 +19046,7 @@ warning 6002: The table/view 'HEIP_TEST.dbo.UNIVERSITY_HISTORY_LIST' does not ha
           <EntitySet Name="OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" />
         </EntityContainer>
         <EntityType Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT">
           <Key>
@@ -20962,35 +20976,6 @@ warning 6002: The table/view 'HEIP_TEST.dbo.UNIVERSITY_HISTORY_LIST' does not ha
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="Total_Count" Type="Int32" />
-          <Property Name="Male" Type="Int32" />
-          <Property Name="Female" Type="Int32" />
-          <Property Name="Week_Total_Count" Type="Int32" />
-          <Property Name="Week_Male" Type="Int32" />
-          <Property Name="Week_Female" Type="Int32" />
-          <Property Name="Proportion" Type="Decimal" Precision="7" Scale="2" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -21113,8 +21098,8 @@ warning 6002: The table/view 'HEIP_TEST.dbo.UNIVERSITY_HISTORY_LIST' does not ha
           <Property Name="ISCED_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="SYSTEM_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="EARN_01" Type="Decimal" Precision="5" Scale="2" />
-          <Property Name="EARN_02" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="EARN_01" Type="Decimal" Precision="6" Scale="2" />
+          <Property Name="EARN_02" Type="Decimal" Precision="6" Scale="2" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
@@ -21316,7 +21301,7 @@ warning 6002: The table/view 'HEIP_TEST.dbo.UNIVERSITY_HISTORY_LIST' does not ha
           <Property Name="D_5_COUNT" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="D_6_COUNT" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="D_7_COUNT" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW">
@@ -21531,9 +21516,9 @@ warning 6002: The table/view 'HEIP_TEST.dbo.UNIVERSITY_HISTORY_LIST' does not ha
           <Property Name="WEB_ADDRESS_SERIAL_KEY" Type="Int32" Nullable="false" />
           <Property Name="YEAR" Type="Int32" Nullable="false" />
           <Property Name="DATA_SOURCE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="WEB_ADDRESS" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="HAVE_DATA" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="HAVE_DATA" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
           <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
@@ -21548,9 +21533,9 @@ warning 6002: The table/view 'HEIP_TEST.dbo.UNIVERSITY_HISTORY_LIST' does not ha
           <Property Name="WEB_ADDRESS_SERIAL_KEY" Type="Int32" Nullable="false" />
           <Property Name="YEAR" Type="Int32" Nullable="false" />
           <Property Name="DATA_SOURCE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="WEB_ADDRESS" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="HAVE_DATA" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="HAVE_DATA" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
           <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
@@ -21598,7 +21583,7 @@ warning 6002: The table/view 'HEIP_TEST.dbo.UNIVERSITY_HISTORY_LIST' does not ha
           <Property Name="D_5_COUNT" Type="Int32" Nullable="false" />
           <Property Name="D_6_COUNT" Type="Int32" Nullable="false" />
           <Property Name="D_7_COUNT" Type="Int32" Nullable="false" />
-          <Property Name="D_10_COUNT" Type="String" MaxLength="6" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="D_10_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
           <Property Name="D_8_COUNT" Type="Decimal" Precision="5" Scale="2" />
           <Property Name="D_9_COUNT" Type="String" Nullable="false" MaxLength="600" FixedLength="false" Unicode="true" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
@@ -21916,7 +21901,7 @@ warning 6002: The table/view 'HEIP_TEST.dbo.UNIVERSITY_HISTORY_LIST' does not ha
           <Property Name="D_10_COUNT" Type="Int32" />
           <Property Name="D_11_COUNT" Type="Int32" />
           <Property Name="D_12_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW">
@@ -21949,7 +21934,7 @@ warning 6002: The table/view 'HEIP_TEST.dbo.UNIVERSITY_HISTORY_LIST' does not ha
           <Property Name="HEIP_SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="D_5_COUNT" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="D_6_COUNT" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
           <Property Name="SORTING_CODE" Type="Int32" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
@@ -21985,7 +21970,7 @@ warning 6002: The table/view 'HEIP_TEST.dbo.UNIVERSITY_HISTORY_LIST' does not ha
           <Property Name="D_9_COUNT" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="true" />
           <Property Name="D_10_COUNT" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="D_11_COUNT" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW">
@@ -22573,6 +22558,46 @@ warning 6002: The table/view 'HEIP_TEST.dbo.UNIVERSITY_HISTORY_LIST' does not ha
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="SORTING_CODE" Type="Int32" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="TEACHER_TYPE" />
+            <PropertyRef Name="D_6_COUNT" />
+            <PropertyRef Name="D_7_COUNT" />
+            <PropertyRef Name="D_8_COUNT" />
+            <PropertyRef Name="D_9_COUNT" />
+            <PropertyRef Name="D_10_COUNT" />
+            <PropertyRef Name="D_11_COUNT" />
+            <PropertyRef Name="D_12_COUNT" />
+            <PropertyRef Name="D_13_COUNT" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="TEACHER_TYPE" Type="String" Nullable="false" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="D_6_COUNT" Type="Int32" Nullable="false" />
+          <Property Name="D_7_COUNT" Type="Int32" Nullable="false" />
+          <Property Name="D_8_COUNT" Type="Int32" Nullable="false" />
+          <Property Name="D_9_COUNT" Type="Int32" Nullable="false" />
+          <Property Name="D_10_COUNT" Type="Int32" Nullable="false" />
+          <Property Name="D_11_COUNT" Type="Int32" Nullable="false" />
+          <Property Name="D_12_COUNT" Type="Int32" Nullable="false" />
+          <Property Name="D_13_COUNT" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -29485,28 +29510,6 @@ warning 6002: The table/view 'HEIP_TEST.dbo.UNIVERSITY_HISTORY_LIST' does not ha
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="Proportion" ColumnName="Proportion" />
-                <ScalarProperty Name="Week_Female" ColumnName="Week_Female" />
-                <ScalarProperty Name="Week_Male" ColumnName="Week_Male" />
-                <ScalarProperty Name="Week_Total_Count" ColumnName="Week_Total_Count" />
-                <ScalarProperty Name="Female" ColumnName="Female" />
-                <ScalarProperty Name="Male" ColumnName="Male" />
-                <ScalarProperty Name="Total_Count" ColumnName="Total_Count" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW">
@@ -30659,6 +30662,30 @@ warning 6002: The table/view 'HEIP_TEST.dbo.UNIVERSITY_HISTORY_LIST' does not ha
                 <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
                 <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
                 <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW">
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="D_13_COUNT" ColumnName="D_13_COUNT" />
+                <ScalarProperty Name="D_12_COUNT" ColumnName="D_12_COUNT" />
+                <ScalarProperty Name="D_11_COUNT" ColumnName="D_11_COUNT" />
+                <ScalarProperty Name="D_10_COUNT" ColumnName="D_10_COUNT" />
+                <ScalarProperty Name="D_9_COUNT" ColumnName="D_9_COUNT" />
+                <ScalarProperty Name="D_8_COUNT" ColumnName="D_8_COUNT" />
+                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
+                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
+                <ScalarProperty Name="TEACHER_TYPE" ColumnName="TEACHER_TYPE" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
               </MappingFragment>
             </EntityTypeMapping>

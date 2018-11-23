@@ -21,6 +21,7 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_NAME { get; set; }
         public string UNIVERSITY_TYPE_ID { get; set; }
         public string BUILD_TYPE_ID { get; set; }
+        public string UNIVERSITY_KEY { get; set; }
         public int Teacher_Count { get; set; }
         public Nullable<decimal> Detials_Total { get; set; }
         public Nullable<decimal> Gov_Total { get; set; }
@@ -30,6 +31,5 @@ namespace IP_Web.DataAccess.Heip
         public decimal Geo_Each_Teacher { get; set; }
         public decimal S_Each_Teacher { get; set; }
         public string ACTIVE { get; set; }
-        public string UNIVERSITY_KEY { get; set; }
     }
 }

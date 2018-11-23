@@ -12,7 +12,7 @@ namespace IP_Web.DataAccess.Heip_Test
     using System;
     using System.Collections.Generic;
     
-    public partial class OPENDATA_SIRD_U_ASSISTANCES_FOR_STUDENT_REPORT_VIEW
+    public partial class OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW
     {
         public int YEAR { get; set; }
         public string UNIVERSITY_ID { get; set; }
@@ -21,14 +21,16 @@ namespace IP_Web.DataAccess.Heip_Test
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public Nullable<int> Total_Count { get; set; }
-        public Nullable<int> Male { get; set; }
-        public Nullable<int> Female { get; set; }
-        public Nullable<int> Week_Total_Count { get; set; }
-        public Nullable<int> Week_Male { get; set; }
-        public Nullable<int> Week_Female { get; set; }
-        public Nullable<decimal> Proportion { get; set; }
-        public string ACTIVE { get; set; }
+        public string TEACHER_TYPE { get; set; }
+        public int D_6_COUNT { get; set; }
+        public int D_7_COUNT { get; set; }
+        public int D_8_COUNT { get; set; }
+        public int D_9_COUNT { get; set; }
+        public int D_10_COUNT { get; set; }
+        public int D_11_COUNT { get; set; }
+        public int D_12_COUNT { get; set; }
+        public int D_13_COUNT { get; set; }
         public string UNIVERSITY_KEY { get; set; }
+        public string ACTIVE { get; set; }
     }
 }
