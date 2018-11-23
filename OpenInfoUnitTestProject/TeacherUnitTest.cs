@@ -443,42 +443,7 @@ namespace OpenInfoUnitTestProject
             //關閉資料庫連線
             HeipDb.Dispose(); HeipTestDb.Dispose();
         }
-        //[TestMethod]
-        //public void 教10_編制外專任教師數及其比率_以校統計()
-        //{
-        //          if(combox.compareDB)
-        //          {
-        //              #region 比對兩個資料庫之sql_view是否一致			
-        //              var Actual = (from opendata in HeipDb.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW
-        //                            select opendata);
-        //              var ActualTest = (from opendata in HeipTestDb.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW
-        //                                select opendata);
-        //              Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
-        //              #endregion
-        //          }
-
-        //          //製作假的HttpContext
-        //          HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
-
-        //	//var actual = new StatUniversityTeacherStudentRatioController().FilterExecuting("").Where(x => x.SYSTEM_ID.Equals("2R") || x.SYSTEM_ID.Equals("4R") || x.SYSTEM_ID.Equals("5")).ToList();
-        //	//檢核是否僅有二專(日)、學士(日)、五專
-        //	//Assert.AreNotEqual(0, actual.Count());
-
-
-        //          if(combox.compareAllFilter)
-        //          {
-        //              //直接查詢全部結果
-        //              var actual1 = new SirdUniversityOutsideTeacherAndRateController().FilterExecuting(combox.DefaultPamarter()).ToList();
-        //              //直接勾選所有查詢條件，再查詢
-        //              var actual2 = new SirdUniversityOutsideTeacherAndRateController().FilterExecuting("").ToList();
-        //              Assert.AreEqual(actual1.Count(), actual2.Count());
-        //          }
-
-
-        //	//關閉資料庫連線
-        //	HeipDb.Dispose();HeipTestDb.Dispose();
-        //}
-
+        
         //[TestMethod]
         //public void 教16_1_專任研究人員及博士後研究人員表_以系統計()
         //{
