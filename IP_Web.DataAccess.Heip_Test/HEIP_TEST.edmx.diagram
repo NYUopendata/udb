@@ -90,7 +90,6 @@
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="24.75" PointY="31.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW" Width="1.5" PointX="32.75" PointY="17.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW" Width="1.5" PointX="32.75" PointY="23.75" />
-        <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" Width="1.5" PointX="26.75" PointY="32.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW" Width="1.5" PointX="32.75" PointY="29.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW" Width="1.5" PointX="33.75" PointY="0.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW" Width="1.5" PointX="33.75" PointY="5.75" />

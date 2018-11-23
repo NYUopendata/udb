@@ -351,7 +351,6 @@
     <Compile Include="Controllers\Report\Student\StatUniversitySuspendStudentController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityFullTeacherLvUpAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityOutsideRegularTeacherPayAndRateController.cs" />
-    <Compile Include="Controllers\Report\Teahcer\SirdUniversityOutsideTeacherAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityRegularResearchersController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdRegularResearchersController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdEmplotmentCounselorController.cs" />
