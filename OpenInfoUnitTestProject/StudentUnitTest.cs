@@ -51,11 +51,10 @@ namespace OpenInfoUnitTestProject
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
-            var actual = new StatStudentController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")).ToList();
-            //檢核是否有進設學院、附設進專資料
-            Assert.AreEqual(0, actual.Count());
-			
-            if(combox.compareAllFilter)
+            //檢核是否有進設學院、附設進專資料            
+            Assert.IsFalse(new StatStudentController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")));
+
+            if (combox.compareAllFilter)
             {
                 //直接查詢全部結果
                 var actual1 = new StatStudentController().FilterExecuting(combox.DefaultPamarter()).ToList();
