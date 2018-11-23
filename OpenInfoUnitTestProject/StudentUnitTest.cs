@@ -1,6 +1,7 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.DataAccess.Heip_Test;
 using IP_Web.ReportBase.DataRequest;
+using IP_Web.Service.Student.OpenData.ViewModel;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Newtonsoft.Json;
 using OpenData;
@@ -312,12 +313,11 @@ namespace OpenInfoUnitTestProject
 
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+            			
+            //不能出現進設學院、附設進專資料
+            Assert.IsFalse(new StatForeignStudentController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")));
 
-			var actual = new StatForeignStudentController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")).ToList();
-			//檢核是否有進設學院、附設進專資料
-			Assert.AreEqual(0, actual.Count());
-
-            if(combox.compareAllFilter)
+            if (combox.compareAllFilter)
             {
                 //直接查詢全部結果
                 var actual1 = new StatForeignStudentController().FilterExecuting(combox.DefaultPamarter()).ToList();
@@ -356,11 +356,10 @@ namespace OpenInfoUnitTestProject
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
-			var actual = new StatStudentForeignController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")).ToList();
-			//檢核是否有進設學院、附設進專資料
-			Assert.AreEqual(0, actual.Count());
+            //不能出現進設學院、附設進專資料
+            Assert.IsFalse(new StatStudentForeignController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")));
 
-            if(combox.compareAllFilter)
+            if (combox.compareAllFilter)
             {
                 //直接查詢全部結果
                 var actual1 = new StatStudentForeignController().FilterExecuting(combox.DefaultPamarter()).ToList();
@@ -398,12 +397,11 @@ namespace OpenInfoUnitTestProject
 
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+            			
+            //不能出現進設學院、附設進專資料
+            Assert.IsFalse(new StatStudentOverseasHKController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")));
 
-			var actual = new StatStudentOverseasHKController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")).ToList();
-			//檢核是否有進設學院、附設進專資料
-			Assert.AreEqual(0, actual.Count());
-
-            if(combox.compareAllFilter)
+            if (combox.compareAllFilter)
             {
                 //直接查詢全部結果
                 var actual1 = new StatStudentOverseasHKController().FilterExecuting(combox.DefaultPamarter()).ToList();
@@ -442,11 +440,10 @@ namespace OpenInfoUnitTestProject
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
-			var actual = new StatStudentChinaController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")).ToList();
-			//檢核是否有進設學院、附設進專資料
-			Assert.AreEqual(0, actual.Count());
+            //不能出現進設學院、附設進專資料
+            Assert.IsFalse(new StatStudentChinaController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")));
 
-            if(combox.compareAllFilter)
+            if (combox.compareAllFilter)
             {
                 //直接查詢全部結果
                 var actual1 = new StatStudentChinaController().FilterExecuting(combox.DefaultPamarter()).ToList();
@@ -689,11 +686,7 @@ namespace OpenInfoUnitTestProject
 
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
-
-			//var actual = new SirdStudySituationDoubleMajorController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Contains("T")).ToList();
-			////檢核是否有進修/夜間學制
-			//Assert.AreNotEqual(0, actual.Count());
-
+            
             if(combox.compareAllFilter)
             {
                 //直接查詢全部結果
@@ -824,11 +817,7 @@ namespace OpenInfoUnitTestProject
 
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
-
-			//var actual = new SirdJointDualTransnationalDegreeController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Contains("T")).ToList();
-			//檢核是否有進修/夜間學制
-			//Assert.AreEqual(0, actual.Count());
-
+            
 
             if(combox.compareAllFilter)
             {
@@ -998,13 +987,12 @@ namespace OpenInfoUnitTestProject
 
 
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+            			
+            //不能出現進設學院、附設進專資料
+            Assert.IsFalse(new StatSuspendStudentController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")));
 
-			var actual = new StatSuspendStudentController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")).ToList();
-			//檢核是否有進設學院、附設進專資料
-			Assert.AreEqual(0, actual.Count());
 
-
-            if(combox.compareAllFilter)
+            if (combox.compareAllFilter)
             {
                 //直接查詢全部結果
                 var actual1 = new StatSuspendStudentController().FilterExecuting(combox.DefaultPamarter()).ToList();
@@ -1044,12 +1032,11 @@ namespace OpenInfoUnitTestProject
 
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
-			var actual = new StatUniversitySuspendStudentController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")).ToList();
-			//檢核是否有進設學院、附設進專資料
-			Assert.AreEqual(0, actual.Count());
+            //不能出現進設學院、附設進專資料
+            Assert.IsFalse(new StatUniversitySuspendStudentController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")));
 
 
-            if(combox.compareAllFilter)
+            if (combox.compareAllFilter)
             {
                 //直接查詢全部結果
                 var actual1 = new StatUniversitySuspendStudentController().FilterExecuting(combox.DefaultPamarter()).ToList();
@@ -1088,13 +1075,12 @@ namespace OpenInfoUnitTestProject
 
 
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+            			
+            //不能出現進設學院、附設進專資料
+            Assert.IsFalse(new StatDropOutStudentController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")));
 
-			var actual = new StatDropOutStudentController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")).ToList();
-			//檢核是否有進設學院、附設進專資料
-			Assert.AreEqual(0, actual.Count());
 
-
-            if(combox.compareAllFilter)
+            if (combox.compareAllFilter)
             {
                 //直接查詢全部結果
                 var actual1 = new StatDropOutStudentController().FilterExecuting(combox.DefaultPamarter()).ToList();
@@ -1132,13 +1118,11 @@ namespace OpenInfoUnitTestProject
 
 
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
-
-			var actual = new StatUniversityDropOutStudentController().FilterExecuting("").Where(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")).ToList();
-			//檢核是否有進設學院、附設進專資料
-			Assert.AreEqual(0, actual.Count());
-
-
-            if(combox.compareAllFilter)
+            			
+            //不能出現進設學院、附設進專資料
+            Assert.IsFalse(new StatUniversityDropOutStudentController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")));
+            
+            if (combox.compareAllFilter)
             {
                 //直接查詢全部結果
                 var actual1 = new StatUniversityDropOutStudentController().FilterExecuting(combox.DefaultPamarter()).ToList();
@@ -1177,11 +1161,11 @@ namespace OpenInfoUnitTestProject
 
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
             			
-            //檢核是否有進設學院、附設進專資料
-            Assert.IsTrue(new SirdUniversityParticipationController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")));
+            //不能出現進設學院、附設進專資料
+            Assert.IsFalse(new SirdUniversityParticipationController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")));
 
-            //檢核是否有「不分學制」
-            Assert.IsTrue(new SirdJointDualDegreeCaseController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Contains("Other")));
+            //應該要出現「不分學制」
+            Assert.IsTrue(new SirdUniversityParticipationController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Equals("Other")));
 
 
             if (combox.compareAllFilter)
@@ -1190,7 +1174,14 @@ namespace OpenInfoUnitTestProject
                 var actual1 = new SirdUniversityParticipationController().FilterExecuting(combox.DefaultPamarter()).ToList();
                 //直接勾選所有查詢條件，再查詢
                 var actual2 = new SirdUniversityParticipationController().FilterExecuting("").ToList();
-                Assert.AreEqual(actual1.Count(), actual2.Count());
+
+                Assert.IsTrue(actual2.Any(x => x.HEIP_SYSTEM_ID.Equals("Other")));
+
+                SirdUniversityParticipationViewModel Targetobj = actual2.Where(x => x.HEIP_SYSTEM_ID.Equals("Other")).FirstOrDefault();
+                actual2.Remove(Targetobj);
+
+                //比對結果不一致：有不分學制"
+                Assert.AreEqual(actual1.Count(), actual2.Count());                
             }
 			
 
