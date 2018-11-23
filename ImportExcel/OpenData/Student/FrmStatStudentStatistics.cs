@@ -301,7 +301,7 @@ namespace ImportExcel.OpenData
             int i = 0;
 
             DataTable insertDataTable = Data();
-            insertDataTable.TableName = "STAT_STUDENT_STATISTICS";
+            insertDataTable.TableName = "STAT_STUDENT_STATISTICS_105";
             foreach (var data in dataList)
             {
                 foreach (var student in data.DetialStudentList)

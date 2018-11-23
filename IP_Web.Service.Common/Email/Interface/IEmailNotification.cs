@@ -1,0 +1,19 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace IP_Web.Service.Common.Email.Interface
+{
+    public interface IEmailNotification
+    {
+        string To { get;}
+        string Subject { get; }
+        string Body { get; }
+        string DownloadFile { get; set; }
+
+        string Email { get; }
+        ContactInfo _view { get; set; }
+    }
+}

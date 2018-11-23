@@ -31,6 +31,17 @@ namespace IP_Web.Service.Base.BaseModel
         public int CurrentPageNumber { get ; set ; }
         public int CurrentPageSize { get ; set ; }
 
+        private  IEnumerable<TViewModel> _FilterResult { get; set; }
+
+        public IEnumerable<TViewModel> FilterResult => _FilterResult;
+
+        public void AddCondition(Expression<Func<TViewModel, bool>> Column)
+        {
+            if (_FilterResult is null)
+                _FilterResult = GetAllbyMemory(ExportSheetFormName(true), null);
+            _FilterResult = _FilterResult.AsQueryable().Where(Column).ToList();
+        }
+
         public FilterService(RepositoryBase<TEntity> obj)
         {
             Mapper.Initialize(cfg =>

@@ -6,14 +6,10 @@ using NPOI.XSSF.UserModel;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace ImportExcel.OpenData
@@ -233,13 +229,59 @@ key
             //int.Parse(dataList.Select(x => new { Count = x.DetialStudentList.Count() }).SingleOrDefault().ToString());
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count());
             int i = 0;
+            DataTable insertDataTable = Data();
             foreach (var data in dataList)
             {
-                lstsql.Add(CreateSql(data, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
+                DataRow dr = insertDataTable.NewRow();
+                dr["SYSTEM_REGISTRATION_KEY"] = key[i].Trim();
+                dr["SYSTEM_REGISTRATION_SERIAL_KEY"] = 1;
+                dr["RPT_MST_KEY"] = data.RPT_MST_KEY;
+                dr["DATA_SOURCE"] = data.DATA_SOURCE;
+                dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
+                dr["LEVEL"] = data.LEVEL;
+                dr["DNS"] = data.DNS;
+                dr["FEATURES"] = data.FEATURES;
+                dr["WEB_SITE"] = data.WEB_SITE;
+                dr["NEW_STUDENT_ALLOWED_COUNT"] = data.NEW_STUDENT_ALLOWED_COUNT;
+                dr["KEEP_QUALIFICATION_COUNT"] = data.KEEP_QUALIFICATION_COUNT;
+                dr["REGISTER_COUNT"] = data.REGISTER_COUNT;
+                dr["REGISTER_PERCENT"] = data.REGISTER_PERCENT;
+                dr["HAVE_DATA"] = Public.YN.Y.ToString();
+                dr["ACTIVE"] = Public.YN.N.ToString();
+                dr["TRX_DATE"] = IPEntities.GetSysDateTime();
+                dr["TRX_USER_KEY"] = "Robot";
+                dr["TRX_USER_SERIAL_KEY"] = 1;
+                insertDataTable.Rows.Add(dr);
                 i++;
             }
-            string Error = string.Empty;
-            Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
+            Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
+        }
+
+        public DataTable Data()
+        {
+            DataTable obj = new DataTable();
+            obj.TableName = "STAT_SYSTEM_REGISTRATION_RATE_STATISTICS";
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            obj.Columns.Add("SYSTEM_REGISTRATION_KEY");
+            obj.Columns.Add("SYSTEM_REGISTRATION_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("RPT_MST_KEY");
+            obj.Columns.Add("DATA_SOURCE");
+            obj.Columns.Add("UNIVERSITY_KEY");
+            obj.Columns.Add("LEVEL");
+            obj.Columns.Add("DNS");
+            obj.Columns.Add("FEATURES");
+            obj.Columns.Add("WEB_SITE");
+            obj.Columns.Add("NEW_STUDENT_ALLOWED_COUNT", typeof(int));
+            obj.Columns.Add("KEEP_QUALIFICATION_COUNT", typeof(int));
+            obj.Columns.Add("REGISTER_COUNT", typeof(int));
+            obj.Columns.Add("REGISTER_PERCENT", typeof(decimal));
+            obj.Columns.Add("HAVE_DATA");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            return obj;
         }
     }
 }

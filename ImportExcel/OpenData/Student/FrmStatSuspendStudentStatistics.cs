@@ -6,14 +6,10 @@ using NPOI.XSSF.UserModel;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace ImportExcel.OpenData
@@ -256,51 +252,6 @@ namespace ImportExcel.OpenData
             }
             Execute(requirementList);
             return true;
-        }
-
-        public string CreateSql(STAT_SUSPEND_STUDENT_STATISTICS obj, FactorCount detail, string key)
-        {
-            string ExecuteSql = string.Format(@"INSERT INTO STAT_SUSPEND_STUDENT_STATISTICS
-            (
-            SUSPEND_KEY
-            ,SUSPEND_SERIAL_KEY
-            ,RPT_MST_KEY
-            ,DATA_SOURCE
-            ,UNIVERSITY_KEY
-            ,DEPARTMENT_ID
- ,DEPARTMENT_NAME
- ,LEVEL
- ,DNS
- ,TERM
- ,FACTOR
- ,GENDER
- ,COUNT
-            ,HAVE_DATA
-            ,ACTIVE
-            ,TRX_DATE
-            ,TRX_USER_KEY
-            ,TRX_USER_SERIAL_KEY)
-            VALUES
-            ('{0}','{1}','{2}','{3}'
-            ,'{4}',N'{5}','{6}','{7}','{8}'
-            ,'{9}','{10}','{11}','{12}','{13}','{14}'
-            ,'{15}','{16}','{17}')",
-key
-, 1
-, obj.RPT_MST_KEY
-, obj.DATA_SOURCE
-, obj.UNIVERSITY_KEY
-, obj.DEPARTMENT_ID
-, obj.DEPARTMENT_NAME
-, obj.LEVEL
-, obj.DNS == string.Empty ? "N" : obj.DNS
-, detail.TERM
-, detail.FACTOR
-, obj.GENDER
-, detail.COUNT
-, 'Y'
-, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
-            return ExecuteSql;
         }
 
         public void Execute(IEnumerable<STAT_SUSPEND_STUDENT_STATISTICS> dataList)

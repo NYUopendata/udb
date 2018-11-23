@@ -45,6 +45,7 @@
       <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Xml.Linq" />
@@ -58,7 +59,12 @@
     <Compile Include="CityService.cs" />
     <Compile Include="ComboBoxService.cs" />
     <Compile Include="DepartmentCodeService.cs" />
+    <Compile Include="Email\ContactInfo.cs" />
     <Compile Include="Email\EmailService.cs" />
+    <Compile Include="Email\Interface\IEmailNotification.cs" />
+    <Compile Include="Email\Interface\INotificationService.cs" />
+    <Compile Include="Email\NotificationException.cs" />
+    <Compile Include="Email\Template\AccountNotify.cs" />
     <Compile Include="NoticeService.cs" />
     <Compile Include="RptGeoupService.cs" />
     <Compile Include="Interface\IRptGroupService.cs" />

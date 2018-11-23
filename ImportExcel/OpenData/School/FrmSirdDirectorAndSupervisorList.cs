@@ -220,7 +220,7 @@ namespace ImportExcel.OpenData.School
                 }
                 else
                 {
-                    if (objRequirement.Status.Equals("Director") || objRequirement.Status.Equals("Controller"))
+                    if (objRequirement.Status.Equals("Director") || objRequirement.Status.Contains("Controller"))
                         requirementList.Add(objRequirement);
                 }
             }

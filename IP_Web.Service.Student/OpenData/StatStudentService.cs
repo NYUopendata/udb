@@ -30,7 +30,8 @@ namespace IP_Web.Service.Student.OpenData
 
         public StatStudentService(StatStudent obj)
             : base(obj)
-        { }
+        {
+        }
 
         public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
@@ -71,53 +72,33 @@ namespace IP_Web.Service.Student.OpenData
         }
         public override IEnumerable<StatStudentViewModel> FilterExecuting(string Parameter)
         {
-            StudentParameterRequest parameters = null;
-            IEnumerable<StatStudentViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                parameters = ParameterTranslate.Deserialize<StudentParameterRequest>(Parameter);
+                StudentParameterRequest parameters = ParameterTranslate.Deserialize<StudentParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                    AddCondition(x=>x.ACTIVE.Equals("N"));
+                else
+                    AddCondition(x => x.ACTIVE.Equals("Y"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+                    AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                    AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
                 if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                    AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
                 if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                    AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                    AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
                 if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
-                    FilterData = FilterData.Where(x => x.ISCED_ID.StartsWith(parameters.IscedId));
-                if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
-                    FilterData = FilterData.Where(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
-
+                    AddCondition(x => x.ISCED_ID.StartsWith(parameters.IscedId));
                 if (!string.IsNullOrEmpty(parameters.DepartmentName))
-                {
-                    FilterData = FilterData.Where(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
-                    /// 模糊比對，待修正，需計算字符編輯距離，才能得出最正確結果
-                    //List<string> strArray = new List<string>();
-                    //IEnumerator stringArray = parameters.DepartmentName.GetEnumerator();
-                    //while (stringArray.MoveNext())
-                    //{
-                    //    //政{ 1,1}|\n | 資{ 1,1}|\n | 管{ 1,1}|\n
-                    //    string strregexmatch = "{1,1}|\n";
-                    //    strArray.Add(string.Format("{0}{1}", stringArray.Current.ToString(), strregexmatch));
-                    //}
-                    //string regexparameter = string.Join("|", strArray.ToArray());
-                    //var rx = new Regex(regexparameter, RegexOptions.IgnoreCase);
-
-                    //var deviceIds = FilterDate.Select(x => x.D_4_COUNT).AsEnumerable();
-                    //var matchingIds = deviceIds.Where(name => rx.IsMatch(name)).ToList();
-                    //FilterDate = FilterDate.Where(x => matchingIds.Contains(x.D_4_COUNT));
-                }
-                if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
+                    AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
+                if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
+                    AddCondition(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
             }
-            return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
+            else
+                base.AddCondition(x => x.ACTIVE.Equals("Y"));
+            return FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.SORTING_CODE);
         }
 

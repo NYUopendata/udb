@@ -145,7 +145,7 @@ namespace ImportExcel.OpenData.School
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("採購案件公告網址2"))
                     {
-                        objRequirement.WebSiteList.Add(new WebSite { Category = "PURCHASE", WebAddress = cellValue });
+                        objRequirement.WebSiteList.Add(new WebSite { Category = "PURCHASE2", WebAddress = cellValue });
                         continue;
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學校資訊公開網址"))
