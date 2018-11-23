@@ -258,51 +258,6 @@ namespace ImportExcel.OpenData
             return true;
         }
 
-        public string CreateSql(STAT_TEACHER_STATISTICS obj, DetialTeacher detail, string key)
-        {
-            string ExecuteSql = string.Format(@"INSERT INTO STAT_TEACHER_STATISTICS
-            (
-            STAT_TEACHER_KEY
-            ,STAT_TEACHER_SERIAL_KEY
-            ,RPT_MST_KEY
-            ,DATA_SOURCE
-            ,UNIVERSITY_KEY
-            ,DEPARTMENT_ID
- ,DEPARTMENT_NAME
- ,DNS
- ,REGULAR
-,COUNTY_ID
- ,CONTRACT_RANK
- ,GENDER
- ,COUNT
-            ,HAVE_DATA
-            ,ACTIVE
-            ,TRX_DATE
-            ,TRX_USER_KEY
-            ,TRX_USER_SERIAL_KEY)
-            VALUES
-            ('{0}','{1}','{2}','{3}'
-            ,'{4}',N'{5}','{6}','{7}','{8}'
-            ,'{9}','{10}','{11}','{12}','{13}','{14}'
-            ,'{15}','{16}','{17}')",
-key
-, 1
-, obj.RPT_MST_KEY
-, obj.DATA_SOURCE
-, obj.UNIVERSITY_KEY
-, obj.DEPARTMENT_ID
-, obj.DEPARTMENT_NAME
-, obj.DNS
-, obj.REGULAR
-, obj.COUNTY_ID
-, detail.CONTRACT_RANK
-, detail.GENDER
-, detail.COUNT
-, 'Y'
-, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
-            return ExecuteSql;
-        }
-
         public void Execute(IEnumerable<STAT_TEACHER_STATISTICS> dataList)
         {
             string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().YEAR, dataList.FirstOrDefault().SEMESTER);
@@ -311,20 +266,65 @@ key
             dataList.ToList().ForEach(x => x.REGULAR = Regular);
             int dataRowCount = dataList.FirstOrDefault().TeacherList.Count();
             List<string> lstsql = new List<string>();
-            //SysSeq api = new SysSeq();
-            //int.Parse(dataList.Select(x => new { Count = x.DetialStudentList.Count() }).SingleOrDefault().ToString());
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
+            DataTable insertDataTable = Data();
+            insertDataTable.TableName = "SIRD_REGULAR_RESEARCHERS_STATISTICS";
             int i = 0;
             foreach (var data in dataList)
             {
-                foreach (var teacher in data.TeacherList)
+                foreach (var item in data.TeacherList)
                 {
-                    lstsql.Add(CreateSql(data, teacher, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
+                    DataRow dr = insertDataTable.NewRow();
+                    dr["STAT_TEACHER_KEY"] = key[i].Trim();
+                    dr["STAT_TEACHER_SERIAL_KEY"] = 1;
+                    dr["RPT_MST_KEY"] = data.RPT_MST_KEY;
+                    dr["DATA_SOURCE"] = data.DATA_SOURCE;
+                    dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
+                    dr["DEPARTMENT_ID"] = data.DEPARTMENT_ID;
+                    dr["DEPARTMENT_NAME"] = data.DEPARTMENT_NAME;
+                    dr["DNS"] = data.DNS;
+                    dr["REGULAR"] = data.REGULAR;
+                    dr["COUNTY_ID"] = data.COUNTY_ID;
+                    dr["CONTRACT_RANK"] = item.CONTRACT_RANK;
+                    dr["GENDER"] = item.GENDER;
+                    dr["COUNT"] = item.COUNT;
+                    dr["HAVE_DATA"] = Public.YN.Y.ToString();
+                    dr["ACTIVE"] = Public.YN.N.ToString();
+                    dr["TRX_DATE"] = IPEntities.GetSysDateTime();
+                    dr["TRX_USER_KEY"] = "Robot";
+                    dr["TRX_USER_SERIAL_KEY"] = 1;
+                    insertDataTable.Rows.Add(dr);
                     i++;
                 }
             }
             string Error = string.Empty;
-            Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
+            Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
+        }
+
+        public DataTable Data()
+        {
+            DataTable obj = new DataTable();
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            obj.Columns.Add("STAT_TEACHER_KEY");
+            obj.Columns.Add("STAT_TEACHER_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("RPT_MST_KEY");
+            obj.Columns.Add("DATA_SOURCE");
+            obj.Columns.Add("UNIVERSITY_KEY");
+            obj.Columns.Add("DEPARTMENT_ID");
+            obj.Columns.Add("DEPARTMENT_NAME");
+            obj.Columns.Add("DNS");
+            obj.Columns.Add("REGULAR");
+            obj.Columns.Add("COUNTY_ID");
+            obj.Columns.Add("CONTRACT_RANK");
+            obj.Columns.Add("GENDER");
+            obj.Columns.Add("COUNT", typeof(int));
+            obj.Columns.Add("HAVE_DATA");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            return obj;
         }
     }
 }

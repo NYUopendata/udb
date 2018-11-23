@@ -1809,7 +1809,6 @@
             this.tabControl1.SelectedIndex = 0;
             this.tabControl1.Size = new System.Drawing.Size(1150, 648);
             this.tabControl1.TabIndex = 25;
-            this.tabControl1.Click += new System.EventHandler(this.tabControl1_Click);
             // 
             // tabPage11
             // 
@@ -2293,6 +2292,7 @@
             this.button100.TabIndex = 66;
             this.button100.Text = "日間學士班以下學費、雜費收費基準-以「學院」統計";
             this.button100.UseVisualStyleBackColor = true;
+            this.button100.Click += new System.EventHandler(this.button100_Click);
             // 
             // button66
             // 
@@ -2302,6 +2302,7 @@
             this.button66.TabIndex = 63;
             this.button66.Text = "學校學生住宿狀況統計表";
             this.button66.UseVisualStyleBackColor = true;
+            this.button66.Click += new System.EventHandler(this.button66_Click);
             // 
             // button92
             // 
@@ -2311,6 +2312,7 @@
             this.button92.TabIndex = 62;
             this.button92.Text = "大專校院校舍及校地面積";
             this.button92.UseVisualStyleBackColor = true;
+            this.button92.Click += new System.EventHandler(this.button92_Click);
             // 
             // button79
             // 
@@ -2320,6 +2322,7 @@
             this.button79.TabIndex = 61;
             this.button79.Text = "大專校院學校提供一年級學生住宿人數及其比例";
             this.button79.UseVisualStyleBackColor = true;
+            this.button79.Click += new System.EventHandler(this.button79_Click);
             // 
             // button91
             // 
@@ -2329,6 +2332,7 @@
             this.button91.TabIndex = 60;
             this.button91.Text = "近3學年度圖書經費之平均";
             this.button91.UseVisualStyleBackColor = true;
+            this.button91.Click += new System.EventHandler(this.button91_Click);
             // 
             // button90
             // 
@@ -2338,6 +2342,7 @@
             this.button90.TabIndex = 59;
             this.button90.Text = "圖書館統計";
             this.button90.UseVisualStyleBackColor = true;
+            this.button90.Click += new System.EventHandler(this.button90_Click);
             // 
             // button89
             // 
@@ -2347,6 +2352,7 @@
             this.button89.TabIndex = 58;
             this.button89.Text = "大專校院近3年專任教師數增減比率";
             this.button89.UseVisualStyleBackColor = true;
+            this.button89.Click += new System.EventHandler(this.button89_Click);
             // 
             // button86
             // 
@@ -2356,6 +2362,7 @@
             this.button86.TabIndex = 57;
             this.button86.Text = "大專校院校別專兼任教師數以校統計";
             this.button86.UseVisualStyleBackColor = true;
+            this.button86.Click += new System.EventHandler(this.button86_Click);
             // 
             // button88
             // 
@@ -2365,6 +2372,7 @@
             this.button88.TabIndex = 56;
             this.button88.Text = "大專校院外籍專任教師數";
             this.button88.UseVisualStyleBackColor = true;
+            this.button88.Click += new System.EventHandler(this.button88_Click);
             // 
             // button78
             // 
@@ -2374,6 +2382,7 @@
             this.button78.TabIndex = 55;
             this.button78.Text = "大專校院校別專兼任教師數";
             this.button78.UseVisualStyleBackColor = true;
+            this.button78.Click += new System.EventHandler(this.button78_Click);
             // 
             // button84
             // 
@@ -2383,6 +2392,7 @@
             this.button84.TabIndex = 54;
             this.button84.Text = "大專校院學生退學人數以校統計";
             this.button84.UseVisualStyleBackColor = true;
+            this.button84.Click += new System.EventHandler(this.button84_Click);
             // 
             // button77
             // 
@@ -2392,6 +2402,7 @@
             this.button77.TabIndex = 53;
             this.button77.Text = "大專校院學生退學人數";
             this.button77.UseVisualStyleBackColor = true;
+            this.button77.Click += new System.EventHandler(this.button77_Click);
             // 
             // button85
             // 
@@ -2401,6 +2412,7 @@
             this.button85.TabIndex = 52;
             this.button85.Text = "大專校院學生休學人數以校統計";
             this.button85.UseVisualStyleBackColor = true;
+            this.button85.Click += new System.EventHandler(this.button85_Click);
             // 
             // button76
             // 
@@ -2410,6 +2422,7 @@
             this.button76.TabIndex = 43;
             this.button76.Text = "大專校院學生休學人數";
             this.button76.UseVisualStyleBackColor = true;
+            this.button76.Click += new System.EventHandler(this.button76_Click);
             // 
             // button75
             // 
@@ -2419,6 +2432,7 @@
             this.button75.TabIndex = 42;
             this.button75.Text = "大專校院全校性新生註冊率";
             this.button75.UseVisualStyleBackColor = true;
+            this.button75.Click += new System.EventHandler(this.button75_Click);
             // 
             // button74
             // 
@@ -2428,6 +2442,7 @@
             this.button74.TabIndex = 41;
             this.button74.Text = "大專校院各學制新生註冊率";
             this.button74.UseVisualStyleBackColor = true;
+            this.button74.Click += new System.EventHandler(this.button74_Click);
             // 
             // button73
             // 
@@ -2437,6 +2452,7 @@
             this.button73.TabIndex = 40;
             this.button73.Text = "大專校院各學系(所、學位學程)新生註冊率";
             this.button73.UseVisualStyleBackColor = true;
+            this.button73.Click += new System.EventHandler(this.button73_Click);
             // 
             // button72
             // 
@@ -2446,6 +2462,7 @@
             this.button72.TabIndex = 39;
             this.button72.Text = "大專校院境外學位生數(含畢業生)：外籍生、僑生、港澳生、陸生";
             this.button72.UseVisualStyleBackColor = true;
+            this.button72.Click += new System.EventHandler(this.button72_Click);
             // 
             // button71
             // 
@@ -2455,6 +2472,7 @@
             this.button71.TabIndex = 38;
             this.button71.Text = "統計處大專校院學生人數資料(含畢業生)";
             this.button71.UseVisualStyleBackColor = true;
+            this.button71.Click += new System.EventHandler(this.button71_Click);
             // 
             // tabPage15
             // 
