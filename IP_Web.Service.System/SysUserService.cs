@@ -14,6 +14,9 @@ using IP_Web.DataAccess.Repository.DbContextFactory;
 using System.Data.Entity;
 using System.Linq.Expressions;
 using System.Runtime.CompilerServices;
+using IP_Web.Service.Common.Email.Interface;
+using IP_Web.Service.Common.Email;
+using IP_Web.Service.Common.Email.Template;
 
 namespace IP_Web.Service.System
 {
@@ -119,5 +122,19 @@ namespace IP_Web.Service.System
 		{
 			throw new NotImplementedException();
 		}
-	}
+
+        public Result SendMail(string UserKey)
+        {
+            SysUserViewModel objUser = base.GetSingle(UserKey);
+            ContactInfo view = new ContactInfo();
+            view.JobTitle = objUser.JOB_TITLE;
+            view.Name = objUser.USER_NAME;
+            view.Subject = "大專校院校務資訊公開帳號通知";
+            view.Account = objUser.USER_ID;
+            view.PassWord = objUser.PASSWORD;
+            view.Email = objUser.E_MAIL;
+            INotificationService notificationService = new EmailService(new AccountNotify(view));
+            return notificationService.Send();
+        }
+    }
 }

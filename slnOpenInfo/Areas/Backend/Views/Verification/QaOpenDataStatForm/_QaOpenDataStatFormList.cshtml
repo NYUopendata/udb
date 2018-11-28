@@ -163,6 +163,10 @@
                     @Html.NoEncodeActionLink("<span class='fa fa-eye'>檢核</span>", "Edit", "Edit", Model.ControllerName
     , routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
     , htmlAttributes: new { @class = "btn btn-default" })
+
+                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete", Model.ControllerName
+, routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
+, htmlAttributes: new {@class = "btn btn-danger" })
                 </td>
             </tr>
             seq++;

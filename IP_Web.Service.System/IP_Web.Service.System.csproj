@@ -137,6 +137,10 @@
       <Project>{BCA79990-3E39-447D-823E-1A3EBD04ED45}</Project>
       <Name>IP_Web.Service.Base</Name>
     </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Service.Common\IP_Web.Service.Common.csproj">
+      <Project>{B753336B-F526-4DDD-B494-4E38F317D736}</Project>
+      <Name>IP_Web.Service.Common</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />

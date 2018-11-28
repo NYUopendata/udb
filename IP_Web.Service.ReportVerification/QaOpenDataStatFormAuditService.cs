@@ -103,7 +103,7 @@ namespace IP_Web.Service.ReportVerification
                                  COMMENT = viewColumns.COMMENT,
                                  ACTIVE = viewColumns.ACTIVE,
                              }).AsNoTracking();
-                resultTable = query.ToList();
+                resultTable = query.OrderBy(x=>x.GROUP_SEQ).ThenBy(x=>x.REPORT_SEQ).ToList();
                 db.Dispose();
             }
             return resultTable;
@@ -203,26 +203,6 @@ namespace IP_Web.Service.ReportVerification
                              join tblUser in db.SYS_B_USER on tblUserGroupMatch.USER_KEY equals tblUser.USER_KEY
                              join tblUniversityMtl in db.SBRD_UNIVERSITY_MTL on tblUser.ORGAN_ID equals tblUniversityMtl.STAT_UNIVERSITY_ID
                              where QaForm.ACTIVE.Equals("Y") && tblReportOperator.OPERATOR_STATUS.Equals("DataIdentifier") && tblUniversityMtl.UNIVERSITY_STATE.Equals("Current")
-                             //select new
-                             //{
-                             //    QaForm.RPT_SEQ,
-                             //    QaForm.QA_OPENDATA_STAT_KEY,
-                             //    QaForm.QA_OPENDATA_STAT_SERIAL_KEY,
-                             //    QaForm.PERIOD_KEY,
-                             //    tblPeriod.YEAR,
-                             //    tblPeriod.SEMESTER,
-                             //    QaForm.SECTION,
-                             //    tblUniversityMtl.UNIVERSITY_TYPE,
-                             //    tblUniversityMtl.UNIVERSITY_KEY,
-                             //    tblUniversityMtl.STAT_UNIVERSITY_ID,
-                             //    tblUniversityMtl.UNIVERSITY_CHT_NAME,
-                             //    tblReportDisplay.REPORT_DISPLAY_KEY,
-                             //    tblReportDisplay.REPORT_ID,
-                             //    tblReportDisplay.REPORT_SEQ,
-                             //    tblReportGroup.GROUP_SEQ,
-                             //    tblReportDisplay.REPORT_NAME,
-                             //    QaForm.ACTIVE,
-                             //} into viewColumns
                              select new QaOpenDataStatFormAuditViewModel()
                              {
                                  RPT_SEQ = QaForm.RPT_SEQ,
@@ -256,7 +236,7 @@ namespace IP_Web.Service.ReportVerification
     }).Where(x => x.QaOpenDataStatReportKey.Equals(QaForm.QA_OPENDATA_STAT_KEY) && x.UniversityId.Equals(tblUniversityMtl.STAT_UNIVERSITY_ID)).ToList(),
                                  ACTIVE = QaForm.ACTIVE,
                              }).AsNoTracking();
-                resultTable = query.ToList();
+                resultTable = query.OrderBy(x=>x.GROUP_SEQ).ThenBy(x=>x.REPORT_SEQ).ToList();
                 //resultTable = query.Where(x => x.UNIVERSITY_ID.Equals("0047")).ToList();
                 db.Dispose();
             }

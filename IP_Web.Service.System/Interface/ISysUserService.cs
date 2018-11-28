@@ -1,5 +1,6 @@
 ﻿using IP_Web.DataAccess.IP;
 using IP_Web.Domain.System.Interface;
+using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.System.ViewModel;
 using System;
@@ -18,6 +19,8 @@ namespace IP_Web.Service.System.Interface
         string GetUserGroupUniversity(string userKey);
 
         Task<List<SysUserAuthorizedFunctionViewModel>> GetAuthorizedUserFunctionList(Expression<Func<SYS_B_USER, bool>> whereCondition);
+
+        Result SendMail(string UserKey);
 
 
     }

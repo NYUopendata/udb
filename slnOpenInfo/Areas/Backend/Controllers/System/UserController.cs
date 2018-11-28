@@ -16,6 +16,7 @@ using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.ReportBase;
 using System.Security.Cryptography;
 using System.Text;
+using IP_Web.Service.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
@@ -106,6 +107,13 @@ namespace OpenData.Areas.Backend.Controllers.System
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;
+        }
+
+        public ActionResult SendMail(string UserKey)
+        {
+            ISysUserService User = Service as ISysUserService;
+            result.InnerResults.Add(User.SendMail(UserKey));
+            return Json(new { isok = result.InnerResults.FirstOrDefault().Messages});
         }
     }
 }

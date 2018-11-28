@@ -150,10 +150,7 @@ namespace ImportExcel.OpenData.School
                 if (requirementList.Any(x => x.Year.Equals(objRequirement.Year) &&
                  x.UniversityKey.Equals(objRequirement.UniversityKey) && x.IscedId.Equals(objRequirement.IscedId) &&
                  x.DepartmentName.Equals(objRequirement.DepartmentName) && x.SystemId.Equals(objRequirement.SystemId)))
-                    Console.WriteLine(string.Format("學校代碼：{0}；學系代碼：{1}；學系名稱：{2}；學制代碼：{3}；學費收費基準：{4}；雜費收費基準：{5}；備註：{6}"
-                        , objRequirement.UniversityId, objRequirement.IscedId
-                        , objRequirement.DepartmentName, objRequirement.SystemId
-                        , objRequirement.SchoolFee, objRequirement.MiscellaneousFees, objRequirement.Remark));
+                    Console.WriteLine($"學校代碼：{ objRequirement.UniversityId}；學系代碼：{objRequirement.IscedId}；學系名稱：{objRequirement.DepartmentName}；學制代碼：{objRequirement.SystemId}；學費收費基準：{objRequirement.SchoolFee}；雜費收費基準：{objRequirement.MiscellaneousFees}；備註：{objRequirement.Remark}");
                 else
                     requirementList.Add(objRequirement);
             }

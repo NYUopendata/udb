@@ -1,4 +1,5 @@
-﻿using IP_Web.Service.Common.Email.Interface;
+﻿using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Service.Common.Email.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,11 +19,11 @@ namespace IP_Web.Service.Common.Email
         {
             _emailNotification = emailNotification;
         }
-        public bool Send()
+        public Result Send()
         {
             using (var mail = new MailMessage())
             {
-                mail.To.Add(_emailNotification.To);
+                mail.To.Add(_emailNotification.Email);
                 mail.From = new MailAddress(_emailNotification.To);
                 mail.Subject = _emailNotification.Subject;
                 mail.Body = _emailNotification.Body;
@@ -30,15 +31,24 @@ namespace IP_Web.Service.Common.Email
 
                 try
                 {
-                    SmtpClient smtpClient = new SmtpClient("127.0.0.1", 25);
+                    //SmtpClient smtpClient = new SmtpClient("127.0.0.1", 25);
+                    //smtpClient.DeliveryMethod = SmtpDeliveryMethod.PickupDirectoryFromIis;
+                    SmtpClient smtpClient = new SmtpClient();
+                    //smtpClient.Host = "smtp.gmail.com";
+                    smtpClient.Host = "webmail.yuntech.edu.tw";
+                    smtpClient.Port = 25;
+                    smtpClient.UseDefaultCredentials = false;
+                    smtpClient.Credentials = new System.Net.NetworkCredential("opendata", "5tgb^YHN");
+                    //smtpClient.Credentials = new System.Net.NetworkCredential("eric19850514", "looyobojdem");// Enter senders User name and password
+                    smtpClient.EnableSsl = false;
                     smtpClient.Send(mail);
                 }
                 catch (SmtpException ex)
                 {
-                    return false;
+                    return new Result { Level = ResultLevel.Warning,Success=false, Messages = ex.InnerException.ToString()+ex.Message };
                 }
             }
-            return true;
+            return new Result { Level = ResultLevel.Info, Success = true, Messages = "寄送成功" };
         }
 
         public bool Send(string Type)
