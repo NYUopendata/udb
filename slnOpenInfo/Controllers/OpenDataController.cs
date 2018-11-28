@@ -38,8 +38,8 @@ namespace OpenData.Controllers
             ViewBag.TabPageIndex = TabPageIndex;
             //BrowseView.NOTICE = db.NOTICE.OrderByDescending(p => p.TRX_DATE);
             //學門
-            var SYS_DEP_Area = (from stat in HeipDb.STAT_ISCED
-                                where stat.ISCED_LEVEL.Equals("1")
+            var SYS_DEP_Area = (from stat in HeipDb.OPENDATA_B_SBRD_STAT_ISCED
+								where stat.ISCED_LEVEL.Equals("1")
                                 select new QUERY_DEP_Area_View
                                 {
                                     AREA_ID = stat.ISCED_ID,
@@ -48,8 +48,8 @@ namespace OpenData.Controllers
                                 }).Distinct();
             BrowseView.SYS_DEP_Area = SYS_DEP_Area;
             //學類
-            var SYS_DEP_Dis = (from stat in HeipDb.STAT_ISCED
-                               where stat.ISCED_LEVEL.Equals("2")
+            var SYS_DEP_Dis = (from stat in HeipDb.OPENDATA_B_SBRD_STAT_ISCED
+							   where stat.ISCED_LEVEL.Equals("2")
                                select new QUERY_DEP_Dis_View
                                {
                                    DIS_ID = stat.ISCED_ID,
@@ -60,8 +60,8 @@ namespace OpenData.Controllers
             //學校清單            
             var allowedUniversityType = new[] { "Reg", "Rel", "Tech" };
             
-            BrowseView.UNIVERSITY_LIST = from q in (HeipDb.SBRD_UNIVERSITY_MTL
-                                         .Where(x => allowedUniversityType.Contains(x.UNIVERSITY_TYPE) && x.UNIVERSITY_STATE.Equals("Current")).OrderBy(x => x.STAT_UNIVERSITY_ID).AsNoTracking())
+            BrowseView.UNIVERSITY_LIST = from q in (HeipDb.OPENDATA_B_SBRD_UNIVERSITY_MTL
+										 .Where(x => allowedUniversityType.Contains(x.UNIVERSITY_TYPE) && x.UNIVERSITY_STATE.Equals("Current")).OrderBy(x => x.STAT_UNIVERSITY_ID).AsNoTracking())
                                          select new UniversityListViewModel
                                          {
                                              YEAR = "",
@@ -327,7 +327,7 @@ namespace OpenData.Controllers
 			OpenData_School_List_ViewModel OpenData_School_List = new OpenData_School_List_ViewModel();
 			var UniversityMtl = ContextManager.GetObjectSet(new IP_Web.DataAccess.IP.SBRD_UNIVERSITY_MTL(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).OrderBy(x => x.UNIVERSITY_SERIAL_KEY).AsNoTracking().ToList();
 
-			OpenData_School_List.School_List = (from stat in UniversityMtl
+			OpenData_School_List.School_List = (from stat in HeipDb.OPENDATA_B_SBRD_UNIVERSITY_MTL
 												where stat.UNIVERSITY_STATE.Equals("Current") && stat.UNIVERSITY_TYPE != "Air"
 												select new UniversityListViewModel
 												 {
