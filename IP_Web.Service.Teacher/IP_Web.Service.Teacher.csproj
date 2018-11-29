@@ -49,6 +49,7 @@
     <Compile Include="OpenData\Interface\ISirdEmplotmentCounselorService.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityFullTeacherLvUpAndRateService.cs" />
     <Compile Include="OpenData\Interface\ISirdPrivateUniversityInsideRegularTeacherPayAndRateService.cs" />
+    <Compile Include="OpenData\Interface\ISirdUniversityOutsideTeacherAndRateService.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityOutsideRegularTeacherPayAndRateService.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityRegularResearchersService.cs" />
     <Compile Include="OpenData\Interface\ISirdRegularTeacherClassHourService.cs" />
@@ -68,6 +69,7 @@
     <Compile Include="OpenData\SirdEmplotmentCounselorService.cs" />
     <Compile Include="OpenData\SirdUniversityFullTeacherLvUpAndRateService.cs" />
     <Compile Include="OpenData\SirdPrivateUniversityInsideRegularTeacherPayAndRateService.cs" />
+    <Compile Include="OpenData\SirdUniversityOutsideTeacherAndRateService.cs" />
     <Compile Include="OpenData\SirdUniversityOutsideRegularTeacherPayAndRateService.cs" />
     <Compile Include="OpenData\SirdUniversityRegularResearchersService.cs" />
     <Compile Include="OpenData\SirdRegularTeacherClassHourService.cs" />
