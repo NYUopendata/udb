@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Teacher.OpenData.ViewModel
 {
-    public class SirdPrivateUniversityInsideTeacherAndRateViewModel
+    public class SirdPrivateUniversityInsideRegularTeacherPayAndRateViewModel
     {
         [Display(Name = "學年度")]
         public int YEAR { get; set; }

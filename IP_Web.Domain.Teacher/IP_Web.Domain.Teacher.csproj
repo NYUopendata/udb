@@ -47,6 +47,7 @@
   <ItemGroup>
     <Compile Include="Class1.cs" />
     <Compile Include="OpenData\Interface\ISirdEmplotmentCounselor.cs" />
+    <Compile Include="OpenData\Interface\ISirdPrivateUniversityInsideRegularTeacherPayAndRate.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityOutsideRegularTeacherPayAndRate.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityFullTeacherLvUpAndRate.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityRegularResearchers.cs" />
@@ -64,6 +65,7 @@
     <Compile Include="OpenData\Interface\IStatRegularTeacher.cs" />
     <Compile Include="OpenData\SirdEmplotmentCounselor.cs" />
     <Compile Include="OpenData\SirdUniversityFullTeacherLvUpAndRate.cs" />
+    <Compile Include="OpenData\SirdPrivateUniversityInsideRegularTeacherPayAndRate.cs" />
     <Compile Include="OpenData\SirdUniversityOutsideRegularTeacherPayAndRate.cs" />
     <Compile Include="OpenData\SirdUniversityRegularResearchers.cs" />
     <Compile Include="OpenData\SirdRegularTeacherClassHour.cs" />

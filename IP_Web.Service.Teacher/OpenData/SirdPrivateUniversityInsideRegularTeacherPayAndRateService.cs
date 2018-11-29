@@ -18,14 +18,14 @@ using IP_Web.ReportBase.PageParameter;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class SirdPrivateUniversityInsideRegularTeacherPayAndRateService : FilterService<SirdUniversityOutsideRegularTeacherPayAndRateViewModel, OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, SirdUniversityOutsideRegularTeacherPayAndRate>, ISirdUniversityOutsideRegularTeacherPayAndRateService
+    public class SirdPrivateUniversityInsideRegularTeacherPayAndRateService : FilterService<SirdPrivateUniversityInsideRegularTeacherPayAndRateViewModel, OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, SirdPrivateUniversityInsideRegularTeacherPayAndRate>, ISirdPrivateUniversityInsideRegularTeacherPayAndRateService
     {
         public SirdPrivateUniversityInsideRegularTeacherPayAndRateService()
-            : this(new SirdUniversityOutsideRegularTeacherPayAndRate())
+            : this(new SirdPrivateUniversityInsideRegularTeacherPayAndRate())
         {
 
         }
-        public SirdPrivateUniversityInsideRegularTeacherPayAndRateService(SirdUniversityOutsideRegularTeacherPayAndRate obj)
+        public SirdPrivateUniversityInsideRegularTeacherPayAndRateService(SirdPrivateUniversityInsideRegularTeacherPayAndRate obj)
             : base(obj)
         { }
 
@@ -43,28 +43,24 @@ namespace IP_Web.Service.Teacher.OpenData
 													  , "一、學年度：係指【學年度】為篩選條件。"
 													  , "二、設立別：係指【公立、私立】大學校院等分類。"
 													  , "三、學校類別：係指【一般大學、技專校院】等。"
-													  , "四、學校名稱：係指【學校校名】。"
-													  , "五、教師類別：係指學校聘任編制外專任教師之【專案教學人員；專業技術人員；專業技術教師】等教師類別。"
-                                                      , "六、編制外專任教師支給數額情形："
-                                                      , "1.編制外專任教師支給數額之平均支給數額：係指學校聘任「編制外」【專案教學人員；專業技術人員；專業技術教師】之各聘任職級之【教授；副教授；助理教授；講師(聘書職級)】之月支數額："
-                                                      , "(1)	以「本薪及學術研究加給」組成方式：本薪最低一級及學術研究加給(實際支給總額除以支給人數)之合計月支數額。"
-                                                      , "(2)	以「定額」方式：實際支給總額除以支給人數。"
-                                                      , "2.與公立學校支給數額相較之比率：係指學校編制外各職級教師【平均支給數額】占【公立學校支給數額】之比率，其中「公立學校」支給數額，簡述如下："
+													  , "四、學校名稱：係指【學校校名】。"													  
+                                                      , "五、編制內專任教師支給數額情形："
+                                                      , "1.	編制內專任教師支給數額之平均支給數額：係指學校聘任「編制內」【包括一般教師、專業技術人員與專業及技術教師】之各聘任職級之【教授；副教授；助理教授；講師(聘書職級)】本薪最低一級及學術研究加給(實際支給總額除以支給人數)之合計月支數額。"                                                      
+                                                      , "2.	與公立學校支給數額相較之比率：係指學校編制內各職級教師【平均支給數額】占【公立學校支給數額】之比率，其中「公立學校」支給數額，簡述如下："
                                                       , "(1)	係依公立大專校院編制內各職級教師【教授；副教授；助理教授；講師(聘書職級)】本薪最低一級及學術研究加給之合計月支數額為基準。"
-                                                      , "(2)	依教育部107年2月1日臺教人(四)字第1070018216號函轉行政院核定之各職級教師本薪及學術研究加給支給標準：教授100,165元；副教授80,670元；助理教授70,780元；講師58,135元。"                                                      
-													  , "七、資料來源：資料由【教育部人事處】、【教育部高教司】、【教育部技職司】提供，並以每年10月15日為統計基準日。"
+                                                      , "(2)	依教育部107年2月1日臺教人(四)字第1070018216號函轉行政院核定之各職級教師本薪及學術研究加給支給標準：教授100,165元；副教授80,670元；助理教授70,780元；講師58,135元。"
+                                                      , "六、資料來源：資料由【教育部人事處】、【教育部高教司】、【教育部技職司】提供，並以每年10月15日為統計基準日。"
                         };
 			return arStats_Items;
 		}
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱"
-						, "教師類別"
-                        , "編制外專任教師支給數額情形-教授-平均支給數額", "編制外專任教師支給數額情形-教授-與公立學校支給數額相較之比率"
-                        , "編制外專任教師支給數額情形-副教授-平均支給數額", "編制外專任教師支給數額情形-副教授-與公立學校支給數額相較之比率"
-                        , "編制外專任教師支給數額情形-助理教授-平均支給數額", "編制外專任教師支給數額情形-助理教授-與公立學校支給數額相較之比率"
-                        , "編制外專任教師支給數額情形-講師-平均支給數額", "編制外專任教師支給數額情形-講師-與公立學校支給數額相較之比率"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱"						
+                        , "編制內專任教師支給數額情形-教授-平均支給數額", "編制內專任教師支給數額情形-教授-與公立學校支給數額相較之比率"
+                        , "編制內專任教師支給數額情形-副教授-平均支給數額", "編制內專任教師支給數額情形-副教授-與公立學校支給數額相較之比率"
+                        , "編制內專任教師支給數額情形-助理教授-平均支給數額", "編制內專任教師支給數額情形-助理教授-與公立學校支給數額相較之比率"
+                        , "編制內專任教師支給數額情形-講師-平均支給數額", "編制內專任教師支給數額情形-講師-與公立學校支給數額相較之比率"
                 };
 
 			return sheet_header;
@@ -72,8 +68,7 @@ namespace IP_Web.Service.Teacher.OpenData
 
 		public override string[] ExportSheetColumn(bool IsAuthenticated)
 		{
-			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-						,  "TEACHER_TYPE"
+			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"						
 						,  "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT"
 						, "D_11_COUNT", "D_12_COUNT", "D_13_COUNT"
 				};
@@ -82,12 +77,12 @@ namespace IP_Web.Service.Teacher.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			return "教10. 公私立大專校院編制外專任教師平均支給數額與公立學校支給數額比較表-以「校」統計";
+			return "教9. 私立學校編制內專任教師平均支給數額與公立學校支給數額比較表-以「校」統計";
 		}
 
-		public override IEnumerable<SirdUniversityOutsideRegularTeacherPayAndRateViewModel> FilterExecuting(string Parameter)
+		public override IEnumerable<SirdPrivateUniversityInsideRegularTeacherPayAndRateViewModel> FilterExecuting(string Parameter)
 		{
-			IEnumerable<SirdUniversityOutsideRegularTeacherPayAndRateViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
+			IEnumerable<SirdPrivateUniversityInsideRegularTeacherPayAndRateViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
 			if (!string.IsNullOrEmpty(Parameter))
 			{
                 SirdUniversityOutsideRegularTeacherPayAndRateParameterRequest parameters = ParameterTranslate.Deserialize<SirdUniversityOutsideRegularTeacherPayAndRateParameterRequest>(Parameter);

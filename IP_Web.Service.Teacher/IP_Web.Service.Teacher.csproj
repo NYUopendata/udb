@@ -48,6 +48,7 @@
     <Compile Include="Class1.cs" />
     <Compile Include="OpenData\Interface\ISirdEmplotmentCounselorService.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityFullTeacherLvUpAndRateService.cs" />
+    <Compile Include="OpenData\Interface\ISirdPrivateUniversityInsideRegularTeacherPayAndRateService.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityOutsideRegularTeacherPayAndRateService.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityRegularResearchersService.cs" />
     <Compile Include="OpenData\Interface\ISirdRegularTeacherClassHourService.cs" />
@@ -62,9 +63,11 @@
     <Compile Include="OpenData\Interface\IStatPartTimeTeacherService.cs" />
     <Compile Include="OpenData\Interface\IStatUniversityRegularTeacherService.cs" />
     <Compile Include="OpenData\Interface\IStatRegularTeacherService.cs" />
+    <Compile Include="OpenData\PageParameter\SirdPrivateUniversityInsideRegularTeacherPayAndRateParameterRequest.cs" />
     <Compile Include="OpenData\PageParameter\SirdUniversityOutsideRegularTeacherPayAndRateParameterRequest.cs" />
     <Compile Include="OpenData\SirdEmplotmentCounselorService.cs" />
     <Compile Include="OpenData\SirdUniversityFullTeacherLvUpAndRateService.cs" />
+    <Compile Include="OpenData\SirdPrivateUniversityInsideRegularTeacherPayAndRateService.cs" />
     <Compile Include="OpenData\SirdUniversityOutsideRegularTeacherPayAndRateService.cs" />
     <Compile Include="OpenData\SirdUniversityRegularResearchersService.cs" />
     <Compile Include="OpenData\SirdRegularTeacherClassHourService.cs" />
@@ -88,6 +91,7 @@
     <Compile Include="OpenData\ViewModel\SirdEmplotmentCounselorViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdUniversityFullTeacherLvUpAndRateViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdUniversityOutsideRegularTeacherPayAndRateViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\SirdPrivateUniversityInsideRegularTeacherPayAndRateViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdUniversityRegularResearchersViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdRegularTeacherClassHourViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdUniversityOutsideTeacherAndRateViewModel.cs" />
