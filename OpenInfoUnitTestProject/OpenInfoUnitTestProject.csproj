@@ -78,7 +78,7 @@
     </Compile>
     <Compile Include="ResearchUnitTest.cs" />
     <Compile Include="ServiceLayer\Email\EmailNotificationTest.cs" />
-    <Compile Include="ServiceLayer\FilterService\FilterServiceTest.cs" />
+    <Compile Include="ServiceLayer\Student\StatStudentServiceTest.cs" />
     <Compile Include="TeacherUnitTest.cs" />
     <Compile Include="SchoolUnitTest.cs" />
     <Compile Include="StudentUnitTest.cs" />

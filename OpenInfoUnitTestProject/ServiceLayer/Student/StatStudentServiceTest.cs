@@ -7,10 +7,10 @@ using IP_Web.Service.Student.OpenData;
 using IP_Web.Service.Student.OpenData.ViewModel;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace OpenInfoUnitTestProject.ServiceLayer.FilterService
+namespace OpenInfoUnitTestProject.ServiceLayer.Student
 {
     [TestClass]
-    public class FilterServiceTest
+    public class StatStudentServiceTest
     {
         [TestMethod]
         public void AddConditionIsWork()
