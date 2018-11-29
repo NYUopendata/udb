@@ -10,6 +10,5 @@ namespace IP_Web.Service.Common.Email.Interface
     public interface INotificationService
     {
         Result Send();
-        bool Send(string Type);
     }
 }

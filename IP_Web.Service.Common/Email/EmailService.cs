@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mail;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace IP_Web.Service.Common.Email
@@ -15,12 +16,40 @@ namespace IP_Web.Service.Common.Email
     {
         private readonly IEmailNotification _emailNotification;
 
+        private Result ErrorList;
+
+        public static Result IsValidEmail(string Email)
+        {
+            if (String.IsNullOrEmpty(Email))
+                return new Result { Level = ResultLevel.Warning, Success = false, Messages = "電子信箱不可為空" };
+            string pattern = @"[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?";
+            Regex reg = new Regex(pattern, RegexOptions.Compiled | RegexOptions.IgnoreCase);
+            if (!reg.IsMatch(Email))
+                return new Result { Level = ResultLevel.Warning, Success = false, Messages = $"{Email},電子信箱格式錯誤" };
+            return new Result { Level = ResultLevel.Success , Success =true, Messages = "電子信箱格式正確" }; ;
+        }
+
         public EmailService(IEmailNotification emailNotification)
         {
             _emailNotification = emailNotification;
+            ErrorList = new Result();
         }
         public Result Send()
         {
+            if (_emailNotification is null)
+                ErrorList.InnerResults.Add(new Result { Level = ResultLevel.Danger, Success = false, Messages = "IEmailNotification物件未實體化" });
+            ErrorList.InnerResults.Add(IsValidEmail(_emailNotification.To));
+            ErrorList.InnerResults.Add(IsValidEmail(_emailNotification.Email));
+            if(string.IsNullOrEmpty(_emailNotification.Subject))
+                ErrorList.InnerResults.Add(new Result { Level = ResultLevel.Danger, Success = false, Messages = "主旨不可為空白，請填寫主旨" });
+            if (string.IsNullOrEmpty(_emailNotification.Body))
+                ErrorList.InnerResults.Add(new Result { Level = ResultLevel.Danger, Success = false, Messages = "信件內容為空白，請填寫內容" });
+            if(ErrorList.InnerResults.Count>0)
+            {
+                ErrorList.Level = ResultLevel.Warning;
+                ErrorList.Success = false;
+                return ErrorList;
+            }
             using (var mail = new MailMessage())
             {
                 mail.To.Add(_emailNotification.Email);
@@ -31,29 +60,22 @@ namespace IP_Web.Service.Common.Email
 
                 try
                 {
-                    //SmtpClient smtpClient = new SmtpClient("127.0.0.1", 25);
-                    //smtpClient.DeliveryMethod = SmtpDeliveryMethod.PickupDirectoryFromIis;
                     SmtpClient smtpClient = new SmtpClient();
-                    //smtpClient.Host = "smtp.gmail.com";
                     smtpClient.Host = "webmail.yuntech.edu.tw";
                     smtpClient.Port = 25;
                     smtpClient.UseDefaultCredentials = false;
                     smtpClient.Credentials = new System.Net.NetworkCredential("opendata", "5tgb^YHN");
-                    //smtpClient.Credentials = new System.Net.NetworkCredential("eric19850514", "looyobojdem");// Enter senders User name and password
                     smtpClient.EnableSsl = false;
                     smtpClient.Send(mail);
                 }
                 catch (SmtpException ex)
                 {
-                    return new Result { Level = ResultLevel.Warning,Success=false, Messages = ex.InnerException.ToString()+ex.Message };
+                    ErrorList.InnerResults.Add(new Result { Level = ResultLevel.Warning, Success = false, Messages = ex.InnerException.ToString() + ex.Message });
+                    return ErrorList;
                 }
             }
-            return new Result { Level = ResultLevel.Info, Success = true, Messages = "寄送成功" };
-        }
-
-        public bool Send(string Type)
-        {
-            return false;
+            ErrorList.InnerResults.Add(new Result { Level = ResultLevel.Info, Success = true, Messages = "寄送成功" });
+            return ErrorList;
         }
     }
 }

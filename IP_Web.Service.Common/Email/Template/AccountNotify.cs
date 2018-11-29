@@ -10,7 +10,17 @@ namespace IP_Web.Service.Common.Email.Template
 {
     public class AccountNotify : IEmailNotification
     {
-        public string To => ConfigurationManager.AppSettings["ContactFormTo"];
+        private string _To { get; set; }
+        public string To {
+            get
+            {
+                if (string.IsNullOrEmpty(_To))
+                    return ConfigurationManager.AppSettings["ContactFormTo"];
+                else
+                    return _To;
+            }
+            set { _To = value; }
+        } 
         public string Subject => _view.Subject;
 
         public string Body => $@"<html>
