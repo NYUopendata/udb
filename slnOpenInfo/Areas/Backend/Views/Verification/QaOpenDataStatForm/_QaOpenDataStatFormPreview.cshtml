@@ -16,7 +16,7 @@
         <img src="~/Images/watermark.png" class="watermark"
              style="position:fixed;
         bottom:25%;
-        right:15%;
+        right:13%;
         opacity:0.2;
         z-index:99;
         filter: alpha(opacity=50);
@@ -37,10 +37,10 @@
 
                         <tr class="align-middle">
                             <th class="bg-warning text-center  align-middle"><p class="align-middle">編號</p></th>
-                            <th class="bg-warning text-center  align-middle"><p class="align-middle">校務資訊公開表冊名稱</p></th>
-                            <th class="bg-warning text-center  align-middle"><p class="align-middle">資料確認狀態</p></th>
-                            <th class="bg-warning text-center  align-middle"><p class="align-middle">資料有誤(請敘明，並另附佐證資料；<span class=" text-danger">若屬學校填報錯誤，則不予修正</span></p></th>
-                            <th class="bg-warning text-center align-middle"><p class="align-middle">資料來源</p></th>
+                            <th class="bg-warning text-center  align-middle col-lg-4"><p class="align-middle">校務資訊公開表冊名稱</p></th>
+                            <th class="bg-warning text-center  align-middle col-lg-1"><p class="align-middle">資料確認狀態</p></th>
+                            <th class="bg-warning text-center  align-middle col-lg-3"><p class="align-middle">資料有誤(請敘明，並另附佐證資料；<span class=" text-danger">若屬學校填報錯誤，則不予修正</span></p></th>
+                            <th class="bg-warning text-center align-middle col-lg-3"><p class="align-middle">資料來源</p></th>
                         </tr>
                     </thead>
                     <tbody class="text-center align-middle">
@@ -68,12 +68,12 @@
                             string checkstatus = item.CHECK_STATUS == null ? "未檢核" : "已檢核";
                             <tr>
                                 <td>  @rowcount.ToString()</td>
-                                <td class="text-left"> <span>  @Html.DisplayFor(modelItem => item.REPORT_NAME)</span></td>
+                                <td class="text-left" style="line-height:1"> <span>  @Html.DisplayFor(modelItem => item.REPORT_NAME)</span></td>
                                 <td class="text-left">
                                     @Html.DisplayFor(modelItem => checkstatus)
                                 </td>
                                 <td class="text-left">   @Html.DisplayFor(modelItem => item.COMMENT)</td>
-                                <td class="text-left">
+                                <td class="text-left" style="line-height:1">
                                     @foreach (var itemList in item.ReportContact.Select(x => x.REPORT_SOURCE).Distinct())
                                     {
                                         <p>@Html.DisplayFor(modelItem => itemList)</p>
@@ -146,7 +146,6 @@
         w.document.write('</head><body style="zoom:75%;">');
         //Append the external CSS file.
         w.document.write($('#qaform').html());
-
         w.document.write('</body></html>');
 
         //w.document.head.innerHTML = myStyle;
