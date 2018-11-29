@@ -146,6 +146,7 @@ namespace IP_Web.Service.Student.OpenData
         {
             IEnumerable<StatUniversityRegistrationRateViewModel> FilterCard = FilterExecuting(Parameter);
             StatUniversityRegistrationRateCardModel card = (from filterdata in FilterCard
+                                                            where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                                                             select new StatUniversityRegistrationRateCardModel()
                                                             {
                                                                 Year = filterdata.YEAR,
