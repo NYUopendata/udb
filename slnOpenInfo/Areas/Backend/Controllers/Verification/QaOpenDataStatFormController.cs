@@ -166,9 +166,9 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                 Trace.WriteLine(e);
                 s.Reset();
                 s.Start();
-                previewList = QaOpenDataStatFormAuditStaticService.ReadData().Where(x => x.OPENDATA_UNIVERSITY_KEY.Equals(UniversityKey)).ToList();
+                previewList = Service.GetAll().Where(x => x.OPENDATA_UNIVERSITY_KEY.Equals(UniversityKey)).ToList();
                 s.Stop();
-                var a = string.Format("{0} It takes {1}", QaOpenDataStatFormAuditStaticService.ReadData().GetType().ToString(), s.Elapsed.ToString());
+                var a = string.Format("{0} It takes {1}", Service.GetAll().GetType().ToString(), s.Elapsed.ToString());
                 Trace.WriteLine(a);
                 s.Reset();
                 s.Start();
