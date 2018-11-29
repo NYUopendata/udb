@@ -97,9 +97,20 @@ namespace OpenData.Controllers
 
             //全校註冊率
             StatUniversityRegistrationRateService UNIVERSITY_REGISTRATION_RATE = new StatUniversityRegistrationRateService();
-            BrowseView.UNIVERSITY_REGISTRATION_RATE = UNIVERSITY_REGISTRATION_RATE.GetAll().OrderBy(x=>x.UNIVERSITY_ID).ToList();
-            
-            return View(BrowseView);
+			//var REGISTRATION_RATE = UNIVERSITY_REGISTRATION_RATE.FilterExecuting(null).OrderBy(x => x.UNIVERSITY_ID).ToList();
+
+			//	int CurrentYear = REGISTRATION_RATE.Max(x => x.YEAR);
+
+			//全校註冊率取最新年度
+			var REGISTRATION_RATE = (from filterdata in UNIVERSITY_REGISTRATION_RATE.FilterExecuting(null)
+									where filterdata.YEAR.Equals(UNIVERSITY_REGISTRATION_RATE.FilterExecuting(null).Max(x => x.YEAR)) //&& filterdata.SEMESTER.Equals(2)
+								 select filterdata).OrderBy(x => x.UNIVERSITY_ID).ToList();
+
+
+			BrowseView.UNIVERSITY_REGISTRATION_RATE = REGISTRATION_RATE;
+
+
+			return View(BrowseView);
         }
 
         /// <summary>
@@ -123,15 +134,15 @@ namespace OpenData.Controllers
             AreaSchoolList.CITY_ID = City_id;
             AreaSchoolList.CITY_NAME = City_name;
 
-            AreaSchoolList.School_List = (from stat in HeipDb.OPENDATA_AREA_SCHOOL_REPORT_VIEW
-                                          where stat.CITY_ID.Equals(City_id)
+            AreaSchoolList.School_List = (from stat in HeipDb.OPENDATA_B_AREA_SCHOOL
+										  where stat.CITY_ID.Equals(City_id)
                                           select new UniversityListViewModel
                                           {
                                               YEAR = "",
                                               SEMESTER = "",
                                               UNIVERSITY_KEY= stat.UNIVERSITY_KEY,
                                               UNIVERSITY_ID = stat.UNIVERSITY_ID,
-                                              UNIVERSITY_KIND = stat.BUILD_TYPE,                                              
+                                              UNIVERSITY_KIND = stat.UNIVERSITY_KIND,                                              
                                               UNIVERSITY_TYPE = stat.UNIVERSITY_TYPE == "Rel" ? "Reg" : stat.UNIVERSITY_TYPE,
                                               UNIVERSITY_NAME = stat.UNIVERSITY_CHT_NAME
                                           }).Distinct().OrderBy(x => x.UNIVERSITY_ID).Where(x => x.UNIVERSITY_TYPE != "Air").AsNoTracking();

@@ -371,5 +371,6 @@ namespace IP_Web.DataAccess.Heip
         public virtual DbSet<OPENDATA_B_EDU_SYSTEM> OPENDATA_B_EDU_SYSTEM { get; set; }
         public virtual DbSet<OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4> OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4 { get; set; }
         public virtual DbSet<OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW> OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW { get; set; }
+        public virtual DbSet<OPENDATA_B_AREA_SCHOOL> OPENDATA_B_AREA_SCHOOL { get; set; }
     }
 }

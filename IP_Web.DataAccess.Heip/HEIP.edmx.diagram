@@ -348,6 +348,7 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_EDU_SYSTEM" Width="1.5" PointX="41.375" PointY="49.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4" Width="1.5" PointX="3.375" PointY="59.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" Width="1.5" PointX="65.375" PointY="5.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_AREA_SCHOOL" Width="1.5" PointX="60.375" PointY="66.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

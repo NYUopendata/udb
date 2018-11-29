@@ -5436,6 +5436,28 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP_TEST.dbo.OPENDATA_B_AREA_SCHOOL' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="OPENDATA_B_AREA_SCHOOL">
+          <Key>
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_KIND" />
+            <PropertyRef Name="UNIVERSITY_TYPE" />
+            <PropertyRef Name="UNIVERSITY_CHT_NAME" />
+            <PropertyRef Name="CITY_NAME" />
+            <PropertyRef Name="CITY_ID" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_KIND" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_CHT_NAME" Type="varchar" MaxLength="120" Nullable="false" />
+          <Property Name="CITY_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="CITY_ID" Type="varchar" MaxLength="80" Nullable="false" />
+          <Property Name="SORTING_CODE" Type="int" />
+          <Property Name="SEQ" Type="bigint" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+        </EntityType>
+        <!--產生期間發現錯誤:
 警告 6002: 資料表/檢視 'HEIP_TEST.dbo.OPENDATA_B_EDU_SYSTEM' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_B_EDU_SYSTEM">
           <Key>
@@ -10434,6 +10456,19 @@
     [OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW] AS [OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="OPENDATA_B_AREA_SCHOOL" EntityType="Self.OPENDATA_B_AREA_SCHOOL" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [OPENDATA_B_AREA_SCHOOL].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
+    [OPENDATA_B_AREA_SCHOOL].[UNIVERSITY_KIND] AS [UNIVERSITY_KIND], 
+    [OPENDATA_B_AREA_SCHOOL].[UNIVERSITY_TYPE] AS [UNIVERSITY_TYPE], 
+    [OPENDATA_B_AREA_SCHOOL].[UNIVERSITY_CHT_NAME] AS [UNIVERSITY_CHT_NAME], 
+    [OPENDATA_B_AREA_SCHOOL].[CITY_NAME] AS [CITY_NAME], 
+    [OPENDATA_B_AREA_SCHOOL].[CITY_ID] AS [CITY_ID], 
+    [OPENDATA_B_AREA_SCHOOL].[SORTING_CODE] AS [SORTING_CODE], 
+    [OPENDATA_B_AREA_SCHOOL].[SEQ] AS [SEQ], 
+    [OPENDATA_B_AREA_SCHOOL].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
+    FROM [dbo].[OPENDATA_B_AREA_SCHOOL] AS [OPENDATA_B_AREA_SCHOOL]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="OPENDATA_B_EDU_SYSTEM" EntityType="Self.OPENDATA_B_EDU_SYSTEM" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -19280,6 +19315,7 @@
           <EntitySet Name="OPENDATA_B_EDU_SYSTEM" EntityType="HEIPModel.OPENDATA_B_EDU_SYSTEM" />
           <EntitySet Name="OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4" EntityType="HEIPModel.OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4" />
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_B_AREA_SCHOOL" EntityType="HEIPModel.OPENDATA_B_AREA_SCHOOL" />
         </EntityContainer>
         <EntityType Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT">
           <Key>
@@ -22966,6 +23002,26 @@
           <Property Name="D_10_COUNT" Type="Int32" />
           <Property Name="D_11_COUNT" Type="Decimal" Precision="18" Scale="0" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_B_AREA_SCHOOL">
+          <Key>
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_KIND" />
+            <PropertyRef Name="UNIVERSITY_TYPE" />
+            <PropertyRef Name="UNIVERSITY_CHT_NAME" />
+            <PropertyRef Name="CITY_NAME" />
+            <PropertyRef Name="CITY_ID" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_KIND" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_CHT_NAME" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
+          <Property Name="CITY_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="CITY_ID" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="SORTING_CODE" Type="Int32" />
+          <Property Name="SEQ" Type="Int64" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
@@ -31149,6 +31205,21 @@
                 <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
                 <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_B_AREA_SCHOOL">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_B_AREA_SCHOOL">
+              <MappingFragment StoreEntitySet="OPENDATA_B_AREA_SCHOOL">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="SEQ" ColumnName="SEQ" />
+                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
+                <ScalarProperty Name="CITY_ID" ColumnName="CITY_ID" />
+                <ScalarProperty Name="CITY_NAME" ColumnName="CITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_CHT_NAME" ColumnName="UNIVERSITY_CHT_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE" ColumnName="UNIVERSITY_TYPE" />
+                <ScalarProperty Name="UNIVERSITY_KIND" ColumnName="UNIVERSITY_KIND" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
