@@ -94,25 +94,5 @@ namespace IP_Web.Service.ReportVerification
         {
             return GetAll(x => x.UNIVERSITY_KEY.Equals(entity.UNIVERSITY_KEY) && x.QA_OPENDATA_STAT_KEY.Equals(entity.QA_OPENDATA_STAT_KEY)).Count() > 0 ? true : false;
         }
-
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
 	}
 }

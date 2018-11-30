@@ -74,25 +74,5 @@ namespace IP_Web.Service.ReportVerification
             QaOpenDataCurrentStatusViewModel model = this.GetAll(x => x.STAT_UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
             return model;
         }
-
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override string[] ExportSheetColumn(bool IsAuthenticated)
-        {
-            throw new NotImplementedException();
-        }
-
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
 	}
 }

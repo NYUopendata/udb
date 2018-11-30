@@ -137,25 +137,5 @@ namespace IP_Web.Service.System
             SqcmUniversityViewModel model = this.GetAll(x => x.QC_ENTITY_KEY.Equals(pk)).FirstOrDefault();
             return model;
         }
-
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
-        {
-            throw new NotImplementedException();
-        }
-
-        public override string[] ExportSheetColumn(bool IsAuthenticated)
-        {
-            throw new NotImplementedException();
-        }
-
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
 	}
 }

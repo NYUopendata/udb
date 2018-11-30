@@ -23,26 +23,6 @@ namespace IP_Web.Service.ReportBase
             : base(rptgroup, log)
         { }
 
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
 		public override IResult Validation(ReportGroupViewModel entity)
         {
             Result Validationresult = new Result();

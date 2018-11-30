@@ -518,10 +518,5 @@ namespace OpenData.Models.CustomResult
                 #endregion
                 return obj_Exel;
         }
-
-        internal static ExcelFile EntityToExcel<T>(IEnumerable<object> filterDate, string[] sheetHeader, string[] sheetColumn, string v, object p)
-        {
-            throw new NotImplementedException();
-        }
     }
 }

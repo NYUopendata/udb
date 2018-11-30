@@ -55,31 +55,11 @@ namespace IP_Web.Service.System
             return resultTable.ToList();
         }
 
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
 		public override IResult Validation(SysUserGroupFunctionViewModel entity)
         {
             Result result = new Result();
             result.Success = true;
             return result;
         }
-
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
 	}
 }

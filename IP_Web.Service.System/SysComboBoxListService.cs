@@ -23,26 +23,6 @@ namespace IP_Web.Service.System
             : base(rptgroup)
         { }
 
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
 		public override IResult Validation(SysComboBoxListViewModel entity)
         {
             Result Validationresult = new Result();

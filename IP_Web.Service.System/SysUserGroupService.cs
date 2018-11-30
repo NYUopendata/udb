@@ -56,32 +56,11 @@ namespace IP_Web.Service.System
             }
             return _resultList;
         }
-
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
 		public override IResult Validation(SysUserGroupViewModel entity)
         {
             Result result = new Result();
             result.Success = true;
             return result;
         }
-
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
 	}
 }
