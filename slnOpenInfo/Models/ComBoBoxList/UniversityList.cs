@@ -34,7 +34,34 @@ namespace OpenData.Models.ComBoBoxList
             return universityList;
         }
 
-        public static List<HeipEduSystemViewModel> GetHeipEduSystemList()
+		/// <summary>
+		/// 臨時用,因高雄三校合一會帶不出來
+		/// </summary>
+		/// <returns></returns>
+		public static List<UniversityListViewModel> TempGetUniversityList()
+		{
+			var allowedUniversityType = new[] { "Reg", "Rel", "Tech" };
+			List<UniversityListViewModel> universityList;
+			using (IPEntities db = (IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))
+			{
+				var query = (from opendataStudent in db.SBRD_UNIVERSITY_MTL
+							 where opendataStudent.ACTIVE.Equals("Y") && allowedUniversityType.Contains(opendataStudent.UNIVERSITY_TYPE)
+							 select new UniversityListViewModel()
+							 {
+								 UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
+								 UNIVERSITY_ID = opendataStudent.STAT_UNIVERSITY_ID,
+								 UNIVERSITY_KIND = opendataStudent.BUILD_TYPE,
+								 UNIVERSITY_TYPE = opendataStudent.UNIVERSITY_TYPE == "Rel" ? "Reg" : opendataStudent.UNIVERSITY_TYPE,
+								 UNIVERSITY_NAME = opendataStudent.UNIVERSITY_CHT_NAME,
+							 }).OrderBy(x => x.UNIVERSITY_ID).AsNoTracking();
+				universityList = query.ToList();
+				db.Dispose();
+			}
+			return universityList;
+		}
+
+
+		public static List<HeipEduSystemViewModel> GetHeipEduSystemList()
         {
             List<HeipEduSystemViewModel> HeipSystemList;
             using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SYS_HEIP_EDU_SYSTEM"))
