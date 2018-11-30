@@ -454,8 +454,6 @@ namespace ImportExcel
         {
             try
             {
-
-
                 using (TransactionScope TransactionScope = new TransactionScope(TransactionScopeOption.Suppress))
                 {
                     using (DataTable dataTable = dt)
@@ -463,7 +461,6 @@ namespace ImportExcel
                         dbConnection.Open();
                         using (SqlBulkCopy sqlBulkCopy = new SqlBulkCopy(dbConnection.ConnectionString, SqlBulkCopyOptions.KeepNulls))
                         {
-
                             sqlBulkCopy.BatchSize = 5000;
                             sqlBulkCopy.DestinationTableName = string.Format("dbo.{0}", dataTable.TableName);
                             sqlBulkCopy.WriteToServer(dataTable);
@@ -473,9 +470,8 @@ namespace ImportExcel
                 }
                 dbConnection.Close();
             }
-            catch(SqlException ex)
+            catch (SqlException ex)
             {
-
             }
         }
 

@@ -15,8 +15,6 @@
     @*自訂的css樣式表*@
     <link href="~/Content/CustomizeBootstrap.css" rel="stylesheet">
 
-  
-
     @*每頁[不強制]要有css區段*@
     @RenderSection("css", required: false)
     @Styles.Render("~/Content/CSS_File")
@@ -29,14 +27,15 @@
         @Scripts.Render("~/bundles/jquery")
             @Scripts.Render("~/bundles/bootstrap")*@
     <script>
-      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-      })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+        (function (i, s, o, g, r, a, m) {
+        i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+            (i[r].q = i[r].q || []).push(arguments)
+        }, i[r].l = 1 * new Date(); a = s.createElement(o),
+            m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
 
-      ga('create', 'UA-18794872-2', 'auto');
-      ga('send', 'pageview');
-
+        ga('create', 'UA-18794872-2', 'auto');
+        ga('send', 'pageview');
     </script>
 </head>
 <body>
@@ -58,7 +57,6 @@
                         <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                     </div>*@
             </div>
-
         </div>
     </div>
     <!-- Modal(處理匯出時無資料的情形) -->
@@ -78,7 +76,6 @@
                         <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                     </div>*@
             </div>
-
         </div>
     </div>
     <div id="ErrorData" class="modal fade" role="dialog">
@@ -97,7 +94,6 @@
                         <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                     </div>*@
             </div>
-
         </div>
     </div>
     <nav class="navbar navbar-default" role="navigation">
@@ -152,9 +148,9 @@
                             連絡我們
                         </a>
                     </li>
-                    @*<li>
+                    <li>
                         @Html.Partial("_LoginPartial")
-                    </li>*@
+                    </li>
                     @*<li class="dropdown">
                             <a href="#" class="dropdown-toggle" data-toggle="dropdown">資料查詢<b class="caret"></b></a>
                             <ul class="dropdown-menu">
@@ -222,11 +218,6 @@
             </div>
         </div>
         <div class="navbar-header">
-
-
-
-
-
         </div>
     </nav>
 
@@ -235,7 +226,6 @@
         <!-- Marketing Icons Section -->
 
         @RenderSection("MainContent", required: false)
-
 
         @*<div class="modal fade" id="myModal" role="dialog">
                 <div class="modal-dialog modal-lg">
@@ -385,7 +375,6 @@
                             </ul>
                         </div>*@
                 </div>
-
             </div>
             <br />
             <footer class="background-midnight">
@@ -410,7 +399,6 @@
             ga('send', 'pageview');
         </script>*@
     @*==============================  Javascript  ==============================*@
-
 
     @*@Scripts.Render("~/bundles/jquery")
         @Scripts.Render("~/bundles/bootstrap")*@
@@ -445,6 +433,5 @@
             });
         }
     </script>
-
 </body>
 </html>

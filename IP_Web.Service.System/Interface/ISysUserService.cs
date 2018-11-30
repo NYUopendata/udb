@@ -20,6 +20,8 @@ namespace IP_Web.Service.System.Interface
 
         Task<List<SysUserAuthorizedFunctionViewModel>> GetAuthorizedUserFunctionList(Expression<Func<SYS_B_USER, bool>> whereCondition);
 
+        string FindUser(string UserId, string Password);
+
         Result SendMail(string UserKey);
 
         string ResetPassword(string UserKey);

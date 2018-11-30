@@ -249,22 +249,20 @@ namespace OpenData
         public async static Task<HeipUser> FindAsync(string id, string password)
         {
             ISysUserService userService = new SysUserService();
-            string userKey = string.Empty;
-            SHA256 sha256 = new SHA256CryptoServiceProvider();
-            string resultSha1 = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(password)));
-            if (userService.GetAll().Any(x => x.USER_ID.Equals(id) && x.PWD.Equals(resultSha1)))
-                userKey = userService.GetSingle(x => x.USER_ID == id && x.PWD == resultSha1).USER_KEY;
+            string userKey = userService.FindUser(id, password);
             List<SysUserAuthorizedFunctionViewModel> userData = await userService.GetAuthorizedUserFunctionList(x => x.USER_KEY.Equals(userKey));
             HeipUser user;
             if (userData.Count > 0)
             {
-                user = new HeipUser();
-                user.USER_KEY = userData.FirstOrDefault().USER_KEY;
-                user.Id = userData.FirstOrDefault().USER_ID;
-                user.UserName = userData.FirstOrDefault().USER_NAME;
-                user.PasswordHash = userData.FirstOrDefault().PASSWORD;
-                user.SecurityStamp = Guid.NewGuid().ToString();
-                user.GROUP_ID = userData.FirstOrDefault().USER_GROUP_ID;
+                user = new HeipUser
+                {
+                    USER_KEY = userData.FirstOrDefault().USER_KEY,
+                    Id = userData.FirstOrDefault().USER_ID,
+                    UserName = userData.FirstOrDefault().USER_NAME,
+                    PasswordHash = userData.FirstOrDefault().PASSWORD,
+                    SecurityStamp = Guid.NewGuid().ToString(),
+                    GROUP_ID = userData.FirstOrDefault().USER_GROUP_ID
+                };
                 return user;
             }
             else
@@ -277,8 +275,10 @@ namespace OpenData
             List<MenuList> menuList = new List<MenuList>();
             foreach (var item in functionList.Where(x => x.ROOT_TYPE.Equals("Root") && x.FATHER_FUNCTION_KEY.Equals("N")).OrderBy(x => x.SEQUENCE))
             {
-                MenuList rootItem = new MenuList();
-                rootItem.MenuItem = CreateMenuItem(item, queryList.Where(x => x.FATHER_FUNCTION_KEY != "N").OrderBy(x => x.SEQUENCE).ToList());
+                MenuList rootItem = new MenuList
+                {
+                    MenuItem = CreateMenuItem(item, queryList.Where(x => x.FATHER_FUNCTION_KEY != "N").OrderBy(x => x.SEQUENCE).ToList())
+                };
                 menuList.Add(rootItem);
             }
             return menuList;
@@ -286,11 +286,13 @@ namespace OpenData
 
         private static MvcMenuItem CreateMenuItem(SysUserAuthorizedFunctionViewModel item, List<SysUserAuthorizedFunctionViewModel> functionList)
         {
-            MvcMenuItem menu = new MvcMenuItem();
-            menu.Text = item.FUNCTION_NAME;
-            menu.Role = item.USER_GROUP_ID;
-            menu.ControllerName = item.CONTROLLER;
-            menu.ActionName = item.ACTION;
+            MvcMenuItem menu = new MvcMenuItem
+            {
+                Text = item.FUNCTION_NAME,
+                Role = item.USER_GROUP_ID,
+                ControllerName = item.CONTROLLER,
+                ActionName = item.ACTION
+            };
             IEnumerable<SysUserAuthorizedFunctionViewModel> subItemList = functionList.Where(x => x.FATHER_FUNCTION_KEY.Equals(item.FUNCTION_KEY)).OrderBy(x => x.SEQUENCE);
             if (subItemList.Count() > 0)
             {
