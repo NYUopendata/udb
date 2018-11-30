@@ -30,7 +30,8 @@ namespace ImportExcel.OpenDataInputModel
         public string UNIVERSITY_ID;
         [Display(Name = "學校識別碼")]
         public string UNIVERSITY_KEY;
-
+        [Display(Name = "性別")]
+        public string GENDER;
         public List<TuitionRemissionType> TuitionRemissionTypeList { get; set; }
     }
 
@@ -40,8 +41,6 @@ namespace ImportExcel.OpenDataInputModel
         public string KIND;
         [Display(Name = "分類")]
         public string TYPE;
-        [Display(Name = "性別")]
-        public string GENDER;
         [Display(Name = "人數")]
         public int COUNT;
         [Display(Name = "金額")]

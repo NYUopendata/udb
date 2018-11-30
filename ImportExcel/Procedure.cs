@@ -239,6 +239,11 @@ namespace ImportExcel
                     /// </summary>
                     public const string STAT_UNIVERSITY_AREA_OF_LAND = "STAT_UNIVERSITY_AREA_OF_LAND";
 
+
+                }
+
+                public struct Moe
+                {
                     /// <summary>
                     /// 校務類8.就學優待減免學雜費補助統計表
                     /// </summary>

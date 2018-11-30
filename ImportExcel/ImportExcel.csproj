@@ -248,7 +248,7 @@
     <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_WEB_ADDRESS.cs" />
     <Compile Include="OpenDataInputModel\BaseInputModel.cs" />
     <Compile Include="OpenDataInputModel\Financial\MOE_TUITION_FEE_STANDARD.cs" />
-    <Compile Include="OpenDataInputModel\Financial\MOE_TUITION_REMISSION.cs" />
+    <Compile Include="OpenDataInputModel\School\MOE_TUITION_REMISSION.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdInternationalUniversityCollaboration.cs" />
     <Compile Include="OpenDataInputModel\School\SirdDirectorAndSupervisorList.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdFullTeacherAndForeignExpertAcadExchange.cs" />

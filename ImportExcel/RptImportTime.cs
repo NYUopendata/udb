@@ -134,6 +134,15 @@ namespace ImportExcel
                     };
                     MoeTuitionFeeStandard.ProcessSummary();
                     break;
+                case "MOE_TUITION_REMISSION":
+                    FrmMoeTuitionRemission MoeTuitionRemission = new FrmMoeTuitionRemission
+                    {
+                        strYear = cmbYear.Text.ToString(),
+                        strSemester = cmbSemester.SelectedValue.ToString(),
+                        DynamicArgList = this.DynamicArgList
+                    };
+                    MoeTuitionRemission.ProcessSummary();
+                    break;
 
                 case "SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS":
                     FrmSirdJointDualDegreeStudentsStatistics SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS = new FrmSirdJointDualDegreeStudentsStatistics
