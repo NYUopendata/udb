@@ -154,19 +154,19 @@ namespace OpenData.Areas.Backend.Controllers.Account
                 ModelState.AddModelError("", "請輸入舊密碼");
                 return View("_ChangePassWord", Modifyuser);
             }
+            if (string.IsNullOrEmpty(Modifyuser.NewPassWord))
+            {
+                ModelState.AddModelError("", "請輸入新密碼");
+                return View("_ChangePassWord", Modifyuser);
+            }
+            if (string.IsNullOrEmpty(Modifyuser.ConfirmPassWord))
+            {
+                ModelState.AddModelError("", "請輸入確認新密碼");
+                return View("_ChangePassWord", Modifyuser);
+            }
             string oldPassWord = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(Modifyuser.PWD)));
             if (userService.GetAll().Any(x => x.USER_ID.Equals(Modifyuser.USER_ID) && x.PWD.Equals(oldPassWord)))
             {
-                if (string.IsNullOrEmpty(Modifyuser.NewPassWord))
-                {
-                    ModelState.AddModelError("", "請輸入新密碼");
-                    return View("_ChangePassWord", Modifyuser);
-                }
-                if (string.IsNullOrEmpty(Modifyuser.ConfirmPassWord))
-                {
-                    ModelState.AddModelError("", "請輸入確認新密碼");
-                    return View("_ChangePassWord", Modifyuser);
-                }
                 string NewPassWord = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(Modifyuser.NewPassWord)));
                 string ConfirmPassWord = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(Modifyuser.ConfirmPassWord)));
                 if (NewPassWord.Equals(ConfirmPassWord))
