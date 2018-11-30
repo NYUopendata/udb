@@ -253,6 +253,12 @@ namespace OpenData.Controllers.ReportBase
             }
         }
 
+        public virtual PartialViewResult _MessageBox(IResult Result)
+        {
+            Result = TempData["Restult"] as Result;
+            return PartialView(Result);
+        }
+
         public abstract Result Initial(FormDataRequest Parameter);
 
         public abstract Result BeforeAddorUpdate(FormDataRequest Parameter);

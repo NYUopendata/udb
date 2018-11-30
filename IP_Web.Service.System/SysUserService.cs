@@ -17,6 +17,8 @@ using System.Runtime.CompilerServices;
 using IP_Web.Service.Common.Email.Interface;
 using IP_Web.Service.Common.Email;
 using IP_Web.Service.Common.Email.Template;
+using IP_Web.Extension;
+using System.Security.Cryptography;
 
 namespace IP_Web.Service.System
 {
@@ -125,16 +127,45 @@ namespace IP_Web.Service.System
 
         public Result SendMail(string UserKey)
         {
+            Result InfoList = new Result();
             SysUserViewModel objUser = base.GetSingle(UserKey);
             ContactInfo view = new ContactInfo();
             view.JobTitle = objUser.JOB_TITLE;
             view.Name = objUser.USER_NAME;
             view.Subject = "大專校院校務資訊公開帳號通知";
             view.Account = objUser.USER_ID;
-            view.PassWord = objUser.PASSWORD;
+            string NewPassword= ResetPassword(UserKey);
+            if (string.IsNullOrEmpty(NewPassword))
+            {
+                InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "重設密碼失敗" });
+                return InfoList;
+            }
+            else
+            {
+                InfoList.InnerResults.Add(new Result { Success = true,Level=ResultLevel.Success, Messages = "重設密碼成功" });
+                view.PassWord = NewPassword;
+            }
+
             view.Email = objUser.E_MAIL;
             INotificationService notificationService = new EmailService(new AccountNotify(view));
-            return notificationService.Send();
+            InfoList.InnerResults.AddRange(notificationService.Send().InnerResults);
+            return InfoList;
+        }
+
+        private string ResetPassword(string UserKey)
+        {
+            SysUserViewModel objUser = base.GetSingle(UserKey);
+            RandomPassword password = new RandomPassword();
+            string NewPassword= password.GetRandomPassword(8);
+            objUser.PASSWORD = NewPassword;
+            SHA256 sha256 = new SHA256CryptoServiceProvider();
+            string Sha256NewPassword = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(NewPassword)));
+            objUser.USER_SERIAL_KEY = +1;
+            objUser.PWD = Sha256NewPassword;
+            if (base.Update(objUser).Success || !base.Update(objUser).InnerResults.Any(x => x.Success.Equals(false)))
+                return NewPassword;
+            else
+                return string.Empty ;
         }
     }
 }
