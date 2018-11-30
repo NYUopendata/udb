@@ -22,6 +22,8 @@ namespace IP_Web.Service.System.Interface
 
         Result SendMail(string UserKey);
 
+        string ResetPassword(string UserKey);
 
+        Result ChangePassword(string UserId, string OldPassword, string NewPassword, string ConfirmPassWord);
     }
 }

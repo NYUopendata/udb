@@ -19,6 +19,7 @@ using IP_Web.Service.Common.Email;
 using IP_Web.Service.Common.Email.Template;
 using IP_Web.Extension;
 using System.Security.Cryptography;
+using System.Web;
 
 namespace IP_Web.Service.System
 {
@@ -152,7 +153,57 @@ namespace IP_Web.Service.System
             return InfoList;
         }
 
-        private string ResetPassword(string UserKey)
+        public Result ChangePassword(string UserId,string OldPassword,string NewPassword,string ConfirmPassWord)
+        {
+            Result InfoList = new Result();
+            if (string.IsNullOrEmpty(OldPassword))
+                InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "請輸入舊密碼" });
+            if (string.IsNullOrEmpty(NewPassword))
+                InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "請輸入新密碼" });
+            else
+            {
+                if (NewPassword.Length < 8)
+                    InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "密碼請輸入至少8位字元" });
+            }
+            if (string.IsNullOrEmpty(ConfirmPassWord))
+                InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "請輸入確認新密碼" });
+            if (!string.IsNullOrEmpty(NewPassword) && string.IsNullOrEmpty(ConfirmPassWord))
+            {
+                if (!NewPassword.Equals(ConfirmPassWord))
+                    InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "確認新密碼輸入不正確，請重新確認" });
+                if (OldPassword.Equals(NewPassword))
+                    InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "舊密碼與新密碼相同，請重新確認" });
+            }
+            if (InfoList.InnerResults.Any(x => x.Success.Equals(false)))
+            {
+                InfoList.Success = false;
+                return InfoList;
+            }
+            SysUserViewModel objUser = base.GetSingle(x => x.USER_ID.Equals(UserId));
+            if(objUser is null)
+            {
+                 InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "此帳號不存在，請重新確認" });
+                return InfoList;
+            }
+
+            SHA256 sha256 = new SHA256CryptoServiceProvider();
+            string oldPassWord = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(OldPassword)));
+            if (!objUser.PWD.Equals(oldPassWord))
+            {
+                InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "舊密碼輸入錯誤，請重新確認" });
+                return InfoList;
+            }
+            objUser.USER_SERIAL_KEY +=1;
+            objUser.PWD = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(ConfirmPassWord)));
+            objUser.TRX_DATE = IPEntities.GetSysDateTime();
+            objUser.LOCAL_HOST_IP = HttpContext.Current.Request.UserHostAddress;
+            objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;
+            if (Update(objUser).Success)
+                InfoList.InnerResults.Add(new Result { Success = true, Level = ResultLevel.Success, Messages = "密碼修改成功，下次登入後請使用新密碼" });
+            return InfoList;
+        }
+
+        public string ResetPassword(string UserKey)
         {
             SysUserViewModel objUser = base.GetSingle(UserKey);
             RandomPassword password = new RandomPassword();

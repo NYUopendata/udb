@@ -1,4 +1,5 @@
-﻿using IP_Web.Service.System;
+﻿using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
 using Microsoft.AspNet.Identity;
 using Microsoft.AspNet.Identity.Owin;
@@ -145,50 +146,25 @@ namespace OpenData.Areas.Backend.Controllers.Account
         [SessionExpireFilter]
         [CreateMenu]
         [Authorize]
-        public ActionResult ChangePassWord(SysUserViewModel Modifyuser)
+        public ActionResult ChangePassWord(string UserId, string OldPassword, string NewPassword, string ConfirmPassWord)
         {
             SysUserService userService = new SysUserService();
-            SHA256 sha256 = new SHA256CryptoServiceProvider();
-            if (string.IsNullOrEmpty(Modifyuser.PWD))
+            Result InfoList=userService.ChangePassword(UserId, OldPassword, NewPassword, ConfirmPassWord);
+            if (InfoList.InnerResults.Count>0)
             {
-                ModelState.AddModelError("", "請輸入舊密碼");
-                return View("_ChangePassWord", Modifyuser);
+                TempData["Restult"] = InfoList;
+                string messageUrl = Url.Action("_MessageBox", "Account", new { Result = InfoList });
+                return Json(new { success = false, target = string.Format("{0}{1}", "", "replacetarget"), messageUrl = messageUrl });
             }
-            if (string.IsNullOrEmpty(Modifyuser.NewPassWord))
-            {
-                ModelState.AddModelError("", "請輸入新密碼");
-                return View("_ChangePassWord", Modifyuser);
-            }
-            if (string.IsNullOrEmpty(Modifyuser.ConfirmPassWord))
-            {
-                ModelState.AddModelError("", "請輸入確認新密碼");
-                return View("_ChangePassWord", Modifyuser);
-            }
-            string oldPassWord = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(Modifyuser.PWD)));
-            if (userService.GetAll().Any(x => x.USER_ID.Equals(Modifyuser.USER_ID) && x.PWD.Equals(oldPassWord)))
-            {
-                string NewPassWord = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(Modifyuser.NewPassWord)));
-                string ConfirmPassWord = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(Modifyuser.ConfirmPassWord)));
-                if (NewPassWord.Equals(ConfirmPassWord))
-                {
-                    SysUserViewModel targetUser = userService.GetSingle(x => x.USER_ID == Modifyuser.USER_ID && x.PWD == oldPassWord);
-                    targetUser.USER_SERIAL_KEY = +1;
-                    targetUser.PWD = ConfirmPassWord;
-                    userService.Update(targetUser);
-                }
-                else
-                {
-                    ModelState.AddModelError("", "確認新密碼不符，請確認是否輸入正確");
-                    return View("_ChangePassWord", Modifyuser);
-                }
-            }
-            else
-            {
-                ModelState.AddModelError("", "舊密碼不符，請確認是否輸入正確");
-                return View("_ChangePassWord", Modifyuser);
-            }
-            ModelState.AddModelError("", "密碼已更改，下次登入後請使用新密碼");
+            string UserKey = User.GetUserKey();
+            SysUserViewModel Modifyuser = userService.GetSingle(x => x.USER_KEY.Equals(UserKey));
             return View("_ChangePassWord", Modifyuser);
+        }
+
+        public virtual PartialViewResult _MessageBox(IResult Result)
+        {
+            Result = TempData["Restult"] as Result;
+            return PartialView(Result);
         }
 
         private ActionResult RedirectToLocal(string returnUrl)
