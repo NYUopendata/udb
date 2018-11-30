@@ -20,6 +20,7 @@ using IP_Web.Service.Common.Email.Template;
 using IP_Web.Extension;
 using System.Security.Cryptography;
 using System.Web;
+using System.Text.RegularExpressions;
 
 namespace IP_Web.Service.System
 {
@@ -101,8 +102,10 @@ namespace IP_Web.Service.System
 
         public override IResult Validation(SysUserViewModel entity)
         {
-            Result result = new Result();
-            result.Success = true;
+            Result result = new Result
+            {
+                Success = true
+            };
             return result;
         }
 
@@ -110,11 +113,13 @@ namespace IP_Web.Service.System
         {
             Result InfoList = new Result();
             SysUserViewModel objUser = base.GetSingle(UserKey);
-            ContactInfo view = new ContactInfo();
-            view.JobTitle = objUser.JOB_TITLE;
-            view.Name = objUser.USER_NAME;
-            view.Subject = "大專校院校務資訊公開帳號通知";
-            view.Account = objUser.USER_ID;
+            ContactInfo view = new ContactInfo
+            {
+                JobTitle = objUser.JOB_TITLE,
+                Name = objUser.USER_NAME,
+                Subject = "大專校院校務資訊公開帳號通知",
+                Account = objUser.USER_ID
+            };
             string NewPassword= ResetPassword(UserKey);
             if (string.IsNullOrEmpty(NewPassword))
             {
@@ -142,8 +147,15 @@ namespace IP_Web.Service.System
                 InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "請輸入新密碼" });
             else
             {
-                if (NewPassword.Length < 8)
-                    InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "密碼請輸入至少8位字元" });
+                //Regex regex = new Regex(@"^(?=.*\d)(?=.*[a-zA-Z])(?=.*\W).{8,30}$");
+                Regex regex = new Regex(@"^(?=.*\d)(?=.*[a-zA-Z]).{8,30}$");
+                if (!regex.IsMatch(NewPassword))
+                {
+                    InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "至少有一個數字" });
+                    InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "至少有一個大寫或小寫英文字母" });
+                    InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "至少有一個特殊符號" });
+                    InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "字串長度在 8 ~30 個字母之間" });
+                }
             }
             if (string.IsNullOrEmpty(ConfirmPassWord))
                 InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "請輸入確認新密碼" });
