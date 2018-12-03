@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -27,7 +26,7 @@ namespace OpenData.Controllers.ReportBase
 {
     [SessionExpireFilter]
     [CreateMenu]
-    public abstract class MasterBaseController<M, T, E> : Controller, IBaseController<M, T, E>,IFormAction<M>, IFormInfo
+    public abstract class MasterBaseController<M, T, E> : Controller, IBaseController<M, T, E>, IFormAction<M>, IFormInfo
     where T : class
     {
         public abstract string AddNewForm { get; }
@@ -47,6 +46,7 @@ namespace OpenData.Controllers.ReportBase
         private RepositoryBase<T> Entity;
         public IService<M, T, E> Service;
         public Result result;
+
         public MasterBaseController(IService<M, T, E> service)
         {
             Service = service;
@@ -61,6 +61,7 @@ namespace OpenData.Controllers.ReportBase
             FormModel.IsDetialEditForm = IsDetialEditForm;
             this.ISysSeqService = new SysSequenceService();
         }
+
         [HttpGet]
         [PagingAttribute]
         public ActionResult AddNew(FormDataRequest Parameter)
@@ -70,11 +71,12 @@ namespace OpenData.Controllers.ReportBase
             BeforeAddorUpdate(Parameter);
             return View(FormModel.AddNewForm);
         }
+
         [HttpPost, ActionName("AddNew")]
         [ValidateAntiForgeryToken]
         public ActionResult AddNew(M obj)
         {
-            int PageNumber= int.Parse(Request["PageNumber"].ToString());
+            int PageNumber = int.Parse(Request["PageNumber"].ToString());
             int PageSize = int.Parse(Request["PageSize"].ToString());
             if (AfterConfirm(obj, FormMode.AddNew).Success)
             {
@@ -90,7 +92,6 @@ namespace OpenData.Controllers.ReportBase
                     result.InnerResults.Add(addRestult);
                     return View(FormModel.AddNewForm, obj);
                 }
-
             }
             else
             {
@@ -99,6 +100,7 @@ namespace OpenData.Controllers.ReportBase
                 return View(FormModel.AddNewForm, obj);
             }
         }
+
         [HttpGet]
         public ActionResult Delete(FormDataRequest Parameter)
         {
@@ -116,6 +118,7 @@ namespace OpenData.Controllers.ReportBase
             }
             return View(FormModel.DeleteForm, FormModel);
         }
+
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public ActionResult DeleteConfirmed(FormModel<M> obj)
@@ -133,6 +136,7 @@ namespace OpenData.Controllers.ReportBase
                 return View(FormModel.DeleteForm, obj);
             }
         }
+
         [HttpPost, ActionName("Edit")]
         [ValidateAntiForgeryToken]
         public ActionResult Edit(FormModel<M> obj)
@@ -168,8 +172,8 @@ namespace OpenData.Controllers.ReportBase
             {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
-           Result systemResult= BeforeAddorUpdate(Parameter);
-            if(!systemResult.Success|| systemResult.InnerResults.Count>0)
+            Result systemResult = BeforeAddorUpdate(Parameter);
+            if (!systemResult.Success || systemResult.InnerResults.Count > 0)
             {
                 return PartialView("_MessageBox", systemResult);
             }
@@ -181,6 +185,13 @@ namespace OpenData.Controllers.ReportBase
             }
             return View(FormModel.EditForm, FormModel);
         }
+
+        public virtual PartialViewResult _MessageBox(IResult Result)
+        {
+            Result = TempData["Restult"] as Result;
+            return PartialView(Result);
+        }
+
         [HttpGet]
         public ActionResult Index(int? PageNumber)
         {
@@ -207,14 +218,15 @@ namespace OpenData.Controllers.ReportBase
 
             return View(FormModel);
         }
+
         [HttpPost]
         [PagingAttribute]
         public ActionResult Read(FormDataRequest Parameter)
         {
             try
             {
-               this.PageIndex = Parameter.PageNumber;
-               this.PageSize = Parameter.PageSize > 0 ? Parameter.PageSize : 10;
+                this.PageIndex = Parameter.PageNumber;
+                this.PageSize = Parameter.PageSize > 0 ? Parameter.PageSize : 10;
                 Initial(Parameter);
                 if (FormModel.DataList == null)
                     FormModel.DataList = Service.GetAll().AsPagination(Parameter.PageNumber, Parameter.PageSize);
@@ -234,6 +246,7 @@ namespace OpenData.Controllers.ReportBase
             switch (mode)
             {
                 case FormMode.AddNew:
+
                     #region 新增
 
                     foreach (PropertyInfo property in properties)
@@ -250,7 +263,7 @@ namespace OpenData.Controllers.ReportBase
                         if (property.Name.Equals("TRX_DATE"))
                             property.SetValue(obj, ISysSeqService.GetSysDateTime());
                         if (property.Name.Equals("TRX_USER_KEY"))
-                            property.SetValue(obj,HttpContext.User.GetUserKey());
+                            property.SetValue(obj, HttpContext.User.GetUserKey());
                         if (property.Name.Equals("TRX_USER_SERIAL_KEY"))
                             property.SetValue(obj, 1);
                         if (property.Name.Equals("LOCAL_HOST_IP"))
@@ -258,10 +271,15 @@ namespace OpenData.Controllers.ReportBase
                         if (property.Name.Equals("LOCAL_HOST_NAME"))
                             property.SetValue(obj, Request.Url.Host);
                     }
-                    #endregion
+
+                    #endregion 新增
+
                     break;
+
                 case FormMode.Modify:
+
                     #region 修改
+
                     string originaluser = string.Empty;
                     foreach (PropertyInfo property in properties)
                     {
@@ -277,7 +295,7 @@ namespace OpenData.Controllers.ReportBase
                         if (property.Name.Equals("TRX_USER_KEY"))
                         {
                             originaluser = (string)property.GetValue(obj);
-                            property.SetValue(obj,HttpContext.User.GetUserKey());
+                            property.SetValue(obj, HttpContext.User.GetUserKey());
                         }
                         if (property.Name.Equals("TRX_USER_SERIAL_KEY"))
                         {
@@ -292,10 +310,15 @@ namespace OpenData.Controllers.ReportBase
                         if (property.Name.Equals("LOCAL_HOST_NAME"))
                             property.SetValue(obj, Request.Url.Host);
                     }
-                    #endregion
+
+                    #endregion 修改
+
                     break;
+
                 case FormMode.Delete:
+
                     #region 刪除
+
                     foreach (PropertyInfo property in properties)
                     {
                         if (property.Name.Contains("SERIAL_KEY") && property.PropertyType == typeof(int))
@@ -309,7 +332,7 @@ namespace OpenData.Controllers.ReportBase
                         if (property.Name.Equals("TRX_USER_KEY"))
                         {
                             originaluser = (string)property.GetValue(obj);
-                            property.SetValue(obj,HttpContext.User.GetUserKey());
+                            property.SetValue(obj, HttpContext.User.GetUserKey());
                         }
                         if (property.Name.Equals("TRX_USER_SERIAL_KEY"))
                             property.SetValue(obj, (int)property.GetValue(obj) + 1);
@@ -318,17 +341,19 @@ namespace OpenData.Controllers.ReportBase
                         if (property.Name.Equals("LOCAL_HOST_NAME"))
                             property.SetValue(obj, Request.Url.Host);
                     }
-                    #endregion
+
+                    #endregion 刪除
+
                     break;
             }
-
 
             return obj;
         }
 
         public abstract Result Initial(FormDataRequest Parameter);
-        public abstract Result BeforeAddorUpdate(FormDataRequest Parameter);
-        public abstract Result AfterConfirm( M obj, FormMode mode);
 
+        public abstract Result BeforeAddorUpdate(FormDataRequest Parameter);
+
+        public abstract Result AfterConfirm(M obj, FormMode mode);
     }
 }

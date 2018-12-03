@@ -11,7 +11,9 @@ namespace IP_Web.Service.Common.Email.Template
     public class AccountNotify : IEmailNotification
     {
         private string _To { get; set; }
-        public string To {
+
+        public string To
+        {
             get
             {
                 if (string.IsNullOrEmpty(_To))
@@ -20,7 +22,8 @@ namespace IP_Web.Service.Common.Email.Template
                     return _To;
             }
             set { _To = value; }
-        } 
+        }
+
         public string Subject => _view.Subject;
 
         public string Body => $@"<html>
@@ -48,23 +51,13 @@ namespace IP_Web.Service.Common.Email.Template
         </tr>
         <tr>
             <td>
-                    (2)	本帳號因公務而設立，僅提供申請人本人使用，請配合遵守「台灣學術網路管理規範」，勿將帳號借予他人使用、或是有任何營利之行為
+                    (2)	本帳號因公務而設立，僅提供本人使用，請配合遵守「台灣學術網路管理規範」，勿將帳號借予他人使用、或是有任何營利之行為
                     ，如經查覺有借用情形，即停止該帳號使用權，本小組將不予受理帳號申請。
             </td>
         </tr>
         <tr>
             <td>
                     (3)  帳號使用期限：107年12月12日至107年12月17日載止。
-            </td>
-        </tr>
-        <tr>
-            <td>
-                    (4)	本大專校院校務資訊公開僅供資訊公開承辦人使用；職務調整時煩請知會本作業小組。
-            </td>
-        </tr>
-        <tr>
-            <td>
-
             </td>
         </tr>
     </tbody>

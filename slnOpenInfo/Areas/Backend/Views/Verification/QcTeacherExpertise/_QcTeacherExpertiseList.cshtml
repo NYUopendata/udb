@@ -83,8 +83,8 @@
                 </td>
                 <td>
                     <div class="pull-right">
-                        <button type="button" data-loading-text="Loading..." class="btn btn-success" onclick="AjaxCorrect('@item.QC_TEACHER_KEY',@paging.PageNumber)">
-                            Correct
+                        <button type="button" data-loading-text="處理中，請稍候" class="btn btn-success" onclick="AjaxCorrect('@item.QC_TEACHER_KEY',@paging.PageNumber)">
+                            檢核無誤
                         </button>
                         @*<input class="btn btn-primary" data-loading-text="Loading..." type="button" value="Correct" id="AjaxCorrectButton" onclick="AjaxCorrect('@item.QC_TEACHER_KEY',@paging.PageNumber)">*@
                         @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", Model.ControllerName
@@ -128,7 +128,6 @@
     $("button").click(function() {
         var $btn = $(this);
         $btn.button('loading');
-
     });
 
     function AjaxCorrect(qcTeacherKey, page) {

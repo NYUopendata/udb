@@ -54,31 +54,31 @@ namespace IP_Web.Service.System.ViewModel
 
         [Required]
         [Display(Name = "密碼")]
-        [RegularExpression("^\\+?[1-9][0-9]*$", ErrorMessage = "只能輸入非0的正整數 ")]
-        [MinLength(8, ErrorMessage = "密碼不可少於8個字元")]
-        [MaxLength(40, ErrorMessage = "密碼不可超過40個字元")]
+        //[RegularExpression("^\\+?[1-9][0-9]*$", ErrorMessage = "只能輸入非0的正整數 ")]
+        //[MinLength(8, ErrorMessage = "密碼不可少於8個字元")]
+        //[MaxLength(40, ErrorMessage = "密碼不可超過40個字元")]
         [DataType(DataType.Text)]
         public string PASSWORD { get; set; }
 
         [Display(Name = "新密碼")]
-        [RegularExpression("^\\+?[1-9][0-9]*$", ErrorMessage = "只能輸入非0的正整數 ")]
-        [MinLength(8, ErrorMessage = "密碼不可少於8個字元")]
-        [MaxLength(40, ErrorMessage = "密碼不可超過40個字元")]
+        //[RegularExpression("^\\+?[1-9][0-9]*$", ErrorMessage = "只能輸入非0的正整數 ")]
+        //[MinLength(8, ErrorMessage = "密碼不可少於8個字元")]
+        //[MaxLength(40, ErrorMessage = "密碼不可超過40個字元")]
         [DataType(DataType.Text)]
         public string NewPassWord { get; set; }
 
         [Display(Name = "確認新密碼")]
-        [RegularExpression("^\\+?[1-9][0-9]*$", ErrorMessage = "只能輸入非0的正整數 ")]
-        [MinLength(8, ErrorMessage = "密碼不可少於8個字元")]
-        [MaxLength(40, ErrorMessage = "密碼不可超過40個字元")]
+        //[RegularExpression("^\\+?[1-9][0-9]*$", ErrorMessage = "只能輸入非0的正整數 ")]
+        //[MinLength(8, ErrorMessage = "密碼不可少於8個字元")]
+        //[MaxLength(40, ErrorMessage = "密碼不可超過40個字元")]
         [DataType(DataType.Text)]
         public string ConfirmPassWord { get; set; }
 
         [Required]
         [Display(Name = "密碼")]
-        [RegularExpression("^\\+?[1-9][0-9]*$", ErrorMessage = "只能輸入非0的正整數 ")]
-        [MinLength(8, ErrorMessage = "密碼不可少於8個字元")]
-        [MaxLength(40, ErrorMessage = "密碼不可超過40個字元")]
+        //[RegularExpression("^\\+?[1-9][0-9]*$", ErrorMessage = "只能輸入非0的正整數 ")]
+        //[MinLength(8, ErrorMessage = "密碼不可少於8個字元")]
+        //[MaxLength(40, ErrorMessage = "密碼不可超過40個字元")]
         [DataType(DataType.Text)]
         public string PWD { get; set; }
 

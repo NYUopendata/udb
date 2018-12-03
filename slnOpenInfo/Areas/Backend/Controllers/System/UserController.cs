@@ -112,14 +112,14 @@ namespace OpenData.Areas.Backend.Controllers.System
         public ActionResult SendMail(string UserKey)
         {
             ISysUserService User = Service as ISysUserService;
-            result=User.SendMail(UserKey);
-            if (result!=null || result.InnerResults.Count > 0)
+            result = User.SendMail(UserKey);
+            if (result != null || result.InnerResults.Count > 0)
             {
                 TempData["Restult"] = result;
                 string messageUrl = Url.Action("_MessageBox", ControllerName, new { Result = result });
-                return Json(new { success = false, target = string.Format("{0}{1}", DisplayForm, "replacetarget"), messageUrl = messageUrl });
+                return Json(new { success = false, target = string.Format("{0}{1}", DisplayForm, "replacetarget"), messageUrl });
             }
-            return View("_UserList",FormModel);
+            return View("_UserList", FormModel);
         }
     }
 }
