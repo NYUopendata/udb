@@ -18,6 +18,9 @@ namespace IP_Web.Service.ReportVerification
 {
     public class QaOpenDataStatFormAuditService : ServiceBase<QaOpenDataStatFormAuditViewModel, QA_OPENDATA_STAT_AUDIT_FORM, QaOpenDataStatAuditForm, QA_OPENDATA_STAT_AUDIT_FORM_LOG>, IQaOpenDataStatFormAuditService
     {
+        private int _UndoReportListCount { get; set; }
+        public int UndoReportListCount => _UndoReportListCount;
+
         public QaOpenDataStatFormAuditService()
             : this(new QaOpenDataStatAuditForm(), new QaOpenDataStatFormLog())
         {
@@ -151,10 +154,23 @@ namespace IP_Web.Service.ReportVerification
                                  COMMENT = viewColumns.COMMENT,
                                  ACTIVE = viewColumns.ACTIVE,
                              }).AsNoTracking();
-                resultTable = query.OrderBy(x=>x.GROUP_SEQ).ThenBy(x=>x.REPORT_SEQ).ToList();
+                resultTable = query.OrderBy(x => x.GROUP_SEQ).ThenBy(x => x.REPORT_SEQ).ToList();
                 db.Dispose();
             }
             return resultTable;
+        }
+
+        public string CreateUndoReportContent(string UnitId)
+        {
+            List<string> UndoReportList = new List<string>();
+            List<QaOpenDataStatFormAuditViewModel> ReportList = GetAll();
+            ReportList = ReportList.Where(x => x.UNIVERSITY_ID.Equals(UnitId)).Where(x => x.AuditResult.Count().Equals(0)).ToList();
+            _UndoReportListCount = ReportList.Count();
+            foreach (QaOpenDataStatFormAuditViewModel UndoReport in ReportList)
+            {
+                UndoReportList.Add($"<tr><td>{UndoReport.REPORT_NAME}</td></tr>");
+            }
+            return $"<table><tbody>{string.Join("", UndoReportList.ToArray())}</tbody></table>";
         }
     }
 
@@ -264,7 +280,7 @@ namespace IP_Web.Service.ReportVerification
     }).Where(x => x.QaOpenDataStatReportKey.Equals(QaForm.QA_OPENDATA_STAT_KEY) && x.UniversityId.Equals(tblUniversityMtl.STAT_UNIVERSITY_ID)).ToList(),
                                  ACTIVE = QaForm.ACTIVE,
                              }).AsNoTracking();
-                resultTable = query.OrderBy(x=>x.GROUP_SEQ).ThenBy(x=>x.REPORT_SEQ).ToList();
+                resultTable = query.OrderBy(x => x.GROUP_SEQ).ThenBy(x => x.REPORT_SEQ).ToList();
                 //resultTable = query.Where(x => x.UNIVERSITY_ID.Equals("0047")).ToList();
                 db.Dispose();
             }

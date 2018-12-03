@@ -104,9 +104,9 @@ namespace OpenData.Areas.Backend.Controllers.Verification
            .Where(x => x.ACTIVE.Equals("Y"))
           .Select(x => new
           {
-              RPT_SEQ = x.RPT_SEQ
+              x.RPT_SEQ
           ,
-              PERIOD_KEY = x.PERIOD_KEY
+              x.PERIOD_KEY
           ,
               PERIOD_NAME = x.YEAR + "-" + x.SEMESTER
           })
@@ -117,7 +117,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             .Where(x => x.ACTIVE.Equals("Y"))
            .Select(x => new
            {
-               RPT_SEQ = x.RPT_SEQ
+               x.RPT_SEQ
            ,
                FORM_KEY = x.REPORT_DISPLAY_KEY
            ,

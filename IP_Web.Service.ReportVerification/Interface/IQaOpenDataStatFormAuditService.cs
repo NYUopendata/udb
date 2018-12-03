@@ -15,6 +15,10 @@ namespace IP_Web.Service.ReportVerification.Interface
     {
         List<QaOpenDataStatFormAuditViewModel> GetMangerData(Expression<Func<QA_OPENDATA_STAT_AUDIT_FORM, bool>> whereCondition);
 
+        string CreateUndoReportContent(string UnitId);
+
+        int UndoReportListCount { get; }
+
         //bool UniversityOpenDataQaCurrentStatus(string universityKey);
         //List<QaOpenDataStatFormCurrentStatusViewModel> QaOpenDataStatFormCurrentStatusDataList(Expression<Func<QA_OPENDATA_STAT_FORM_CURRENT_STATUS, bool>> whereCondition);
         //QaOpenDataStatFormCurrentStatusViewModel QaOpenDataStatFormCurrentStatusByUniversity(Expression<Func<QA_OPENDATA_STAT_FORM_CURRENT_STATUS, bool>> whereCondition);
