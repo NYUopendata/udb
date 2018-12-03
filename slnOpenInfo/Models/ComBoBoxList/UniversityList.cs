@@ -53,7 +53,7 @@ namespace OpenData.Models.ComBoBoxList
 								 UNIVERSITY_ID = opendataStudent.STAT_UNIVERSITY_ID,
 								 UNIVERSITY_KIND = opendataStudent.BUILD_TYPE,
 								 UNIVERSITY_TYPE = opendataStudent.UNIVERSITY_TYPE == "Rel" ? "Reg" : opendataStudent.UNIVERSITY_TYPE,
-								 UNIVERSITY_NAME = opendataStudent.UNIVERSITY_CHT_NAME,
+								 UNIVERSITY_NAME = opendataStudent.UNIVERSITY_CHT_NAME,								 
 							 }).OrderBy(x => x.UNIVERSITY_ID).AsNoTracking();
 
 

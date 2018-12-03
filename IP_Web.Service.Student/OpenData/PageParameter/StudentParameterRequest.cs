@@ -41,5 +41,7 @@ namespace IP_Web.Service.Student.OpenData.PageParameter
         public string IscedId { get; set; }
         public string EduSystemId { get; set; }
 
-    }
+		public string UniversityId { get; set; }
+
+	}
 }
