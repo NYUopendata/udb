@@ -35,7 +35,7 @@ namespace OpenData.Models.ComBoBoxList
         }
 
 		/// <summary>
-		/// 臨時用,因高雄三校合一會帶不出來
+		/// 臨時用,因高雄三校合一會帶不出來 ,移掉高雄科大, 加入三校
 		/// </summary>
 		/// <returns></returns>
 		public static List<UniversityListViewModel> TempGetUniversityList()
@@ -45,7 +45,8 @@ namespace OpenData.Models.ComBoBoxList
 			using (IPEntities db = (IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))
 			{
 				var query = (from opendataStudent in db.SBRD_UNIVERSITY_MTL
-							 where opendataStudent.ACTIVE.Equals("Y") && allowedUniversityType.Contains(opendataStudent.UNIVERSITY_TYPE)
+							 where opendataStudent.ACTIVE.Equals("Y") && opendataStudent.UNIVERSITY_STATE.Equals("Current")
+							 && !opendataStudent.UNIVERSITY_KEY.Equals("00001476A5D4") || opendataStudent.UNIVERSITY_GROUP_KEY.Equals("00001476A5D4")
 							 select new UniversityListViewModel()
 							 {
 								 UNIVERSITY_KEY = opendataStudent.UNIVERSITY_KEY,
@@ -54,6 +55,9 @@ namespace OpenData.Models.ComBoBoxList
 								 UNIVERSITY_TYPE = opendataStudent.UNIVERSITY_TYPE == "Rel" ? "Reg" : opendataStudent.UNIVERSITY_TYPE,
 								 UNIVERSITY_NAME = opendataStudent.UNIVERSITY_CHT_NAME,
 							 }).OrderBy(x => x.UNIVERSITY_ID).AsNoTracking();
+
+
+
 				universityList = query.ToList();
 				db.Dispose();
 			}
