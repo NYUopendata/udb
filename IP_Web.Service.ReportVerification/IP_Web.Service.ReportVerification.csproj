@@ -49,12 +49,14 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Interface\IQaOpenDataCurrentStatusService.cs" />
+    <Compile Include="Interface\IQaOpenDataStatAuditNotifyService.cs" />
     <Compile Include="Interface\IQaOpendataStatAuditSignatureService.cs" />
     <Compile Include="Interface\IQaOpenDataStatFormAuditService.cs" />
     <Compile Include="Interface\IQaOpenDataStatAuditResultService.cs" />
     <Compile Include="Interface\IQcTeacherExpertiseService.cs" />
     <Compile Include="Interface\IQcTExpertiseErrorService.cs" />
     <Compile Include="QaOpenDataCurrentStatusService.cs" />
+    <Compile Include="QaOpenDataStatAuditNotifyService.cs" />
     <Compile Include="QaOpenDataStatAuditResultService.cs" />
     <Compile Include="QaOpendataStatAuditSignatureService.cs" />
     <Compile Include="QaOpenDataStatFormAuditService.cs" />
@@ -64,6 +66,7 @@
     <Compile Include="Interface\IReportImportErrorService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ViewModel\QaOpenDataCurrentStatusViewModel.cs" />
+    <Compile Include="ViewModel\QaOpenDataStatAuditNotifyViewModel.cs" />
     <Compile Include="ViewModel\QaOpenDataStatAuditResultlViewModel.cs" />
     <Compile Include="ViewModel\QaOpendataStatAuditSignatureViewModel.cs" />
     <Compile Include="ViewModel\QaOpenDataStatFormAuditViewModel.cs" />
