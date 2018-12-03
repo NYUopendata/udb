@@ -84,7 +84,7 @@ namespace IP_Web.Service.Teacher.OpenData
             IEnumerable<StatRegularTeacherViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                StatRegularTeacherParameterRequest parameters = ParameterTranslate.Deserialize<StatRegularTeacherParameterRequest>(Parameter);
+                 parameters = ParameterTranslate.Deserialize<StatRegularTeacherParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
                     FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
