@@ -14,5 +14,6 @@ namespace IP_Web.Service.Research.OpenData.PageParameter
         public string[] UniversityList { get; set; }
 
         public string UniversityKey { get; set; }
-    }
+		public string UniversityId { get;  set; }
+	}
 }

@@ -68,12 +68,15 @@ namespace IP_Web.Service.School.OpenData
 			return "校11.學校以「自籌經費」提供學生之助學金額-以「校」統計";
 		}
 
-        public override IEnumerable<SirdAssistancesForStudentResourceViewModel> FilterExecuting(string Parameter)
+		private SirdAssistancesForStudentResourceParameterRequest parameters;
+
+
+		public override IEnumerable<SirdAssistancesForStudentResourceViewModel> FilterExecuting(string Parameter)
         {
             IEnumerable<SirdAssistancesForStudentResourceViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                SirdAssistancesForStudentResourceParameterRequest parameters = ParameterTranslate.Deserialize<SirdAssistancesForStudentResourceParameterRequest>(Parameter);
+                 parameters = ParameterTranslate.Deserialize<SirdAssistancesForStudentResourceParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
                     FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
@@ -95,7 +98,10 @@ namespace IP_Web.Service.School.OpenData
         public override CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<SirdAssistancesForStudentResourceViewModel> FilterCard = FilterExecuting(Parameter);
-            SirdAssistancesForStudentResourceCardModel card = (from filterdata in FilterCard
+			string[] UniversityArrary = new string[] { "0026", "0027", "0034" };
+			if (UniversityArrary.Contains(parameters.UniversityId))
+				FilterCard = FilterCard.Where(x => x.UNIVERSITY_ID.Equals(parameters.UniversityId));
+			SirdAssistancesForStudentResourceCardModel card = (from filterdata in FilterCard
                                                                where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                                                                group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
                                                                select new SirdAssistancesForStudentResourceCardModel()

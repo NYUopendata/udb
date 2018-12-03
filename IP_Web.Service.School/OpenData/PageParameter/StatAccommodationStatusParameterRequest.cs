@@ -14,6 +14,6 @@ namespace IP_Web.Service.School.OpenDataPageParameter
         public string[] UniversityList { get; set; }
 
         public string UniversityKey { get; set; }
-
-    }
+		public string UniversityId { get;  set; }
+	}
 }

@@ -81,13 +81,15 @@ namespace IP_Web.Service.Research.OpenData
 			return "研2.學校承接各單位資助「產學合作」計畫經費及其每師平均承接金額-以「校」統計";
 		}
 
-        public override IEnumerable<SirdIndustryCooperativeResearchProjectViewModel> FilterExecuting(string Parameter)
+		private SirdIndustryCooperativeResearchProjectParameterRequest parameters;
+
+
+		public override IEnumerable<SirdIndustryCooperativeResearchProjectViewModel> FilterExecuting(string Parameter)
         {
             IEnumerable<SirdIndustryCooperativeResearchProjectViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                SirdIndustryCooperativeResearchProjectParameterRequest parameters =
-              ParameterTranslate.Deserialize<SirdIndustryCooperativeResearchProjectParameterRequest>(Parameter);
+                parameters =ParameterTranslate.Deserialize<SirdIndustryCooperativeResearchProjectParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
                     FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
@@ -109,7 +111,10 @@ namespace IP_Web.Service.Research.OpenData
         public override CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<SirdIndustryCooperativeResearchProjectViewModel> FilterCard = FilterExecuting(Parameter);
-            SirdIndustryCooperativeResearchProjectCardModel card = (from filterdata in FilterCard
+			string[] UniversityArrary = new string[] { "0026", "0027", "0034" };
+			if (UniversityArrary.Contains(parameters.UniversityId))
+				FilterCard = FilterCard.Where(x => x.UNIVERSITY_ID.Equals(parameters.UniversityId));
+			SirdIndustryCooperativeResearchProjectCardModel card = (from filterdata in FilterCard
                                                                     group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
                                                                     select new SirdIndustryCooperativeResearchProjectCardModel()
                                                                     {

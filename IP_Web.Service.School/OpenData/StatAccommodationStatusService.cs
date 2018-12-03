@@ -70,12 +70,15 @@ namespace IP_Web.Service.School.OpenData
 			return "校9.提供一年級學生住宿人數及其比率-以「校」統計";
 		}
 
-        public override IEnumerable<StatAccommodationStatusViewModel> FilterExecuting(string Parameter)
+		private StatAccommodationStatusParameterRequest parameters;
+
+
+		public override IEnumerable<StatAccommodationStatusViewModel> FilterExecuting(string Parameter)
         {
             IEnumerable<StatAccommodationStatusViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                StatAccommodationStatusParameterRequest parameters = JsonConvert.DeserializeObject<StatAccommodationStatusParameterRequest>(Parameter);
+                 parameters = JsonConvert.DeserializeObject<StatAccommodationStatusParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
                     FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
@@ -97,7 +100,10 @@ namespace IP_Web.Service.School.OpenData
         public override CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<StatAccommodationStatusViewModel> FilterCard = FilterExecuting(Parameter);
-            StatAccommodationStatusCardModel card = new StatAccommodationStatusCardModel
+			string[] UniversityArrary = new string[] { "0026", "0027", "0034" };
+			if (UniversityArrary.Contains(parameters.UniversityId))
+				FilterCard = FilterCard.Where(x => x.UNIVERSITY_ID.Equals(parameters.UniversityId));
+			StatAccommodationStatusCardModel card = new StatAccommodationStatusCardModel
             {
                 CardList = (from filterdata in FilterCard
                             where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
