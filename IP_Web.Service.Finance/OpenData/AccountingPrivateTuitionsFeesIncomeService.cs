@@ -67,13 +67,16 @@ namespace IP_Web.Service.Finance.OpenData
 			return "財2-2.私立學校學雜費收入占總收入比率-以「校」統計";
 		}
 
-        public override IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterExecuting(string Parameter)
+		private AccountingTuitionsFeesIncomeParameterRequest parameters;
+
+
+		public override IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterExecuting(string Parameter)
         {
             IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
             FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Private"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                AccountingTuitionsFeesIncomeParameterRequest parameters = JsonConvert.DeserializeObject<AccountingTuitionsFeesIncomeParameterRequest>(Parameter);
+                 parameters = JsonConvert.DeserializeObject<AccountingTuitionsFeesIncomeParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
                     FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
                 FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Private"));
@@ -98,7 +101,10 @@ namespace IP_Web.Service.Finance.OpenData
         public override CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterCard = FilterExecuting(Parameter);
-            AccountingTuitionsFeesIncomeCardModel card = (from filterdata in FilterCard
+			string[] UniversityArrary = new string[] { "0026", "0027", "0034" };
+			if (UniversityArrary.Contains(parameters.UniversityId))
+				FilterCard = FilterCard.Where(x => x.UNIVERSITY_ID.Equals(parameters.UniversityId));
+			AccountingTuitionsFeesIncomeCardModel card = (from filterdata in FilterCard
                                                           where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                                                           select new AccountingTuitionsFeesIncomeCardModel()
                                                           {

@@ -71,13 +71,16 @@ namespace IP_Web.Service.Finance.OpenData
 			return "財1-3.國立學校負債占總資產比率-以「校」統計";
 		}
 
-        public override IEnumerable<AccountingBalanceSheetViewModel> FilterExecuting(string Parameter)
+		private AccountingBalanceSheetParameterRequest parameters;
+
+
+		public override IEnumerable<AccountingBalanceSheetViewModel> FilterExecuting(string Parameter)
         {
             IEnumerable<AccountingBalanceSheetViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
 
             if (!string.IsNullOrEmpty(Parameter))
             {
-                AccountingBalanceSheetParameterRequest parameters = JsonConvert.DeserializeObject<AccountingBalanceSheetParameterRequest>(Parameter);
+                 parameters = JsonConvert.DeserializeObject<AccountingBalanceSheetParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
                     FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
                 FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Public"));
@@ -105,7 +108,10 @@ namespace IP_Web.Service.Finance.OpenData
         public override CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<AccountingBalanceSheetViewModel> FilterCard = FilterExecuting(Parameter);
-            AccountingBalanceSheetCardModel card = (from filterdata in FilterCard
+			string[] UniversityArrary = new string[] { "0026", "0027", "0034" };
+			if (UniversityArrary.Contains(parameters.UniversityId))
+				FilterCard = FilterCard.Where(x => x.UNIVERSITY_ID.Equals(parameters.UniversityId));
+			AccountingBalanceSheetCardModel card = (from filterdata in FilterCard
                                                     where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                                                     select new AccountingBalanceSheetCardModel()
                                                     {

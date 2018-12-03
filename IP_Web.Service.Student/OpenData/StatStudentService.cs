@@ -108,7 +108,13 @@ namespace IP_Web.Service.Student.OpenData
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.SORTING_CODE);
         }
 
-        public override CardModel GetTourCard(string Card, string Parameter)
+		/// <summary>
+		/// GetTourCard新增高雄科技大學三校判斷，若為三校，則再次篩選統計處學校代碼
+		/// </summary>
+		/// <param name="Card"></param>
+		/// <param name="Parameter"></param>
+		/// <returns></returns>
+		public override CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<StatStudentViewModel> FilterCard = FilterExecuting(Parameter);
             StatStudentCardModel card;

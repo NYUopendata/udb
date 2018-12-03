@@ -15,5 +15,6 @@ namespace IP_Web.Service.Finance.OpenData.PageParameter
         public string[] UniversityList { get; set; }
 
         public string UniversityKey { get; set; }
-    }
+		public string UniversityId { get;  set; }
+	}
 }

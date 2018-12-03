@@ -91,13 +91,16 @@ namespace IP_Web.Service.Finance.OpenData
 			return "財1-1.國立學校可用資金、本年度現金增減情形-以「校」統計";
 		}
 
-        public override IEnumerable<AccountingCashFlowsStatementViewModel> FilterExecuting(string Parameter)
+		private AccountingCashFlowsStatementParameterRequest parameters;
+
+
+		public override IEnumerable<AccountingCashFlowsStatementViewModel> FilterExecuting(string Parameter)
         {
             
             IEnumerable<AccountingCashFlowsStatementViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x=>x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                AccountingCashFlowsStatementParameterRequest parameters = JsonConvert.DeserializeObject<AccountingCashFlowsStatementParameterRequest>(Parameter);
+                 parameters = JsonConvert.DeserializeObject<AccountingCashFlowsStatementParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
                     FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
                 FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Public"));
@@ -120,7 +123,10 @@ namespace IP_Web.Service.Finance.OpenData
         public override CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<AccountingCashFlowsStatementViewModel> FilterCard = FilterExecuting(Parameter);
-            AccountingCashFlowsStatementCardModel card = (from filterdata in FilterCard
+			string[] UniversityArrary = new string[] { "0026", "0027", "0034" };
+			if (UniversityArrary.Contains(parameters.UniversityId))
+				FilterCard = FilterCard.Where(x => x.UNIVERSITY_ID.Equals(parameters.UniversityId));
+			AccountingCashFlowsStatementCardModel card = (from filterdata in FilterCard
                                                           where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                                                           select new AccountingCashFlowsStatementCardModel()
                                                           {
