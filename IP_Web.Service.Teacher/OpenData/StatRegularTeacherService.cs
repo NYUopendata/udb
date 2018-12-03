@@ -76,7 +76,10 @@ namespace IP_Web.Service.Teacher.OpenData
 			return "教1-1.專任教師數-以「系(所)」統計";
 		}
 
-        public override IEnumerable<StatRegularTeacherViewModel> FilterExecuting(string Parameter)
+		private StatRegularTeacherParameterRequest parameters;
+
+
+		public override IEnumerable<StatRegularTeacherViewModel> FilterExecuting(string Parameter)
         {
             IEnumerable<StatRegularTeacherViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
@@ -125,7 +128,10 @@ namespace IP_Web.Service.Teacher.OpenData
         public override CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<StatRegularTeacherViewModel> FilterCard = FilterExecuting(Parameter);
-            StatRegularTeacherCardModel card = (from filterdata in FilterCard
+			string[] UniversityArrary = new string[] { "0026", "0027", "0034" };
+			if (UniversityArrary.Contains(parameters.UniversityId))
+				FilterCard = FilterCard.Where(x => x.UNIVERSITY_ID.Equals(parameters.UniversityId));
+			StatRegularTeacherCardModel card = (from filterdata in FilterCard
                                                 where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                                                 group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
                                                 select new StatRegularTeacherCardModel()

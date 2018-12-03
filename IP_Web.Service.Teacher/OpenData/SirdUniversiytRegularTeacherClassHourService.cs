@@ -69,12 +69,15 @@ namespace IP_Web.Service.Teacher.OpenData
 			return "教4-2.專任教師每週授課時數-以「校」統計";
 		}
 
-        public override IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterExecuting(string Parameter)
+		private SirdRegularTeacherClassHourParameterRequest parameters;
+
+
+		public override IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterExecuting(string Parameter)
         {
             IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                SirdRegularTeacherClassHourParameterRequest parameters = ParameterTranslate.Deserialize<SirdRegularTeacherClassHourParameterRequest>(Parameter);
+                 parameters = ParameterTranslate.Deserialize<SirdRegularTeacherClassHourParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
                     FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
@@ -96,7 +99,10 @@ namespace IP_Web.Service.Teacher.OpenData
         public override CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterCard = FilterExecuting(Parameter);
-            UniversityRegularTeacherClassHourCardModel card = (from filterdata in FilterCard
+			string[] UniversityArrary = new string[] { "0026", "0027", "0034" };
+			if (UniversityArrary.Contains(parameters.UniversityId))
+				FilterCard = FilterCard.Where(x => x.UNIVERSITY_ID.Equals(parameters.UniversityId));
+			UniversityRegularTeacherClassHourCardModel card = (from filterdata in FilterCard
                                                                where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                                                                select new UniversityRegularTeacherClassHourCardModel()
                                                                {

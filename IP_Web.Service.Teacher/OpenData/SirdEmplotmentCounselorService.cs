@@ -74,12 +74,15 @@ namespace IP_Web.Service.Teacher.OpenData
 			return "教8.專、兼任輔導人員數-以「校」統計";
 		}
 
-        public override IEnumerable<SirdEmplotmentCounselorViewModel> FilterExecuting(string Parameter)
+		private SirdEmplotmentCounselorParameterRequest parameters;
+
+
+		public override IEnumerable<SirdEmplotmentCounselorViewModel> FilterExecuting(string Parameter)
         {
             IEnumerable<SirdEmplotmentCounselorViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                SirdEmplotmentCounselorParameterRequest parameters = ParameterTranslate.Deserialize<SirdEmplotmentCounselorParameterRequest>(Parameter);
+                 parameters = ParameterTranslate.Deserialize<SirdEmplotmentCounselorParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
                     FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
@@ -103,7 +106,10 @@ namespace IP_Web.Service.Teacher.OpenData
         public override CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<SirdEmplotmentCounselorViewModel> FilterCard = FilterExecuting(Parameter);
-            SirdEmplotmentCounselorCardModel card = (from filterdata in FilterCard
+			string[] UniversityArrary = new string[] { "0026", "0027", "0034" };
+			if (UniversityArrary.Contains(parameters.UniversityId))
+				FilterCard = FilterCard.Where(x => x.UNIVERSITY_ID.Equals(parameters.UniversityId));
+			SirdEmplotmentCounselorCardModel card = (from filterdata in FilterCard
                                                      where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                                                      group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
                                                      select new SirdEmplotmentCounselorCardModel()
