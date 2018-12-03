@@ -69,8 +69,8 @@
           <Property Name="AUDIT_NOTIFY_SERIAL_KEY" Type="int" Nullable="false" />
           <Property Name="PERIOD_KEY" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="SECTION" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="UNIVERSTIY_KEY" Type="varchar" MaxLength="30" Nullable="false" />
-          <Property Name="ITEM_TYPE" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSTIY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="ITEM_TYPE" Type="nvarchar" MaxLength="30" Nullable="false" />
           <Property Name="NOTIFY_COUNT" Type="int" Nullable="false" />
           <Property Name="COMMENT" Type="nvarchar" MaxLength="200" />
           <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
@@ -4756,8 +4756,8 @@
           <Property Name="AUDIT_NOTIFY_SERIAL_KEY" Type="Int32" Nullable="false" />
           <Property Name="PERIOD_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="SECTION" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSTIY_KEY" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
-          <Property Name="ITEM_TYPE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSTIY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="ITEM_TYPE" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
           <Property Name="NOTIFY_COUNT" Type="Int32" Nullable="false" />
           <Property Name="COMMENT" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
