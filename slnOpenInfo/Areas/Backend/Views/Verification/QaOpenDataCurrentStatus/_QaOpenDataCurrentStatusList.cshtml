@@ -1,0 +1,147 @@
+﻿@using OpenData.Helpers
+@using OpenData.Helpers.UI.Pagination
+@using IP_Web.Extension.Pagination
+@using IP_Web.ReportBase.FormModel
+@using IP_Web.Service.ReportVerification.ViewModel
+@using IP_Web.ReportBase.DataRequest
+@model FormModel<QaOpenDataCurrentStatusViewModel>
+@{
+    Layout = "~/Areas/Backend/Views/Shared/_LayoutGrid.cshtml";
+}
+@section headingContent
+{
+    <h3 class="panel-title">@Model.FormName</h3>
+}
+@section bodyContent
+{
+    <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Entity.YEAR)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Entity.STAT_UNIVERSITY_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_CHT_NAME)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Entity.FINISH_COUNT)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Entity.UNDONE_COUNT)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Entity.STATUS)
+            </th>
+            <th>
+                <div class="text-center">
+                    <span>功能</span>
+                </div>
+            </th>
+            @*<th>
+                    <div class="pull-right">
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "AddNew", "AddNew", Model.ControllerName, routeValues: null, htmlAttributes: new { @class = "btn btn-primary" })
+                    </div>
+                </th>*@
+        </tr>
+        @{
+            IPagination paging = (IPagination)Model.DataList;
+        }
+        @foreach (var item in Model.DataList.ToList())
+        {
+            string RowClass = string.Empty;
+            switch (item.STATUS)
+            {
+                case "Y":
+                    RowClass = "success";
+                    break;
+                case "N":
+                    RowClass = "danger";
+                    break;
+            }
+            <tr class="@RowClass">
+                <td>
+                    @Html.DisplayFor(modelItem => item.YEAR)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.STAT_UNIVERSITY_ID)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_CHT_NAME)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FINISH_COUNT)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.UNDONE_COUNT)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.STATUS)
+                </td>
+                <td>
+                    <div class="pull-right">
+                        <button id="btnSendUndoNotify" type="button" data-loading-text="處理中，請稍候" class="btn btn-info" onclick="SendUndoNotify('@item.STAT_UNIVERSITY_ID')">
+                            未檢核通知
+                        </button>
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-search'></span>", "Detail", "Detail", Model.ControllerName
+                        , routeValues: new FormDataRequest { PrimaryKey = item.UNIVERSITY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
+                       , htmlAttributes: new { @class = "btn btn-default" })
+                    </div>
+                </td>
+            </tr>
+        }
+    </table>
+}
+@section footerContent
+{
+    @Html.Hidden("PageIndex", ViewData["PageIndex"])
+
+    @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageIndex")
+
+}
+@section ScriptContent
+{
+    <script type="text/javascript">
+        $("button").click(function () {
+            var $btn = $(this);
+            $btn.button('loading');
+            setTimeout(function () {
+                $btn.button('reset');
+            }, 2000);
+        });
+
+        function SendUndoNotify(UniversityId) {
+            var $btn = $("#btnSendUndoNotify");
+                $.ajax({
+                    url: '@Url.Action("SendUndoNotify", Model.ControllerName)',
+                    data: {
+                        UniversityId: UniversityId,
+                    },
+                    type: "POST",
+                    traditional: true,
+                    async: true,
+                    success: function (htmlVal) {//執行成功的話
+                        if (!htmlVal.success) {
+                            if (htmlVal.messageUrl != null) {
+                                $("#EditFormModalDialog").show();
+                                $('#EditFormModalContent').load(htmlVal.messageUrl, function () {
+                                    $('#EditFormModal').modal({
+                                        backdrop: true,
+                                        keyboard: true}, 'show');
+                                    $("#EditFormModal").on('hidden.bs.modal', function () {
+                                        $("#EditFormModalDialog").removeAttr("style").hide();
+
+                                    });
+                                    bindForm(this);
+                                });
+                            }
+                        }
+                    },
+                    complete: function (data) {
+                    }
+            });
+
+            }
+    </script>
+}

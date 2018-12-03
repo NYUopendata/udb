@@ -13,13 +13,21 @@ namespace IP_Web.Service.ReportVerification.ViewModel
         [DataType(DataType.Text)]
         public int YEAR { get; set; }
 
+        [Display(Name = "學期")]
+        [DataType(DataType.Text)]
+        public int SEMESTER { get; set; }
+
+        [Display(Name = "學校識別碼")]
+        [DataType(DataType.Text)]
+        public string UNIVERSITY_KEY { get; set; }
+
         [Display(Name = "學校統計處代碼")]
         [DataType(DataType.Text)]
-        public string UNIVERSITY_ID { get; set; }
+        public string STAT_UNIVERSITY_ID { get; set; }
 
         [Display(Name = "學校名稱")]
         [DataType(DataType.Text)]
-        public string UNIVERSITY_NAME { get; set; }
+        public string UNIVERSITY_CHT_NAME { get; set; }
 
         [Display(Name = "已檢核")]
         [DataType(DataType.Text)]

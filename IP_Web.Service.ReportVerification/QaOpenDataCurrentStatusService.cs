@@ -3,8 +3,14 @@ using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.ReportVerification;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Base.BaseModel;
+using IP_Web.Service.Common.Email;
+using IP_Web.Service.Common.Email.Interface;
+using IP_Web.Service.Common.Email.Template;
 using IP_Web.Service.ReportVerification.Interface;
 using IP_Web.Service.ReportVerification.ViewModel;
+using IP_Web.Service.System;
+using IP_Web.Service.System.Interface;
+using IP_Web.Service.System.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
@@ -33,40 +39,39 @@ namespace IP_Web.Service.ReportVerification
             return result;
         }
 
-        private List<QaOpenDataCurrentStatusViewModel> ReadData(Expression<Func<QA_OPENDATA_STAT_FORM_CURRENT_STATUS, bool>> whereCondition)
+        public Result SendUndoReportNotify(string UniversityId)
         {
-            List<QaOpenDataCurrentStatusViewModel> resultTable;
-            using (IPEntities db = (IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))
+            Result InfoList = new Result();
+            ISysUserService User = new SysUserService();
+            SysUserViewModel objUser = User.GetSingle(x => x.ORGAN_ID.Equals(UniversityId));
+            ContactInfo InfoView = new ContactInfo
             {
-                var query = (from opendataStudent in db.QA_OPENDATA_STAT_FORM_CURRENT_STATUS
-                                 //where opendataStudent.ACTIVE.Equals("Y")
-                             select new QaOpenDataCurrentStatusViewModel()
-                             {
-                                 YEAR = opendataStudent.YEAR.Value,
-                                 UNIVERSITY_ID = opendataStudent.STAT_UNIVERSITY_ID,
-                                 UNIVERSITY_NAME = opendataStudent.UNIVERSITY_CHT_NAME,
-                                 FINISH_COUNT = opendataStudent.FINISH_COUNT.Value,
-                                 UNDONE_COUNT = opendataStudent.UNDONE_COUNT.Value,
-                                 STATUS = opendataStudent.STATUS,
-                             })
-                              .OrderBy(x => x.YEAR)
-                             .ThenBy(x => x.UNIVERSITY_ID)
-                             .AsNoTracking();
-                resultTable = query.ToList();
-                db.Dispose();
+                JobTitle = objUser.JOB_TITLE,
+                Name = objUser.USER_NAME,
+                Subject = "大專校院校務資訊公開數據檢核作業通知",
+                Account = objUser.USER_ID,
+                Email = "jiayang@yuntech.edu.tw"
+            };
+            IQaOpenDataStatFormAuditService QaOpenDataStatFormAudit = new QaOpenDataStatFormAuditService();
+            OpenDataVerifyUndoNotify UndoNotify = new OpenDataVerifyUndoNotify(InfoView)
+            {
+                UndoReportList = QaOpenDataStatFormAudit.CreateUndoReportContent(UniversityId),
+                UndoReportListCount = QaOpenDataStatFormAudit.UndoReportListCount
+            };
+            if (UndoNotify.UndoReportListCount.Equals(0))
+            {
+                InfoList.InnerResults.Add(new Result { Success = true, Level = ResultLevel.Info, Messages = "已全部檢核完畢，不需寄信通知" });
+                return InfoList;
             }
-
-            return resultTable.ToList();
-        }
-
-        public override List<QaOpenDataCurrentStatusViewModel> GetAll()
-        {
-            return ReadData(null);
-        }
-
-        public override List<QaOpenDataCurrentStatusViewModel> GetAll(Expression<Func<QA_OPENDATA_STAT_FORM_CURRENT_STATUS, bool>> whereCondition)
-        {
-            return ReadData(whereCondition);
+            if (UndoNotify.UndoReportListCount > 0)
+            {
+                if (string.IsNullOrEmpty(UndoNotify.UndoReportList))
+                    InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "匯出未檢核表冊清單錯誤，請聯絡系統人員查明" });
+                InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = $"尚有{UndoNotify.UndoReportListCount}張未檢核完成" });
+            }
+            INotificationService notificationService = new EmailService(UndoNotify);
+            InfoList.InnerResults.AddRange(notificationService.Send().InnerResults);
+            return InfoList;
         }
 
         public override QaOpenDataCurrentStatusViewModel GetSingle(string pk)
@@ -74,5 +79,5 @@ namespace IP_Web.Service.ReportVerification
             QaOpenDataCurrentStatusViewModel model = this.GetAll(x => x.STAT_UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
             return model;
         }
-	}
+    }
 }
