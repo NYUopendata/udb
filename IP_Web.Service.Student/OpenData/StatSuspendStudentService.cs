@@ -173,12 +173,15 @@ namespace IP_Web.Service.Student.OpenData
 			return "學13-1.休學人數-以「系(所)」統計";
 		}
 
-        public override IEnumerable<StatSuspendStudentViewModel> FilterExecuting(string Parameter)
+		private StatSuspendStudentParameterRequest parameters;
+
+
+		public override IEnumerable<StatSuspendStudentViewModel> FilterExecuting(string Parameter)
         {
             IEnumerable<StatSuspendStudentViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                StatSuspendStudentParameterRequest parameters = ParameterTranslate.Deserialize<StatSuspendStudentParameterRequest>(Parameter);
+                parameters = ParameterTranslate.Deserialize<StatSuspendStudentParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
                     FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
@@ -233,7 +236,10 @@ namespace IP_Web.Service.Student.OpenData
         public override CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<StatSuspendStudentViewModel> FilterCard = FilterExecuting(Parameter);
-            StatSuspendStudentCardModel card = new StatSuspendStudentCardModel();
+			string[] UniversityArrary = new string[] { "0026", "0027", "0034" };
+			if (UniversityArrary.Contains(parameters.UniversityId))
+				FilterCard = FilterCard.Where(x => x.UNIVERSITY_ID.Equals(parameters.UniversityId));
+			StatSuspendStudentCardModel card = new StatSuspendStudentCardModel();
             card .CardList= (from filterdata in FilterCard
                                                       where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                                                       group filterdata by new { filterdata.YEAR, filterdata.SEMESTER, filterdata.UNIVERSITY_KEY, } into TourCard

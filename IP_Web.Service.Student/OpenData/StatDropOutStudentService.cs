@@ -179,12 +179,15 @@ namespace IP_Web.Service.Student.OpenData
 			return "學14-1.退學人數-以「系(所)」統計";
 		}
 
-        public override IEnumerable<StatDropOutStudentViewModel> FilterExecuting(string Parameter)
+		private StatDropOutStudentParameterRequest parameters;
+
+
+		public override IEnumerable<StatDropOutStudentViewModel> FilterExecuting(string Parameter)
         {
             IEnumerable<StatDropOutStudentViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                StatDropOutStudentParameterRequest parameters = ParameterTranslate.Deserialize<StatDropOutStudentParameterRequest>(Parameter);
+                parameters = ParameterTranslate.Deserialize<StatDropOutStudentParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
                     FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
@@ -237,7 +240,10 @@ namespace IP_Web.Service.Student.OpenData
         public override CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<StatDropOutStudentViewModel> FilterCard = FilterExecuting(Parameter);
-            StatDropOutStudentCardModel card = new StatDropOutStudentCardModel();
+			string[] UniversityArrary = new string[] { "0026", "0027", "0034" };
+			if (UniversityArrary.Contains(parameters.UniversityId))
+				FilterCard = FilterCard.Where(x => x.UNIVERSITY_ID.Equals(parameters.UniversityId));
+			StatDropOutStudentCardModel card = new StatDropOutStudentCardModel();
             card.CardList = (from filterdata in FilterCard
                              where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                              group filterdata by new { filterdata.YEAR, filterdata.SEMESTER, filterdata.UNIVERSITY_KEY, } into TourCard

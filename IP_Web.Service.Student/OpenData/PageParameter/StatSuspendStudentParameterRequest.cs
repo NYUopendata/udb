@@ -47,5 +47,6 @@ namespace IP_Web.Service.Student.OpenData.PageParameter
         /// 性別
         /// </summary>
         public string[] Gender { get; set; }
-    }
+		public string UniversityId { get;  set; }
+	}
 }

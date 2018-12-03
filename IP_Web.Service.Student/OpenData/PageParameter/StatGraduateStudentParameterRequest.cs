@@ -21,5 +21,6 @@ namespace IP_Web.Service.Student.OpenData.PageParameter
         public string EduSystemId { get; set; }
         public string DepartmentName { get; set; }
         public string[] EduSystem { get; set; }
-    }
+		public string UniversityId { get; set; }
+	}
 }

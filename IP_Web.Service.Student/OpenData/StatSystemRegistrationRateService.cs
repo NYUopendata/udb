@@ -143,12 +143,14 @@ namespace IP_Web.Service.Student.OpenData
 			return "學12-2.新生註冊率-以「校、學制」統計";
 		}
 
+		private StatSystemRegistrationRateParameterRequest parameters;
+
 		public override IEnumerable<StatSystemRegistrationRateViewModel> FilterExecuting(string Parameter)
 		{
 			IEnumerable<StatSystemRegistrationRateViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
 			if (!string.IsNullOrEmpty(Parameter))
 			{
-				StatSystemRegistrationRateParameterRequest parameters = ParameterTranslate.Deserialize<StatSystemRegistrationRateParameterRequest>(Parameter);
+				parameters = ParameterTranslate.Deserialize<StatSystemRegistrationRateParameterRequest>(Parameter);
 				if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
 					FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), (x => x.ACTIVE.Equals("N")));
 				if (parameters.Year != null && parameters.Year.Length > 0)
@@ -175,7 +177,10 @@ namespace IP_Web.Service.Student.OpenData
 		public override CardModel GetTourCard(string Card, string Parameter)
 		{
             IEnumerable<StatSystemRegistrationRateViewModel> FilterCard = FilterExecuting(Parameter);
-            StatSystemRegistrationRateCardModel card;
+			string[] UniversityArrary = new string[] { "0026", "0027", "0034" };
+			if (UniversityArrary.Contains(parameters.UniversityId))
+				FilterCard = FilterCard.Where(x => x.UNIVERSITY_ID.Equals(parameters.UniversityId));
+			StatSystemRegistrationRateCardModel card;
                             card = (from filterdata in FilterCard
                                      select new StatSystemRegistrationRateCardModel()
                                      {

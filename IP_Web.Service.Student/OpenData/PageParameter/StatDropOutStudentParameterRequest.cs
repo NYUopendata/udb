@@ -23,5 +23,6 @@ namespace IP_Web.Service.Student.OpenData.PageParameter
         public string[] EduSystem { get; set; }
 
         public string[] Gender { get; set; }
-    }
+		public string UniversityId { get;  set; }
+	}
 }
