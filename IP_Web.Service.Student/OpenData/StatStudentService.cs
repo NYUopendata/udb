@@ -54,7 +54,7 @@ namespace IP_Web.Service.Student.OpenData
 
         public override string[] ExportSheetHeader(bool IsAuthenticated)
         {
-			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別", "在學學生數小計"
+            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別", "在學學生數小計"
                     , "在學學生數男", "在學學生數女" };
             return sheet_header;
         }
@@ -68,17 +68,18 @@ namespace IP_Web.Service.Student.OpenData
 
         public override string ExportSheetFormName(bool IsAuthenticated)
         {
-			return "學1-1.正式學籍在學學生人數-以「系(所)」統計";
+            return "學1-1.正式學籍在學學生人數-以「系(所)」統計";
         }
 
-		private StudentParameterRequest parameters;
-		public override IEnumerable<StatStudentViewModel> FilterExecuting(string Parameter)
+        private StudentParameterRequest parameters;
+
+        public override IEnumerable<StatStudentViewModel> FilterExecuting(string Parameter)
         {
             if (!string.IsNullOrEmpty(Parameter))
             {
                 parameters = ParameterTranslate.Deserialize<StudentParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                    AddCondition(x=>x.ACTIVE.Equals("N"));
+                    AddCondition(x => x.ACTIVE.Equals("N"));
                 else
                     AddCondition(x => x.ACTIVE.Equals("Y"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
@@ -97,12 +98,7 @@ namespace IP_Web.Service.Student.OpenData
                     AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
                 if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
                     AddCondition(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
-
-				if (parameters.UniversityId != null && parameters.UniversityId.Length > 0)
-					AddCondition(x => x.UNIVERSITY_ID.Equals(parameters.UniversityId));
-
-
-				base.CurrentPageNumber = parameters.PageNumber;
+                base.CurrentPageNumber = parameters.PageNumber;
                 base.CurrentPageSize = parameters.PageSize;
             }
             else
@@ -115,45 +111,20 @@ namespace IP_Web.Service.Student.OpenData
         public override CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<StatStudentViewModel> FilterCard = FilterExecuting(Parameter);
-
-			//StudentParameterRequest parameters = ParameterTranslate.Deserialize<StudentParameterRequest>(Parameter);
-
-			StatStudentCardModel card;
-
-			//string[] UniversityArrary = new string[] { "0026", "0034" };
-
-
-			if (parameters.UniversityId.Equals("0026"))
-			{
-			
-					card = (from filterdata in FilterCard
-							where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR)) 
-							&& filterdata.UNIVERSITY_ID.Equals(parameters.UniversityId)
-							group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_ID, } into TourCard
-											 select new StatStudentCardModel()
-											 {
-												 Year = TourCard.Key.YEAR,
-												 Total = TourCard.Sum(x => x.D_6_COUNT),
-												 Definition = "",
-											 }).SingleOrDefault();
-				
-				return card;
-			}
-			else
-			{
-				card = (from filterdata in FilterCard
-						where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
-						group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-						select new StatStudentCardModel()
-						{
-							Year = TourCard.Key.YEAR,
-							Total = TourCard.Sum(x => x.D_6_COUNT),
-							Definition = "",
-						}).SingleOrDefault();
-				return card;
-			}
-
-          
+            StatStudentCardModel card;
+            string[] UniversityArrary = new string[] { "0026", "0027", "0034" };
+            if (UniversityArrary.Contains(parameters.UniversityId))
+                FilterCard = FilterCard.Where(x => x.UNIVERSITY_ID.Equals(parameters.UniversityId));
+            card = (from filterdata in FilterCard
+                    where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
+                    group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
+                    select new StatStudentCardModel()
+                    {
+                        Year = TourCard.Key.YEAR,
+                        Total = TourCard.Sum(x => x.D_6_COUNT),
+                        Definition = "",
+                    }).SingleOrDefault();
+            return card;
         }
     }
 }
