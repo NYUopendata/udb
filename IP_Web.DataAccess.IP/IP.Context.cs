@@ -67,9 +67,6 @@ namespace IP_Web.DataAccess.IP
         public virtual DbSet<SYS_B_NOTICE_LOG> SYS_B_NOTICE_LOG { get; set; }
         public virtual DbSet<SYS_B_PERIOD> SYS_B_PERIOD { get; set; }
         public virtual DbSet<SYS_B_PERIOD_LOG> SYS_B_PERIOD_LOG { get; set; }
-        public virtual DbSet<SYS_B_TEACHER> SYS_B_TEACHER { get; set; }
-        public virtual DbSet<SYS_B_TEACHER_LOG> SYS_B_TEACHER_LOG { get; set; }
-        public virtual DbSet<SYS_B_TEACHER_WRONG> SYS_B_TEACHER_WRONG { get; set; }
         public virtual DbSet<SYS_B_UNI_TEA> SYS_B_UNI_TEA { get; set; }
         public virtual DbSet<SYS_B_UNI_TEA_LOG> SYS_B_UNI_TEA_LOG { get; set; }
         public virtual DbSet<SYS_B_UNI_UNIT> SYS_B_UNI_UNIT { get; set; }
@@ -137,6 +134,11 @@ namespace IP_Web.DataAccess.IP
         public virtual DbSet<QA_OPENDATA_STAT_AUDIT_FORM_LOG> QA_OPENDATA_STAT_AUDIT_FORM_LOG { get; set; }
         public virtual DbSet<SBR_REPORT_DISPLAY> SBR_REPORT_DISPLAY { get; set; }
         public virtual DbSet<SYS_SYSTEM_DET> SYS_SYSTEM_DET { get; set; }
+        public virtual DbSet<QA_OPENDATA_STAT_AUDIT_NOTIFY> QA_OPENDATA_STAT_AUDIT_NOTIFY { get; set; }
+        public virtual DbSet<QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG> QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG { get; set; }
+        public virtual DbSet<SYS_B_TEACHER> SYS_B_TEACHER { get; set; }
+        public virtual DbSet<SYS_B_TEACHER_LOG> SYS_B_TEACHER_LOG { get; set; }
+        public virtual DbSet<SYS_B_TEACHER_WRONG> SYS_B_TEACHER_WRONG { get; set; }
     
         public virtual int CREATE_UNIVERSITY(string uNIVERSITY_KEY, Nullable<int> uNIVERSITY_SERIAL_KEY, string rPT_MST_KEY, string cUSTOMIEZ_UNIVERSITY_ID, string uNIVERSITY_ID, string uNIVERSITY_TYPE, string uNIVERSITY_KIND, string uNIVERSITY_SORT, string uNIVERSITY_NAME, string sHORT_NAME, string eNGLISH_NAME, string wEB_ADDRESS, string cOMMENT, string iMPORT_TYPE, string aCTIVE, string tRX_DATE, string tRX_USER_KEY, Nullable<int> tRX_USER_SERIAL_KEY)
         {

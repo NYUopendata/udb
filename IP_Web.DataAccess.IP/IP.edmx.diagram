@@ -45,9 +45,6 @@
         <EntityTypeShape EntityType="IPModel.SYS_B_NOTICE_LOG" Width="1.5" PointX="18.75" PointY="18.75" IsExpanded="true" />
         <EntityTypeShape EntityType="IPModel.SYS_B_PERIOD" Width="1.5" PointX="20.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="IPModel.SYS_B_PERIOD_LOG" Width="1.5" PointX="0.75" PointY="20.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="IPModel.SYS_B_TEACHER" Width="1.5" PointX="2.75" PointY="20.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="IPModel.SYS_B_TEACHER_LOG" Width="1.5" PointX="20.75" PointY="4.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="IPModel.SYS_B_TEACHER_WRONG" Width="1.5" PointX="20.75" PointY="12.75" IsExpanded="true" />
         <EntityTypeShape EntityType="IPModel.SYS_B_UNI_TEA" Width="1.5" PointX="12.75" PointY="20.75" IsExpanded="true" />
         <EntityTypeShape EntityType="IPModel.SYS_B_UNI_TEA_LOG" Width="1.5" PointX="14.75" PointY="20.75" IsExpanded="true" />
         <EntityTypeShape EntityType="IPModel.SYS_B_UNI_UNIT" Width="1.5" PointX="20.75" PointY="20.75" IsExpanded="true" />
@@ -115,6 +112,11 @@
         <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_FORM_LOG" Width="1.5" PointX="33.375" PointY="33.75" />
         <EntityTypeShape EntityType="IPModel.SBR_REPORT_DISPLAY" Width="1.5" PointX="0.75" PointY="5.75" />
         <EntityTypeShape EntityType="IPModel.SYS_SYSTEM_DET" Width="1.5" PointX="0.75" PointY="34.75" />
+        <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_NOTIFY" Width="1.5" PointX="7.375" PointY="34.75" />
+        <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG" Width="1.5" PointX="9.375" PointY="34.75" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_TEACHER" Width="1.5" PointX="11.375" PointY="34.75" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_TEACHER_LOG" Width="1.5" PointX="13.375" PointY="34.75" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_TEACHER_WRONG" Width="1.5" PointX="27.375" PointY="34.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

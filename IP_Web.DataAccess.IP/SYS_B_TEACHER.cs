@@ -43,7 +43,6 @@ namespace IP_Web.DataAccess.IP
         public int RPT_SEQ { get; set; }
         public string GENDER { get; set; }
         public string EMPLOYED_STATE { get; set; }
-        public string THIRD_DISTRICT { get; set; }
         public string IS_AGENT { get; set; }
         public string AGENT_NAME { get; set; }
     }

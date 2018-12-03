@@ -60,6 +60,45 @@
           <Property Name="LOCAL_HOST_IP" Type="varchar" MaxLength="15" Nullable="false" />
           <Property Name="LOCAL_HOST_NAME" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
+        <EntityType Name="QA_OPENDATA_STAT_AUDIT_NOTIFY">
+          <Key>
+            <PropertyRef Name="RPT_SEQ" />
+          </Key>
+          <Property Name="RPT_SEQ" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AUDIT_NOTIFY_KEY" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="AUDIT_NOTIFY_SERIAL_KEY" Type="int" Nullable="false" />
+          <Property Name="PERIOD_KEY" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="SECTION" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSTIY_KEY" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="ITEM_TYPE" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="NOTIFY_COUNT" Type="int" Nullable="false" />
+          <Property Name="COMMENT" Type="nvarchar" MaxLength="200" />
+          <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
+          <Property Name="TRX_DATE" Type="nvarchar" MaxLength="19" Nullable="false" />
+          <Property Name="TRX_USER_KEY" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG">
+          <Key>
+            <PropertyRef Name="RPT_SEQ" />
+          </Key>
+          <Property Name="RPT_SEQ" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AUDIT_NOTIFY_KEY" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="AUDIT_NOTIFY_SERIAL_KEY" Type="int" Nullable="false" />
+          <Property Name="PERIOD_KEY" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="SECTION" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSTIY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="ITEM_TYPE" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="NOTIFY_COUNT" Type="int" Nullable="false" />
+          <Property Name="COMMENT" Type="nvarchar" MaxLength="200" />
+          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="TRX_MODE" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="TRX_DATE" Type="varchar" MaxLength="19" Nullable="false" />
+          <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
+          <Property Name="LOCAL_HOST_IP" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="LOCAL_HOST_NAME" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
         <EntityType Name="QA_OPENDATA_STAT_AUDIT_RESULT">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
@@ -1427,7 +1466,6 @@
           <Property Name="RPT_SEQ" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="GENDER" Type="nvarchar" MaxLength="12" />
           <Property Name="EMPLOYED_STATE" Type="nvarchar" MaxLength="20" />
-          <Property Name="THIRD_DISTRICT" Type="nvarchar" MaxLength="25" />
           <Property Name="IS_AGENT" Type="nvarchar" MaxLength="1" />
           <Property Name="AGENT_NAME" Type="nvarchar" MaxLength="80" />
         </EntityType>
@@ -1509,7 +1547,6 @@
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
           <Property Name="GENDER" Type="nvarchar" MaxLength="12" />
           <Property Name="EMPLOYED_STATE" Type="nvarchar" MaxLength="20" />
-          <Property Name="THIRD_DISTRICT" Type="nvarchar" MaxLength="25" />
           <Property Name="RPT_SEQ" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="CUSTOMIEZ_COLLEGE_NAME" Type="nvarchar" MaxLength="40" />
           <Property Name="CUSTOMIEZ_DEPARTMENT_NAME" Type="nvarchar" MaxLength="40" />
@@ -2279,6 +2316,8 @@
           <EntitySet Name="ORAGAN_RELATION" EntityType="Self.ORAGAN_RELATION" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="QA_OPENDATA_STAT_AUDIT_FORM" EntityType="Self.QA_OPENDATA_STAT_AUDIT_FORM" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="QA_OPENDATA_STAT_AUDIT_FORM_LOG" EntityType="Self.QA_OPENDATA_STAT_AUDIT_FORM_LOG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="QA_OPENDATA_STAT_AUDIT_NOTIFY" EntityType="Self.QA_OPENDATA_STAT_AUDIT_NOTIFY" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG" EntityType="Self.QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="QA_OPENDATA_STAT_AUDIT_RESULT" EntityType="Self.QA_OPENDATA_STAT_AUDIT_RESULT" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="QA_OPENDATA_STAT_AUDIT_RESULT_LOG" EntityType="Self.QA_OPENDATA_STAT_AUDIT_RESULT_LOG" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="QA_OPENDATA_STAT_AUDIT_SIGNATURE" EntityType="Self.QA_OPENDATA_STAT_AUDIT_SIGNATURE" Schema="dbo" store:Type="Tables" />
@@ -3200,128 +3239,6 @@
           <Property Name="LOCAL_HOST_IP" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="LOCAL_HOST_NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
         </EntityType>
-        <EntityType Name="SYS_B_TEACHER">
-          <Key>
-            <PropertyRef Name="RPT_SEQ" />
-          </Key>
-          <Property Name="TEACHER_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="TEACHER_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="RPT_MST_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="CUSTOMIEZ_TEACHER_ID" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="TEACHER_TYPE" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="TEACHER_NAME" Type="String" MaxLength="80" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="JOB_TITLE" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
-          <Property Name="RANK" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
-          <Property Name="ORGAN" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EXPERTISE" Type="String" MaxLength="450" FixedLength="false" Unicode="true" />
-          <Property Name="EDUCATION_SCHOOL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EDUCATION_DEPARTMENT" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EDUCATION_RANK" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="OFFICE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="AREA_PHONE_NUMBER" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
-          <Property Name="PHONE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EXTENSION" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="AREA_FAX_NUMBER" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
-          <Property Name="FAX" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EMAIL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="TRANSFER" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="IMPORT_TYPE" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="ACTIVE" Type="String" MaxLength="1" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="TRX_DATE" Type="String" MaxLength="19" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="TRX_USER_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="GENDER" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="EMPLOYED_STATE" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="THIRD_DISTRICT" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
-          <Property Name="IS_AGENT" Type="String" MaxLength="1" FixedLength="false" Unicode="true" />
-          <Property Name="AGENT_NAME" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="SYS_B_TEACHER_LOG">
-          <Key>
-            <PropertyRef Name="RPT_SEQ" />
-          </Key>
-          <Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="TEACHER_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="TEACHER_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="RPT_MST_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="CUSTOMIEZ_TEACHER_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="TEACHER_TYPE" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="TEACHER_NAME" Type="String" MaxLength="80" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="JOB_TITLE" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
-          <Property Name="RANK" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
-          <Property Name="ORGAN" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EXPERTISE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EDUCATION_SCHOOL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EDUCATION_DEPARTMENT" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EDUCATION_RANK" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="OFFICE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="AREA_PHONE_NUMBER" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
-          <Property Name="PHONE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EXTENSION" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="AREA_FAX_NUMBER" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
-          <Property Name="FAX" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EMAIL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="TRANSFER" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="IMPORT_TYPE" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="ACTIVE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="TRX_MODE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
-          <Property Name="TRX_DATE" Type="String" MaxLength="19" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="TRX_USER_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="LOCAL_HOST_IP" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="LOCAL_HOST_NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="GENDER" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="EMPLOYED_STATE" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
-          <Property Name="THIRD_DISTRICT" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
-          <Property Name="IS_AGENT" Type="String" MaxLength="1" FixedLength="false" Unicode="true" />
-          <Property Name="AGENT_NAME" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="SYS_B_TEACHER_WRONG">
-          <Key>
-            <PropertyRef Name="TEACHER_WRONG_KEY" />
-            <PropertyRef Name="TEACHER_WRONG_SERIAL_KEY" />
-            <PropertyRef Name="RPT_SEQ" />
-          </Key>
-          <Property Name="TEACHER_WRONG_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="TEACHER_WRONG_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="RPT_MST_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="DATA_SOURCE" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="CUSTOMIEZ_UNIVERSITY_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="CUSTOMIEZ_COLLEGE_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="CUSTOMIEZ_DEPARTMENT_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="CUSTOMIEZ_TEACHER_ID" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="TEACHER_TYPE" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="TEACHER_NAME" Type="String" MaxLength="80" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="JOB_TITLE" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
-          <Property Name="RANK" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
-          <Property Name="ORGAN" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EXPERTISE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EDUCATION_SCHOOL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EDUCATION_DEPARTMENT" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EDUCATION_RANK" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="OFFICE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="AREA_PHONE_NUMBER" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
-          <Property Name="PHONE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EXTENSION" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="AREA_FAX_NUMBER" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
-          <Property Name="FAX" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EMAIL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="TRANSFER" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="COMMENT" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="ACTIVE" Type="String" MaxLength="1" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="TRX_DATE" Type="String" MaxLength="19" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="TRX_USER_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="GENDER" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="EMPLOYED_STATE" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="THIRD_DISTRICT" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
-          <Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="CUSTOMIEZ_COLLEGE_NAME" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
-          <Property Name="CUSTOMIEZ_DEPARTMENT_NAME" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
-          <Property Name="CUSTOMIEZ_UNIT_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="CUSTOMIEZ_UNIT_NAME" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
-        </EntityType>
         <EntityType Name="SYS_B_UNI_TEA">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
@@ -4039,9 +3956,6 @@
           <EntitySet Name="SYS_B_NOTICE_LOG" EntityType="Self.SYS_B_NOTICE_LOG" />
           <EntitySet Name="SYS_B_PERIOD" EntityType="Self.SYS_B_PERIOD" />
           <EntitySet Name="SYS_B_PERIOD_LOG" EntityType="Self.SYS_B_PERIOD_LOG" />
-          <EntitySet Name="SYS_B_TEACHER" EntityType="Self.SYS_B_TEACHER" />
-          <EntitySet Name="SYS_B_TEACHER_LOG" EntityType="Self.SYS_B_TEACHER_LOG" />
-          <EntitySet Name="SYS_B_TEACHER_WRONG" EntityType="Self.SYS_B_TEACHER_WRONG" />
           <EntitySet Name="SYS_B_UNI_TEA" EntityType="Self.SYS_B_UNI_TEA" />
           <EntitySet Name="SYS_B_UNI_TEA_LOG" EntityType="Self.SYS_B_UNI_TEA_LOG" />
           <EntitySet Name="SYS_B_UNI_UNIT" EntityType="Self.SYS_B_UNI_UNIT" />
@@ -4144,6 +4058,11 @@
           <EntitySet Name="QA_OPENDATA_STAT_AUDIT_FORM_LOG" EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_FORM_LOG" />
           <EntitySet Name="SBR_REPORT_DISPLAY" EntityType="IPModel.SBR_REPORT_DISPLAY" />
           <EntitySet Name="SYS_SYSTEM_DET" EntityType="IPModel.SYS_SYSTEM_DET" />
+          <EntitySet Name="QA_OPENDATA_STAT_AUDIT_NOTIFY" EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_NOTIFY" />
+          <EntitySet Name="QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG" EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG" />
+          <EntitySet Name="SYS_B_TEACHER" EntityType="IPModel.SYS_B_TEACHER" />
+          <EntitySet Name="SYS_B_TEACHER_LOG" EntityType="IPModel.SYS_B_TEACHER_LOG" />
+          <EntitySet Name="SYS_B_TEACHER_WRONG" EntityType="IPModel.SYS_B_TEACHER_WRONG" />
         </EntityContainer>
         <EntityType Name="QCT_EXPERTISE_ERROR">
           <Key>
@@ -4827,6 +4746,165 @@
           <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
           <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="QA_OPENDATA_STAT_AUDIT_NOTIFY">
+          <Key>
+            <PropertyRef Name="RPT_SEQ" />
+          </Key>
+          <Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AUDIT_NOTIFY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="AUDIT_NOTIFY_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="PERIOD_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="SECTION" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSTIY_KEY" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="ITEM_TYPE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="NOTIFY_COUNT" Type="Int32" Nullable="false" />
+          <Property Name="COMMENT" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
+          <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="true" />
+          <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG">
+          <Key>
+            <PropertyRef Name="RPT_SEQ" />
+          </Key>
+          <Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AUDIT_NOTIFY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="AUDIT_NOTIFY_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="PERIOD_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="SECTION" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSTIY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="ITEM_TYPE" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="NOTIFY_COUNT" Type="Int32" Nullable="false" />
+          <Property Name="COMMENT" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_MODE" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="LOCAL_HOST_IP" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="LOCAL_HOST_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="SYS_B_TEACHER">
+          <Key>
+            <PropertyRef Name="RPT_SEQ" />
+          </Key>
+          <Property Name="TEACHER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="TEACHER_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="RPT_MST_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="CUSTOMIEZ_TEACHER_ID" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="TEACHER_TYPE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="TEACHER_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="JOB_TITLE" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
+          <Property Name="RANK" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
+          <Property Name="ORGAN" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EXPERTISE" Type="String" MaxLength="450" FixedLength="false" Unicode="true" />
+          <Property Name="EDUCATION_SCHOOL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EDUCATION_DEPARTMENT" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EDUCATION_RANK" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="OFFICE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="AREA_PHONE_NUMBER" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
+          <Property Name="PHONE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EXTENSION" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="AREA_FAX_NUMBER" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
+          <Property Name="FAX" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EMAIL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TRANSFER" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IMPORT_TYPE" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
+          <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="true" />
+          <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GENDER" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="EMPLOYED_STATE" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="IS_AGENT" Type="String" MaxLength="1" FixedLength="false" Unicode="true" />
+          <Property Name="AGENT_NAME" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="SYS_B_TEACHER_LOG">
+          <Key>
+            <PropertyRef Name="RPT_SEQ" />
+          </Key>
+          <Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TEACHER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="TEACHER_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="RPT_MST_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="CUSTOMIEZ_TEACHER_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="TEACHER_TYPE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="TEACHER_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="JOB_TITLE" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
+          <Property Name="RANK" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
+          <Property Name="ORGAN" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EXPERTISE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EDUCATION_SCHOOL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EDUCATION_DEPARTMENT" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EDUCATION_RANK" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="OFFICE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="AREA_PHONE_NUMBER" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
+          <Property Name="PHONE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EXTENSION" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="AREA_FAX_NUMBER" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
+          <Property Name="FAX" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EMAIL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TRANSFER" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IMPORT_TYPE" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_MODE" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="LOCAL_HOST_IP" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="LOCAL_HOST_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="GENDER" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="EMPLOYED_STATE" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="THIRD_DISTRICT" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
+          <Property Name="IS_AGENT" Type="String" MaxLength="1" FixedLength="false" Unicode="true" />
+          <Property Name="AGENT_NAME" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="SYS_B_TEACHER_WRONG">
+          <Key>
+            <PropertyRef Name="TEACHER_WRONG_KEY" />
+            <PropertyRef Name="TEACHER_WRONG_SERIAL_KEY" />
+            <PropertyRef Name="RPT_SEQ" />
+          </Key>
+          <Property Name="TEACHER_WRONG_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="TEACHER_WRONG_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="RPT_MST_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="DATA_SOURCE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="CUSTOMIEZ_UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="CUSTOMIEZ_COLLEGE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="CUSTOMIEZ_DEPARTMENT_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="CUSTOMIEZ_TEACHER_ID" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="TEACHER_TYPE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="TEACHER_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="JOB_TITLE" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
+          <Property Name="RANK" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
+          <Property Name="ORGAN" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EXPERTISE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EDUCATION_SCHOOL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EDUCATION_DEPARTMENT" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EDUCATION_RANK" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="OFFICE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="AREA_PHONE_NUMBER" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
+          <Property Name="PHONE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EXTENSION" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="AREA_FAX_NUMBER" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
+          <Property Name="FAX" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EMAIL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TRANSFER" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="COMMENT" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
+          <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="true" />
+          <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="GENDER" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="EMPLOYED_STATE" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CUSTOMIEZ_COLLEGE_NAME" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
+          <Property Name="CUSTOMIEZ_DEPARTMENT_NAME" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
+          <Property Name="CUSTOMIEZ_UNIT_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="CUSTOMIEZ_UNIT_NAME" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -5626,129 +5704,6 @@
                 <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
                 <ScalarProperty Name="LOCAL_HOST_IP" ColumnName="LOCAL_HOST_IP" />
                 <ScalarProperty Name="LOCAL_HOST_NAME" ColumnName="LOCAL_HOST_NAME" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="SYS_B_TEACHER">
-            <EntityTypeMapping TypeName="IPModel.SYS_B_TEACHER">
-              <MappingFragment StoreEntitySet="SYS_B_TEACHER">
-                <ScalarProperty Name="AGENT_NAME" ColumnName="AGENT_NAME" />
-                <ScalarProperty Name="IS_AGENT" ColumnName="IS_AGENT" />
-                <ScalarProperty Name="THIRD_DISTRICT" ColumnName="THIRD_DISTRICT" />
-                <ScalarProperty Name="EMPLOYED_STATE" ColumnName="EMPLOYED_STATE" />
-                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
-                <ScalarProperty Name="TEACHER_KEY" ColumnName="TEACHER_KEY" />
-                <ScalarProperty Name="TEACHER_SERIAL_KEY" ColumnName="TEACHER_SERIAL_KEY" />
-                <ScalarProperty Name="RPT_MST_KEY" ColumnName="RPT_MST_KEY" />
-                <ScalarProperty Name="CUSTOMIEZ_TEACHER_ID" ColumnName="CUSTOMIEZ_TEACHER_ID" />
-                <ScalarProperty Name="TEACHER_TYPE" ColumnName="TEACHER_TYPE" />
-                <ScalarProperty Name="TEACHER_NAME" ColumnName="TEACHER_NAME" />
-                <ScalarProperty Name="JOB_TITLE" ColumnName="JOB_TITLE" />
-                <ScalarProperty Name="RANK" ColumnName="RANK" />
-                <ScalarProperty Name="ORGAN" ColumnName="ORGAN" />
-                <ScalarProperty Name="EXPERTISE" ColumnName="EXPERTISE" />
-                <ScalarProperty Name="EDUCATION_SCHOOL" ColumnName="EDUCATION_SCHOOL" />
-                <ScalarProperty Name="EDUCATION_DEPARTMENT" ColumnName="EDUCATION_DEPARTMENT" />
-                <ScalarProperty Name="EDUCATION_RANK" ColumnName="EDUCATION_RANK" />
-                <ScalarProperty Name="OFFICE" ColumnName="OFFICE" />
-                <ScalarProperty Name="AREA_PHONE_NUMBER" ColumnName="AREA_PHONE_NUMBER" />
-                <ScalarProperty Name="PHONE" ColumnName="PHONE" />
-                <ScalarProperty Name="EXTENSION" ColumnName="EXTENSION" />
-                <ScalarProperty Name="AREA_FAX_NUMBER" ColumnName="AREA_FAX_NUMBER" />
-                <ScalarProperty Name="FAX" ColumnName="FAX" />
-                <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
-                <ScalarProperty Name="TRANSFER" ColumnName="TRANSFER" />
-                <ScalarProperty Name="IMPORT_TYPE" ColumnName="IMPORT_TYPE" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
-                <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
-                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
-                <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="SYS_B_TEACHER_LOG">
-            <EntityTypeMapping TypeName="IPModel.SYS_B_TEACHER_LOG">
-              <MappingFragment StoreEntitySet="SYS_B_TEACHER_LOG">
-                <ScalarProperty Name="AGENT_NAME" ColumnName="AGENT_NAME" />
-                <ScalarProperty Name="IS_AGENT" ColumnName="IS_AGENT" />
-                <ScalarProperty Name="THIRD_DISTRICT" ColumnName="THIRD_DISTRICT" />
-                <ScalarProperty Name="EMPLOYED_STATE" ColumnName="EMPLOYED_STATE" />
-                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
-                <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
-                <ScalarProperty Name="TEACHER_KEY" ColumnName="TEACHER_KEY" />
-                <ScalarProperty Name="TEACHER_SERIAL_KEY" ColumnName="TEACHER_SERIAL_KEY" />
-                <ScalarProperty Name="RPT_MST_KEY" ColumnName="RPT_MST_KEY" />
-                <ScalarProperty Name="CUSTOMIEZ_TEACHER_ID" ColumnName="CUSTOMIEZ_TEACHER_ID" />
-                <ScalarProperty Name="TEACHER_TYPE" ColumnName="TEACHER_TYPE" />
-                <ScalarProperty Name="TEACHER_NAME" ColumnName="TEACHER_NAME" />
-                <ScalarProperty Name="JOB_TITLE" ColumnName="JOB_TITLE" />
-                <ScalarProperty Name="RANK" ColumnName="RANK" />
-                <ScalarProperty Name="ORGAN" ColumnName="ORGAN" />
-                <ScalarProperty Name="EXPERTISE" ColumnName="EXPERTISE" />
-                <ScalarProperty Name="EDUCATION_SCHOOL" ColumnName="EDUCATION_SCHOOL" />
-                <ScalarProperty Name="EDUCATION_DEPARTMENT" ColumnName="EDUCATION_DEPARTMENT" />
-                <ScalarProperty Name="EDUCATION_RANK" ColumnName="EDUCATION_RANK" />
-                <ScalarProperty Name="OFFICE" ColumnName="OFFICE" />
-                <ScalarProperty Name="AREA_PHONE_NUMBER" ColumnName="AREA_PHONE_NUMBER" />
-                <ScalarProperty Name="PHONE" ColumnName="PHONE" />
-                <ScalarProperty Name="EXTENSION" ColumnName="EXTENSION" />
-                <ScalarProperty Name="AREA_FAX_NUMBER" ColumnName="AREA_FAX_NUMBER" />
-                <ScalarProperty Name="FAX" ColumnName="FAX" />
-                <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
-                <ScalarProperty Name="TRANSFER" ColumnName="TRANSFER" />
-                <ScalarProperty Name="IMPORT_TYPE" ColumnName="IMPORT_TYPE" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="TRX_MODE" ColumnName="TRX_MODE" />
-                <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
-                <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
-                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
-                <ScalarProperty Name="LOCAL_HOST_IP" ColumnName="LOCAL_HOST_IP" />
-                <ScalarProperty Name="LOCAL_HOST_NAME" ColumnName="LOCAL_HOST_NAME" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="SYS_B_TEACHER_WRONG">
-            <EntityTypeMapping TypeName="IPModel.SYS_B_TEACHER_WRONG">
-              <MappingFragment StoreEntitySet="SYS_B_TEACHER_WRONG">
-                <ScalarProperty Name="CUSTOMIEZ_UNIT_NAME" ColumnName="CUSTOMIEZ_UNIT_NAME" />
-                <ScalarProperty Name="CUSTOMIEZ_UNIT_ID" ColumnName="CUSTOMIEZ_UNIT_ID" />
-                <ScalarProperty Name="CUSTOMIEZ_DEPARTMENT_NAME" ColumnName="CUSTOMIEZ_DEPARTMENT_NAME" />
-                <ScalarProperty Name="CUSTOMIEZ_COLLEGE_NAME" ColumnName="CUSTOMIEZ_COLLEGE_NAME" />
-                <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
-                <ScalarProperty Name="THIRD_DISTRICT" ColumnName="THIRD_DISTRICT" />
-                <ScalarProperty Name="EMPLOYED_STATE" ColumnName="EMPLOYED_STATE" />
-                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
-                <ScalarProperty Name="TEACHER_WRONG_KEY" ColumnName="TEACHER_WRONG_KEY" />
-                <ScalarProperty Name="TEACHER_WRONG_SERIAL_KEY" ColumnName="TEACHER_WRONG_SERIAL_KEY" />
-                <ScalarProperty Name="RPT_MST_KEY" ColumnName="RPT_MST_KEY" />
-                <ScalarProperty Name="DATA_SOURCE" ColumnName="DATA_SOURCE" />
-                <ScalarProperty Name="CUSTOMIEZ_UNIVERSITY_ID" ColumnName="CUSTOMIEZ_UNIVERSITY_ID" />
-                <ScalarProperty Name="CUSTOMIEZ_COLLEGE_ID" ColumnName="CUSTOMIEZ_COLLEGE_ID" />
-                <ScalarProperty Name="CUSTOMIEZ_DEPARTMENT_ID" ColumnName="CUSTOMIEZ_DEPARTMENT_ID" />
-                <ScalarProperty Name="CUSTOMIEZ_TEACHER_ID" ColumnName="CUSTOMIEZ_TEACHER_ID" />
-                <ScalarProperty Name="TEACHER_TYPE" ColumnName="TEACHER_TYPE" />
-                <ScalarProperty Name="TEACHER_NAME" ColumnName="TEACHER_NAME" />
-                <ScalarProperty Name="JOB_TITLE" ColumnName="JOB_TITLE" />
-                <ScalarProperty Name="RANK" ColumnName="RANK" />
-                <ScalarProperty Name="ORGAN" ColumnName="ORGAN" />
-                <ScalarProperty Name="EXPERTISE" ColumnName="EXPERTISE" />
-                <ScalarProperty Name="EDUCATION_SCHOOL" ColumnName="EDUCATION_SCHOOL" />
-                <ScalarProperty Name="EDUCATION_DEPARTMENT" ColumnName="EDUCATION_DEPARTMENT" />
-                <ScalarProperty Name="EDUCATION_RANK" ColumnName="EDUCATION_RANK" />
-                <ScalarProperty Name="OFFICE" ColumnName="OFFICE" />
-                <ScalarProperty Name="AREA_PHONE_NUMBER" ColumnName="AREA_PHONE_NUMBER" />
-                <ScalarProperty Name="PHONE" ColumnName="PHONE" />
-                <ScalarProperty Name="EXTENSION" ColumnName="EXTENSION" />
-                <ScalarProperty Name="AREA_FAX_NUMBER" ColumnName="AREA_FAX_NUMBER" />
-                <ScalarProperty Name="FAX" ColumnName="FAX" />
-                <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
-                <ScalarProperty Name="TRANSFER" ColumnName="TRANSFER" />
-                <ScalarProperty Name="COMMENT" ColumnName="COMMENT" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
-                <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
-                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -7157,6 +7112,168 @@
                 <ScalarProperty Name="UNIVERSITY_TYPE" ColumnName="UNIVERSITY_TYPE" />
                 <ScalarProperty Name="SYSTEM_DET_SERIAL_KEY" ColumnName="SYSTEM_DET_SERIAL_KEY" />
                 <ScalarProperty Name="SYSTEM_DET_KEY" ColumnName="SYSTEM_DET_KEY" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QA_OPENDATA_STAT_AUDIT_NOTIFY">
+            <EntityTypeMapping TypeName="IPModel.QA_OPENDATA_STAT_AUDIT_NOTIFY">
+              <MappingFragment StoreEntitySet="QA_OPENDATA_STAT_AUDIT_NOTIFY">
+                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
+                <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
+                <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="COMMENT" ColumnName="COMMENT" />
+                <ScalarProperty Name="NOTIFY_COUNT" ColumnName="NOTIFY_COUNT" />
+                <ScalarProperty Name="ITEM_TYPE" ColumnName="ITEM_TYPE" />
+                <ScalarProperty Name="UNIVERSTIY_KEY" ColumnName="UNIVERSTIY_KEY" />
+                <ScalarProperty Name="SECTION" ColumnName="SECTION" />
+                <ScalarProperty Name="PERIOD_KEY" ColumnName="PERIOD_KEY" />
+                <ScalarProperty Name="AUDIT_NOTIFY_SERIAL_KEY" ColumnName="AUDIT_NOTIFY_SERIAL_KEY" />
+                <ScalarProperty Name="AUDIT_NOTIFY_KEY" ColumnName="AUDIT_NOTIFY_KEY" />
+                <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG">
+            <EntityTypeMapping TypeName="IPModel.QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG">
+              <MappingFragment StoreEntitySet="QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG">
+                <ScalarProperty Name="LOCAL_HOST_NAME" ColumnName="LOCAL_HOST_NAME" />
+                <ScalarProperty Name="LOCAL_HOST_IP" ColumnName="LOCAL_HOST_IP" />
+                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
+                <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
+                <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
+                <ScalarProperty Name="TRX_MODE" ColumnName="TRX_MODE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="COMMENT" ColumnName="COMMENT" />
+                <ScalarProperty Name="NOTIFY_COUNT" ColumnName="NOTIFY_COUNT" />
+                <ScalarProperty Name="ITEM_TYPE" ColumnName="ITEM_TYPE" />
+                <ScalarProperty Name="UNIVERSTIY_KEY" ColumnName="UNIVERSTIY_KEY" />
+                <ScalarProperty Name="SECTION" ColumnName="SECTION" />
+                <ScalarProperty Name="PERIOD_KEY" ColumnName="PERIOD_KEY" />
+                <ScalarProperty Name="AUDIT_NOTIFY_SERIAL_KEY" ColumnName="AUDIT_NOTIFY_SERIAL_KEY" />
+                <ScalarProperty Name="AUDIT_NOTIFY_KEY" ColumnName="AUDIT_NOTIFY_KEY" />
+                <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SYS_B_TEACHER">
+            <EntityTypeMapping TypeName="IPModel.SYS_B_TEACHER">
+              <MappingFragment StoreEntitySet="SYS_B_TEACHER">
+                <ScalarProperty Name="AGENT_NAME" ColumnName="AGENT_NAME" />
+                <ScalarProperty Name="IS_AGENT" ColumnName="IS_AGENT" />
+                <ScalarProperty Name="EMPLOYED_STATE" ColumnName="EMPLOYED_STATE" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
+                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
+                <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
+                <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="IMPORT_TYPE" ColumnName="IMPORT_TYPE" />
+                <ScalarProperty Name="TRANSFER" ColumnName="TRANSFER" />
+                <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+                <ScalarProperty Name="FAX" ColumnName="FAX" />
+                <ScalarProperty Name="AREA_FAX_NUMBER" ColumnName="AREA_FAX_NUMBER" />
+                <ScalarProperty Name="EXTENSION" ColumnName="EXTENSION" />
+                <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+                <ScalarProperty Name="AREA_PHONE_NUMBER" ColumnName="AREA_PHONE_NUMBER" />
+                <ScalarProperty Name="OFFICE" ColumnName="OFFICE" />
+                <ScalarProperty Name="EDUCATION_RANK" ColumnName="EDUCATION_RANK" />
+                <ScalarProperty Name="EDUCATION_DEPARTMENT" ColumnName="EDUCATION_DEPARTMENT" />
+                <ScalarProperty Name="EDUCATION_SCHOOL" ColumnName="EDUCATION_SCHOOL" />
+                <ScalarProperty Name="EXPERTISE" ColumnName="EXPERTISE" />
+                <ScalarProperty Name="ORGAN" ColumnName="ORGAN" />
+                <ScalarProperty Name="RANK" ColumnName="RANK" />
+                <ScalarProperty Name="JOB_TITLE" ColumnName="JOB_TITLE" />
+                <ScalarProperty Name="TEACHER_NAME" ColumnName="TEACHER_NAME" />
+                <ScalarProperty Name="TEACHER_TYPE" ColumnName="TEACHER_TYPE" />
+                <ScalarProperty Name="CUSTOMIEZ_TEACHER_ID" ColumnName="CUSTOMIEZ_TEACHER_ID" />
+                <ScalarProperty Name="RPT_MST_KEY" ColumnName="RPT_MST_KEY" />
+                <ScalarProperty Name="TEACHER_SERIAL_KEY" ColumnName="TEACHER_SERIAL_KEY" />
+                <ScalarProperty Name="TEACHER_KEY" ColumnName="TEACHER_KEY" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SYS_B_TEACHER_LOG">
+            <EntityTypeMapping TypeName="IPModel.SYS_B_TEACHER_LOG">
+              <MappingFragment StoreEntitySet="SYS_B_TEACHER_LOG">
+                <ScalarProperty Name="AGENT_NAME" ColumnName="AGENT_NAME" />
+                <ScalarProperty Name="IS_AGENT" ColumnName="IS_AGENT" />
+                <ScalarProperty Name="THIRD_DISTRICT" ColumnName="THIRD_DISTRICT" />
+                <ScalarProperty Name="EMPLOYED_STATE" ColumnName="EMPLOYED_STATE" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="LOCAL_HOST_NAME" ColumnName="LOCAL_HOST_NAME" />
+                <ScalarProperty Name="LOCAL_HOST_IP" ColumnName="LOCAL_HOST_IP" />
+                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
+                <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
+                <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
+                <ScalarProperty Name="TRX_MODE" ColumnName="TRX_MODE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="IMPORT_TYPE" ColumnName="IMPORT_TYPE" />
+                <ScalarProperty Name="TRANSFER" ColumnName="TRANSFER" />
+                <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+                <ScalarProperty Name="FAX" ColumnName="FAX" />
+                <ScalarProperty Name="AREA_FAX_NUMBER" ColumnName="AREA_FAX_NUMBER" />
+                <ScalarProperty Name="EXTENSION" ColumnName="EXTENSION" />
+                <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+                <ScalarProperty Name="AREA_PHONE_NUMBER" ColumnName="AREA_PHONE_NUMBER" />
+                <ScalarProperty Name="OFFICE" ColumnName="OFFICE" />
+                <ScalarProperty Name="EDUCATION_RANK" ColumnName="EDUCATION_RANK" />
+                <ScalarProperty Name="EDUCATION_DEPARTMENT" ColumnName="EDUCATION_DEPARTMENT" />
+                <ScalarProperty Name="EDUCATION_SCHOOL" ColumnName="EDUCATION_SCHOOL" />
+                <ScalarProperty Name="EXPERTISE" ColumnName="EXPERTISE" />
+                <ScalarProperty Name="ORGAN" ColumnName="ORGAN" />
+                <ScalarProperty Name="RANK" ColumnName="RANK" />
+                <ScalarProperty Name="JOB_TITLE" ColumnName="JOB_TITLE" />
+                <ScalarProperty Name="TEACHER_NAME" ColumnName="TEACHER_NAME" />
+                <ScalarProperty Name="TEACHER_TYPE" ColumnName="TEACHER_TYPE" />
+                <ScalarProperty Name="CUSTOMIEZ_TEACHER_ID" ColumnName="CUSTOMIEZ_TEACHER_ID" />
+                <ScalarProperty Name="RPT_MST_KEY" ColumnName="RPT_MST_KEY" />
+                <ScalarProperty Name="TEACHER_SERIAL_KEY" ColumnName="TEACHER_SERIAL_KEY" />
+                <ScalarProperty Name="TEACHER_KEY" ColumnName="TEACHER_KEY" />
+                <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SYS_B_TEACHER_WRONG">
+            <EntityTypeMapping TypeName="IPModel.SYS_B_TEACHER_WRONG">
+              <MappingFragment StoreEntitySet="SYS_B_TEACHER_WRONG">
+                <ScalarProperty Name="CUSTOMIEZ_UNIT_NAME" ColumnName="CUSTOMIEZ_UNIT_NAME" />
+                <ScalarProperty Name="CUSTOMIEZ_UNIT_ID" ColumnName="CUSTOMIEZ_UNIT_ID" />
+                <ScalarProperty Name="CUSTOMIEZ_DEPARTMENT_NAME" ColumnName="CUSTOMIEZ_DEPARTMENT_NAME" />
+                <ScalarProperty Name="CUSTOMIEZ_COLLEGE_NAME" ColumnName="CUSTOMIEZ_COLLEGE_NAME" />
+                <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
+                <ScalarProperty Name="EMPLOYED_STATE" ColumnName="EMPLOYED_STATE" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
+                <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
+                <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="COMMENT" ColumnName="COMMENT" />
+                <ScalarProperty Name="TRANSFER" ColumnName="TRANSFER" />
+                <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+                <ScalarProperty Name="FAX" ColumnName="FAX" />
+                <ScalarProperty Name="AREA_FAX_NUMBER" ColumnName="AREA_FAX_NUMBER" />
+                <ScalarProperty Name="EXTENSION" ColumnName="EXTENSION" />
+                <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+                <ScalarProperty Name="AREA_PHONE_NUMBER" ColumnName="AREA_PHONE_NUMBER" />
+                <ScalarProperty Name="OFFICE" ColumnName="OFFICE" />
+                <ScalarProperty Name="EDUCATION_RANK" ColumnName="EDUCATION_RANK" />
+                <ScalarProperty Name="EDUCATION_DEPARTMENT" ColumnName="EDUCATION_DEPARTMENT" />
+                <ScalarProperty Name="EDUCATION_SCHOOL" ColumnName="EDUCATION_SCHOOL" />
+                <ScalarProperty Name="EXPERTISE" ColumnName="EXPERTISE" />
+                <ScalarProperty Name="ORGAN" ColumnName="ORGAN" />
+                <ScalarProperty Name="RANK" ColumnName="RANK" />
+                <ScalarProperty Name="JOB_TITLE" ColumnName="JOB_TITLE" />
+                <ScalarProperty Name="TEACHER_NAME" ColumnName="TEACHER_NAME" />
+                <ScalarProperty Name="TEACHER_TYPE" ColumnName="TEACHER_TYPE" />
+                <ScalarProperty Name="CUSTOMIEZ_TEACHER_ID" ColumnName="CUSTOMIEZ_TEACHER_ID" />
+                <ScalarProperty Name="CUSTOMIEZ_DEPARTMENT_ID" ColumnName="CUSTOMIEZ_DEPARTMENT_ID" />
+                <ScalarProperty Name="CUSTOMIEZ_COLLEGE_ID" ColumnName="CUSTOMIEZ_COLLEGE_ID" />
+                <ScalarProperty Name="CUSTOMIEZ_UNIVERSITY_ID" ColumnName="CUSTOMIEZ_UNIVERSITY_ID" />
+                <ScalarProperty Name="DATA_SOURCE" ColumnName="DATA_SOURCE" />
+                <ScalarProperty Name="RPT_MST_KEY" ColumnName="RPT_MST_KEY" />
+                <ScalarProperty Name="TEACHER_WRONG_SERIAL_KEY" ColumnName="TEACHER_WRONG_SERIAL_KEY" />
+                <ScalarProperty Name="TEACHER_WRONG_KEY" ColumnName="TEACHER_WRONG_KEY" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

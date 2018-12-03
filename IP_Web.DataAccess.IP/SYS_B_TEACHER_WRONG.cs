@@ -46,7 +46,6 @@ namespace IP_Web.DataAccess.IP
         public int TRX_USER_SERIAL_KEY { get; set; }
         public string GENDER { get; set; }
         public string EMPLOYED_STATE { get; set; }
-        public string THIRD_DISTRICT { get; set; }
         public int RPT_SEQ { get; set; }
         public string CUSTOMIEZ_COLLEGE_NAME { get; set; }
         public string CUSTOMIEZ_DEPARTMENT_NAME { get; set; }
