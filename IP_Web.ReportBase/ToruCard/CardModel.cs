@@ -12,6 +12,8 @@ namespace IP_Web.ReportBase.ToruCard
 
         public string ParameterRequest { get; set; }
 
+        public bool IsCombine { get; set; }
+
         public List<CardModel> CardList { get; set; }
     }
 }
