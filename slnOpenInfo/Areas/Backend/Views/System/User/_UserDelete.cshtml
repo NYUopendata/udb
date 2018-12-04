@@ -3,6 +3,8 @@
 @model  FormModel<SysUserViewModel>
 <div>
     <div class="form-horizontal">
+        @Html.HiddenFor(model => model.PageNumber)
+        @Html.HiddenFor(model => model.PageSize)
         @Html.HiddenFor(model => model.Entity.USER_KEY)
         @Html.HiddenFor(model => model.Entity.USER_SERIAL_KEY)
         <div class="form-group">
@@ -30,5 +32,4 @@
             </div>
         </div>
     </div>
-
 </div>

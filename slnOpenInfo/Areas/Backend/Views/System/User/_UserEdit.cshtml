@@ -3,11 +3,13 @@
 @model  FormModel<SysUserViewModel>
 <div class="form-horizontal">
     @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.HiddenFor(model => model.PageNumber)
+    @Html.HiddenFor(model => model.PageSize)
     @Html.HiddenFor(model => model.Entity.RPT_SEQ)
     @Html.HiddenFor(model => model.Entity.USER_KEY)
     @Html.HiddenFor(model => model.Entity.USER_SERIAL_KEY)
     @Html.HiddenFor(model => model.Entity.USER_ID)
-      @Html.HiddenFor(model => model.Entity.PWD)
+    @Html.HiddenFor(model => model.Entity.PWD)
     @Html.HiddenFor(model => model.Entity.PASSWORD)
     @Html.HiddenFor(model => model.Entity.FIRST_TIME)
     @Html.HiddenFor(model => model.Entity.ACTIVE)
@@ -31,7 +33,7 @@
     <div class="form-group">
         @Html.LabelFor(model => model.Entity.PWD, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">
-            @Html.PasswordFor(model => model.Entity.PWD, new { @class = "form-control" , @autocomplete = "off" })
+            @Html.PasswordFor(model => model.Entity.PWD, new { @class = "form-control", @autocomplete = "off" })
             @Html.ValidationMessageFor(model => model.Entity.PWD, "", new { @class = "text-danger" })
         </div>
     </div>
