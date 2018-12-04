@@ -35,7 +35,6 @@ namespace OpenData.Controllers.ReportBase
         public abstract string DisplayForm { get; }
         public abstract string EditForm { get; }
         public abstract string FormName { get; }
-
         public abstract string FilterForm { get; }
         public abstract string RptType { get; }
         public abstract bool IsDetialEditForm { get; }

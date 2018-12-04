@@ -32,6 +32,9 @@
                 @Html.DisplayNameFor(model => model.Entity.UNDONE_COUNT)
             </th>
             <th>
+                @Html.DisplayNameFor(model => model.Entity.NOTIFY_COUNT)
+            </th>
+            <th>
                 @Html.DisplayNameFor(model => model.Entity.STATUS)
             </th>
             <th>
@@ -77,6 +80,9 @@
                     @Html.DisplayFor(modelItem => item.UNDONE_COUNT)
                 </td>
                 <td>
+                    @Html.DisplayFor(modelItem => item.NOTIFY_COUNT)
+                </td>
+                <td>
                     @Html.DisplayFor(modelItem => item.STATUS)
                 </td>
                 <td>
@@ -84,9 +90,6 @@
                         <button id="btnSendUndoNotify" type="button" data-loading-text="處理中，請稍候" class="btn btn-info" onclick="SendUndoNotify('@item.STAT_UNIVERSITY_ID')">
                             未檢核通知
                         </button>
-                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-search'></span>", "Detail", "Detail", Model.ControllerName
-                        , routeValues: new FormDataRequest { PrimaryKey = item.UNIVERSITY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-                       , htmlAttributes: new { @class = "btn btn-default" })
                     </div>
                 </td>
             </tr>
@@ -95,8 +98,6 @@
 }
 @section footerContent
 {
-    @Html.Hidden("PageIndex", ViewData["PageIndex"])
-
     @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageIndex")
 
 }
@@ -122,6 +123,8 @@
                     traditional: true,
                     async: true,
                     success: function (htmlVal) {//執行成功的話
+                        var PageIndex = $("#PageNumber").val();
+                        AjaxPaging('&' + PageIndex);
                         if (!htmlVal.success) {
                             if (htmlVal.messageUrl != null) {
                                 $("#EditFormModalDialog").show();

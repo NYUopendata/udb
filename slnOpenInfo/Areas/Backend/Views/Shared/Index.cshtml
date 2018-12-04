@@ -13,7 +13,6 @@
         @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
         @Html.HiddenFor(p => DataRequest.PageNumber, new { id = "PageNumber" })
         <div class="row" id="replacetarget">
-            @*@Html.Partial(string .Format("~/Views/ReportBase/{0}/{1}.cshtml",Model.ControllerName, Model.DisplayForm), Model)*@
             @Html.Partial(Model.DisplayForm, Model)
         </div>
     }
@@ -110,7 +109,6 @@
     function AjaxPaging(page) {
         page = page.split("&");
         var pageSize = $("#PageSize").val();
-
         var Filter = $('#Filter').val();
         $.ajax({
             url: '@Url.Action("Read", Model.ControllerName)',
@@ -126,6 +124,7 @@
             success: function (htmlVal) {//執行成功的話
                 //置換<div >裡的文字
                 $('#replacetarget').html(htmlVal);
+                $('#PageNumber').val(page[1]);
                 handlebutton();
                 handledropdown();
             }

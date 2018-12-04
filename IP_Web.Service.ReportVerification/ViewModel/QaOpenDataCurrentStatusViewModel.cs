@@ -17,6 +17,10 @@ namespace IP_Web.Service.ReportVerification.ViewModel
         [DataType(DataType.Text)]
         public int SEMESTER { get; set; }
 
+        [Display(Name = "作業階段")]
+        [DataType(DataType.Text)]
+        public string SECTION { get; set; }
+
         [Display(Name = "學校識別碼")]
         [DataType(DataType.Text)]
         public string UNIVERSITY_KEY { get; set; }
@@ -29,13 +33,17 @@ namespace IP_Web.Service.ReportVerification.ViewModel
         [DataType(DataType.Text)]
         public string UNIVERSITY_CHT_NAME { get; set; }
 
-        [Display(Name = "已檢核")]
+        [Display(Name = "已檢核數量")]
         [DataType(DataType.Text)]
         public int FINISH_COUNT { get; set; }
 
-        [Display(Name = "未檢核")]
+        [Display(Name = "未檢核數量")]
         [DataType(DataType.Text)]
         public int UNDONE_COUNT { get; set; }
+
+        [Display(Name = "寄信通知次數")]
+        [DataType(DataType.Text)]
+        public int NOTIFY_COUNT { get; set; }
 
         [Display(Name = "是否完成")]
         [DataType(DataType.Text)]
