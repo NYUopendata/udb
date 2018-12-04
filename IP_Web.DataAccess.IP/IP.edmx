@@ -2270,11 +2270,13 @@
           <Property Name="ID" Type="int" Nullable="false" />
           <Property Name="YEAR" Type="int" />
           <Property Name="SEMESTER" Type="int" />
+          <Property Name="SECTION" Type="nvarchar" MaxLength="12" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="STAT_UNIVERSITY_ID" Type="varchar" MaxLength="12" />
           <Property Name="UNIVERSITY_CHT_NAME" Type="varchar" MaxLength="120" />
           <Property Name="FINISH_COUNT" Type="int" />
           <Property Name="UNDONE_COUNT" Type="int" />
+          <Property Name="NOTIFY_COUNT" Type="int" />
           <Property Name="STATUS" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <Function Name="CREATE_UNIVERSITY" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
@@ -2455,11 +2457,13 @@
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[ID] AS [ID], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[YEAR] AS [YEAR], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[SEMESTER] AS [SEMESTER], 
+    [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[SECTION] AS [SECTION], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[STAT_UNIVERSITY_ID] AS [STAT_UNIVERSITY_ID], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[UNIVERSITY_CHT_NAME] AS [UNIVERSITY_CHT_NAME], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[FINISH_COUNT] AS [FINISH_COUNT], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[UNDONE_COUNT] AS [UNDONE_COUNT], 
+    [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[NOTIFY_COUNT] AS [NOTIFY_COUNT], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[STATUS] AS [STATUS]
     FROM [dbo].[QA_OPENDATA_STAT_FORM_CURRENT_STATUS] AS [QA_OPENDATA_STAT_FORM_CURRENT_STATUS]</DefiningQuery>
           </EntitySet>
@@ -4575,6 +4579,8 @@
           <Property Name="UNDONE_COUNT" Type="Int32" />
           <Property Name="STATUS" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="SECTION" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="NOTIFY_COUNT" Type="Int32" />
         </EntityType>
         <EntityType Name="SBR_REPORT_DISPLAY_CONTACT">
           <Key>
@@ -6923,6 +6929,8 @@
           <EntitySetMapping Name="QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
             <EntityTypeMapping TypeName="IPModel.QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
               <MappingFragment StoreEntitySet="QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
+                <ScalarProperty Name="NOTIFY_COUNT" ColumnName="NOTIFY_COUNT" />
+                <ScalarProperty Name="SECTION" ColumnName="SECTION" />
                 <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
                 <ScalarProperty Name="STATUS" ColumnName="STATUS" />
                 <ScalarProperty Name="UNDONE_COUNT" ColumnName="UNDONE_COUNT" />
