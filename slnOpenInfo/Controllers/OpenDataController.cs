@@ -61,12 +61,20 @@ namespace OpenData.Controllers
             var allowedUniversityType = new[] { "Reg", "Rel", "Tech" };
             
             BrowseView.UNIVERSITY_LIST = from q in (HeipDb.OPENDATA_B_SBRD_UNIVERSITY_MTL
-										 .Where(x => allowedUniversityType.Contains(x.UNIVERSITY_TYPE) && x.UNIVERSITY_STATE.Equals("Current")).OrderBy(x => x.STAT_UNIVERSITY_ID).AsNoTracking())
+										 .Where(x => allowedUniversityType.Contains(x.UNIVERSITY_TYPE) && x.UNIVERSITY_STATE.Equals("Current")
+										  && !x.UNIVERSITY_KEY.Equals("00001476A5D4")
+										|| x.UNIVERSITY_GROUP_KEY.Equals("00001476A5D4")
+										 )
+										
+										 .OrderBy(x => x.STAT_UNIVERSITY_ID).AsNoTracking())
                                          select new UniversityListViewModel
                                          {
                                              YEAR = "",
                                              SEMESTER = "",
-                                             UNIVERSITY_KEY =q.UNIVERSITY_KEY,
+                                             UNIVERSITY_KEY =(
+											 q.UNIVERSITY_GROUP_KEY!="N"? q.UNIVERSITY_GROUP_KEY :q.UNIVERSITY_KEY
+											 )
+											 ,
                                              UNIVERSITY_ID = q.STAT_UNIVERSITY_ID,
                                              UNIVERSITY_KIND = q.BUILD_TYPE,
                                              UNIVERSITY_TYPE = q.UNIVERSITY_TYPE == "Rel" ? "Reg" : q.UNIVERSITY_TYPE,
