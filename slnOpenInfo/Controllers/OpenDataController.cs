@@ -284,75 +284,27 @@ namespace OpenData.Controllers
         }
         
 
-        /// <summary>
-        /// 處理快速查詢        
-        /// </summary>
-        /// <returns></returns>        
-        //快速查詢學校/系名
-        //[HttpPost]
-        [ValidateInput(false)]
-        //[AjaxValidateAntiForgeryTokenAttribute]
-        //[Throttle(TimeUnit = TimeUnit.Minute, Count = 60)]
-        public ActionResult AjaxQuery_OLD(string KeyWord)
-        {
-            OpenData_School_List_ViewModel OpenData_School_List = new OpenData_School_List_ViewModel();
-            //OpenData_School_List_ViewModel TempResult = new OpenData_School_List_ViewModel();
-
-            //if (QUERYITEM == "UNINAME")
-            //{
-
-            OpenData_School_List.School_List = (from stat in HeipDb.SBRD_UNIVERSITY_MTL
-                                                where stat.UNIVERSITY_STATE.Equals("Current") && stat.UNIVERSITY_TYPE != "Air"
-                                                select new UniversityListViewModel
-                                                {
-                                                    UNIVERSITY_KEY = stat.UNIVERSITY_KEY,
-                                                    UNIVERSITY_ID = stat.STAT_UNIVERSITY_ID,
-                                                    UNIVERSITY_KIND = stat.BUILD_TYPE,
-                                                    UNIVERSITY_TYPE = stat.UNIVERSITY_TYPE,
-                                                    UNIVERSITY_NAME = stat.UNIVERSITY_CHT_NAME
-                                                }).OrderBy(x => x.UNIVERSITY_ID).AsNoTracking();
-                //依[學校名稱]取得[學校清單]
-                List<string> keywordlist = new List<string>();
-                if (!string.IsNullOrEmpty(KeyWord))
-                {
-                    KeyWord = KeyWord.Trim();
-                    for (int i = 0; i < KeyWord.Length; i++)
-                    {
-                        char[] chs = KeyWord.ToCharArray();
-                        keywordlist.Add(chs[i].ToString());
-                    }
-                }
-            if (keywordlist.Count() != 0)
-            {
-                foreach (var obj in keywordlist)
-                {
-                    OpenData_School_List.School_List = OpenData_School_List.School_List.Where(u => u.UNIVERSITY_NAME.Contains(obj));
-                }
-            }
-            //var tem = OpenData_School_List.School_List.Where(x => keywordlist.Contains(x.UNIVERSITY_NAME)).ToList();
-
-
-            return View("~/Views/OpenData/OpenData_School_List.cshtml", OpenData_School_List);
-        }
-
 
 		/// <summary>
 		/// 處理快速查詢        
 		/// </summary>
 		/// <returns>快速查詢學校,20181016更新取IP動態值,20181204 加入高雄三校</returns>  
 		[ValidateInput(false)]
-		public ActionResult AjaxQuery(string KeyWord)
+		//[AjaxValidateAntiForgeryTokenAttribute]
+		//[Throttle(TimeUnit = TimeUnit.Minute, Count = 60)]
+		public ActionResult QuickSearch(string KeyWord)
 		{
 			OpenData_School_List_ViewModel OpenData_School_List = new OpenData_School_List_ViewModel();
 			var UniversityMtl = ContextManager.GetObjectSet(new IP_Web.DataAccess.IP.SBRD_UNIVERSITY_MTL(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).OrderBy(x => x.UNIVERSITY_SERIAL_KEY).AsNoTracking().ToList();
 
 			OpenData_School_List.School_List = (from stat in HeipDb.OPENDATA_B_SBRD_UNIVERSITY_MTL
 												where stat.UNIVERSITY_STATE.Equals("Current") && stat.UNIVERSITY_TYPE != "Air"
-												 && !stat.UNIVERSITY_KEY.Equals("00001476A5D4")
-												|| stat.UNIVERSITY_GROUP_KEY.Equals("00001476A5D4")
+												// && !stat.UNIVERSITY_KEY.Equals("00001476A5D4")
+												//|| stat.UNIVERSITY_GROUP_KEY.Equals("00001476A5D4")
 												select new UniversityListViewModel
 												 {
-													UNIVERSITY_KEY = (stat.UNIVERSITY_GROUP_KEY != "N" ? stat.UNIVERSITY_GROUP_KEY : stat.UNIVERSITY_KEY ),
+													//UNIVERSITY_KEY = (stat.UNIVERSITY_GROUP_KEY != "N" ? stat.UNIVERSITY_GROUP_KEY : stat.UNIVERSITY_KEY ),
+													UNIVERSITY_KEY=stat.UNIVERSITY_KEY,
 													UNIVERSITY_ID = stat.STAT_UNIVERSITY_ID,
 													 UNIVERSITY_KIND = stat.BUILD_TYPE,
 													 UNIVERSITY_TYPE = stat.UNIVERSITY_TYPE,

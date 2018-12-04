@@ -34,9 +34,9 @@ namespace OpenData
 
             ///快速查詢
             routes.MapRoute(
-                name: "AjaxQuery",
-                url: "OpenData/AjaxQuery/{KeyWord}",
-                defaults: new { controller = "OpenData", action = "AjaxQuery", KeyWord = UrlParameter.Optional }, constraints: new { action = "(AjaxQuery)" }, namespaces: new[] { "OpenData.Controllers" });
+                name: "QuickSearch",
+                url: "OpenData/QuickSearch/{KeyWord}",
+                defaults: new { controller = "OpenData", action = "QuickSearch", KeyWord = UrlParameter.Optional }, constraints: new { action = "(QuickSearch)" }, namespaces: new[] { "OpenData.Controllers" });
 
             ///以地區查詢
             routes.MapRoute(

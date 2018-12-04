@@ -13,7 +13,7 @@
                 </div>
                 <div class="panel-body">
                     <div class="row">
-                        @using (Html.BeginForm("AjaxQuery", "OpenData", new {  KeyWord = string.Empty }))
+                        @using (Html.BeginForm("QuickSearch", "OpenData", new {  KeyWord = string.Empty }))
                         {
                             @Html.AntiForgeryToken()
                             @*<div class="col-sm-3">

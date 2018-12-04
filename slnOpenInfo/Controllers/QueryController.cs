@@ -447,7 +447,7 @@ namespace OpenData.Controllers
         [ValidateInput(false)]
         //[AjaxValidateAntiForgeryTokenAttribute]
         //[Throttle(TimeUnit = TimeUnit.Minute, Count = 60)]
-        public async Task<ActionResult> AjaxQuery(string QUERYITEM, string KeyWord)
+        public async Task<ActionResult> QuickSearch(string QUERYITEM, string KeyWord)
         {
             IQueryable<Tbl_Student_01> IQ_Student_01 = db.Student_01.AsNoTracking();
             IQueryable<Tbl_Student_01> Result = null;
