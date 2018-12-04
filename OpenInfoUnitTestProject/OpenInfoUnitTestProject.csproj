@@ -61,6 +61,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ControllerLayer\Index\OpenDataControllerTests.cs" />
     <Compile Include="DataBase\CheckTest.cs" />
     <Compile Include="DataBase\CheckDB.designer.cs">
       <AutoGen>True</AutoGen>
