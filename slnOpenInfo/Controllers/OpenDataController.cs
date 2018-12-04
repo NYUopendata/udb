@@ -339,7 +339,7 @@ namespace OpenData.Controllers
 		/// <summary>
 		/// 處理快速查詢        
 		/// </summary>
-		/// <returns>快速查詢學校,20181016更新取IP動態值</returns>  
+		/// <returns>快速查詢學校,20181016更新取IP動態值,20181204 加入高雄三校</returns>  
 		[ValidateInput(false)]
 		public ActionResult AjaxQuery(string KeyWord)
 		{
@@ -348,10 +348,12 @@ namespace OpenData.Controllers
 
 			OpenData_School_List.School_List = (from stat in HeipDb.OPENDATA_B_SBRD_UNIVERSITY_MTL
 												where stat.UNIVERSITY_STATE.Equals("Current") && stat.UNIVERSITY_TYPE != "Air"
+												 && !stat.UNIVERSITY_KEY.Equals("00001476A5D4")
+												|| stat.UNIVERSITY_GROUP_KEY.Equals("00001476A5D4")
 												select new UniversityListViewModel
 												 {
-													 UNIVERSITY_KEY = stat.UNIVERSITY_KEY,
-													 UNIVERSITY_ID = stat.STAT_UNIVERSITY_ID,
+													UNIVERSITY_KEY = (stat.UNIVERSITY_GROUP_KEY != "N" ? stat.UNIVERSITY_GROUP_KEY : stat.UNIVERSITY_KEY ),
+													UNIVERSITY_ID = stat.STAT_UNIVERSITY_ID,
 													 UNIVERSITY_KIND = stat.BUILD_TYPE,
 													 UNIVERSITY_TYPE = stat.UNIVERSITY_TYPE,
 													 UNIVERSITY_NAME = stat.UNIVERSITY_CHT_NAME
