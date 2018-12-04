@@ -12,10 +12,13 @@
             else
             {
                 <strong>日間學制本國學生出國進修交流人數</strong>
-                <br />
-                <span style="font-size:20px">至少1學期(修讀學分)以上：@String.Format("{0:#,##0.#####}", double.Parse(Model.ExpiredTerm.ToString())) 人</span>
-                <br />
-                <span style="font-size:20px">未滿1學期(修讀學分)以下：@String.Format("{0:#,##0.#####}", double.Parse(Model.UnexpiredTerm.ToString())) 人</span>
+                if (Model.IsCombine)
+                {
+                    <br />
+                    <span style="font-size:20px">至少1學期(修讀學分)以上：@String.Format("{0:#,##0.#####}", double.Parse(Model.ExpiredTerm.ToString())) 人</span>
+                    <br />
+                    <span style="font-size:20px">未滿1學期(修讀學分)以下：@String.Format("{0:#,##0.#####}", double.Parse(Model.UnexpiredTerm.ToString())) 人</span>
+                }
             }
         </h2>
         <p align="justify">
@@ -33,8 +36,3 @@
         </div>
     }
 </div>
-
-
-
-
-

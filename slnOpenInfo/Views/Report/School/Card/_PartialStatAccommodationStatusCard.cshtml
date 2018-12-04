@@ -12,13 +12,15 @@
             else
             {
                 <strong>學校提供一年級學生住宿之比率</strong>
-                <br />
-                foreach (StatAccommodationStatusCardModel item in Model.CardList)
+                if (Model.IsCombine)
                 {
-                    <span style="font-size:24px">@item.CountyName：  @String.Format("{0:#,##0.#####}", item.AccommodationRate) %</span>
                     <br />
+                    foreach (StatAccommodationStatusCardModel item in Model.CardList)
+                    {
+                        <span style="font-size:24px">@item.CountyName：  @String.Format("{0:#,##0.#####}", item.AccommodationRate) %</span>
+                        <br />
+                    }
                 }
-
             }
         </h2>
 
@@ -26,7 +28,6 @@
             <strong>說明：</strong>
             <br />係指學校提供一年級學生住宿之比率，其計算為【一年級學生實際住宿人數】除以【一年級學生申請學校宿舍人數】。
         </p>
-
     </div>
     @if (Model != null && Model.CardList.Count() > 0)
     {
@@ -34,5 +35,4 @@
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
         </div>
     }
-
 </div>

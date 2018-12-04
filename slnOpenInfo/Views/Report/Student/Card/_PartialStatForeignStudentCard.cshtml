@@ -13,10 +13,12 @@
             else
             {
                 <strong>境外學位生數</strong>
-                <br />
-                <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", double.Parse(Model.Total.ToString())) 人</span>
+                if (Model.IsCombine)
+                {
+                    <br />
+                    <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", double.Parse(Model.Total.ToString())) 人</span>
+                }
             }
-
         </h2>
         <p align="justify">
             <strong>說明：</strong>
@@ -32,6 +34,3 @@
         </div>
     }
 </div>
-
-
-

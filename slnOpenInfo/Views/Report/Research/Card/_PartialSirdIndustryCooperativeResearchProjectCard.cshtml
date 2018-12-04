@@ -12,10 +12,12 @@
             else
             {
                 <strong>產學合作計畫經費</strong>
-                <br />
-                <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Total)元</span>
+                if (Model.IsCombine)
+                {
+                    <br />
+                    <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Total)元</span>
+                }
             }
-
         </h2>
         <p align="justify">
             <strong>說明：</strong>
@@ -26,7 +28,6 @@
             <br />
             係指學校承接產學計畫之經費來源為【政府部門資助、企業部門資助及其他單位資助】之經費。
         </p>
-
     </div>
     @if (Model != null)
     {
@@ -35,6 +36,3 @@
         </div>
     }
 </div>
-
-
-

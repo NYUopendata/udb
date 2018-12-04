@@ -25,60 +25,59 @@ namespace IP_Web.Service.School.OpenData
         public StatAccommodationStatusService()
             : this(new StatAccommodationStatus())
         {
-
         }
+
         public StatAccommodationStatusService(StatAccommodationStatus obj)
             : base(obj)
         { }
 
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
-			string[] arStats_Items =   {" "
-													  , "統計說明"
-													  , "一、學年度：係指【學年度】為篩選條件。"
-													  , "二、設立別：係指【公立、私立】大學校院等分類。"
-													  , "三、學校類別：係指【一般大學、技專校院】等。"
-													  , "四、學校名稱：係指【學校校名】。"
-													  , "五、縣市別：係指宿舍位處之所屬縣市別。"
-													  , "六、一年級學生申請學校宿舍人數 ：係指具備正式學籍之一年級學生正式向學校提出【申請學校宿舍之人數】。"
-													  , "七、一年級學生實際住宿情形 ："
-													  , "1. 係指學生實際住學校【自有宿舍、租賃宿舍】之人數。"
-													  , "2.  宿舍類別，包括："
-													  , "(1) 學校自有宿舍：包括校內非BOT；校內BOT等類別填報，其中「校內BOT宿舍」係指依促參法規定學校委託民間興建營運之學生宿舍。"
-													  , "(2) 學校租賃宿舍：係指學校向外機構承租宿舍(如學校向台糖、國泰建設、民間業主等承租建築提供給學生住宿)。"
-													  , "八、學校提供一年級學生住宿之比率 ： 學校提供一年級學生住宿之比率(D)係指【一年級學生實際住宿人數(B+C)】除以【一年級學生申請學校宿舍人數(A)】。"
-													  , "九、資料來源 ：  資料由【教育部統計處】提供。"
-						};
-			return arStats_Items;
-		}
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        {
+            string[] arStats_Items =   {" "
+                                                      , "統計說明"
+                                                      , "一、學年度：係指【學年度】為篩選條件。"
+                                                      , "二、設立別：係指【公立、私立】大學校院等分類。"
+                                                      , "三、學校類別：係指【一般大學、技專校院】等。"
+                                                      , "四、學校名稱：係指【學校校名】。"
+                                                      , "五、縣市別：係指宿舍位處之所屬縣市別。"
+                                                      , "六、一年級學生申請學校宿舍人數 ：係指具備正式學籍之一年級學生正式向學校提出【申請學校宿舍之人數】。"
+                                                      , "七、一年級學生實際住宿情形 ："
+                                                      , "1. 係指學生實際住學校【自有宿舍、租賃宿舍】之人數。"
+                                                      , "2.  宿舍類別，包括："
+                                                      , "(1) 學校自有宿舍：包括校內非BOT；校內BOT等類別填報，其中「校內BOT宿舍」係指依促參法規定學校委託民間興建營運之學生宿舍。"
+                                                      , "(2) 學校租賃宿舍：係指學校向外機構承租宿舍(如學校向台糖、國泰建設、民間業主等承租建築提供給學生住宿)。"
+                                                      , "八、學校提供一年級學生住宿之比率 ： 學校提供一年級學生住宿之比率(D)係指【一年級學生實際住宿人數(B+C)】除以【一年級學生申請學校宿舍人數(A)】。"
+                                                      , "九、資料來源 ：  資料由【教育部統計處】提供。"
+                        };
+            return arStats_Items;
+        }
 
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
-		{
-			  string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "縣市別", "一年級學生申請學校宿舍人數(A)", "自有宿舍住宿人數小計(B)"
+        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        {
+            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "縣市別", "一年級學生申請學校宿舍人數(A)", "自有宿舍住宿人數小計(B)"
                     , "自有宿舍住宿人數男", "自有宿舍住宿人數女","學校租賃宿舍住宿人數小計(C)","學校租賃宿舍住宿人數男","學校租賃宿舍住宿人數女","學校提供一年級學生住宿之比例(D=(B+C)/A)" };
-                return sheet_header; 
-		}
+            return sheet_header;
+        }
 
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
-		{
-			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "COUNTY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT", "D_11_COUNT", "D_12_COUNT" };
-			return columnList;
-		}
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        {
+            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "COUNTY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT", "D_11_COUNT", "D_12_COUNT" };
+            return columnList;
+        }
 
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			return "校9.提供一年級學生住宿人數及其比率-以「校」統計";
-		}
+        public override string ExportSheetFormName(bool IsAuthenticated)
+        {
+            return "校9.提供一年級學生住宿人數及其比率-以「校」統計";
+        }
 
-		private StatAccommodationStatusParameterRequest parameters;
+        private StatAccommodationStatusParameterRequest parameters;
 
-
-		public override IEnumerable<StatAccommodationStatusViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<StatAccommodationStatusViewModel> FilterExecuting(string Parameter)
         {
             IEnumerable<StatAccommodationStatusViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                 parameters = JsonConvert.DeserializeObject<StatAccommodationStatusParameterRequest>(Parameter);
+                parameters = JsonConvert.DeserializeObject<StatAccommodationStatusParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
                     FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
@@ -94,26 +93,27 @@ namespace IP_Web.Service.School.OpenData
                 base.CurrentPageNumber = parameters.PageNumber;
                 base.CurrentPageSize = parameters.PageSize;
             }
-            return FilterData.OrderBy(x=>x.YEAR).ThenBy(x=>x.UNIVERSITY_ID);
+            return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
         }
 
         public override CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<StatAccommodationStatusViewModel> FilterCard = FilterExecuting(Parameter);
-			string[] UniversityArrary = new string[] { "0026", "0027", "0034" };
-			if (UniversityArrary.Contains(parameters.UniversityId))
-				FilterCard = FilterCard.Where(x => x.UNIVERSITY_ID.Equals(parameters.UniversityId));
-			StatAccommodationStatusCardModel card = new StatAccommodationStatusCardModel
+            StatAccommodationStatusCardModel card = new StatAccommodationStatusCardModel();
+            if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                card.IsCombine = false;
+            else
             {
-                CardList = (from filterdata in FilterCard
-                            where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
-                            select new StatAccommodationStatusCardModel()
-                            {
-                                Year = filterdata.YEAR,
-                                CountyName = filterdata.COUNTY_NAME,
-                                AccommodationRate = filterdata.D_12_COUNT,
-                                Definition = "",
-                            }).ToList<CardModel>()
+                card = (from filterdata in FilterCard
+                        where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
+                        select new StatAccommodationStatusCardModel()
+                        {
+                            Year = filterdata.YEAR,
+                            CountyName = filterdata.COUNTY_NAME,
+                            AccommodationRate = filterdata.D_12_COUNT,
+                            Definition = "",
+                        }).FirstOrDefault();
+                card.IsCombine = true;
             };
             return card;
         }

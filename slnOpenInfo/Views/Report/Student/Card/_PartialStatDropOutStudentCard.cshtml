@@ -12,10 +12,13 @@
             else
             {
                 <strong>總退學人數</strong>
-                <br />
-                foreach (StatDropOutStudentCardModel data in Model.CardList)
+                if (Model.IsCombine)
                 {
-                    <span style="font-size:24px">@string.Format("{0}學期 總計：", data.Semester)@String.Format("{0:#,##0.#####}", double.Parse(data.Total.ToString())) 人</span><br />
+                    <br />
+                    foreach (StatDropOutStudentCardModel data in Model.CardList)
+                    {
+                        <span style="font-size:24px">@string.Format("{0}學期 總計：", data.Semester)@String.Format("{0:#,##0.#####}", double.Parse(data.Total.ToString())) 人</span><br />
+                    }
                 }
             }
         </h2>
@@ -85,6 +88,3 @@
         </div>
     }
 </div>
-
-
-

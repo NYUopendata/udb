@@ -12,10 +12,13 @@
             else
             {
                 <strong>學校自籌助學措施之金額</strong>
-                <br />
-                <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Total)元</span>
-            }
+                if (Model.IsCombine)
+                {
+                    <br />
+                    <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Total)元</span>
+                }
 
+            }
         </h2>
         <p align="justify">
             <strong>說明：</strong>
@@ -26,7 +29,6 @@
             <br />
             係指學校依教育部「大專校院弱勢學生助學計畫」及校內自訂弱勢學生助學金實施辦法等相關規定辦理，且其補助金額為學校「自籌」之經費；助學項目包括生活助學金、緊急紓困助學金、住宿優惠、工讀助學金、研究生獎助學金等。
         </p>
-
     </div>
     @if (Model != null)
     {
@@ -35,5 +37,3 @@
         </div>
     }
 </div>
-
-

@@ -13,8 +13,11 @@
             else
             {
                 <strong>修讀雙主修人次</strong>
-                <br />
-                <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", double.Parse(Model.Total.ToString())) 人</span>
+                if (Model.IsCombine)
+                {
+                    <br />
+                    <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", double.Parse(Model.Total.ToString())) 人</span>
+                }
             }
         </h2>
         <p align="justify">
@@ -31,6 +34,3 @@
         </div>
     }
 </div>
-
-
-

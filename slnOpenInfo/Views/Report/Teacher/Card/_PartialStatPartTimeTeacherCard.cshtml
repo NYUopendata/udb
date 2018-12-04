@@ -12,8 +12,11 @@
             else
             {
                 <strong>兼任教師數</strong>
-                <br />
-                <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Total)人</span>
+                if (Model.IsCombine)
+                {
+                    <br />
+                    <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Total)人</span>
+                }
             }
         </h2>
         <p align="justify">
@@ -30,6 +33,3 @@
         </div>
     }
 </div>
-
-
-

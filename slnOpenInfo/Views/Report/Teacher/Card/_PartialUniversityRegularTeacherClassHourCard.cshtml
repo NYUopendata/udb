@@ -12,18 +12,21 @@
             else
             {
                 <strong>專任教師平均每週授課時數</strong>
-                <br />
-                <span style="font-size:24px">教授：@String.Format("{0:#,##0.#####}", Model.Professor)小時</span>
-                <br />
-                <span style="font-size:24px">副教授：@String.Format("{0:#,##0.#####}", Model.AssociateProfessor)小時</span>
-                <br />
-                <span style="font-size:24px">助理教授：@String.Format("{0:#,##0.#####}", Model.AssistantProfessor)小時</span>
-                <br />
-                <span style="font-size:24px">講師：@String.Format("{0:#,##0.#####}", Model.Lecturer)小時</span>
-                <br />
-                <span style="font-size:24px">其他教師：@String.Format("{0:#,##0.#####}", Model.Other)小時</span>
-            }
+                if (Model.IsCombine)
+                {
+                    <br />
+                    <span style="font-size:24px">教授：@String.Format("{0:#,##0.#####}", Model.Professor)小時</span>
+                    <br />
+                    <span style="font-size:24px">副教授：@String.Format("{0:#,##0.#####}", Model.AssociateProfessor)小時</span>
+                    <br />
+                    <span style="font-size:24px">助理教授：@String.Format("{0:#,##0.#####}", Model.AssistantProfessor)小時</span>
+                    <br />
+                    <span style="font-size:24px">講師：@String.Format("{0:#,##0.#####}", Model.Lecturer)小時</span>
+                    <br />
+                    <span style="font-size:24px">其他教師：@String.Format("{0:#,##0.#####}", Model.Other)小時</span>
+                }
 
+            }
         </h2>
         <p align="justify">
             <strong>說明：</strong>
@@ -39,6 +42,3 @@
         </div>
     }
 </div>
-
-
-

@@ -25,53 +25,51 @@ namespace IP_Web.Service.Student.OpenData
         public SirdStudySituationDoubleMajorService()
             : this(new SirdStudySituationDoubleMajor())
         {
-
         }
 
         public SirdStudySituationDoubleMajorService(SirdStudySituationDoubleMajor obj)
             : base(obj)
         { }
 
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
-			string[] arStats_Items =  {" "
-													  , "統計說明"
-													  , "一、學年度[歷史資料]：係指【學年度】為篩選條件。"
-													  , "二、學期：係指各學年度上、下學期，上學期為1；下學期為2。"
-													  , "三、設立別：係指【公立、私立】大學校院等分類。"
-													  , "四、學校類別：係指【一般大學、技專校院】等。"
-													  , "五、學校名稱：係指【學校校名】。"
-													  , "六、系所名稱：係指【學校系、所、學位學程】之名稱。"
-													  , "七、學制班別：係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
-													  , "八、修讀雙主修人次：係指學生經行政單位或系所登記確認為具修讀雙主修之【男、女】身份者，包括在學學生以前申請通過者(未達修業期滿)及新申請通過者之人次，但不包括中途放棄及已取得資格者。"
-													  , "九、資料來源：資料由【教育部高教司大學校院校務資料庫】、【教育部技職司技專校院校務資料庫】提供，每年3月及10月統計前一學期資料。"
-						};
-			return arStats_Items;
-		}
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        {
+            string[] arStats_Items =  {" "
+                                                      , "統計說明"
+                                                      , "一、學年度[歷史資料]：係指【學年度】為篩選條件。"
+                                                      , "二、學期：係指各學年度上、下學期，上學期為1；下學期為2。"
+                                                      , "三、設立別：係指【公立、私立】大學校院等分類。"
+                                                      , "四、學校類別：係指【一般大學、技專校院】等。"
+                                                      , "五、學校名稱：係指【學校校名】。"
+                                                      , "六、系所名稱：係指【學校系、所、學位學程】之名稱。"
+                                                      , "七、學制班別：係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
+                                                      , "八、修讀雙主修人次：係指學生經行政單位或系所登記確認為具修讀雙主修之【男、女】身份者，包括在學學生以前申請通過者(未達修業期滿)及新申請通過者之人次，但不包括中途放棄及已取得資格者。"
+                                                      , "九、資料來源：資料由【教育部高教司大學校院校務資料庫】、【教育部技職司技專校院校務資料庫】提供，每年3月及10月統計前一學期資料。"
+                        };
+            return arStats_Items;
+        }
 
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
-		{
-			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度","學期", "設立別"
-						, "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別", "修讀雙主修人次小計"
-					, "修讀雙主修人次男", "修讀雙主修人次女" };
-			return sheet_header;
-		}
+        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        {
+            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度","學期", "設立別"
+                        , "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別", "修讀雙主修人次小計"
+                    , "修讀雙主修人次男", "修讀雙主修人次女" };
+            return sheet_header;
+        }
 
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
-		{
-			string[] columnList = { "YEAR", "SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT" };
-			return columnList;
-		}
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        {
+            string[] columnList = { "YEAR", "SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT" };
+            return columnList;
+        }
 
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			return "學8.修讀雙主修人次-以「系(所)」統計";
-		}
+        public override string ExportSheetFormName(bool IsAuthenticated)
+        {
+            return "學8.修讀雙主修人次-以「系(所)」統計";
+        }
 
-		private SirdStudySituationDoubleMajorParameterRequest parameters;
+        private SirdStudySituationDoubleMajorParameterRequest parameters;
 
-
-		public override IEnumerable<SirdStudySituationDoubleMajorViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<SirdStudySituationDoubleMajorViewModel> FilterExecuting(string Parameter)
         {
             IEnumerable<SirdStudySituationDoubleMajorViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
@@ -126,18 +124,23 @@ namespace IP_Web.Service.Student.OpenData
         public override CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<SirdStudySituationDoubleMajorViewModel> FilterCard = FilterExecuting(Parameter);
-			string[] UniversityArrary = new string[] { "0026", "0027", "0034" };
-			if (UniversityArrary.Contains(parameters.UniversityId))
-				FilterCard = FilterCard.Where(x => x.UNIVERSITY_ID.Equals(parameters.UniversityId));
-			SirdStudySituationDoubleMajorCardModel card = (from filterdata in FilterCard
-                                                           where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR)) && filterdata.SEMESTER.Equals(2)
-                                                           group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                                                           select new SirdStudySituationDoubleMajorCardModel()
-                                                           {
-                                                               Year = TourCard.Key.YEAR,
-                                                               Total = TourCard.Sum(x => x.D_6_COUNT),
-                                                               Definition = "",
-                                                           }).SingleOrDefault();
+            SirdStudySituationDoubleMajorCardModel card = new SirdStudySituationDoubleMajorCardModel();
+            if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                card.IsCombine = false;
+            else
+            {
+                card = (from filterdata in FilterCard
+                        where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR)) && filterdata.SEMESTER.Equals(2)
+                        group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
+                        select new SirdStudySituationDoubleMajorCardModel()
+                        {
+                            Year = TourCard.Key.YEAR,
+                            Total = TourCard.Sum(x => x.D_6_COUNT),
+                            Definition = "",
+                        }).SingleOrDefault();
+                card.IsCombine = true;
+            }
+
             return card;
         }
     }

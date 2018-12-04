@@ -1,7 +1,6 @@
 ﻿@using IP_Web.Service.Student.OpenData.ToruCard;
 @model StatUniversityRegistrationRateCardModel
 
-
 <div class="card h-100">
     <div class="card-body">
         <h2 class="card-title">
@@ -14,10 +13,12 @@
             else
             {
                 <strong>全校新生註冊率</strong>
-                <br />
-                <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.RegistrationRate)%</span>
+                if (Model.IsCombine)
+                {
+                    <br />
+                    <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.RegistrationRate)%</span>
+                }
             }
-
         </h2>
         <p align="justify">
             <strong>說明：</strong>
@@ -31,4 +32,3 @@
         </div>
     }
 </div>
-
