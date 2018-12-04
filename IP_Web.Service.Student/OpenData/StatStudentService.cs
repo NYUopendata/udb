@@ -96,6 +96,8 @@ namespace IP_Web.Service.Student.OpenData
                     AddCondition(x => x.ISCED_ID.StartsWith(parameters.IscedId));
                 if (!string.IsNullOrEmpty(parameters.DepartmentName))
                     AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
+                if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
+                    AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
                 if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
                     AddCondition(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
                 base.CurrentPageNumber = parameters.PageNumber;
@@ -108,13 +110,13 @@ namespace IP_Web.Service.Student.OpenData
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.SORTING_CODE);
         }
 
-		/// <summary>
-		/// GetTourCard新增高雄科技大學三校判斷，若為三校，則再次篩選統計處學校代碼
-		/// </summary>
-		/// <param name="Card"></param>
-		/// <param name="Parameter"></param>
-		/// <returns></returns>
-		public override CardModel GetTourCard(string Card, string Parameter)
+        /// <summary>
+        /// GetTourCard新增高雄科技大學三校判斷，若為三校，則再次篩選統計處學校代碼
+        /// </summary>
+        /// <param name="Card"></param>
+        /// <param name="Parameter"></param>
+        /// <returns></returns>
+        public override CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<StatStudentViewModel> FilterCard = FilterExecuting(Parameter);
             StatStudentCardModel card;
