@@ -2622,7 +2622,7 @@
     <Content Include="Views\Shared\_ResultBaseGrid.cshtml" />
     <Content Include="Views\Report\Student\_PartialStatStudentFilter.cshtml" />
     <Content Include="Views\Shared\_LayoutFormFilter.cshtml" />
-    <Content Include="Views\OpenData\Area_School.cshtml" />
+    <Content Include="Views\OpenData\SearchSchoolByArea.cshtml" />
     <Content Include="Views\OpenData\EDU_SYSTEM.cshtml" />
     <Content Include="Views\OpenData\OpenData_School_List.cshtml" />
     <Content Include="Views\OpenData\StatCardList.cshtml" />

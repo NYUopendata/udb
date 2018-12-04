@@ -55,7 +55,7 @@
             {
                 <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Area" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以地區查詢)</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("Area_School","OpenData",new { City_id= Model.AREA_ID,City_name=Model.AREA_NAME})">@(Model.AREA_NAME)</a>
+                <a href="@Url.Action("SearchSchoolByArea","OpenData",new { City_id= Model.AREA_ID,City_name=Model.AREA_NAME})">@(Model.AREA_NAME)</a>
             }
             else
             {

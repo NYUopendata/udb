@@ -136,7 +136,7 @@ namespace OpenData.Controllers
         /// 使用者從首頁，點擊地區類別下的縣市連結
         /// </summary>
         /// <returns></returns>        
-        public ActionResult Area_School(string City_id, string City_name)
+        public ActionResult SearchSchoolByArea(string City_id, string City_name)
         {
             AreaSchoolViewModel AreaSchoolList = new AreaSchoolViewModel();
             AreaSchoolList.CITY_ID = City_id;

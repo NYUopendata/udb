@@ -40,9 +40,9 @@ namespace OpenData
 
             ///以地區查詢
             routes.MapRoute(
-                name: "Area_School",
+                name: "SearchSchoolByArea",
                 url: "Area/{City_name}/{City_id}",
-                defaults: new { controller = "OpenData", action = "Area_School", id = UrlParameter.Optional }, constraints: new { }, namespaces: new[] { "OpenData.Controllers" });
+                defaults: new { controller = "OpenData", action = "SearchSchoolByArea", id = UrlParameter.Optional }, constraints: new { }, namespaces: new[] { "OpenData.Controllers" });
 
             ///以學制查詢
             routes.MapRoute(
