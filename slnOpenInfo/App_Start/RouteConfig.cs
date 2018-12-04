@@ -46,9 +46,9 @@ namespace OpenData
 
             ///以學制查詢
             routes.MapRoute(
-                name: "EDU_SYSTEM",
+                name: "SearchSchoolByEduSystem",
                 url: "EduSystem/{HEIP_SYSTEM_NAME}/{HEIP_SYSTEM_ID}",
-                defaults: new { controller = "OpenData", action = "EDU_SYSTEM", id = UrlParameter.Optional }, constraints: new { }, namespaces: new[] { "OpenData.Controllers" });
+                defaults: new { controller = "OpenData", action = "SearchSchoolByEduSystem", id = UrlParameter.Optional }, constraints: new { }, namespaces: new[] { "OpenData.Controllers" });
 
             ///以領域查詢
             routes.MapRoute(

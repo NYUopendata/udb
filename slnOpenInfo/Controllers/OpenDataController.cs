@@ -163,7 +163,7 @@ namespace OpenData.Controllers
         /// 使用者從首頁，點擊學位類別下的學位連結
         /// </summary>
         /// <returns></returns>        
-        public ActionResult EDU_SYSTEM(string HEIP_SYSTEM_ID, string HEIP_SYSTEM_NAME)
+        public ActionResult SearchSchoolByEduSystem(string HEIP_SYSTEM_ID, string HEIP_SYSTEM_NAME)
         {
             EduSystemViewModel EduSystemViewModel = new EduSystemViewModel();
 
