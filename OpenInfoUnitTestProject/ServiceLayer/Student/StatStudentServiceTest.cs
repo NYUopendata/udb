@@ -12,14 +12,37 @@ namespace OpenInfoUnitTestProject.ServiceLayer.Student
     [TestClass]
     public class StatStudentServiceTest
     {
+        private string[] YearList => new string[] { "106", "105" };
+
+        [DataTestMethod]
+        public void AddYearCondiftionIsWork()
+        {
+            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("Test");
+            StatStudentService student = new StatStudentService(new StatStudent());
+            //string[] YearList = { "106", "105" };
+
+            //Act
+            student.AddCondition(x => x.ACTIVE.Equals("Y"));
+            student.AddCondition(x => YearList.Contains(x.YEAR.ToString()));
+            var Except = student.FilterResult.Select(x => new { YEAR = x.YEAR }).Distinct();
+            var YearIsExist = false;
+            if (Except.Any(x => YearList.Contains(x.YEAR.ToString())))
+                YearIsExist = true;
+
+            //Assert
+            Assert.AreNotEqual(0, student.FilterResult.Count());
+            Assert.IsFalse(student.FilterResult.Any(x => x.ACTIVE.Equals("N")));
+            Assert.IsTrue(YearIsExist);
+        }
+
         [TestMethod]
-        public void AddConditionIsWork()
+        public void AddUniversityConditionIsWork()
         {
             //Arrang
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("Test");
             StatStudentService student = new StatStudentService(new StatStudent());
-            string[] UniversityIdList = { "0001", "0002"};
+            string[] UniversityIdList = { "0001", "0002" };
 
             //Act
             student.AddCondition(x => x.ACTIVE.Equals("Y"));
@@ -27,7 +50,7 @@ namespace OpenInfoUnitTestProject.ServiceLayer.Student
             var Except = student.FilterResult.Select(x => new { UNIVERSITY_ID = x.UNIVERSITY_ID }).Distinct();
 
             //Assert
-            Assert.AreNotEqual(0,student.FilterResult.Count());
+            Assert.AreNotEqual(0, student.FilterResult.Count());
             Assert.IsFalse(student.FilterResult.Any(x => x.ACTIVE.Equals("N")));
             Assert.AreEqual(UniversityIdList.Length, Except.Count());
         }
