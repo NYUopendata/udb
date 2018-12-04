@@ -63,13 +63,7 @@ namespace IP_Web.Service.Common.Email.Template
     </tbody>
 </table>
 <br />
-<p style = {'"'}margin-left:60px{'"'}>敬請 道安</p>
-    <br />
-<p style ={'"'}
-float:right{'"'}>大專校院校務資訊公開作業小組 敬上</p>
-<br />
-<br/>
-<br />
+<p style ={'"'}float:right{'"'}>大專校院校務資訊公開作業小組 敬上</p>
 <table style ={'"'}float:right{'"'}>
         <tr>
             <td>------------------------------------------------------------------</td>

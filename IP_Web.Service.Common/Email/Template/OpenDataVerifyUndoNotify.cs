@@ -37,13 +37,8 @@ namespace IP_Web.Service.Common.Email.Template
 {UndoReportList}
 <p>請貴校務必於12/17下午5時前，完成相關表冊數據檢核及完成上傳核章總表。</p>
 <br />
-<p style = {'"'}margin-left:60px{'"'}>敬請 道安</p>
-<br />
-<p style ={'"'}float:right{'"'}>大專校院校務資訊公開作業小組 敬上</p>
-<br />
-<br />
-<br />
-<table style ={'"'}float:right{'"'}>
+<p style ={'"'}margin-left:0px{'"'}>大專校院校務資訊公開作業小組 敬上</p>
+<table style ={'"'}float:left{'"'}>
         <tr>
             <td>------------------------------------------------------------------</td>
         </tr>

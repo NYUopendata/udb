@@ -10,15 +10,13 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Common.Email
 {
-
-
     public class EmailService : INotificationService
     {
         private readonly IEmailNotification _emailNotification;
 
         private Result ErrorList;
 
-        public static Result IsValidEmail(string Email,string Who)
+        public static Result IsValidEmail(string Email, string Who)
         {
             if (String.IsNullOrEmpty(Email))
                 return new Result { Level = ResultLevel.Warning, Success = false, Messages = $"{Who}電子信箱不可為空" };
@@ -26,7 +24,7 @@ namespace IP_Web.Service.Common.Email
             Regex reg = new Regex(pattern, RegexOptions.Compiled | RegexOptions.IgnoreCase);
             if (!reg.IsMatch(Email))
                 return new Result { Level = ResultLevel.Warning, Success = false, Messages = $"{Who}電子信箱格式錯誤" };
-            return new Result { Level = ResultLevel.Success , Success =true, Messages = $"{Who}電子信箱格式正確" }; ;
+            return new Result { Level = ResultLevel.Success, Success = true, Messages = $"{Who}電子信箱格式正確" }; ;
         }
 
         public EmailService(IEmailNotification emailNotification)
@@ -34,17 +32,18 @@ namespace IP_Web.Service.Common.Email
             _emailNotification = emailNotification;
             ErrorList = new Result();
         }
+
         public Result Send()
         {
             if (_emailNotification is null)
                 ErrorList.InnerResults.Add(new Result { Level = ResultLevel.Danger, Success = false, Messages = "IEmailNotification物件未實體化" });
             ErrorList.InnerResults.Add(IsValidEmail(_emailNotification.To, "寄件者"));
             ErrorList.InnerResults.Add(IsValidEmail(_emailNotification.Email, "收件者"));
-            if(string.IsNullOrEmpty(_emailNotification.Subject))
+            if (string.IsNullOrEmpty(_emailNotification.Subject))
                 ErrorList.InnerResults.Add(new Result { Level = ResultLevel.Danger, Success = false, Messages = "主旨不可為空白，請填寫主旨" });
             if (string.IsNullOrEmpty(_emailNotification.Body))
                 ErrorList.InnerResults.Add(new Result { Level = ResultLevel.Danger, Success = false, Messages = "信件內容為空白，請填寫內容" });
-            if(ErrorList.InnerResults.Any(x=>x.Success.Equals(false)))
+            if (ErrorList.InnerResults.Any(x => x.Success.Equals(false)))
             {
                 ErrorList.Level = ResultLevel.Warning;
                 ErrorList.Success = false;
@@ -53,6 +52,7 @@ namespace IP_Web.Service.Common.Email
             using (var mail = new MailMessage())
             {
                 mail.To.Add(_emailNotification.Email);
+                mail.CC.Add(_emailNotification.To);
                 mail.From = new MailAddress(_emailNotification.To);
                 mail.Subject = _emailNotification.Subject;
                 mail.Body = _emailNotification.Body;
@@ -60,12 +60,14 @@ namespace IP_Web.Service.Common.Email
 
                 try
                 {
-                    SmtpClient smtpClient = new SmtpClient();
-                    smtpClient.Host = "webmail.yuntech.edu.tw";
-                    smtpClient.Port = 25;
-                    smtpClient.UseDefaultCredentials = false;
-                    smtpClient.Credentials = new System.Net.NetworkCredential("opendata", "5tgb^YHN");
-                    smtpClient.EnableSsl = false;
+                    SmtpClient smtpClient = new SmtpClient
+                    {
+                        Host = "webmail.yuntech.edu.tw",
+                        Port = 25,
+                        UseDefaultCredentials = false,
+                        Credentials = new System.Net.NetworkCredential("opendata", "5tgb^YHN"),
+                        EnableSsl = false
+                    };
                     smtpClient.Send(mail);
                 }
                 catch (SmtpException ex)
