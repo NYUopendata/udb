@@ -288,16 +288,16 @@ namespace OpenData.Controllers
 		/// <summary>
 		/// 處理快速查詢        
 		/// </summary>
-		/// <returns>快速查詢學校,20181016更新取IP動態值,20181204 加入高雄三校</returns>  
+		/// <returns>快速查詢學校,20181016更新取IP動態值,20181204 加入高雄三校,20181204發佈後移除高雄三校</returns>  
 		[ValidateInput(false)]
 		//[AjaxValidateAntiForgeryTokenAttribute]
 		//[Throttle(TimeUnit = TimeUnit.Minute, Count = 60)]
 		public ActionResult QuickSearch(string KeyWord)
 		{
-			OpenData_School_List_ViewModel OpenData_School_List = new OpenData_School_List_ViewModel();
+			OpenData_School_List_ViewModel UniversityList = new OpenData_School_List_ViewModel();
 			var UniversityMtl = ContextManager.GetObjectSet(new IP_Web.DataAccess.IP.SBRD_UNIVERSITY_MTL(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).OrderBy(x => x.UNIVERSITY_SERIAL_KEY).AsNoTracking().ToList();
 
-			OpenData_School_List.School_List = (from stat in HeipDb.OPENDATA_B_SBRD_UNIVERSITY_MTL
+			UniversityList.School_List = (from stat in HeipDb.OPENDATA_B_SBRD_UNIVERSITY_MTL
 												where stat.UNIVERSITY_STATE.Equals("Current") && stat.UNIVERSITY_TYPE != "Air"
 												// && !stat.UNIVERSITY_KEY.Equals("00001476A5D4")
 												//|| stat.UNIVERSITY_GROUP_KEY.Equals("00001476A5D4")
@@ -326,11 +326,11 @@ namespace OpenData.Controllers
 			{
 				foreach (var obj in keywordlist)
 				{
-					OpenData_School_List.School_List = OpenData_School_List.School_List.Where(u => u.UNIVERSITY_NAME.Contains(obj));
+					UniversityList.School_List = UniversityList.School_List.Where(u => u.UNIVERSITY_NAME.Contains(obj));
 				}
 			}
 
-			return View("~/Views/OpenData/OpenData_School_List.cshtml", OpenData_School_List);
+			return View("~/Views/OpenData/UniversityList.cshtml", UniversityList);
 		}
 
         protected override void OnException(ExceptionContext filterContext)
