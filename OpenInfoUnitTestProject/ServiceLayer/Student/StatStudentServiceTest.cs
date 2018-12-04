@@ -3,9 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using IP_Web.Domain.Student.OpenData;
+using IP_Web.Domain.System;
 using IP_Web.Service.Student.OpenData;
+using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.Service.Student.OpenData.ViewModel;
+using IP_Web.Service.System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Newtonsoft.Json;
+using OpenData.Models.ComBoBoxList;
 
 namespace OpenInfoUnitTestProject.ServiceLayer.Student
 {
@@ -24,7 +29,7 @@ namespace OpenInfoUnitTestProject.ServiceLayer.Student
             //Act
             student.AddCondition(x => x.ACTIVE.Equals("Y"));
             student.AddCondition(x => YearList.Contains(x.YEAR.ToString()));
-            var Except = student.FilterResult.Select(x => new { YEAR = x.YEAR }).Distinct();
+            var Except = student.FilterResult.Select(x => new { x.YEAR }).Distinct();
             var YearIsExist = false;
             if (Except.Any(x => YearList.Contains(x.YEAR.ToString())))
                 YearIsExist = true;
@@ -47,12 +52,43 @@ namespace OpenInfoUnitTestProject.ServiceLayer.Student
             //Act
             student.AddCondition(x => x.ACTIVE.Equals("Y"));
             student.AddCondition(x => UniversityIdList.Contains(x.UNIVERSITY_ID));
-            var Except = student.FilterResult.Select(x => new { UNIVERSITY_ID = x.UNIVERSITY_ID }).Distinct();
+            var Except = student.FilterResult.Select(x => new { x.UNIVERSITY_ID }).Distinct();
 
             //Assert
             Assert.AreNotEqual(0, student.FilterResult.Count());
             Assert.IsFalse(student.FilterResult.Any(x => x.ACTIVE.Equals("N")));
             Assert.AreEqual(UniversityIdList.Length, Except.Count());
+        }
+
+        [DataTestMethod]
+        [DataRow("00001476A5D4")]
+        [DataRow("000012CE619D")]
+        public void TourCardisCombine(string UniversityKey)
+        {
+            //Arrang
+            //製作假的HttpContext
+            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("Test");
+            StatStudentService student = new StatStudentService(new StatStudent());
+            UniversityMtlService University = new UniversityMtlService(new UniversityMtl(), new UniversityMtlLog());
+            StudentParameterRequest Param = new StudentParameterRequest();
+
+            //Act
+            bool MergeredUniversity = University.GetAll(x => x.UNIVERSITY_STATE.Equals("Mergered")).Any(x => x.UNIVERSITY_GROUP_KEY.Equals(UniversityKey));
+            Param.UniversityKey = UniversityKey;
+            string Parameter = JsonConvert.SerializeObject(Param);
+            bool CardInfoIsCombine = student.GetTourCard(string.Empty, Parameter).IsCombine;
+
+            //Assert
+            switch (MergeredUniversity)
+            {
+                case true:
+                    Assert.IsFalse(CardInfoIsCombine);
+                    break;
+
+                case false:
+                    Assert.IsTrue(CardInfoIsCombine);
+                    break;
+            }
         }
     }
 }
