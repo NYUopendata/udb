@@ -188,28 +188,35 @@ namespace ImportExcel.OpenData.School
                             objRequirement.Period = cellValue;
                     }
                     Regex DateTimeNumberFormat = new Regex("^[0-9]*$");
+                    string PeriodYear, PeriodMonth, PeriodDay = string.Empty;
                     if (HeaderValue.Trim() == "本屆任期起日")
                     {
-                        if (!string.IsNullOrEmpty(cellValue.ToString()) && DateTimeNumberFormat.IsMatch(cellValue))
+                        if (!string.IsNullOrEmpty(cellValue.ToString()) && DataSource.Equals("TVEDB") && DateTimeNumberFormat.IsMatch(cellValue))
                         {
                             DateTime BeginDate = DateTime.FromOADate(double.Parse(cellValue.ToString()));
                             objRequirement.BeginDate = BeginDate.ToString("yyyy/MM/dd");
                         }
                         else
                         {
-                            objRequirement.BeginDate = cellValue;
+                            PeriodYear = (int.Parse(cellValue.Substring(0, 3)) + 1911).ToString();
+                            PeriodMonth = cellValue.Substring(3, 2);
+                            PeriodDay = cellValue.Substring(5, 2);
+                            objRequirement.BeginDate = $"{PeriodYear}/{PeriodMonth}/{PeriodDay}";
                         }
                     }
                     if (HeaderValue.Trim() == "本屆任期迄日")
                     {
-                        if (!string.IsNullOrEmpty(cellValue.ToString()) && DateTimeNumberFormat.IsMatch(cellValue))
+                        if (!string.IsNullOrEmpty(cellValue.ToString()) && DataSource.Equals("TVEDB") && DateTimeNumberFormat.IsMatch(cellValue))
                         {
                             DateTime EndDate = DateTime.FromOADate(double.Parse(cellValue.ToString()));
                             objRequirement.EndDate = EndDate.ToString("yyyy/MM/dd");
                         }
                         else
                         {
-                            objRequirement.EndDate = cellValue;
+                            PeriodYear = (int.Parse(cellValue.Substring(0, 3)) + 1911).ToString();
+                            PeriodMonth = cellValue.Substring(3, 2);
+                            PeriodDay = cellValue.Substring(5, 2);
+                            objRequirement.EndDate = $"{PeriodYear}/{PeriodMonth}/{PeriodDay}";
                         }
                     }
                 }
@@ -232,8 +239,8 @@ namespace ImportExcel.OpenData.School
                     if (DateTime.Parse(objRequirement.EndDate.ToString()) > DateTime.Now.AddYears(4))
                         Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期迄日超過現在日期4年後以上");
                     bool TodayIsBetweenBeginDateAndEndDate = false;
-                    if (DateTime.Now > DateTime.Parse(objRequirement.BeginDate.ToString()))
-                        if (DateTime.Now < DateTime.Parse(objRequirement.EndDate.ToString()))
+                    if (DateTime.Parse("2018/10/15") > DateTime.Parse(objRequirement.BeginDate.ToString()))
+                        if (DateTime.Parse("2018/10/15") < DateTime.Parse(objRequirement.EndDate.ToString()))
                             TodayIsBetweenBeginDateAndEndDate = true;
                     if (!TodayIsBetweenBeginDateAndEndDate)
                         Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起迄日未包含現在日期");
@@ -251,7 +258,9 @@ namespace ImportExcel.OpenData.School
                 }
                 else
                 {
-                    if (objRequirement.Status.Equals("Director") || objRequirement.Status.Contains("Controller"))
+                    if (objRequirement.Status.Equals("Director"))
+                        requirementList.Add(objRequirement);
+                    if (objRequirement.Status.Contains("Controller"))
                         requirementList.Add(objRequirement);
                 }
             }
@@ -278,7 +287,7 @@ namespace ImportExcel.OpenData.School
                 dr["CORPORATE_NAME"] = data.CorporateName;
                 dr["STATUS"] = data.Status;
                 dr["GENDER"] = data.Gender;
-                dr["NAME"] = data.Name;
+                dr["NAME"] = data.Name.ToString();
                 dr["PERIOD"] = data.Period;
                 dr["BEGIN_DATE"] = data.BeginDate;
                 dr["END_DATE"] = data.EndDate;
@@ -306,7 +315,7 @@ namespace ImportExcel.OpenData.School
             obj.Columns.Add("CORPORATE_NAME");
             obj.Columns.Add("STATUS");
             obj.Columns.Add("GENDER");
-            obj.Columns.Add("NAME");
+            obj.Columns.Add("NAME", typeof(string));
             obj.Columns.Add("PERIOD");
             obj.Columns.Add("BEGIN_DATE");
             obj.Columns.Add("END_DATE");
