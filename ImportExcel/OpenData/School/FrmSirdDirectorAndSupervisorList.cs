@@ -10,6 +10,7 @@ using System.Data;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace ImportExcel.OpenData.School
@@ -186,34 +187,64 @@ namespace ImportExcel.OpenData.School
                         else
                             objRequirement.Period = cellValue;
                     }
+                    Regex DateTimeNumberFormat = new Regex("^[0-9]*$");
                     if (HeaderValue.Trim() == "本屆任期起日")
                     {
-                        objRequirement.BeginDate = cellValue.ToString();
+                        if (!string.IsNullOrEmpty(cellValue.ToString()) && DateTimeNumberFormat.IsMatch(cellValue))
+                        {
+                            DateTime BeginDate = DateTime.FromOADate(double.Parse(cellValue.ToString()));
+                            objRequirement.BeginDate = BeginDate.ToString("yyyy/MM/dd");
+                        }
+                        else
+                        {
+                            objRequirement.BeginDate = cellValue;
+                        }
                     }
                     if (HeaderValue.Trim() == "本屆任期迄日")
                     {
-                        objRequirement.EndDate = cellValue.ToString();
+                        if (!string.IsNullOrEmpty(cellValue.ToString()) && DateTimeNumberFormat.IsMatch(cellValue))
+                        {
+                            DateTime EndDate = DateTime.FromOADate(double.Parse(cellValue.ToString()));
+                            objRequirement.EndDate = EndDate.ToString("yyyy/MM/dd");
+                        }
+                        else
+                        {
+                            objRequirement.EndDate = cellValue;
+                        }
                     }
                 }
 
                 #endregion Cell填值
 
                 if (string.IsNullOrEmpty(objRequirement.CorporateName))
-                    Console.WriteLine(string.Format("學校代碼：{0}；學校財團法人名稱：{1}", objRequirement.UniversityId, "空白"));
+                    Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；學校財團法人名稱：{ "空白"}");
                 if (string.IsNullOrEmpty(objRequirement.Gender))
-                    Console.WriteLine(string.Format("學校代碼：{0}；性別：{1}", objRequirement.UniversityId, "空白"));
-                if (string.IsNullOrEmpty(objRequirement.BeginDate))
-                    Console.WriteLine(string.Format("學校代碼：{0}；本屆任期起日：{1}", objRequirement.UniversityId, "空白"));
-                if (string.IsNullOrEmpty(objRequirement.EndDate))
-                    Console.WriteLine(string.Format("學校代碼：{0}；本屆任期迄日：{1}", objRequirement.UniversityId, "空白"));
+                    Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；性別：{ "空白"}");
+                if (string.IsNullOrEmpty(objRequirement.BeginDate) || string.IsNullOrEmpty(objRequirement.EndDate))
+                    Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起日或本屆任期迄日：{ "空白"}");
+                else
+                {
+                    if (DateTime.Parse(objRequirement.EndDate.ToString()) < DateTime.Parse(objRequirement.BeginDate.ToString()))
+                        Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期迄日<本屆任期起日");
+                    if (DateTime.Parse(objRequirement.BeginDate.ToString()) < DateTime.Now.AddYears(-4))
+                        Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起日超過現在日期4年前以上");
 
+                    if (DateTime.Parse(objRequirement.EndDate.ToString()) > DateTime.Now.AddYears(4))
+                        Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期迄日超過現在日期4年後以上");
+                    bool TodayIsBetweenBeginDateAndEndDate = false;
+                    if (DateTime.Now > DateTime.Parse(objRequirement.BeginDate.ToString()))
+                        if (DateTime.Now < DateTime.Parse(objRequirement.EndDate.ToString()))
+                            TodayIsBetweenBeginDateAndEndDate = true;
+                    if (!TodayIsBetweenBeginDateAndEndDate)
+                        Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起迄日未包含現在日期");
+                }
                 if (objRequirement.Status.Equals("Controller") || objRequirement.Status.Equals("PublicController"))
                     objRequirement.Period = "...";
 
                 if (requirementList.Any(x => x.UniversityId.Equals(objRequirement.UniversityId) && x.Name.Equals(objRequirement.Name)
                 && x.Status.Equals(objRequirement.Status) && x.Gender.Equals(objRequirement.Gender) && x.Period.Equals(objRequirement.Period)))
                 {
-                    string ErrorMsg = string.Format("資料行：{0}行重覆", row.RowNum + 1, objRequirement.UniversityId);
+                    string ErrorMsg = $"資料行：{row.RowNum + 1}行重覆；姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期迄日超過現在日期4年後以上";
                     Console.WriteLine(ErrorMsg);
                     Agent_Conn.ActiveucClient.SetErrMsg(ErrorMsg);
                     Agent_Conn.ActiveucClient.WriteLog();
