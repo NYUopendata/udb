@@ -114,20 +114,25 @@
                         </a>*@
                 </div>
                 <ul class="nav navbar-nav navbar-right">
-                    <li>
-                        <a href="/Index" style="">
-                            <i class="fa fa-home" aria-hidden="true"></i>
-                            @*new首頁*@
-                            @*學門查詢*@
-                            首頁
-                        </a>
-                    </li>
-                    @*<li>
-                            <a href="/Notice">
-                                <i class="glyphicon glyphicon-bullhorn" aria-hidden="true"></i>
-                                公告
+                    @if (!User.Identity.IsAuthenticated)
+                    {
+                        <li>
+                            <a href="/Index" style="">
+                                <i class="fa fa-home" aria-hidden="true"></i>
+                                @*new首頁*@
+                                @*學門查詢*@
+                                首頁
                             </a>
-                        </li>*@
+                        </li>
+                    }
+
+
+                    @*<li>
+            <a href="/Notice">
+                <i class="glyphicon glyphicon-bullhorn" aria-hidden="true"></i>
+                公告
+            </a>
+        </li>*@
 
                     <li>
                         <a href="/Sitemap">
@@ -148,26 +153,26 @@
                             連絡我們
                         </a>
                     </li>
-                    @*<li>
+                    <li>
                         @Html.Partial("_LoginPartial")
-                    </li>*@
+                    </li>
                     @*<li class="dropdown">
-                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">資料查詢<b class="caret"></b></a>
-                            <ul class="dropdown-menu">
-                                <li>
-                                    <a href="/Ulist/Query">快速查詢</a>
-                                </li>
-                                <li>
-                                    <a href="/Ulist/Query">進階查詢</a>
-                                </li>
-                                <li><a href="/Ulist/Query">教師查詢</a></li>
-                                <li><a href="/Ulist/Discipline">以學門查詢</a></li>
-                                <li><a href="/Ulist/Area">以地區查詢</a></li>
-                            </ul>
-                        </li>*@
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown">資料查詢<b class="caret"></b></a>
+            <ul class="dropdown-menu">
+                <li>
+                    <a href="/Ulist/Query">快速查詢</a>
+                </li>
+                <li>
+                    <a href="/Ulist/Query">進階查詢</a>
+                </li>
+                <li><a href="/Ulist/Query">教師查詢</a></li>
+                <li><a href="/Ulist/Discipline">以學門查詢</a></li>
+                <li><a href="/Ulist/Area">以地區查詢</a></li>
+            </ul>
+        </li>*@
 
                     @*<li><a href="/Ulist/UniversityMap">大學校院分佈圖</a></li>
-                        <li><a href="/Ulist/Download">相關下載</a></li>*@
+        <li><a href="/Ulist/Download">相關下載</a></li>*@
                 </ul>
             </div>
             <!-- /.navbar-collapse -->
