@@ -73,13 +73,13 @@ namespace OpenInfoUnitTestProject.ServiceLayer.Student
             StudentParameterRequest Param = new StudentParameterRequest();
 
             //Act
-            bool MergeredUniversity = University.GetAll(x => x.UNIVERSITY_STATE.Equals("Mergered")).Any(x => x.UNIVERSITY_GROUP_KEY.Equals(UniversityKey));
+            bool IsMergeredUniversity = University.GetAll(x => x.UNIVERSITY_STATE.Equals("Mergered")).Any(x => x.UNIVERSITY_GROUP_KEY.Equals(UniversityKey));
             Param.UniversityKey = UniversityKey;
             string Parameter = JsonConvert.SerializeObject(Param);
             bool CardInfoIsCombine = student.GetTourCard(string.Empty, Parameter).IsCombine;
 
             //Assert
-            switch (MergeredUniversity)
+            switch (IsMergeredUniversity)
             {
                 case true:
                     Assert.IsFalse(CardInfoIsCombine);
