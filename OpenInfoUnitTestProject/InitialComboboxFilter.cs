@@ -27,6 +27,32 @@ namespace OpenInfoUnitTestProject
             return GetFilter();
         }
 
+        public string GetMergeredSchoolList()
+        {
+            string[] MergeredSchool = { "00001476A5D4" };
+
+            string Parameter = string.Empty;
+            StudentParameterRequest Param = new StudentParameterRequest();            
+            //Param.UniversityList = GetMergeredUniversityList();
+            Param.UniversityList = MergeredSchool;
+            
+            Parameter = JsonConvert.SerializeObject(Param);
+            return Parameter;
+        }
+
+        public string GetNoMergeredSchoolList()
+        {
+            string[] MergeredSchool = { "000012CE619D" };
+
+            string Parameter = string.Empty;
+            StudentParameterRequest Param = new StudentParameterRequest();
+            //Param.UniversityList = GetMergeredUniversityList();
+            Param.UniversityList = MergeredSchool;
+
+            Parameter = JsonConvert.SerializeObject(Param);
+            return Parameter;
+        }
+
         private string GetFilter()
         {
             string Parameter = string.Empty;
@@ -51,10 +77,26 @@ namespace OpenInfoUnitTestProject
             return UniversityType;
         }
 
-    private string[] GetUniversityList()
+        private string[] GetUniversityList()
         {
             return DropDownList.GetUniversityList().Select(x => x.UNIVERSITY_KEY).ToArray();
         }
+
+        //private string[] GetMergeredUniversityList()
+        //{
+        //    var allowedUniversityType = new[] { "Reg", "Rel", "Tech" };
+
+        //    using (IP_Web.DataAccess.IP.IPEntities db = (IP_Web.DataAccess.IP.IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))
+        //    {
+        //        var query = (from opendataStudent in db.SBRD_UNIVERSITY_MTL
+        //                     where opendataStudent.ACTIVE.Equals("Y") && allowedUniversityType.Contains(opendataStudent.UNIVERSITY_TYPE) && opendataStudent.UNIVERSITY_STATE.Equals("Mergered")
+        //                     select opendataStudent.UNIVERSITY_KEY).Distinct().AsNoTracking().ToList();
+
+        //        db.Dispose();
+
+        //        return query.ToArray();
+        //    }
+        //}
 
         private string[] GetEduSystem()
         {

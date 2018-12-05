@@ -4,18 +4,21 @@
     <div class="card-body">
         <h2 class="card-title">
             @if (Model == null)
+    {
+        <strong>負債占總資產比率</strong>
+        <br />
+        <span style="font-size:24px"> 無相關數據</span>
+    }
+    else
+    {
+            <strong>負債占總資產比率</strong>
+            <br />
+            if (Model.IsCombine == true)
             {
-                <strong>負債占總資產比率</strong>
-                <br />
-                <span style="font-size:24px"> 無相關數據</span>
+
+                    <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.DebtsRatio.ToString()) %</span>
             }
-            else
-            {
-                <strong>負債占總資產比率</strong>
-                <br />
-                <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.DebtsRatio.ToString()) %</span>
-                @*@String.Format("{0:#,##0.#####}", double.Parse(Model.DebtsRatio.ToString())) <span>%</span>*@
-            }
+    }
 
         </h2>
         <p align="justify">

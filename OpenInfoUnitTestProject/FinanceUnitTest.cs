@@ -1,5 +1,6 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.DataAccess.Heip_Test;
+using IP_Web.Service.Finance.OpenData;
 using IP_Web.Service.Finance.OpenData.ViewModel;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Newtonsoft.Json;
@@ -96,12 +97,18 @@ namespace OpenInfoUnitTestProject
                 var actual2 = new AccountingTuitionsFeesIncomeController().FilterExecuting("").ToList();
                 Assert.AreEqual(actual1.Count(), actual2.Count());
             }
-            
 
-			
 
-			//關閉資料庫連線
-			HeipDb.Dispose(); HeipTestDb.Dispose();
+            //檢核合併校：若學校為合併前的校，IsCombine應該為False
+            var MergeredSchoolList = new AccountingBalanceSheetService().GetTourCard("Parameter", combox.GetMergeredSchoolList());
+            Assert.IsFalse(MergeredSchoolList.IsCombine);
+            //檢核合併校：若學校為非合併校，IsCombine應該為True
+            var NoMergeredSchoolList = new AccountingBalanceSheetService().GetTourCard("Parameter", combox.GetNoMergeredSchoolList());
+            Assert.IsTrue(NoMergeredSchoolList.IsCombine);
+
+
+            //關閉資料庫連線
+            HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
         [TestMethod]
@@ -135,12 +142,17 @@ namespace OpenInfoUnitTestProject
                 var actual2 = new AccountingBalanceSheetController().FilterExecuting("").ToList();
                 Assert.AreEqual(actual1.Count(), actual2.Count());
             }
-            
 
-			
 
-			//關閉資料庫連線
-			HeipDb.Dispose(); HeipTestDb.Dispose();
+            //檢核合併校：若學校為合併前的校，IsCombine應該為False
+            var MergeredSchoolList = new AccountingBalanceSheetService().GetTourCard("Parameter", combox.GetMergeredSchoolList());
+            Assert.IsFalse(MergeredSchoolList.IsCombine);
+            //檢核合併校：若學校為非合併校，IsCombine應該為True
+            var NoMergeredSchoolList = new AccountingBalanceSheetService().GetTourCard("Parameter", combox.GetNoMergeredSchoolList());
+            Assert.IsTrue(NoMergeredSchoolList.IsCombine);
+
+            //關閉資料庫連線
+            HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
         [TestMethod]
@@ -289,12 +301,18 @@ namespace OpenInfoUnitTestProject
                 var actual2 = new AccountingCashFlowsStatementController().FilterExecuting("").ToList();
                 Assert.AreEqual(actual1.Count(), actual2.Count());
             }
-            
 
-			
 
-			//關閉資料庫連線
-			HeipDb.Dispose(); HeipTestDb.Dispose();
+            //檢核合併校：若學校為合併前的校，IsCombine應該為False
+            var MergeredSchoolList = new AccountingBalanceSheetService().GetTourCard("Parameter", combox.GetMergeredSchoolList());
+            Assert.IsFalse(MergeredSchoolList.IsCombine);
+            //檢核合併校：若學校為非合併校，IsCombine應該為True
+            var NoMergeredSchoolList = new AccountingBalanceSheetService().GetTourCard("Parameter", combox.GetNoMergeredSchoolList());
+            Assert.IsTrue(NoMergeredSchoolList.IsCombine);
+
+
+            //關閉資料庫連線
+            HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
         [TestMethod]
@@ -328,12 +346,17 @@ namespace OpenInfoUnitTestProject
                 var actual2 = new AccountingPrivateTuitionsFeesIncomeController().FilterExecuting("").ToList();
                 Assert.AreEqual(actual1.Count(), actual2.Count());
             }
-            
 
-			
 
-			//關閉資料庫連線
-			HeipDb.Dispose(); HeipTestDb.Dispose();
+            //檢核合併校：若學校為合併前的校，IsCombine應該為False
+            var MergeredSchoolList = new AccountingBalanceSheetService().GetTourCard("Parameter", combox.GetMergeredSchoolList());
+            Assert.IsFalse(MergeredSchoolList.IsCombine);
+            //檢核合併校：若學校為非合併校，IsCombine應該為True
+            var NoMergeredSchoolList = new AccountingBalanceSheetService().GetTourCard("Parameter", combox.GetNoMergeredSchoolList());
+            Assert.IsTrue(NoMergeredSchoolList.IsCombine);
+
+            //關閉資料庫連線
+            HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
         [TestMethod]
@@ -367,11 +390,18 @@ namespace OpenInfoUnitTestProject
                 var actual2 = new AccountingPrivateBalanceSheetController().FilterExecuting("").ToList();
                 Assert.AreEqual(actual1.Count(), actual2.Count());
             }
-            
 
-			
-			//關閉資料庫連線
-			HeipDb.Dispose(); HeipTestDb.Dispose();
+
+            //檢核合併校：若學校為合併前的校，IsCombine應該為False
+            var MergeredSchoolList = new AccountingBalanceSheetService().GetTourCard("Parameter", combox.GetMergeredSchoolList());
+            Assert.IsFalse(MergeredSchoolList.IsCombine);
+            //檢核合併校：若學校為非合併校，IsCombine應該為True
+            var NoMergeredSchoolList = new AccountingBalanceSheetService().GetTourCard("Parameter", combox.GetNoMergeredSchoolList());
+            Assert.IsTrue(NoMergeredSchoolList.IsCombine);
+
+
+            //關閉資料庫連線
+            HeipDb.Dispose(); HeipTestDb.Dispose();
 		}
 
         [TestMethod]

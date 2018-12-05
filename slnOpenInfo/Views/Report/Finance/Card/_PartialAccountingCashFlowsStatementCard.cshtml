@@ -11,9 +11,13 @@
             }
             else
             {
-                <strong>國立學校可用資金</strong>
-                <br />
-                <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Math.Round(double.Parse(Model.AvailableFunds.ToString()), MidpointRounding.AwayFromZero))  (千元)</span>
+                    <strong>國立學校可用資金</strong>
+                    <br />
+                    if (Model.IsCombine == true)
+                    {
+                            <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Math.Round(double.Parse(Model.AvailableFunds.ToString()), MidpointRounding.AwayFromZero))  (千元)</span>
+                    }
+
             }
 
         </h2>

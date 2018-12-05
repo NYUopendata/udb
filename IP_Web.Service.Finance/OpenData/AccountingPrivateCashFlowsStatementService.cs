@@ -122,17 +122,24 @@ namespace IP_Web.Service.Finance.OpenData
         public override CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<AccountingCashFlowsStatementViewModel> FilterCard = FilterExecuting(Parameter);
-			string[] UniversityArrary = new string[] { "0026", "0027", "0034" };
-			if (UniversityArrary.Contains(parameters.UniversityId))
-				FilterCard = FilterCard.Where(x => x.UNIVERSITY_ID.Equals(parameters.UniversityId));
-			PrivateAccountingCashFlowsStatementCardModel card = (from filterdata in FilterCard
-                                                                 where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
-                                                                 select new PrivateAccountingCashFlowsStatementCardModel()
-                                                                 {
-                                                                     Year = filterdata.YEAR,
-                                                                     AvailableFunds = filterdata.D_5_COUNT,
-                                                                     Definition = "",
-                                                                 }).SingleOrDefault();
+            PrivateAccountingCashFlowsStatementCardModel card = new PrivateAccountingCashFlowsStatementCardModel();
+            if (FilterCard.Select(x => new { university_id = x.UNIVERSITY_ID }).Distinct().Count() > 1)
+            {
+                card.IsCombine = false;
+            }
+            else
+            {
+                card = (from filterdata in FilterCard
+                        where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
+                        select new PrivateAccountingCashFlowsStatementCardModel()
+                        {
+                            Year = filterdata.YEAR,
+                            AvailableFunds = filterdata.D_5_COUNT,
+                            Definition = "",
+                        }).SingleOrDefault();
+
+                card.IsCombine = true;
+            }
             return card;
         }
     }

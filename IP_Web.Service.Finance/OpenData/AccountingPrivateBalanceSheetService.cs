@@ -105,16 +105,23 @@ namespace IP_Web.Service.Finance.OpenData
         public override CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<AccountingBalanceSheetViewModel> FilterCard = FilterExecuting(Parameter);
-			string[] UniversityArrary = new string[] { "0026", "0027", "0034" };
-			if (UniversityArrary.Contains(parameters.UniversityId))
-				FilterCard = FilterCard.Where(x => x.UNIVERSITY_ID.Equals(parameters.UniversityId));
-			AccountingBalanceSheetCardModel card = (from filterdata in FilterCard
-                                                    select new AccountingBalanceSheetCardModel()
-                                                    {
-                                                        Year = filterdata.YEAR,
-                                                        DebtsRatio = filterdata.D_7_COUNT,
-                                                        Definition = "",
-                                                    }).SingleOrDefault();
+            AccountingBalanceSheetCardModel card = new AccountingBalanceSheetCardModel();
+            if (FilterCard.Select(x => new { university_id = x.UNIVERSITY_ID }).Distinct().Count() > 1)
+            {
+                card.IsCombine = false;
+            }
+            else
+            {
+                card = (from filterdata in FilterCard
+                        select new AccountingBalanceSheetCardModel()
+                        {
+                            Year = filterdata.YEAR,
+                            DebtsRatio = filterdata.D_7_COUNT,
+                            Definition = "",
+                        }).SingleOrDefault();
+
+                card.IsCombine = true;
+            }
 
             return card;
         }
