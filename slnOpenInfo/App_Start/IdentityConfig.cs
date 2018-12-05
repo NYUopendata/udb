@@ -249,8 +249,10 @@ namespace OpenData
         public async static Task<HeipUser> FindAsync(string id, string password)
         {
             ISysUserService userService = new SysUserService();
-            string userKey = userService.FindUser(id, password);
-            List<SysUserAuthorizedFunctionViewModel> userData = await userService.GetAuthorizedUserFunctionList(x => x.USER_KEY.Equals(userKey));
+            string UserKey = string.Empty;
+            if (userService.IsExistUser(id, password))
+                UserKey = userService.GetSingle(x => x.USER_ID.Equals(id)).USER_KEY;
+            List<SysUserAuthorizedFunctionViewModel> userData = await userService.GetAuthorizedUserFunctionList(x => x.USER_KEY.Equals(UserKey));
             HeipUser user;
             if (userData.Count > 0)
             {

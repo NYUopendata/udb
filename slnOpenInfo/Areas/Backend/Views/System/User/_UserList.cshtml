@@ -78,7 +78,7 @@
                 <td>
                     <div class="pull-right">
 
-                        <button type="button" data-loading-text="處理中..." class="btn btn-success" onclick="SendMail('@item.USER_KEY')">
+                        <button type="button" data-loading-text="處理中..." class="btn btn-success" onclick="SendMail('@item.USER_ID')">
                             重設密碼
                         </button>
 
@@ -93,7 +93,6 @@
                         @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete"
                        , Model.ControllerName, routeValues: new FormDataRequest { PrimaryKey = item.USER_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                        , htmlAttributes: new { data_modal = "", @class = "btn btn-danger" })
-
                     </div>
                 </td>
             </tr>
@@ -115,12 +114,12 @@
 
     });
 
-    function SendMail(userKey) {
+    function SendMail(UserId) {
         var $btn = $( ".btn btn-success" );
                 $.ajax({
                     url: '@Url.Action("SendMail", Model.ControllerName)',
                     data: {
-                        UserKey: userKey,
+                        UserId: UserId,
                     },
                     type: "POST",
                     traditional: true,

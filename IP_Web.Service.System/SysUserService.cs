@@ -30,13 +30,16 @@ namespace IP_Web.Service.System
             : this(new SysUser(), new SysUserLog())
         {
             sha256 = new SHA256CryptoServiceProvider();
+            ResultList = new Result();
         }
 
         public SysUserService(SysUser user, SysUserLog userlog)
             : base(user, userlog)
         { }
 
-        private List<SysUserAuthorizedFunctionViewModel> _resultList;
+        private List<SysUserAuthorizedFunctionViewModel> _FilterResult;
+
+        private Result ResultList;
 
         public override IResult Validation(SysUserViewModel entity)
         {
@@ -83,9 +86,9 @@ namespace IP_Web.Service.System
                                           ACTION = tblFunctionTable.ACTION,
                                           SEQUENCE = tblFunctionTable.SEQUENCE
                                       }).AsNoTracking().ToListAsync();
-                _resultList = userData;
+                _FilterResult = userData;
             }
-            return _resultList;
+            return _FilterResult;
         }
 
         public string GetUserGroupUniversity(string userKey)
@@ -110,113 +113,103 @@ namespace IP_Web.Service.System
                 return true;
         }
 
-        public Result SendMail(string UserKey)
+        public Result SendPassWordMail(string UserId)
         {
-            Result InfoList = new Result();
-            SysUserViewModel objUser = base.GetSingle(UserKey);
-            ContactInfo view = new ContactInfo
+            string NewPassword = AutoCreatePassWord();
+            if (IsResetPassWordSuccess(UserId, NewPassword))
+            {
+                ResultList.InnerResults.Add(new Result { Success = true, Level = ResultLevel.Success, Messages = "重設密碼成功" });
+                INotificationService notificationService = new EmailService(new AccountNotify(SetEmailContactInfo(UserId, NewPassword)));
+                ResultList.InnerResults.AddRange(notificationService.Send().InnerResults);
+            }
+            else
+                ResultList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "重設密碼失敗" });
+            return ResultList;
+        }
+
+        private string AutoCreatePassWord()
+        {
+            RandomPassword password = new RandomPassword();
+            return password.GetRandomPassword(8);
+        }
+
+        private ContactInfo SetEmailContactInfo(string UserId, string NewPassWord)
+        {
+            SysUserViewModel objUser = base.GetSingle(x => x.USER_ID.Equals(UserId));
+            ContactInfo EmailContactInfo = new ContactInfo
             {
                 JobTitle = objUser.JOB_TITLE,
                 Name = objUser.USER_NAME,
                 Subject = "大專校院校務資訊公開帳號通知",
-                Account = objUser.USER_ID
+                Account = objUser.USER_ID,
+                PassWord = NewPassWord,
+                Email = objUser.E_MAIL
             };
-            string NewPassword = ResetPassword(UserKey);
-            if (string.IsNullOrEmpty(NewPassword))
-            {
-                InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "重設密碼失敗" });
-                return InfoList;
-            }
-            else
-            {
-                InfoList.InnerResults.Add(new Result { Success = true, Level = ResultLevel.Success, Messages = "重設密碼成功" });
-                view.PassWord = NewPassword;
-            }
-
-            view.Email = objUser.E_MAIL;
-            INotificationService notificationService = new EmailService(new AccountNotify(view));
-            InfoList.InnerResults.AddRange(notificationService.Send().InnerResults);
-            return InfoList;
+            return EmailContactInfo;
         }
 
-        public Result ChangePassword(string UserId, string OldPassword, string NewPassword, string ConfirmPassWord)
+        public Result ChangePassWord(string UserId, string OldPassword, string NewPassword, string ConfirmPassWord)
         {
-            Result InfoList = new Result();
+            if (IsPassWordFormatCrroect(OldPassword, NewPassword, ConfirmPassWord))
+            {
+                if (IsExistUser(UserId, OldPassword))
+                {
+                    if (IsResetPassWordSuccess(UserId, ConfirmPassWord))
+                        ResultList.InnerResults.Add(new Result { Success = true, Level = ResultLevel.Success, Messages = "密碼修改成功，下次登入後請使用新密碼" });
+                }
+                else
+                    ResultList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "舊密碼錯誤，請重新確認" });
+            }
+            return ResultList;
+        }
+
+        private bool IsPassWordFormatCrroect(string OldPassword, string NewPassword, string ConfirmPassWord)
+        {
             if (string.IsNullOrEmpty(OldPassword))
-                InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "請輸入舊密碼" });
+                ResultList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "請輸入舊密碼" });
             if (string.IsNullOrEmpty(NewPassword))
-                InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "請輸入新密碼" });
+                ResultList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "請輸入新密碼" });
             else
             {
                 //Regex regex = new Regex(@"^(?=.*\d)(?=.*[a-zA-Z])(?=.*\W).{8,30}$");
                 Regex regex = new Regex(@"^(?=.*\d)(?=.*[a-zA-Z]).{8,30}$");
                 if (!regex.IsMatch(NewPassword))
                 {
-                    InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "至少有一個數字" });
-                    InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "至少有一個大寫或小寫英文字母" });
-                    InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "至少有一個特殊符號" });
-                    InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "字串長度在 8 ~30 個字母之間" });
+                    ResultList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "至少有一個數字" });
+                    ResultList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "至少有一個大寫或小寫英文字母" });
+                    ResultList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "至少有一個特殊符號" });
+                    ResultList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "字串長度在 8 ~30 個字母之間" });
                 }
             }
             if (string.IsNullOrEmpty(ConfirmPassWord))
-                InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "請輸入確認新密碼" });
+                ResultList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "請輸入確認新密碼" });
             if (!string.IsNullOrEmpty(NewPassword) && string.IsNullOrEmpty(ConfirmPassWord))
             {
                 if (!NewPassword.Equals(ConfirmPassWord))
-                    InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "確認新密碼輸入不正確，請重新確認" });
+                    ResultList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "確認新密碼輸入不正確，請重新確認" });
                 if (OldPassword.Equals(NewPassword))
-                    InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "舊密碼與新密碼相同，請重新確認" });
+                    ResultList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "舊密碼與新密碼相同，請重新確認" });
             }
-            if (InfoList.InnerResults.Any(x => x.Success.Equals(false)))
-            {
-                InfoList.Success = false;
-                return InfoList;
-            }
+            return ResultList.InnerResults.Where(x => x.Success.Equals(false)).Count() == 0;
+        }
+
+        public bool IsExistUser(string UserId, string Password)
+        {
+            string ShaPassword = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(Password)));
+            bool IsExist = GetAll().Any(x => x.USER_ID.Equals(UserId) && x.PASSWORD.Equals(ShaPassword));
+            return IsExist;
+        }
+
+        private bool IsResetPassWordSuccess(string UserId, string PassWord)
+        {
             SysUserViewModel objUser = base.GetSingle(x => x.USER_ID.Equals(UserId));
-            if (objUser is null)
-            {
-                InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "此帳號不存在，請重新確認" });
-                return InfoList;
-            }
-            string oldPassWord = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(OldPassword)));
-            if (!objUser.PWD.Equals(oldPassWord))
-            {
-                InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "舊密碼輸入錯誤，請重新確認" });
-                return InfoList;
-            }
-            objUser.USER_SERIAL_KEY += 1;
-            objUser.PWD = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(ConfirmPassWord)));
+            string Sha256NewPassword = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(PassWord)));
+            objUser.USER_SERIAL_KEY = objUser.USER_SERIAL_KEY + 1;
+            objUser.PASSWORD = Sha256NewPassword;
             objUser.TRX_DATE = IPEntities.GetSysDateTime();
             objUser.LOCAL_HOST_IP = HttpContext.Current.Request.UserHostAddress;
             objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;
-            if (Update(objUser).Success)
-                InfoList.InnerResults.Add(new Result { Success = true, Level = ResultLevel.Success, Messages = "密碼修改成功，下次登入後請使用新密碼" });
-            return InfoList;
-        }
-
-        public string ResetPassword(string UserKey)
-        {
-            SysUserViewModel objUser = base.GetSingle(UserKey);
-            RandomPassword password = new RandomPassword();
-            string NewPassword = password.GetRandomPassword(8);
-            objUser.PASSWORD = NewPassword;
-            string Sha256NewPassword = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(NewPassword)));
-            objUser.USER_SERIAL_KEY = +1;
-            objUser.PWD = Sha256NewPassword;
-            if (base.Update(objUser).Success || !base.Update(objUser).InnerResults.Any(x => x.Success.Equals(false)))
-                return NewPassword;
-            else
-                return string.Empty;
-        }
-
-        public string FindUser(string UserId, string Password)
-        {
-            string ShaPassword = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(Password)));
-            SysUserViewModel TargetIUser = GetSingle(x => x.USER_ID.Equals(UserId) && x.PASSWORD.Equals(Password));
-            if (TargetIUser != null)
-                return TargetIUser.USER_KEY;
-            else
-                return string.Empty;
+            return base.Update(objUser).Success;
         }
     }
 }

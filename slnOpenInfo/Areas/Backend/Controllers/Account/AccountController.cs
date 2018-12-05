@@ -149,8 +149,8 @@ namespace OpenData.Areas.Backend.Controllers.Account
         public ActionResult ChangePassWord(string UserId, string OldPassword, string NewPassword, string ConfirmPassWord)
         {
             SysUserService userService = new SysUserService();
-            Result InfoList=userService.ChangePassword(UserId, OldPassword, NewPassword, ConfirmPassWord);
-            if (InfoList.InnerResults.Count>0)
+            Result InfoList = userService.ChangePassWord(UserId, OldPassword, NewPassword, ConfirmPassWord);
+            if (InfoList.InnerResults.Count > 0)
             {
                 TempData["Restult"] = InfoList;
                 string messageUrl = Url.Action("_MessageBox", "Account", new { Result = InfoList });

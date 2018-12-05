@@ -80,7 +80,7 @@ namespace OpenData.Areas.Backend.Controllers.System
 
                 case FormMode.Modify:
                     SHA256 sha256 = new SHA256CryptoServiceProvider();
-                    obj.PWD = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(obj.PWD)));
+                    obj.PASSWORD = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(obj.PWD)));
                     break;
             }
 
@@ -109,10 +109,10 @@ namespace OpenData.Areas.Backend.Controllers.System
             return InitialResult;
         }
 
-        public ActionResult SendMail(string UserKey)
+        public ActionResult SendMail(string UserId)
         {
             ISysUserService User = Service as ISysUserService;
-            result = User.SendMail(UserKey);
+            result = User.SendPassWordMail(UserId);
             if (result != null || result.InnerResults.Count > 0)
             {
                 TempData["Restult"] = result;
