@@ -63,56 +63,56 @@ namespace IP_Web.Service.Student.OpenData.ViewModel
         [Display(Name = "學制班別")]
         public string HEIP_SYSTEM_NAME { get; set; }
 
-	
+
 		/// <summary>
-		/// 畢業生數-小計
+		/// 境外畢業生總人數-小計
 		/// </summary>
 		[Display(Name = "小計")]
         public int D_5_COUNT { get; set; }
-        /// <summary>
-        /// 畢業生數-男
-        /// </summary>
-        [Display(Name = "男")]
+		/// <summary>
+		/// 境外畢業生總人數-男
+		/// </summary>
+		[Display(Name = "男")]
         public int D_6_COUNT { get; set; }
-        /// <summary>
-        /// 畢業生數-女
-        /// </summary>
-        [Display(Name = "女")]
+		/// <summary>
+		/// 境外畢業生總人數-女
+		/// </summary>
+		[Display(Name = "女")]
         public int D_7_COUNT { get; set; }
 
 
 		/// <summary>
-		/// 畢業僑生-小計
+		/// 畢業外國學生-小計
 		/// </summary>
 		[Display(Name = "小計")]
 		public string D_8_COUNT { get; set; }
 
 		/// <summary>
-		/// 畢業僑生-男
+		/// 畢業外國學生-男
 		/// </summary>
 		[Display(Name = "男")]
 		public string D_9_COUNT { get; set; }
 
 		/// <summary>
-		/// 畢業僑生-女
+		/// 畢業外國學生-女
 		/// </summary>
 		[Display(Name = "女")]
 		public string D_10_COUNT { get; set; }
 
 		/// <summary>
-		/// 畢業大陸地區學生-小計
+		/// 畢業僑生學生-小計
 		/// </summary>
 		[Display(Name = "小計")]
 		public string D_11_COUNT { get; set; }
 
 		/// <summary>
-		/// 畢業大陸地區學生-男
+		/// 畢業僑生學生-男
 		/// </summary>
 		[Display(Name = "男")]
 		public string D_12_COUNT { get; set; }
 
 		/// <summary>
-		/// 畢業大陸地區學生-女
+		/// 畢業僑生學生-女
 		/// </summary>
 		[Display(Name = "女")]
 		public string D_13_COUNT { get; set; }
@@ -139,19 +139,19 @@ namespace IP_Web.Service.Student.OpenData.ViewModel
 
 
 		/// <summary>
-		/// 畢業外國學生-小計
+		/// 畢業大陸地區學生-小計
 		/// </summary>
 		[Display(Name = "小計")]
 		public string D_17_COUNT { get; set; }
 
 		/// <summary>
-		/// 畢業外國學生-男
+		/// 畢業大陸地區學生-男
 		/// </summary>
 		[Display(Name = "男")]
 		public string D_18_COUNT { get; set; }
 
 		/// <summary>
-		/// 畢業外國學生-女
+		/// 畢業大陸地區學生-女
 		/// </summary>
 		[Display(Name = "女")]
 		public string D_19_COUNT { get; set; }
