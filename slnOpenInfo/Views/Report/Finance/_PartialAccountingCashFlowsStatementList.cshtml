@@ -72,6 +72,9 @@
                     @Html.DisplayNameFor(model => model.Entity.D_8_COUNT)
                 </th>
                 <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_10_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.D_9_COUNT)
                 </th>
             </tr>
@@ -82,42 +85,45 @@
                 if (Model.DataList.Count() == 0)
                 {
                     <tr role="row">
-                        <td class="text-center" colspan="9">查無相關統計資料</td>
+                        <td class="text-center" colspan="10">查無相關統計資料</td>
                     </tr>
                 }
                 else
                 {
                     foreach (var item in Model.DataList.ToList())
                     {
-                        <tr role="row">
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.YEAR)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.D_5_COUNT)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.D_6_COUNT)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.D_7_COUNT)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.D_8_COUNT)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.D_9_COUNT)
-                            </td>
-                        </tr>
+                    <tr role="row">
+                        <td class="text-right">
+                            @Html.DisplayFor(modelItem => item.YEAR)
+                        </td>
+                        <td class="text-left">
+                            @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                        </td>
+                        <td class="text-left">
+                            @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                        </td>
+                        <td class="text-left">
+                            @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                        </td>
+                        <td class="text-right">
+                            @Html.DisplayFor(modelItem => item.D_5_COUNT)
+                        </td>
+                        <td class="text-right">
+                            @Html.DisplayFor(modelItem => item.D_6_COUNT)
+                        </td>
+                        <td class="text-right">
+                            @Html.DisplayFor(modelItem => item.D_7_COUNT)
+                        </td>
+                        <td class="text-right">
+                            @Html.DisplayFor(modelItem => item.D_8_COUNT)
+                        </td>
+                        <td class="text-right">
+                            @Html.DisplayFor(modelItem => item.D_10_COUNT)
+                        </td>
+                        <td class="text-right">
+                            @Html.DisplayFor(modelItem => item.D_9_COUNT)
+                        </td>
+                    </tr>
                     }
                 }
 
@@ -192,6 +198,7 @@
                     <p>(1)	業務活動之淨現金流入(出)：指投資、融資活動及匯率影響以外，列入本期收支計算之交易及其他事項所產生之現金及約當現金（包括現金及自投資日起三個月內到期或清償之債權證券）之流入與流出。</p>
                     <p>(2)	投資活動之淨現金流入(出)：指取得及處分約當現金以外之流動金融資產、長期投資、固定資產、遞耗資產、無形資產、非業務資產、什項資產、待整理資產，及減少約當現金以外之長期應收款、遞延費用，所產生之現金流入流出。</p>
                     <p>(3)	融資活動之淨現金流入(出)：指增加及減少債務、其他負債、基金、公積，填補短絀，所產生之現金流入與流出。</p>
+                    <p>(4)	匯率變動影響數：指外幣現金餘額按期末結帳匯率換算成新台幣，大於按外幣收付當時匯率或當期加權平均匯率換算成新台幣之收支差額者。</p>
                 </td>
             </tr>
             <tr>

@@ -61,7 +61,8 @@ namespace IP_Web.Service.Finance.OpenData
 													  , "(1) 業務活動之淨現金流入(出)：指投資、融資活動及匯率影響以外，列入本期收支計算之交易及其他事項所產生之現金及約當現金（包括現金及自投資日起三個月內到期或清償之債權證券）之流入與流出。"
 													  , "(2) 投資活動之淨現金流入(出)：指取得及處分約當現金以外之流動金融資產、長期投資、固定資產、遞耗資產、無形資產、非業務資產、什項資產、待整理資產，及減少約當現金以外之長期應收款、遞延費用，所產生之現金流入流出。"
 													  , "(3) 融資活動之淨現金流入(出)：指增加及減少債務、其他負債、基金、公積，填補短絀，所產生之現金流入與流出。"
-													  , "七、資料閱讀說明 ："
+                                                      , "(4) 匯率變動影響數：指外幣現金餘額按期末結帳匯率換算成新台幣，大於按外幣收付當時匯率或當期加權平均匯率換算成新台幣之收支差額者"
+                                                      , "七、資料閱讀說明 ："
 													  , "1.  可用資金較低之學校，表示學校用以支應經常性支出(如：教學成本、人事費用、水電費等各項支出)與工程款項之資金較不充裕，學校如有投資活動（如：興建工程）等之資金需求，上開資金又不足以挹注時，恐須處分固定資產或透過舉借債務等方式因應。"
 													  , "2.  本年度現金（含銀行存款）增減情形小計數如果為負值，表示學校該年度營運活動及融資活動所產生之淨現金，不足以支應該學年度之投資活動（如：購置固定資產）所需，須仰賴學校歷年滾存之現金支應，又上開資訊僅表達學校ㄧ個年度之現金增減情形，如該校當年度有興建或處分不動產等，皆會使現金異常增減，爰應參酌歷年資料作綜合評估。"
 													  , "3.  學校單項財務指標欠佳，並不表示學校整體財務狀況異常，仍應配合學校歷年財務報表之資訊及非財務資訊（如：註冊率）作綜合判斷。"
@@ -76,13 +77,13 @@ namespace IP_Web.Service.Finance.OpenData
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
 			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "國立學校可用資金(單位：千元)", "業務活動之淨現金流入(出)(單位：千元)", "投資活動之淨現金流入(出)(單位：千元)"
-					, "融資活動之淨現金流入(出)(單位：千元)", "小計(單位：千元)" };
+					, "融資活動之淨現金流入(出)(單位：千元)", "匯率變動影響數(單位：千元)", "小計(單位：千元)" };
 			return sheet_header;
 		}
 
 		public override string[] ExportSheetColumn(bool IsAuthenticated)
 		{
-			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT" };
+			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_10_COUNT", "D_9_COUNT" };
 			return columnList;
 		}
 
