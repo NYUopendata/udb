@@ -11,6 +11,7 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
+using System.Globalization;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
@@ -35,7 +36,12 @@ namespace IP_Web.Service.Finance.OpenData
 			string sUpdateTime = (from A in webTable
 									  // where A.CLASS_ID == sClass_ID
 								  orderby A.TRX_DATE descending
-								  select A.TRX_DATE).First().ToString();
+								  select A.TRX_DATE).First().ToString();			
+
+			DateTime datetime = DateTime.Parse(sUpdateTime);
+			TaiwanCalendar cal = new TaiwanCalendar();
+			
+			sUpdateTime=(String.Format(" {0}年{1}月{2}日", cal.GetYear(datetime), datetime.Month, datetime.Day));
 
 			string[] arStats_Items =   {" "
 													, "統計說明"

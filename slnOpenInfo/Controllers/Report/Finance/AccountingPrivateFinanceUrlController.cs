@@ -25,6 +25,7 @@ using System.Web;
 using System.Web.Mvc;
 using OpenData.Helpers;
 using IP_Web.Service.System;
+using System.Globalization;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -120,6 +121,11 @@ namespace OpenData.Controllers.Report.Finance
 			var query = (from a in AccountingWeb.GetAll()
 						 orderby a.TRX_DATE descending
 						 select a.TRX_DATE).First().ToString();
+
+			DateTime datetime = DateTime.Parse(query);
+			TaiwanCalendar cal = new TaiwanCalendar();
+
+			query = (String.Format(" {0}年{1}月{2}日", cal.GetYear(datetime), datetime.Month, datetime.Day));
 
 			ViewBag.UpdateTime = query;
 
