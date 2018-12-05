@@ -24,27 +24,7 @@ namespace IP_Web.Service.Ulist
             : base(obj, log)
         { }
 
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override IResult Validation(CollegeViewModel entity)
+        public override IResult Validation(CollegeViewModel entity)
         {
             Result Validationresult = new Result();
             if (Validationresult.InnerResults.Count == 0)

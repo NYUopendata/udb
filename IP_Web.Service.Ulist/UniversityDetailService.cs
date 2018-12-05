@@ -20,31 +20,10 @@ namespace IP_Web.Service.Ulist
         {
         }
 
-        public UniversityDetailService(UniversityDetail obj, UniversityDetailLog log)
-            : base(obj, log)
+        public UniversityDetailService(UniversityDetail rptgroup, UniversityDetailLog log) : base(rptgroup, log)
         { }
 
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
-			throw new NotImplementedException();
-		}
-
-		public override IResult Validation(UniversityDetailViewModel entity)
+        public override IResult Validation(UniversityDetailViewModel entity)
         {
             Result Validationresult = new Result();
             if (Validationresult.InnerResults.Count == 0)
