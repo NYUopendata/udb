@@ -74,7 +74,7 @@ namespace IP_Web.Service.Student.OpenData
         {
             if (IsAuthenticated)
             {
-                string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","學院/學群","系所代碼", "系所名稱", "學制班別"
+                string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別"
                         , "畢業生數小計", "畢業生數男", "畢業生數女"
                         , "畢業生取得輔系資格人數小計", "畢業生取得輔系資格人數男", "畢業生取得輔系資格人數女"
                         , "畢業生取得雙主修資格人數小計", "畢業生取得雙主修資格人數男", "畢業生取得雙主修資格人數女"
@@ -93,7 +93,7 @@ namespace IP_Web.Service.Student.OpenData
         {
             if (IsAuthenticated)
             {
-                string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","COLLEGE","ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME"
+                string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME"
                         , "D_6_COUNT", "D_7_COUNT", "D_8_COUNT"
                         , "D_9_COUNT", "D_10_COUNT", "D_11_COUNT"
                         , "D_12_COUNT", "D_13_COUNT", "D_14_COUNT"
