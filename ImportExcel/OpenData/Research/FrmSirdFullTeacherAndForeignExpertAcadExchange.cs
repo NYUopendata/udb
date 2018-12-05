@@ -126,7 +126,7 @@ namespace ImportExcel.OpenData.Research
                         objRequirement.UniversityName = cellValue;
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("系所代碼"))
-                        objRequirement.IscedId = cellValue == null ? "-" : cellValue;
+                        objRequirement.IscedId = cellValue ?? "-";
 
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("系所名稱"))
                         objRequirement.DepartmentName = cellValue;
