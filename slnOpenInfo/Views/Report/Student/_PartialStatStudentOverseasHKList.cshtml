@@ -26,148 +26,148 @@
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
         @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-        <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
 }
 @section ResultBodyContent
 {
-<div class="table-responsive">
-    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
-        <thead>
-            <tr role="row">
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.YEAR)
-                </th>
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
-                </th>
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
-                </th>
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
-                </th>
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.ISCED_NAME)
-                </th>
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
-                    @*@Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)*@
-                    學制班別(日間)
-                </th>
-                <th class="text-center" colspan="3" style="vertical-align:middle">
-                    僑生
-                </th>
-                <th class="text-center" colspan="3" style="vertical-align:middle">
-                    港澳生
-                </th>
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
-                    僑生及港澳生數之在學比率
-                    @*@Html.DisplayNameFor(model => model.Entity.D_8_COUNT)*@
-                </th>
-            </tr>
-            <tr>
-                <th class="text-center" style="vertical-align:middle">
-                    小計
-                    @*@Html.DisplayNameFor(model => model.Entity.D_6_COUNT)*@
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    男
-                    @*@Html.DisplayNameFor(model => model.Entity.D_7_COUNT)*@
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    女
-                    @*@Html.DisplayNameFor(model => model.Entity.D_8_COUNT)*@
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    小計
-                    @*@Html.DisplayNameFor(model => model.Entity.D_6_COUNT)*@
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    男
-                    @*@Html.DisplayNameFor(model => model.Entity.D_7_COUNT)*@
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    女
-                    @*@Html.DisplayNameFor(model => model.Entity.D_8_COUNT)*@
-                </th>
-              
-
-            </tr>
-        </thead>
-        <tbody>
-            @if (Model.DataList != null)
-{
-    if (Model.DataList.Count() == 0)
-    {
-            <tr role="row">
-                <td class="text-center" colspan="13">無相關統計資料</td>
-            </tr>
-    }
-    else
-    {
-        foreach (var item in Model.DataList.ToList())
-        {
-            <tr role="row">
-                <td class="text-right">
-                    @Html.DisplayFor(modelItem => item.YEAR)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.ISCED_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.D_5_COUNT)
-                    @*@Html.DisplayFor(modelItem => item.D_5_COUNT)*@
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.D_6_COUNT)
-                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.D_7_COUNT)
-                    @*@Html.DisplayFor(modelItem => item.D_7_COUNT)*@
-                </td>
-
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.D_9_COUNT)
-                    @*@Html.DisplayFor(modelItem => item.D_5_COUNT)*@
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.D_10_COUNT)
-                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.D_11_COUNT)
-                    @*@Html.DisplayFor(modelItem => item.D_7_COUNT)*@
-                </td>
-
-                <td class="text-right">
-                    @String.Format("{0:#,##0.#####}", item.D_8_COUNT)
-                    @*@Html.DisplayFor(modelItem => item.D_8_COUNT)*@
-                </td>
-             
-            </tr>
-        }
-    }
-
-}
-        </tbody>
+    <div class="table-responsive">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+            <thead>
+                <tr role="row">
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.YEAR)
+                    </th>
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                    </th>
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                    </th>
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.ISCED_NAME)
+                    </th>
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        @*@Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)*@
+                        學制班別(日間)
+                    </th>
+                    <th class="text-center" colspan="3" style="vertical-align:middle">
+                        僑生
+                    </th>
+                    <th class="text-center" colspan="3" style="vertical-align:middle">
+                        港澳生
+                    </th>
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        僑生及港澳生數之在學比率
+                        @*@Html.DisplayNameFor(model => model.Entity.D_8_COUNT)*@
+                    </th>
+                </tr>
+                <tr>
+                    <th class="text-center" style="vertical-align:middle">
+                        小計
+                        @*@Html.DisplayNameFor(model => model.Entity.D_6_COUNT)*@
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        男
+                        @*@Html.DisplayNameFor(model => model.Entity.D_7_COUNT)*@
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        女
+                        @*@Html.DisplayNameFor(model => model.Entity.D_8_COUNT)*@
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        小計
+                        @*@Html.DisplayNameFor(model => model.Entity.D_6_COUNT)*@
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        男
+                        @*@Html.DisplayNameFor(model => model.Entity.D_7_COUNT)*@
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        女
+                        @*@Html.DisplayNameFor(model => model.Entity.D_8_COUNT)*@
+                    </th>
 
 
-    </table>
-</div>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.DataList != null)
+                {
+                    if (Model.DataList.Count() == 0)
+                    {
+                        <tr role="row">
+                            <td class="text-center" colspan="13">無相關統計資料</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.DataList.ToList())
+                        {
+                            <tr role="row">
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.ISCED_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
+                                </td>
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_5_COUNT)
+                                    @*@Html.DisplayFor(modelItem => item.D_5_COUNT)*@
+                                </td>
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_6_COUNT)
+                                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
+                                </td>
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_7_COUNT)
+                                    @*@Html.DisplayFor(modelItem => item.D_7_COUNT)*@
+                                </td>
+
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_9_COUNT)
+                                    @*@Html.DisplayFor(modelItem => item.D_5_COUNT)*@
+                                </td>
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_10_COUNT)
+                                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
+                                </td>
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_11_COUNT)
+                                    @*@Html.DisplayFor(modelItem => item.D_7_COUNT)*@
+                                </td>
+
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0.#####}", item.D_8_COUNT)
+                                    @*@Html.DisplayFor(modelItem => item.D_8_COUNT)*@
+                                </td>
+
+                            </tr>
+                        }
+                    }
+
+                }
+            </tbody>
+
+
+        </table>
+    </div>
 }
 @section ResultFooterContent
 {
@@ -182,59 +182,121 @@
 }
 @section DefinitionContent
 {
-    <h2>統計說明：</h2>
-    <table class="table">
-        <thead>
-            <tr>
-                <th></th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><p>學年度</p></td>
-                <td><p>係指【學年度】為篩選條件。</p></td>
-            </tr>
-            <tr>
-                <td><p>設立別</p></td>
-                <td><p>係指【公立、私立】大學校院等分類。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校類別</p></td>
-                <td><p>係指【一般大學、技專校院、宗教研修學院】等。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校名稱</p></td>
-                <td><p>係指【學校校名】。</p></td>
-            </tr>
-            <tr>
-                <td><p>系所名稱</p></td>
-                <td><p>係指【學校系、所、學位學程】之名稱。</p></td>
-            </tr>
-            <tr>
-                <td><p>學制班別(日間)</p></td>
-                <td><p>係指日間【二專(日間)、五專、學士班(日間)、碩士班(日間)、博士班】等學制班別；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。</p></td>
-            </tr>
-            <tr>
-                <td><p>僑生</p></td>
-                <td>
-                    <p>係指符合「僑生回國就學及輔導辦法」入學並具正式學籍之僑生【男、女】數，不包括國立臺灣師範大學僑生先修部人數。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>港澳生</p></td>
-                <td>
-                    <p>係指依「香港澳門居民來臺就學辦法」入學並具正式學籍之港澳學生【男、女】數，不包括國立臺灣師範大學僑生先修部人數。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>僑生及港澳生數之在學比率</p></td>
-                <td><p>係指學校【日間學制僑生及港澳生人數】占【日間學制在學學生數】之比率。</p></td>
-            </tr>
-            <tr>
-                <td><p>資料來源</p></td>
-                <td><p>資料由「全國大專校院境外生資料管理資訊系統」以每年10月15日為統計基準日，並由【教育部統計處】彙整。</p></td>
-            </tr>
-        </tbody>
-    </table>
+    @if (User.Identity.IsAuthenticated)
+    {
+        <h2>統計說明：</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><p>學年度</p></td>
+                    <td><p>係指【學年度】為篩選條件。</p></td>
+                </tr>
+                <tr>
+                    <td><p>設立別</p></td>
+                    <td><p>係指【公立、私立】大學校院等分類。</p></td>
+                </tr>
+                <tr>
+                    <td><p>學校類別</p></td>
+                    <td><p>係指【一般大學、技專校院、宗教研修學院】等。</p></td>
+                </tr>
+                <tr>
+                    <td><p>學校名稱</p></td>
+                    <td><p>係指【學校校名】。</p></td>
+                </tr>
+                <tr>
+                    <td><p>系所名稱</p></td>
+                    <td><p>係指【學校系、所、學位學程】之名稱。</p></td>
+                </tr>
+                <tr>
+                    <td><p>學制班別(日間)</p></td>
+                    <td><p>係指日間【二專(日間)、五專、學士班(日間)、碩士班(日間)、博士班】等學制班別；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。</p></td>
+                </tr>
+                <tr>
+                    <td><p>僑生</p></td>
+                    <td>
+                        <p>係指符合「僑生回國就學及輔導辦法」或依國內一般升學管道入學，並具正式學籍之僑生【男、女】數，不包括國立臺灣師範大學僑生先修部人數。</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td><p>港澳生</p></td>
+                    <td>
+                        <p>係指依「香港澳門居民來臺就學辦法」或依國內一般升學管道入學，並具正式學籍之港澳學生【男、女】數，不包括國立臺灣師範大學僑生先修部人數。</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td><p>僑生及港澳生數之在學比率</p></td>
+                    <td><p>係指學校【日間學制僑生及港澳生人數】占【日間學制在學學生數】之比率。</p></td>
+                </tr>
+                <tr>
+                    <td><p>資料來源</p></td>
+                    <td><p>資料由【教育部統計處】提供，以每年10月15日為統計基準日，僑生、港澳生資料由「全國大專校院境外生資料管理資訊系統」產出。</p></td>
+                </tr>
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <h2>統計說明：</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><p>學年度</p></td>
+                    <td><p>係指【學年度】為篩選條件。</p></td>
+                </tr>
+                <tr>
+                    <td><p>設立別</p></td>
+                    <td><p>係指【公立、私立】大學校院等分類。</p></td>
+                </tr>
+                <tr>
+                    <td><p>學校類別</p></td>
+                    <td><p>係指【一般大學、技專校院】等。</p></td>
+                </tr>
+                <tr>
+                    <td><p>學校名稱</p></td>
+                    <td><p>係指【學校校名】。</p></td>
+                </tr>
+                <tr>
+                    <td><p>系所名稱</p></td>
+                    <td><p>係指【學校系、所、學位學程】之名稱。</p></td>
+                </tr>
+                <tr>
+                    <td><p>學制班別(日間)</p></td>
+                    <td><p>係指日間【二專(日間)、五專、學士班(日間)、碩士班(日間)、博士班】等學制班別；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。</p></td>
+                </tr>
+                <tr>
+                    <td><p>僑生</p></td>
+                    <td>
+                        <p>係指符合「僑生回國就學及輔導辦法」入學並具正式學籍之僑生【男、女】數，不包括國立臺灣師範大學僑生先修部人數。</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td><p>港澳生</p></td>
+                    <td>
+                        <p>係指依「香港澳門居民來臺就學辦法」入學並具正式學籍之港澳學生【男、女】數，不包括國立臺灣師範大學僑生先修部人數。</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td><p>僑生及港澳生數之在學比率</p></td>
+                    <td><p>係指學校【日間學制僑生及港澳生人數】占【日間學制在學學生數】之比率。</p></td>
+                </tr>
+                <tr>
+                    <td><p>資料來源</p></td>
+                    <td><p>資料由「全國大專校院境外生資料管理資訊系統」以每年10月15日為統計基準日，並由【教育部統計處】彙整。</p></td>
+                </tr>
+            </tbody>
+        </table>
+    }
+
 }
