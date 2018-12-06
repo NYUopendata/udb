@@ -50,16 +50,23 @@
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
                     @*<th class="text-center" rowspan="2" style="vertical-align:middle">
-                            @Html.DisplayNameFor(model => model.Entity.D_5_COUNT)
-                        </th>*@
+            @Html.DisplayNameFor(model => model.Entity.D_5_COUNT)
+        </th>*@
                     <th class="text-center" rowspan="2" style="vertical-align:middle">
                         國立學校可用資金(單位：千元)
 
                         @*@Html.DisplayNameFor(model => model.Entity.D_6_COUNT)*@
                     </th>
-                    <th class="text-center" colspan="4" style="vertical-align:middle">
+                    @if (User.Identity.IsAuthenticated)
+    {
+                    <th class="text-center" colspan="5" style="vertical-align:middle">
                         國立學校本年度現金增減情形(單位：千元)
-                    </th>
+                    </th>}
+else
+{
+                <th class="text-center" colspan="4" style="vertical-align:middle">
+                    國立學校本年度現金增減情形(單位：千元)
+                </th>}                    
                 </tr>
                 <tr>
                     <th class="text-center" style="vertical-align:middle">
