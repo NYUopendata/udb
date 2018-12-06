@@ -39,6 +39,8 @@ namespace IP_Web.Service.Common.Email
                 ErrorList.InnerResults.Add(new Result { Level = ResultLevel.Danger, Success = false, Messages = "IEmailNotification物件未實體化" });
             ErrorList.InnerResults.Add(IsValidEmail(_emailNotification.To, "寄件者"));
             ErrorList.InnerResults.Add(IsValidEmail(_emailNotification.Email, "收件者"));
+            if (_emailNotification.CC != null && _emailNotification.CC.Length > 0)
+                ErrorList.InnerResults.Add(IsValidEmail(_emailNotification.CC, "副本收件者"));
             if (string.IsNullOrEmpty(_emailNotification.Subject))
                 ErrorList.InnerResults.Add(new Result { Level = ResultLevel.Danger, Success = false, Messages = "主旨不可為空白，請填寫主旨" });
             if (string.IsNullOrEmpty(_emailNotification.Body))
@@ -52,7 +54,8 @@ namespace IP_Web.Service.Common.Email
             using (var mail = new MailMessage())
             {
                 mail.To.Add(_emailNotification.Email);
-                mail.CC.Add(_emailNotification.To);
+                if (_emailNotification.CC != null && _emailNotification.CC.Length > 0)
+                    mail.CC.Add(_emailNotification.To);
                 mail.From = new MailAddress(_emailNotification.To);
                 mail.Subject = _emailNotification.Subject;
                 mail.Body = _emailNotification.Body;
