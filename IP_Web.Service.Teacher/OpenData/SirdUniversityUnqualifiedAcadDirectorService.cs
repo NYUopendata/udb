@@ -77,7 +77,7 @@ namespace IP_Web.Service.Teacher.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			return "教13. 學校學術主管不符合聘任資格統計表-以「校」統計";
+			return "教12. 學校學術主管不符合聘任資格統計表-以「校」統計";
 		}
 
 		public override IEnumerable<SirdUniversityUnqualifiedAcadDirectorViewModel> FilterExecuting(string Parameter)
