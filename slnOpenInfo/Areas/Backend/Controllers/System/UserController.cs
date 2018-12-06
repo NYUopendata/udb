@@ -112,7 +112,7 @@ namespace OpenData.Areas.Backend.Controllers.System
         public ActionResult SendMail(string UserId)
         {
             ISysUserService User = Service as ISysUserService;
-            result = User.SendPassWordMail(UserId);
+            result = User.SendPasswordMail(UserId);
             if (result != null || result.InnerResults.Count > 0)
             {
                 TempData["Restult"] = result;

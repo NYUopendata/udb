@@ -24,12 +24,9 @@ namespace IP_Web.Service.System
 {
     public class SysUserService : ServiceBase<SysUserViewModel, SYS_B_USER, SysUser, SYS_B_USER_LOG>, ISysUserService
     {
-        private SHA256 sha256;
-
         public SysUserService()
             : this(new SysUser(), new SysUserLog())
         {
-            sha256 = new SHA256CryptoServiceProvider();
             ResultList = new Result();
         }
 
@@ -113,13 +110,13 @@ namespace IP_Web.Service.System
                 return true;
         }
 
-        public Result SendPassWordMail(string UserId)
+        public Result SendPasswordMail(string UserId)
         {
-            string NewPassword = AutoCreatePassWord();
+            string NewPassword = AutoCreatePassword();
             if (IsResetPassWordSuccess(UserId, NewPassword))
             {
                 ResultList.InnerResults.Add(new Result { Success = true, Level = ResultLevel.Success, Messages = "重設密碼成功" });
-                INotificationService notificationService = new EmailService(new AccountNotify(SetEmailContactInfo(UserId, NewPassword)));
+                INotificationService notificationService = new EmailService(CreateEmailContactInfo(UserId, NewPassword));
                 ResultList.InnerResults.AddRange(notificationService.Send().InnerResults);
             }
             else
@@ -127,16 +124,17 @@ namespace IP_Web.Service.System
             return ResultList;
         }
 
-        private string AutoCreatePassWord()
+        private string AutoCreatePassword()
         {
             RandomPassword password = new RandomPassword();
             return password.GetRandomPassword(8);
         }
 
-        private ContactInfo SetEmailContactInfo(string UserId, string NewPassWord)
+        private AccountNotify CreateEmailContactInfo(string UserId, string NewPassWord)
         {
             SysUserViewModel objUser = base.GetSingle(x => x.USER_ID.Equals(UserId));
-            ContactInfo EmailContactInfo = new ContactInfo
+            AccountNotify PasswordNotify = new AccountNotify(
+            new ContactInfo
             {
                 JobTitle = objUser.JOB_TITLE,
                 Name = objUser.USER_NAME,
@@ -144,17 +142,17 @@ namespace IP_Web.Service.System
                 Account = objUser.USER_ID,
                 PassWord = NewPassWord,
                 Email = objUser.E_MAIL
-            };
-            return EmailContactInfo;
+            });
+            return PasswordNotify;
         }
 
-        public Result ChangePassWord(string UserId, string OldPassword, string NewPassword, string ConfirmPassWord)
+        public Result ChangePassword(string UserId, string OldPassword, string NewPassword, string ConfirmPassword)
         {
-            if (IsPassWordFormatCrroect(OldPassword, NewPassword, ConfirmPassWord))
+            if (IsPassWordFormatCrroect(OldPassword, NewPassword, ConfirmPassword))
             {
                 if (IsExistUser(UserId, OldPassword))
                 {
-                    if (IsResetPassWordSuccess(UserId, ConfirmPassWord))
+                    if (IsResetPassWordSuccess(UserId, ConfirmPassword))
                         ResultList.InnerResults.Add(new Result { Success = true, Level = ResultLevel.Success, Messages = "密碼修改成功，下次登入後請使用新密碼" });
                 }
                 else
@@ -163,7 +161,7 @@ namespace IP_Web.Service.System
             return ResultList;
         }
 
-        private bool IsPassWordFormatCrroect(string OldPassword, string NewPassword, string ConfirmPassWord)
+        private bool IsPassWordFormatCrroect(string OldPassword, string NewPassword, string ConfirmPassword)
         {
             if (string.IsNullOrEmpty(OldPassword))
                 ResultList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "請輸入舊密碼" });
@@ -181,11 +179,11 @@ namespace IP_Web.Service.System
                     ResultList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "字串長度在 8 ~30 個字母之間" });
                 }
             }
-            if (string.IsNullOrEmpty(ConfirmPassWord))
+            if (string.IsNullOrEmpty(ConfirmPassword))
                 ResultList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "請輸入確認新密碼" });
-            if (!string.IsNullOrEmpty(NewPassword) && string.IsNullOrEmpty(ConfirmPassWord))
+            if (!string.IsNullOrEmpty(NewPassword) && string.IsNullOrEmpty(ConfirmPassword))
             {
-                if (!NewPassword.Equals(ConfirmPassWord))
+                if (!NewPassword.Equals(ConfirmPassword))
                     ResultList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "確認新密碼輸入不正確，請重新確認" });
                 if (OldPassword.Equals(NewPassword))
                     ResultList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "舊密碼與新密碼相同，請重新確認" });
@@ -195,21 +193,27 @@ namespace IP_Web.Service.System
 
         public bool IsExistUser(string UserId, string Password)
         {
-            string ShaPassword = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(Password)));
-            bool IsExist = GetAll().Any(x => x.USER_ID.Equals(UserId) && x.PASSWORD.Equals(ShaPassword));
+            bool IsExist = GetAll().Any(x => x.USER_ID.Equals(UserId) && x.PASSWORD.Equals(EncryptPassWordSha256(Password)));
             return IsExist;
         }
 
         private bool IsResetPassWordSuccess(string UserId, string PassWord)
         {
             SysUserViewModel objUser = base.GetSingle(x => x.USER_ID.Equals(UserId));
-            string Sha256NewPassword = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(PassWord)));
+
             objUser.USER_SERIAL_KEY = objUser.USER_SERIAL_KEY + 1;
-            objUser.PASSWORD = Sha256NewPassword;
+            objUser.PASSWORD = EncryptPassWordSha256(PassWord);
             objUser.TRX_DATE = IPEntities.GetSysDateTime();
             objUser.LOCAL_HOST_IP = HttpContext.Current.Request.UserHostAddress;
             objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;
             return base.Update(objUser).Success;
+        }
+
+        private string EncryptPassWordSha256(string PassWord)
+        {
+            SHA256 sha256 = new SHA256CryptoServiceProvider();
+            string Sha256Password = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(PassWord)));
+            return Sha256Password;
         }
     }
 }

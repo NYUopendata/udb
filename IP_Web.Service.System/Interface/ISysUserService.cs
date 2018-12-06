@@ -22,8 +22,8 @@ namespace IP_Web.Service.System.Interface
 
         bool IsExistUser(string UserId, string Password);
 
-        Result SendPassWordMail(string UserKey);
+        Result SendPasswordMail(string UserKey);
 
-        Result ChangePassWord(string UserId, string OldPassword, string NewPassword, string ConfirmPassWord);
+        Result ChangePassword(string UserId, string OldPassword, string NewPassword, string ConfirmPassword);
     }
 }
