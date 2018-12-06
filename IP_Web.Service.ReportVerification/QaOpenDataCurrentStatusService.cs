@@ -42,36 +42,40 @@ namespace IP_Web.Service.ReportVerification
         public Result SendUndoReportNotify(string UniversityId)
         {
             Result InfoList = new Result();
+            IQaOpenDataStatFormAuditService QaOpenDataStatFormAudit = new QaOpenDataStatFormAuditService();
+            string UndoReportList = QaOpenDataStatFormAudit.CreateUndoReportContent(UniversityId);
+            int UndoReportCount = QaOpenDataStatFormAudit.UndoReportListCount;
+            if (UndoReportCount.Equals(0))
+                InfoList.InnerResults.Add(new Result { Success = true, Level = ResultLevel.Info, Messages = "已全部檢核完畢，不需寄信通知" });
+            else
+            {
+                if (string.IsNullOrEmpty(UndoReportList))
+                    InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "匯出未檢核表冊清單錯誤，請聯絡系統人員查明" });
+                InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = $"尚有{UndoReportCount}張未檢核完成" });
+                INotificationService notificationService = new EmailService(CreateEmailContactInfo(UniversityId, UndoReportList, UndoReportCount));
+                InfoList.InnerResults.AddRange(notificationService.Send().InnerResults);
+            }
+            return InfoList;
+        }
+
+        private OpenDataVerifyUndoNotify CreateEmailContactInfo(string UniversityId, string UndoReportList, int UndoReportCount)
+        {
             ISysUserService User = new SysUserService();
             SysUserViewModel objUser = User.GetSingle(x => x.ORGAN_ID.Equals(UniversityId));
-            ContactInfo InfoView = new ContactInfo
+            OpenDataVerifyUndoNotify UndoNotify = new OpenDataVerifyUndoNotify(new ContactInfo
             {
                 JobTitle = objUser.JOB_TITLE,
                 Name = objUser.USER_NAME,
                 Subject = "大專校院校務資訊公開數據檢核作業通知",
                 Account = objUser.USER_ID,
                 Email = "jiayang@yuntech.edu.tw"
+            })
+            {
+                CC = "opendata@yuntech.edu.tw",
+                UndoReportList = UndoReportList,
+                UndoReportListCount = UndoReportCount
             };
-            IQaOpenDataStatFormAuditService QaOpenDataStatFormAudit = new QaOpenDataStatFormAuditService();
-            OpenDataVerifyUndoNotify UndoNotify = new OpenDataVerifyUndoNotify(InfoView)
-            {
-                UndoReportList = QaOpenDataStatFormAudit.CreateUndoReportContent(UniversityId),
-                UndoReportListCount = QaOpenDataStatFormAudit.UndoReportListCount
-            };
-            if (UndoNotify.UndoReportListCount.Equals(0))
-            {
-                InfoList.InnerResults.Add(new Result { Success = true, Level = ResultLevel.Info, Messages = "已全部檢核完畢，不需寄信通知" });
-                return InfoList;
-            }
-            if (UndoNotify.UndoReportListCount > 0)
-            {
-                if (string.IsNullOrEmpty(UndoNotify.UndoReportList))
-                    InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "匯出未檢核表冊清單錯誤，請聯絡系統人員查明" });
-                InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = $"尚有{UndoNotify.UndoReportListCount}張未檢核完成" });
-            }
-            INotificationService notificationService = new EmailService(UndoNotify);
-            InfoList.InnerResults.AddRange(notificationService.Send().InnerResults);
-            return InfoList;
+            return UndoNotify;
         }
 
         public override QaOpenDataCurrentStatusViewModel GetSingle(string pk)
