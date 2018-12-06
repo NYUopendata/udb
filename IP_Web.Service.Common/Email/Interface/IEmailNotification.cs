@@ -9,6 +9,9 @@ namespace IP_Web.Service.Common.Email.Interface
     public interface IEmailNotification
     {
         string To { get; set; }
+
+        string CC { get; set; }
+
         string Subject { get; }
         string Body { get; }
         string DownloadFile { get; set; }

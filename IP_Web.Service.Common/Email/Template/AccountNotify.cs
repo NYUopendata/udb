@@ -92,6 +92,7 @@ namespace IP_Web.Service.Common.Email.Template
         public string Email => _view.Email;
 
         public ContactInfo _view { get; set; }
+        public string CC { get; set; }
 
         public AccountNotify(ContactInfo view)
         {

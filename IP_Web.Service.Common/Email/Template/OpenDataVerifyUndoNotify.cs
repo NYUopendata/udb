@@ -72,6 +72,7 @@ namespace IP_Web.Service.Common.Email.Template
         public int UndoReportListCount { get; set; }
 
         public ContactInfo _view { get; set; }
+        public string CC { get; set; }
 
         public OpenDataVerifyUndoNotify(ContactInfo view)
         {
