@@ -68,7 +68,7 @@ namespace IP_Web.Service.ReportVerification
                 Name = objUser.USER_NAME,
                 Subject = "大專校院校務資訊公開數據檢核作業通知",
                 Account = objUser.USER_ID,
-                Email = "jiayang@yuntech.edu.tw"
+                Email = objUser.E_MAIL
             })
             {
                 CC = "opendata@yuntech.edu.tw",
