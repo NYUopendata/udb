@@ -22,6 +22,8 @@ namespace OpenInfoUnitTestProject.ServiceLayer.Student
         [DataTestMethod]
         public void AddYearCondiftionIsWork()
         {
+            //Arrang
+            //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("Test");
             StatStudentService student = new StatStudentService(new StatStudent());
             //string[] YearList = { "106", "105" };

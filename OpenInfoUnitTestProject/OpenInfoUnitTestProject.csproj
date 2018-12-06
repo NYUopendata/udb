@@ -82,7 +82,7 @@
     <Compile Include="ServiceLayer\Student\StatStudentServiceTest.cs" />
     <Compile Include="ServiceLayer\Student\SirdStudySituationDoubleMajorTest.cs" />
     <Compile Include="ServiceLayer\Student\SirdStudySituationMinorServiceTest.cs" />
-    <Compile Include="ServiceLayer\System\UserService.cs" />
+    <Compile Include="ServiceLayer\System\UserServiceTest.cs" />
     <Compile Include="TeacherUnitTest.cs" />
     <Compile Include="SchoolUnitTest.cs" />
     <Compile Include="StudentUnitTest.cs" />
