@@ -52,7 +52,7 @@ namespace IP_Web.Service.Finance.OpenData
 													, "五、資料來源：資料由【教育部會計處】提供，並以學校決算數為主。"
 													, "六、備註："
 													,"1. 本表不包括臺北市立大學資訊。"
-													,"2. 資料更新時間 : "+sUpdateTime
+													,"2. 資料更新時間 : "
 						};
 			return arStats_Items;
 		}
