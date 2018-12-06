@@ -72,7 +72,7 @@ namespace IP_Web.Service.Student.OpenData
 													, "統計說明"
 													, "一、學年度：係指【學年度】為篩選條件。"
 													, "二、設立別：係指【公立、私立】大學校院等分類。"
-													, "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
+													, "三、學校類別：係指【一般大學、技專校院】等。"
 													, "四、學校名稱：係指【學校校名】。"
 													, "六、系所名稱：係指【學校系、所、學位學程】之名稱。"
 													, "七、學制班別：係指日間【二專(日間)、五專、學士班(日間)】等學制班別；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
@@ -140,13 +140,27 @@ namespace IP_Web.Service.Student.OpenData
 
 		public override string[] ExportSheetColumn(bool IsAuthenticated)
 		{
-			string[] columnList = { "Year"/*,"Semester"*/, "University_Kind", "University_Type","University_ID", "University_Name"
+			if (IsAuthenticated)
+			{
+				string[] columnList = { "Year"/*,"Semester"*/, "University_Kind", "University_Type","University_ID", "University_Name"
+						,"Department_ID", "Department_Name", "System_Name", "Gender"
+						, "Factor_count", "Factor1", "Factor2", "Factor3", "Factor4", "Factor5"
+						 , "Factor6", "Factor8", "Factor7"
+						 
+				};
+				return columnList;
+			}
+			else
+			{
+				string[] columnList = { "Year"/*,"Semester"*/, "University_Kind", "University_Type","University_ID", "University_Name"
 						,"Department_ID", "Department_Name", "System_Name", "Gender"
 						, "Factor_count", "Factor1", "Factor2", "Factor3", "Factor4", "Factor5"
 						 //, "Factor6", "Factor8", "Factor7"
 						 , "Factor6", "Factor7"
 				};
-			return columnList;
+				return columnList;
+			}
+			
 		}
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
