@@ -190,15 +190,8 @@ namespace IP_Web.Service.Student.OpenData
 		}
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			if (IsAuthenticated)
-			{
+		{		
 				return "學13-2.休學人數-以「校(含學制班別)」統計";
-			}
-			else
-			{
-				return "學13-2.休學人數-以「校」統計";
-			}
 			
 		}
 
