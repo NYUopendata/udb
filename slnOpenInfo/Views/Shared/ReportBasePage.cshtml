@@ -198,7 +198,7 @@
     //匯出
     function ExportFile(exportType) {
         $('#DataProcessModal').modal('show');
-
+        event.preventDefault();
         $.ajax({
             url: '@Url.Action("Export", Model.ControllerName)',
             data: {
