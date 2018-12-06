@@ -125,7 +125,7 @@ namespace IP_Web.Service.Student.OpenData
 					,"因逾期未註冊退學人數","因休學逾期未復學退學人數","因懷孕退學人數"
 					,"因育嬰退學人數","因病退學人數","因工作需求退學人數"
 					,"因經濟困難退學人數","因生涯規劃退學人數"
-					,"其他退學人數" };
+					,"其他(不含死亡)退學人數" };
 				return sheet_header;
 			}
 			else
@@ -166,15 +166,7 @@ namespace IP_Web.Service.Student.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			if (IsAuthenticated)
-			{
-				return "學14-2.退學人數-以「校(含學制班別)」統計";
-			}
-			else
-			{
-				return "學14-2.退學人數-以「校」統計";
-			}
-		
+			return "學14-2.退學人數-以「校(含學制班別)」統計";
 		}
 
 		public override IEnumerable<StatUniversityDropOutStudentViewModel> FilterExecuting(string Parameter)

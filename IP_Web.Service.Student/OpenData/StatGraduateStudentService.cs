@@ -74,7 +74,7 @@ namespace IP_Web.Service.Student.OpenData
         {
             if (IsAuthenticated)
             {
-                string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別"
+                string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度[歷史資料]", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別"
                         , "畢業生數小計", "畢業生數男", "畢業生數女"
                         , "畢業生取得輔系資格人數小計", "畢業生取得輔系資格人數男", "畢業生取得輔系資格人數女"
                         , "畢業生取得雙主修資格人數小計", "畢業生取得雙主修資格人數男", "畢業生取得雙主修資格人數女"
