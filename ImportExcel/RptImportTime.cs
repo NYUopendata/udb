@@ -385,6 +385,11 @@ namespace ImportExcel
                     StatStudentRetentionRateStatistics.ProcessSummary();
                     break;
 
+                case "MoeNonRegularTeacherAvgSalary":
+                    FrmMoeNonRegularTeacherAvgSalary MoeNonRegularTeacherAvgSalary = new FrmMoeNonRegularTeacherAvgSalary();
+                    MoeNonRegularTeacherAvgSalary.ProcessSummary();
+                    break;
+
                 case "STAT_STUDENT_STATISTICS":
                     FrmStatStudentStatistics STAT_STUDENT_STATISTICS = new FrmStatStudentStatistics
                     {

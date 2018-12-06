@@ -182,6 +182,11 @@ namespace ImportExcel
                     /// </summary>
                     public const string StatUniversityTeacherType = "StatUniversityTeacherType";
                 }
+
+                public struct Moe
+                {
+                    public const string MoeNonRegularTeacherAvgSalary = "MoeNonRegularTeacherAvgSalary";
+                }
             }
 
             public struct School

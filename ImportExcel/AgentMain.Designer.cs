@@ -188,10 +188,6 @@
             this.button121 = new System.Windows.Forms.Button();
             this.button120 = new System.Windows.Forms.Button();
             this.button119 = new System.Windows.Forms.Button();
-            this.button118 = new System.Windows.Forms.Button();
-            this.button116 = new System.Windows.Forms.Button();
-            this.button114 = new System.Windows.Forms.Button();
-            this.button115 = new System.Windows.Forms.Button();
             this.button107 = new System.Windows.Forms.Button();
             this.button99 = new System.Windows.Forms.Button();
             this.button98 = new System.Windows.Forms.Button();
@@ -208,6 +204,7 @@
             this.button65 = new System.Windows.Forms.Button();
             this.button64 = new System.Windows.Forms.Button();
             this.tabPage14 = new System.Windows.Forms.TabPage();
+            this.button131 = new System.Windows.Forms.Button();
             this.button117 = new System.Windows.Forms.Button();
             this.button100 = new System.Windows.Forms.Button();
             this.button66 = new System.Windows.Forms.Button();
@@ -240,7 +237,10 @@
             this.button82 = new System.Windows.Forms.Button();
             this.button81 = new System.Windows.Forms.Button();
             this.button80 = new System.Windows.Forms.Button();
-            this.button131 = new System.Windows.Forms.Button();
+            this.button114 = new System.Windows.Forms.Button();
+            this.button115 = new System.Windows.Forms.Button();
+            this.button116 = new System.Windows.Forms.Button();
+            this.button118 = new System.Windows.Forms.Button();
             this.tabPage9.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.tabPage7.SuspendLayout();
@@ -1876,10 +1876,6 @@
             this.tabPage13.Controls.Add(this.button121);
             this.tabPage13.Controls.Add(this.button120);
             this.tabPage13.Controls.Add(this.button119);
-            this.tabPage13.Controls.Add(this.button118);
-            this.tabPage13.Controls.Add(this.button116);
-            this.tabPage13.Controls.Add(this.button114);
-            this.tabPage13.Controls.Add(this.button115);
             this.tabPage13.Controls.Add(this.button107);
             this.tabPage13.Controls.Add(this.button99);
             this.tabPage13.Controls.Add(this.button98);
@@ -2046,54 +2042,6 @@
             this.button119.UseVisualStyleBackColor = false;
             this.button119.Click += new System.EventHandler(this.button119_Click);
             // 
-            // button118
-            // 
-            this.button118.BackColor = System.Drawing.Color.Red;
-            this.button118.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.button118.Location = new System.Drawing.Point(236, 339);
-            this.button118.Name = "button118";
-            this.button118.Size = new System.Drawing.Size(227, 50);
-            this.button118.TabIndex = 78;
-            this.button118.Text = "學校學術主管不符合聘任資格統計表";
-            this.button118.UseVisualStyleBackColor = false;
-            this.button118.Click += new System.EventHandler(this.button118_Click);
-            // 
-            // button116
-            // 
-            this.button116.BackColor = System.Drawing.Color.Red;
-            this.button116.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.button116.Location = new System.Drawing.Point(236, 283);
-            this.button116.Name = "button116";
-            this.button116.Size = new System.Drawing.Size(227, 50);
-            this.button116.TabIndex = 76;
-            this.button116.Text = "編制外專任教師數及其比率";
-            this.button116.UseVisualStyleBackColor = false;
-            this.button116.Click += new System.EventHandler(this.button116_Click);
-            // 
-            // button114
-            // 
-            this.button114.BackColor = System.Drawing.Color.Red;
-            this.button114.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.button114.Location = new System.Drawing.Point(236, 171);
-            this.button114.Name = "button114";
-            this.button114.Size = new System.Drawing.Size(227, 50);
-            this.button114.TabIndex = 75;
-            this.button114.Text = "編制內專任教師平均支給數額與公立學校支給數額比較表";
-            this.button114.UseVisualStyleBackColor = false;
-            this.button114.Click += new System.EventHandler(this.button114_Click);
-            // 
-            // button115
-            // 
-            this.button115.BackColor = System.Drawing.Color.Red;
-            this.button115.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.button115.Location = new System.Drawing.Point(236, 227);
-            this.button115.Name = "button115";
-            this.button115.Size = new System.Drawing.Size(227, 50);
-            this.button115.TabIndex = 74;
-            this.button115.Text = "編制外專任教師平均支給數額與公立學校支給數額比較表";
-            this.button115.UseVisualStyleBackColor = false;
-            this.button115.Click += new System.EventHandler(this.button115_Click);
-            // 
             // button107
             // 
             this.button107.Location = new System.Drawing.Point(469, 3);
@@ -2247,6 +2195,10 @@
             // 
             // tabPage14
             // 
+            this.tabPage14.Controls.Add(this.button118);
+            this.tabPage14.Controls.Add(this.button116);
+            this.tabPage14.Controls.Add(this.button115);
+            this.tabPage14.Controls.Add(this.button114);
             this.tabPage14.Controls.Add(this.button131);
             this.tabPage14.Controls.Add(this.button117);
             this.tabPage14.Controls.Add(this.button100);
@@ -2274,6 +2226,16 @@
             this.tabPage14.TabIndex = 13;
             this.tabPage14.Text = "資訊公開統計處資料";
             this.tabPage14.UseVisualStyleBackColor = true;
+            // 
+            // button131
+            // 
+            this.button131.Location = new System.Drawing.Point(3, 507);
+            this.button131.Name = "button131";
+            this.button131.Size = new System.Drawing.Size(227, 50);
+            this.button131.TabIndex = 79;
+            this.button131.Text = "學生保留率";
+            this.button131.UseVisualStyleBackColor = true;
+            this.button131.Click += new System.EventHandler(this.button131_Click);
             // 
             // button117
             // 
@@ -2595,15 +2557,50 @@
             this.button80.Text = "可用資金與本年度現金及約當現金淨流入(出)數";
             this.button80.UseVisualStyleBackColor = true;
             // 
-            // button131
+            // button114
             // 
-            this.button131.Location = new System.Drawing.Point(3, 507);
-            this.button131.Name = "button131";
-            this.button131.Size = new System.Drawing.Size(227, 50);
-            this.button131.TabIndex = 79;
-            this.button131.Text = "學生保留率";
-            this.button131.UseVisualStyleBackColor = true;
-            this.button131.Click += new System.EventHandler(this.button131_Click);
+            this.button114.BackColor = System.Drawing.Color.Red;
+            this.button114.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.button114.Location = new System.Drawing.Point(236, 283);
+            this.button114.Name = "button114";
+            this.button114.Size = new System.Drawing.Size(227, 50);
+            this.button114.TabIndex = 80;
+            this.button114.Text = "編制內專任教師平均支給數額與公立學校支給數額比較表";
+            this.button114.UseVisualStyleBackColor = false;
+            this.button114.Click += new System.EventHandler(this.button114_Click_1);
+            // 
+            // button115
+            // 
+            this.button115.BackColor = System.Drawing.Color.Red;
+            this.button115.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.button115.Location = new System.Drawing.Point(236, 339);
+            this.button115.Name = "button115";
+            this.button115.Size = new System.Drawing.Size(227, 50);
+            this.button115.TabIndex = 81;
+            this.button115.Text = "編制外專任教師平均支給數額與公立學校支給數額比較表";
+            this.button115.UseVisualStyleBackColor = false;
+            // 
+            // button116
+            // 
+            this.button116.BackColor = System.Drawing.Color.Red;
+            this.button116.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.button116.Location = new System.Drawing.Point(236, 395);
+            this.button116.Name = "button116";
+            this.button116.Size = new System.Drawing.Size(227, 50);
+            this.button116.TabIndex = 82;
+            this.button116.Text = "編制外專任教師數及其比率";
+            this.button116.UseVisualStyleBackColor = false;
+            // 
+            // button118
+            // 
+            this.button118.BackColor = System.Drawing.Color.Red;
+            this.button118.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.button118.Location = new System.Drawing.Point(236, 451);
+            this.button118.Name = "button118";
+            this.button118.Size = new System.Drawing.Size(227, 50);
+            this.button118.TabIndex = 83;
+            this.button118.Text = "學校學術主管不符合聘任資格統計表";
+            this.button118.UseVisualStyleBackColor = false;
             // 
             // AgentMain
             // 
@@ -2837,10 +2834,6 @@
         private System.Windows.Forms.Button button121;
         private System.Windows.Forms.Button button120;
         private System.Windows.Forms.Button button119;
-        private System.Windows.Forms.Button button118;
-        private System.Windows.Forms.Button button116;
-        private System.Windows.Forms.Button button114;
-        private System.Windows.Forms.Button button115;
         private System.Windows.Forms.Button button117;
         private System.Windows.Forms.Button button123;
         private System.Windows.Forms.Button button126;
@@ -2849,5 +2842,9 @@
         private System.Windows.Forms.Button button129;
         private System.Windows.Forms.Button button130;
         private System.Windows.Forms.Button button131;
+        private System.Windows.Forms.Button button118;
+        private System.Windows.Forms.Button button116;
+        private System.Windows.Forms.Button button115;
+        private System.Windows.Forms.Button button114;
     }
 }
