@@ -55,6 +55,8 @@ namespace ImportExcel
                     /// 統計處大專校院學生退學人數
                     /// </summary>
                     public const string STAT_DROP_OUT_STUDENT_STATISTICS = "STAT_DROP_OUT_STUDENT_STATISTICS";
+
+                    public const string StatStudentRetentionRateStatistics = "StatStudentRetentionRateStatistics";
                 }
 
                 public struct HedbAndTvedb
@@ -238,8 +240,6 @@ namespace ImportExcel
                     /// 大專校院校舍及校地面積
                     /// </summary>
                     public const string STAT_UNIVERSITY_AREA_OF_LAND = "STAT_UNIVERSITY_AREA_OF_LAND";
-
-
                 }
 
                 public struct Moe

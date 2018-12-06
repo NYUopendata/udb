@@ -240,6 +240,7 @@
             this.button82 = new System.Windows.Forms.Button();
             this.button81 = new System.Windows.Forms.Button();
             this.button80 = new System.Windows.Forms.Button();
+            this.button131 = new System.Windows.Forms.Button();
             this.tabPage9.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.tabPage7.SuspendLayout();
@@ -2246,6 +2247,7 @@
             // 
             // tabPage14
             // 
+            this.tabPage14.Controls.Add(this.button131);
             this.tabPage14.Controls.Add(this.button117);
             this.tabPage14.Controls.Add(this.button100);
             this.tabPage14.Controls.Add(this.button66);
@@ -2593,6 +2595,16 @@
             this.button80.Text = "可用資金與本年度現金及約當現金淨流入(出)數";
             this.button80.UseVisualStyleBackColor = true;
             // 
+            // button131
+            // 
+            this.button131.Location = new System.Drawing.Point(3, 507);
+            this.button131.Name = "button131";
+            this.button131.Size = new System.Drawing.Size(227, 50);
+            this.button131.TabIndex = 79;
+            this.button131.Text = "學生保留率";
+            this.button131.UseVisualStyleBackColor = true;
+            this.button131.Click += new System.EventHandler(this.button131_Click);
+            // 
             // AgentMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -2836,5 +2848,6 @@
         private System.Windows.Forms.Button button128;
         private System.Windows.Forms.Button button129;
         private System.Windows.Forms.Button button130;
+        private System.Windows.Forms.Button button131;
     }
 }

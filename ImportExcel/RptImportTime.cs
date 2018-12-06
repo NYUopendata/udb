@@ -134,6 +134,7 @@ namespace ImportExcel
                     };
                     MoeTuitionFeeStandard.ProcessSummary();
                     break;
+
                 case "MOE_TUITION_REMISSION":
                     FrmMoeTuitionRemission MoeTuitionRemission = new FrmMoeTuitionRemission
                     {
@@ -379,6 +380,11 @@ namespace ImportExcel
                     SirdStudentOutSideSchoolTraining.ProcessSummary();
                     break;
 
+                case "StatStudentRetentionRateStatistics":
+                    FrmStatStudentRetentionRateStatistics StatStudentRetentionRateStatistics = new FrmStatStudentRetentionRateStatistics();
+                    StatStudentRetentionRateStatistics.ProcessSummary();
+                    break;
+
                 case "STAT_STUDENT_STATISTICS":
                     FrmStatStudentStatistics STAT_STUDENT_STATISTICS = new FrmStatStudentStatistics
                     {
@@ -450,7 +456,7 @@ namespace ImportExcel
                     break;
 
                 case "STAT_DROP_OUT_STUDENT_STATISTICS":
-                    FrmStatDropOutStudentStatistics StatDropOutStudentStatistics = new FrmStatDropOutStudentStatistics
+                    OpenData.FrmStatDropOutStudentStatistics StatDropOutStudentStatistics = new OpenData.FrmStatDropOutStudentStatistics
                     {
                         strYear = cmbYear.Text.ToString(),
                         strSemester = cmbSemester.SelectedValue.ToString(),

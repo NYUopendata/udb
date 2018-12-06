@@ -267,6 +267,7 @@
     <Compile Include="OpenDataInputModel\Student\SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION.cs" />
     <Compile Include="OpenDataInputModel\Research\SIRD_RESEARCH_AUTHORIZATION_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\Research\SIRD_TEACHER_RESEARCH_SPONSOR.cs" />
+    <Compile Include="OpenDataInputModel\Student\StatStudentRetentionRate.cs" />
     <Compile Include="OpenDataInputModel\Student\STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\Student\STAT_DROP_OUT_STUDENT_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\Student\STAT_FOREIGN_STUDENT_STATISTICS.cs" />
@@ -496,6 +497,12 @@
     </Compile>
     <Compile Include="OpenData\Student\FrmSirdStudentOutSideSchoolTraining.Designer.cs">
       <DependentUpon>FrmSirdStudentOutSideSchoolTraining.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmStatStudentRetentionRateStatistics.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmStatStudentRetentionRateStatistics.Designer.cs">
+      <DependentUpon>FrmStatStudentRetentionRateStatistics.cs</DependentUpon>
     </Compile>
     <Compile Include="OpenData\Teacher\FrmSirdEmployMentCounselor.cs">
       <SubType>Form</SubType>

@@ -1,0 +1,71 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ImportExcel.OpenDataInputModel.Student
+{
+    public class StatStudentRetentionRate
+    {
+        public StatStudentRetentionRate()
+        {
+            StudentRetentionInfoList = new List<StudentRetentionInfo>();
+        }
+
+        [Display(Name = "識別碼")]
+        public string YEAR;
+
+        [Display(Name = "識別碼")]
+        public string SEMESTER;
+
+        [Display(Name = "識別碼")]
+        public string STUDENT_RETENTION_RATE_KEY;
+
+        [Display(Name = "修改次數")]
+        public int STUDENT_RETENTION_RATE_SERIAL_KEY;
+
+        [Display(Name = "總表識別碼")]
+        public string RPT_MST_KEY;
+
+        [Display(Name = "資料來源")]
+        public string DATA_SOURCE;
+
+        [Display(Name = "學校代碼")]
+        public string UNIVERSITY_ID;
+
+        [Display(Name = "學系統計處代碼")]
+        public string DEPARTMENT_ID;
+
+        [Display(Name = "學系名稱")]
+        public string DEPARTMENT_NAME;
+
+        [Display(Name = "學校識別碼")]
+        public string UNIVERSITY_KEY;
+
+        [Display(Name = "學制代碼")]
+        public string SYSTEM_ID;
+
+        [Display(Name = "日夜別")]
+        public string DNS;
+
+        [Display(Name = "等級別")]
+        public string LEVEL;
+
+        public List<StudentRetentionInfo> StudentRetentionInfoList { get; set; }
+    }
+
+    public class StudentRetentionInfo
+    {
+        public string StudentStatus { get; set; }
+
+        public int Grade { get; set; }
+
+        public string Gender { get; set; }
+
+        public string Count { get; set; }
+
+        public decimal Rate { get; set; }
+    }
+}
