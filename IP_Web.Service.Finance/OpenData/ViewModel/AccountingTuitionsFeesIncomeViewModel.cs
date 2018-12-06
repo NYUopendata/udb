@@ -30,11 +30,11 @@ namespace IP_Web.Service.Finance.OpenData.ViewModel
         public string UNIVERSITY_NAME { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
-        [Display(Name = "學雜費收入(千元)")]
+        [Display(Name = "學雜費收入(單位：千元)")]
         public decimal D_5_COUNT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
-        [Display(Name = "業務總收入(總收入)(千元)")]
+        [Display(Name = "業務總收入(總收入)(單位：千元)")]
         public decimal D_6_COUNT { get; set; }
 
         [DisplayFormat(DataFormatString = "	{0}%")]
