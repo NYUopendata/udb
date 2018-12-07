@@ -48,7 +48,7 @@
                 }
                 else if (report.DEPLAY_ON_OPENDATA == "Test" || report.DEPLAY_ON_OPENDATA == "N")
                 {
-                    if (User.Identity.IsAuthenticated || User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
+                    if ( User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
                     {
                         if (report.REPORT_NAME.Contains("近3年"))//近3年數據不匯出
                         {
