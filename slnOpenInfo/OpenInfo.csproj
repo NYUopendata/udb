@@ -2613,7 +2613,6 @@
     <Content Include="Views\Report\Student\_PartialStudentReportList.cshtml" />
     <Content Include="Views\Report\School\_PartialSchoolReportList.cshtml" />
     <Content Include="Views\Report\Research\_PartialResearchReportList.cshtml" />
-    <Content Include="Views\Report\Finance\_PartialFinanceReportList_new.cshtml" />
     <Content Include="Views\Shared\ReportBasePage.cshtml" />
     <Content Include="Views\Shared\_OpenDataLayout.cshtml" />
     <Content Include="Views\Report\Student\_PartialStatStudentList.cshtml" />
@@ -2811,7 +2810,6 @@
     <Content Include="Views\Report\School\_PartialSirdIRWebsiteListList.cshtml" />
     <Content Include="Views\Report\School\_PartialSirdIRWebsiteListFilter.cshtml" />
     <Content Include="Views\Report\Finance\_PartialFinanceReportList.cshtml" />
-    <Content Include="Views\Report\School\_PartialSchoolReportList_old.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialTeacherReportList.cshtml" />
   </ItemGroup>
   <ItemGroup>
