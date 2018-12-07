@@ -20,7 +20,7 @@ namespace IP_Web.Service.Research.OpenData.ViewModel
         [Display(Name = "體制代碼")]
         public string UNIVERSITY_TYPE_ID { get; set; }
         [Display(Name = "設立別")]
-        public string BUILD_TYPE_NAME { get; set; }
+        public string BUILD_TYPE { get; set; }
         [Display(Name = "學校類別")]
         public string UNIVERSITY_TYPE { get; set; }
         [Display(Name = "學校名稱")]

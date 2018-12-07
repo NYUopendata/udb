@@ -73,7 +73,7 @@ namespace IP_Web.Service.Research.OpenData
 
 		public override string[] ExportSheetColumn(bool IsAuthenticated)
 		{
-			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE", "UNIVERSITY_ID", "UNIVERSITY_NAME", "Roc_Total", "Us_Total", "Other_Total", "Authorised_Total" };
+			string[] columnList = { "YEAR", "BUILD_TYPE", "UNIVERSITY_TYPE", "UNIVERSITY_ID", "UNIVERSITY_NAME", "Roc_Total", "Us_Total", "Other_Total", "Authorised_Total" };
 			return columnList;
 		}
 
