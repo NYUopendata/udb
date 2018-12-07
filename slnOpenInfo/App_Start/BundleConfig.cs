@@ -8,7 +8,7 @@ namespace OpenData
         // 如需「搭配」的詳細資訊，請瀏覽 http://go.microsoft.com/fwlink/?LinkId=301862
         public static void RegisterBundles(BundleCollection bundles)
         {
-            BundleTable.EnableOptimizations = true;
+            BundleTable.EnableOptimizations = false;
 
             ///OpenData資料公開Jquery
             bundles.Add(new StyleBundle("~/Scripts/Jquery").Include(
