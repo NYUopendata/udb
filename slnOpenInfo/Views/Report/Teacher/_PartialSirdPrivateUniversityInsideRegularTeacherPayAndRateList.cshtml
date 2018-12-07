@@ -6,158 +6,159 @@
 @using IP_Web.Service.Teacher.OpenData.ViewModel
 @model FormModel<SirdPrivateUniversityInsideRegularTeacherPayAndRateViewModel>
 
-    @*@section FormheadingContent
-        {
-            <h3 class="panel-title">教9. 編制內專任教師平均支給數額與公立學校支給數額比較表-以「校」統計(每年10月)</h3>
-        }*@
+@*@section FormheadingContent
+    {
+        <h3 class="panel-title">教9. 編制內專任教師平均支給數額與公立學校支給數額比較表-以「校」統計(每年10月)</h3>
+    }*@
 
 
 
-    @section ResultheadingContent
+@section ResultheadingContent
 {
-        <h3 class="panel-title">查詢結果</h3>
-    }
-    @section FilterDownLoadContent
+    <h3 class="panel-title">查詢結果</h3>
+}
+@section FilterDownLoadContent
 {
 
-        <div class="FilterDownLoad">
-            <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-            <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
-            <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        </div>
-    }
-    @section ResultBodyContent
+    <div class="FilterDownLoad">
+        <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+        <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+        <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+    </div>
+}
+@section ResultBodyContent
 {
-        <div class="table-responsive">
-            <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
-                <thead>
-                    <tr role="row">
-                        <th class="text-center" rowspan="3" style="vertical-align:middle">
-                            @Html.DisplayNameFor(model => model.Entity.YEAR)
-                        </th>
-                        <th class="text-center" rowspan="3" style="vertical-align:middle">
-                            @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
-                        </th>
-                        <th class="text-center" rowspan="3" style="vertical-align:middle">
-                            @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
-                        </th>
-                        <th class="text-center" rowspan="3" style="vertical-align:middle">
-                            @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
-                        </th>
-                        <th class="text-center " colspan="8" style="vertical-align:middle">
-                            編制內專任教師支給數額情形
-                        </th>
-                    </tr>
-                    <tr>
-                        <th class="text-center " colspan="2" style="vertical-align:middle">
-                            教授
-                        </th>
-                        <th class="text-center " colspan="2" style="vertical-align:middle">
-                            副教授
-                        </th>
-                        <th class="text-center " colspan="2" style="vertical-align:middle">
-                            助理教授
-                        </th>
-                        <th class="text-center " colspan="2" style="vertical-align:middle">
-                            講師
-                        </th>
-                    </tr>
-                    <tr>
-                        <th class="text-center " style="vertical-align:middle">
-                            平均支給數額
-                        </th>
-                        <th class="text-center " style="vertical-align:middle">
-                            與公立學校支給數額相較之比率
-                        </th>
-                        <th class="text-center " style="vertical-align:middle">
-                            平均支給數額
-                        </th>
-                        <th class="text-center " style="vertical-align:middle">
-                            與公立學校支給數額相較之比率
-                        </th>
-                        <th class="text-center " style="vertical-align:middle">
-                            平均支給數額
-                        </th>
-                        <th class="text-center " style="vertical-align:middle">
-                            與公立學校支給數額相較之比率
-                        </th>
-                        <th class="text-center " style="vertical-align:middle">
-                            平均支給數額
-                        </th>
-                        <th class="text-center " style="vertical-align:middle">
-                            與公立學校支給數額相較之比率
-                        </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @if (Model.DataList != null)
+    <div class="table-responsive">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+            <thead>
+                <tr role="row">
+                    <th class="text-center" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.YEAR)
+                    </th>
+                    <th class="text-center" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+                    <th class="text-center" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                    </th>
+                    <th class="text-center" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                    </th>
+                    <th class="text-center " colspan="8" style="vertical-align:middle">
+                        編制內專任教師支給數額情形
+                    </th>
+                </tr>
+                <tr>
+                    <th class="text-center " colspan="2" style="vertical-align:middle">
+                        教授
+                    </th>
+                    <th class="text-center " colspan="2" style="vertical-align:middle">
+                        副教授
+                    </th>
+                    <th class="text-center " colspan="2" style="vertical-align:middle">
+                        助理教授
+                    </th>
+                    <th class="text-center " colspan="2" style="vertical-align:middle">
+                        講師
+                    </th>
+                </tr>
+                <tr>
+                    <th class="text-center " style="vertical-align:middle">
+                        平均支給數額
+                    </th>
+                    <th class="text-center " style="vertical-align:middle">
+                        與公立學校支給數額相較之比率
+                    </th>
+                    <th class="text-center " style="vertical-align:middle">
+                        平均支給數額
+                    </th>
+                    <th class="text-center " style="vertical-align:middle">
+                        與公立學校支給數額相較之比率
+                    </th>
+                    <th class="text-center " style="vertical-align:middle">
+                        平均支給數額
+                    </th>
+                    <th class="text-center " style="vertical-align:middle">
+                        與公立學校支給數額相較之比率
+                    </th>
+                    <th class="text-center " style="vertical-align:middle">
+                        平均支給數額
+                    </th>
+                    <th class="text-center " style="vertical-align:middle">
+                        與公立學校支給數額相較之比率
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.DataList != null)
+                {
+                    if (Model.DataList.Count() == 0)
                     {
-                        if (Model.DataList.Count() == 0)
+                        <tr role="row">
+                            <td colspan="12">無相關統計資料</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.DataList.ToList())
                         {
                             <tr role="row">
-                                <td colspan="12">無相關統計資料</td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_6_COUNT)
+                                </td>
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_7_COUNT)
+                                </td>
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_8_COUNT)
+                                </td>
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_9_COUNT)
+                                </td>
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_10_COUNT)
+                                </td>
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_11_COUNT)
+                                </td>
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_12_COUNT)
+                                </td>
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_13_COUNT)
+                                </td>
                             </tr>
                         }
-                        else
-                        {
-                            foreach (var item in Model.DataList.ToList())
-                            {
-                                <tr role="row">
-                                    <td class="text-right">
-                                        @Html.DisplayFor(modelItem => item.YEAR)
-                                    </td>
-                                    <td class="text-left">
-                                        @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                                    </td>
-                                    <td class="text-left">
-                                        @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
-                                    </td>
-                                    <td class="text-left">
-                                        @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
-                                    </td>
-                                    <td class="text-right">
-                                        @String.Format("{0:#,##0}", item.D_6_COUNT)
-                                    </td>
-                                    <td class="text-right">
-                                        @String.Format("{0:#,##0}", item.D_7_COUNT)
-                                    </td>
-                                    <td class="text-right">
-                                        @String.Format("{0:#,##0}", item.D_8_COUNT)
-                                    </td>
-                                    <td class="text-right">
-                                        @String.Format("{0:#,##0}", item.D_9_COUNT)
-                                    </td>
-                                    <td class="text-right">
-                                        @String.Format("{0:#,##0}", item.D_10_COUNT)
-                                    </td>
-                                    <td class="text-right">
-                                        @String.Format("{0:#,##0}", item.D_11_COUNT)
-                                    </td>
-                                    <td class="text-right">
-                                        @String.Format("{0:#,##0}", item.D_12_COUNT)
-                                    </td>
-                                    <td class="text-right">
-                                        @String.Format("{0:#,##0}", item.D_13_COUNT)
-                                    </td>
-                                </tr>
-                            }
-                        }
-
                     }
-                </tbody>
 
-            </table>
-        </div>
-    }
-    @section ResultFooterContent
+                }
+            </tbody>
+
+        </table>
+    </div>
+}
+@section ResultFooterContent
 {
-        @if (Model.DataList != null)
-        {
-            @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageNumber")
-        }
+    @if (Model.DataList != null)
+    {
+        @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageNumber")
     }
-    @section DefinitionContent
+}
+@section DefinitionContent
 {
+  
         <h2>統計說明：</h2>
         <table class="table">
             <thead>
@@ -186,10 +187,11 @@
                 <tr>
                     <td><p>編制內專任教師支給數額情形</p></td>
                     <td>
-                        <p>1. 編制內專任教師支給數額之平均支給數額：係指學校聘任「編制內」【包括一般教師、專業技術人員與專業及技術教師】之各聘任職級之【教授；副教授；助理教授；講師(聘書職級)】本薪最低一級及學術研究加給(實際支給總額除以支給人數)之合計月支數額。</p>
-                        <p>2. 與公立學校支給數額相較之比率：係指學校編制內各職級教師【平均支給數額】占【公立學校支給數額】之比率，其中「公立學校」支給數額，簡述如下：</p>
-                        <p>(1) 係依公立大專校院編制內各職級教師【教授；副教授；助理教授；講師(聘書職級)】本薪最低一級及學術研究加給之合計月支數額為基準。</p>
-                        <p>(2) 依教育部107年2月1日臺教人(四)字第1070018216號函轉行政院核定之各職級教師本薪及學術研究加給支給標準：教授100,165元；副教授80,670元；助理教授70,780元；講師58,135元。</p>                        
+                        <p>1.	查教師待遇條例第17條規定略以，私立學校教師之職務加給、學術研究加給及地域加給，各校準用前3條規定訂定，並應將所定支給數額納入教師聘約；私立學校在未與教師協議前，不得變更支給數額。究其立法理由，依本部102年10月24日臺教人(四)字第1020145899B號令，私立學校教師薪級架構及起敘標準，應依公立同級同類學校教師標準辦理，其薪額給與之月支數額，應不低於公立同級同類學校教師標準，至於教師本（年功）薪以外之其他給與，私立學校得衡酌公立學校教師支給數額標準、教師專業及校務發展自行訂定，並應將支給數額標準納入聘約，除法令另有規定外，在未與教師協議前，不得任意變更該支給數額標準。</p>
+                        <p>2.	編制內專任教師支給數額之平均支給數額：係指學校聘任「編制內」【包括一般教師、專業技術人員與專業及技術教師】之各聘任職級之【教授；副教授；助理教授；講師(聘書職級)】本薪最低一級(依107年10月各校填報之校務資料庫資料，所有學校編內專任教師本(年功)薪均與公立學校一致)及學術研究加給(依107年10月填報之校務資料庫資料，現行學術研究加給支給總額除以支給人數)之合計月支數額。各校各職級教師如有未聘任情形(支給人數為0)，學術研究加給則以107年10月填報校務資料庫之現行學術研究加給支給數額規定數額計算。</p>
+                        <p>3.	與公立學校支給數額相較之比率：係指學校編制內各職級教師【平均支給數額】占【公立學校支給數額】之比率，其中「公立學校」支給數額，簡述如下：</p>
+                        <p>(1)	係依公立大專校院編制內各職級教師【教授；副教授；助理教授；講師(聘書職級)】本薪最低一級及學術研究加給之合計月支數額為基準。</p>
+                        <p>(2)	依教育部107年2月1日臺教人(四)字第1070018216號函轉行政院核定之各職級教師本薪及學術研究加給支給標準：教授100,165元；副教授80,670元；助理教授70,780元；講師58,135元。</p>
                     </td>
                 </tr>
                 <tr>
@@ -200,14 +202,15 @@
                 </tr>
             </tbody>
         </table>
-    }
-    @section ScriptContent
+   
+}
+@section ScriptContent
 {
-        <script type="text/javascript" src="~/Scripts/ExportFile/jquery-unified-export-file-1.0.js"></script>
-        <script type="text/javascript" src="~/Scripts/ExportFile/jquery.fileDownload.js"></script>
-        <script type="text/javascript" src="~/Scripts/ExportFile/jquery-1.7.2.min.js"></script>
-        <script type="text/javascript" src="~/Scripts/ExportFile/shCore.js"></script>
-        <script type="text/javascript">
+    <script type="text/javascript" src="~/Scripts/ExportFile/jquery-unified-export-file-1.0.js"></script>
+    <script type="text/javascript" src="~/Scripts/ExportFile/jquery.fileDownload.js"></script>
+    <script type="text/javascript" src="~/Scripts/ExportFile/jquery-1.7.2.min.js"></script>
+    <script type="text/javascript" src="~/Scripts/ExportFile/shCore.js"></script>
+    <script type="text/javascript">
 
         function ExportData() {
             //var $preparingFileModal = $("#preparing-file-modal");
@@ -259,5 +262,5 @@
 
 
         }
-        </script>
-    }
+    </script>
+}
