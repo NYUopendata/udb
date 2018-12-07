@@ -78,7 +78,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			return "校4.日間學士班以下學校課程授課人數及其比率-以「校」統計";
+			return "校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計";
 		}
 
         public override IEnumerable<SirdCoursesAndRatioViewModel> FilterExecuting(string Parameter)
