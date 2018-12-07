@@ -186,6 +186,8 @@ namespace ImportExcel
                 public struct Moe
                 {
                     public const string MoeNonRegularTeacherAvgSalary = "MoeNonRegularTeacherAvgSalary";
+
+                    public const string MoeNonRegularTeacherStatistics = "MoeNonRegularTeacherStatistics";
                 }
             }
 

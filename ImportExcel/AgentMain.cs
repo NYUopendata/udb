@@ -1000,5 +1000,10 @@ namespace ImportExcel
         {
             ProcRptImportTime(Procedure.OpenData.Teacher.Moe.MoeNonRegularTeacherAvgSalary);
         }
+
+        private void button116_Click_1(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.Moe.MoeNonRegularTeacherStatistics);
+        }
     }
 }

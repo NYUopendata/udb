@@ -390,6 +390,11 @@ namespace ImportExcel
                     MoeNonRegularTeacherAvgSalary.ProcessSummary();
                     break;
 
+                case "MoeNonRegularTeacherStatistics":
+                    FrmMoeNonRegularTeacherStatistics MoeNonRegularTeacherStatistics = new FrmMoeNonRegularTeacherStatistics();
+                    MoeNonRegularTeacherStatistics.ProcessSummary();
+                    break;
+
                 case "STAT_STUDENT_STATISTICS":
                     FrmStatStudentStatistics STAT_STUDENT_STATISTICS = new FrmStatStudentStatistics
                     {
