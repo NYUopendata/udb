@@ -341,7 +341,7 @@
           <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
           <Property Name="REPORT_GROUP_KEY" Type="varchar" MaxLength="12" />
-          <Property Name="DISPLAY_ON_OPENDATA" Type="varchar" MaxLength="1" />
+          <Property Name="DISPLAY_ON_OPENDATA" Type="varchar" MaxLength="20" />
           <Property Name="COLLECTION_TIME" Type="varchar" MaxLength="30" />
         </EntityType>
         <EntityType Name="SBR_REPORT_DISPLAY_CONTACT">
@@ -400,7 +400,8 @@
           <Property Name="LOCAL_HOST_IP" Type="varchar" MaxLength="15" Nullable="false" />
           <Property Name="LOCAL_HOST_NAME" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="REPORT_GROUP_KEY" Type="varchar" MaxLength="12" />
-          <Property Name="DISPLAY_ON_OPENDATA" Type="varchar" MaxLength="1" />
+          <Property Name="DISPLAY_ON_OPENDATA" Type="varchar" MaxLength="20" />
+          <Property Name="COLLECTION_TIME" Type="varchar" MaxLength="30" />
         </EntityType>
         <EntityType Name="SBR_REPORT_GROUP">
           <Key>
@@ -4638,7 +4639,8 @@
           <Property Name="LOCAL_HOST_IP" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
           <Property Name="LOCAL_HOST_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="REPORT_GROUP_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="DISPLAY_ON_OPENDATA" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="DISPLAY_ON_OPENDATA" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="COLLECTION_TIME" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="SBR_REPORT_OPERATOR">
           <Key>
@@ -4730,7 +4732,7 @@
           <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
           <Property Name="REPORT_GROUP_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="DISPLAY_ON_OPENDATA" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="DISPLAY_ON_OPENDATA" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
           <Property Name="COLLECTION_TIME" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="SYS_SYSTEM_DET">
@@ -6985,6 +6987,7 @@
           <EntitySetMapping Name="SBR_REPORT_DISPLAY_LOG">
             <EntityTypeMapping TypeName="IPModel.SBR_REPORT_DISPLAY_LOG">
               <MappingFragment StoreEntitySet="SBR_REPORT_DISPLAY_LOG">
+                <ScalarProperty Name="COLLECTION_TIME" ColumnName="COLLECTION_TIME" />
                 <ScalarProperty Name="DISPLAY_ON_OPENDATA" ColumnName="DISPLAY_ON_OPENDATA" />
                 <ScalarProperty Name="REPORT_GROUP_KEY" ColumnName="REPORT_GROUP_KEY" />
                 <ScalarProperty Name="LOCAL_HOST_NAME" ColumnName="LOCAL_HOST_NAME" />

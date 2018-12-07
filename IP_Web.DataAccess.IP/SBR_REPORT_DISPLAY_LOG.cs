@@ -30,5 +30,6 @@ namespace IP_Web.DataAccess.IP
         public string LOCAL_HOST_NAME { get; set; }
         public string REPORT_GROUP_KEY { get; set; }
         public string DISPLAY_ON_OPENDATA { get; set; }
+        public string COLLECTION_TIME { get; set; }
     }
 }
