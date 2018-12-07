@@ -36,7 +36,7 @@
                                 {
                                     if (report.REPORT_ID.Contains("Private"))
                                     {
-                                        if (report.DEPLAY_ON_OPENDATA == "Current" || report.DEPLAY_ON_OPENDATA == "Y") //未登入顯示限制開放表冊
+                                        if (report.DEPLAY_ON_OPENDATA == "Current" ) //未登入顯示限制開放表冊
                                         {
                                             if (report.REPORT_NAME.Contains("近3年"))//近3年數據不匯出
                                             {
@@ -65,7 +65,7 @@
                                                 </tr>
                                             }
                                         }
-                                        else if (report.DEPLAY_ON_OPENDATA == "Test" || report.DEPLAY_ON_OPENDATA == "N")
+                                        else if (report.DEPLAY_ON_OPENDATA == "Test" )
                                         {
                                             if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
                                             {
@@ -122,7 +122,7 @@
                                 {
                                     if (!report.REPORT_ID.Contains("Private"))
                                     {
-                                        if (report.DEPLAY_ON_OPENDATA == "Current" || report.DEPLAY_ON_OPENDATA == "Y") //未登入顯示限制開放表冊
+                                        if (report.DEPLAY_ON_OPENDATA == "Current" ) //未登入顯示限制開放表冊
                                         {
                                             if (report.REPORT_NAME.Contains("近3年"))//近3年數據不匯出
                                             {
@@ -151,7 +151,7 @@
                                                 </tr>
                                             }
                                         }
-                                        else if (report.DEPLAY_ON_OPENDATA == "Test" || report.DEPLAY_ON_OPENDATA == "N")
+                                        else if (report.DEPLAY_ON_OPENDATA == "Test" )
                                         {
                                             if ( User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
                                             {
