@@ -41,6 +41,10 @@ namespace IP_Web.Service.Finance.OpenData.ViewModel
 		[Display(Name = "本期餘絀")]
         public decimal D_7_COUNT { get; set; }
 
+        [DisplayFormat(DataFormatString = "{0:#,0}")]
+        [Display(Name = "累積餘絀(108新增)")]
+        public decimal D_8_COUNT { get; set; }
+
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
 
