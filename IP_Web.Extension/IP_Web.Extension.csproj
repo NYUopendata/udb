@@ -52,7 +52,7 @@
     <Compile Include="Print\IReportTemplatePrinter.cs" />
     <Compile Include="Print\ReportTemplatePrinter.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="RandomPassword.cs" />
+    <Compile Include="PasswordGenerator.cs" />
     <Compile Include="UI\MenuList\Menu.cs" />
     <Compile Include="UI\Pagination\IPagination.cs" />
     <Compile Include="UI\Pagination\Pagination.cs" />

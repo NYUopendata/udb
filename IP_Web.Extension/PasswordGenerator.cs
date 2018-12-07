@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Extension
 {
-    public class RandomPassword
+    public class PasswordGenerator
     {
         private RNGCryptoServiceProvider rngp = new RNGCryptoServiceProvider();
         private byte[] rb = new byte[4];
@@ -57,6 +57,19 @@ namespace IP_Web.Extension
             }
             string Password = sb.ToString();
             return Password;
+        }
+
+        public static string AutoCreatePassword()
+        {
+            PasswordGenerator password = new PasswordGenerator();
+            return password.GetRandomPassword(8);
+        }
+
+        public static string EncryptPassWordSha256(string PassWord)
+        {
+            SHA256 sha256 = new SHA256CryptoServiceProvider();
+            string Sha256Password = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(PassWord)));
+            return Sha256Password;
         }
     }
 }

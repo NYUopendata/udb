@@ -74,13 +74,11 @@ namespace OpenData.Areas.Backend.Controllers.System
             switch (mode)
             {
                 case FormMode.AddNew:
-                    RandomPassword password = new RandomPassword();
-                    obj.PASSWORD = password.GetRandomPassword(8);
+                    obj.PASSWORD = PasswordGenerator.AutoCreatePassword();
                     break;
 
                 case FormMode.Modify:
-                    SHA256 sha256 = new SHA256CryptoServiceProvider();
-                    obj.PASSWORD = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(obj.PWD)));
+                    obj.PASSWORD = PasswordGenerator.EncryptPassWordSha256(obj.PWD);
                     break;
             }
 

@@ -112,7 +112,7 @@ namespace IP_Web.Service.System
 
         public Result SendPasswordMail(string UserId)
         {
-            string NewPassword = AutoCreatePassword();
+            string NewPassword = PasswordGenerator.AutoCreatePassword();
             if (IsResetPassWordSuccess(UserId, NewPassword))
             {
                 ResultList.InnerResults.Add(new Result { Success = true, Level = ResultLevel.Success, Messages = "重設密碼成功" });
@@ -122,12 +122,6 @@ namespace IP_Web.Service.System
             else
                 ResultList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Danger, Messages = "重設密碼失敗" });
             return ResultList;
-        }
-
-        private string AutoCreatePassword()
-        {
-            RandomPassword password = new RandomPassword();
-            return password.GetRandomPassword(8);
         }
 
         private AccountNotify CreateEmailContactInfo(string UserId, string NewPassWord)
@@ -193,7 +187,7 @@ namespace IP_Web.Service.System
 
         public bool IsExistUser(string UserId, string Password)
         {
-            bool IsExist = GetAll().Any(x => x.USER_ID.Equals(UserId) && x.PASSWORD.Equals(EncryptPassWordSha256(Password)));
+            bool IsExist = GetAll().Any(x => x.USER_ID.Equals(UserId) && x.PASSWORD.Equals(PasswordGenerator.EncryptPassWordSha256(Password)));
             return IsExist;
         }
 
@@ -202,18 +196,11 @@ namespace IP_Web.Service.System
             SysUserViewModel objUser = base.GetSingle(x => x.USER_ID.Equals(UserId));
 
             objUser.USER_SERIAL_KEY = objUser.USER_SERIAL_KEY + 1;
-            objUser.PASSWORD = EncryptPassWordSha256(PassWord);
+            objUser.PASSWORD = PasswordGenerator.EncryptPassWordSha256(PassWord);
             objUser.TRX_DATE = IPEntities.GetSysDateTime();
             objUser.LOCAL_HOST_IP = HttpContext.Current.Request.UserHostAddress;
             objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;
             return base.Update(objUser).Success;
-        }
-
-        private string EncryptPassWordSha256(string PassWord)
-        {
-            SHA256 sha256 = new SHA256CryptoServiceProvider();
-            string Sha256Password = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(PassWord)));
-            return Sha256Password;
         }
     }
 }
