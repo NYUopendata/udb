@@ -20,7 +20,7 @@ using IP_Web.Service.Student.OpenData.ToruCard;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatGraduateStudentService : FilterService<StatGraduateStudentViewModel, OPENDATA_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW, StatGraduateStudent>, IStatGraduateStudentService
+    public class StatGraduateStudentService : FilterService<StatGraduateStudentViewModel, OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW, StatGraduateStudent>, IStatGraduateStudentService
     {
         public StatGraduateStudentService()
             : this(new StatGraduateStudent())

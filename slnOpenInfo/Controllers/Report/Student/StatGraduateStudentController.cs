@@ -28,7 +28,7 @@ using IP_Web.ReportBase.ToruCard;
 
 namespace OpenData.Controllers.Report.Student
 {
-    public class StatGraduateStudentController : ReportBaseController<StatGraduateStudentViewModel, OPENDATA_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW, IStatGraduateStudent>
+    public class StatGraduateStudentController : ReportBaseController<StatGraduateStudentViewModel, OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW, IStatGraduateStudent>
     {
 
         public StatGraduateStudentController()

@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Student.OpenData.Interface
 {
-    public interface IStatGraduateStudent : IRepository<OPENDATA_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW>
+    public interface IStatGraduateStudent : IRepository<OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW>
     {
     }
 }
