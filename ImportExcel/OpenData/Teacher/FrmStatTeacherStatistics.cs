@@ -161,11 +161,11 @@ namespace ImportExcel.OpenData
                     //副教授男 副教授女
                     //助理教授男 助理教授女
                     //講師男 講師女
-                    if (HeaderValue.Trim().Contains("教授男") && !HeaderValue.Trim().Contains("副"))
+                    if (HeaderValue.Trim().Contains("教授男") && !HeaderValue.Trim().Contains("副") && !HeaderValue.Trim().Contains("助理"))
                     {
                         objRequirement.TeacherList.Add(new DetialTeacher { OFFICIAL_POST = GetOfficialPost(HeaderValue), CONTRACT_RANK = "教授", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
-                    if (HeaderValue.Trim().Contains("教授女") && !HeaderValue.Trim().Contains("副"))
+                    if (HeaderValue.Trim().Contains("教授女") && !HeaderValue.Trim().Contains("副") && !HeaderValue.Trim().Contains("助理"))
                     {
                         objRequirement.TeacherList.Add(new DetialTeacher { OFFICIAL_POST = GetOfficialPost(HeaderValue), CONTRACT_RANK = "教授", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }

@@ -146,7 +146,11 @@ namespace ImportExcel.OpenData
                         objRequirement.COUNTY_ID = Public.GetCountID(Regex.Replace(cellValue, @"[\d-]", string.Empty).ToString().Trim());
                     }
                     ///一年級學生申請學校宿舍人數	自有宿舍住宿人數男	自有宿舍住宿人數女	學校租賃宿舍住宿人數男	學校租賃宿舍住宿人數女	學校提供一年級學生住宿之比例
-
+                    if (HeaderValue.Trim() == "一年級學生申請學校宿舍人數")
+                    {
+                        int.TryParse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign, null, out int count);
+                        objRequirement.NUMBER_OF_APPLICANTS = count;
+                    }
                     if (HeaderValue.Trim() == "申請學校宿舍人數")
                     {
                         int.TryParse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign, null, out int count);
