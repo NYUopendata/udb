@@ -139,7 +139,7 @@ namespace ImportExcel.OpenData
                     {
                         objRequirement.LEVEL = cellValue.ToString();
                     }
-                    if (HeaderValue.Trim() == "系所招生特色說明")
+                    if (HeaderValue.Trim() == "各學制招生特色說明")
                     {
                         objRequirement.FEATURES = cellValue.ToString();
                     }
@@ -159,8 +159,11 @@ namespace ImportExcel.OpenData
                     {
                         objRequirement.REGISTER_COUNT = int.Parse(cellValue.ToString());
                     }
-
-                    if (HeaderValue.Trim() == "新生註冊率")
+                    if (HeaderValue.Trim() == "境外新生實際註冊人數")
+                    {
+                        objRequirement.FOREIGN_REGISTER_COUNT = int.Parse(cellValue.ToString());
+                    }
+                    if (HeaderValue.Trim() == "新生註冊率(含境外生)")
                     {
                         objRequirement.REGISTER_PERCENT = Math.Round(decimal.Parse(cellValue.ToString()), 4, MidpointRounding.AwayFromZero);
                     }
@@ -168,55 +171,11 @@ namespace ImportExcel.OpenData
 
                 #endregion Cell填值
 
+                objRequirement.WEB_SITE = "-";
                 requirementList.Add(objRequirement);
             }
             Execute(requirementList);
             return true;
-        }
-
-        public string CreateSql(STAT_SYSTEM_REGISTRATION_RATE_STATISTICS obj, string key)
-        {
-            string ExecuteSql = string.Format(@"INSERT INTO STAT_SYSTEM_REGISTRATION_RATE_STATISTICS
-            (
-            SYSTEM_REGISTRATION_KEY
-            ,SYSTEM_REGISTRATION_SERIAL_KEY
-            ,RPT_MST_KEY
-            ,DATA_SOURCE
-            ,UNIVERSITY_KEY
- ,LEVEL
- ,DNS
- ,FEATURES
- ,WEB_SITE
- ,NEW_STUDENT_ALLOWED_COUNT
-,KEEP_QUALIFICATION_COUNT
- ,REGISTER_COUNT
- ,REGISTER_PERCENT
-            ,HAVE_DATA
-            ,ACTIVE
-            ,TRX_DATE
-            ,TRX_USER_KEY
-            ,TRX_USER_SERIAL_KEY)
-            VALUES
-            ('{0}','{1}','{2}','{3}'
-            ,'{4}',N'{5}','{6}','{7}','{8}'
-            ,N'{9}',N'{10}','{11}','{12}','{13}','{14}'
-            ,'{15}','{16}','{17}')",
-key
-, 1
-, obj.RPT_MST_KEY
-, obj.DATA_SOURCE
-, obj.UNIVERSITY_KEY
-, obj.LEVEL
-, obj.DNS == string.Empty ? "N" : obj.DNS
-, obj.FEATURES
-, obj.WEB_SITE
-, obj.NEW_STUDENT_ALLOWED_COUNT
-, obj.KEEP_QUALIFICATION_COUNT
-, obj.REGISTER_COUNT
-, obj.REGISTER_PERCENT
-, 'Y'
-, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
-            return ExecuteSql;
         }
 
         public void Execute(IEnumerable<STAT_SYSTEM_REGISTRATION_RATE_STATISTICS> dataList)
@@ -225,8 +184,6 @@ key
             dataList.ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
             dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
             List<string> lstsql = new List<string>();
-            //SysSeq api = new SysSeq();
-            //int.Parse(dataList.Select(x => new { Count = x.DetialStudentList.Count() }).SingleOrDefault().ToString());
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count());
             int i = 0;
             DataTable insertDataTable = Data();
@@ -245,6 +202,7 @@ key
                 dr["NEW_STUDENT_ALLOWED_COUNT"] = data.NEW_STUDENT_ALLOWED_COUNT;
                 dr["KEEP_QUALIFICATION_COUNT"] = data.KEEP_QUALIFICATION_COUNT;
                 dr["REGISTER_COUNT"] = data.REGISTER_COUNT;
+                dr["FOREIGN_REGISTER_COUNT"] = data.FOREIGN_REGISTER_COUNT;
                 dr["REGISTER_PERCENT"] = data.REGISTER_PERCENT;
                 dr["HAVE_DATA"] = Public.YN.Y.ToString();
                 dr["ACTIVE"] = Public.YN.N.ToString();
@@ -281,6 +239,7 @@ key
             obj.Columns.Add("TRX_DATE");
             obj.Columns.Add("TRX_USER_KEY");
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("FOREIGN_REGISTER_COUNT", typeof(int));
             return obj;
         }
     }

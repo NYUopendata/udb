@@ -161,38 +161,37 @@ namespace ImportExcel.OpenData
                     //副教授男 副教授女
                     //助理教授男 助理教授女
                     //講師男 講師女
-
-                    if (HeaderValue.Trim() == "教授男")
+                    if (HeaderValue.Trim().Contains("教授男") && !HeaderValue.Trim().Contains("副"))
                     {
-                        objRequirement.TeacherList.Add(new DetialTeacher { CONTRACT_RANK = "教授", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.TeacherList.Add(new DetialTeacher { OFFICIAL_POST = GetOfficialPost(HeaderValue), CONTRACT_RANK = "教授", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
-                    if (HeaderValue.Trim() == "教授女")
+                    if (HeaderValue.Trim().Contains("教授女") && !HeaderValue.Trim().Contains("副"))
                     {
-                        objRequirement.TeacherList.Add(new DetialTeacher { CONTRACT_RANK = "教授", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.TeacherList.Add(new DetialTeacher { OFFICIAL_POST = GetOfficialPost(HeaderValue), CONTRACT_RANK = "教授", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
-                    if (HeaderValue.Trim() == "副教授男")
+                    if (HeaderValue.Trim().Contains("副教授男"))
                     {
-                        objRequirement.TeacherList.Add(new DetialTeacher { CONTRACT_RANK = "副教授", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.TeacherList.Add(new DetialTeacher { OFFICIAL_POST = GetOfficialPost(HeaderValue), CONTRACT_RANK = "副教授", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
-                    if (HeaderValue.Trim() == "副教授女")
+                    if (HeaderValue.Trim().Contains("副教授女"))
                     {
-                        objRequirement.TeacherList.Add(new DetialTeacher { CONTRACT_RANK = "副教授", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.TeacherList.Add(new DetialTeacher { OFFICIAL_POST = GetOfficialPost(HeaderValue), CONTRACT_RANK = "副教授", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
-                    if (HeaderValue.Trim() == "助理教授男")
+                    if (HeaderValue.Trim().Contains("助理教授男"))
                     {
-                        objRequirement.TeacherList.Add(new DetialTeacher { CONTRACT_RANK = "助理教授", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.TeacherList.Add(new DetialTeacher { OFFICIAL_POST = GetOfficialPost(HeaderValue), CONTRACT_RANK = "助理教授", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
-                    if (HeaderValue.Trim() == "助理教授女")
+                    if (HeaderValue.Trim().Contains("助理教授女"))
                     {
-                        objRequirement.TeacherList.Add(new DetialTeacher { CONTRACT_RANK = "助理教授", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.TeacherList.Add(new DetialTeacher { OFFICIAL_POST = GetOfficialPost(HeaderValue), CONTRACT_RANK = "助理教授", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
-                    if (HeaderValue.Trim() == "講師男")
+                    if (HeaderValue.Trim().Contains("講師男"))
                     {
-                        objRequirement.TeacherList.Add(new DetialTeacher { CONTRACT_RANK = "講師", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.TeacherList.Add(new DetialTeacher { OFFICIAL_POST = GetOfficialPost(HeaderValue), CONTRACT_RANK = "講師", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
-                    if (HeaderValue.Trim() == "講師女")
+                    if (HeaderValue.Trim().Contains("講師女"))
                     {
-                        objRequirement.TeacherList.Add(new DetialTeacher { CONTRACT_RANK = "講師", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.TeacherList.Add(new DetialTeacher { OFFICIAL_POST = GetOfficialPost(HeaderValue), CONTRACT_RANK = "講師", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     //教官男 教官女
                     //護理教師男 護理教師女
@@ -240,15 +239,17 @@ namespace ImportExcel.OpenData
                     {
                         objRequirement.TeacherList.Add(new DetialTeacher { CONTRACT_RANK = "助教", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
-                    if (HeaderValue.Trim() == "其他教師男")
+                    if (HeaderValue.Trim().Contains("其他教師男"))
                     {
-                        objRequirement.TeacherList.Add(new DetialTeacher { CONTRACT_RANK = "其他教師", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.TeacherList.Add(new DetialTeacher { OFFICIAL_POST = GetOfficialPost(HeaderValue), CONTRACT_RANK = "其他教師", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
-                    if (HeaderValue.Trim() == "其他教師女")
+                    if (HeaderValue.Trim().Contains("其他教師女"))
                     {
-                        objRequirement.TeacherList.Add(new DetialTeacher { CONTRACT_RANK = "其他教師", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.TeacherList.Add(new DetialTeacher { OFFICIAL_POST = GetOfficialPost(HeaderValue), CONTRACT_RANK = "其他教師", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
                 }
+                if (string.IsNullOrEmpty(objRequirement.COUNTY_ID))
+                    objRequirement.COUNTY_ID = "-";
 
                 #endregion Cell填值
 
@@ -256,6 +257,18 @@ namespace ImportExcel.OpenData
             }
             Execute(requirementList);
             return true;
+        }
+
+        private string GetOfficialPost(string Header)
+        {
+            string _OfficialPost = string.Empty;
+            if (Header.Trim().Contains("編制內"))
+                _OfficialPost = "IN";
+            if (Header.Trim().Contains("編制外"))
+                _OfficialPost = "OUT";
+            if (string.IsNullOrEmpty(_OfficialPost))
+                _OfficialPost = "-";
+            return _OfficialPost;
         }
 
         public void Execute(IEnumerable<STAT_TEACHER_STATISTICS> dataList)
@@ -268,7 +281,7 @@ namespace ImportExcel.OpenData
             List<string> lstsql = new List<string>();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
             DataTable insertDataTable = Data();
-            insertDataTable.TableName = "SIRD_REGULAR_RESEARCHERS_STATISTICS";
+            insertDataTable.TableName = "STAT_TEACHER_STATISTICS";
             int i = 0;
             foreach (var data in dataList)
             {
@@ -283,6 +296,7 @@ namespace ImportExcel.OpenData
                     dr["DEPARTMENT_ID"] = data.DEPARTMENT_ID;
                     dr["DEPARTMENT_NAME"] = data.DEPARTMENT_NAME;
                     dr["DNS"] = data.DNS;
+                    dr["OFFICIAL_POST"] = item.OFFICIAL_POST;
                     dr["REGULAR"] = data.REGULAR;
                     dr["COUNTY_ID"] = data.COUNTY_ID;
                     dr["CONTRACT_RANK"] = item.CONTRACT_RANK;
@@ -324,6 +338,7 @@ namespace ImportExcel.OpenData
             obj.Columns.Add("TRX_DATE");
             obj.Columns.Add("TRX_USER_KEY");
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("OFFICIAL_POST");
             return obj;
         }
     }

@@ -130,7 +130,7 @@ namespace ImportExcel.OpenData
                         objRequirement.UNIVERSITY_ID = cellValue.ToString().PadLeft(4, '0');
                         objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID.ToString());
                     }
-                    if (HeaderValue.Trim() == "系所招生特色說明")
+                    if (HeaderValue.Trim() == "各校招生特色說明")
                     {
                         objRequirement.FEATURES = cellValue.ToString();
                     }
@@ -146,10 +146,13 @@ namespace ImportExcel.OpenData
                     {
                         objRequirement.REGISTER_COUNT = int.Parse(cellValue.ToString());
                     }
-
-                    if (HeaderValue.Trim() == "新生註冊率")
+                    if (HeaderValue.Trim() == "境外新生實際註冊人數")
                     {
-                        objRequirement.REGISTER_PERCENT = Math.Round(decimal.Parse(cellValue.ToString()), 4, MidpointRounding.AwayFromZero);
+                        objRequirement.FOREIGN_REGISTER_COUNT = int.Parse(cellValue.ToString());
+                    }
+                    if (HeaderValue.Trim() == "新生註冊率(含境外生)")
+                    {
+                        objRequirement.REGISTER_PERCENT = decimal.Parse(cellValue.ToString());
                     }
                 }
 
@@ -163,7 +166,7 @@ namespace ImportExcel.OpenData
 
         public string CreateSql(STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS obj, string key)
         {
-            string ExecuteSql = string.Format(@"INSERT INTO STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS
+            string ExecuteSql = $@"INSERT INTO STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS
             (
             UNIVERSITY_REGISTRATION_KEY
             ,UNIVERSITY_REGISTRATION_SERIAL_KEY
@@ -174,6 +177,7 @@ namespace ImportExcel.OpenData
  ,NEW_STUDENT_ALLOWED_COUNT
 ,KEEP_QUALIFICATION_COUNT
  ,REGISTER_COUNT
+,FOREIGN_REGISTER_COUNT
  ,REGISTER_PERCENT
             ,HAVE_DATA
             ,ACTIVE
@@ -181,21 +185,10 @@ namespace ImportExcel.OpenData
             ,TRX_USER_KEY
             ,TRX_USER_SERIAL_KEY)
             VALUES
-            ('{0}','{1}','{2}','{3}'
-            ,'{4}',N'{5}',N'{6}','{7}','{8}'
-            ,'{9}',N'{10}','{11}','{12}','{13}','{14}')",
-key
-, 1
-, obj.RPT_MST_KEY
-, obj.DATA_SOURCE
-, obj.UNIVERSITY_KEY
-, obj.FEATURES
-, obj.NEW_STUDENT_ALLOWED_COUNT
-, obj.KEEP_QUALIFICATION_COUNT
-, obj.REGISTER_COUNT
-, obj.REGISTER_PERCENT
-, 'Y'
-, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
+            ('{key}','{1}','{obj.RPT_MST_KEY}','{ obj.DATA_SOURCE}'
+            ,'{obj.UNIVERSITY_KEY}',N'{obj.FEATURES}',N'{obj.NEW_STUDENT_ALLOWED_COUNT}','{obj.KEEP_QUALIFICATION_COUNT}'
+,'{obj.REGISTER_COUNT}','{obj.FOREIGN_REGISTER_COUNT}'
+            ,'{ obj.REGISTER_PERCENT}',N'{'Y'}','{'N'}','{DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")}','{"Robot"}','{ 1}')";
             return ExecuteSql;
         }
 

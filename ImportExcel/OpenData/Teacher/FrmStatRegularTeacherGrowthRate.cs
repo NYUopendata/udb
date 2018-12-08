@@ -29,8 +29,8 @@ namespace ImportExcel.OpenData
         public string DataSource = string.Empty;
         public string Regular = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmStatRegularTeacherGrowthRate()
         {
@@ -114,7 +114,6 @@ namespace ImportExcel.OpenData
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
 
-
                 #region Cell填值
 
                 STAT_REGULAR_TEACHER_GROWTH_RATE objRequirement = new STAT_REGULAR_TEACHER_GROWTH_RATE();
@@ -135,54 +134,53 @@ namespace ImportExcel.OpenData
                         objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID.ToString());
                         continue;
                     }
-                    ///專任教師數106學年 專任教師數105學年度 專任教師數104學年 專任教師數103學年度 
-                  
+                    ///專任教師數106學年 專任教師數105學年度 專任教師數104學年 專任教師數103學年度
 
-                    if (HeaderValue.Trim() == "專任教師數106學年")
+                    if (HeaderValue.Trim() == $"專任教師數{int.Parse(objRequirement.YEAR)}學年度")
                     {
                         objRequirement.CURRENT_TEACHER_COUNT = int.Parse(cellValue.ToString());
                         continue;
                     }
-                    if (HeaderValue.Trim() == "專任教師數105學年度")
+                    if (HeaderValue.Trim() == $"專任教師數{int.Parse(objRequirement.YEAR) - 1}學年度")
                     {
                         objRequirement.NEARLY_1_TEACHER_COUNT = int.Parse(cellValue.ToString());
                         continue;
                     }
 
-                    if (HeaderValue.Trim() == "專任教師數104學年")
+                    if (HeaderValue.Trim() == $"專任教師數{int.Parse(objRequirement.YEAR) - 2}學年度")
                     {
                         objRequirement.NEARLY_2_TEACHER_COUNT = int.Parse(cellValue.ToString());
                         continue;
                     }
 
-                    if (HeaderValue.Trim() == "專任教師數103學年度")
+                    if (HeaderValue.Trim() == $"專任教師數{int.Parse(objRequirement.YEAR) - 3}學年度")
                     {
-                        objRequirement.NEARLY_3_TEACHER_COUNT =int.Parse( cellValue.ToString());
+                        objRequirement.NEARLY_3_TEACHER_COUNT = int.Parse(cellValue.ToString());
                         continue;
                     }
                     ///專任教師增減比率106學年度	專任教師增減比率105學年度	專任教師增減比率104學年度
-                    if (HeaderValue.Trim() == "專任教師增減比率106學年度")
+                    if (HeaderValue.Trim() == $"專任教師增減比率{int.Parse(objRequirement.YEAR)}學年度")
                     {
-                        objRequirement.CURRENT_GROWTH_RATE = Math.Round( decimal.Parse(cellValue.ToString(), NumberStyles.Number),4);
+                        objRequirement.CURRENT_GROWTH_RATE = Math.Round(decimal.Parse(cellValue.ToString(), NumberStyles.Number), 4);
                         continue;
                     }
 
-                    if (HeaderValue.Trim() == "專任教師增減比率105學年度")
+                    if (HeaderValue.Trim() == $"專任教師增減比率{int.Parse(objRequirement.YEAR) - 1}學年度")
                     {
                         objRequirement.NEARLY_1_GROWTH_RATE = Math.Round(decimal.Parse(cellValue.ToString(), NumberStyles.Number), 4);
                         continue;
                     }
 
-                    if (HeaderValue.Trim() == "專任教師增減比率104學年度")
+                    if (HeaderValue.Trim() == $"專任教師增減比率{int.Parse(objRequirement.YEAR) - 2}學年度")
                     {
                         objRequirement.NEARLY_2_GROWTH_RATE = Math.Round(decimal.Parse(cellValue.ToString(), NumberStyles.Number), 4);
                         continue;
                     }
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
-
             }
             Execute(requirementList);
             return true;
@@ -202,28 +200,28 @@ namespace ImportExcel.OpenData
             insertDataTable.TableName = "STAT_REGULAR_TEACHER_GROWTH_RATE";
             foreach (var data in dataList)
             {
-                    DataRow dr = insertDataTable.NewRow();
-                    dr["TEACHER_GROWTH_RATE_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
-                    dr["TEACHER_GROWTH_RATE_SERIAL_KEY"] = 1;
-                    dr["YEAR"] = data.YEAR;
-                    dr["DATA_SOURCE"] = data.DATA_SOURCE;
-                    dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
-                    dr["REGULAR"] = data.REGULAR;
-                    dr["CURRENT_TEACHER_COUNT"] = data.CURRENT_TEACHER_COUNT;
-                    dr["NEARLY_1_TEACHER_COUNT"] = data.NEARLY_1_TEACHER_COUNT ;
-                    dr["NEARLY_2_TEACHER_COUNT"] = data.NEARLY_2_TEACHER_COUNT;
-                    dr["NEARLY_3_TEACHER_COUNT"] = data.NEARLY_3_TEACHER_COUNT;
-                    dr["CURRENT_GROWTH_RATE"] = data.CURRENT_GROWTH_RATE;
-                    dr["NEARLY_1_GROWTH_RATE"] = data.NEARLY_1_GROWTH_RATE;
-                    dr["NEARLY_2_GROWTH_RATE"] = data.NEARLY_2_GROWTH_RATE;
-                    dr["HAVE_DATA"] = Public.YN.Y.ToString();
-                    dr["ACTIVE"] = Public.YN.N.ToString();
-                    dr["TRX_DATE"] = IPEntities.GetSysDateTime();
-                    dr["TRX_USER_KEY"] = "Robot";
-                    dr["TRX_USER_SERIAL_KEY"] = 1;
-                    insertDataTable.Rows.Add(dr);
-                    //lstsql.Add(CreateSql(data, student, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
-                    i++;
+                DataRow dr = insertDataTable.NewRow();
+                dr["TEACHER_GROWTH_RATE_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
+                dr["TEACHER_GROWTH_RATE_SERIAL_KEY"] = 1;
+                dr["YEAR"] = data.YEAR;
+                dr["DATA_SOURCE"] = data.DATA_SOURCE;
+                dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
+                dr["REGULAR"] = data.REGULAR;
+                dr["CURRENT_TEACHER_COUNT"] = data.CURRENT_TEACHER_COUNT;
+                dr["NEARLY_1_TEACHER_COUNT"] = data.NEARLY_1_TEACHER_COUNT;
+                dr["NEARLY_2_TEACHER_COUNT"] = data.NEARLY_2_TEACHER_COUNT;
+                dr["NEARLY_3_TEACHER_COUNT"] = data.NEARLY_3_TEACHER_COUNT;
+                dr["CURRENT_GROWTH_RATE"] = data.CURRENT_GROWTH_RATE;
+                dr["NEARLY_1_GROWTH_RATE"] = data.NEARLY_1_GROWTH_RATE;
+                dr["NEARLY_2_GROWTH_RATE"] = data.NEARLY_2_GROWTH_RATE;
+                dr["HAVE_DATA"] = Public.YN.Y.ToString();
+                dr["ACTIVE"] = Public.YN.N.ToString();
+                dr["TRX_DATE"] = IPEntities.GetSysDateTime();
+                dr["TRX_USER_KEY"] = "Robot";
+                dr["TRX_USER_SERIAL_KEY"] = 1;
+                insertDataTable.Rows.Add(dr);
+                //lstsql.Add(CreateSql(data, student, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
+                i++;
             }
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);

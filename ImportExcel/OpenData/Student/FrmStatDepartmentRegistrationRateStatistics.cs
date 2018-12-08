@@ -171,10 +171,14 @@ namespace ImportExcel.OpenData
                     {
                         objRequirement.REGISTER_COUNT = int.Parse(cellValue.ToString());
                     }
-
+                    if (HeaderValue.Trim() == "境外新生實際註冊人數")
+                    {
+                        objRequirement.FOREIGN_REGISTER_COUNT = int.Parse(cellValue.ToString());
+                    }
                     if (HeaderValue.Trim() == "新生註冊率")
                     {
-                        objRequirement.REGISTER_PERCENT = Math.Round(decimal.Parse(cellValue.ToString()), 4, MidpointRounding.AwayFromZero);
+                        //objRequirement.REGISTER_PERCENT = Math.Round(decimal.Parse(cellValue.ToString()), 4, MidpointRounding.AwayFromZero);
+                        objRequirement.REGISTER_PERCENT = decimal.Parse(cellValue.ToString());
                     }
                 }
 
@@ -188,7 +192,7 @@ namespace ImportExcel.OpenData
 
         public string CreateSql(STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS obj, string key)
         {
-            string ExecuteSql = string.Format(@"INSERT INTO STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS
+            string ExecuteSql = $@"INSERT INTO STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS
             (
             DEPARTMENT_REGISTRATION_KEY
             ,DEPARTMENT_REGISTRATION_SERIAL_KEY
@@ -204,6 +208,7 @@ namespace ImportExcel.OpenData
  ,NEW_STUDENT_ALLOWED_COUNT
 ,KEEP_QUALIFICATION_COUNT
  ,REGISTER_COUNT
+,FOREIGN_REGISTER_COUNT
  ,REGISTER_PERCENT
             ,HAVE_DATA
             ,ACTIVE
@@ -211,28 +216,13 @@ namespace ImportExcel.OpenData
             ,TRX_USER_KEY
             ,TRX_USER_SERIAL_KEY)
             VALUES
-            ('{0}','{1}','{2}','{3}'
-            ,'{4}',N'{5}','{6}','{7}','{8}'
-            ,N'{9}',N'{10}','{11}','{12}','{13}','{14}'
-            ,'{15}','{16}','{17}'
-            ,'{18}','{19}')",
-key
-, 1
-, obj.RPT_MST_KEY
-, obj.DATA_SOURCE
-, obj.UNIVERSITY_KEY
-, obj.DEPARTMENT_ID
-, obj.DEPARTMENT_NAME
-, obj.LEVEL
-, obj.DNS == string.Empty ? "N" : obj.DNS
-, obj.FEATURES
-, obj.WEB_SITE
-, obj.NEW_STUDENT_ALLOWED_COUNT
-, obj.KEEP_QUALIFICATION_COUNT
-, obj.REGISTER_COUNT
-, obj.REGISTER_PERCENT
-, 'Y'
-, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
+            ('{key}','{1}','{obj.RPT_MST_KEY}','{ obj.DATA_SOURCE}'
+            ,'{ obj.UNIVERSITY_KEY}',N'{ obj.DEPARTMENT_ID}','{obj.DEPARTMENT_NAME}','{obj.LEVEL}','{(obj.DNS == string.Empty ? "N" : obj.DNS)}'
+            ,N'{obj.FEATURES}',N'{obj.WEB_SITE}'
+,'{obj.NEW_STUDENT_ALLOWED_COUNT}','{obj.KEEP_QUALIFICATION_COUNT}'
+,'{ obj.REGISTER_COUNT}','{ obj.REGISTER_PERCENT}'
+            ,'{'Y'}','{'N'}','{DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")}'
+            ,'{"Robot"}','{1}')";
             return ExecuteSql;
         }
 

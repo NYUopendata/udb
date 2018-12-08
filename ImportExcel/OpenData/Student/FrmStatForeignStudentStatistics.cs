@@ -183,144 +183,186 @@ namespace ImportExcel.OpenData
                     }
                     if (HeaderValue.Trim() == "日間學制境外學位生比例")
                     {
-                        objRequirement.FOREIGN_PERCENT = decimal.Parse(cellValue.ToString());
+                        objRequirement.FOREIGN_PERCENT = Math.Round(decimal.Parse(cellValue.ToString()), 2, MidpointRounding.AwayFromZero);
                     }
                     if (HeaderValue.Trim() == "一年級男生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 1, GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = "1", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "二年級男生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 2, GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = "2", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "三年級男生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 3, GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = "3", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "四年級男生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 4, GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = "4", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "五年級男生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 5, GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = "5", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "六年級男生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 6, GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = "6", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "七年級男生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 7, GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = "7", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "一年級女生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 1, GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = "1", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "二年級女生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 2, GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = "2", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "三年級女生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 3, GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = "3", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "四年級女生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 4, GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = "4", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "五年級女生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 5, GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = "5", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "六年級女生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 6, GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = "6", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "七年級女生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 7, GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = "7", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "延修生男生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 0, GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = "0", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "延修生女生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 0, GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = "0", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "畢業男生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 0, GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = "0", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "畢業女生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 0, GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = "0", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
 
                     if (HeaderValue.Trim() == "境外男")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "ForeignTotal", GRADE = 0, GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "ForeignTotal", GRADE = "-", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "境外女")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "ForeignTotal", GRADE = 0, GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "ForeignTotal", GRADE = "-", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     //在學總學生 外籍生 僑生 港澳生 陸生
 
                     if (HeaderValue.Trim() == "在學總學生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "NormalTotal", GRADE = 0, GENDER = "-", COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "NormalTotal", GRADE = "-", GENDER = "-", COUNT = int.Parse(cellValue) });
                     }
 
                     if (HeaderValue.Trim() == "外籍生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Foreign", GRADE = 0, GENDER = "-", COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Foreign", GRADE = "-", GENDER = "-", COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "外籍生男")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Foreign", GRADE = 0, GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Foreign", GRADE = "-", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "外籍生女")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Foreign", GRADE = 0, GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Foreign", GRADE = "-", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
+                    //
+
+                    if (HeaderValue.Trim() == "畢業外國學生男")
+                    {
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Foreign", GRADE = "G", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                    }
+                    if (HeaderValue.Trim() == "畢業外國學生女")
+                    {
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Foreign", GRADE = "G", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                    }
+
                     if (HeaderValue.Trim() == "僑生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Overseas", GRADE = 0, GENDER = "-", COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Overseas", GRADE = "-", GENDER = "-", COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "僑生男")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Overseas", GRADE = 0, GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Overseas", GRADE = "-", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "僑生女")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Overseas", GRADE = 0, GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Overseas", GRADE = "-", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
+                    //畢業僑生男	畢業僑生女
+                    if (HeaderValue.Trim() == "畢業僑生男")
+                    {
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Overseas", GRADE = "G", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                    }
+                    if (HeaderValue.Trim() == "畢業僑生女")
+                    {
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Overseas", GRADE = "G", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                    }
+
                     if (HeaderValue.Trim() == "港澳生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Hk", GRADE = 0, GENDER = "-", COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Hk", GRADE = "-", GENDER = "-", COUNT = int.Parse(cellValue) });
                     }
 
                     if (HeaderValue.Trim() == "港澳生男")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Hk", GRADE = 0, GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Hk", GRADE = "-", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "港澳生女")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Hk", GRADE = 0, GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Hk", GRADE = "-", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
+
+                    //畢業港澳男	畢業港澳女
+                    if (HeaderValue.Trim() == "畢業港澳男")
+                    {
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Hk", GRADE = "G", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                    }
+                    if (HeaderValue.Trim() == "畢業港澳女")
+                    {
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Hk", GRADE = "G", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                    }
+
                     if (HeaderValue.Trim() == "陸生")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "China", GRADE = 0, GENDER = "-", COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "China", GRADE = "-", GENDER = "-", COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "陸生男")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "China", GRADE = 0, GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "China", GRADE = "-", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "陸生女")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "China", GRADE = 0, GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "China", GRADE = "-", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                    }
+
+                    //畢業大陸男	畢業大陸女
+                    if (HeaderValue.Trim() == "畢業大陸男")
+                    {
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "China", GRADE = "G", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                    }
+                    if (HeaderValue.Trim() == "畢業大陸女")
+                    {
+                        objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "China", GRADE = "G", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
                     }
                 }
 
@@ -385,58 +427,6 @@ namespace ImportExcel.OpenData
             Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
         }
 
-        public string CreateSql(STAT_FOREIGN_STUDENT_STATISTICS obj, StatStudent detail, string key)
-        {
-            string ExecuteSql = string.Format(@"INSERT INTO STAT_FOREIGN_STUDENT_STATISTICS
-            (
-            FOREIGN_STUDENT_KEY
-            ,FOREIGN_STUDENT_SERIAL_KEY
-            ,RPT_MST_KEY
-            ,DATA_SOURCE
-            ,UNIVERSITY_KEY
-            ,DEPARTMENT_ID
- ,DEPARTMENT_NAME
- ,LEVEL
- ,DNS
- ,NATION
- ,AREA_NAME
- ,IDENTITY_STATUS
-,ADMISSION
- ,GENDER
- ,GRADE
- ,COUNT
-            ,HAVE_DATA
-            ,ACTIVE
-            ,TRX_DATE
-            ,TRX_USER_KEY
-            ,TRX_USER_SERIAL_KEY)
-            VALUES
-            ('{0}','{1}','{2}','{3}'
-            ,'{4}',N'{5}','{6}','{7}','{8}'
-            ,'{9}','{10}','{11}','{12}','{13}','{14}'
-            ,'{15}','{16}','{17}'
-            ,'{18}','{19}','{20}')",
-key
-, 1
-, obj.RPT_MST_KEY
-, obj.DATA_SOURCE
-, obj.UNIVERSITY_KEY
-, obj.DEPARTMENT_ID
-, obj.DEPARTMENT_NAME
-, obj.LEVEL
-, obj.DNS == string.Empty ? "N" : obj.DNS
-, obj.NATION
-, obj.AREA_NAME
-, obj.IDENTITY_STATUS
-, obj.ADMISSION == string.Empty ? "N" : obj.DNS
-, detail.GENDER
-, detail.GRADE
-, detail.COUNT
-, 'Y'
-, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
-            return ExecuteSql;
-        }
-
         public DataTable Data()
         {
             DataTable obj = new DataTable();
@@ -457,7 +447,7 @@ key
             obj.Columns.Add("ADMISSION");
             obj.Columns.Add("CLASS");
             obj.Columns.Add("FOREIGN_PERCENT", typeof(decimal));
-            obj.Columns.Add("GRADE", typeof(int));
+            obj.Columns.Add("GRADE");
             obj.Columns.Add("GENDER");
             obj.Columns.Add("COUNT", typeof(int));
             obj.Columns.Add("HAVE_DATA");

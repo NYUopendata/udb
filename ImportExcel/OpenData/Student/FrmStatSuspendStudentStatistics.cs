@@ -121,31 +121,38 @@ namespace ImportExcel.OpenData
                     if (HeaderValue == "學年度")
                     {
                         objRequirement.YEAR = cellValue.ToString();
+                        continue;
                     }
                     if (HeaderValue == "學期")
                     {
                         objRequirement.SEMESTER = cellValue.ToString();
+                        continue;
                     }
                     if (HeaderValue.Trim() == "學校代碼")
                     {
                         objRequirement.UNIVERSITY_ID = cellValue.ToString().PadLeft(4, '0');
                         objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID.ToString());
+                        continue;
                     }
                     if (HeaderValue.Trim() == "科系代碼")
                     {
                         objRequirement.DEPARTMENT_ID = cellValue.ToString();
+                        continue;
                     }
                     if (HeaderValue.Trim() == "科系名稱")
                     {
                         objRequirement.DEPARTMENT_NAME = cellValue.ToString();
+                        continue;
                     }
                     if (HeaderValue.Trim() == "日夜別")
                     {
                         objRequirement.DNS = cellValue.ToString();
+                        continue;
                     }
                     if (HeaderValue.Trim() == "等級別")
                     {
                         objRequirement.LEVEL = cellValue.ToString();
+                        continue;
                     }
                     if (HeaderValue.Trim() == "性別")
                     {
@@ -163,10 +170,12 @@ namespace ImportExcel.OpenData
                                 objRequirement.GENDER = cellValue.ToString();
                                 break;
                         }
+                        continue;
                     }
                     if (HeaderValue.Trim() == "班次")
                     {
                         objRequirement.CLASS = cellValue.ToString();
+                        continue;
                     }
                     //因病學期內新辦理休學人數 因經濟困難學期內新辦理休學人數 因學業成績學期內新辦理休學人數
                     //因志趣不合學期內新辦理休學人數 因工作需求學期內新辦理休學人數
@@ -174,40 +183,93 @@ namespace ImportExcel.OpenData
                     if (HeaderValue.Trim() == "學生總人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Normal", TERM = "-", FACTOR = "-", COUNT = int.Parse(cellValue) });
+                        continue;
                     }
 
                     if (HeaderValue.Trim() == "因病學期內新辦理休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "001", COUNT = int.Parse(cellValue) });
+                        continue;
                     }
                     if (HeaderValue.Trim() == "因經濟困難學期內新辦理休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "002", COUNT = int.Parse(cellValue) });
+                        continue;
                     }
                     if (HeaderValue.Trim() == "因學業成績學期內新辦理休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "010", COUNT = int.Parse(cellValue) });
+                        continue;
                     }
                     if (HeaderValue.Trim() == "因志趣不合學期內新辦理休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "011", COUNT = int.Parse(cellValue) });
+                        continue;
                     }
                     if (HeaderValue.Trim() == "因工作需求學期內新辦理休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "004", COUNT = int.Parse(cellValue) });
+                        continue;
                     }
                     if (HeaderValue.Trim() == "因懷孕學期內新辦理休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "005", COUNT = int.Parse(cellValue) });
+                        continue;
                     }
                     if (HeaderValue.Trim() == "因育嬰學期內新辦理休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "006", COUNT = int.Parse(cellValue) });
+                        continue;
                     }
                     if (HeaderValue.Trim() == "其他學期內新辦理休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "008", COUNT = int.Parse(cellValue) });
+                        continue;
                     }
+                    //                    012 因兵役因素
+                    //013 因出國因素
+                    //014 因論文因素
+                    //015 因適應不良因素
+                    //016 因家人傷病因素
+                    //017 因考試訓練因素
+                    //018 因退學因素
+                    //因兵役學期內新辦理休學人數
+                    if (HeaderValue.Trim() == "因兵役學期內新辦理休學人數")
+                    {
+                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "012", COUNT = int.Parse(cellValue) });
+                        continue;
+                    }
+                    //因出國學期內新辦理休學人數
+                    if (HeaderValue.Trim() == "因出國學期內新辦理休學人數")
+                    {
+                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "013", COUNT = int.Parse(cellValue) });
+                        continue;
+                    }
+                    //因論文學期內新辦理休學人數
+                    if (HeaderValue.Trim() == "因論文學期內新辦理休學人數")
+                    {
+                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "014", COUNT = int.Parse(cellValue) });
+                        continue;
+                    }
+                    //因適應不良學期內新辦理休學人數
+                    if (HeaderValue.Trim() == "因適應不良學期內新辦理休學人數")
+                    {
+                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "015", COUNT = int.Parse(cellValue) });
+                        continue;
+                    }
+                    //因家人傷病學期內新辦理休學人數
+                    if (HeaderValue.Trim() == "因家人傷病學期內新辦理休學人數")
+                    {
+                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "016", COUNT = int.Parse(cellValue) });
+                        continue;
+                    }
+                    //因考試訓練因素學期內新辦理休學人數
+                    if (HeaderValue.Trim() == "因考試訓練因素學期內新辦理休學人數")
+                    {
+                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "NEW", FACTOR = "017", COUNT = int.Parse(cellValue) });
+                        continue;
+                    }
+                    //因考試訓練學期內新辦理休學人數
                     //因病至學期底總休學人數 因經濟困難至學期底總休學人數  因學業成績至學期底總休學人數
                     //因志趣不合至學期底總休學人數  因工作需求至學期底總休學人數
                     //因懷孕至學期底總休學人數    因育嬰至學期底總休學人數 其他至學期底總休學人數
@@ -215,34 +277,78 @@ namespace ImportExcel.OpenData
                     if (HeaderValue.Trim() == "因病至學期底總休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "001", COUNT = int.Parse(cellValue) });
+                        continue;
                     }
                     if (HeaderValue.Trim() == "因經濟困難至學期底總休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "002", COUNT = int.Parse(cellValue) });
+                        continue;
                     }
                     if (HeaderValue.Trim() == "因學業成績至學期底總休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "010", COUNT = int.Parse(cellValue) });
+                        continue;
                     }
                     if (HeaderValue.Trim() == "因志趣不合至學期底總休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "011", COUNT = int.Parse(cellValue) });
+                        continue;
                     }
                     if (HeaderValue.Trim() == "因工作需求至學期底總休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "004", COUNT = int.Parse(cellValue) });
+                        continue;
                     }
                     if (HeaderValue.Trim() == "因懷孕至學期底總休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "005", COUNT = int.Parse(cellValue) });
+                        continue;
                     }
                     if (HeaderValue.Trim() == "因育嬰至學期底總休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "006", COUNT = int.Parse(cellValue) });
+                        continue;
                     }
                     if (HeaderValue.Trim() == "其他至學期底總休學人數")
                     {
                         objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "008", COUNT = int.Parse(cellValue) });
+                        continue;
+                    }
+                    //因兵役學期內新辦理休學人數
+                    if (HeaderValue.Trim() == "因兵役學期內新辦理休學人數")
+                    {
+                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "012", COUNT = int.Parse(cellValue) });
+                        continue;
+                    }
+                    //因出國學期內新辦理休學人數
+                    if (HeaderValue.Trim() == "因出國學期內新辦理休學人數")
+                    {
+                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "013", COUNT = int.Parse(cellValue) });
+                        continue;
+                    }
+                    //因論文學期內新辦理休學人數
+                    if (HeaderValue.Trim() == "因論文學期內新辦理休學人數")
+                    {
+                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "014", COUNT = int.Parse(cellValue) });
+                        continue;
+                    }
+                    //因適應不良學期內新辦理休學人數
+                    if (HeaderValue.Trim() == "因適應不良學期內新辦理休學人數")
+                    {
+                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "015", COUNT = int.Parse(cellValue) });
+                        continue;
+                    }
+                    //因家人傷病學期內新辦理休學人數
+                    if (HeaderValue.Trim() == "因家人傷病學期內新辦理休學人數")
+                    {
+                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "016", COUNT = int.Parse(cellValue) });
+                        continue;
+                    }
+                    //因考試訓練因素學期內新辦理休學人數
+                    if (HeaderValue.Trim() == "因考試訓練因素學期內新辦理休學人數")
+                    {
+                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Suspend", TERM = "TOTAL", FACTOR = "017", COUNT = int.Parse(cellValue) });
+                        continue;
                     }
                 }
 
