@@ -66,12 +66,15 @@
                 <th class="text-center col-sm-1" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.D_9_COUNT)
                 </th>
-                <th class="text-center col-sm-1" style="vertical-align:middle">
+                 <th class="text-center col-sm-1" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.D_10_COUNT)
                 </th>
-                <th class="text-center col-sm-1" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.D_11_COUNT)
+                @*<th class="text-center col-sm-1" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_10_COUNT)
                 </th>
+                @*<th class="text-center col-sm-1" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_11_COUNT)
+                </th>*@
             </tr>
                              
            
@@ -122,9 +125,9 @@
                 <td class="text-right">
                     @string.Format("{0:#,##0.#####}", item.D_10_COUNT)
                 </td>
-                <td class="text-right">
+                @*<td class="text-right">
                     @string.Format("{0:#,##0.#####}", item.D_11_COUNT)
-                </td>
+                </td>*@
 
             </tr>
         }

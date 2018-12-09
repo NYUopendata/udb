@@ -41,14 +41,18 @@ namespace IP_Web.Service.School.OpenData.ViewModel
 		[Display(Name = "姓名")]
 		public string D_8_COUNT { get; set; }
 
-		[Display(Name = "屆次")]
+		[Display(Name = "屆數")]
 		public string D_9_COUNT { get; set; }
 
-		[Display(Name = "任期起年月日")]
+
+		[Display(Name = "任期起迄年月日")]
 		public string D_10_COUNT { get; set; }
 
-		[Display(Name = "任期迄年月日")]
-		public string D_11_COUNT { get; set; }
+		//[Display(Name = "任期起年月日")]
+		//public string D_10_COUNT { get; set; }
+
+		//[Display(Name = "任期迄年月日")]
+		//public string D_11_COUNT { get; set; }
 
 		[Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
