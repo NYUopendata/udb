@@ -31,7 +31,7 @@ namespace IP_Web.Service.Common.Email.Template
     <title > 大專校院校務資訊公開 </title >
 </head >
 <body>
-    <p>{_view.JobTitle} {_view.Name} 您好：</p>
+    <p>敬啟者 您好：</p>
     <p style = {'"'}margin-left:40px{'"'} >您的「大專校院校務資訊公開」之登入帳號已建立完成，
 請依下方資訊登入大專校院校務資訊公開，(<a href = { '"' }https://udb.moe.edu.tw/{'"'} target={'"'}_blank{'"'}>https://udb.moe.edu.tw/</a>，並完成「密碼修改作業」
 ，即可使用資訊公開數據檢核作業。謝謝。</p>
@@ -46,7 +46,7 @@ namespace IP_Web.Service.Common.Email.Template
     <tbody>
         <tr>
             <td>
-                    (1)請申請者於登入前先行更改登入密碼（請以「英數」至少8碼為設定）後，方可使用本平台。
+                    (1)請申請者於登入後先行更改登入密碼(數字+英文字母共8位字元以上)，方可使用本平台。
             </td>
         </tr>
         <tr>
@@ -57,7 +57,7 @@ namespace IP_Web.Service.Common.Email.Template
         </tr>
         <tr>
             <td>
-                    (3)  帳號使用期限：107年12月12日至107年12月17日載止。
+                    (3)  帳號使用期限：107年12月12日至107年12月17日截止。
             </td>
         </tr>
     </tbody>

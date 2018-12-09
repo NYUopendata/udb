@@ -33,7 +33,7 @@ namespace IP_Web.Service.Common.Email.Template
 </head>
 <body>
 <p> 敬啟者 您好：</p>
- <p style = {'"'}margin-left:40px{'"'} >有關107年度大專校院校務資訊公開第一階段公布項目，{_view.Name}仍有{UndoReportListCount}張表冊尚未完成檢核，未完成檢核表冊之清單明細如下：</p>
+ <p style = {'"'}margin-left:40px{'"'} >{UndoReportListContent }</p>
 {UndoReportList}
 <p>請貴校務必於12/17下午5時前，完成相關表冊數據檢核及完成上傳核章總表。</p>
 <br />
@@ -69,7 +69,9 @@ namespace IP_Web.Service.Common.Email.Template
 
         public string UndoReportList { get; set; }
 
-        public int UndoReportListCount { get; set; }
+        public string UndoReportListContent { get; set; }
+
+        public string UndoUploadSignatureFileContent { get; set; }
 
         public ContactInfo _view { get; set; }
         public string CC { get; set; }
