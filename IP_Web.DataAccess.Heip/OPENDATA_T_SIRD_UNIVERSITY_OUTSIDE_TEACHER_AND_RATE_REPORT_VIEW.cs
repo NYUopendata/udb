@@ -15,7 +15,6 @@ namespace IP_Web.DataAccess.Heip
     public partial class OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW
     {
         public int YEAR { get; set; }
-        public int SEMESTER { get; set; }
         public string UNIVERSITY_ID { get; set; }
         public string BUILD_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_ID { get; set; }
@@ -28,7 +27,7 @@ namespace IP_Web.DataAccess.Heip
         public int D_8_COUNT { get; set; }
         public int D_9_COUNT { get; set; }
         public int D_10_COUNT { get; set; }
-        public decimal D_11_COUNT { get; set; }
+        public string D_11_COUNT { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }

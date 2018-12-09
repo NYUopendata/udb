@@ -21,14 +21,14 @@ namespace IP_Web.DataAccess.Heip
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public int D_6_COUNT { get; set; }
-        public int D_7_COUNT { get; set; }
-        public int D_8_COUNT { get; set; }
-        public int D_9_COUNT { get; set; }
-        public int D_10_COUNT { get; set; }
-        public int D_11_COUNT { get; set; }
-        public int D_12_COUNT { get; set; }
-        public int D_13_COUNT { get; set; }
+        public string D_6_COUNT { get; set; }
+        public string D_7_COUNT { get; set; }
+        public string D_8_COUNT { get; set; }
+        public string D_9_COUNT { get; set; }
+        public string D_10_COUNT { get; set; }
+        public string D_11_COUNT { get; set; }
+        public string D_12_COUNT { get; set; }
+        public string D_13_COUNT { get; set; }
         public string UNIVERSITY_KEY { get; set; }
         public string ACTIVE { get; set; }
     }

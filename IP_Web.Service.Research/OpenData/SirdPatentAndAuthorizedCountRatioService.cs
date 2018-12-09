@@ -18,7 +18,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Research.OpenData
 {
-    public class SirdPatentAndAuthorizedCountRatioService : FilterService<SirdPatentAndAuthorizedCountRatioViewModel, OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW, SirdPatentAndAuthorizedCountRatio>, ISirdPatentAndAuthorizedCountRatioService
+    public class SirdPatentAndAuthorizedCountRatioService : FilterService<SirdPatentAndAuthorizedCountRatioViewModel, OPENDATA_R_SIRD_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW, SirdPatentAndAuthorizedCountRatio>, ISirdPatentAndAuthorizedCountRatioService
     {
         public SirdPatentAndAuthorizedCountRatioService()
             : this(new SirdPatentAndAuthorizedCountRatio())
