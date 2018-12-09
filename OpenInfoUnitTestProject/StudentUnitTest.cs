@@ -123,18 +123,18 @@ namespace OpenInfoUnitTestProject
 		{
             if(combox.compareDB)
             {
-                #region 比對兩個資料庫之sql_view是否一致
-                ////取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致			
-                //using (CheckDBDataContext obj = new CheckDBDataContext())
-                //{
-                //    var actual3 = (from a in obj.OPENDATA_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW
-                //                   select a).AsQueryable().ToList().Count();
-                //    Assert.AreEqual(0, actual3);
-                //}
-                var Actual = (from opendata in HeipDb.OPENDATA_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW
+				#region 比對兩個資料庫之sql_view是否一致
+				////取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致			
+				//using (CheckDBDataContext obj = new CheckDBDataContext())
+				//{
+				//    var actual3 = (from a in obj.OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW 
+				//                   select a).AsQueryable().ToList().Count();
+				//    Assert.AreEqual(0, actual3);
+				//}
+				var Actual = (from opendata in HeipDb.OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW
                               select opendata);
-                var ActualTest = (from opendata in HeipTestDb.OPENDATA_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW
-                                  select opendata);
+                var ActualTest = (from opendata in HeipTestDb.OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW
+								  select opendata);
                 Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
                 #endregion
             }
