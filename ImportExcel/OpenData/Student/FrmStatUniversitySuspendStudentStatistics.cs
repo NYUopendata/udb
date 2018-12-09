@@ -339,8 +339,13 @@ namespace ImportExcel.OpenData
             return true;
         }
 
-        public void Sum(List<STAT_SUSPEND_STUDENT_STATISTICS> requirementList)
+        public void CalculateStatSuspendStudentSum(ref List<STAT_SUSPEND_STUDENT_STATISTICS> requirementList, STAT_SUSPEND_STUDENT_STATISTICS TargetData)
         {
+            if (requirementList.Any(x => x.UNIVERSITY_ID.Equals(TargetData.UNIVERSITY_ID)))
+                if (requirementList.Any(x => x.DNS.Equals(TargetData.DNS)))
+                    if (requirementList.Any(x => x.LEVEL.Equals(TargetData.LEVEL)))
+                    {
+                    }
         }
 
         private void SetStatSuspendStudentData(ref STAT_SUSPEND_STUDENT_STATISTICS TargetData, string HeaderValue, int CellValue)
@@ -422,7 +427,7 @@ namespace ImportExcel.OpenData
             List<string> lstsql = new List<string>();
             //SysSeq api = new SysSeq();
             int dataRowCount = dataList.FirstOrDefault().DetailFactor.Count();
-            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
+            //string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
             int i = 0;
             DataTable insertDataTable = Data();
             insertDataTable.TableName = "STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS";
@@ -432,7 +437,7 @@ namespace ImportExcel.OpenData
                 foreach (var student in data.DetailFactor)
                 {
                     DataRow dr = insertDataTable.NewRow();
-                    dr["SUSPEND_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
+                    //dr["SUSPEND_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
                     dr["SUSPEND_SERIAL_KEY"] = 1;
                     dr["RPT_MST_KEY"] = data.RPT_MST_KEY;
                     dr["DATA_SOURCE"] = data.DATA_SOURCE;
@@ -446,7 +451,7 @@ namespace ImportExcel.OpenData
                     dr["COUNT"] = student.COUNT;
                     dr["HAVE_DATA"] = Public.YN.Y.ToString();
                     dr["ACTIVE"] = Public.YN.N.ToString();
-                    dr["TRX_DATE"] = IPEntities.GetSysDateTime();
+                    //dr["TRX_DATE"] = IPEntities.GetSysDateTime();
                     dr["TRX_USER_KEY"] = "Robot";
                     dr["TRX_USER_SERIAL_KEY"] = 1;
                     insertDataTable.Rows.Add(dr);
@@ -455,8 +460,62 @@ namespace ImportExcel.OpenData
                 }
             }
             string Error = string.Empty;
+
+            var query = from t in insertDataTable.AsEnumerable()
+                        group t by new
+                        {
+                            RPT_MST_KEY = t.Field<string>("RPT_MST_KEY"),
+                            DATA_SOURCE = t.Field<string>("DATA_SOURCE"),
+                            UNIVERSITY_KEY = t.Field<string>("UNIVERSITY_KEY"),
+                            LEVEL = t.Field<string>("LEVEL"),
+                            DNS = t.Field<string>("DNS"),
+                            TERM = t.Field<string>("TERM"),
+                            FACTOR = t.Field<string>("FACTOR"),
+                            IDENTITY_STATUS = t.Field<string>("IDENTITY_STATUS"),
+                            GENDER = t.Field<string>("GENDER"),
+                        } into StatUniversitySuspendStudent
+                        select new
+                        {
+                            StatUniversitySuspendStudent.Key.RPT_MST_KEY,
+                            StatUniversitySuspendStudent.Key.DATA_SOURCE,
+                            StatUniversitySuspendStudent.Key.UNIVERSITY_KEY,
+                            StatUniversitySuspendStudent.Key.LEVEL,
+                            StatUniversitySuspendStudent.Key.DNS,
+                            StatUniversitySuspendStudent.Key.TERM,
+                            StatUniversitySuspendStudent.Key.FACTOR,
+                            StatUniversitySuspendStudent.Key.IDENTITY_STATUS,
+                            StatUniversitySuspendStudent.Key.GENDER,
+                            COUNT = StatUniversitySuspendStudent.Sum(n => n.Field<int>("COUNT"))
+                        };
+            DataTable SumaryDataTable = Data();
+            int RowIndex = 0;
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", query.Count());
+            SumaryDataTable.TableName = "STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS";
+            foreach (var row in query)
+            {
+                DataRow dr = SumaryDataTable.NewRow();
+                dr["SUSPEND_KEY"] = key[RowIndex].Trim();
+                dr["SUSPEND_SERIAL_KEY"] = 1;
+                dr["RPT_MST_KEY"] = row.RPT_MST_KEY;
+                dr["DATA_SOURCE"] = row.DATA_SOURCE;
+                dr["UNIVERSITY_KEY"] = row.UNIVERSITY_KEY;
+                dr["LEVEL"] = row.LEVEL;
+                dr["DNS"] = row.DNS;
+                dr["TERM"] = row.TERM == null ? "-" : row.TERM;
+                dr["FACTOR"] = row.FACTOR == null ? "-" : row.FACTOR;
+                dr["IDENTITY_STATUS"] = row.IDENTITY_STATUS;
+                dr["GENDER"] = row.GENDER;
+                dr["COUNT"] = row.COUNT;
+                dr["HAVE_DATA"] = Public.YN.Y.ToString();
+                dr["ACTIVE"] = Public.YN.N.ToString();
+                dr["TRX_DATE"] = IPEntities.GetSysDateTime();
+                dr["TRX_USER_KEY"] = "Robot";
+                dr["TRX_USER_SERIAL_KEY"] = 1;
+                SumaryDataTable.Rows.Add(dr);
+                RowIndex++;
+            }
             //Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
-            Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
+            Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(SumaryDataTable);
         }
 
         public DataTable Data()

@@ -181,6 +181,12 @@ namespace ImportExcel.OpenData
                         decimal.TryParse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign, null, out decimal percent);
                         objRequirement.RESIDENCE_PERCENT = percent;
                     }
+                    //學校提供一年級學生住宿之比率
+                    if (HeaderValue.Trim() == "學校提供一年級學生住宿之比率")
+                    {
+                        decimal.TryParse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign, null, out decimal percent);
+                        objRequirement.RESIDENCE_PERCENT = percent;
+                    }
                 }
 
                 #endregion Cell填值
