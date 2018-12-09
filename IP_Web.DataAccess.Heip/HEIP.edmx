@@ -105,8 +105,8 @@
           <Property Name="LOCAL_HOST_IP" Type="varchar" MaxLength="15" Nullable="false" />
           <Property Name="LOCAL_HOST_NAME" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.CITY_TRANSFER' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.CITY_TRANSFER' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="CITY_TRANSFER">
           <Key>
             <PropertyRef Name="HEDB_CITY" />
@@ -136,8 +136,8 @@ warning 6002: The table/view 'HEIP.dbo.CITY_TRANSFER' does not have a primary ke
           <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.HEDB_DEPARTMENT_TRANSFER' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.HEDB_DEPARTMENT_TRANSFER' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="HEDB_DEPARTMENT_TRANSFER">
           <Key>
             <PropertyRef Name="DEPARTMENT_ID" />
@@ -147,8 +147,8 @@ warning 6002: The table/view 'HEIP.dbo.HEDB_DEPARTMENT_TRANSFER' does not have a
           <Property Name="DEPARTMENT_NAME" Type="nvarchar" MaxLength="250" Nullable="false" />
           <Property Name="STATIC_DEPARTMENT_ID" Type="nvarchar" MaxLength="50" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_AREA_NATION__REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_AREA_NATION__REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_AREA_NATION__REPORT_VIEW">
           <Key>
             <PropertyRef Name="AREA_ID" />
@@ -165,8 +165,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_AREA_NATION__REPORT_VIEW' does n
           <Property Name="NATION_CHT_NAME" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="NATION_ENG_NAME" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_AREA_SCHOOL_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_AREA_SCHOOL_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_AREA_SCHOOL_REPORT_VIEW">
           <Key>
             <PropertyRef Name="UNIVERSITY_ID" />
@@ -229,8 +229,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_AREA_SCHOOL_REPORT_VIEW' does no
           <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.REG_S1_20141128' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.REG_S1_20141128' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="REG_S1_20141128">
           <Key>
             <PropertyRef Name="DEPARTMENT_KEY" />
@@ -647,8 +647,8 @@ warning 6002: The table/view 'HEIP.dbo.REG_S1_20141128' does not have a primary 
           <Property Name="LOCAL_HOST_IP" Type="varchar" MaxLength="15" Nullable="false" />
           <Property Name="LOCAL_HOST_NAME" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.SCHOOLACTIVE' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.SCHOOLACTIVE' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="SCHOOLACTIVE">
           <Key>
             <PropertyRef Name="年度" />
@@ -1055,8 +1055,8 @@ warning 6002: The table/view 'HEIP.dbo.SCHOOLACTIVE' does not have a primary key
           <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6005: The data type 'hierarchyid' is currently not supported for the target Entity Framework version; the column 'LEVEL' in the table 'HEIP.dbo.STAT_ISCED' was excluded.-->
+        <!--產生期間發現錯誤:
+警告 6005: 目標 Entity Framework 版本目前不支援資料型別 'hierarchyid'; 已排除資料表 'HEIP.dbo.STAT_ISCED' 中的資料行 'LEVEL'。-->
         <EntityType Name="STAT_ISCED">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
@@ -2032,8 +2032,8 @@ warning 6005: The data type 'hierarchyid' is currently not supported for the tar
           <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.SYS_RPT_INDEX' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.SYS_RPT_INDEX' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="SYS_RPT_INDEX">
           <Key>
             <PropertyRef Name="INDEX_TYPE" />
@@ -4280,8 +4280,8 @@ warning 6002: The table/view 'HEIP.dbo.SYS_RPT_INDEX' does not have a primary ke
           <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.SYS_RPT_T1_OLD_SUM_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.SYS_RPT_T1_OLD_SUM_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="SYS_RPT_T1_OLD_SUM_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4844,8 +4844,8 @@ warning 6002: The table/view 'HEIP.dbo.SYS_RPT_T1_OLD_SUM_VIEW' does not have a 
           <Property Name="LV" Type="char" MaxLength="1" />
           <Property Name="BASE_DATA_CODE" Type="char" MaxLength="4" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.TEST' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.TEST' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="TEST">
           <Key>
             <PropertyRef Name="A" />
@@ -4866,8 +4866,8 @@ warning 6002: The table/view 'HEIP.dbo.TEST' does not have a primary key defined
           <Property Name="G" Type="int" Nullable="false" />
           <Property Name="H" Type="int" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.EXAM_ForChart3_2' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.EXAM_ForChart3_2' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="EXAM_ForChart3_2">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4889,8 +4889,8 @@ warning 6002: The table/view 'HEIP.dbo.EXAM_ForChart3_2' does not have a primary
           <Property Name="D_8_COUNT" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.FIVE_STATE_ForChart' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.FIVE_STATE_ForChart' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="FIVE_STATE_ForChart">
           <Key>
             <PropertyRef Name="NEW_DATA_ID" />
@@ -4903,8 +4903,8 @@ warning 6002: The table/view 'HEIP.dbo.FIVE_STATE_ForChart' does not have a prim
           <Property Name="NEW_DATA_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="DATA_NAME" Type="varchar" MaxLength="800" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.JOB4_ForChart10' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.JOB4_ForChart10' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="JOB4_ForChart10">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4925,8 +4925,8 @@ warning 6002: The table/view 'HEIP.dbo.JOB4_ForChart10' does not have a primary 
           <Property Name="D_7_COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.NORMAL_INDEX_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.NORMAL_INDEX_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="NORMAL_INDEX_VIEW">
           <Key>
             <PropertyRef Name="UNIVERSITY_KIND" />
@@ -4942,8 +4942,8 @@ warning 6002: The table/view 'HEIP.dbo.NORMAL_INDEX_VIEW' does not have a primar
           <Property Name="COUNT" Type="int" />
           <Property Name="SEQ" Type="int" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4971,8 +4971,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5004,8 +5004,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5030,8 +5030,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VI
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
@@ -5062,8 +5062,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TI
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
           <Property Name="UPDATE_TIME" Type="varchar" MaxLength="9" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5091,8 +5091,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PA
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5122,8 +5122,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPEN
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5166,8 +5166,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPEN
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5211,8 +5211,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO
           <Property Name="SORTING_CODE" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5242,8 +5242,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STA
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5273,8 +5273,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STA
           <Property Name="SORTING_CODE" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5315,8 +5315,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATIS
           <Property Name="SORTING_CODE" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5345,8 +5345,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_
           <Property Name="SORTING_CODE" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5379,8 +5379,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STAT
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5414,8 +5414,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STAT
           <Property Name="SORTING_CODE" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5443,8 +5443,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_B_AREA_SCHOOL' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_B_AREA_SCHOOL' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_B_AREA_SCHOOL">
           <Key>
             <PropertyRef Name="UNIVERSITY_ID" />
@@ -5465,8 +5465,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_B_AREA_SCHOOL' does not have a p
           <Property Name="SEQ" Type="bigint" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_B_EDU_SYSTEM' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_B_EDU_SYSTEM' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_B_EDU_SYSTEM">
           <Key>
             <PropertyRef Name="SYSTEM_DET_KEY" />
@@ -5480,8 +5480,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_B_EDU_SYSTEM' does not have a pr
           <Property Name="SYSTEM_NAME" Type="varchar" MaxLength="40" Nullable="false" />
           <Property Name="SEQ" Type="bigint" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4">
           <Key>
             <PropertyRef Name="SYSTEM_DET_KEY" />
@@ -5495,9 +5495,9 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4' does
           <Property Name="SYSTEM_NAME" Type="varchar" MaxLength="40" Nullable="false" />
           <Property Name="SEQ" Type="bigint" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6005: The data type 'hierarchyid' is currently not supported for the target Entity Framework version; the column 'LEVEL' in the table 'HEIP.dbo.OPENDATA_B_SBRD_STAT_ISCED' was excluded.
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_B_SBRD_STAT_ISCED' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6005: 目標 Entity Framework 版本目前不支援資料型別 'hierarchyid'; 已排除資料表 'HEIP.dbo.OPENDATA_B_SBRD_STAT_ISCED' 中的資料行 'LEVEL'。
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_B_SBRD_STAT_ISCED' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_B_SBRD_STAT_ISCED">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
@@ -5534,8 +5534,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_B_SBRD_STAT_ISCED' does not have
           <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_B_SBRD_UNIVERSITY_MTL' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_B_SBRD_UNIVERSITY_MTL' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_B_SBRD_UNIVERSITY_MTL">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
@@ -5572,8 +5572,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_B_SBRD_UNIVERSITY_MTL' does not 
           <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5612,8 +5612,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATI
           <Property Name="SORTING_CODE" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5644,8 +5644,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5674,8 +5674,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESE
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5703,8 +5703,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_S
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_R_SIRD_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_R_SIRD_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5731,8 +5731,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_R_SIRD_PATENT_AND_AUTHORIZED_COU
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5764,8 +5764,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIE
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5792,8 +5792,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_A
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5819,8 +5819,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHE
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="BUILD_TYPE_ID" />
@@ -5852,8 +5852,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VI
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="SORTING_CODE" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5887,8 +5887,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="SORTING_CODE" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5931,8 +5931,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TR
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="SORTING_CODE" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5963,8 +5963,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="SORTING_CODE" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6003,8 +6003,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSID
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="SORTING_CODE" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6050,8 +6050,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6095,8 +6095,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTI
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6138,8 +6138,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUA
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_ACCOMMODATION_STATUS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_ACCOMMODATION_STATUS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_ACCOMMODATION_STATUS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6164,8 +6164,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_ACCOMMODATION_STATUS_REPORT
           <Property Name="C_FEMALE_COUNT" Type="int" />
           <Property Name="RATE" Type="decimal" Precision="10" Scale="2" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6197,8 +6197,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REP
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6228,8 +6228,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RES
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6272,8 +6272,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EX
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6302,8 +6302,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6332,8 +6332,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEAR
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_R_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_R_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_R_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6364,8 +6364,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_R_INDUSTRY_COOPERATIVE_RESE
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6387,8 +6387,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6416,8 +6416,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PR
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6455,8 +6455,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_RE
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6501,8 +6501,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT
           <Property Name="F_Male" Type="int" />
           <Property Name="F_Female" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6530,8 +6530,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="Year" />
@@ -6575,8 +6575,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6612,8 +6612,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHO
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6649,8 +6649,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJO
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6686,8 +6686,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATI
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6720,8 +6720,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HO
           <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_U_CLASS_TEACHING_RATIO_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_U_CLASS_TEACHING_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_U_CLASS_TEACHING_RATIO_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6760,8 +6760,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_U_CLASS_TEACHING_RATIO_REPO
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW">
           <Key>
             <PropertyRef Name="UNIVERSITY_ID" />
@@ -6796,8 +6796,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_U_PRIVATE_BOARD_OF_DIRECTORS_INFORMATION_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_U_PRIVATE_BOARD_OF_DIRECTORS_INFORMATION_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_U_PRIVATE_BOARD_OF_DIRECTORS_INFORMATION_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6831,8 +6831,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_U_PRIVATE_BOARD_OF_DIRECTOR
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6865,8 +6865,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT
           <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6901,8 +6901,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPO
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_U_TUITION_TOLL_MISCELLANEOUS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_U_TUITION_TOLL_MISCELLANEOUS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_U_TUITION_TOLL_MISCELLANEOUS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6935,8 +6935,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_U_TUITION_TOLL_MISCELLANEOU
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -6966,8 +6966,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTI
           <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7009,8 +7009,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7062,8 +7062,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_DEPARTMENT_REGISTRATION_RAT
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7113,8 +7113,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="SORTING_CODE" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7151,8 +7151,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7200,8 +7200,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_PART_TIME_TEACHER_STATISTIC
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7249,8 +7249,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7287,8 +7287,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7325,8 +7325,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTIC
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7366,8 +7366,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATI
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7406,8 +7406,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDE
           <Property Name="D_15_COUNT" Type="varchar" MaxLength="1" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_S_UNIVERSITY_STUDENT_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_S_UNIVERSITY_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_S_UNIVERSITY_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7439,8 +7439,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_S_UNIVERSITY_STUDENT_STATIS
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7476,8 +7476,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_V
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7544,8 +7544,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7593,8 +7593,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_ST
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_T_FOREIGN_TEACHER_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_T_FOREIGN_TEACHER_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_T_FOREIGN_TEACHER_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7636,8 +7636,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_T_FOREIGN_TEACHER_STATISTIC
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_T_FOREIGN_TEACHER_UNIVERSITY_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_T_FOREIGN_TEACHER_UNIVERSITY_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_T_FOREIGN_TEACHER_UNIVERSITY_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7681,8 +7681,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_T_FOREIGN_TEACHER_UNIVERSIT
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_T_UNIVERSITY_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_T_UNIVERSITY_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_T_UNIVERSITY_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7726,8 +7726,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_T_UNIVERSITY_PART_TIME_TEAC
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7771,8 +7771,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHE
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7811,8 +7811,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHE
           <Property Name="SORTING_CODE" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDENT_RATIO_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDENT_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDENT_RATIO_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7840,8 +7840,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDEN
           <Property Name="STUDENT_COUNT" Type="int" />
           <Property Name="RATIO" Type="decimal" Precision="5" Scale="2" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_U_LIBARY_BOOK_INFORMATION_FUNDING_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_U_LIBARY_BOOK_INFORMATION_FUNDING_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_U_LIBARY_BOOK_INFORMATION_FUNDING_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7876,8 +7876,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_U_LIBARY_BOOK_INFORMATION_F
           <Property Name="SORTING_CODE" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7925,8 +7925,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_
           <Property Name="SORTING_CODE" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7960,8 +7960,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA
           <Property Name="SORTING_CODE" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7996,8 +7996,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8044,8 +8044,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8081,8 +8081,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_UNIVERSITY_REGISTRATION_RAT
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8146,8 +8146,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8178,8 +8178,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_INSIDE
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8217,8 +8217,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPOR
           <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8250,8 +8250,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_L
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8283,8 +8283,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULA
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8321,8 +8321,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHE
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8354,8 +8354,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEAR
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8384,8 +8384,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_AC
           <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8421,8 +8421,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8458,8 +8458,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_L
           <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8488,8 +8488,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VI
           <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8524,8 +8524,8 @@ warning 6002: The table/view 'HEIP.dbo.OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STAND
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.ResearchType_ForChartResearch1' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.ResearchType_ForChartResearch1' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="ResearchType_ForChartResearch1">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8547,8 +8547,8 @@ warning 6002: The table/view 'HEIP.dbo.ResearchType_ForChartResearch1' does not 
           <Property Name="SORTING_CODE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.ResearchType_ForChartResearch2' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.ResearchType_ForChartResearch2' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="ResearchType_ForChartResearch2">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8571,8 +8571,8 @@ warning 6002: The table/view 'HEIP.dbo.ResearchType_ForChartResearch2' does not 
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.ResearchType_ForChartResearch4' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.ResearchType_ForChartResearch4' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="ResearchType_ForChartResearch4">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8599,8 +8599,8 @@ warning 6002: The table/view 'HEIP.dbo.ResearchType_ForChartResearch4' does not 
           <Property Name="COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.ResearchType_ForChartResearch5' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.ResearchType_ForChartResearch5' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="ResearchType_ForChartResearch5">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8620,8 +8620,8 @@ warning 6002: The table/view 'HEIP.dbo.ResearchType_ForChartResearch5' does not 
           <Property Name="TYPE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.ResearchType_ForChartResearch6' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.ResearchType_ForChartResearch6' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="ResearchType_ForChartResearch6">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8644,8 +8644,8 @@ warning 6002: The table/view 'HEIP.dbo.ResearchType_ForChartResearch6' does not 
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.STUDENT1_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.STUDENT1_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STUDENT1_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8685,8 +8685,8 @@ warning 6002: The table/view 'HEIP.dbo.STUDENT1_VIEW' does not have a primary ke
           <Property Name="D_10_COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.STUDENT10_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.STUDENT10_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STUDENT10_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8732,8 +8732,8 @@ warning 6002: The table/view 'HEIP.dbo.STUDENT10_VIEW' does not have a primary k
           <Property Name="D_13_COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.STUDENT11_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.STUDENT11_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STUDENT11_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8776,8 +8776,8 @@ warning 6002: The table/view 'HEIP.dbo.STUDENT11_VIEW' does not have a primary k
           <Property Name="D_10_COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.STUDENT15_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.STUDENT15_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STUDENT15_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8834,8 +8834,8 @@ warning 6002: The table/view 'HEIP.dbo.STUDENT15_VIEW' does not have a primary k
           <Property Name="D_28_COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.STUDENT16_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.STUDENT16_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STUDENT16_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8874,8 +8874,8 @@ warning 6002: The table/view 'HEIP.dbo.STUDENT16_VIEW' does not have a primary k
           <Property Name="D_7_COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.STUDENT17_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.STUDENT17_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STUDENT17_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8916,8 +8916,8 @@ warning 6002: The table/view 'HEIP.dbo.STUDENT17_VIEW' does not have a primary k
           <Property Name="D_9_COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.STUDENT18_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.STUDENT18_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STUDENT18_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -8958,8 +8958,8 @@ warning 6002: The table/view 'HEIP.dbo.STUDENT18_VIEW' does not have a primary k
           <Property Name="D_9_COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.STUDENT19_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.STUDENT19_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STUDENT19_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -9000,8 +9000,8 @@ warning 6002: The table/view 'HEIP.dbo.STUDENT19_VIEW' does not have a primary k
           <Property Name="D_9_COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.STUDENT2_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.STUDENT2_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STUDENT2_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -9045,8 +9045,8 @@ warning 6002: The table/view 'HEIP.dbo.STUDENT2_VIEW' does not have a primary ke
           <Property Name="D_15_COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.STUDENT20_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.STUDENT20_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STUDENT20_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -9075,8 +9075,8 @@ warning 6002: The table/view 'HEIP.dbo.STUDENT20_VIEW' does not have a primary k
           <Property Name="D_9_COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.STUDENT21_Detail_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.STUDENT21_Detail_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STUDENT21_Detail_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -9118,8 +9118,8 @@ warning 6002: The table/view 'HEIP.dbo.STUDENT21_Detail_VIEW' does not have a pr
           <Property Name="D_14_COUNT" Type="int" />
           <Property Name="D_15_COUNT" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.STUDENT4_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.STUDENT4_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STUDENT4_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -9169,8 +9169,8 @@ warning 6002: The table/view 'HEIP.dbo.STUDENT4_VIEW' does not have a primary ke
           <Property Name="D_16_COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.STUDENT5_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.STUDENT5_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STUDENT5_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -9215,8 +9215,8 @@ warning 6002: The table/view 'HEIP.dbo.STUDENT5_VIEW' does not have a primary ke
           <Property Name="D_14_COUNT" Type="int" />
           <Property Name="D_15_COUNT" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.STUDENT6_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.STUDENT6_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STUDENT6_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -9254,8 +9254,8 @@ warning 6002: The table/view 'HEIP.dbo.STUDENT6_VIEW' does not have a primary ke
           <Property Name="D_10_COUNT" Type="int" />
           <Property Name="D_11_COUNT" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.STUDENT8_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.STUDENT8_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STUDENT8_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -9315,8 +9315,8 @@ warning 6002: The table/view 'HEIP.dbo.STUDENT8_VIEW' does not have a primary ke
           <Property Name="D_22_COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.STUDENT9_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.STUDENT9_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STUDENT9_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -9365,8 +9365,8 @@ warning 6002: The table/view 'HEIP.dbo.STUDENT9_VIEW' does not have a primary ke
           <Property Name="D_16_COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.SYS_RPT_ABORIGINAL_STUDENT_STAT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.SYS_RPT_ABORIGINAL_STUDENT_STAT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="SYS_RPT_ABORIGINAL_STUDENT_STAT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -9409,8 +9409,8 @@ warning 6002: The table/view 'HEIP.dbo.SYS_RPT_ABORIGINAL_STUDENT_STAT_VIEW' doe
           <Property Name="TOTAL_COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.SYS_RPT_FOREIGN_STUDENT_STAT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.SYS_RPT_FOREIGN_STUDENT_STAT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="SYS_RPT_FOREIGN_STUDENT_STAT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -9460,8 +9460,8 @@ warning 6002: The table/view 'HEIP.dbo.SYS_RPT_FOREIGN_STUDENT_STAT_VIEW' does n
           <Property Name="DOMESTIC_TOTAL" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.SYS_RPT_GRADUATE_STAT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.SYS_RPT_GRADUATE_STAT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="SYS_RPT_GRADUATE_STAT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -9509,8 +9509,8 @@ warning 6002: The table/view 'HEIP.dbo.SYS_RPT_GRADUATE_STAT_VIEW' does not have
           <Property Name="CHINA_TOTAL" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.SYS_RPT_STUDENT_FIELDWORK_STAT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.SYS_RPT_STUDENT_FIELDWORK_STAT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="SYS_RPT_STUDENT_FIELDWORK_STAT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -9550,8 +9550,8 @@ warning 6002: The table/view 'HEIP.dbo.SYS_RPT_STUDENT_FIELDWORK_STAT_VIEW' does
           <Property Name="TOTAL_HOUR" Type="decimal" Precision="38" Scale="2" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.SYS_RPT_STUDENT5_ForChart11' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.SYS_RPT_STUDENT5_ForChart11' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="SYS_RPT_STUDENT5_ForChart11">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -9578,8 +9578,8 @@ warning 6002: The table/view 'HEIP.dbo.SYS_RPT_STUDENT5_ForChart11' does not hav
           <Property Name="D_10_COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.SYS_RPT_UNIVERSITY_DEPARTMENT_STAT_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.SYS_RPT_UNIVERSITY_DEPARTMENT_STAT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="SYS_RPT_UNIVERSITY_DEPARTMENT_STAT_VIEW">
           <Key>
             <PropertyRef Name="D_5_COUNT" />
@@ -9597,8 +9597,8 @@ warning 6002: The table/view 'HEIP.dbo.SYS_RPT_UNIVERSITY_DEPARTMENT_STAT_VIEW' 
           <Property Name="D_7_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.TEACHER1_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.TEACHER1_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="TEACHER1_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -9648,8 +9648,8 @@ warning 6002: The table/view 'HEIP.dbo.TEACHER1_VIEW' does not have a primary ke
           <Property Name="D_19_COUNT" Type="int" />
           <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.TECH_INDEX_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.TECH_INDEX_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="TECH_INDEX_VIEW">
           <Key>
             <PropertyRef Name="UNIVERSITY_KIND" />
@@ -9665,8 +9665,8 @@ warning 6002: The table/view 'HEIP.dbo.TECH_INDEX_VIEW' does not have a primary 
           <Property Name="COUNT" Type="int" />
           <Property Name="SEQ" Type="int" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.TEST1' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.TEST1' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="TEST1">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -9695,8 +9695,8 @@ warning 6002: The table/view 'HEIP.dbo.TEST1' does not have a primary key define
           <Property Name="COUNT" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.TOTAL_INDEX_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.TOTAL_INDEX_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="TOTAL_INDEX_VIEW">
           <Key>
             <PropertyRef Name="UNIVERSITY_KIND" />
@@ -9709,8 +9709,8 @@ warning 6002: The table/view 'HEIP.dbo.TOTAL_INDEX_VIEW' does not have a primary
           <Property Name="UNIVERSITY_TYPE" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="COUNT" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'HEIP.dbo.UNIVERSITY_HISTORY_LIST' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.UNIVERSITY_HISTORY_LIST' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="UNIVERSITY_HISTORY_LIST">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -11004,29 +11004,6 @@ warning 6002: The table/view 'HEIP.dbo.UNIVERSITY_HISTORY_LIST' does not have a 
     [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
     [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[ACTIVE] AS [ACTIVE]
     FROM [dbo].[OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW] AS [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW" EntityType="Self.OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[YEAR] AS [YEAR], 
-    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[BUILD_TYPE] AS [BUILD_TYPE], 
-    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[UNIVERSITY_TYPE] AS [UNIVERSITY_TYPE], 
-    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
-    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Roc_Total] AS [Roc_Total], 
-    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Roc_New_Item] AS [Roc_New_Item], 
-    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Us_Total] AS [Us_Total], 
-    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Other_Total] AS [Other_Total], 
-    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Other_New_Item] AS [Other_New_Item], 
-    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Authorised_Total] AS [Authorised_Total], 
-    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Authorised_New_Item] AS [Authorised_New_Item], 
-    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
-    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
-    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Roc_Patent] AS [Roc_Patent], 
-    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Other_Patent] AS [Other_Patent], 
-    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Authorised_Patent] AS [Authorised_Patent], 
-    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
-    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[ACTIVE] AS [ACTIVE]
-    FROM [dbo].[OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW] AS [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" EntityType="Self.OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -22932,32 +22909,6 @@ warning 6002: The table/view 'HEIP.dbo.UNIVERSITY_HISTORY_LIST' does not have a 
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-            <PropertyRef Name="ACTIVE" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="BUILD_TYPE" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_NAME" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="Roc_Total" Type="Int32" />
-          <Property Name="Roc_New_Item" Type="Int32" />
-          <Property Name="Us_Total" Type="Int32" />
-          <Property Name="Other_Total" Type="Int32" />
-          <Property Name="Other_New_Item" Type="Int32" />
-          <Property Name="Authorised_Total" Type="Int32" />
-          <Property Name="Authorised_New_Item" Type="Int32" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
-          <Property Name="BUILD_TYPE_ID" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
-          <Property Name="Roc_Patent" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
-          <Property Name="Other_Patent" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
-          <Property Name="Authorised_Patent" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -31129,31 +31080,6 @@ warning 6002: The table/view 'HEIP.dbo.UNIVERSITY_HISTORY_LIST' does not have a 
                 <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
                 <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
                 <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW">
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="Authorised_Patent" ColumnName="Authorised_Patent" />
-                <ScalarProperty Name="Other_Patent" ColumnName="Other_Patent" />
-                <ScalarProperty Name="Roc_Patent" ColumnName="Roc_Patent" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="Authorised_New_Item" ColumnName="Authorised_New_Item" />
-                <ScalarProperty Name="Authorised_Total" ColumnName="Authorised_Total" />
-                <ScalarProperty Name="Other_New_Item" ColumnName="Other_New_Item" />
-                <ScalarProperty Name="Other_Total" ColumnName="Other_Total" />
-                <ScalarProperty Name="Us_Total" ColumnName="Us_Total" />
-                <ScalarProperty Name="Roc_New_Item" ColumnName="Roc_New_Item" />
-                <ScalarProperty Name="Roc_Total" ColumnName="Roc_Total" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="UNIVERSITY_TYPE" ColumnName="UNIVERSITY_TYPE" />
-                <ScalarProperty Name="BUILD_TYPE" ColumnName="BUILD_TYPE" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
               </MappingFragment>
             </EntityTypeMapping>
