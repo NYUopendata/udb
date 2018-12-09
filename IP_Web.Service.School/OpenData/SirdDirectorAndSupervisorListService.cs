@@ -41,7 +41,7 @@ namespace IP_Web.Service.School.OpenData
                                                       ,"六、類別：係指學校【董事、監察人、公益監察人】等類別。董事、監察人、公益監察人名稱：係指依私立學校法第15條、第19條、學校財團法人公益監察人指派辦法。"
                                                       ,"七、性別：係指學校董事、監察人、公益監察人之【男、女】別。"
 													  ,"八、姓名：係指學校之【董事、監察人、公益監察人】之【姓名】。"
-													  ,"九、屆次：係指學校之【董事】之屆數。董事之屆數：係指依私立學校法第17條規定，每屆任期為四年所計算之屆數。"
+													  ,"九、屆數：係指學校之【董事】之屆數。董事之屆數：係指依私立學校法第17條規定，每屆任期為四年所計算之屆數。"
                                                       ,"十、任期起迄年月日：係指上述身分之【任期起迄年月日】。董事、監察人任期係指：依私立學校法第21條第1項、第23條第2項由法人主管機關核定之任期起迄年月日。公益監察人依學財團法人公益監察人指派辦法第5條，由法人主管機關指派公益監察人之任期。"
                                                       ,"十一、備註：本表茲因「一貫道崇德學院」之設校法人為「社團法人中華民國一貫道崇德學院教育協會」。依人民團體法相關規定，該法人設有理事、監事等，故無相關董事、監察人資訊。相關理監事請見下列網址：http://foundations.olc.tw/foundations/view/5981717e-9814-4b8c-bedb-11e2acb5b862"
                                                       ,"十二、資料來源：資料由【教育部高教司大學校院校務資料庫】之「校25.私立學校董事、監察人名單及其任期資訊統計」以及【教育部技職司技專校院校務資料庫】之「表10-2.學校董事會暨財團法人現況明細表」提供，以每年10月15日為統計基準日。"
@@ -57,9 +57,10 @@ namespace IP_Web.Service.School.OpenData
 						,"類別"
 						,"性別"
 						,"姓名"
-						,"屆次"
-						,"任期起年月日"
-						,"任期迄年月日"
+						,"屆數"
+						,"任期起迄年月日"
+						//,"任期起年月日"
+						//,"任期迄年月日"
 						};
 			return sheet_header;
 		}
@@ -68,7 +69,8 @@ namespace IP_Web.Service.School.OpenData
 		{
 			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
 						, "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT"
-						, "D_10_COUNT", "D_11_COUNT"
+						, "D_10_COUNT"
+						//, "D_10_COUNT", "D_11_COUNT"
 
 				};
 			return columnList;
@@ -76,7 +78,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			return "校13.私立學校董事、監察人名單及其任期資訊-以「校」統計";
+			return "校13.私立學校法人之董事、監察人名單及其任期資訊-以「校」統計";
 		}
 
         public override IEnumerable<SirdDirectorAndSupervisorListViewModel> FilterExecuting(string Parameter)
