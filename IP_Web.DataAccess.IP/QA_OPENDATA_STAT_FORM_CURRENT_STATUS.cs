@@ -25,5 +25,6 @@ namespace IP_Web.DataAccess.IP
         public string UNIVERSITY_KEY { get; set; }
         public string SECTION { get; set; }
         public Nullable<int> NOTIFY_COUNT { get; set; }
+        public string HAVE_FILE { get; set; }
     }
 }

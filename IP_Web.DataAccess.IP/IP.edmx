@@ -2279,6 +2279,7 @@
           <Property Name="UNDONE_COUNT" Type="int" />
           <Property Name="NOTIFY_COUNT" Type="int" />
           <Property Name="STATUS" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="HAVE_FILE" Type="nvarchar" MaxLength="1" />
         </EntityType>
         <Function Name="CREATE_UNIVERSITY" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="UNIVERSITY_KEY" Type="nvarchar" Mode="In" />
@@ -2465,7 +2466,8 @@
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[FINISH_COUNT] AS [FINISH_COUNT], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[UNDONE_COUNT] AS [UNDONE_COUNT], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[NOTIFY_COUNT] AS [NOTIFY_COUNT], 
-    [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[STATUS] AS [STATUS]
+    [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[STATUS] AS [STATUS], 
+    [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[HAVE_FILE] AS [HAVE_FILE]
     FROM [dbo].[QA_OPENDATA_STAT_FORM_CURRENT_STATUS] AS [QA_OPENDATA_STAT_FORM_CURRENT_STATUS]</DefiningQuery>
           </EntitySet>
         </EntityContainer>
@@ -4582,6 +4584,7 @@
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="SECTION" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="NOTIFY_COUNT" Type="Int32" />
+          <Property Name="HAVE_FILE" Type="String" MaxLength="1" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="SBR_REPORT_DISPLAY_CONTACT">
           <Key>
@@ -6931,6 +6934,7 @@
           <EntitySetMapping Name="QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
             <EntityTypeMapping TypeName="IPModel.QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
               <MappingFragment StoreEntitySet="QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
+                <ScalarProperty Name="HAVE_FILE" ColumnName="HAVE_FILE" />
                 <ScalarProperty Name="NOTIFY_COUNT" ColumnName="NOTIFY_COUNT" />
                 <ScalarProperty Name="SECTION" ColumnName="SECTION" />
                 <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
