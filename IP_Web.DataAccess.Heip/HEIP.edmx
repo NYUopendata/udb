@@ -6388,6 +6388,34 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="int" Nullable="false" />
+          <Property Name="BUILD_TYPE" Type="varchar" MaxLength="800" />
+          <Property Name="UNIVERSITY_TYPE" Type="varchar" MaxLength="800" />
+          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" />
+          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" />
+          <Property Name="Roc_Total" Type="int" />
+          <Property Name="Roc_New_Item" Type="int" />
+          <Property Name="Us_Total" Type="int" />
+          <Property Name="Other_Total" Type="int" />
+          <Property Name="Other_New_Item" Type="int" />
+          <Property Name="Authorised_Total" Type="int" />
+          <Property Name="Authorised_New_Item" Type="int" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="varchar" MaxLength="80" />
+          <Property Name="BUILD_TYPE_ID" Type="varchar" MaxLength="80" />
+          <Property Name="Roc_Patent" Type="varchar" MaxLength="30" />
+          <Property Name="Other_Patent" Type="varchar" MaxLength="30" />
+          <Property Name="Authorised_Patent" Type="varchar" MaxLength="30" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <!--產生期間發現錯誤:
 警告 6002: 資料表/檢視 'HEIP.dbo.OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
           <Key>
@@ -11004,6 +11032,29 @@
     [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
     [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[ACTIVE] AS [ACTIVE]
     FROM [dbo].[OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW] AS [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW" EntityType="Self.OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[YEAR] AS [YEAR], 
+    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[BUILD_TYPE] AS [BUILD_TYPE], 
+    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[UNIVERSITY_TYPE] AS [UNIVERSITY_TYPE], 
+    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
+    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Roc_Total] AS [Roc_Total], 
+    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Roc_New_Item] AS [Roc_New_Item], 
+    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Us_Total] AS [Us_Total], 
+    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Other_Total] AS [Other_Total], 
+    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Other_New_Item] AS [Other_New_Item], 
+    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Authorised_Total] AS [Authorised_Total], 
+    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Authorised_New_Item] AS [Authorised_New_Item], 
+    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
+    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
+    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Roc_Patent] AS [Roc_Patent], 
+    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Other_Patent] AS [Other_Patent], 
+    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[Authorised_Patent] AS [Authorised_Patent], 
+    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
+    [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW].[ACTIVE] AS [ACTIVE]
+    FROM [dbo].[OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW] AS [OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" EntityType="Self.OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -19248,6 +19299,7 @@
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW" />
         </EntityContainer>
         <EntityType Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT">
           <Key>
@@ -22908,6 +22960,32 @@
           <Property Name="D_6_COUNT" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="BUILD_TYPE" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="Roc_Total" Type="Int32" />
+          <Property Name="Roc_New_Item" Type="Int32" />
+          <Property Name="Us_Total" Type="Int32" />
+          <Property Name="Other_Total" Type="Int32" />
+          <Property Name="Other_New_Item" Type="Int32" />
+          <Property Name="Authorised_Total" Type="Int32" />
+          <Property Name="Authorised_New_Item" Type="Int32" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="BUILD_TYPE_ID" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="Roc_Patent" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="Other_Patent" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="Authorised_Patent" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -31080,6 +31158,31 @@
                 <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
                 <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
                 <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_SIRD_R_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW">
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="Authorised_Patent" ColumnName="Authorised_Patent" />
+                <ScalarProperty Name="Other_Patent" ColumnName="Other_Patent" />
+                <ScalarProperty Name="Roc_Patent" ColumnName="Roc_Patent" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="Authorised_New_Item" ColumnName="Authorised_New_Item" />
+                <ScalarProperty Name="Authorised_Total" ColumnName="Authorised_Total" />
+                <ScalarProperty Name="Other_New_Item" ColumnName="Other_New_Item" />
+                <ScalarProperty Name="Other_Total" ColumnName="Other_Total" />
+                <ScalarProperty Name="Us_Total" ColumnName="Us_Total" />
+                <ScalarProperty Name="Roc_New_Item" ColumnName="Roc_New_Item" />
+                <ScalarProperty Name="Roc_Total" ColumnName="Roc_Total" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE" ColumnName="UNIVERSITY_TYPE" />
+                <ScalarProperty Name="BUILD_TYPE" ColumnName="BUILD_TYPE" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
               </MappingFragment>
             </EntityTypeMapping>

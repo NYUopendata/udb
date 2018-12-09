@@ -26,26 +26,35 @@ namespace IP_Web.Service.Research.OpenData.ViewModel
         [Display(Name = "學校名稱")]
         public string UNIVERSITY_NAME { get; set; }
            
-        [Display(Name = "專利公告數")]
+        [Display(Name = "小計")]
         public int Roc_Total { get; set; }
-          
-        [Display(Name = "新品種數")]
-        public int Roc_New_Item { get; set; }
+
+		[Display(Name = "專利公告數")]
+		public string Roc_Patent { get; set; }
+
+		[Display(Name = "新品種數")]
+        public string Roc_New_Item { get; set; }
             
         [Display(Name = "美國專利公告數")]
         public int Us_Total { get; set; }
-               
-        [Display(Name = "專利公告數")]
-        public int Other_Total { get; set; }
+
+		[Display(Name = "小計")]
+		public int Other_Total { get; set; }
+
+		[Display(Name = "專利公告數")]
+        public string Other_Patent { get; set; }
 
         [Display(Name = "新品種數")]
-        public int Other_New_Item { get; set; }
+        public string Other_New_Item { get; set; }
 
-        [Display(Name = "專利公告數")]
-        public int Authorised_Total { get; set; }
+		[Display(Name = "小計")]
+		public int Authorised_Total { get; set; }
+
+		[Display(Name = "專利公告數")]
+        public string Authorised_Patent { get; set; }
 
         [Display(Name = "新品種數")]
-        public int Authorised_New_Item { get; set; }                 
+        public string Authorised_New_Item { get; set; }                 
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

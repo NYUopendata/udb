@@ -121,8 +121,17 @@ namespace IP_Web.Service.Research.OpenData
 
 		public override string[] ExportSheetColumn(bool IsAuthenticated)
 		{
-			string[] columnList = { "YEAR", "BUILD_TYPE", "UNIVERSITY_TYPE", "UNIVERSITY_ID", "UNIVERSITY_NAME", "Roc_Total", "Us_Total", "Other_Total", "Authorised_Total" };
-			return columnList;
+			if (IsAuthenticated)
+			{
+				string[] columnList = { "YEAR", "BUILD_TYPE", "UNIVERSITY_TYPE", "UNIVERSITY_ID", "UNIVERSITY_NAME", "Roc_Total", "Roc_Patent", "Roc_New_Item", "Us_Total", "Other_Total", "Other_Patent", "Other_New_Item", "Authorised_Total","Authorised_Patent", "Authorised_New_Item", };
+				return columnList;
+			}
+			else
+			{
+				string[] columnList = { "YEAR", "BUILD_TYPE", "UNIVERSITY_TYPE", "UNIVERSITY_ID", "UNIVERSITY_NAME", "Roc_Total", "Us_Total", "Other_Total", "Authorised_Total" };
+				return columnList;
+			}
+			
 		}
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
