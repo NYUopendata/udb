@@ -135,7 +135,7 @@ namespace IP_Web.Service.System
                 Subject = "大專校院校務資訊公開帳號通知",
                 Account = objUser.USER_ID,
                 PassWord = NewPassWord,
-                Email = objUser.E_MAIL
+                Email = objUser.E_MAIL.Trim()
             });
             return PasswordNotify;
         }
