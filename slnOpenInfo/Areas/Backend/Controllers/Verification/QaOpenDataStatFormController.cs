@@ -137,7 +137,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             if (User.IsUniversity())
             {
                 string UniversityKey = User.GetUserGroupUniversity();
-                FormModel.DataList = Service.GetAll().Where(x => x.OPENDATA_UNIVERSITY_KEY.Equals(UniversityKey)).AsPagination(base.PageIndex, base.PageSize);
+                FormModel.DataList = Service.GetAll(x => x.SECTION.Equals("First")).Where(x => x.OPENDATA_UNIVERSITY_KEY.Equals(UniversityKey)).AsPagination(base.PageIndex, base.PageSize);
             }
             else
             {
