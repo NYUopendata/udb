@@ -34,28 +34,28 @@ namespace IP_Web.Service.Teacher.OpenData.ViewModel
         public string TEACHER_TYPE { get; set; }
         		
 		[Display(Name = "教授_平均支給數額")]
-        public int D_6_COUNT { get; set; }
+        public string D_6_COUNT { get; set; }
 
         [Display(Name = "教授_與公立學校支給數額相較之比率")]
-        public int D_7_COUNT { get; set; }
+        public string D_7_COUNT { get; set; }
 
         [Display(Name = "副教授_平均支給數額")]
-        public int D_8_COUNT { get; set; }
+        public string D_8_COUNT { get; set; }
 
         [Display(Name = "副教授_與公立學校支給數額相較之比率")]
-        public int D_9_COUNT { get; set; }
+        public string D_9_COUNT { get; set; }
 
         [Display(Name = "助理教授_平均支給數額")]
-        public int D_10_COUNT { get; set; }
+        public string D_10_COUNT { get; set; }
 
         [Display(Name = "助理教授_與公立學校支給數額相較之比率")]
-        public int D_11_COUNT { get; set; }
+        public string D_11_COUNT { get; set; }
 
         [Display(Name = "講師_平均支給數額")]
-        public int D_12_COUNT { get; set; }
+        public string D_12_COUNT { get; set; }
 
         [Display(Name = "講師_與公立學校支給數額相較之比率")]
-        public int D_13_COUNT { get; set; }
+        public string D_13_COUNT { get; set; }
         
 		[Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
