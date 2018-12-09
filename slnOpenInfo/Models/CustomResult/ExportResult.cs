@@ -403,12 +403,12 @@ namespace OpenData.Models.CustomResult
 							}							
 						}
 
-						//自動欄寬
-						strLength = cell.Length;
-						if (strLength > 80)
-						{
-							obj_Worksheet.Columns[currentColumn].AutoFit(strLength, obj_Worksheet.Rows[currentRow], obj_Worksheet.Rows[obj_Worksheet.Rows.Count]);
-						}
+						////自動欄寬
+						//strLength = cell.Length;
+						//if (strLength > 80)
+						//{
+						//	obj_Worksheet.Columns[currentColumn].AutoFit(strLength, obj_Worksheet.Rows[currentRow], obj_Worksheet.Rows[obj_Worksheet.Rows.Count]);
+						//}
 
 
 						if (Int64.TryParse(cell, out cellValue))

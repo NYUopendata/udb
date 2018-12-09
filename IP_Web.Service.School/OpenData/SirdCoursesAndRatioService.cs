@@ -55,7 +55,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱"
 						,"學制班別(日間)"
 						,"科目類別"
 						,"必選修"
@@ -68,7 +68,7 @@ namespace IP_Web.Service.School.OpenData
 
 		public override string[] ExportSheetColumn(bool IsAuthenticated)
 		{
-			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME",
+			string[] columnList = { "YEAR","SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME",
 						"HEIP_SYSTEM_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT"
 
 
