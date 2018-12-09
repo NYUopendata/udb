@@ -98,7 +98,7 @@ namespace IP_Web.Service.Student.OpenData
 
         public override string ExportSheetFormName(bool IsAuthenticated)
         {
-            return "學15.在學學生參與競賽、論文出版等成效-以「校、學制」統計";
+            return "學15.在學學生參與競賽、論文出版等成效-以「校(含學制班別)」統計";
         }
 
 
