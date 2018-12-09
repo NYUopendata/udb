@@ -50,7 +50,8 @@ namespace IP_Web.Service.ReportVerification
                              join tblUserGroupMatch in db.SYS_B_USER_GROUP_MATCH on tblReportOperator.OPERATOR_KEY equals tblUserGroupMatch.USER_GROUP_KEY
                              join tblUser in db.SYS_B_USER on tblUserGroupMatch.USER_KEY equals tblUser.USER_KEY
                              join tblUniversityMtl in db.SBRD_UNIVERSITY_MTL on tblUser.ORGAN_ID equals tblUniversityMtl.STAT_UNIVERSITY_ID
-                             where QaForm.ACTIVE.Equals("Y") && tblReportOperator.OPERATOR_STATUS.Equals("DataIdentifier") && tblUniversityMtl.UNIVERSITY_STATE.Equals("Current") && QaForm.SECTION.Equals("First")
+                             where QaForm.ACTIVE.Equals("Y") && tblReportOperator.OPERATOR_STATUS.Equals("DataIdentifier") && tblUniversityMtl.UNIVERSITY_STATE.Equals("Current")
+                             //&& QaForm.SECTION.Equals("First")
                              select new QaOpenDataStatFormAuditViewModel()
                              {
                                  RPT_SEQ = QaForm.RPT_SEQ,
@@ -163,7 +164,7 @@ namespace IP_Web.Service.ReportVerification
         public string CreateUndoReportContent(string UnitId)
         {
             List<string> UndoReportList = new List<string>();
-            List<QaOpenDataStatFormAuditViewModel> ReportList = GetAll();
+            List<QaOpenDataStatFormAuditViewModel> ReportList = GetAll(x => x.SECTION.Equals("First"));
             ReportList = ReportList.Where(x => x.UNIVERSITY_ID.Equals(UnitId)).Where(x => x.AuditResult.Count().Equals(0)).ToList();
             _UndoReportListCount = ReportList.Count();
             foreach (QaOpenDataStatFormAuditViewModel UndoReport in ReportList)
