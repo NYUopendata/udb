@@ -79,10 +79,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\IP_Web.Domain.Finance\bin\Debug\IP_Web.Domain.Finance.dll</HintPath>
     </Reference>
-    <Reference Include="IP_Web.Domain.Student, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\IP_Web.Domain.Student\bin\Debug\IP_Web.Domain.Student.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.2\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
     </Reference>
@@ -2873,6 +2869,10 @@
     <ProjectReference Include="..\IP_Web.Domain.School\IP_Web.Domain.School.csproj">
       <Project>{1b89ab9e-653c-472c-ac93-995aa566fb10}</Project>
       <Name>IP_Web.Domain.School</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain.Student\IP_Web.Domain.Student.csproj">
+      <Project>{0bc450fa-76f7-4206-8a9a-cd5fcaf55689}</Project>
+      <Name>IP_Web.Domain.Student</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Domain.System\IP_Web.Domain.System.csproj">
       <Project>{be47fb33-f35c-47fd-81b4-c0771b100d53}</Project>
