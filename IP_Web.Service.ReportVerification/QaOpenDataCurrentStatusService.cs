@@ -44,21 +44,24 @@ namespace IP_Web.Service.ReportVerification
             Result InfoList = new Result();
             IQaOpenDataStatFormAuditService QaOpenDataStatFormAudit = new QaOpenDataStatFormAuditService();
             string UndoReportList = QaOpenDataStatFormAudit.CreateUndoReportContent(UniversityId);
+            bool IsUploadSignatureFile = GetAll(x => x.STAT_UNIVERSITY_ID.Equals(UniversityId)).FirstOrDefault().HAVE_FILE == "Y" ? true : false;
             int UndoReportCount = QaOpenDataStatFormAudit.UndoReportListCount;
-            if (UndoReportCount.Equals(0))
+            if (UndoReportCount.Equals(0) && IsUploadSignatureFile)
                 InfoList.InnerResults.Add(new Result { Success = true, Level = ResultLevel.Info, Messages = "已全部檢核完畢，不需寄信通知" });
             else
             {
                 if (string.IsNullOrEmpty(UndoReportList))
                     InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "匯出未檢核表冊清單錯誤，請聯絡系統人員查明" });
-                InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = $"尚有{UndoReportCount}張未檢核完成" });
-                INotificationService notificationService = new EmailService(CreateEmailContactInfo(UniversityId, UndoReportList, UndoReportCount));
+                if (UndoReportCount > 0)
+                    InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = $"尚有{UndoReportCount}張未檢核完成" });
+                InfoList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "尚未上傳資訊公開第一階段表冊核章總表" });
+                INotificationService notificationService = new EmailService(CreateEmailContactInfo(UniversityId, UndoReportList, UndoReportCount, IsUploadSignatureFile));
                 InfoList.InnerResults.AddRange(notificationService.Send().InnerResults);
             }
             return InfoList;
         }
 
-        private OpenDataVerifyUndoNotify CreateEmailContactInfo(string UniversityId, string UndoReportList, int UndoReportCount)
+        private OpenDataVerifyUndoNotify CreateEmailContactInfo(string UniversityId, string UndoReportList, int UndoReportCount, bool IsUndoUploadSignatureFile)
         {
             ISysUserService User = new SysUserService();
             SysUserViewModel objUser = User.GetSingle(x => x.ORGAN_ID.Equals(UniversityId));
@@ -72,9 +75,18 @@ namespace IP_Web.Service.ReportVerification
             })
             {
                 CC = "opendata@yuntech.edu.tw",
-                UndoReportList = UndoReportList,
-                UndoReportListCount = UndoReportCount
             };
+            if (UndoReportCount.Equals(0))
+            {
+                if (!IsUndoUploadSignatureFile)
+                    UndoNotify.UndoReportListContent = $"有關107學年度資訊公開第一階段公布表冊，{ objUser.USER_NAME}尚未上傳已用印完成之學校檢核表。";
+            }
+            else
+            {
+                UndoNotify.UndoReportList = UndoReportList;
+                UndoNotify.UndoReportListContent = $@"有關107年度大專校院校務資訊公開第一階段公布項目
+，{ objUser.USER_NAME}仍有{ UndoReportCount}張表冊尚未完成檢核，未完成檢核表冊之清單明細如下：";
+            }
             return UndoNotify;
         }
 
