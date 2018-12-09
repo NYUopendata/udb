@@ -140,10 +140,11 @@ namespace ImportExcel.OpenData
                     }
                     ///學校可用資金	業務活動之淨現金流入(出)	投資活動之淨現金流入(出)	融資活動之淨現金流入(出)
 
-                    //                    學校可用資金：AVAILABLE_FUNDS
+                    //學校可用資金：AVAILABLE_FUNDS
                     //業務活動之淨現金流入：BUSINESS
                     //投資活動之淨現金流入：INVESTMENT
                     //融資活動之淨現金流入：FINANCING
+                    //匯率變動影響數：REMITTANCE_SPREAD
                     //合計：TOTAL
                     if (HeaderValue.Trim() == "學校可用資金")
                     {
@@ -169,6 +170,12 @@ namespace ImportExcel.OpenData
                         count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
                         objRequirement.FINANCING = count;
                     }
+                    if (HeaderValue.Trim() == "匯率變動影響數")
+                    {
+                        decimal count = 0;
+                        count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
+                        objRequirement.REMITTANCE_SPREAD = count;
+                    }
                     if (HeaderValue.Trim() == "合計")
                     {
                         decimal count = 0;
@@ -187,7 +194,7 @@ namespace ImportExcel.OpenData
 
         public string CreateSql(ACCOUNTING_CASH_FLOWS_STATEMENT obj, string key)
         {
-            string ExecuteSql = string.Format(@"INSERT INTO ACCOUNTING_CASH_FLOWS_STATEMENT
+            string ExecuteSql = $@"INSERT INTO ACCOUNTING_CASH_FLOWS_STATEMENT
             (
             CASH_FLOWS_KEY
             ,CASH_FLOWS_SERIAL_KEY
@@ -199,6 +206,7 @@ namespace ImportExcel.OpenData
              ,BUSINESS
 ,INVESTMENT
 ,FINANCING
+,REMITTANCE_SPREAD
 ,TOTAL
             ,HAVE_DATA
             ,ACTIVE
@@ -206,22 +214,9 @@ namespace ImportExcel.OpenData
             ,TRX_USER_KEY
             ,TRX_USER_SERIAL_KEY)
             VALUES
-            ('{0}','{1}','{2}','{3}'
-            ,'{4}',N'{5}','{6}','{7}','{8}'
-            ,'{9}','{10}','{11}','{12}','{13}','{14}','{15}')",
-key
-, 1
-, obj.YEAR
-, obj.YEAR_TYPE
-, obj.DATA_SOURCE
-, obj.UNIVERSITY_KEY
-, obj.AVAILABLE_FUNDS
-, obj.BUSINESS
-, obj.INVESTMENT
-, obj.FINANCING
-, obj.TOTAL
-, 'Y'
-, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
+            ('{key}','{1}','{obj.YEAR}','{obj.YEAR_TYPE}'
+            ,'{obj.DATA_SOURCE}',N'{obj.UNIVERSITY_KEY}','{obj.AVAILABLE_FUNDS}','{ obj.BUSINESS}','{obj.INVESTMENT}'
+            ,'{obj.FINANCING}','{obj.REMITTANCE_SPREAD}','{obj.TOTAL}','{ 'Y'}','{ 'N'}','{DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")}','{"Robot"}','{1}')";
             return ExecuteSql;
         }
 

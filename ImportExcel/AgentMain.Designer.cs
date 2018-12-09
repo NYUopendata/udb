@@ -2499,6 +2499,7 @@
             this.button110.TabIndex = 77;
             this.button110.Text = "私校收支餘絀情形表";
             this.button110.UseVisualStyleBackColor = true;
+            this.button110.Click += new System.EventHandler(this.button104_Click);
             // 
             // button109
             // 
@@ -2508,6 +2509,7 @@
             this.button109.TabIndex = 76;
             this.button109.Text = "財務比率及燈號";
             this.button109.UseVisualStyleBackColor = true;
+            this.button109.Click += new System.EventHandler(this.button109_Click);
             // 
             // button106
             // 
@@ -2517,6 +2519,7 @@
             this.button106.TabIndex = 75;
             this.button106.Text = "查核公立各校財務狀況之結果-以「校」統計";
             this.button106.UseVisualStyleBackColor = true;
+            this.button106.Click += new System.EventHandler(this.button106_Click);
             // 
             // button103
             // 
@@ -2526,6 +2529,7 @@
             this.button103.TabIndex = 74;
             this.button103.Text = "私立大專校院資本支出情形";
             this.button103.UseVisualStyleBackColor = true;
+            this.button103.Click += new System.EventHandler(this.button103_Click);
             // 
             // button102
             // 
@@ -2535,6 +2539,7 @@
             this.button102.TabIndex = 73;
             this.button102.Text = "私立大專校院各項經常支出情形";
             this.button102.UseVisualStyleBackColor = true;
+            this.button102.Click += new System.EventHandler(this.button102_Click);
             // 
             // button101
             // 
@@ -2544,6 +2549,7 @@
             this.button101.TabIndex = 72;
             this.button101.Text = "私立大專校院各項收入情形";
             this.button101.UseVisualStyleBackColor = true;
+            this.button101.Click += new System.EventHandler(this.button101_Click);
             // 
             // button105
             // 
@@ -2553,6 +2559,7 @@
             this.button105.TabIndex = 71;
             this.button105.Text = "國立學校財務相關比率-以「校」統計";
             this.button105.UseVisualStyleBackColor = true;
+            this.button105.Click += new System.EventHandler(this.button105_Click);
             // 
             // button104
             // 
@@ -2562,6 +2569,7 @@
             this.button104.TabIndex = 70;
             this.button104.Text = "學校財務報表公告網址";
             this.button104.UseVisualStyleBackColor = true;
+            this.button104.Click += new System.EventHandler(this.button104_Click);
             // 
             // button82
             // 
@@ -2571,6 +2579,7 @@
             this.button82.TabIndex = 49;
             this.button82.Text = "負債占資產比例比率";
             this.button82.UseVisualStyleBackColor = true;
+            this.button82.Click += new System.EventHandler(this.button82_Click);
             // 
             // button81
             // 
@@ -2580,6 +2589,7 @@
             this.button81.TabIndex = 48;
             this.button81.Text = "學雜費占總收入比率";
             this.button81.UseVisualStyleBackColor = true;
+            this.button81.Click += new System.EventHandler(this.button81_Click);
             // 
             // button80
             // 
@@ -2589,6 +2599,7 @@
             this.button80.TabIndex = 47;
             this.button80.Text = "可用資金與本年度現金及約當現金淨流入(出)數";
             this.button80.UseVisualStyleBackColor = true;
+            this.button80.Click += new System.EventHandler(this.button80_Click);
             // 
             // AgentMain
             // 

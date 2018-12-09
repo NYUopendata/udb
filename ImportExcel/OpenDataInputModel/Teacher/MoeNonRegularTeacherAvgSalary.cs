@@ -38,6 +38,9 @@ namespace ImportExcel.OpenDataInputModel.Teacher
         [Display(Name = "學校識別碼")]
         public string UNIVERSITY_KEY;
 
+        [Display(Name = "編制內/外")]
+        public string OFFICIAL_POST;
+
         [Display(Name = "教師分類")]
         public string TEACHER_KIND { get; set; }
 

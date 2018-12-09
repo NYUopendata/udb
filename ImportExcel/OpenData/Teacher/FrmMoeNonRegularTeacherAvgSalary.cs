@@ -131,9 +131,11 @@ namespace ImportExcel.OpenData.Teacher
                         objRequirement.SEMESTER = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學校代碼"))
                     {
-                        objRequirement.UNIVERSITY_ID = cellValue;
+                        objRequirement.UNIVERSITY_ID = cellValue.PadLeft(4, '0');
                         objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID);
                     }
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("編制內/外"))
+                        objRequirement.OFFICIAL_POST = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("教師類別"))
                     {
                         switch (cellValue)
@@ -158,7 +160,7 @@ namespace ImportExcel.OpenData.Teacher
 
                     //教師類別
                     //編制外專任教授平均支給數額   編制外專任教授與公立學校支給數額相較之比率
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("編制外專任教授平均支給數額"))
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任教授平均支給數額"))
                     {
                         if (decimal.TryParse(cellValue, out decimal Salary))
                             objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "PROF", AVG_SALARY = Math.Round(Salary, 0).ToString() });
@@ -166,19 +168,19 @@ namespace ImportExcel.OpenData.Teacher
                             objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "PROF", AVG_SALARY = cellValue });
                         continue;
                     }
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("編制外專任教授與公立學校支給數額相較之比率"))
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任教授與公立學校支給數額相較之比率"))
                     {
                         if (objRequirement.AvgSalaryInfoList.Any(x => x.CONTRACT_RANK.Equals("PROF")))
                         {
                             if (decimal.TryParse(cellValue, out decimal SalaryRatio))
-                                objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("PROF")).SingleOrDefault().AVG_RATIO = (Math.Round(SalaryRatio, 2) * 100).ToString();
+                                objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("PROF")).SingleOrDefault().AVG_RATIO = (Math.Round(SalaryRatio * 100, 2)).ToString();
                             else
                                 objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("PROF")).SingleOrDefault().AVG_RATIO = cellValue;
                         }
                         continue;
                     }
                     //編制外專任副教授平均支給數額  編制外專任副教授與公立學校支給數額相較之比率
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("編制外專任副教授平均支給數額"))
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任副教授平均支給數額"))
                     {
                         if (decimal.TryParse(cellValue, out decimal Salary))
                             objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "AP", AVG_SALARY = Math.Round(Salary, 0).ToString() });
@@ -186,19 +188,19 @@ namespace ImportExcel.OpenData.Teacher
                             objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "AP", AVG_SALARY = cellValue });
                         continue;
                     }
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("編制外專任副教授與公立學校支給數額相較之比率"))
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任副教授與公立學校支給數額相較之比率"))
                     {
                         if (objRequirement.AvgSalaryInfoList.Any(x => x.CONTRACT_RANK.Equals("AP")))
                         {
                             if (decimal.TryParse(cellValue, out decimal SalaryRatio))
-                                objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("AP")).SingleOrDefault().AVG_RATIO = (Math.Round(SalaryRatio, 2) * 100).ToString();
+                                objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("AP")).SingleOrDefault().AVG_RATIO = (Math.Round(SalaryRatio * 100, 2)).ToString();
                             else
                                 objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("AP")).SingleOrDefault().AVG_RATIO = cellValue;
                         }
                         continue;
                     }
                     //編制外專任助理教授平均支給數額 編制外專任助理教授與公立學校支給數額相較之比率
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("編制外專任助理教授平均支給數額"))
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任助理教授平均支給數額"))
                     {
                         if (decimal.TryParse(cellValue, out decimal Salary))
                             objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "ASST_PROF", AVG_SALARY = Math.Round(Salary, 0).ToString() });
@@ -206,19 +208,19 @@ namespace ImportExcel.OpenData.Teacher
                             objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "ASST_PROF", AVG_SALARY = cellValue });
                         continue;
                     }
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("編制外專任助理教授與公立學校支給數額相較之比率"))
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任助理教授與公立學校支給數額相較之比率"))
                     {
                         if (objRequirement.AvgSalaryInfoList.Any(x => x.CONTRACT_RANK.Equals("ASST_PROF")))
                         {
                             if (decimal.TryParse(cellValue, out decimal SalaryRatio))
-                                objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("ASST_PROF")).SingleOrDefault().AVG_RATIO = (Math.Round(SalaryRatio, 2) * 100).ToString();
+                                objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("ASST_PROF")).SingleOrDefault().AVG_RATIO = (Math.Round(SalaryRatio * 100, 2)).ToString();
                             else
                                 objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("ASST_PROF")).SingleOrDefault().AVG_RATIO = cellValue;
                         }
                         continue;
                     }
                     //編制外專任講師平均支給數額   編制外專任講師與公立學校支給數額相較之比率
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("編制外專任講師平均支給數額"))
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任講師平均支給數額"))
                     {
                         if (decimal.TryParse(cellValue, out decimal Salary))
                             objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "INSTRUCTOR", AVG_SALARY = Math.Round(Salary, 0).ToString() });
@@ -226,12 +228,12 @@ namespace ImportExcel.OpenData.Teacher
                             objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "INSTRUCTOR", AVG_SALARY = cellValue });
                         continue;
                     }
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("編制外專任講師與公立學校支給數額相較之比率"))
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任講師與公立學校支給數額相較之比率"))
                     {
                         if (objRequirement.AvgSalaryInfoList.Any(x => x.CONTRACT_RANK.Equals("INSTRUCTOR")))
                         {
                             if (decimal.TryParse(cellValue, out decimal SalaryRatio))
-                                objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("INSTRUCTOR")).SingleOrDefault().AVG_RATIO = (Math.Round(SalaryRatio, 2) * 100).ToString();
+                                objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("INSTRUCTOR")).SingleOrDefault().AVG_RATIO = (Math.Round(SalaryRatio * 100, 2)).ToString();
                             else
                                 objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("INSTRUCTOR")).SingleOrDefault().AVG_RATIO = cellValue;
                         }
@@ -255,7 +257,7 @@ namespace ImportExcel.OpenData.Teacher
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
             int i = 0;
             DataTable insertDataTable = Data();
-            insertDataTable.TableName = "MOE_NON_REGULAR_TEACHER_AVG_SALARY";
+            insertDataTable.TableName = "MOE_TEACHER_AVG_SALARY";
             foreach (var data in dataList)
             {
                 foreach (var item in data.AvgSalaryInfoList)
@@ -266,6 +268,7 @@ namespace ImportExcel.OpenData.Teacher
                     dr["YEAR"] = data.YEAR;
                     dr["DATA_SOURCE"] = data.DATA_SOURCE;
                     dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
+                    dr["OFFICIAL_POST"] = data.OFFICIAL_POST;
                     dr["TEACHER_KIND"] = data.TEACHER_KIND;
                     dr["CONTRACT_RANK"] = item.CONTRACT_RANK;
                     dr["AVG_SALARY"] = item.AVG_SALARY;
@@ -293,6 +296,7 @@ namespace ImportExcel.OpenData.Teacher
             obj.Columns.Add("YEAR", typeof(int));
             obj.Columns.Add("DATA_SOURCE");
             obj.Columns.Add("UNIVERSITY_KEY");
+            obj.Columns.Add("OFFICIAL_POST");
             obj.Columns.Add("TEACHER_KIND");
             obj.Columns.Add("CONTRACT_RANK");
             obj.Columns.Add("AVG_SALARY");

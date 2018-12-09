@@ -111,6 +111,7 @@ namespace ImportExcel.OpenData
                 if (row.RowNum.Equals(0))
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+                string RowKey = Guid.NewGuid().ToString();
 
                 #region Cell填值
 
@@ -121,6 +122,7 @@ namespace ImportExcel.OpenData
                         break;
                     string cellValue = dataFormatter.FormatCellValue(cell).Trim();
                     string HeaderValue = iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim();
+                    objRequirement.DROP_OUT_KEY = RowKey;
                     if (HeaderValue == "學年度")
                     {
                         objRequirement.YEAR = cellValue.ToString();
@@ -187,67 +189,67 @@ namespace ImportExcel.OpenData
                     //因工作需求至學期底總退學人數 其他(不含死亡)至學期底總退學人數
                     if (HeaderValue.Trim() == "學生總人數")
                     {
-                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "Normal", TERM = "-", FACTOR = "-", COUNT = int.Parse(cellValue) });
+                        SetStatDropOutStudentData(ref objRequirement, RowKey, HeaderValue, int.Parse(cellValue));
                         continue;
                     }
                     if (HeaderValue.Trim() == "因學業成績至學期底總退學人數")
                     {
-                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "DropOut", TERM = "Total", FACTOR = "001", COUNT = int.Parse(cellValue) });
+                        SetStatDropOutStudentData(ref objRequirement, RowKey, HeaderValue, int.Parse(cellValue));
                         continue;
                     }
                     if (HeaderValue.Trim() == "因操行成績至學期底總退學人數")
                     {
-                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "DropOut", TERM = "Total", FACTOR = "002", COUNT = int.Parse(cellValue) });
+                        SetStatDropOutStudentData(ref objRequirement, RowKey, HeaderValue, int.Parse(cellValue));
                         continue;
                     }
                     if (HeaderValue.Trim() == "因志趣不合至學期底總退學人數")
                     {
-                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "DropOut", TERM = "Total", FACTOR = "003", COUNT = int.Parse(cellValue) });
+                        SetStatDropOutStudentData(ref objRequirement, RowKey, HeaderValue, int.Parse(cellValue));
                         continue;
                     }
                     if (HeaderValue.Trim() == "因逾期未註冊至學期底總退學人數")
                     {
-                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "DropOut", TERM = "Total", FACTOR = "004", COUNT = int.Parse(cellValue) });
+                        SetStatDropOutStudentData(ref objRequirement, RowKey, HeaderValue, int.Parse(cellValue));
                         continue;
                     }
                     if (HeaderValue.Trim() == "因休學逾期未復學至學期底總退學人數")
                     {
-                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "DropOut", TERM = "Total", FACTOR = "005", COUNT = int.Parse(cellValue) });
+                        SetStatDropOutStudentData(ref objRequirement, RowKey, HeaderValue, int.Parse(cellValue));
                         continue;
                     }
                     if (HeaderValue.Trim() == "因懷孕至學期底總退學人數")
                     {
-                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "DropOut", TERM = "Total", FACTOR = "006", COUNT = int.Parse(cellValue) });
+                        SetStatDropOutStudentData(ref objRequirement, RowKey, HeaderValue, int.Parse(cellValue));
                         continue;
                     }
                     if (HeaderValue.Trim() == "因育嬰至學期底總退學人數")
                     {
-                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "DropOut", TERM = "Total", FACTOR = "007", COUNT = int.Parse(cellValue) });
+                        SetStatDropOutStudentData(ref objRequirement, RowKey, HeaderValue, int.Parse(cellValue));
                         continue;
                     }
                     if (HeaderValue.Trim() == "因病至學期底總退學人數")
                     {
-                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "DropOut", TERM = "Total", FACTOR = "011", COUNT = int.Parse(cellValue) });
+                        SetStatDropOutStudentData(ref objRequirement, RowKey, HeaderValue, int.Parse(cellValue));
                         continue;
                     }
                     if (HeaderValue.Trim() == "因工作需求至學期底總退學人數")
                     {
-                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "DropOut", TERM = "Total", FACTOR = "012", COUNT = int.Parse(cellValue) });
+                        SetStatDropOutStudentData(ref objRequirement, RowKey, HeaderValue, int.Parse(cellValue));
                         continue;
                     }
                     if (HeaderValue.Trim() == "其他(不含死亡)至學期底總退學人數")
                     {
-                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "DropOut", TERM = "Total", FACTOR = "008", COUNT = int.Parse(cellValue) });
+                        SetStatDropOutStudentData(ref objRequirement, RowKey, HeaderValue, int.Parse(cellValue));
                         continue;
                     }
                     if (HeaderValue.Trim() == "因經濟困難至學期底總退學人數")
                     {
-                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "DropOut", TERM = "Total", FACTOR = "013", COUNT = int.Parse(cellValue) });
+                        SetStatDropOutStudentData(ref objRequirement, RowKey, HeaderValue, int.Parse(cellValue));
                         continue;
                     }
                     if (HeaderValue.Trim() == "因生涯規劃至學期底總退學人數")
                     {
-                        objRequirement.DetailFactor.Add(new FactorCount { STUDENT_STATUS = "DropOut", TERM = "Total", FACTOR = "014", COUNT = int.Parse(cellValue) });
+                        SetStatDropOutStudentData(ref objRequirement, RowKey, HeaderValue, int.Parse(cellValue));
                         continue;
                     }
                 }
@@ -258,6 +260,76 @@ namespace ImportExcel.OpenData
             }
             Execute(requirementList);
             return true;
+        }
+
+        private void SetStatDropOutStudentData(ref STAT_DROP_OUT_STUDENT_STATISTICS TargetData, string RowKey, string HeaderValue, int CellValue)
+        {
+            TargetData.DetailFactor.Add(new FactorCount
+            {
+                KEY = RowKey,
+                STUDENT_STATUS = GetStudentStatus(HeaderValue),
+                TERM = GetTermId(HeaderValue),
+                FACTOR = GetFactorId(HeaderValue),
+                COUNT = CellValue
+            });
+        }
+
+        private string GetStudentStatus(string HeaderValue)
+        {
+            string _Status = string.Empty;
+            if (HeaderValue.Trim().Contains("學生"))
+                _Status = "Normal";
+            if (HeaderValue.Trim().Contains("休學"))
+                _Status = "Suspend";
+            if (HeaderValue.Trim().Contains("退學"))
+                _Status = "DropOut";
+            if (string.IsNullOrEmpty(_Status))
+                _Status = "-";
+            return _Status;
+        }
+
+        private string GetTermId(string HeaderValue)
+        {
+            string _TermId = string.Empty;
+            if (HeaderValue.Trim().Contains("學期內新辦理"))
+                _TermId = "NEW";
+            if (HeaderValue.Trim().Contains("至學期底"))
+                _TermId = "TOTAL";
+            if (string.IsNullOrEmpty(_TermId))
+                _TermId = "-";
+            return _TermId;
+        }
+
+        private string GetFactorId(string HeaderValue)
+        {
+            string _FactorId = string.Empty;
+            if (HeaderValue.Trim().Contains("因學業成績"))
+                _FactorId = "001";
+            if (HeaderValue.Trim().Contains("因操行成績"))
+                _FactorId = "002";
+            if (HeaderValue.Trim().Contains("因志趣不合"))
+                _FactorId = "003";
+            if (HeaderValue.Trim().Contains("因逾期未註冊"))
+                _FactorId = "004";
+            if (HeaderValue.Trim().Contains("因休學逾期未復學"))
+                _FactorId = "005";
+            if (HeaderValue.Trim().Contains("因懷孕"))
+                _FactorId = "006";
+            if (HeaderValue.Trim().Contains("因育嬰"))
+                _FactorId = "007";
+            if (HeaderValue.Trim().Contains("因病"))
+                _FactorId = "011";
+            if (HeaderValue.Trim().Contains("因工作需求"))
+                _FactorId = "012";
+            if (HeaderValue.Trim().Contains("其他(不含死亡)"))
+                _FactorId = "008";
+            if (HeaderValue.Trim().Contains("因經濟困難"))
+                _FactorId = "013";
+            if (HeaderValue.Trim().Contains("因生涯規劃"))
+                _FactorId = "014";
+            if (string.IsNullOrEmpty(_FactorId))
+                _FactorId = "-";
+            return _FactorId;
         }
 
         public void Execute(IEnumerable<STAT_DROP_OUT_STUDENT_STATISTICS> dataList)
