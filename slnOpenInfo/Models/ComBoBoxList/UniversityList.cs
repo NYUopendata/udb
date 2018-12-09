@@ -76,7 +76,7 @@ namespace OpenData.Models.ComBoBoxList
                              select new HeipEduSystemViewModel()
                              {
                                  HEIP_EDU_SYSTEM = opendataStudent.HEIP_EDU_SYSTEM,
-                                 HEIP_EDU_SYSTEM_NAME = opendataStudent.HEIP_EDU_SYSTEM_NAME,
+                                 HEIP_EDU_SYSTEM_NAME = opendataStudent.HEIP_EDU_SYSTEM_NAME == "五專" ? "五專(含七)" : opendataStudent.HEIP_EDU_SYSTEM_NAME,
                                  LEVEL = opendataStudent.LEVEL,
                                  SORING_CODE = opendataStudent.SORTING_CODE.Value,
                              }).Distinct().OrderBy(x => x.SORING_CODE).AsNoTracking();
@@ -91,12 +91,12 @@ namespace OpenData.Models.ComBoBoxList
 			List<HeipEduSystemViewModel> HeipSystemList;
 			using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SYS_HEIP_EDU_SYSTEM"))
 			{
-				var query = (from opendataStudent in db.SYS_HEIP_EDU_SYSTEM
-							 where opendataStudent.ACTIVE.Equals("Y") && opendataStudent.HEIP_EDU_SYSTEM != "Other"
-							 select new HeipEduSystemViewModel()
-							 {
-								 HEIP_EDU_SYSTEM = opendataStudent.HEIP_EDU_SYSTEM,
-								 HEIP_EDU_SYSTEM_NAME = opendataStudent.HEIP_EDU_SYSTEM_NAME,
+                var query = (from opendataStudent in db.SYS_HEIP_EDU_SYSTEM
+                             where opendataStudent.ACTIVE.Equals("Y") && opendataStudent.HEIP_EDU_SYSTEM != "Other"
+                             select new HeipEduSystemViewModel()
+                             {
+                                 HEIP_EDU_SYSTEM = opendataStudent.HEIP_EDU_SYSTEM,
+                                 HEIP_EDU_SYSTEM_NAME = opendataStudent.HEIP_EDU_SYSTEM_NAME == "五專" ? "五專(含七)" : opendataStudent.HEIP_EDU_SYSTEM_NAME,
 								 LEVEL = opendataStudent.LEVEL,
 								 SORING_CODE = opendataStudent.SORTING_CODE.Value,
 							 }).Distinct().OrderBy(x => x.SORING_CODE).AsNoTracking();
