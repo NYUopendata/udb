@@ -50,6 +50,11 @@
 
         @foreach (var item in Model.DataList.ToList())
         {
+            if (item.ORGAN_ID.Equals("0A01") || item.ORGAN_ID.Equals("3A01"))
+            {
+                continue;
+            }
+
             <tr>
                 <td>
                     @Html.DisplayFor(modelItem => item.USER_ID)
