@@ -35,6 +35,9 @@
                 @Html.DisplayNameFor(model => model.Entity.NOTIFY_COUNT)
             </th>
             <th>
+                @Html.DisplayNameFor(model => model.Entity.HAVE_FILE)
+            </th>
+            <th>
                 @Html.DisplayNameFor(model => model.Entity.STATUS)
             </th>
             <th>
@@ -53,15 +56,17 @@
         }
         @foreach (var item in Model.DataList.ToList())
         {
-            string RowClass = string.Empty;
-            switch (item.STATUS)
+            string RowClass = "danger";
+            if (item.STATUS.Equals("Y"))
             {
-                case "Y":
+                if (item.HAVE_FILE.Equals("Y"))
+                {
                     RowClass = "success";
-                    break;
-                case "N":
-                    RowClass = "danger";
-                    break;
+                }
+                else
+                {
+                    RowClass = "warning";
+                }
             }
             <tr class="@RowClass">
                 <td>
@@ -81,6 +86,9 @@
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.NOTIFY_COUNT)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.HAVE_FILE)
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.STATUS)

@@ -45,6 +45,10 @@ namespace IP_Web.Service.ReportVerification.ViewModel
         [DataType(DataType.Text)]
         public int NOTIFY_COUNT { get; set; }
 
+        [Display(Name = "是否已上傳檔案")]
+        [DataType(DataType.Text)]
+        public string HAVE_FILE { get; set; }
+
         [Display(Name = "是否完成")]
         [DataType(DataType.Text)]
         public string STATUS { get; set; }
