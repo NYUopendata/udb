@@ -48,12 +48,12 @@ namespace OpenData.Controllers.Report.Finance
 
         public override string DisplayForm
         {
-            get { return "_PartialPrivateAccountingCashFlowsStatementList"; }
+            get { return "_PartialAccountingPrivateCashFlowsStatementList"; }
         }
 
         public override string FilterForm
         {
-            get { return "_PartialPrivateAccountingCashFlowsStatementFilter"; }
+            get { return "_PartialAccountingPrivateCashFlowsStatementFilter"; }
         }
         public override string RptType
         {
