@@ -106,7 +106,7 @@ namespace IP_Web.Service.Research.OpenData
 		{
 			if (IsAuthenticated)
 			{
-				string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "中華民國有實體審查小計",  "中華民國有實體審查專利公告數與新品種數",  "中華民國有實體審查新品種數", "美國專利公告數","其他國家有實體審查小計","其他國家有實體審查專利公告數","其他國家有實體審查新品種數", "已授權小計", "已授權專利公告數", "已授權新品種數"
+				string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "中華民國有實體審查小計",  "中華民國有實體審查專利公告數",  "中華民國有實體審查新品種數", "美國專利公告數","其他國家有實體審查小計","其他國家有實體審查專利公告數","其他國家有實體審查新品種數", "已授權小計", "已授權專利公告數", "已授權新品種數"
 				   };
 				return sheet_header;
 			}
