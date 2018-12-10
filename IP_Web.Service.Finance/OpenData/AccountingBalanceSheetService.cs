@@ -50,7 +50,8 @@ namespace IP_Web.Service.Finance.OpenData
                                                       , "(2) 因代管資產非屬學校財產，應付代管資產非屬學校負債，故予以扣除。"
                                                       , "八、備註："
                                                       , "1.  國立清華大學及國立新竹教育大學於105年11月1日合併為國立清華大學，爰國立清華大學數據包括原國立新竹教育大學資料。"
-                                                      , "2.  本表之各項金額數據以新臺幣「千元」為統計單位。另本表不包括臺北市立大學資訊。"
+                                                      ,"2.	國立高雄第一科技大學、國立高雄海洋科技大學及國立高雄應用科技大學為107年2月1日合併為國立高雄科技大學，爰106年度數據仍以合併前情形分開列示。"
+													  , "3.  本表之各項金額數據以新臺幣「千元」為統計單位。另本表不包括臺北市立大學資訊。"
                                                       , "九、資料來源：資料由【教育部會計處】提供，並以學校決算數為主。"
                         };
                 return arStats_Items;
@@ -82,8 +83,16 @@ namespace IP_Web.Service.Finance.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header = { ExportSheetFormName(IsAuthenticated), "年度別", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "負債金額(單位：千元)", "總資產金額(單位：千元)", "負債占總資產比率" };
-			return sheet_header;
+			if (IsAuthenticated)
+			{
+				string[] sheet_header = { ExportSheetFormName(IsAuthenticated), "年度別", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "負債金額(扣除應付代管資產)(單位：千元)", "總資產金額(扣除代管資產)(單位：千元)", "負債占總資產比率(扣除代管資產及應付代管資產)" };
+				return sheet_header;
+			}
+			else
+			{
+				string[] sheet_header = { ExportSheetFormName(IsAuthenticated), "年度別", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "負債金額(單位：千元)", "總資產金額(單位：千元)", "負債占總資產比率" };
+				return sheet_header;
+			}
 		}
 
 		public override string[] ExportSheetColumn(bool IsAuthenticated)

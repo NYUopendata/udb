@@ -47,15 +47,33 @@
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_5_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_6_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        負債占總資產比率
-                    </th>
+
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <th class="text-center" style="vertical-align:middle">
+                            負債金額(扣除應付代管資產)(單位：千元)
+                        </th>
+                        <th class="text-center" style="vertical-align:middle">
+                            總資產金額(扣除代管資產)(單位：千元)
+                        </th>
+                        <th class="text-center" style="vertical-align:middle">
+                            負債占總資產比率(扣除代管資產及應付代管資產)
+                        </th>
+                    }
+                    else
+                    {
+                        <th class="text-center" style="vertical-align:middle">
+                            @Html.DisplayNameFor(model => model.Entity.D_5_COUNT)
+                        </th>
+                        <th class="text-center" style="vertical-align:middle">
+                            @Html.DisplayNameFor(model => model.Entity.D_6_COUNT)
+                        </th>
+                        <th class="text-center" style="vertical-align:middle">
+                            負債占總資產比率
+                        </th>
+                    }
+
+
                 </tr>
             </thead>
             <tbody>
@@ -168,7 +186,8 @@
                     <td><p>備註</p></td>
                     <td>
                         <p>1.	國立清華大學及國立新竹教育大學於105年11月1日合併為國立清華大學，爰國立清華大學數據包括原國立新竹教育大學資料。</p>
-                        <p>2.	本表之各項金額數據以新臺幣「千元」為統計單位。另本表不包括臺北市立大學資訊。</p>
+                        <p>2.	國立高雄第一科技大學、國立高雄海洋科技大學及國立高雄應用科技大學為107年2月1日合併為國立高雄科技大學，爰106年度數據仍以合併前情形分開列示。</p>
+                        <p>3.	本表之各項金額數據以新臺幣「千元」為統計單位。另本表不包括臺北市立大學資訊。</p>
                     </td>
                 </tr>
                 <tr>
