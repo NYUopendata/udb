@@ -47,7 +47,7 @@ namespace IP_Web.Service.Finance.OpenData.ViewModel
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "匯率變動影響數(107新增)")]
-        public decimal D_10_COUNT { get; set; }
+        public string D_10_COUNT { get; set; }
 
         //[DisplayFormat(DataFormatString = "{0:0,0}")]
         [DisplayFormat(DataFormatString = "	{0}")]
