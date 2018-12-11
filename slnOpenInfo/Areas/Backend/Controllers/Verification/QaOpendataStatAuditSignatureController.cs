@@ -28,12 +28,11 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         public QaOpendataStatAuditSignatureController()
             : this(new QaOpendataStatAuditSignatureService())
         {
-
         }
+
         public QaOpendataStatAuditSignatureController(QaOpendataStatAuditSignatureService service)
             : base(service)
         {
-
         }
 
         public override string AddNewForm
@@ -81,54 +80,61 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         [HttpPost]
         public ActionResult FileUpload()
         {
-            string FileName = string.Empty ;
-            string PrimaryKey = Request.Form["PrimaryKey"];
-            HttpFileCollectionBase files = Request.Files;
-            for (int i = 0; i < files.Count; i++)
+            try
             {
-                HttpPostedFileBase CurrentFile = files[i];
-                string CurrentFilePath;
-                // Checking for Internet Explorer    
-                if (Request.Browser.Browser.ToUpper() == "IE" || Request.Browser.Browser.ToUpper() == "INTERNETEXPLORER")
+                string FileName = string.Empty;
+                string PrimaryKey = Request.Form["PrimaryKey"];
+                HttpFileCollectionBase files = Request.Files;
+                for (int i = 0; i < files.Count; i++)
                 {
-                    string[] testfiles = CurrentFile.FileName.Split(new char[] { '\\' });
-                    FileName = testfiles[testfiles.Length - 1];
-                }
-                else
-                {
-                    FileName = CurrentFile.FileName;
-                }
-                SysFileService SysFile = new SysFileService();
-                if (SysFile.GetAll(x => x.FILE_NAME.Equals(FileName)).ToList().Count() > 0)
-                    return Json(new { Success=false, message ="檔案列表中已有相同的檔名" }, JsonRequestBehavior.AllowGet);
-                if (SysFile.GetAll(x => x.DATA_KEY.Equals(PrimaryKey)).ToList().Count().Equals(3))
-                    return Json(new { Success = false, message = "上傳檔案僅限3個，請刪除檔案後再上傳" }, JsonRequestBehavior.AllowGet);
-                if (CurrentFile.ContentLength> 2097152)
-                    return Json(new { Success = false, message = "上傳檔案容量限制2MB以內" }, JsonRequestBehavior.AllowGet);
-                if (2097152-SysFile.GetAll(x => x.DATA_KEY.Equals(PrimaryKey)).ToList().Sum(x=>x.FILE_SIZE)<0)
-                    return Json(new { Success = false, message = "上傳檔案容量限制2MB以內" }, JsonRequestBehavior.AllowGet);
-                QaOpendataStatAuditSignatureService QaOpendataStatAuditSignature = new QaOpendataStatAuditSignatureService();
-                QaOpendataStatAuditSignatureViewModel objQaOpendataStatAuditSignature = QaOpendataStatAuditSignature.GetAll(x => x.AUDIT_SIGNATURE_KEY.Equals(PrimaryKey)).FirstOrDefault();
-                string period = string.Format("{0}{1}", objQaOpendataStatAuditSignature.YEAR, objQaOpendataStatAuditSignature.SEMESTER.ToString().PadLeft(2, '0'));
-                string universityDirectoryName = string.Format("{0}-{1}", objQaOpendataStatAuditSignature.UNIVERSITY_ID, objQaOpendataStatAuditSignature.UNIVERSITY_NAME);
-                string uploadFilePath = Path.Combine(Server.MapPath(string.Format("~/Uploads/{0}/{1}", period, universityDirectoryName)));
+                    HttpPostedFileBase CurrentFile = files[i];
+                    string CurrentFilePath;
+                    // Checking for Internet Explorer
+                    if (Request.Browser.Browser.ToUpper() == "IE" || Request.Browser.Browser.ToUpper() == "INTERNETEXPLORER")
+                    {
+                        string[] testfiles = CurrentFile.FileName.Split(new char[] { '\\' });
+                        FileName = testfiles[testfiles.Length - 1];
+                    }
+                    else
+                    {
+                        FileName = CurrentFile.FileName;
+                    }
+                    SysFileService SysFile = new SysFileService();
+                    if (SysFile.GetAll(x => x.FILE_NAME.Equals(FileName)).ToList().Count() > 0)
+                        return Json(new { Success = false, message = "檔案列表中已有相同的檔名" }, JsonRequestBehavior.AllowGet);
+                    if (SysFile.GetAll(x => x.DATA_KEY.Equals(PrimaryKey)).ToList().Count().Equals(3))
+                        return Json(new { Success = false, message = "上傳檔案僅限3個，請刪除檔案後再上傳" }, JsonRequestBehavior.AllowGet);
+                    if (CurrentFile.ContentLength > 2097152)
+                        return Json(new { Success = false, message = "上傳檔案容量限制2MB以內" }, JsonRequestBehavior.AllowGet);
+                    if (2097152 - SysFile.GetAll(x => x.DATA_KEY.Equals(PrimaryKey)).ToList().Sum(x => x.FILE_SIZE) < 0)
+                        return Json(new { Success = false, message = "上傳檔案容量限制2MB以內" }, JsonRequestBehavior.AllowGet);
+                    QaOpendataStatAuditSignatureService QaOpendataStatAuditSignature = new QaOpendataStatAuditSignatureService();
+                    QaOpendataStatAuditSignatureViewModel objQaOpendataStatAuditSignature = QaOpendataStatAuditSignature.GetAll(x => x.AUDIT_SIGNATURE_KEY.Equals(PrimaryKey)).FirstOrDefault();
+                    string period = string.Format("{0}{1}", objQaOpendataStatAuditSignature.YEAR, objQaOpendataStatAuditSignature.SEMESTER.ToString().PadLeft(2, '0'));
+                    string universityDirectoryName = string.Format("{0}-{1}", objQaOpendataStatAuditSignature.UNIVERSITY_ID, objQaOpendataStatAuditSignature.UNIVERSITY_NAME);
+                    string uploadFilePath = Path.Combine(Server.MapPath(string.Format("~/Uploads/{0}/{1}", period, universityDirectoryName)));
 
-                if (Directory.Exists(uploadFilePath))
-                {
-                    //資料夾存在
-                    CurrentFilePath = Path.Combine(uploadFilePath, FileName);
-                    CurrentFile.SaveAs(CurrentFilePath);
+                    if (Directory.Exists(uploadFilePath))
+                    {
+                        //資料夾存在
+                        CurrentFilePath = Path.Combine(uploadFilePath, FileName);
+                        CurrentFile.SaveAs(CurrentFilePath);
+                    }
+                    else
+                    {
+                        //新增資料夾
+                        Directory.CreateDirectory(uploadFilePath);
+                        CurrentFilePath = Path.Combine(uploadFilePath, FileName);
+                        CurrentFile.SaveAs(CurrentFilePath);
+                    }
+                    AddNewFile(SysFile, QaOpendataStatAuditSignature, objQaOpendataStatAuditSignature, FileName, CurrentFilePath);
                 }
-                else
-                {
-                    //新增資料夾
-                    Directory.CreateDirectory(uploadFilePath);
-                    CurrentFilePath = Path.Combine(uploadFilePath, FileName);
-                    CurrentFile.SaveAs(CurrentFilePath);
-                }
-                AddNewFile(SysFile, QaOpendataStatAuditSignature, objQaOpendataStatAuditSignature, FileName, CurrentFilePath);
+                return Json(new { Success = true, message = string.Format("{0}已上傳成功", FileName) }, JsonRequestBehavior.AllowGet);
             }
-            return Json(new { Success = true, message = string.Format("{0}已上傳成功", FileName) }, JsonRequestBehavior.AllowGet);
+            catch (Exception ex)
+            {
+                return Json(new { Success = false, message = $"{ex.InnerException}；{ex.Message }", JsonRequestBehavior.AllowGet });
+            }
 
             //if (file!=null)
             //{
@@ -141,6 +147,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             //}
             //return RedirectToAction("Upload");
         }
+
         public void AddNewFile(SysFileService SysFile
             , QaOpendataStatAuditSignatureService QaOpendataStatAuditSignature
             , QaOpendataStatAuditSignatureViewModel objQaOpendataStatAuditSignature
@@ -173,7 +180,6 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             //return Json(new { Success = true, Page = 1 });
         }
 
-
         public override Result AfterConfirm(QaOpendataStatAuditSignatureViewModel obj, FormMode mode)
         {
             Result AfterConfirmResult = new Result();
@@ -183,11 +189,11 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             {
                 case FormMode.AddNew:
                     break;
+
                 case FormMode.Modify:
                     break;
             }
 
-            
             if (AfterConfirmResult.InnerResults.Count == 0)
                 AfterConfirmResult.Success = true;
             return AfterConfirmResult;
@@ -197,7 +203,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         {
             Result BeforeAddorUpdateResult = new Result();
             ///Check
-            BeforeAddorUpdateResult=CheckFinishStatus();
+            BeforeAddorUpdateResult = CheckFinishStatus();
 
             if (BeforeAddorUpdateResult.InnerResults.Count == 0)
                 BeforeAddorUpdateResult.Success = true;
@@ -206,7 +212,8 @@ namespace OpenData.Areas.Backend.Controllers.Verification
 
             var comboPeriod = ContextManager.GetObjectSet(new SYS_B_PERIOD(), ContextManager.DataAccessIP)
            .Where(x => x.ACTIVE.Equals("Y"))
-          .Select(x => new {
+          .Select(x => new
+          {
               RPT_SEQ = x.RPT_SEQ
           ,
               PERIOD_KEY = x.PERIOD_KEY
@@ -218,18 +225,18 @@ namespace OpenData.Areas.Backend.Controllers.Verification
 
             List<string> selectedUniversity = ContextManager.GetObjectSet(new QA_OPENDATA_STAT_AUDIT_SIGNATURE(), ContextManager.DataAccessIP)
                 .Where(x => x.ACTIVE.Equals("Y"))
-                .Select(x => x.UNIVERSITY_KEY ).ToList();
+                .Select(x => x.UNIVERSITY_KEY).ToList();
             //List<string> a = selectedUniversity;
             var comboUniversity = ContextManager.GetObjectSet(new IP_Web.DataAccess.IP.SBRD_UNIVERSITY_MTL(), ContextManager.DataAccessIP)
-            .Where(x => x.ACTIVE.Equals("Y")&&x.UNIVERSITY_STATE.Equals("Current")&& !selectedUniversity.Contains(x.UNIVERSITY_KEY))
-           .Select(x => new {
+            .Where(x => x.ACTIVE.Equals("Y") && x.UNIVERSITY_STATE.Equals("Current") && !selectedUniversity.Contains(x.UNIVERSITY_KEY))
+           .Select(x => new
+           {
                STAT_UNIVERSITY_ID = x.STAT_UNIVERSITY_ID,
                UNIVERSITY_KEY = x.UNIVERSITY_KEY,
                UNIVERSITY_NAME = x.UNIVERSITY_CHT_NAME
            })
            .OrderBy(x => x.STAT_UNIVERSITY_ID).AsNoTracking().ToList();
             ViewBag.comboUniversity = new SelectList(comboUniversity, "UNIVERSITY_KEY", "UNIVERSITY_NAME");
-
 
             return BeforeAddorUpdateResult;
         }
@@ -246,7 +253,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             {
                 FormModel.DataList = Service.GetAll(x => x.ACTIVE.Equals("Y")).AsPagination(base.PageIndex);
             }
-            InitialResult=CheckFinishStatus();
+            InitialResult = CheckFinishStatus();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             ViewData["FinishStatus"] = InitialResult.Success;
@@ -259,14 +266,14 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             if (User.IsUniversity())
             {
                 string UniversityKey = User.GetUserGroupUniversity();
-                QaOpenDataStatFormCurrentStatusViewModel CurrentStatus = QaOpenDataStatFormAuditStaticService.QaOpenDataStatFormCurrentStatusByUniversity(x=>x.UNIVERSITY_KEY.Equals(UniversityKey));
+                QaOpenDataStatFormCurrentStatusViewModel CurrentStatus = QaOpenDataStatFormAuditStaticService.QaOpenDataStatFormCurrentStatusByUniversity(x => x.UNIVERSITY_KEY.Equals(UniversityKey));
                 if (!CurrentStatus.Status.Equals("Y"))
                 {
                     result.Success = false;
                     result.Title = "系統訊息";
                     result.Level = ResultLevel.Warning;
                     result.InnerResults.Add(new Result { Level = ResultLevel.Warning, Messages = "資訊公開數據檢核作業尚未完成。" });
-                    result.InnerResults.Add(new Result { Level = ResultLevel.Warning, Messages = string.Format("已完成{0}張，{1}張尚未完成。", CurrentStatus.FinishCount, CurrentStatus.UndoneCount ) });
+                    result.InnerResults.Add(new Result { Level = ResultLevel.Warning, Messages = string.Format("已完成{0}張，{1}張尚未完成。", CurrentStatus.FinishCount, CurrentStatus.UndoneCount) });
                     result.InnerResults.Add(new Result { Level = ResultLevel.Info, Messages = "請完成後再點選檢核表預覽。" });
                     result.InnerResults.Add(new Result { Level = ResultLevel.Info, Messages = "列印檔案且核章後上傳系統。" });
                 }
