@@ -18,8 +18,8 @@ namespace IP_Web.Domain.ReportVerification
         public QaOpendataStatAuditSignature()
             : this(new IPContextFactory())
         {
-
         }
+
         public QaOpendataStatAuditSignature(IDbContextFactory repositoryContext)
             : base(repositoryContext)
         {
@@ -37,11 +37,11 @@ namespace IP_Web.Domain.ReportVerification
 
         public bool HasSignatureFile(string universityKey)
         {
-            string key = this.GetSingle(x=>x.UNIVERSITY_KEY.Equals(universityKey)).AUDIT_SIGNATURE_KEY;
+            string key = "-";
+            if (GetAll().Any(x => x.UNIVERSITY_KEY.Equals(universityKey)))
+                key = GetSingle(x => x.UNIVERSITY_KEY.Equals(universityKey)).AUDIT_SIGNATURE_KEY;
             SysFile file = new SysFile();
             return file.HasSignatureFile(x => x.DATA_KEY.Equals(key));
-
-
         }
 
         public override Expression<Func<QA_OPENDATA_STAT_AUDIT_SIGNATURE, bool>> SearchFilters(QA_OPENDATA_STAT_AUDIT_SIGNATURE obj)
@@ -60,8 +60,8 @@ namespace IP_Web.Domain.ReportVerification
         public QaOpendataStatAuditSignatureLog()
             : this(new IPContextFactory())
         {
-
         }
+
         public QaOpendataStatAuditSignatureLog(IDbContextFactory repositoryContext)
             : base(repositoryContext)
         {

@@ -62,7 +62,7 @@
                     <div class="pull-right">
                         @{ QaOpendataStatAuditSignature file = new QaOpendataStatAuditSignature();
                             bool hasFile = false;
-                            if(User.IsUniversity())
+                            if (User.IsUniversity())
                             {
                                 string universityKey = User.GetUserGroupUniversity();
                                 hasFile = file.HasSignatureFile(universityKey);
@@ -70,19 +70,13 @@
                         }
                         @if (!hasFile)
                         {
-                            @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'>修改</span>", "Edit", "Edit", Model.ControllerName
+                            if (!item.QA_OPENDATA_STAT_KEY.Equals("000014DD965D"))
+                            {
+                                @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'>修改</span>", "Edit", "Edit", Model.ControllerName
 , routeValues: new FormDataRequest { PrimaryKey = item.AUDIT_RESULT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
 , htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
+                            }
                         }
-
-                        @*&nbsp;*@
-                        @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-search'></span>", "Details", "Details", Model.ControllerName
-                            , routeValues: new FormDataRequest { PrimaryKey = item.AUDIT_RESULT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-                            , htmlAttributes: new { data_modal = "", @class = "btn btn-default" })*@
-                        &nbsp;
-                        @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'>刪除</span>", "Delete", "Delete", Model.ControllerName
-                            , routeValues: new FormDataRequest { PrimaryKey = item.AUDIT_RESULT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-                            , htmlAttributes: new { data_modal = "", @class = "btn btn-danger" })*@
                     </div>
                 </td>
             </tr>
