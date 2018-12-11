@@ -40,12 +40,12 @@ namespace OpenData.Areas.Backend.Controllers
         {
             if (string.IsNullOrEmpty(FileName))
                 return View("Index");
-            FileName = string.Format("{0}.pptx", FileName);
+            FileName = string.Format("{0}.pdf", FileName);
             string Path = "Download\\OperationManual\\";
 
             Path = Path + FileName;
 
-            return new ExcelResult { Path = Path, FileName = FileName, ContentType = "pptx" };
+            return new ExcelResult { Path = Path, FileName = FileName, ContentType = "pdf" };
         }
     }
 }
