@@ -927,10 +927,10 @@ h3 span{
 }
 
 #pBQbox ul li{
-	width: 290px;
+	width: 310px;
 	float: left;
 	line-height: 32px;
-	font-size: 15px;
+	font-size: 14px;
 }
 #pBQbox ul li a{ color: #5a5a5a;}
 #pBQbox ul li a:hover{ background: #fff;}
