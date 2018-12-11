@@ -16,17 +16,15 @@ namespace OpenData.Controllers.Report
     public class ReportController : Controller
     {
         // GET: Report
-        [OutputCache(Duration = 3600)]
         public ActionResult ReportCategories()
         {
-			//var ReportGroup = ContextManager.GetObjectSet(new SBR_REPORT_GROUP(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).OrderBy(x => x.RPT_SEQ).AsNoTracking().ToList();
+            //var ReportGroup = ContextManager.GetObjectSet(new SBR_REPORT_GROUP(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).OrderBy(x => x.RPT_SEQ).AsNoTracking().ToList();
 
-			RptGeoupService ReportGroupS = new RptGeoupService();
+            RptGeoupService ReportGroupS = new RptGeoupService();
 
-			IQueryable<ReportGroupViewModel> ReportG_List = ReportGroupS.GetAll().Where(x=>x.GROUP_TYPE.Contains("OpenData")).AsQueryable();
+            IQueryable<ReportGroupViewModel> ReportG_List = ReportGroupS.GetAll().Where(x => x.GROUP_TYPE.Contains("OpenData")).AsQueryable();
 
-
-			return View(ReportG_List);
+            return View(ReportG_List);
         }
 
         [Route("DetailReportList/{RptType}")]
@@ -35,49 +33,51 @@ namespace OpenData.Controllers.Report
         {
             DetailReportListViewModel detailReport = new DetailReportListViewModel();
             detailReport.RptType = RptType;
-					   
 
-			var reportDisplayTable= ContextManager.GetObjectSet(new SBR_REPORT_DISPLAY(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).OrderBy(x => x.REPORT_DISPLAY_KEY).AsNoTracking().ToList();
-			var reportGroupTable = ContextManager.GetObjectSet(new SBR_REPORT_GROUP(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).OrderBy(x => x.REPORT_GROUP_KEY).AsNoTracking().ToList();
-			
-			detailReport.ReportList= (from reportdisplay in reportDisplayTable
-												 join reportgroup in reportGroupTable on reportdisplay.REPORT_GROUP_KEY equals reportgroup.REPORT_GROUP_KEY
-												 where reportgroup.GROUP_TYPE.Contains("OpenData")&&reportgroup.GROUP_NAME.Contains(RptType)
-												 orderby reportdisplay.REPORT_SEQ
-												 select new ReportViewModel
-												 {
-													 REPORT_GROUP_KEY=reportgroup.REPORT_GROUP_KEY,
-													 GROUP_ID=reportgroup.GROUP_ID,
-													 GROUP_NAME=reportgroup.GROUP_NAME,
-													 REPORT_ID=reportdisplay.REPORT_ID,
-													 REPORT_NAME=reportdisplay.REPORT_NAME,
-													 COLLECTION_TIME=reportdisplay.COLLECTION_TIME,
-													 DEPLAY_ON_OPENDATA=reportdisplay.DISPLAY_ON_OPENDATA
-												 }).ToList();		
-			
+            var reportDisplayTable = ContextManager.GetObjectSet(new SBR_REPORT_DISPLAY(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).OrderBy(x => x.REPORT_DISPLAY_KEY).AsNoTracking().ToList();
+            var reportGroupTable = ContextManager.GetObjectSet(new SBR_REPORT_GROUP(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).OrderBy(x => x.REPORT_GROUP_KEY).AsNoTracking().ToList();
 
+            detailReport.ReportList = (from reportdisplay in reportDisplayTable
+                                       join reportgroup in reportGroupTable on reportdisplay.REPORT_GROUP_KEY equals reportgroup.REPORT_GROUP_KEY
+                                       where reportgroup.GROUP_TYPE.Contains("OpenData") && reportgroup.GROUP_NAME.Contains(RptType)
+                                       orderby reportdisplay.REPORT_SEQ
+                                       select new ReportViewModel
+                                       {
+                                           REPORT_GROUP_KEY = reportgroup.REPORT_GROUP_KEY,
+                                           GROUP_ID = reportgroup.GROUP_ID,
+                                           GROUP_NAME = reportgroup.GROUP_NAME,
+                                           REPORT_ID = reportdisplay.REPORT_ID,
+                                           REPORT_NAME = reportdisplay.REPORT_NAME,
+                                           COLLECTION_TIME = reportdisplay.COLLECTION_TIME,
+                                           DEPLAY_ON_OPENDATA = reportdisplay.DISPLAY_ON_OPENDATA
+                                       }).ToList();
 
-			switch (RptType)
+            switch (RptType)
             {
                 case "學生類":
-                    detailReport.partialReportListPage = "_PartialStudentReportList";					
-					break;
+                    detailReport.partialReportListPage = "_PartialStudentReportList";
+                    break;
+
                 case "教職類":
                     detailReport.partialReportListPage = "_PartialTeacherReportList";
                     break;
+
                 case "研究類":
                     detailReport.partialReportListPage = "_PartialResearchReportList";
                     break;
+
                 case "校務類":
                     detailReport.partialReportListPage = "_PartialSchoolReportList";
                     break;
+
                 case "財務類":
                     detailReport.partialReportListPage = "_PartialFinanceReportList";
                     break;
+
                 default:
                     break;
             }
-		
+
             return View(detailReport);
         }
     }

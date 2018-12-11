@@ -19,12 +19,10 @@ namespace OpenData.Controllers
     [HandleError]
     public class OpenDataController : Controller
     {
-
         private HEIPEntities HeipDb = new HEIPEntities();
-		//private ProjectEntities db = new ProjectEntities();
-		
-		private Models.ViewModel.BrowseViewModels BrowseView = new Models.ViewModel.BrowseViewModels();
+        //private ProjectEntities db = new ProjectEntities();
 
+        private Models.ViewModel.BrowseViewModels BrowseView = new Models.ViewModel.BrowseViewModels();
 
         /// <summary>
         /// 資訊公開新版首頁
@@ -39,17 +37,17 @@ namespace OpenData.Controllers
             //BrowseView.NOTICE = db.NOTICE.OrderByDescending(p => p.TRX_DATE);
             //學門
             var SYS_DEP_Area = (from stat in HeipDb.OPENDATA_B_SBRD_STAT_ISCED
-								where stat.ISCED_LEVEL.Equals("1")
+                                where stat.ISCED_LEVEL.Equals("1")
                                 select new QUERY_DEP_Area_View
                                 {
                                     AREA_ID = stat.ISCED_ID,
                                     AREA_NAME = stat.CHT_NAME,
-                                    COMMENT= stat.COMMENT
+                                    COMMENT = stat.COMMENT
                                 }).Distinct();
             BrowseView.SYS_DEP_Area = SYS_DEP_Area;
             //學類
             var SYS_DEP_Dis = (from stat in HeipDb.OPENDATA_B_SBRD_STAT_ISCED
-							   where stat.ISCED_LEVEL.Equals("2")
+                               where stat.ISCED_LEVEL.Equals("2")
                                select new QUERY_DEP_Dis_View
                                {
                                    DIS_ID = stat.ISCED_ID,
@@ -57,40 +55,38 @@ namespace OpenData.Controllers
                                    COMMENT = stat.COMMENT
                                }).Distinct();
             BrowseView.SYS_DEP_Dis = SYS_DEP_Dis;
-            //學校清單            
+            //學校清單
             var allowedUniversityType = new[] { "Reg", "Rel", "Tech" };
-            
+
             BrowseView.UNIVERSITY_LIST = from q in (HeipDb.OPENDATA_B_SBRD_UNIVERSITY_MTL
-										 .Where(x => allowedUniversityType.Contains(x.UNIVERSITY_TYPE) && x.UNIVERSITY_STATE.Equals("Current")
-										  && !x.UNIVERSITY_KEY.Equals("00001476A5D4")
-										|| x.UNIVERSITY_GROUP_KEY.Equals("00001476A5D4")
-										 )
-										
-										 .OrderBy(x => x.STAT_UNIVERSITY_ID).AsNoTracking())
+                                         .Where(x => allowedUniversityType.Contains(x.UNIVERSITY_TYPE) && x.UNIVERSITY_STATE.Equals("Current")
+                                          && !x.UNIVERSITY_KEY.Equals("00001476A5D4")
+                                        || x.UNIVERSITY_GROUP_KEY.Equals("00001476A5D4")
+                                         )
+
+                                         .OrderBy(x => x.STAT_UNIVERSITY_ID).AsNoTracking())
                                          select new UniversityListViewModel
                                          {
                                              YEAR = "",
                                              SEMESTER = "",
-                                             UNIVERSITY_KEY =(
-											 q.UNIVERSITY_GROUP_KEY!="N"? q.UNIVERSITY_GROUP_KEY :q.UNIVERSITY_KEY
-											 )
-											 ,
+                                             UNIVERSITY_KEY = (
+                                             q.UNIVERSITY_GROUP_KEY != "N" ? q.UNIVERSITY_GROUP_KEY : q.UNIVERSITY_KEY
+                                             )
+                                             ,
                                              UNIVERSITY_ID = q.STAT_UNIVERSITY_ID,
                                              UNIVERSITY_KIND = q.BUILD_TYPE,
                                              UNIVERSITY_TYPE = q.UNIVERSITY_TYPE /*== "Rel" ? "Reg" : q.UNIVERSITY_TYPE*/,
                                              UNIVERSITY_NAME = q.UNIVERSITY_CHT_NAME
                                          };
 
-            
-            //地區&縣市            
-            BrowseView.City_LIST = (from stat in HeipDb.OPENDATA_AREA_SCHOOL_REPORT_VIEW                                          
-                                          select new AreaCity
-                                          {
-                                              CITY_ID = stat.CITY_ID,
-                                              CITY_NAME = stat.CITY_NAME
-                                          }).Distinct().OrderBy(x => x.CITY_ID).AsNoTracking();
+            //地區&縣市
+            BrowseView.City_LIST = (from stat in HeipDb.OPENDATA_AREA_SCHOOL_REPORT_VIEW
+                                    select new AreaCity
+                                    {
+                                        CITY_ID = stat.CITY_ID,
+                                        CITY_NAME = stat.CITY_NAME
+                                    }).Distinct().OrderBy(x => x.CITY_ID).AsNoTracking();
 
-            
             //學制
             var vHeipDb_EDU_SYSTEM = HeipDb.SYS_HEIP_EDU_SYSTEM.OrderBy(x => x.SORTING_CODE);
             var EDU_SYSTEM = (from q in vHeipDb_EDU_SYSTEM
@@ -98,27 +94,24 @@ namespace OpenData.Controllers
                               {
                                   HEIP_EDU_SYSTEM = q.HEIP_EDU_SYSTEM,
                                   HEIP_EDU_SYSTEM_NAME = q.HEIP_EDU_SYSTEM_NAME,
-                                  LEVEL = q.LEVEL                                  
+                                  LEVEL = q.LEVEL
                               }).Distinct();
             BrowseView.EDU_SYSTEM_NAME = EDU_SYSTEM.AsNoTracking();
 
-
             //全校註冊率
             StatUniversityRegistrationRateService UNIVERSITY_REGISTRATION_RATE = new StatUniversityRegistrationRateService();
-			//var REGISTRATION_RATE = UNIVERSITY_REGISTRATION_RATE.FilterExecuting(null).OrderBy(x => x.UNIVERSITY_ID).ToList();
+            //var REGISTRATION_RATE = UNIVERSITY_REGISTRATION_RATE.FilterExecuting(null).OrderBy(x => x.UNIVERSITY_ID).ToList();
 
-			//	int CurrentYear = REGISTRATION_RATE.Max(x => x.YEAR);
+            //	int CurrentYear = REGISTRATION_RATE.Max(x => x.YEAR);
 
-			//全校註冊率取最新年度
-			var REGISTRATION_RATE = (from filterdata in UNIVERSITY_REGISTRATION_RATE.FilterExecuting(null)
-									where filterdata.YEAR.Equals(UNIVERSITY_REGISTRATION_RATE.FilterExecuting(null).Max(x => x.YEAR)) //&& filterdata.SEMESTER.Equals(2)
-								 select filterdata).OrderBy(x => x.UNIVERSITY_ID).ToList();
+            //全校註冊率取最新年度
+            var REGISTRATION_RATE = (from filterdata in UNIVERSITY_REGISTRATION_RATE.FilterExecuting(null)
+                                     where filterdata.YEAR.Equals(UNIVERSITY_REGISTRATION_RATE.FilterExecuting(null).Max(x => x.YEAR)) //&& filterdata.SEMESTER.Equals(2)
+                                     select filterdata).OrderBy(x => x.UNIVERSITY_ID).ToList();
 
+            BrowseView.UNIVERSITY_REGISTRATION_RATE = REGISTRATION_RATE;
 
-			BrowseView.UNIVERSITY_REGISTRATION_RATE = REGISTRATION_RATE;
-
-
-			return View(BrowseView);
+            return View(BrowseView);
         }
 
         /// <summary>
@@ -126,16 +119,16 @@ namespace OpenData.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpGet]
-        [OutputCache(Duration = 3600)]
         public ActionResult Introduction()
         {
             return View();
         }
+
         /// <summary>
         /// 以地區類別查詢：
         /// 使用者從首頁，點擊地區類別下的縣市連結
         /// </summary>
-        /// <returns></returns>        
+        /// <returns></returns>
         public ActionResult SearchSchoolByArea(string City_id, string City_name)
         {
             AreaSchoolViewModel AreaSchoolList = new AreaSchoolViewModel();
@@ -143,18 +136,18 @@ namespace OpenData.Controllers
             AreaSchoolList.CITY_NAME = City_name;
 
             AreaSchoolList.School_List = (from stat in HeipDb.OPENDATA_B_AREA_SCHOOL
-										  where stat.CITY_ID.Equals(City_id)
+                                          where stat.CITY_ID.Equals(City_id)
                                           select new UniversityListViewModel
                                           {
                                               YEAR = "",
                                               SEMESTER = "",
-                                              UNIVERSITY_KEY= stat.UNIVERSITY_KEY,
+                                              UNIVERSITY_KEY = stat.UNIVERSITY_KEY,
                                               UNIVERSITY_ID = stat.UNIVERSITY_ID,
-                                              UNIVERSITY_KIND = stat.UNIVERSITY_KIND,                                              
+                                              UNIVERSITY_KIND = stat.UNIVERSITY_KIND,
                                               UNIVERSITY_TYPE = stat.UNIVERSITY_TYPE == "Rel" ? "Reg" : stat.UNIVERSITY_TYPE,
                                               UNIVERSITY_NAME = stat.UNIVERSITY_CHT_NAME
                                           }).Distinct().OrderBy(x => x.UNIVERSITY_ID).Where(x => x.UNIVERSITY_TYPE != "Air").AsNoTracking();
-                        
+
             return View(AreaSchoolList);
         }
 
@@ -162,16 +155,16 @@ namespace OpenData.Controllers
         /// 以學位類別查詢：
         /// 使用者從首頁，點擊學位類別下的學位連結
         /// </summary>
-        /// <returns></returns>        
+        /// <returns></returns>
         public ActionResult SearchSchoolByEduSystem(string HEIP_SYSTEM_ID, string HEIP_SYSTEM_NAME)
         {
             EduSystemViewModel EduSystemViewModel = new EduSystemViewModel();
 
             EduSystemViewModel.EDU_SYSTEM = HEIP_SYSTEM_ID;
             EduSystemViewModel.EDU_SYSTEM_NAME = HEIP_SYSTEM_NAME;
-            
+
             EduSystemViewModel.EduSystem_School_List = (from stat in HeipDb.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW
-                                                        .Where(x => x.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID) & x.UNIVERSITY_TYPE_ID != "Air")                                                            
+                                                        .Where(x => x.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID) & x.UNIVERSITY_TYPE_ID != "Air")
                                                         select new UniversityListViewModel
                                                         {
                                                             YEAR = stat.YEAR.ToString(),
@@ -184,7 +177,7 @@ namespace OpenData.Controllers
                                                         }).Distinct().OrderBy(x => x.UNIVERSITY_ID).ToList();
             //StatStudentService StatStudent = new StatStudentService();
             //EduSystemViewModel.EduSystem_School_List = (from stat in StatStudent.GetAll()
-            //                                            .Where(x => x.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID) & x.UNIVERSITY_TYPE_ID != "Air")                                                        
+            //                                            .Where(x => x.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID) & x.UNIVERSITY_TYPE_ID != "Air")
             //                                            //where stat.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID)
             //                                            select new UniversityListViewModel
             //                                            {
@@ -199,10 +192,10 @@ namespace OpenData.Controllers
         }
 
         /// <summary>
-        /// 顯示各學校加總型資料        
+        /// 顯示各學校加總型資料
         /// </summary>
-        /// <returns></returns>        
-        public ActionResult StatCardList(string CardType, string UNIVERSITY_KEY,string UNIVERSITY_ID, string UNIVERSITY_NAME)
+        /// <returns></returns>
+        public ActionResult StatCardList(string CardType, string UNIVERSITY_KEY, string UNIVERSITY_ID, string UNIVERSITY_NAME)
         {
             OpenData_School_Sum School_Sum = new OpenData_School_Sum();
             School_Sum.UNIVERSITY_KEY = UNIVERSITY_KEY;
@@ -221,12 +214,12 @@ namespace OpenData.Controllers
             //Parameter.IscedName = ISCED_NAME;
             //Parameter.EduSystemId = HEIP_SYSTEM_ID;
             //Parameter.EduSystemName = HEIP_SYSTEM_NAME;
-            School_Sum.Parameter =ParameterTranslate.Serialize(Parameter);
+            School_Sum.Parameter = ParameterTranslate.Serialize(Parameter);
 
             return View(School_Sum);
         }
 
-        public ActionResult AreaStatCardList(string CardType, string UNIVERSITY_KEY, string UNIVERSITY_ID, string UNIVERSITY_NAME,string AREA_ID,string AREA_NAME)
+        public ActionResult AreaStatCardList(string CardType, string UNIVERSITY_KEY, string UNIVERSITY_ID, string UNIVERSITY_NAME, string AREA_ID, string AREA_NAME)
         {
             OpenData_School_Sum School_Sum = new OpenData_School_Sum();
             School_Sum.AREA_ID = AREA_ID;
@@ -245,7 +238,7 @@ namespace OpenData.Controllers
             return View("StatCardList", School_Sum);
         }
 
-        public ActionResult ISCEDStatCardList(string CardType,string UNIVERSITY_KEY, string UNIVERSITY_ID, string UNIVERSITY_NAME, string ISCED_NAME, string ISCED_ID)
+        public ActionResult ISCEDStatCardList(string CardType, string UNIVERSITY_KEY, string UNIVERSITY_ID, string UNIVERSITY_NAME, string ISCED_NAME, string ISCED_ID)
         {
             OpenData_School_Sum School_Sum = new OpenData_School_Sum();
             School_Sum.UNIVERSITY_KEY = UNIVERSITY_KEY;
@@ -261,7 +254,7 @@ namespace OpenData.Controllers
             Parameter.IscedName = ISCED_NAME;
             School_Sum.Parameter = ParameterTranslate.Serialize(Parameter);
 
-            return View("StatCardList",School_Sum);
+            return View("StatCardList", School_Sum);
         }
 
         public ActionResult EduSystemStatCardList(string CardType, string UNIVERSITY_KEY, string UNIVERSITY_ID, string UNIVERSITY_NAME, string HEIP_SYSTEM_NAME, string HEIP_SYSTEM_ID)
@@ -282,56 +275,54 @@ namespace OpenData.Controllers
 
             return View("StatCardList", School_Sum);
         }
-        
 
+        /// <summary>
+        /// 處理快速查詢
+        /// </summary>
+        /// <returns>快速查詢學校,20181016更新取IP動態值,20181204 加入高雄三校,20181204發佈後移除高雄三校</returns>
+        [ValidateInput(false)]
+        //[AjaxValidateAntiForgeryTokenAttribute]
+        //[Throttle(TimeUnit = TimeUnit.Minute, Count = 60)]
+        public ActionResult QuickSearch(string KeyWord)
+        {
+            OpenData_School_List_ViewModel UniversityList = new OpenData_School_List_ViewModel();
+            var UniversityMtl = ContextManager.GetObjectSet(new IP_Web.DataAccess.IP.SBRD_UNIVERSITY_MTL(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).OrderBy(x => x.UNIVERSITY_SERIAL_KEY).AsNoTracking().ToList();
 
-		/// <summary>
-		/// 處理快速查詢        
-		/// </summary>
-		/// <returns>快速查詢學校,20181016更新取IP動態值,20181204 加入高雄三校,20181204發佈後移除高雄三校</returns>  
-		[ValidateInput(false)]
-		//[AjaxValidateAntiForgeryTokenAttribute]
-		//[Throttle(TimeUnit = TimeUnit.Minute, Count = 60)]
-		public ActionResult QuickSearch(string KeyWord)
-		{
-			OpenData_School_List_ViewModel UniversityList = new OpenData_School_List_ViewModel();
-			var UniversityMtl = ContextManager.GetObjectSet(new IP_Web.DataAccess.IP.SBRD_UNIVERSITY_MTL(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).OrderBy(x => x.UNIVERSITY_SERIAL_KEY).AsNoTracking().ToList();
+            UniversityList.School_List = (from stat in HeipDb.OPENDATA_B_SBRD_UNIVERSITY_MTL
+                                          where stat.UNIVERSITY_STATE.Equals("Current") && stat.UNIVERSITY_TYPE != "Air"
+                                          // && !stat.UNIVERSITY_KEY.Equals("00001476A5D4")
+                                          //|| stat.UNIVERSITY_GROUP_KEY.Equals("00001476A5D4")
+                                          select new UniversityListViewModel
+                                          {
+                                              //UNIVERSITY_KEY = (stat.UNIVERSITY_GROUP_KEY != "N" ? stat.UNIVERSITY_GROUP_KEY : stat.UNIVERSITY_KEY ),
+                                              UNIVERSITY_KEY = stat.UNIVERSITY_KEY,
+                                              UNIVERSITY_ID = stat.STAT_UNIVERSITY_ID,
+                                              UNIVERSITY_KIND = stat.BUILD_TYPE,
+                                              UNIVERSITY_TYPE = stat.UNIVERSITY_TYPE,
+                                              UNIVERSITY_NAME = stat.UNIVERSITY_CHT_NAME
+                                          }).OrderBy(x => x.UNIVERSITY_ID).AsQueryable().AsNoTracking();
 
-			UniversityList.School_List = (from stat in HeipDb.OPENDATA_B_SBRD_UNIVERSITY_MTL
-												where stat.UNIVERSITY_STATE.Equals("Current") && stat.UNIVERSITY_TYPE != "Air"
-												// && !stat.UNIVERSITY_KEY.Equals("00001476A5D4")
-												//|| stat.UNIVERSITY_GROUP_KEY.Equals("00001476A5D4")
-												select new UniversityListViewModel
-												 {
-													//UNIVERSITY_KEY = (stat.UNIVERSITY_GROUP_KEY != "N" ? stat.UNIVERSITY_GROUP_KEY : stat.UNIVERSITY_KEY ),
-													UNIVERSITY_KEY=stat.UNIVERSITY_KEY,
-													UNIVERSITY_ID = stat.STAT_UNIVERSITY_ID,
-													 UNIVERSITY_KIND = stat.BUILD_TYPE,
-													 UNIVERSITY_TYPE = stat.UNIVERSITY_TYPE,
-													 UNIVERSITY_NAME = stat.UNIVERSITY_CHT_NAME
-												 }).OrderBy(x=>x.UNIVERSITY_ID).AsQueryable().AsNoTracking();
+            //依[學校名稱]取得[學校清單]
+            List<string> keywordlist = new List<string>();
+            if (!string.IsNullOrEmpty(KeyWord))
+            {
+                KeyWord = KeyWord.Trim();
+                for (int i = 0; i < KeyWord.Length; i++)
+                {
+                    char[] chs = KeyWord.ToCharArray();
+                    keywordlist.Add(chs[i].ToString());
+                }
+            }
+            if (keywordlist.Count() != 0)
+            {
+                foreach (var obj in keywordlist)
+                {
+                    UniversityList.School_List = UniversityList.School_List.Where(u => u.UNIVERSITY_NAME.Contains(obj));
+                }
+            }
 
-			//依[學校名稱]取得[學校清單]
-			List<string> keywordlist = new List<string>();
-			if (!string.IsNullOrEmpty(KeyWord))
-			{
-				KeyWord = KeyWord.Trim();
-				for (int i = 0; i < KeyWord.Length; i++)
-				{
-					char[] chs = KeyWord.ToCharArray();
-					keywordlist.Add(chs[i].ToString());
-				}
-			}
-			if (keywordlist.Count() != 0)
-			{
-				foreach (var obj in keywordlist)
-				{
-					UniversityList.School_List = UniversityList.School_List.Where(u => u.UNIVERSITY_NAME.Contains(obj));
-				}
-			}
-
-			return View("~/Views/OpenData/UniversityList.cshtml", UniversityList);
-		}
+            return View("~/Views/OpenData/UniversityList.cshtml", UniversityList);
+        }
 
         protected override void OnException(ExceptionContext filterContext)
         {
@@ -342,7 +333,7 @@ namespace OpenData.Controllers
 
             //Redirect or return a view, but not both.
             //filterContext.Result = RedirectToAction("ErrorPage", "Error",new { status =404, error = filterContext.Exception });
-            // OR 
+            // OR
             //filterContext.Result = new ViewResult
             //{
             //    ViewName = "~/Views/ErrorHandler/Index.cshtml"
