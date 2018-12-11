@@ -81,13 +81,15 @@ namespace IP_Web.Service.Teacher.OpenData
 			return "教9. 私立學校編制內專任教師平均支給數額與公立學校支給數額比較表-以「校」統計";
 		}
 
-		public override IEnumerable<SirdPrivateUniversityInsideRegularTeacherPayAndRateViewModel> FilterExecuting(string Parameter)
+        private SirdPrivateUniversityInsideRegularTeacherPayAndRateParameterRequest parameters;
+
+        public override IEnumerable<SirdPrivateUniversityInsideRegularTeacherPayAndRateViewModel> FilterExecuting(string Parameter)
 		{
 			IEnumerable<SirdPrivateUniversityInsideRegularTeacherPayAndRateViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
 			if (!string.IsNullOrEmpty(Parameter))
-			{
-                SirdUniversityOutsideRegularTeacherPayAndRateParameterRequest parameters = ParameterTranslate.Deserialize<SirdUniversityOutsideRegularTeacherPayAndRateParameterRequest>(Parameter);
-				if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+			{   
+                parameters = ParameterTranslate.Deserialize<SirdPrivateUniversityInsideRegularTeacherPayAndRateParameterRequest>(Parameter);
+                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
 					FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
 				if (parameters.Year != null && parameters.Year.Length > 0)
 					FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
