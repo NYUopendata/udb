@@ -77,7 +77,7 @@ namespace OpenData.Controllers
 											 ,
                                              UNIVERSITY_ID = q.STAT_UNIVERSITY_ID,
                                              UNIVERSITY_KIND = q.BUILD_TYPE,
-                                             UNIVERSITY_TYPE = q.UNIVERSITY_TYPE == "Rel" ? "Reg" : q.UNIVERSITY_TYPE,
+                                             UNIVERSITY_TYPE = q.UNIVERSITY_TYPE /*== "Rel" ? "Reg" : q.UNIVERSITY_TYPE*/,
                                              UNIVERSITY_NAME = q.UNIVERSITY_CHT_NAME
                                          };
 

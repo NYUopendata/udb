@@ -415,6 +415,44 @@
                                     </td>
                                 </tr>
 
+                                <tr id="PrivateTechTreeNode" class="treegrid-2-2 treegrid-parent-2">
+                                    <td>宗教研修學院</td>
+                                </tr>
+                                <tr class="treegrid-0 treegrid-parent-2-2">
+                                    <td>
+                                        <section class="pBQbox">
+                                            <div class="cataArea qBox">
+                                                <div class="top"></div>
+                                                <div class="cnt">
+                                                    <section id="pBQbox">
+                                                        <ul>
+                                                            @foreach (var PrivateRel in Model.UNIVERSITY_LIST)
+                                                            {
+                                                                if (PrivateRel.UNIVERSITY_TYPE == "Rel" /*&& PrivateTech.UNIVERSITY_TYPE == "Tech"*/)
+                                                                {
+                                                                    <li>
+                                                                        @Html.ActionLink(PrivateRel.UNIVERSITY_NAME, "StatCardList", "OpenData", new {
+                                                                       CardType = "University",
+                                                                       UNIVERSITY_KEY = PrivateRel.UNIVERSITY_KEY,
+                                                                       UNIVERSITY_KIND = PrivateRel.UNIVERSITY_KIND,
+                                                                       UNIVERSITY_TYPE = PrivateRel.UNIVERSITY_TYPE,
+                                                                       UNIVERSITY_ID = PrivateRel.UNIVERSITY_ID,
+                                                                       UNIVERSITY_NAME = PrivateRel.UNIVERSITY_NAME
+                                                                   }, new { title = PrivateRel.UNIVERSITY_NAME })
+                                                                    </li>
+                                                                }
+                                                            }
+                                                        </ul>
+                                                    </section>
+                                                </div>
+                                                <div class="bot"></div>
+                                            </div>
+                                        </section>
+
+                                    </td>
+                                </tr>
+
+
                             </table>
                         </div>
 
