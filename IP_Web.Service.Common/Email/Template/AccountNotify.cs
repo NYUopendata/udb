@@ -57,7 +57,7 @@ namespace IP_Web.Service.Common.Email.Template
         </tr>
         <tr>
             <td>
-                    (3)  帳號使用期限：107年12月12日至107年12月17日截止。
+                    (3)  帳號使用期限：107年12月13日至107年12月18日截止。
             </td>
         </tr>
     </tbody>
