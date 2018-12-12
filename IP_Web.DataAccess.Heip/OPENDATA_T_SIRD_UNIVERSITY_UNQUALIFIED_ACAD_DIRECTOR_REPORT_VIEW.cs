@@ -14,8 +14,8 @@ namespace IP_Web.DataAccess.Heip
     
     public partial class OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW
     {
-        public int YEAR { get; set; }
-        public int SEMESTER { get; set; }
+        public string YEAR { get; set; }
+        public string SEMESTER { get; set; }
         public string UNIVERSITY_ID { get; set; }
         public string BUILD_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_ID { get; set; }
