@@ -37,7 +37,9 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
     <Reference Include="System.Web" />
+    <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -52,6 +54,9 @@
     <Compile Include="ActionFilter\PagingAttribute.cs" />
     <Compile Include="ActionFilter\RequireRequestValueAttribute.cs" />
     <Compile Include="ActionFilter\ThrottleAttribute.cs" />
+    <Compile Include="StatDefinition\IStatDefinition.cs" />
+    <Compile Include="StatDefinition\ReportStatDefinition.cs" />
+    <Compile Include="StatDefinition\StatDefinition.cs" />
     <Compile Include="ToruCard\CardModel.cs" />
     <Compile Include="FormMode.cs" />
     <Compile Include="DataRequest\FormDataRequest.cs" />
@@ -82,6 +87,10 @@
     <Compile Include="SelectModel\ISelectModel.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Damain.csproj">
+      <Project>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</Project>
+      <Name>IP_Web.Damain</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.Extension\IP_Web.Extension.csproj">
       <Project>{2e87062f-f039-4fd2-bd84-257eb8bfbcb8}</Project>
       <Name>IP_Web.Extension</Name>

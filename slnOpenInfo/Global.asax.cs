@@ -76,6 +76,7 @@ namespace OpenData
             httpContext.Response.Clear();
             httpContext.ClearError();
             ExecuteErrorController(httpContext, exception);
+            Server.ClearError();
         }
 
         private void ExecuteErrorController(HttpContext httpContext, Exception exception)

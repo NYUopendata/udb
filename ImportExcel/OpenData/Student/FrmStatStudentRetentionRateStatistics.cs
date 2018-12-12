@@ -56,6 +56,8 @@ namespace ImportExcel.OpenData.Student
                 DataSource = "TVEDB";
             if (FileName.Contains("統計處"))
                 DataSource = "STAT";
+            if (FileName.Contains("學生資料庫"))
+                DataSource = "STUDB";
             return true;
         }
 
@@ -134,22 +136,28 @@ namespace ImportExcel.OpenData.Student
                     ///身份、性別、年級、人數
                     if (HeaderValue.Trim() == "前一學年度就學穩定率學士班(日間)")
                     {
+                        decimal rRate;
+                        decimal.TryParse(cellValue, out rRate);
                         if (!objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("D") && x.LEVEL.Equals("B")))
                             objRequirement.StudentRetentionInfoList.Add(new StudentRetentionInfo
-                            { DNS = "D", LEVEL = "B", SYSTEM_ID = "4R", EX_RETENTION_RATE = Math.Round(decimal.Parse(cellValue) * 100, 2, MidpointRounding.AwayFromZero) });
+                            { DNS = "D", LEVEL = "B", SYSTEM_ID = "4R", EX_RETENTION_RATE = Math.Round(decimal.Parse(rRate.ToString()) * 100, 2, MidpointRounding.AwayFromZero) });
                     }
 
                     if (HeaderValue.Trim() == "前一學年度就學穩定率二專(日間)")
                     {
+                        decimal d2Rate;
+                        decimal.TryParse(cellValue, out d2Rate);
                         if (!objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("D") && x.LEVEL.Equals("2")))
                             objRequirement.StudentRetentionInfoList.Add(new StudentRetentionInfo
-                            { DNS = "D", LEVEL = "2", SYSTEM_ID = "2R", EX_RETENTION_RATE = Math.Round(decimal.Parse(cellValue) * 100, 2, MidpointRounding.AwayFromZero) });
+                            { DNS = "D", LEVEL = "2", SYSTEM_ID = "2R", EX_RETENTION_RATE = Math.Round(decimal.Parse(d2Rate.ToString()) * 100, 2, MidpointRounding.AwayFromZero) });
                     }
                     if (HeaderValue.Trim() == "前一學年度就學穩定率五專(含7)")
                     {
+                        decimal d5Rate;
+                        decimal.TryParse(cellValue, out d5Rate);
                         if (!objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("D") && x.LEVEL.Equals("5")))
                             objRequirement.StudentRetentionInfoList.Add(new StudentRetentionInfo
-                            { DNS = "D", LEVEL = "5", SYSTEM_ID = "5", EX_RETENTION_RATE = Math.Round(decimal.Parse(cellValue) * 100, 2, MidpointRounding.AwayFromZero) });
+                            { DNS = "D", LEVEL = "5", SYSTEM_ID = "5", EX_RETENTION_RATE = Math.Round(decimal.Parse(d5Rate.ToString()) * 100, 2, MidpointRounding.AwayFromZero) });
                     }
 
                     if (HeaderValue.Trim() == "106學年度在學1年級學生人數學士班(日間)")
