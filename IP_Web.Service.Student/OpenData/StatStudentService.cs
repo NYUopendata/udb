@@ -110,6 +110,7 @@ namespace IP_Web.Service.Student.OpenData
                     }
                     catch (HttpException)
                     {
+                        AddCondition(x => x.ACTIVE.Equals("Y"));
                     }
                 }
                 else

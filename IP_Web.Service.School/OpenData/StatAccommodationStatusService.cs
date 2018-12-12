@@ -17,6 +17,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
@@ -73,7 +74,6 @@ namespace IP_Web.Service.School.OpenData
                         };
                 return arStats_Items;
             }
-                
         }
 
         public override string[] ExportSheetHeader(bool IsAuthenticated)
@@ -103,7 +103,16 @@ namespace IP_Web.Service.School.OpenData
             {
                 parameters = JsonConvert.DeserializeObject<StatAccommodationStatusParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                {
+                    try
+                    {
+                        if (HttpContext.Current.User.Identity.IsAuthenticated)
+                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                    }
+                    catch (HttpException)
+                    {
+                    }
+                }
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)

@@ -17,6 +17,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web;
 
 namespace IP_Web.Service.Finance.OpenData
 {
@@ -25,14 +26,14 @@ namespace IP_Web.Service.Finance.OpenData
         public AccountingPrivateBalanceSheetService()
             : this(new AccountingBalanceSheet())
         {
-
         }
+
         public AccountingPrivateBalanceSheetService(AccountingBalanceSheet obj)
             : base(obj)
         { }
 
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        {
             if (IsAuthenticated)
             {
                 string[] arStats_Items =  { " "
@@ -75,37 +76,44 @@ namespace IP_Web.Service.Finance.OpenData
                         };
                 return arStats_Items;
             }
-                
-		}
+        }
 
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
-		{
-			string[] sheet_header = { ExportSheetFormName(IsAuthenticated), "年度別", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "負債金額(單位：千元)", "總資產金額(單位：千元)", "負債占總資產比率" };
-			return sheet_header;
-		}
+        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        {
+            string[] sheet_header = { ExportSheetFormName(IsAuthenticated), "年度別", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "負債金額(單位：千元)", "總資產金額(單位：千元)", "負債占總資產比率" };
+            return sheet_header;
+        }
 
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
-		{
-			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT" };
-			return columnList;
-		}
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        {
+            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT" };
+            return columnList;
+        }
 
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			return "財2-3.私立學校負債占總資產比率-以「校」統計";
-		}
+        public override string ExportSheetFormName(bool IsAuthenticated)
+        {
+            return "財2-3.私立學校負債占總資產比率-以「校」統計";
+        }
 
-		private AccountingBalanceSheetParameterRequest parameters;
+        private AccountingBalanceSheetParameterRequest parameters;
 
-
-		public override IEnumerable<AccountingBalanceSheetViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<AccountingBalanceSheetViewModel> FilterExecuting(string Parameter)
         {
             IEnumerable<AccountingBalanceSheetViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 parameters = JsonConvert.DeserializeObject<AccountingBalanceSheetParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                {
+                    try
+                    {
+                        if (HttpContext.Current.User.Identity.IsAuthenticated)
+                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                    }
+                    catch (HttpException)
+                    {
+                    }
+                }
                 FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Private"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));

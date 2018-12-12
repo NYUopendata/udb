@@ -15,6 +15,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
@@ -23,14 +24,14 @@ namespace IP_Web.Service.School.OpenData
         public SirdAssistancesForStudentService()
             : this(new SirdAssistancesForStudent())
         {
-
         }
+
         public SirdAssistancesForStudentService(SirdAssistancesForStudent obj)
             : base(obj)
         { }
 
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        {
             if (IsAuthenticated)
             {
                 string[] arStats_Items =  {" "
@@ -61,34 +62,33 @@ namespace IP_Web.Service.School.OpenData
                         };
                 return arStats_Items;
             }
-                
-		}
+        }
 
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
-		{
-			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated)
-						,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-						, "在學學生數-小計"
-						, "在學學生數-男"
-						, "在學學生數-女"
-						, "獲弱勢學生助學計畫補助之受惠學生人數-小計"
-						, "獲弱勢學生助學計畫補助之受惠學生人數-男"
-						, "獲弱勢學生助學計畫補助之受惠學生人數-女"
-						, "每千名學生獲弱勢學生助學計畫補助之受惠學生人數比率"
-					 };
-			return sheet_header;
-		}
+        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        {
+            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated)
+                        ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+                        , "在學學生數-小計"
+                        , "在學學生數-男"
+                        , "在學學生數-女"
+                        , "獲弱勢學生助學計畫補助之受惠學生人數-小計"
+                        , "獲弱勢學生助學計畫補助之受惠學生人數-男"
+                        , "獲弱勢學生助學計畫補助之受惠學生人數-女"
+                        , "每千名學生獲弱勢學生助學計畫補助之受惠學生人數比率"
+                     };
+            return sheet_header;
+        }
 
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
-		{
-			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT", "D_11_COUNT" };
-			return columnList;
-		}
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        {
+            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT", "D_11_COUNT" };
+            return columnList;
+        }
 
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			return "校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計";
-		}
+        public override string ExportSheetFormName(bool IsAuthenticated)
+        {
+            return "校10.獲弱勢學生助學計畫補助之受惠學生人數及其比率-以「校」統計";
+        }
 
         public override IEnumerable<SirdAssistancesForStudentViewModel> FilterExecuting(string Parameter)
         {
@@ -97,7 +97,16 @@ namespace IP_Web.Service.School.OpenData
             {
                 SirdAssistancesForStudentParameterRequest parameters = ParameterTranslate.Deserialize<SirdAssistancesForStudentParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                {
+                    try
+                    {
+                        if (HttpContext.Current.User.Identity.IsAuthenticated)
+                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                    }
+                    catch (HttpException)
+                    {
+                    }
+                }
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 //if (parameters.Semester != null && parameters.Semester.Length > 0)

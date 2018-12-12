@@ -15,6 +15,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
@@ -23,15 +24,15 @@ namespace IP_Web.Service.School.OpenData
         public StatStudentDormitoryService()
             : this(new StatStudentDormitory())
         {
-
         }
+
         public StatStudentDormitoryService(StatStudentDormitory obj)
             : base(obj)
         { }
 
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
-            if(IsAuthenticated)
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        {
+            if (IsAuthenticated)
             {
                 string[] arStats_Items =   {" "
                                                       , "統計說明"
@@ -71,35 +72,33 @@ namespace IP_Web.Service.School.OpenData
                         };
                 return arStats_Items;
             }
-			
-		}
+        }
 
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
-		{
-			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","縣市別"
-						,"申請學校宿舍人數(A)","學生實際住宿情形-自有宿舍住宿人數-小計(B)","學生實際住宿情形-自有宿舍住宿人數-男","學生實際住宿情形-自有宿舍住宿人數-女"
-						,"學生實際住宿情形-學校租賃宿舍住宿人數-小計(C)","學生實際住宿情形-學校租賃宿舍住宿人數-男","學生實際住宿情形-學校租賃宿舍住宿人數-女"
-						,"學校提供住宿之比率D=(B+C)/A"
-				};
-			return sheet_header;
-		}
+        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        {
+            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","縣市別"
+                        ,"申請學校宿舍人數(A)","學生實際住宿情形-自有宿舍住宿人數-小計(B)","學生實際住宿情形-自有宿舍住宿人數-男","學生實際住宿情形-自有宿舍住宿人數-女"
+                        ,"學生實際住宿情形-學校租賃宿舍住宿人數-小計(C)","學生實際住宿情形-學校租賃宿舍住宿人數-男","學生實際住宿情形-學校租賃宿舍住宿人數-女"
+                        ,"學校提供住宿之比率D=(B+C)/A"
+                };
+            return sheet_header;
+        }
 
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
-		{
-			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-						,"CITY"
-						, "NUMBER_OF_APPLICANTS", "OWNERS_RESIDENCE_TOTAL"
-						, "OWNERS_RESIDENCE_MALE", "OWNERS_RESIDENCE_FEMALE", "RENT_RESIDENCE_TOTAL", "RENT_RESIDENCE_MALE"
-						, "RENT_RESIDENCE_FEMALE", "RESIDENCE_PERCENT"
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        {
+            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
+                        ,"CITY"
+                        , "NUMBER_OF_APPLICANTS", "OWNERS_RESIDENCE_TOTAL"
+                        , "OWNERS_RESIDENCE_MALE", "OWNERS_RESIDENCE_FEMALE", "RENT_RESIDENCE_TOTAL", "RENT_RESIDENCE_MALE"
+                        , "RENT_RESIDENCE_FEMALE", "RESIDENCE_PERCENT"
+                };
+            return columnList;
+        }
 
-				};
-			return columnList;
-		}
-
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			return "校8.學生宿舍床位數及其比率-以「校」統計";
-		}
+        public override string ExportSheetFormName(bool IsAuthenticated)
+        {
+            return "校8.學生宿舍床位數及其比率-以「校」統計";
+        }
 
         public override IEnumerable<StatStudentDormitoryViewModel> FilterExecuting(string Parameter)
         {
@@ -108,7 +107,16 @@ namespace IP_Web.Service.School.OpenData
             {
                 StatStudentDormitoryParameterRequest parameters = ParameterTranslate.Deserialize<StatStudentDormitoryParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                {
+                    try
+                    {
+                        if (HttpContext.Current.User.Identity.IsAuthenticated)
+                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                    }
+                    catch (HttpException)
+                    {
+                    }
+                }
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
@@ -122,7 +130,7 @@ namespace IP_Web.Service.School.OpenData
                 base.CurrentPageNumber = parameters.PageNumber;
                 base.CurrentPageSize = parameters.PageSize;
             }
-            return FilterData.OrderBy(x=>x.YEAR).ThenBy(x=>x.UNIVERSITY_ID);
+            return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
         }
 
         public override CardModel GetTourCard(string Card, string Parameter)

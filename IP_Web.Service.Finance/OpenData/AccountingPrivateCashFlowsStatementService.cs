@@ -19,6 +19,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web;
 
 namespace IP_Web.Service.Finance.OpenData
 {
@@ -27,14 +28,14 @@ namespace IP_Web.Service.Finance.OpenData
         public AccountingPrivateCashFlowsStatementService()
             : this(new AccountingCashFlowsStatement())
         {
-
         }
+
         public AccountingPrivateCashFlowsStatementService(AccountingCashFlowsStatement obj)
             : base(obj)
         { }
 
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        {
             if (IsAuthenticated)
             {
                 string[] arStats_Items =   {" "
@@ -46,18 +47,18 @@ namespace IP_Web.Service.Finance.OpenData
                                                       , "五、私立學校可用現金："
                                                       , "1.  私立學校決算之【可用資金】，係指學校短期內可自由運用之資金，參考國立大學校務基金管理及監督辦法第10條第2項規定，可用資金指現金(含銀行存款)加上短期可變現資產及扣除短期須償還負債之合計數。"
                                                       , "2.	私立學校可用資金計算公式如下："
-													  , "	現金及銀行存款(A)"
-													  , "	加：短期可變現資產（B＝1+2）"
-													  , "流動金融資產（1）"
-													  , "應收款項淨額（2）"
-													  , "	減：短期須償還負債（C＝3-4+5+6）"
-													  , "		流動負債（3）"
-													  , "	  預收款項（4）"
-													  , "		  存入保證金（5）"
-													  , "		應付退休及離職金（6）"
-													  , "	　＝可用資金（D＝A＋B－C）"
+                                                      , "	現金及銀行存款(A)"
+                                                      , "	加：短期可變現資產（B＝1+2）"
+                                                      , "流動金融資產（1）"
+                                                      , "應收款項淨額（2）"
+                                                      , "	減：短期須償還負債（C＝3-4+5+6）"
+                                                      , "		流動負債（3）"
+                                                      , "	  預收款項（4）"
+                                                      , "		  存入保證金（5）"
+                                                      , "		應付退休及離職金（6）"
+                                                      , "	　＝可用資金（D＝A＋B－C）"
 
-													  , "3.  學校流用：指依規定學校法人所設私立學校間相互流用之款項屬之，本項目為平衡表資產及負債類共用項目。"
+                                                      , "3.  學校流用：指依規定學校法人所設私立學校間相互流用之款項屬之，本項目為平衡表資產及負債類共用項目。"
                                                       , "六、私立學校本學年現金增減情形："
                                                       , "1.  私立學校決算之【本學年現金增減情形】，係指學校於1個學年度內，透過營運活動、投資活動及融資活動而產生之現金(包含銀行存款)流入及流出之淨額。"
                                                       , "(1) 營運活動淨現金流入(出)：指學校透過校務活動產生之經常門現金收入與支出及非屬投資或融資活動所產生之現金流入及流出之淨額。營運活動現金淨流入為學校資金結餘之主要來源，係衡量學校在不借助外部融資來源下，學校營運產生之現金流量足以償還借款、維持營運能力、及進行新投資之指標。"
@@ -109,11 +110,10 @@ namespace IP_Web.Service.Finance.OpenData
                         };
                 return arStats_Items;
             }
-                
-		}
+        }
 
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
-		{
+        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        {
             if (IsAuthenticated)
             {
                 string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "私立學校可用資金(單位：千元)", "營運活動淨現金流入(出)(單位：千元)", "投資活動淨現金流入(出)(單位：千元)"
@@ -126,11 +126,10 @@ namespace IP_Web.Service.Finance.OpenData
                     , "融資活動淨現金流入(出)(單位：千元)", "小計(單位：千元)" };
                 return sheet_header;
             }
-                
-		}
+        }
 
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
-		{
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        {
             if (IsAuthenticated)
             {
                 string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_10_COUNT", "D_9_COUNT" };
@@ -141,18 +140,16 @@ namespace IP_Web.Service.Finance.OpenData
                 string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT" };
                 return columnList;
             }
-                
-		}
+        }
 
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			return "財2-1.私立學校可用資金、本學年現金增減情形-以「校」統計";
-		}
+        public override string ExportSheetFormName(bool IsAuthenticated)
+        {
+            return "財2-1.私立學校可用資金、本學年現金增減情形-以「校」統計";
+        }
 
-		private AccountingCashFlowsStatementParameterRequest parameters;
+        private AccountingCashFlowsStatementParameterRequest parameters;
 
-
-		public override IEnumerable<AccountingCashFlowsStatementViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<AccountingCashFlowsStatementViewModel> FilterExecuting(string Parameter)
         {
             IEnumerable<AccountingCashFlowsStatementViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
 
@@ -160,7 +157,16 @@ namespace IP_Web.Service.Finance.OpenData
             {
                 parameters = JsonConvert.DeserializeObject<AccountingCashFlowsStatementParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                {
+                    try
+                    {
+                        if (HttpContext.Current.User.Identity.IsAuthenticated)
+                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                    }
+                    catch (HttpException)
+                    {
+                    }
+                }
                 FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Private"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));

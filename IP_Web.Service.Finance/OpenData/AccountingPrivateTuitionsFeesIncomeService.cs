@@ -17,6 +17,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web;
 
 namespace IP_Web.Service.Finance.OpenData
 {
@@ -25,16 +26,14 @@ namespace IP_Web.Service.Finance.OpenData
         public AccountingPrivateTuitionsFeesIncomeService()
             : this(new AccountingTuitionsFeesIncome())
         {
-
         }
 
         public AccountingPrivateTuitionsFeesIncomeService(AccountingTuitionsFeesIncome obj)
     : base(obj)
         { }
 
-
         public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
+        {
             if (IsAuthenticated)
             {
                 string[] arStats_Items =   {" "
@@ -50,7 +49,8 @@ namespace IP_Web.Service.Finance.OpenData
                                                       , "九、資料來源：資料由【教育部會計處】提供，並以學校決算數為主。"
                         };
                 return arStats_Items;
-            } else
+            }
+            else
             {
                 string[] arStats_Items =   {" "
                                                       , "統計說明"
@@ -66,38 +66,45 @@ namespace IP_Web.Service.Finance.OpenData
                         };
                 return arStats_Items;
             }
-                
-		}
+        }
 
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
-		{
-			string[] sheet_header = { ExportSheetFormName(IsAuthenticated), "年度別", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "學雜費收入(單位：千元)", "業務總收入(總收入)(單位：千元)", "學雜費收入占總收入之比率" };
-			return sheet_header;
-		}
+        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        {
+            string[] sheet_header = { ExportSheetFormName(IsAuthenticated), "年度別", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "學雜費收入(單位：千元)", "業務總收入(總收入)(單位：千元)", "學雜費收入占總收入之比率" };
+            return sheet_header;
+        }
 
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
-		{
-			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT" };
-			return columnList;
-		}
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        {
+            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT" };
+            return columnList;
+        }
 
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			return "財2-2.私立學校學雜費收入占總收入比率-以「校」統計";
-		}
+        public override string ExportSheetFormName(bool IsAuthenticated)
+        {
+            return "財2-2.私立學校學雜費收入占總收入比率-以「校」統計";
+        }
 
-		private AccountingTuitionsFeesIncomeParameterRequest parameters;
+        private AccountingTuitionsFeesIncomeParameterRequest parameters;
 
-
-		public override IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterExecuting(string Parameter)
         {
             IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
             FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Private"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                 parameters = JsonConvert.DeserializeObject<AccountingTuitionsFeesIncomeParameterRequest>(Parameter);
+                parameters = JsonConvert.DeserializeObject<AccountingTuitionsFeesIncomeParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                {
+                    try
+                    {
+                        if (HttpContext.Current.User.Identity.IsAuthenticated)
+                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                    }
+                    catch (HttpException)
+                    {
+                    }
+                }
                 FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Private"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
@@ -119,14 +126,14 @@ namespace IP_Web.Service.Finance.OpenData
 
         public override CardModel GetTourCard(string Card, string Parameter)
         {
-            IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterCard = FilterExecuting(Parameter);			
+            IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterCard = FilterExecuting(Parameter);
             AccountingTuitionsFeesIncomeCardModel card = new AccountingTuitionsFeesIncomeCardModel();
             if (FilterCard.Select(x => new { university_id = x.UNIVERSITY_ID }).Distinct().Count() > 1)
             {
                 card.IsCombine = false;
             }
             else
-            {                
+            {
                 card = (from filterdata in FilterCard
                         where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                         select new AccountingTuitionsFeesIncomeCardModel()

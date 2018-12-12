@@ -15,6 +15,7 @@ using System.Threading.Tasks;
 using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Teacher.PageParameter;
 using IP_Web.ReportBase.PageParameter;
+using System.Web;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
@@ -23,17 +24,16 @@ namespace IP_Web.Service.Teacher.OpenData
         public StatUniversityTeacherStudentRatioService()
             : this(new StatUniversityTeacherStudentRatio())
         {
-
         }
+
         public StatUniversityTeacherStudentRatioService(StatUniversityTeacherStudentRatio obj)
             : base(obj)
         { }
 
-       
-
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
-            if (IsAuthenticated) {
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        {
+            if (IsAuthenticated)
+            {
                 string[] arStats_Items =   {" "
                                                     , "統計說明"
                                                     , "一、學年度：係指【學年度】為篩選條件。"
@@ -53,7 +53,8 @@ namespace IP_Web.Service.Teacher.OpenData
                                                     ,"八、資料來源：資料由【教育部高教司大學校院校務資料庫】之「教1. 專兼任教師明細表」、「學1.正式學籍在學學生人數統計表」及【教育部技職司技專校院校務資料庫】之「表1-1教師基本資料表」、「表4-2 各年級實際在學學生人數」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。"
                         };
                 return arStats_Items;
-            } else
+            }
+            else
             {
                 string[] arStats_Items =   {" "
                                                     , "統計說明"
@@ -72,58 +73,66 @@ namespace IP_Web.Service.Teacher.OpenData
                         };
                 return arStats_Items;
             }
-                
-		}
+        }
 
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
-		{
-			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-					,"日間學生數","日間專任教師(含助教)", "日間生師比"
-				};
-			return sheet_header;
-		}
+        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        {
+            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+                    ,"日間學生數","日間專任教師(含助教)", "日間生師比"
+                };
+            return sheet_header;
+        }
 
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
-		{
-			string[] columnList = { "YEAR","BUILD_TYPE_NAME","UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID","UNIVERSITY_NAME"
-										  ,"STUDENT_COUNT","TEACHER_COUNT","RATIO"
-									   };
-			return columnList;
-		}
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        {
+            string[] columnList = { "YEAR","BUILD_TYPE_NAME","UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID","UNIVERSITY_NAME"
+                                          ,"STUDENT_COUNT","TEACHER_COUNT","RATIO"
+                                       };
+            return columnList;
+        }
 
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			return "教5.日間學制生師比-以「校」統計";
-		}
+        public override string ExportSheetFormName(bool IsAuthenticated)
+        {
+            return "教5.日間學制生師比-以「校」統計";
+        }
 
-		public override IEnumerable<StatUniversityTeacherStudentRatioViewModel> FilterExecuting(string Parameter)
-		{
-			IEnumerable<StatUniversityTeacherStudentRatioViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
-			if (!string.IsNullOrEmpty(Parameter))
-			{
-				StatUniversityTeacherStudentRatioParameterRequest parameters = ParameterTranslate.Deserialize<StatUniversityTeacherStudentRatioParameterRequest>(Parameter);
-				if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-					FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-				if (parameters.Year != null && parameters.Year.Length > 0)
-					FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
-				if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-					FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
-				if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-					FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
-				if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-					FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
-				if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-					FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+        public override IEnumerable<StatUniversityTeacherStudentRatioViewModel> FilterExecuting(string Parameter)
+        {
+            IEnumerable<StatUniversityTeacherStudentRatioViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
+            if (!string.IsNullOrEmpty(Parameter))
+            {
+                StatUniversityTeacherStudentRatioParameterRequest parameters = ParameterTranslate.Deserialize<StatUniversityTeacherStudentRatioParameterRequest>(Parameter);
+                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+                {
+                    try
+                    {
+                        if (HttpContext.Current.User.Identity.IsAuthenticated)
+                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                    }
+                    catch (HttpException)
+                    {
+                    }
+                }
+                if (parameters.Year != null && parameters.Year.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
 
-				base.CurrentPageNumber = parameters.PageNumber;
-				base.CurrentPageSize = parameters.PageSize;
-			}
-			return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
-		}
+                base.CurrentPageNumber = parameters.PageNumber;
+                base.CurrentPageSize = parameters.PageSize;
+            }
+            return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
+        }
 
-		public override CardModel GetTourCard(string Card, string Parameter)
-		{
-			throw new NotImplementedException();
-		}
-	}
+        public override CardModel GetTourCard(string Card, string Parameter)
+        {
+            throw new NotImplementedException();
+        }
+    }
 }

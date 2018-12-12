@@ -17,6 +17,7 @@ using IP_Web.Service.Teacher.PageParameter;
 using IP_Web.ReportBase.PageParameter;
 using Newtonsoft.Json;
 using IP_Web.Service.Teacher.OpenData.ToruCard;
+using System.Web;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
@@ -51,14 +52,15 @@ namespace IP_Web.Service.Teacher.OpenData
                                                       , "八、資料來源 ： 資料由【教育部統計處】、【教育部高教司大學校院校務資料庫】之「教1.專兼任教師明細表」、【教育部技職司技專校院校務資料庫】之「表1-1.教師基本資料表、表3-5.實際開課結構統計表」提供，以每年10月15日為統計基準日。"
                         };
                 return arStats_Items;
-            } else
+            }
+            else
             {
                 string[] arStats_Items = {" "
                                                       , "一、統計說明"
                                                       , "二、學年度：係指【學年度】為篩選條件。"
                                                       , "三、設立別：係指【公立、私立】大學校院等分類。"
                                                       , "四、學校類別：係指【一般大學、技專校院】等。"
-													  , "五、學校名稱：係指【學校校名】。"
+                                                      , "五、學校名稱：係指【學校校名】。"
                                                       , "六、單位名稱：係指【學校院、系、所、學位學程、行政單位部門、處、室、各中心】之名稱。"
                                                       , "七、專任教師平均每週授課時數："
                                                       , "1.	專任教師每週授課時數：係指學校專任教師實際授課時數，且其授課時數大於0小時者。"
@@ -70,7 +72,6 @@ namespace IP_Web.Service.Teacher.OpenData
                         };
                 return arStats_Items;
             }
-                
         }
 
         public override string[] ExportSheetHeader(bool IsAuthenticated)
@@ -100,7 +101,16 @@ namespace IP_Web.Service.Teacher.OpenData
             {
                 parameters = ParameterTranslate.Deserialize<SirdRegularTeacherClassHourParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                {
+                    try
+                    {
+                        if (HttpContext.Current.User.Identity.IsAuthenticated)
+                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                    }
+                    catch (HttpException)
+                    {
+                    }
+                }
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)

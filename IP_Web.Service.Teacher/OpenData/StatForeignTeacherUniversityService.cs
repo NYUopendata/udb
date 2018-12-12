@@ -15,6 +15,7 @@ using System.Threading.Tasks;
 using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Teacher.PageParameter;
 using IP_Web.ReportBase.PageParameter;
+using System.Web;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
@@ -23,16 +24,14 @@ namespace IP_Web.Service.Teacher.OpenData
         public StatForeignTeacherUniversityService()
             : this(new StatForeignTeacherUniversity())
         {
-
         }
+
         public StatForeignTeacherUniversityService(StatForeignTeacherUniversity obj)
             : base(obj)
         { }
 
-      
-
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        {
             if (IsAuthenticated)
             {
                 string[] arStats_Items = new string[] {" "
@@ -68,62 +67,68 @@ namespace IP_Web.Service.Teacher.OpenData
                         };
                 return arStats_Items;
             }
-                
-		}
+        }
 
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
-		{
-			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "外籍專任教師-教師總數", "外籍專任教師-教師總數男"
-					, "外籍專任教師-教師總數女", "外籍專任教師-教授男","外籍專任教師-教授女","外籍專任教師-副教授男","外籍專任教師-副教授女","外籍專任教師-助理教授男","外籍專任教師-助理教授女","外籍專任教師-講師男","外籍專任教師-講師女"
-					,"外籍專任教師-其他教師男","外籍專任教師-其他教師女"
+        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        {
+            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "外籍專任教師-教師總數", "外籍專任教師-教師總數男"
+                    , "外籍專任教師-教師總數女", "外籍專任教師-教授男","外籍專任教師-教授女","外籍專任教師-副教授男","外籍專任教師-副教授女","外籍專任教師-助理教授男","外籍專任教師-助理教授女","外籍專任教師-講師男","外籍專任教師-講師女"
+                    ,"外籍專任教師-其他教師男","外籍專任教師-其他教師女"
+                };
+            return sheet_header;
+        }
 
-				};
-			return sheet_header;
-		}
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        {
+            string[] columnList = { "YEAR","BUILD_TYPE_NAME","UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID","UNIVERSITY_NAME"
+                                          ,"D_5_COUNT","D_6_COUNT","D_7_COUNT","D_8_COUNT","D_9_COUNT","D_10_COUNT","D_11_COUNT","D_12_COUNT","D_13_COUNT"
+                                          ,"D_14_COUNT","D_15_COUNT","D_16_COUNT","D_17_COUNT"
+                                       };
+            return columnList;
+        }
 
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
-		{
-			string[] columnList = { "YEAR","BUILD_TYPE_NAME","UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID","UNIVERSITY_NAME"
-										  ,"D_5_COUNT","D_6_COUNT","D_7_COUNT","D_8_COUNT","D_9_COUNT","D_10_COUNT","D_11_COUNT","D_12_COUNT","D_13_COUNT"
-										  ,"D_14_COUNT","D_15_COUNT","D_16_COUNT","D_17_COUNT"
+        public override string ExportSheetFormName(bool IsAuthenticated)
+        {
+            return "教3-2.外籍專任教師數-以「校」統計";
+        }
 
-									   };
-			return columnList;
-		}
+        public override IEnumerable<StatForeignTeacherUniversityViewModel> FilterExecuting(string Parameter)
+        {
+            IEnumerable<StatForeignTeacherUniversityViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
+            if (!string.IsNullOrEmpty(Parameter))
+            {
+                StatForeignTeacherUniversityParameterRequest parameters = ParameterTranslate.Deserialize<StatForeignTeacherUniversityParameterRequest>(Parameter);
+                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
+                {
+                    try
+                    {
+                        if (HttpContext.Current.User.Identity.IsAuthenticated)
+                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                    }
+                    catch (HttpException)
+                    {
+                    }
+                }
+                if (parameters.Year != null && parameters.Year.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
 
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			return "教3-2.外籍專任教師數-以「校」統計";
-		}
+                base.CurrentPageNumber = parameters.PageNumber;
+                base.CurrentPageSize = parameters.PageSize;
+            }
+            return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID);
+        }
 
-		public override IEnumerable<StatForeignTeacherUniversityViewModel> FilterExecuting(string Parameter)
-		{
-			IEnumerable<StatForeignTeacherUniversityViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
-			if (!string.IsNullOrEmpty(Parameter))
-			{
-				StatForeignTeacherUniversityParameterRequest parameters = ParameterTranslate.Deserialize<StatForeignTeacherUniversityParameterRequest>(Parameter);
-				if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-					FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-				if (parameters.Year != null && parameters.Year.Length > 0)
-					FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
-				if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-					FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
-				if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-					FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
-				if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-					FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
-				if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-					FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-
-				base.CurrentPageNumber = parameters.PageNumber;
-				base.CurrentPageSize = parameters.PageSize;
-			}
-			return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID);
-		}
-
-		public override CardModel GetTourCard(string Card, string Parameter)
-		{
-			throw new NotImplementedException();
-		}
-	}
+        public override CardModel GetTourCard(string Card, string Parameter)
+        {
+            throw new NotImplementedException();
+        }
+    }
 }

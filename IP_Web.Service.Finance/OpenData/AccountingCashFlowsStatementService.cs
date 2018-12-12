@@ -19,6 +19,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web;
 
 namespace IP_Web.Service.Finance.OpenData
 {
@@ -27,14 +28,14 @@ namespace IP_Web.Service.Finance.OpenData
         public AccountingCashFlowsStatementService()
             : this(new AccountingCashFlowsStatement())
         {
-
         }
+
         public AccountingCashFlowsStatementService(AccountingCashFlowsStatement obj)
             : base(obj)
         { }
 
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-		{
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        {
             if (IsAuthenticated)
             {
                 string[] arStats_Items =   {" "
@@ -46,24 +47,24 @@ namespace IP_Web.Service.Finance.OpenData
                                                       , "五、國立學校可用現金"
                                                       , "1.  國立學校決算之【可用資金】，係指學校短期內可自由運用之資金，依國立大學校務基金管理及監督辦法第10條第2項規定，可用資金指現金(含銀行存款)加上短期可變現資產及扣除短期須償還負債之合計數。"
                                                       , "2.	國立學校可用資金計算公式如下："
-													  , "現金及定存(A=1+2+3)"
-													  , "現金(1)"
-													  , "存款期間三個月以上，一年內到期之定期存款(2)"
-													  , "存款期間一年以上到期之定期存款(3)"
-													  , "加：短期可變現資產（B＝4+5+6+7）"
-													  , "流動金融資產（4）"
-													  , "流動金融資產屬存款期間三個月以上，一年內到期之定期存款(5)"
-													  , "應收款項淨額（6）"
-													  , "短期貸墊款（7）"
-													  , "減：短期須償還負債（C＝8+9+10+11+12-13）"
-													  , "流動負債（8）"
-													  , "流動負債屬指定用途捐贈款已提撥準備金(9)"
-													  , "存入保證金（10）"
-													  , "應付保管款（11）"
-													  , "暫收及待結轉帳項（12）"
-													  , "暫收及待結轉帳項屬指定用途捐贈款已提撥準備金(13)"
-													  , "減：資本門補助計畫尚未執行數（D）"
-													  , "＝可用資金（E=A+B-C-D）"
+                                                      , "現金及定存(A=1+2+3)"
+                                                      , "現金(1)"
+                                                      , "存款期間三個月以上，一年內到期之定期存款(2)"
+                                                      , "存款期間一年以上到期之定期存款(3)"
+                                                      , "加：短期可變現資產（B＝4+5+6+7）"
+                                                      , "流動金融資產（4）"
+                                                      , "流動金融資產屬存款期間三個月以上，一年內到期之定期存款(5)"
+                                                      , "應收款項淨額（6）"
+                                                      , "短期貸墊款（7）"
+                                                      , "減：短期須償還負債（C＝8+9+10+11+12-13）"
+                                                      , "流動負債（8）"
+                                                      , "流動負債屬指定用途捐贈款已提撥準備金(9)"
+                                                      , "存入保證金（10）"
+                                                      , "應付保管款（11）"
+                                                      , "暫收及待結轉帳項（12）"
+                                                      , "暫收及待結轉帳項屬指定用途捐贈款已提撥準備金(13)"
+                                                      , "減：資本門補助計畫尚未執行數（D）"
+                                                      , "＝可用資金（E=A+B-C-D）"
 
                                                       , "六、國立學校本年度現金增減情形： "
                                                       , "1.  國立學校決算之【本年度現金增減情形】，係指學校於1個年度內，透過業務活動、投資活動及融資活動而產生之現金及約當現金數流入和流出之總量。"
@@ -78,7 +79,7 @@ namespace IP_Web.Service.Finance.OpenData
                                                       , "八、備註："
                                                       , "1.  國立清華大學及國立新竹教育大學於105年11月1日合併為國立清華大學，爰國立清華大學數據包括原國立新竹教育大學資料。"
                                                       ,"2.	國立高雄第一科技大學、國立高雄海洋科技大學及國立高雄應用科技大學為107年2月1日合併為國立高雄科技大學，爰106年度數據仍以合併前情形分開列示。"
-													  , "3.  本表之各項金額數據以新臺幣「千元」為統計單位。另本表不包括臺北市立大學資訊。"
+                                                      , "3.  本表之各項金額數據以新臺幣「千元」為統計單位。另本表不包括臺北市立大學資訊。"
                                                       , "九、資料來源 ：資料由【教育部會計處】提供，並以學校決算數為主。"
                         };
                 return arStats_Items;
@@ -110,7 +111,7 @@ namespace IP_Web.Service.Finance.OpenData
                                                       , "1.  國立學校決算之【本年度現金增減情形】，係指學校於1個年度內，透過業務活動、投資活動及融資活動而產生之現金及約當現金數流入和流出之總量。"
                                                       , "(1) 業務活動之淨現金流入(出)：指投資、融資活動及匯率影響以外，列入本期收支計算之交易及其他事項所產生之現金及約當現金（包括現金及自投資日起三個月內到期或清償之債權證券）之流入與流出。"
                                                       , "(2) 投資活動之淨現金流入(出)：指取得及處分約當現金以外之流動金融資產、長期投資、固定資產、遞耗資產、無形資產、非業務資產、什項資產、待整理資產，及減少約當現金以外之長期應收款、遞延費用，所產生之現金流入流出。"
-                                                      , "(3) 融資活動之淨現金流入(出)：指增加及減少債務、其他負債、基金、公積，填補短絀，所產生之現金流入與流出。"                                                      
+                                                      , "(3) 融資活動之淨現金流入(出)：指增加及減少債務、其他負債、基金、公積，填補短絀，所產生之現金流入與流出。"
                                                       , "七、資料閱讀說明 ："
                                                       , "1.  可用資金較低之學校，表示學校用以支應經常性支出(如：教學成本、人事費用、水電費等各項支出)與工程款項之資金較不充裕，學校如有投資活動（如：興建工程）等之資金需求，上開資金又不足以挹注時，恐須處分固定資產或透過舉借債務等方式因應。"
                                                       , "2.  本年度現金（含銀行存款）增減情形小計數如果為負值，表示學校該年度營運活動及融資活動所產生之淨現金，不足以支應該學年度之投資活動（如：購置固定資產）所需，須仰賴學校歷年滾存之現金支應，又上開資訊僅表達學校ㄧ個年度之現金增減情形，如該校當年度有興建或處分不動產等，皆會使現金異常增減，爰應參酌歷年資料作綜合評估。"
@@ -122,10 +123,10 @@ namespace IP_Web.Service.Finance.OpenData
                         };
                 return arStats_Items;
             }
-		}
+        }
 
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
-		{
+        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        {
             if (IsAuthenticated)
             {
                 string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "國立學校可用資金(單位：千元)", "業務活動之淨現金流入(出)(單位：千元)", "投資活動之淨現金流入(出)(單位：千元)"
@@ -139,40 +140,47 @@ namespace IP_Web.Service.Finance.OpenData
                     , "融資活動之淨現金流入(出)(單位：千元)", "小計(單位：千元)" };
 
                 return sheet_header;
-            }                
-			
-		}
+            }
+        }
 
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
-		{
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        {
             if (IsAuthenticated)
             {
                 string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_10_COUNT", "D_9_COUNT" };
                 return columnList;
-            }else
+            }
+            else
             {
                 string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT" };
                 return columnList;
             }
-		}
+        }
 
-		public override string ExportSheetFormName(bool IsAuthenticated)
-		{
-			return "財1-1.國立學校可用資金、本年度現金增減情形-以「校」統計";
-		}
-
-		private AccountingCashFlowsStatementParameterRequest parameters;
-
-
-		public override IEnumerable<AccountingCashFlowsStatementViewModel> FilterExecuting(string Parameter)
+        public override string ExportSheetFormName(bool IsAuthenticated)
         {
-            
-            IEnumerable<AccountingCashFlowsStatementViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x=>x.ACTIVE.Equals("Y"));
+            return "財1-1.國立學校可用資金、本年度現金增減情形-以「校」統計";
+        }
+
+        private AccountingCashFlowsStatementParameterRequest parameters;
+
+        public override IEnumerable<AccountingCashFlowsStatementViewModel> FilterExecuting(string Parameter)
+        {
+            IEnumerable<AccountingCashFlowsStatementViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                 parameters = JsonConvert.DeserializeObject<AccountingCashFlowsStatementParameterRequest>(Parameter);
+                parameters = JsonConvert.DeserializeObject<AccountingCashFlowsStatementParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                {
+                    try
+                    {
+                        if (HttpContext.Current.User.Identity.IsAuthenticated)
+                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                    }
+                    catch (HttpException)
+                    {
+                    }
+                }
                 FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Public"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
@@ -192,14 +200,14 @@ namespace IP_Web.Service.Finance.OpenData
 
         public override CardModel GetTourCard(string Card, string Parameter)
         {
-            IEnumerable<AccountingCashFlowsStatementViewModel> FilterCard = FilterExecuting(Parameter);			
+            IEnumerable<AccountingCashFlowsStatementViewModel> FilterCard = FilterExecuting(Parameter);
             AccountingCashFlowsStatementCardModel card = new AccountingCashFlowsStatementCardModel();
             if (FilterCard.Select(x => new { university_id = x.UNIVERSITY_ID }).Distinct().Count() > 1)
             {
                 card.IsCombine = false;
             }
             else
-            {                
+            {
                 card = (from filterdata in FilterCard
                         where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                         select new AccountingCashFlowsStatementCardModel()

@@ -17,6 +17,7 @@ using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.ReportBase.PageParameter;
 using Newtonsoft.Json;
 using IP_Web.Service.Student.OpenData.ToruCard;
+using System.Web;
 
 namespace IP_Web.Service.Student.OpenData
 {
@@ -35,22 +36,22 @@ namespace IP_Web.Service.Student.OpenData
         {
             if (IsAuthenticated)
             {
-				string[] arStats_Items = {" "
-													  , "統計說明"
-													  , "一、學年度[歷史資料]：係指【學年度】為篩選條件。"
-													  , "二、設立別：係指【公立、私立】大學校院等分類。"
-													  , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
-													  , "四、學校名稱：係指【學校校名】。"
-													  , "五、系所名稱：係指【學校系、所、學位學程】之名稱。"
-													  , "六、學制班別：係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班、附設進院、附設進專】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
-													  , "七、畢業生數："
-													  , "1.	係指前一學年度之畢業學生【男、女】總人數，亦即畢業於學校之正式學籍本國學生(含原住民)、外國學生、大陸地區來臺就讀學生、僑生、港澳生等畢業生人數。"
-													  , "2.	本表105學年度畢業生數不包括「附設進修專校及附設進修學院」人數，惟自106學年度起將增列「附設進修專校及附設進修學院」等二類學制班別之畢業生人數(不含國立臺北商業大學附設空中進修學院及國立臺中科技大學附設空中進修學院)。"
-													  , "八、 畢業生取得輔系資格人數(107.12公布)：係指畢業生依據學校修讀輔系辦法等相關教務章則規定，完成修讀輔系資格條件，並於學位證書加註輔系名稱(資格)之男、女生人數。"
-													  , "九、 畢業生取得雙主修資格人數(107.12公布)：係指畢業生依據學校修讀雙主修辦法等相關教務章則規定，完成修讀雙主修資格條件，並於學位證書加註雙主修名稱(資格)之男、女生人數。"
-													  , "十、資料來源：資料由【教育部高教司大學校院校務資料庫】之「學20-1.畢業總學生人數表」、【教育部技職司技專校院校務資料庫】之「表4-1.畢業人數資料表」產出，並由【教育部統計處】彙整提供，並以每年10月統計前一學年度畢業生資訊。"
-				};
-													
+                string[] arStats_Items = {" "
+                                                      , "統計說明"
+                                                      , "一、學年度[歷史資料]：係指【學年度】為篩選條件。"
+                                                      , "二、設立別：係指【公立、私立】大學校院等分類。"
+                                                      , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
+                                                      , "四、學校名稱：係指【學校校名】。"
+                                                      , "五、系所名稱：係指【學校系、所、學位學程】之名稱。"
+                                                      , "六、學制班別：係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班、附設進院、附設進專】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
+                                                      , "七、畢業生數："
+                                                      , "1.	係指前一學年度之畢業學生【男、女】總人數，亦即畢業於學校之正式學籍本國學生(含原住民)、外國學生、大陸地區來臺就讀學生、僑生、港澳生等畢業生人數。"
+                                                      , "2.	本表105學年度畢業生數不包括「附設進修專校及附設進修學院」人數，惟自106學年度起將增列「附設進修專校及附設進修學院」等二類學制班別之畢業生人數(不含國立臺北商業大學附設空中進修學院及國立臺中科技大學附設空中進修學院)。"
+                                                      , "八、 畢業生取得輔系資格人數(107.12公布)：係指畢業生依據學校修讀輔系辦法等相關教務章則規定，完成修讀輔系資格條件，並於學位證書加註輔系名稱(資格)之男、女生人數。"
+                                                      , "九、 畢業生取得雙主修資格人數(107.12公布)：係指畢業生依據學校修讀雙主修辦法等相關教務章則規定，完成修讀雙主修資格條件，並於學位證書加註雙主修名稱(資格)之男、女生人數。"
+                                                      , "十、資料來源：資料由【教育部高教司大學校院校務資料庫】之「學20-1.畢業總學生人數表」、【教育部技職司技專校院校務資料庫】之「表4-1.畢業人數資料表」產出，並由【教育部統計處】彙整提供，並以每年10月統計前一學年度畢業生資訊。"
+                };
+
                 return arStats_Items;
             }
             else //未登入
@@ -122,7 +123,16 @@ namespace IP_Web.Service.Student.OpenData
             {
                 parameters = ParameterTranslate.Deserialize<StatGraduateStudentParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                {
+                    try
+                    {
+                        if (HttpContext.Current.User.Identity.IsAuthenticated)
+                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
+                    }
+                    catch (HttpException)
+                    {
+                    }
+                }
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
