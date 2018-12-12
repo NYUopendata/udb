@@ -61,7 +61,7 @@ namespace IP_Web.Service.Student.OpenData.ViewModel
         public int D_5_COUNT { get; set; }
         [Display(Name = "當學年度2年級在學學生數(B)")]
         public int D_6_COUNT { get; set; }
-        [Display(Name = "前一學年度學生就學穩定率(C)(C=A/B)")]
+        [Display(Name = "前一學年度學生就學穩定率(%)(C)(C=A/B)")]
         public decimal D_7_COUNT { get; set; }
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
