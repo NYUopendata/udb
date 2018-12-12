@@ -110,7 +110,7 @@ namespace IP_Web.Service.Student.OpenData
 
         public override string ExportSheetFormName(bool IsAuthenticated)
         {
-            return "學2-1.畢業生數-以「系(所)」統計";
+            return "學2-1.畢業生數及其取得輔系、雙主修資格人數-以「系(所)」統計";
         }
 
         private StatGraduateStudentParameterRequest parameters;

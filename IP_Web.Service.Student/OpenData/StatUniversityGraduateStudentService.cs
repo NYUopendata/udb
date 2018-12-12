@@ -114,7 +114,7 @@ namespace IP_Web.Service.Student.OpenData
 
 		public override string ExportSheetFormName(bool IsAuthenticated)
 		{
-			return "學2-2.畢業生數-以「校(含學制班別)」統計";
+			return "學2-2.畢業生數及其取得輔系、雙主修資格人數-以「校(含學制班別)」統計";
 		}
 
 		public override IEnumerable<StatUniversityGraduateStudentViewModel> FilterExecuting(string Parameter)
