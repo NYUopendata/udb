@@ -44,6 +44,11 @@ namespace ImportExcel.OpenDataInputModel.Student
         [Display(Name = "學校識別碼")]
         public string UNIVERSITY_KEY;
 
+        public List<StudentRetentionInfo> StudentRetentionInfoList { get; set; }
+    }
+
+    public class StudentRetentionInfo
+    {
         [Display(Name = "學制代碼")]
         public string SYSTEM_ID;
 
@@ -53,19 +58,13 @@ namespace ImportExcel.OpenDataInputModel.Student
         [Display(Name = "等級別")]
         public string LEVEL;
 
-        public List<StudentRetentionInfo> StudentRetentionInfoList { get; set; }
-    }
+        [Display(Name = "前一學年度1年級在學學生人數")]
+        public int EX_FRESHMAN;
 
-    public class StudentRetentionInfo
-    {
-        public string StudentStatus { get; set; }
+        [Display(Name = "當學年度2年級在學學生數")]
+        public int CURRENT_SOPHOMORE;
 
-        public int Grade { get; set; }
-
-        public string Gender { get; set; }
-
-        public string Count { get; set; }
-
-        public decimal Rate { get; set; }
+        [Display(Name = "前一學年度學生就學穩定率")]
+        public decimal EX_RETENTION_RATE;
     }
 }

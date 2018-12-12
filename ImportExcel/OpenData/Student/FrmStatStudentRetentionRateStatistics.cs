@@ -130,16 +130,59 @@ namespace ImportExcel.OpenData.Student
                         objRequirement.UNIVERSITY_ID = cellValue.ToString().PadLeft(4, '0');
                         objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID.ToString());
                     }
-                    if (HeaderValue.Trim() == "學系代碼")
-                        objRequirement.DEPARTMENT_ID = cellValue.ToString();
-                    if (HeaderValue.Trim() == "學系名稱")
-                        objRequirement.DEPARTMENT_ID = cellValue.ToString();
-                    if (HeaderValue.Trim() == "日夜別")
-                        objRequirement.DNS = cellValue.ToString();
-                    if (HeaderValue.Trim() == "等級別")
-                        objRequirement.LEVEL = cellValue.ToString();
 
                     ///身份、性別、年級、人數
+                    if (HeaderValue.Trim() == "前一學年度就學穩定率學士班(日間)")
+                    {
+                        if (!objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("D") && x.LEVEL.Equals("B")))
+                            objRequirement.StudentRetentionInfoList.Add(new StudentRetentionInfo
+                            { DNS = "D", LEVEL = "B", SYSTEM_ID = "4R", EX_RETENTION_RATE = Math.Round(decimal.Parse(cellValue) * 100, 2, MidpointRounding.AwayFromZero) });
+                    }
+
+                    if (HeaderValue.Trim() == "前一學年度就學穩定率二專(日間)")
+                    {
+                        if (!objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("D") && x.LEVEL.Equals("2")))
+                            objRequirement.StudentRetentionInfoList.Add(new StudentRetentionInfo
+                            { DNS = "D", LEVEL = "2", SYSTEM_ID = "2R", EX_RETENTION_RATE = Math.Round(decimal.Parse(cellValue) * 100, 2, MidpointRounding.AwayFromZero) });
+                    }
+                    if (HeaderValue.Trim() == "前一學年度就學穩定率五專(含7)")
+                    {
+                        if (!objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("D") && x.LEVEL.Equals("5")))
+                            objRequirement.StudentRetentionInfoList.Add(new StudentRetentionInfo
+                            { DNS = "D", LEVEL = "5", SYSTEM_ID = "5", EX_RETENTION_RATE = Math.Round(decimal.Parse(cellValue) * 100, 2, MidpointRounding.AwayFromZero) });
+                    }
+
+                    if (HeaderValue.Trim() == "106學年度在學1年級學生人數學士班(日間)")
+                    {
+                        if (objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("D") && x.LEVEL.Equals("B")))
+                            objRequirement.StudentRetentionInfoList.Where(x => x.DNS.Equals("D") && x.LEVEL.Equals("B")).FirstOrDefault().EX_FRESHMAN = int.Parse(cellValue);
+                    }
+                    if (HeaderValue.Trim() == "106學年度在學1年級學生人數二專(日間)")
+                    {
+                        if (objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("D") && x.LEVEL.Equals("2")))
+                            objRequirement.StudentRetentionInfoList.Where(x => x.DNS.Equals("D") && x.LEVEL.Equals("2")).FirstOrDefault().EX_FRESHMAN = int.Parse(cellValue);
+                    }
+                    if (HeaderValue.Trim() == "106學年度在學1年級學生人數五專(含7)")
+                    {
+                        if (objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("D") && x.LEVEL.Equals("5")))
+                            objRequirement.StudentRetentionInfoList.Where(x => x.DNS.Equals("D") && x.LEVEL.Equals("5")).FirstOrDefault().EX_FRESHMAN = int.Parse(cellValue);
+                    }
+
+                    if (HeaderValue.Trim() == "107學年度在學2年級學生人數學士班(日間)")
+                    {
+                        if (objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("D") && x.LEVEL.Equals("B")))
+                            objRequirement.StudentRetentionInfoList.Where(x => x.DNS.Equals("D") && x.LEVEL.Equals("B")).FirstOrDefault().CURRENT_SOPHOMORE = int.Parse(cellValue);
+                    }
+                    if (HeaderValue.Trim() == "107學年度在學2年級學生人數二專(日間)")
+                    {
+                        if (objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("D") && x.LEVEL.Equals("2")))
+                            objRequirement.StudentRetentionInfoList.Where(x => x.DNS.Equals("D") && x.LEVEL.Equals("2")).FirstOrDefault().CURRENT_SOPHOMORE = int.Parse(cellValue);
+                    }
+                    if (HeaderValue.Trim() == "107學年度在學2年級學生人數五專(含7)")
+                    {
+                        if (objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("D") && x.LEVEL.Equals("5")))
+                            objRequirement.StudentRetentionInfoList.Where(x => x.DNS.Equals("D") && x.LEVEL.Equals("5")).FirstOrDefault().CURRENT_SOPHOMORE = int.Parse(cellValue);
+                    }
                 }
 
                 #endregion Cell填值
@@ -171,22 +214,18 @@ namespace ImportExcel.OpenData.Student
                     dr["RPT_MST_KEY"] = data.RPT_MST_KEY;
                     dr["DATA_SOURCE"] = data.DATA_SOURCE;
                     dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
-                    dr["DEPARTMENT_ID"] = data.DEPARTMENT_ID;
-                    dr["DEPARTMENT_NAME"] = data.DEPARTMENT_NAME;
-                    dr["LEVEL"] = data.LEVEL;
-                    dr["DNS"] = data.DNS;
-                    dr["SYSTEM_ID"] = data.SYSTEM_ID;
-                    dr["STATUS"] = student.StudentStatus;
-                    dr["GRADE"] = student.Grade;
-                    dr["GENDER"] = student.Gender;
-                    dr["COUNT"] = student.Count;
+                    dr["LEVEL"] = student.LEVEL;
+                    dr["DNS"] = student.DNS;
+                    dr["SYSTEM_ID"] = student.SYSTEM_ID;
+                    dr["EX_FRESHMAN"] = student.EX_FRESHMAN;
+                    dr["CURRENT_SOPHOMORE"] = student.CURRENT_SOPHOMORE;
+                    dr["EX_RETENTION_RATE"] = student.EX_RETENTION_RATE;
                     dr["HAVE_DATA"] = Public.YN.Y.ToString();
                     dr["ACTIVE"] = Public.YN.N.ToString();
                     dr["TRX_DATE"] = IPEntities.GetSysDateTime();
                     dr["TRX_USER_KEY"] = "Robot";
                     dr["TRX_USER_SERIAL_KEY"] = 1;
                     insertDataTable.Rows.Add(dr);
-                    //lstsql.Add(CreateSql(data, student, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
                     i++;
                 }
             }
@@ -205,14 +244,12 @@ namespace ImportExcel.OpenData.Student
             obj.Columns.Add("RPT_MST_KEY");
             obj.Columns.Add("DATA_SOURCE");
             obj.Columns.Add("UNIVERSITY_KEY");
-            obj.Columns.Add("DEPARTMENT_ID");
-            obj.Columns.Add("DEPARTMENT_NAME");
-            obj.Columns.Add("LEVEL");
             obj.Columns.Add("DNS");
-            obj.Columns.Add("STATUS");
-            obj.Columns.Add("GRADE");
-            obj.Columns.Add("GENDER");
-            obj.Columns.Add("COUNT", typeof(int));
+            obj.Columns.Add("LEVEL");
+            obj.Columns.Add("SYSTEM_ID");
+            obj.Columns.Add("EX_FRESHMAN", typeof(int));
+            obj.Columns.Add("CURRENT_SOPHOMORE", typeof(int));
+            obj.Columns.Add("EX_RETENTION_RATE", typeof(decimal));
             obj.Columns.Add("HAVE_DATA");
             obj.Columns.Add("ACTIVE");
             obj.Columns.Add("TRX_DATE");

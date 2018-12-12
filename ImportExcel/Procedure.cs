@@ -108,6 +108,11 @@ namespace ImportExcel
                     /// </summary>
                     public const string SirdStudentOutSideSchoolTraining = "SirdStudentOutSideSchoolTraining";
                 }
+
+                public struct StuDB
+                {
+                    public const string StatStudentRetentionRate = "StatStudentRetentionRate";
+                }
             }
 
             public struct Teacher

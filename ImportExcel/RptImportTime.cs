@@ -395,6 +395,11 @@ namespace ImportExcel
                     MoeNonRegularTeacherStatistics.ProcessSummary();
                     break;
 
+                case "StatStudentRetentionRate":
+                    FrmStatStudentRetentionRateStatistics StatStudentRetentionRate = new FrmStatStudentRetentionRateStatistics();
+                    StatStudentRetentionRate.ProcessSummary();
+                    break;
+
                 case "STAT_STUDENT_STATISTICS":
                     FrmStatStudentStatistics STAT_STUDENT_STATISTICS = new FrmStatStudentStatistics
                     {

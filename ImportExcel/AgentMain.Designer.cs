@@ -207,7 +207,6 @@
             this.button118 = new System.Windows.Forms.Button();
             this.button116 = new System.Windows.Forms.Button();
             this.button114 = new System.Windows.Forms.Button();
-            this.button131 = new System.Windows.Forms.Button();
             this.button117 = new System.Windows.Forms.Button();
             this.button100 = new System.Windows.Forms.Button();
             this.button66 = new System.Windows.Forms.Button();
@@ -240,6 +239,8 @@
             this.button82 = new System.Windows.Forms.Button();
             this.button81 = new System.Windows.Forms.Button();
             this.button80 = new System.Windows.Forms.Button();
+            this.tabPage16 = new System.Windows.Forms.TabPage();
+            this.button131 = new System.Windows.Forms.Button();
             this.tabPage9.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.tabPage7.SuspendLayout();
@@ -257,6 +258,7 @@
             this.tabPage13.SuspendLayout();
             this.tabPage14.SuspendLayout();
             this.tabPage15.SuspendLayout();
+            this.tabPage16.SuspendLayout();
             this.SuspendLayout();
             // 
             // btnExit
@@ -1804,6 +1806,7 @@
             this.tabControl1.Controls.Add(this.tabPage13);
             this.tabControl1.Controls.Add(this.tabPage14);
             this.tabControl1.Controls.Add(this.tabPage15);
+            this.tabControl1.Controls.Add(this.tabPage16);
             this.tabControl1.Location = new System.Drawing.Point(12, 12);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
@@ -2197,7 +2200,6 @@
             this.tabPage14.Controls.Add(this.button118);
             this.tabPage14.Controls.Add(this.button116);
             this.tabPage14.Controls.Add(this.button114);
-            this.tabPage14.Controls.Add(this.button131);
             this.tabPage14.Controls.Add(this.button117);
             this.tabPage14.Controls.Add(this.button100);
             this.tabPage14.Controls.Add(this.button66);
@@ -2259,16 +2261,6 @@
             this.button114.Text = "編制內專任教師平均支給數額與公立學校支給數額比較表";
             this.button114.UseVisualStyleBackColor = false;
             this.button114.Click += new System.EventHandler(this.button114_Click_1);
-            // 
-            // button131
-            // 
-            this.button131.Location = new System.Drawing.Point(3, 507);
-            this.button131.Name = "button131";
-            this.button131.Size = new System.Drawing.Size(227, 50);
-            this.button131.TabIndex = 79;
-            this.button131.Text = "學生保留率";
-            this.button131.UseVisualStyleBackColor = true;
-            this.button131.Click += new System.EventHandler(this.button131_Click);
             // 
             // button117
             // 
@@ -2601,6 +2593,26 @@
             this.button80.UseVisualStyleBackColor = true;
             this.button80.Click += new System.EventHandler(this.button80_Click);
             // 
+            // tabPage16
+            // 
+            this.tabPage16.Controls.Add(this.button131);
+            this.tabPage16.Location = new System.Drawing.Point(4, 22);
+            this.tabPage16.Name = "tabPage16";
+            this.tabPage16.Size = new System.Drawing.Size(1142, 622);
+            this.tabPage16.TabIndex = 15;
+            this.tabPage16.Text = "學生基本資料庫";
+            this.tabPage16.UseVisualStyleBackColor = true;
+            // 
+            // button131
+            // 
+            this.button131.Location = new System.Drawing.Point(3, 3);
+            this.button131.Name = "button131";
+            this.button131.Size = new System.Drawing.Size(227, 50);
+            this.button131.TabIndex = 80;
+            this.button131.Text = "學士班以下就學穩定率-以「校(含學制班別)」統計-以「校」統計";
+            this.button131.UseVisualStyleBackColor = true;
+            this.button131.Click += new System.EventHandler(this.button131_Click_1);
+            // 
             // AgentMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -2627,6 +2639,7 @@
             this.tabPage13.ResumeLayout(false);
             this.tabPage14.ResumeLayout(false);
             this.tabPage15.ResumeLayout(false);
+            this.tabPage16.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -2840,9 +2853,10 @@
         private System.Windows.Forms.Button button128;
         private System.Windows.Forms.Button button129;
         private System.Windows.Forms.Button button130;
-        private System.Windows.Forms.Button button131;
         private System.Windows.Forms.Button button118;
         private System.Windows.Forms.Button button116;
         private System.Windows.Forms.Button button114;
+        private System.Windows.Forms.TabPage tabPage16;
+        private System.Windows.Forms.Button button131;
     }
 }
