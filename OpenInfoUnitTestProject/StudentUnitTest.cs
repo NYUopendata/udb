@@ -1194,5 +1194,60 @@ namespace OpenInfoUnitTestProject
             HeipDb.Dispose();HeipTestDb.Dispose();
         }
 
+		[TestMethod]
+		public void 學16_學士班以下就學穩定率_以校學制統計()
+		{
+			if (combox.compareDB)
+			{
+				#region 比對兩個資料庫之sql_view是否一致            
+				////取用CheckDb view 確認HEIP HEIP_TEST 資料是否一致			
+				//using (CheckDBDataContext obj = new CheckDBDataContext())
+				//{
+				//    var actual3 = (from a in obj.OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW
+				//                   select a).AsQueryable().ToList().Count();
+				//    Assert.AreEqual(0, actual3);
+				//}
+				var Actual = (from opendata in HeipDb.OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW
+							  select opendata);
+				//var ActualTest = (from opendata in HeipTestDb.OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW
+				//				  select opendata);
+
+
+				//Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
+				#endregion
+			}
+
+
+			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+
+			//不能出現進設學院、附設進專資料
+			Assert.IsFalse(new StudbUniversityStudentSchoolAttendanceRateController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Equals("4TA") || x.HEIP_SYSTEM_ID.Equals("2TA")));
+
+			//應該要出現「不分學制」
+			Assert.IsTrue(new StudbUniversityStudentSchoolAttendanceRateController().FilterExecuting("").Any(x => x.HEIP_SYSTEM_ID.Equals("Other")));
+
+
+			if (combox.compareAllFilter)
+			{
+				//直接查詢全部結果
+				var actual1 = new StudbUniversityStudentSchoolAttendanceRateController().FilterExecuting(combox.DefaultPamarter()).ToList();
+				//直接勾選所有查詢條件，再查詢
+				var actual2 = new StudbUniversityStudentSchoolAttendanceRateController().FilterExecuting("").ToList();
+
+				//判斷是否有不分學制
+				Assert.IsTrue(actual2.Any(x => x.HEIP_SYSTEM_ID.Equals("Other")));
+				actual2.RemoveAll(x => x.HEIP_SYSTEM_ID.Equals("Other"));
+
+
+				//比對結果不一致：有不分學制"
+				Assert.AreEqual(actual1.Count(), actual2.Count());
+			}
+
+
+
+
+			//關閉資料庫連線
+			HeipDb.Dispose(); HeipTestDb.Dispose();
+		}
 	}
 }
