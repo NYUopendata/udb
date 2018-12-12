@@ -95,6 +95,7 @@ namespace IP_Web.Service.System
             {
                 var query = (from tblUser in db.SYS_B_USER.Where(x => x.USER_KEY.Equals(userKey))
                              join tbluniversityMtl in db.SBRD_UNIVERSITY_MTL on tblUser.ORGAN_ID equals tbluniversityMtl.STAT_UNIVERSITY_ID
+                             where tblUser.ACTIVE.Equals("Y")
                              select new { tbluniversityMtl.UNIVERSITY_KEY }).AsNoTracking().FirstOrDefault();
                 if (query != null)
                     universityKey = query.UNIVERSITY_KEY;
@@ -187,7 +188,7 @@ namespace IP_Web.Service.System
 
         public bool IsExistUser(string UserId, string Password)
         {
-            bool IsExist = GetAll().Any(x => x.USER_ID.Equals(UserId) && x.PASSWORD.Equals(PasswordGenerator.EncryptPassWordSha256(Password)));
+            bool IsExist = GetAll().Any(x => x.USER_ID.Equals(UserId) && x.PASSWORD.Equals(PasswordGenerator.EncryptPassWordSha256(Password)) && x.ACTIVE.Equals("Y"));
             return IsExist;
         }
 
