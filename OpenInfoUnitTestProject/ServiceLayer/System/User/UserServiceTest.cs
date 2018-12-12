@@ -8,7 +8,7 @@ using IP_Web.Service.System;
 using IP_Web.Service.System.Interface;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace OpenInfoUnitTestProject.ServiceLayer.System
+namespace OpenInfoUnitTestProject.ServiceLayer.System.User
 {
     [TestClass]
     public class UserServiceTest

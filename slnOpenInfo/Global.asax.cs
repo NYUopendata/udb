@@ -7,6 +7,7 @@ using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
 using IP_Web.DataAccess.Repository.DbContextFactory;
+using OpenData.App_Start;
 
 //自訂參考
 using OpenData.Controllers;
@@ -19,8 +20,7 @@ namespace OpenData
     {
         protected void Application_Start()
         {
-            
-                //string[] key =IP_Web.DataAccess.Heip.HEIPEntities.GetsysKey("SEQ_RPT", 1);
+            //string[] key =IP_Web.DataAccess.Heip.HEIPEntities.GetsysKey("SEQ_RPT", 1);
             ///fixed ASP.NET MVC version disclosure
             MvcHandler.DisableMvcResponseHeader = true;
             AreaRegistration.RegisterAllAreas();
@@ -28,7 +28,7 @@ namespace OpenData
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             //WebApiConfig.Register(GlobalConfiguration.Configuration);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
-
+            ReportCacheConfig.RegisterReportCache();
 
             ViewEngines.Engines.Clear();// 全部清除
             var customEngine = new ReportBaseViewEngine();
@@ -45,7 +45,6 @@ namespace OpenData
             handleError.Order = 0;
             //加到全域的filter中
             GlobalFilters.Filters.Add(handleError);
-
         }
 
         //public class ReportBaseViewEngine : RazorViewEngine
@@ -124,8 +123,5 @@ namespace OpenData
                 //throw new HttpException(Context.Response.StatusCode, Context.Response.Status);
             }
         }
-
-
-
     }
 }
