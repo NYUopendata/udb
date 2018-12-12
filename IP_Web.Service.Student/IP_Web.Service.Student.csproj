@@ -48,6 +48,7 @@
   <ItemGroup>
     <Compile Include="Class1.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityParticipationService.cs" />
+    <Compile Include="OpenData\Interface\IStudbUniversityStudentSchoolAttendanceRateService.cs" />
     <Compile Include="OpenData\Interface\IStatUniversityForeignGraduateStudentService.cs" />
     <Compile Include="OpenData\Interface\StatForeignGraduateStudentService.cs" />
     <Compile Include="OpenData\PageParameter\SirdStudentOutsideSchoolTrainingParameterRequest.cs" />
@@ -58,7 +59,9 @@
     <Compile Include="OpenData\PageParameter\StatForeignGraduateStudentParameterRequest.cs" />
     <Compile Include="OpenData\PageParameter\SirdUniversityParticipationParameterRequest.cs" />
     <Compile Include="OpenData\PageParameter\SirdUniversityStudentOutsideSchoolTrainingParameterRequest.cs" />
+    <Compile Include="OpenData\PageParameter\StudbUniversityStudentSchoolAttendanceRateParameterRequest.cs" />
     <Compile Include="OpenData\SirdUniversityParticipationService.cs" />
+    <Compile Include="OpenData\StudbUniversityStudentSchoolAttendanceRateService.cs" />
     <Compile Include="OpenData\StatUniversityForeignGraduateStudentService.cs" />
     <Compile Include="OpenData\StatForeignGraduateStudentService.cs" />
     <Compile Include="OpenData\ToruCard\SirdContinuingEducationAndExchangeStudentCardModel.cs" />
@@ -137,6 +140,7 @@
     <Compile Include="OpenData\StatDepartmentRegistrationRateService.cs" />
     <Compile Include="OpenData\ViewModel\StatDropOutStudentViewModel.cs" />
     <Compile Include="OpenData\ViewModel\SirdStudySituationInterscholasticViewModel.cs" />
+    <Compile Include="OpenData\ViewModel\StudbUniversityStudentSchoolAttendanceRateViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatUniversityForeignGraduateStudentViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatForeignGraduateStudentViewModel.cs" />
     <Compile Include="OpenData\ViewModel\StatStudentOverseasHKViewModel.cs" />

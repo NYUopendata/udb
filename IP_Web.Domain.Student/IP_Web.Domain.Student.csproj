@@ -62,6 +62,7 @@
     <Compile Include="OpenData\Interface\IStatDepartmentRegistrationRate.cs" />
     <Compile Include="OpenData\Interface\IStatDropOutStudent.cs" />
     <Compile Include="OpenData\Interface\ISirdFreshmanSource.cs" />
+    <Compile Include="OpenData\Interface\IStudbUniversityStudentSchoolAttendanceRate.cs" />
     <Compile Include="OpenData\Interface\SirdUniversityParticipation.cs" />
     <Compile Include="OpenData\Interface\IStatUniversityForeignGraduateStudent.cs" />
     <Compile Include="OpenData\Interface\IStatForeignGraduateStudent.cs" />
@@ -93,6 +94,7 @@
     <Compile Include="OpenData\StatDepartmentRegistrationRate.cs" />
     <Compile Include="OpenData\StatDropOutStudent.cs" />
     <Compile Include="OpenData\SirdFreshmanSource.cs" />
+    <Compile Include="OpenData\StudbUniversityStudentSchoolAttendanceRate.cs" />
     <Compile Include="OpenData\StatUniversityForeignGraduateStudent.cs" />
     <Compile Include="OpenData\StatForeignGraduateStudent.cs" />
     <Compile Include="OpenData\StatStudentChina.cs" />
