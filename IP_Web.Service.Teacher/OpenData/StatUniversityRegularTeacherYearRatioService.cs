@@ -78,7 +78,10 @@ namespace IP_Web.Service.Teacher.OpenData
 			int Year = 0;
 			if (IsAuthenticated)
 			{
-				 Year = GetAllbyMemory(ExportSheetFormName(IsAuthenticated), (x => x.ACTIVE.Equals("N"))).FirstOrDefault().YEAR;
+				//GetAllbyMemory 異常 會抓到106年度
+				//Year = FilterExecuting(null).FirstOrDefault().YEAR;
+				Year = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N")).FirstOrDefault().YEAR;
+				
 			}
 			else
 			{
