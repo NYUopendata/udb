@@ -58,7 +58,7 @@
                     @{int Year = 104;
                         if (Model.DataList != null)
                         {
-                            Year = Model.DataList.ToList().FirstOrDefault().YEAR;
+                            Year = Model.DataList.ToList().FirstOrDefault().YEAR-2;
                         }
                     }
                     <th class="text-center" colspan="3" style="vertical-align:middle">@string.Format("{0}學年度", Year)    </th>
