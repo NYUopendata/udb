@@ -15,14 +15,13 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.ReportBase
 {
-
     public class ReportOperatorService : ServiceBase<ReportOperatorViewModel, SBR_REPORT_OPERATOR, ReportOperator, SBR_REPORT_OPERATOR_LOG>, IReportOperatorService
     {
         public ReportOperatorService()
             : this(new ReportOperator(), new ReportOperatorLog())
         {
-
         }
+
         public ReportOperatorService(ReportOperator rptgroup, ReportOperatorLog log)
             : base(rptgroup, log)
         { }
@@ -43,10 +42,9 @@ namespace IP_Web.Service.ReportBase
                 var query = (from tblReportOperator in db.SBR_REPORT_OPERATOR.Where(whereCondition)
                              join tblReportDisplay in db.SBR_REPORT_DISPLAY on tblReportOperator.REPORT_DISPLAY_KEY equals tblReportDisplay.REPORT_DISPLAY_KEY
                              join tblUserGroup in db.SYS_B_USER_GROUP on tblReportOperator.OPERATOR_KEY equals tblUserGroup.USER_GROUP_KEY
-                             //join tblUserGroupMatch in db.SYS_B_USER_GROUP_MATCH on tblUserGroup.USER_GROUP_KEY equals tblUserGroupMatch.USER_GROUP_KEY
-                             //join tbluser in db.SYS_B_USER on tblUserGroupMatch.USER_KEY equals tbluser.USER_KEY
-                             //join tblUnversityMtl in db.SBRD_UNIVERSITY_MTL on tbluser.ORGAN_ID equals tblUnversityMtl.STAT_UNIVERSITY_ID
-                             where tblReportOperator.ACTIVE.Equals("Y")&& tblReportOperator.OPERATOR_TYPE.Equals("Group")
+                             join tblUserGroupMatch in db.SYS_B_USER_GROUP_MATCH on tblUserGroup.USER_GROUP_KEY equals tblUserGroupMatch.USER_GROUP_KEY
+                             join tbluser in db.SYS_B_USER on tblUserGroupMatch.USER_KEY equals tbluser.USER_KEY
+                             where tblReportOperator.ACTIVE.Equals("Y") && tblReportOperator.OPERATOR_TYPE.Equals("Group")
                              //orderby tblUnversityMtl.STAT_UNIVERSITY_ID
                              select new ReportOperatorViewModel()
                              {
@@ -58,8 +56,9 @@ namespace IP_Web.Service.ReportBase
                                  REPORT_NAME = tblReportDisplay.REPORT_NAME,
                                  OPERATOR_ID = tblUserGroup.USER_GROUP_ID,
                                  OPERATOR_NAME = tblUserGroup.USER_GROUP_NAME,
-                                 //OPERATOR_ID = tblUnversityMtl.STAT_UNIVERSITY_ID,
-                                 //OPERATOR_NAME = tblUnversityMtl.UNIVERSITY_CHT_NAME,
+                                 USER_KEY = tbluser.USER_KEY,
+                                 USER_ID = tbluser.USER_ID,
+                                 USER_NAME = tbluser.USER_NAME,
                                  OPERATOR_TYPE = tblReportOperator.OPERATOR_TYPE,
                                  OPERATOR_STATUS = tblReportOperator.OPERATOR_STATUS,
                                  ACTIVE = tblReportOperator.ACTIVE,
@@ -85,5 +84,10 @@ namespace IP_Web.Service.ReportBase
             ReportOperatorViewModel model = this.GetAll(x => x.REPORT_OPERATOR_KEY.Equals(pk)).FirstOrDefault();
             return model;
         }
-	}
+
+        public bool IsReportAuditOperator(string UserKey)
+        {
+            throw new NotImplementedException();
+        }
+    }
 }

@@ -13,8 +13,10 @@ namespace IP_Web.Service.ReportBase.ViewModel
     {
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int RPT_SEQ { get; set; }
+
         [Key]
         public string REPORT_OPERATOR_KEY { get; set; }
+
         [Display(Name = "修改次數")]
         public int REPORT_OPERATOR_SERIAL_KEY { get; set; }
 
@@ -26,6 +28,7 @@ namespace IP_Web.Service.ReportBase.ViewModel
         [Display(Name = "表冊代碼")]
         [DataType(DataType.Text)]
         public string REPORT_ID { get; set; }
+
         [Display(Name = "表冊名稱")]
         [DataType(DataType.Text)]
         public string REPORT_NAME { get; set; }
@@ -38,13 +41,21 @@ namespace IP_Web.Service.ReportBase.ViewModel
         [Display(Name = "學校代碼")]
         [DataType(DataType.Text)]
         public string OPERATOR_ID { get; set; }
+
         [Display(Name = "學校名稱")]
         [DataType(DataType.Text)]
         public string OPERATOR_NAME { get; set; }
 
+        public string USER_KEY { get; set; }
+
+        public string USER_ID { get; set; }
+
+        public string USER_NAME { get; set; }
+
         [Display(Name = "操作者分類")]
         [DataType(DataType.Text)]
         public string OPERATOR_TYPE { get; set; }
+
         [Display(Name = "操作者身份")]
         [DataType(DataType.Text)]
         public string OPERATOR_STATUS { get; set; }
