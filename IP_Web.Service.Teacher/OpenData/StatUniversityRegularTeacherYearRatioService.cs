@@ -75,23 +75,30 @@ namespace IP_Web.Service.Teacher.OpenData
 
         public override string[] ExportSheetHeader(bool IsAuthenticated)
         {
-            if (IsAuthenticated)
-            {
-                string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-                        ,"專任教師數107學年度", "專任教師數106學年度" , "專任教師數105學年度",  "專任教師數104學年度"
-                         ,"專任教師增減比率(%) 107學年度", "專任教師增減比率(%) 106學年度" , "專任教師增減比率(%) 105學年度"
-                };
-                return sheet_header;
-            }
-            else
-            {
-                string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-                        ,"專任教師數106學年度", "專任教師數105學年度" , "專任教師數104學年度",  "專任教師數103學年度"
-                         ,"專任教師增減比率(%) 106學年度", "專任教師增減比率(%) 105學年度" , "專任教師增減比率(%) 104學年度"
-                };
-                return sheet_header;
-            }
-        }
+			int Year = 0;
+			if (IsAuthenticated)
+			{
+				 Year = GetAllbyMemory(ExportSheetFormName(IsAuthenticated), (x => x.ACTIVE.Equals("N"))).FirstOrDefault().YEAR;
+			}
+			else
+			{
+				 Year = GetAllbyMemory(ExportSheetFormName(IsAuthenticated), (x => x.ACTIVE.Equals("Y"))).FirstOrDefault().YEAR;
+			}			
+
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+						,string.Format("專任教師數{0}學年度",Year)
+						,string.Format("專任教師數{0}學年度",Year-1)
+						,string.Format("專任教師數{0}學年度",Year-2)
+						,string.Format("專任教師數{0}學年度",Year-3)
+						,string.Format("專任教師增減比率(%) {0}學年度",Year)
+						,string.Format("專任教師增減比率(%) {0}學年度",Year-1)
+						,string.Format("專任教師增減比率(%) {0}學年度",Year-2)
+				};
+			return sheet_header;
+
+
+
+		}
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

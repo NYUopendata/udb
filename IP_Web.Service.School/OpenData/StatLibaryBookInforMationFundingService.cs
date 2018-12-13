@@ -72,26 +72,30 @@ namespace IP_Web.Service.School.OpenData
 
         public override string[] ExportSheetHeader(bool IsAuthenticated)
         {
-            if (IsAuthenticated)
-            {
-                string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-                        ,"105學年度購買圖書經費","105學年度學生數","105學年度每生平均圖書經費"
-                        ,"104學年度購買圖書經費","104學年度學生數","104學年度每生平均圖書經費"
-                        ,"103學年度購買圖書經費","103學年度學生數","103學年度每生平均圖書經費"
-                        ,"近3學年度購買圖書經費之平均"
-                };
-                return sheet_header;
-            }
-            else
-            {
-                string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-                        ,"104學年度購買圖書經費","104學年度學生數","104學年度每生平均圖書經費"
-                        ,"103學年度購買圖書經費","103學年度學生數","103學年度每生平均圖書經費"
-                        ,"102學年度購買圖書經費","102學年度學生數","102學年度每生平均圖書經費"
-                        ,"近3年購買圖書經費之平均"
-                };
-                return sheet_header;
-            }
+			int Year = 0;
+			if (IsAuthenticated)
+			{
+				Year = GetAllbyMemory(ExportSheetFormName(IsAuthenticated), (x => x.ACTIVE.Equals("N"))).FirstOrDefault().YEAR;
+			}
+			else
+			{
+				Year = GetAllbyMemory(ExportSheetFormName(IsAuthenticated), (x => x.ACTIVE.Equals("Y"))).FirstOrDefault().YEAR;
+			}
+
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+						,string.Format("105學年度購買圖書經費",Year-2)
+						,string.Format("105學年度學生數",Year-2)
+						,string.Format("105學年度每生平均圖書經費",Year-2)
+						,string.Format("104學年度購買圖書經費",Year-3)
+						,string.Format("104學年度學生數",Year-3)
+						,string.Format("104學年度每生平均圖書經費",Year-3)
+						,string.Format("103學年度購買圖書經費",Year-4)
+						,string.Format("103學年度學生數",Year-4)
+						,string.Format("103學年度每生平均圖書經費",Year-4)
+						,"近3學年度購買圖書經費之平均"
+				};
+			return sheet_header;
+		
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
