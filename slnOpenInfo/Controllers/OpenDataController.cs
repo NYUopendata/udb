@@ -163,16 +163,18 @@ namespace OpenData.Controllers
             EduSystemViewModel.EDU_SYSTEM = HEIP_SYSTEM_ID;
             EduSystemViewModel.EDU_SYSTEM_NAME = HEIP_SYSTEM_NAME;
             StatStudentService StatStudent = new StatStudentService();
-            var SchoolList = StatStudent.FilterExecuting(string.Empty).Select(stat => new
-            {
-                YEAR = stat.YEAR.ToString(),
-                SEMESTER = stat.SEMESTER.ToString(),
-                UNIVERSITY_KEY = stat.UNIVERSITY_KEY,
-                UNIVERSITY_ID = stat.UNIVERSITY_ID,
-                UNIVERSITY_KIND = stat.BUILD_TYPE_NAME,
-                UNIVERSITY_TYPE = stat.UNIVERSITY_TYPE_NAME,
-                UNIVERSITY_NAME = stat.UNIVERSITY_NAME
-            }).Distinct().OrderBy(x => x.UNIVERSITY_ID);
+            var SchoolList = StatStudent.FilterExecuting(string.Empty)
+                .Where(x => x.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID) && x.UNIVERSITY_TYPE_ID != "Air")
+                .Select(stat => new
+                {
+                    YEAR = stat.YEAR.ToString(),
+                    SEMESTER = stat.SEMESTER.ToString(),
+                    UNIVERSITY_KEY = stat.UNIVERSITY_KEY,
+                    UNIVERSITY_ID = stat.UNIVERSITY_ID,
+                    UNIVERSITY_KIND = stat.BUILD_TYPE_NAME,
+                    UNIVERSITY_TYPE = stat.UNIVERSITY_TYPE_NAME,
+                    UNIVERSITY_NAME = stat.UNIVERSITY_NAME
+                }).Distinct().OrderBy(x => x.UNIVERSITY_ID);
             EduSystemViewModel.EduSystem_School_List = SchoolList.Select(x => new UniversityListViewModel
             {
                 YEAR = x.YEAR.ToString(),
