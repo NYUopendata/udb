@@ -1,5 +1,4 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_LayoutFormFilter.cshtml";
 }
 @using IP_Web.ReportBase.FormModel
@@ -11,7 +10,6 @@
     <h3 class="panel-title">@Model.FormName</h3>
 }
 
-
 @section FilterContent
 {
     <div class="form-horizontal">
@@ -21,10 +19,6 @@
                 @*@Html.DropDownList("ddlPeriodList", ViewBag.PeriodList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "請選擇" })*@
                 <select id="ddlYearList" class="selectpicker" multiple title="請選擇">
                     <option value="105">105</option>
-                    @if (User.Identity.IsAuthenticated)
-                    {
-                        <option value="106">106</option>
-                    }
                 </select>
             </div>
         </div>
@@ -33,7 +27,7 @@
             <label class="control-label col-sm-2" for="ddlSemesterList">學期：</label>
             <div class="col-sm-10">
                 @*@Html.DropDownList("ddlPeriodList", ViewBag.PeriodList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "請選擇" })*@
-                <select id="ddlSemesterList" class="selectpicker" multiple title="請選擇" data-actions-box = "true">
+                <select id="ddlSemesterList" class="selectpicker" multiple title="請選擇" data-actions-box="true">
                     <option value="1">1</option>
                     <option value="2">2</option>
                 </select>
@@ -44,7 +38,6 @@
             <label class="control-label col-sm-2" for="ddlBuildTypeList">設立別：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddlBuildTypeList", ViewBag.BuildTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
-
             </div>
         </div>
         <hr />
@@ -95,12 +88,11 @@
             <div class="col-sm-10 pull-right">
                 <div class="submit">
                     @*<button type="button" class="btn btn-primary" id="QueryData" onclick="QueryData()" title="查詢" value="查詢" />*@
-                    <a href="#"  class="btn btn-primary" id="QueryData"  title="查詢"  onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </a>
+                    <a href="#" class="btn btn-primary" id="QueryData" title="查詢" onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </a>
                 </div>
             </div>
         </div>
     </div>
-
 
 }
 
@@ -201,7 +193,7 @@
         var departmentName = $("#DepartmentName").val();
         var eduSystemList = $('#ddlEduSystem').selectpicker('val');
         var genderList = $('#ddlGender').selectpicker('val');
-        
+
         var pageSize = $("#PageSize").val();
         parameters = JSON.stringify({
             Year: year
@@ -216,6 +208,6 @@
             , PageNumber: pagenumber
         });
         return parameters;
-    }    
+    }
     </script>
 }

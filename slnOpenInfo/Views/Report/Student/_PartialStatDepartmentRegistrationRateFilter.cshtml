@@ -12,7 +12,6 @@
     <h3 class="panel-title">@Model.FormName</h3>
 }
 
-
 @section FilterContent
 {
     <div class="form-horizontal">
@@ -22,10 +21,6 @@
                 @*@Html.DropDownList("ddlPeriodList", ViewBag.PeriodList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "請選擇" })*@
                 <select id="ddlYearList" class="selectpicker" multiple title="請選擇">
                     <option value="106">106</option>
-                    @if (User.Identity.IsAuthenticated)
-                    {
-                        <option value="106">106</option>
-                    }
                 </select>
             </div>
         </div>
@@ -77,12 +72,11 @@
             <div class="col-sm-10 pull-right">
                 <div class="submit">
                     @*<button type="button" class="btn btn-primary" id="QueryData" onclick="QueryData()" title="查詢" value="查詢" />*@
-                    <a href="#"  class="btn btn-primary" id="QueryData"  title="查詢"  onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </a>
+                    <a href="#" class="btn btn-primary" id="QueryData" title="查詢" onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </a>
                 </div>
             </div>
         </div>
     </div>
-
 
 }
 
