@@ -32,7 +32,9 @@ namespace IP_Web.Service.System
 
         public SysUserService(SysUser user, SysUserLog userlog)
             : base(user, userlog)
-        { }
+        {
+            ResultList = new Result();
+        }
 
         private List<SysUserAuthorizedFunctionViewModel> _FilterResult;
 
@@ -195,7 +197,6 @@ namespace IP_Web.Service.System
         private bool IsResetPassWordSuccess(string UserId, string PassWord)
         {
             SysUserViewModel objUser = base.GetSingle(x => x.USER_ID.Equals(UserId));
-
             objUser.USER_SERIAL_KEY = objUser.USER_SERIAL_KEY + 1;
             objUser.PASSWORD = PasswordGenerator.EncryptPassWordSha256(PassWord);
             objUser.TRX_DATE = IPEntities.GetSysDateTime();
