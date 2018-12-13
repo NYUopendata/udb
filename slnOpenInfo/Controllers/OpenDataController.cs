@@ -167,7 +167,6 @@ namespace OpenData.Controllers
                 .Where(x => x.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID) && x.UNIVERSITY_TYPE_ID != "Air")
                 .Select(stat => new
                 {
-                    YEAR = stat.YEAR.ToString(),
                     SEMESTER = stat.SEMESTER.ToString(),
                     UNIVERSITY_KEY = stat.UNIVERSITY_KEY,
                     UNIVERSITY_ID = stat.UNIVERSITY_ID,
@@ -177,7 +176,6 @@ namespace OpenData.Controllers
                 }).Distinct().OrderBy(x => x.UNIVERSITY_ID);
             EduSystemViewModel.EduSystem_School_List = SchoolList.Select(x => new UniversityListViewModel
             {
-                YEAR = x.YEAR.ToString(),
                 SEMESTER = x.SEMESTER.ToString(),
                 UNIVERSITY_KEY = x.UNIVERSITY_KEY,
                 UNIVERSITY_ID = x.UNIVERSITY_ID,
