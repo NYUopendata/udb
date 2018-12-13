@@ -162,32 +162,39 @@ namespace OpenData.Controllers
 
             EduSystemViewModel.EDU_SYSTEM = HEIP_SYSTEM_ID;
             EduSystemViewModel.EDU_SYSTEM_NAME = HEIP_SYSTEM_NAME;
-
-            //EduSystemViewModel.EduSystem_School_List = (from stat in HeipDb.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW
+            StatStudentService StatStudent = new StatStudentService();
+            var SchoolList = StatStudent.FilterExecuting(string.Empty).Select(stat => new
+            {
+                YEAR = stat.YEAR.ToString(),
+                SEMESTER = stat.SEMESTER.ToString(),
+                UNIVERSITY_KEY = stat.UNIVERSITY_KEY,
+                UNIVERSITY_ID = stat.UNIVERSITY_ID,
+                UNIVERSITY_KIND = stat.BUILD_TYPE_NAME,
+                UNIVERSITY_TYPE = stat.UNIVERSITY_TYPE_NAME,
+                UNIVERSITY_NAME = stat.UNIVERSITY_NAME
+            }).Distinct().OrderBy(x => x.UNIVERSITY_ID);
+            EduSystemViewModel.EduSystem_School_List = SchoolList.Select(x => new UniversityListViewModel
+            {
+                YEAR = x.YEAR.ToString(),
+                SEMESTER = x.SEMESTER.ToString(),
+                UNIVERSITY_KEY = x.UNIVERSITY_KEY,
+                UNIVERSITY_ID = x.UNIVERSITY_ID,
+                UNIVERSITY_KIND = x.UNIVERSITY_KIND,
+                UNIVERSITY_TYPE = x.UNIVERSITY_TYPE,
+                UNIVERSITY_NAME = x.UNIVERSITY_NAME
+            }).ToList();
+            //EduSystemViewModel.EduSystem_School_List = (from stat in StatStudent.GetAll()
             //                                            .Where(x => x.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID) & x.UNIVERSITY_TYPE_ID != "Air")
+            //                                            //where stat.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID)
             //                                            select new UniversityListViewModel
             //                                            {
             //                                                YEAR = stat.YEAR.ToString(),
             //                                                SEMESTER = stat.SEMESTER.ToString(),
-            //                                                UNIVERSITY_KEY = stat.UNIVERSITY_KEY,
             //                                                UNIVERSITY_ID = stat.UNIVERSITY_ID,
             //                                                UNIVERSITY_KIND = stat.BUILD_TYPE_NAME,
             //                                                UNIVERSITY_TYPE = stat.UNIVERSITY_TYPE_NAME,
             //                                                UNIVERSITY_NAME = stat.UNIVERSITY_NAME
             //                                            }).Distinct().OrderBy(x => x.UNIVERSITY_ID).ToList();
-            StatStudentService StatStudent = new StatStudentService();
-            EduSystemViewModel.EduSystem_School_List = (from stat in StatStudent.FilterExecuting("")
-                                                        .Where(x => x.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID) & x.UNIVERSITY_TYPE_ID != "Air" & x.ACTIVE == "Y")
-                                                            //where stat.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID)
-                                                        select new UniversityListViewModel
-                                                        {
-                                                            YEAR = stat.YEAR.ToString(),
-                                                            SEMESTER = stat.SEMESTER.ToString(),
-                                                            UNIVERSITY_ID = stat.UNIVERSITY_ID,
-                                                            UNIVERSITY_KIND = stat.BUILD_TYPE_NAME,
-                                                            UNIVERSITY_TYPE = stat.UNIVERSITY_TYPE_NAME,
-                                                            UNIVERSITY_NAME = stat.UNIVERSITY_NAME
-                                                        }).Distinct().OrderBy(x => x.UNIVERSITY_ID).ToList();
             return View(EduSystemViewModel);
         }
 
