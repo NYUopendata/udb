@@ -6,15 +6,7 @@
 }
 @section HeaderContent
 {
-    @*<h1>
-            Sidebar Collapsed
-            <small>Layout with collapsed sidebar on load</small>
-        </h1>*@
-    @*<ol class="breadcrumb">
-            <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-            <li><a href="#">Layout</a></li>
-            <li class="active">Collapsed Sidebar</li>
-        </ol>*@
+
 }
 @section MainContent
 {
@@ -27,9 +19,9 @@
             <h1 class="text-center fontJhengHei">資訊公開檢核流程</h1>
         </div>
         <div class="container">
-            <h2 class="page-header fontJhengHei">Step 1: 下載操作流程手冊</h2>
-
-            <a class=" btn alert-success text-white fa-2x " href="@Url.RouteUrl( new { controller = "Home", action = "OperationManualDownload", FileName = "資訊公開檢核操作手冊" })">手冊下載 <i class="glyphicon glyphicon-file"></i></a>
+            <h2 class="page-header fontJhengHei">Step 1: 下載操作流程手冊；資訊公開指標手冊</h2>
+            <a class=" btn alert-success text-white fa-2x " href="@Url.RouteUrl( new { controller = "Home", action = "OperationManualDownload", FileName = "資訊公開檢核操作手冊" })">操作手冊下載 <i class="glyphicon glyphicon-file"></i></a>
+            <a class=" btn alert-success text-white fa-2x " href="@Url.RouteUrl( new { controller = "Home", action = "OperationManualDownload", FileName = "107學年度資訊公開指標手冊" })">指標手冊下載 <i class="glyphicon glyphicon-file"></i></a>
         </div>
         <div class="container">
             <h2 class="page-header fontJhengHei">Step 2: 第一階段公開表冊數據確認是否與資料提供單位一致</h2>
