@@ -55,30 +55,18 @@
 
                 </tr>
                 <tr>
-                    @if (User.Identity.IsAuthenticated)
-                    {
-                        <th class="text-center" colspan="3" style="vertical-align:middle">
-                            105學年度
-                        </th>
-                        <th class="text-center" colspan="3" style="vertical-align:middle">
-                            104學年度
-                        </th>
-                        <th class="text-center" colspan="3" style="vertical-align:middle">
-                            103學年度
-                        </th>
+                    @{int Year = 104;
+                        if (Model.DataList != null)
+                        {
+                            Year = Model.DataList.ToList().FirstOrDefault().YEAR;
+                        }
                     }
-                    else
-                    {
-                        <th class="text-center" colspan="3" style="vertical-align:middle">
-                            104學年度
-                        </th>
-                        <th class="text-center" colspan="3" style="vertical-align:middle">
-                            103學年度
-                        </th>
-                        <th class="text-center" colspan="3" style="vertical-align:middle">
-                            102學年度
-                        </th>
-                    }
+                    <th class="text-center" colspan="3" style="vertical-align:middle">@string.Format("{0}學年度", Year)    </th>
+                    <th class="text-center" colspan="3" style="vertical-align:middle">@string.Format("{0}學年度", Year - 1)  </th>
+                    <th class="text-center" colspan="3" style="vertical-align:middle">@string.Format("{0}學年度", Year - 2)</th>
+
+
+
 
                     <th class="text-center" rowspan="2" style="vertical-align:middle">
                         近3學年度購買圖書經費之平均(單位：元)

@@ -52,26 +52,20 @@
                     </th>
                 </tr>
                 <tr>
-                    @if (User.Identity.IsAuthenticated)
-    {
-                <th class="text-center" style="vertical-align:middle">107學年度</th>
-                <th class="text-center" style="vertical-align:middle">106學年度</th>
-                <th class="text-center" style="vertical-align:middle">105學年度</th>
-                <th class="text-center" style="vertical-align:middle">104學年度</th>
-                <th class="text-center" style="vertical-align:middle">107學年度</th>
-                <th class="text-center" style="vertical-align:middle">106學年度</th>
-                <th class="text-center" style="vertical-align:middle">105學年度</th>
-}
-else
-{
-                <th class="text-center" style="vertical-align:middle">106學年度</th>
-                <th class="text-center" style="vertical-align:middle">105學年度</th>
-                <th class="text-center" style="vertical-align:middle">104學年度</th>
-                <th class="text-center" style="vertical-align:middle">103學年度</th>
-                <th class="text-center" style="vertical-align:middle">106學年度</th>
-                <th class="text-center" style="vertical-align:middle">105學年度</th>
-                <th class="text-center" style="vertical-align:middle">104學年度</th>
-}
+                    @{int Year = 106;
+                        if(Model.DataList != null)
+                        {
+                            Year = Model.DataList.ToList().FirstOrDefault().YEAR;
+                        }
+                        }
+                    <th class="text-center" style="vertical-align:middle">@string.Format("{0}學年度", Year)    </th>
+                    <th class="text-center" style="vertical-align:middle">@string.Format("{0}學年度", Year - 1)  </th>
+                    <th class="text-center" style="vertical-align:middle">@string.Format("{0}學年度", Year - 2)</th>
+                    <th class="text-center" style="vertical-align:middle">@string.Format("{0}學年度", Year - 3)</th>
+                    <th class="text-center" style="vertical-align:middle">@string.Format("{0}學年度", Year)    </th>
+                    <th class="text-center" style="vertical-align:middle">@string.Format("{0}學年度", Year - 1)  </th>
+                    <th class="text-center" style="vertical-align:middle">@string.Format("{0}學年度", Year - 2)</th>
+
 
                 </tr>
 
