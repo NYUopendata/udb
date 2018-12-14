@@ -117,6 +117,7 @@
         <EntityTypeShape EntityType="IPModel.SYS_B_TEACHER_WRONG" Width="1.5" PointX="27.375" PointY="34.75" />
         <EntityTypeShape EntityType="IPModel.SYS_B_NOTICE" Width="1.5" PointX="19.375" PointY="13.75" />
         <EntityTypeShape EntityType="IPModel.SYS_B_NOTICE_LOG" Width="1.5" PointX="35.375" PointY="0.75" />
+        <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_FORM_AUDIT_RESULT" Width="1.5" PointX="35.375" PointY="6.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

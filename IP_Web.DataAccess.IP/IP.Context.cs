@@ -139,6 +139,7 @@ namespace IP_Web.DataAccess.IP
         public virtual DbSet<SYS_B_TEACHER_WRONG> SYS_B_TEACHER_WRONG { get; set; }
         public virtual DbSet<SYS_B_NOTICE> SYS_B_NOTICE { get; set; }
         public virtual DbSet<SYS_B_NOTICE_LOG> SYS_B_NOTICE_LOG { get; set; }
+        public virtual DbSet<QA_OPENDATA_STAT_FORM_AUDIT_RESULT> QA_OPENDATA_STAT_FORM_AUDIT_RESULT { get; set; }
     
         public virtual int CREATE_UNIVERSITY(string uNIVERSITY_KEY, Nullable<int> uNIVERSITY_SERIAL_KEY, string rPT_MST_KEY, string cUSTOMIEZ_UNIVERSITY_ID, string uNIVERSITY_ID, string uNIVERSITY_TYPE, string uNIVERSITY_KIND, string uNIVERSITY_SORT, string uNIVERSITY_NAME, string sHORT_NAME, string eNGLISH_NAME, string wEB_ADDRESS, string cOMMENT, string iMPORT_TYPE, string aCTIVE, string tRX_DATE, string tRX_USER_KEY, Nullable<int> tRX_USER_SERIAL_KEY)
         {
