@@ -27,6 +27,7 @@ using IP_Web.Service.Research.OpenData;
 using IP_Web.Service.School.OpenData;
 using IP_Web.DataAccess.Heip;
 using IP_Web.DataAccess.IP;
+using System.IO;
 
 namespace ExportExcel
 {
@@ -39,7 +40,7 @@ namespace ExportExcel
 		{
 			InitializeComponent();
 		}
-
+		
 		private HEIPEntities HeipDb = new HEIPEntities();
 		private IPEntities IpDb = new IPEntities();
 
@@ -52,37 +53,34 @@ namespace ExportExcel
 					,"學校別"
 					,"統計處學校代碼"
 					,"學校名稱"
-					,"表冊類別"
-					,"REPORT_ID"
+					,"表冊類別"					
 					,"REPORT_NAME"
 					,"ERROR_ID"
 					,"COMMENT"
-					,"TRX_DATE"
-					,"GROUP_SEQ"
-					,"REPORT_SEQ"
+					,"TRX_DATE"					
 			};
 			string[] ReportColumn = { "YEAR"
 					,"BUILD_TYPE_NAME"
 					,"UNIVERSITY_TYPE_NAME"
 					,"STAT_UNIVERSITY_ID"
 					,"UNIVERSITY_CHT_NAME"
-					,"GROUP_NAME"
-					,"REPORT_ID"
+					,"GROUP_NAME"					
 					,"REPORT_NAME"
 					,"ERROR_ID"
 					,"COMMENT"
 					,"TRX_DATE"
-					,"GROUP_SEQ"
-					,"REPORT_SEQ"
+					
 			};					
 
-			var FilterData = IpDb.QA_OPENDATA_STAT_FORM_AUDIT_RESULT.ToList();
+			var FilterData = IpDb.QA_OPENDATA_STAT_FORM_AUDIT_RESULT.OrderBy(x => x.GROUP_SEQ).ThenBy(x => x.REPORT_SEQ).ToList();
 
 			//ExportFile = GenerateExcel.EntityToExcel(FilterData, ReportHeader, ReportColumn, "Test");
 
 			foreach (var item in IpDb.QA_OPENDATA_STAT_FORM_CURRENT_STATUS)
 			{
-				ExportFile = GenerateExcel.EntityToExcel(FilterData.Where(x => x.STAT_UNIVERSITY_ID == item.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, "檢核表", item.UNIVERSITY_CHT_NAME);
+				GenerateExcel.WriteLogFile(item.STAT_UNIVERSITY_ID+":"+item.UNIVERSITY_CHT_NAME);
+				ExportFile = GenerateExcel.EntityToExcel(FilterData.Where(x => x.STAT_UNIVERSITY_ID == item.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, "檢核表", item.STAT_UNIVERSITY_ID + item.UNIVERSITY_CHT_NAME);
+				
 			}
 
 			MessageBox.Show("匯出完成");
@@ -120,6 +118,8 @@ namespace ExportExcel
 			};
 		}
 
+
+		
 
 
 	}
@@ -326,6 +326,7 @@ namespace ExportExcel
 			var ExcelField = sheet_header;
 			int iStats_Row = 0, iStart_Row = 0, iEnds_Row = 0;
 			var strLength = 0;
+			string message = "";
 
 			GemBox.Spreadsheet.SpreadsheetInfo.SetLicense("EUZ7-XW8V-BDKD-ROCW");
 			ExcelFile obj_Exel = new ExcelFile();
@@ -379,8 +380,10 @@ namespace ExportExcel
 						}
 						else
 						{
+							
 							cell = obj_Worksheet.Cells[currentRow, currentColumn].Value.ToString();
-
+							message = cell;
+							WriteLogFile(message);
 							//若為燈號欄位將cell值轉換顏色
 							if (column.IndexOf("LIGHT") > 0)
 							{
@@ -438,7 +441,7 @@ namespace ExportExcel
 						//偶數行換色與積數行換色
 						if (currentRow % 2 == 0)
 						{
-							obj_Worksheet.Cells[currentRow, currentColumn].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(255, 255, 204));
+							obj_Worksheet.Cells[currentRow, currentColumn].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(255, 255, 255));
 						}
 						else
 						{
@@ -643,6 +646,31 @@ namespace ExportExcel
 
 			return obj_Exel; ;
 
+		}
+
+		public static void  WriteLogFile(string message)
+		{
+			//static object lockLog = new object();
+			var lockLog = "";
+
+			DateTime date = DateTime.Now;
+
+			string todaytime = date.ToString("yyyy/MM/dd HH:mm:ss");
+			string today = date.ToString("yyy-MM-dd");
+
+			if (!Directory.Exists(@"H:\Log"))
+			{
+				Directory.CreateDirectory(@"H:\Log");
+			}
+
+
+			//DownloadCout();
+
+			lock (lockLog)
+			{
+				//File.AppendAllText(@"H:\Log\" + "1" + ".txt", "\r\n" + todaytime + ":" + " " + " 下載:" + downloadcount);
+				File.AppendAllText(@"H:\Log\" + today + ".txt", "\r\n" + todaytime + ":" + message);
+			}
 		}
 	}
 }
