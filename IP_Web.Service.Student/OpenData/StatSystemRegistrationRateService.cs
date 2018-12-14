@@ -123,7 +123,7 @@ namespace IP_Web.Service.Student.OpenData
         {
             if (IsAuthenticated)
             {
-                string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "DNS_NAME","LEVEL_NAME"
+                string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "DNS_NAME","HEIP_SYSTEM_NAME"
                         , "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_10_COUNT", "D_8_COUNT", "D_9_COUNT" };
                 return columnList;
             }
