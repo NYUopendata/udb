@@ -139,7 +139,10 @@
                     }
                     else
                     {
-                        @Html.DisplayFor(modelItem => item.AuditResult.FirstOrDefault().Comment)
+                        if (item.AuditResult != null)
+                        {
+                            @Html.DisplayFor(modelItem => item.AuditResult.FirstOrDefault().Comment)
+                        }
                     }
 
                 </td>
