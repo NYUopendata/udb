@@ -65,6 +65,7 @@
     <Compile Include="Email\Interface\INotificationService.cs" />
     <Compile Include="Email\NotificationException.cs" />
     <Compile Include="Email\Template\AccountNotify.cs" />
+    <Compile Include="Email\Template\OpenDataAlarmNotify.cs" />
     <Compile Include="Email\Template\OpenDataVerifyUndoNotify.cs" />
     <Compile Include="NoticeService.cs" />
     <Compile Include="RptGeoupService.cs" />
