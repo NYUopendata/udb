@@ -31,5 +31,6 @@ namespace IP_Web.DataAccess.IP
         public string LOCAL_HOST_IP { get; set; }
         public string LOCAL_HOST_NAME { get; set; }
         public int RPT_SEQ { get; set; }
+        public string FILE_NAME { get; set; }
     }
 }

@@ -24,8 +24,9 @@ namespace OpenData.Controllers
 {
     public class HomeController : Controller
     {
-        //private HeipEntities HeipDb = new HeipEntities();
-        private HEIPEntities HeipDb = new HEIPEntities();
+		//private HeipEntities HeipDb = new HeipEntities();
+		private IPEntities IpDb = new IPEntities();
+		private HEIPEntities HeipDb = new HEIPEntities();
 
         private ProjectEntities db = new ProjectEntities();
 
@@ -49,8 +50,8 @@ namespace OpenData.Controllers
 
             IQueryable<SysNoticeViewModel> sysNoticeList = sysNotice.GetAll().Where(x => x.WEB_SITE.ToUpper().Contains("OPENDATA")).OrderByDescending(x => x.RPT_SEQ).AsQueryable();
 
-            var vNotice_List = await (from stat in HeipDb.SYS_OPENINFO_NOTICE_BOARD
-                                      select new SYS_NOTICE_BOARD
+            var vNotice_List = await (from stat in IpDb.SYS_B_NOTICE
+									  select new SYS_NOTICE_BOARD
                                       {
                                           NOTICE_KEY = stat.NOTICE_KEY,
                                           NOTICE_SERIAL_KEY = stat.NOTICE_SERIAL_KEY,

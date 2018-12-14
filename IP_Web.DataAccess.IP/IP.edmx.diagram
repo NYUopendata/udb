@@ -41,8 +41,6 @@
         <EntityTypeShape EntityType="IPModel.SYS_B_IMPORT_ERROR" Width="1.5" PointX="18.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="IPModel.SYS_B_LEVENSHTEIN" Width="1.5" PointX="18.75" PointY="4.75" IsExpanded="true" />
         <EntityTypeShape EntityType="IPModel.SYS_B_LEVENSHTEIN_DET" Width="1.5" PointX="18.75" PointY="9.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="IPModel.SYS_B_NOTICE" Width="1.5" PointX="18.75" PointY="13.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="IPModel.SYS_B_NOTICE_LOG" Width="1.5" PointX="18.75" PointY="18.75" IsExpanded="true" />
         <EntityTypeShape EntityType="IPModel.SYS_B_PERIOD" Width="1.5" PointX="20.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="IPModel.SYS_B_PERIOD_LOG" Width="1.5" PointX="0.75" PointY="20.75" IsExpanded="true" />
         <EntityTypeShape EntityType="IPModel.SYS_B_UNI_TEA" Width="1.5" PointX="12.75" PointY="20.75" IsExpanded="true" />
@@ -117,6 +115,8 @@
         <EntityTypeShape EntityType="IPModel.SYS_B_TEACHER" Width="1.5" PointX="11.375" PointY="34.75" />
         <EntityTypeShape EntityType="IPModel.SYS_B_TEACHER_LOG" Width="1.5" PointX="13.375" PointY="34.75" />
         <EntityTypeShape EntityType="IPModel.SYS_B_TEACHER_WRONG" Width="1.5" PointX="27.375" PointY="34.75" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_NOTICE" Width="1.5" PointX="19.375" PointY="13.75" />
+        <EntityTypeShape EntityType="IPModel.SYS_B_NOTICE_LOG" Width="1.5" PointX="35.375" PointY="0.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
