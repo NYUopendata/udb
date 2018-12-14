@@ -345,7 +345,7 @@ key
 , obj.GENDER
 , obj.COUNT
 , 'Y'
-, Public.YN.N.ToString(), DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
+, "-", DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return ExecuteSql;
         }
 
