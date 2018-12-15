@@ -57,7 +57,7 @@ namespace IP_Web.Service.Student.OpenData.ViewModel
         /// </summary>
         [Display(Name = "學制班別")]
         public string HEIP_SYSTEM_NAME { get; set; }
-        [Display(Name = "前一學年度1年級在學學生人數(A)")]
+        [Display(Name = "前一學年度錄取1年級在學學生人數(A)")]
         public int D_5_COUNT { get; set; }
         [Display(Name = "當學年度2年級在學學生數(B)")]
         public int D_6_COUNT { get; set; }
