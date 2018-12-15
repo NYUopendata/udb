@@ -83,6 +83,10 @@
                 <td>
                     <div class="pull-right">
 
+                        <button type="button" data-loading-text="處理中..." class="btn btn-danger" onclick="SendAlarmNotify('@item.USER_ID')">
+                            寄送數據更新通知
+                        </button>
+
                         <button type="button" data-loading-text="處理中..." class="btn btn-success" onclick="SendMail('@item.USER_ID')">
                             重設密碼
                         </button>
@@ -154,6 +158,39 @@
                         //setTimeout(function () {
                         //    $btn.button('reset');
                         //}, 100);
+                    }
+                });
+        }
+
+        function SendAlarmNotify(UserId) {
+            var $btn = $( ".btn btn-danger" );
+                $.ajax({
+                    url: '@Url.Action("SendAlarmNotify", Model.ControllerName)',
+                    data: {
+                        UserId: UserId,
+                    },
+                    type: "POST",
+                    traditional: true,
+                    async: true,
+                    success: function (htmlVal) {//執行成功的話
+                        //置換<div >裡的文字
+                        $btn.button('reset');
+                        if (!htmlVal.success) {
+                            if (htmlVal.messageUrl != null) {
+                                $("#EditFormModalDialog").show();
+                                $('#EditFormModalContent').load(htmlVal.messageUrl, function () {
+                                    $('#EditFormModal').modal({
+                                        backdrop: true,
+                                        keyboard: true
+                                    }, 'show');
+                                    $("#EditFormModal").on('hidden.bs.modal', function () {
+                                        $("#EditFormModalDialog").removeAttr("style").hide();
+                                    });
+                                    bindForm(this);
+
+                                });
+                            }
+                        }
                     }
                 });
             }

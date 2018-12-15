@@ -119,5 +119,18 @@ namespace OpenData.Areas.Backend.Controllers.System
             }
             return View("_UserList", FormModel);
         }
+
+        public ActionResult SendAlarmNotify(string UserId)
+        {
+            ISysUserService User = Service as ISysUserService;
+            result = User.SendAlarmNotify(UserId);
+            if (result != null || result.InnerResults.Count > 0)
+            {
+                TempData["Restult"] = result;
+                string messageUrl = Url.Action("_MessageBox", ControllerName, new { Result = result });
+                return Json(new { success = false, target = string.Format("{0}{1}", DisplayForm, "replacetarget"), messageUrl });
+            }
+            return View("_UserList", FormModel);
+        }
     }
 }

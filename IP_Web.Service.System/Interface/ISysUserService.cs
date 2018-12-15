@@ -22,7 +22,9 @@ namespace IP_Web.Service.System.Interface
 
         bool IsExistUser(string UserId, string Password);
 
-        Result SendPasswordMail(string UserKey);
+        Result SendPasswordMail(string UserId);
+
+        Result SendAlarmNotify(string UserId);
 
         Result ChangePassword(string UserId, string OldPassword, string NewPassword, string ConfirmPassword);
     }

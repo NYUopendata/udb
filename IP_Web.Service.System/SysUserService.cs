@@ -204,5 +204,25 @@ namespace IP_Web.Service.System
             objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;
             return base.Update(objUser).Success;
         }
+
+        public Result SendAlarmNotify(string UserId)
+        {
+            Result InfoList = new Result();
+            SysUserViewModel User = GetSingle(x => x.USER_ID.Equals(UserId));
+            OpenDataAlarmNotify AlarmNotify = new OpenDataAlarmNotify(new ContactInfo
+            {
+                JobTitle = User.JOB_TITLE,
+                Name = User.USER_NAME,
+                Subject = "資訊公開數據檢核作業，請貴校再次確認數據更新狀況",
+                Account = User.USER_ID,
+                Email = User.E_MAIL
+            })
+            {
+                CC = "opendata@yuntech.edu.tw",
+            };
+            INotificationService notificationService = new EmailService(AlarmNotify);
+            InfoList.InnerResults.AddRange(notificationService.Send().InnerResults);
+            return InfoList;
+        }
     }
 }

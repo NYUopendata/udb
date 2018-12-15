@@ -81,9 +81,12 @@
                     @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "AddNew", "AddNew", Model.ControllerName, routeValues: new { Value = ViewData["key"] }, htmlAttributes: new { data_modal = "", @class = "btn btn-primary" })*@
                     @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
                     {
+
+
                         @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "AddNew", "AddNew", Model.ControllerName
 , routeValues: new FormDataRequest { MasterPrimaryKey = Model.MasterPrimaryKey, PageSize = Model.PageSize, PageNumber = Model.PageNumber }
 , htmlAttributes: new { @class = "btn btn-primary" })
+
                     }
 
                 </div>
@@ -197,13 +200,6 @@
 
     <script type="text/javascript">
     //$('button').on('click', AjaxCorrect(qcTeacherKey, page));
-
-
-    //$("button").click(function() {
-    //    var $btn = $(this);
-    //    $btn.button('loading');
-
-    //});
 
     function AjaxCorrect(qcTeacherKey, page) {
         var $btn = $( ".btn btn-success" );
