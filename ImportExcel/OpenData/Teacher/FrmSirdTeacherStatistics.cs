@@ -684,7 +684,7 @@ key
 , obj.ADJUNT_TEACHER_APPOINTMENT_STATUS, obj.LANGUAGE_OF_TEACHING, obj.QUALIFY
 , obj.IS_BOOK, obj.IS_MANAGER, obj.ONLY_TEACHING_DCE, obj.FIRST_FULL_A, obj.HAVE_PERMANENT_JOB, obj.IS_NATIVE
 , 'Y'
-, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1, obj.EXTERNAL_TEACHER_ID == null ? "N" : obj.EXTERNAL_TEACHER_ID);
+, '-', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1, obj.EXTERNAL_TEACHER_ID == null ? "N" : obj.EXTERNAL_TEACHER_ID);
             return ExecuteSql;
         }
 
