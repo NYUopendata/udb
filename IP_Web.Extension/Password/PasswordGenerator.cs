@@ -1,4 +1,5 @@
-﻿using System;
+﻿using IP_Web.Extension.Password.Interface;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
@@ -7,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Extension
 {
-    public class PasswordGenerator
+    public class PasswordGenerator : IPasswordGenerator
     {
         private RNGCryptoServiceProvider rngp = new RNGCryptoServiceProvider();
         private byte[] rb = new byte[4];
