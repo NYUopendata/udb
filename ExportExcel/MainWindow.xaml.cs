@@ -77,7 +77,9 @@ namespace ExportExcel
 
 			};
 			var path = @"H:\Log";
-			var FilterData = (from a in IpDb.QA_OPENDATA_STAT_FORM_AUDIT_RESULT
+			var Exportpath = @"\\140.125.235.232\OpenInfo\整合平台暨一覽表\★整合平台行政相關資料\資訊公開\程式參照\Export";
+			//var Exportpath = @"H:\Export";
+			var FilterData = (from a in IpDb.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT
 								  //select a
 							  select new
 							  {
@@ -105,7 +107,7 @@ namespace ExportExcel
 			foreach (var item in IpDb.QA_OPENDATA_STAT_FORM_CURRENT_STATUS)
 			{
 				GenerateExcel.WriteLogFile(item.STAT_UNIVERSITY_ID + ":" + item.UNIVERSITY_CHT_NAME, path);
-				ExportFile = GenerateExcel.EntityToExcel(FilterData.Where(x => x.STAT_UNIVERSITY_ID == item.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, "檢核表", item.STAT_UNIVERSITY_ID + "-" + item.UNIVERSITY_CHT_NAME);
+				ExportFile = GenerateExcel.EntityToExcel(FilterData.Where(x => x.STAT_UNIVERSITY_ID == item.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, "檢核表", item.STAT_UNIVERSITY_ID + "-" + item.UNIVERSITY_CHT_NAME, Exportpath);
 
 			}
 
@@ -342,7 +344,7 @@ namespace ExportExcel
 
 
 		}
-		public static ExcelFile EntityToExcel<T>(this IEnumerable<T> enum_Object, string[] sheet_header, string[] columnList, string Table_Name, string University_Name)
+		public static ExcelFile EntityToExcel<T>(this IEnumerable<T> enum_Object, string[] sheet_header, string[] columnList, string Table_Name, string University_Name,string Exportpath)
 		{
 			var path = @"H:\Log";
 			var ExcelField = sheet_header;
@@ -529,8 +531,8 @@ namespace ExportExcel
 			//}
 			//#endregion
 
-			path = @"H:\Export";
-			var save_path = path + @"\" + University_Name + @"\";
+			
+			var save_path = Exportpath + @"\" + University_Name + @"\";
 
 			System.IO.Directory.CreateDirectory(save_path);
 
