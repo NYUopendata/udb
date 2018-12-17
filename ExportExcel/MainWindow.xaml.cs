@@ -76,9 +76,11 @@ namespace ExportExcel
 					,"TRX_DATE"
 
 			};
-			var path = @"H:\Log";
+			
 			var Exportpath = @"\\140.125.235.232\OpenInfo\整合平台暨一覽表\★整合平台行政相關資料\資訊公開\程式參照\Export";
 			//var Exportpath = @"H:\Export";
+			var Logpath = @"H:\Log";
+			
 			var FilterData = (from a in IpDb.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT
 								  //select a
 							  select new
@@ -106,10 +108,10 @@ namespace ExportExcel
 
 			foreach (var item in IpDb.QA_OPENDATA_STAT_FORM_CURRENT_STATUS)
 			{
-				GenerateExcel.WriteLogFile(item.STAT_UNIVERSITY_ID + ":" + item.UNIVERSITY_CHT_NAME, path);
+				GenerateExcel.WriteLogFile(item.STAT_UNIVERSITY_ID + ":" + item.UNIVERSITY_CHT_NAME, Logpath);
 				ExportFile = GenerateExcel.EntityToExcel(FilterData.Where(x => x.STAT_UNIVERSITY_ID == item.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, "檢核表", item.STAT_UNIVERSITY_ID + "-" + item.UNIVERSITY_CHT_NAME, Exportpath);
-
 			}
+			ExportFile = GenerateExcel.EntityToExcel(FilterData.OrderBy(x=>x.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, "檢核總表", "00_總表", Exportpath);
 
 			MessageBox.Show("匯出完成");
 		}
