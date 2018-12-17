@@ -61,7 +61,7 @@ namespace IP_Web.Service.Student.OpenData
         public override string[] ExportSheetHeader(bool IsAuthenticated)
         {
             string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "學制班別"
-					, "前一學年度錄取1年級在學學生人數(A)"  , "當學年度2年級在學學生數(B)", "前一學年度學生就學穩定率(%)(C)(C=A/B)" };
+					, "前一學年度錄取1年級在學學生人數(A)"  , "當學年度2年級在學學生數(B)", "前一學年度學生就學穩定率(%)(C)(C=B/A)" };
             return sheet_header;
         }
 
