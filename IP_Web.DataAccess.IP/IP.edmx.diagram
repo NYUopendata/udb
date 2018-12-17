@@ -92,7 +92,6 @@
         <EntityTypeShape EntityType="IPModel.SYS_B_POSTAL_CODE" Width="1.5" PointX="31.375" PointY="16.75" />
         <EntityTypeShape EntityType="IPModel.STAT_ISCED" Width="1.5" PointX="31.375" PointY="20.75" />
         <EntityTypeShape EntityType="IPModel.TEST" Width="1.5" PointX="31.375" PointY="26.75" />
-        <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_RESULT" Width="1.5" PointX="31.375" PointY="29.75" />
         <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_RESULT_LOG" Width="1.5" PointX="19.375" PointY="32.75" />
         <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_FORM" Width="1.5" PointX="21.375" PointY="32.75" />
         <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_FORM_LOG" Width="1.5" PointX="23.375" PointY="32.75" />
@@ -117,7 +116,8 @@
         <EntityTypeShape EntityType="IPModel.SYS_B_TEACHER_WRONG" Width="1.5" PointX="27.375" PointY="34.75" />
         <EntityTypeShape EntityType="IPModel.SYS_B_NOTICE" Width="1.5" PointX="19.375" PointY="13.75" />
         <EntityTypeShape EntityType="IPModel.SYS_B_NOTICE_LOG" Width="1.5" PointX="35.375" PointY="0.75" />
-        <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_FORM_AUDIT_RESULT" Width="1.5" PointX="35.375" PointY="6.75" />
+        <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_RESULT" Width="1.5" PointX="35.375" PointY="6.75" />
+        <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_FORM_AUDIT_RESULT" Width="1.5" PointX="35.375" PointY="10.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

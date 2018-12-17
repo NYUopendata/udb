@@ -46,6 +46,11 @@ namespace ExportExcel
 
 		private void Button_Click(object sender, RoutedEventArgs e)
 		{
+			Export_AuditList();
+		}
+
+		public void Export_AuditList()
+		{
 
 			ExcelFile ExportFile;
 			string[] ReportHeader = {" ","年度"
@@ -53,41 +58,61 @@ namespace ExportExcel
 					,"學校別"
 					,"統計處學校代碼"
 					,"學校名稱"
-					,"表冊類別"					
+					,"表冊類別"
 					,"REPORT_NAME"
 					,"ERROR_ID"
 					,"COMMENT"
-					,"TRX_DATE"					
+					,"TRX_DATE"
 			};
 			string[] ReportColumn = { "YEAR"
 					,"BUILD_TYPE_NAME"
 					,"UNIVERSITY_TYPE_NAME"
 					,"STAT_UNIVERSITY_ID"
 					,"UNIVERSITY_CHT_NAME"
-					,"GROUP_NAME"					
+					,"GROUP_NAME"
 					,"REPORT_NAME"
 					,"ERROR_ID"
 					,"COMMENT"
 					,"TRX_DATE"
-					
-			};					
 
-			var FilterData = IpDb.QA_OPENDATA_STAT_FORM_AUDIT_RESULT.OrderBy(x => x.GROUP_SEQ).ThenBy(x => x.REPORT_SEQ).ToList();
+			};
+			var path = @"H:\Log";
+			var FilterData = (from a in IpDb.QA_OPENDATA_STAT_FORM_AUDIT_RESULT
+								  //select a
+							  select new
+							  {
+								  //SERIALNO = a.SERIALNO,
+								  YEAR = a.YEAR,
+								  BUILD_TYPE_NAME = a.BUILD_TYPE_NAME,
+								  UNIVERSITY_TYPE_NAME = a.UNIVERSITY_TYPE_NAME,
+								  STAT_UNIVERSITY_ID = a.STAT_UNIVERSITY_ID,
+								  UNIVERSITY_CHT_NAME = a.UNIVERSITY_CHT_NAME,
+								  GROUP_NAME = a.GROUP_NAME,
+								  //REPORT_ID = a.REPORT_ID,
+								  REPORT_NAME = a.REPORT_NAME,
+								  ERROR_ID = a.ERROR_ID,
+								  COMMENT = a.COMMENT,
+								  TRX_DATE = a.TRX_DATE,
+								  GROUP_SEQ = a.GROUP_SEQ,
+								  REPORT_SEQ = a.REPORT_SEQ
+							  }
+							  ).Distinct().OrderBy(x => x.GROUP_SEQ).ThenBy(x => x.REPORT_SEQ).ToList();
+
+
 
 			//ExportFile = GenerateExcel.EntityToExcel(FilterData, ReportHeader, ReportColumn, "Test");
 
 			foreach (var item in IpDb.QA_OPENDATA_STAT_FORM_CURRENT_STATUS)
 			{
-				GenerateExcel.WriteLogFile(item.STAT_UNIVERSITY_ID+":"+item.UNIVERSITY_CHT_NAME);
-				ExportFile = GenerateExcel.EntityToExcel(FilterData.Where(x => x.STAT_UNIVERSITY_ID == item.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, "檢核表", item.STAT_UNIVERSITY_ID + item.UNIVERSITY_CHT_NAME);
-				
+				GenerateExcel.WriteLogFile(item.STAT_UNIVERSITY_ID + ":" + item.UNIVERSITY_CHT_NAME, path);
+				ExportFile = GenerateExcel.EntityToExcel(FilterData.Where(x => x.STAT_UNIVERSITY_ID == item.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, "檢核表", item.STAT_UNIVERSITY_ID + "-" + item.UNIVERSITY_CHT_NAME);
+
 			}
 
 			MessageBox.Show("匯出完成");
-
 		}
 
-		public void exxport_report()
+		public void Export_Service_Report()
 		{
 			//製作假的HttpContext
 			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
@@ -117,11 +142,7 @@ namespace ExportExcel
 				//ExportFile = GenerateExcel.EntityToExcel(aFilterData3, service.ExportSheetHeader(true), service.ExportSheetColumn(true), service.ExportSheetFormName(true), service.ExportStatisticalDefinition(true), item.UNIVERSITY_CHT_NAME);
 			};
 		}
-
-
-		
-
-
+			   		
 	}
 
 	public static class GenerateExcel
@@ -323,6 +344,7 @@ namespace ExportExcel
 		}
 		public static ExcelFile EntityToExcel<T>(this IEnumerable<T> enum_Object, string[] sheet_header, string[] columnList, string Table_Name, string University_Name)
 		{
+			var path = @"H:\Log";
 			var ExcelField = sheet_header;
 			int iStats_Row = 0, iStart_Row = 0, iEnds_Row = 0;
 			var strLength = 0;
@@ -382,8 +404,8 @@ namespace ExportExcel
 						{
 							
 							cell = obj_Worksheet.Cells[currentRow, currentColumn].Value.ToString();
-							message = cell;
-							WriteLogFile(message);
+							//message = cell;
+							//WriteLogFile(message,path);
 							//若為燈號欄位將cell值轉換顏色
 							if (column.IndexOf("LIGHT") > 0)
 							{
@@ -507,7 +529,7 @@ namespace ExportExcel
 			//}
 			//#endregion
 
-			var path = @"H:\Export";
+			path = @"H:\Export";
 			var save_path = path + @"\" + University_Name + @"\";
 
 			System.IO.Directory.CreateDirectory(save_path);
@@ -648,19 +670,19 @@ namespace ExportExcel
 
 		}
 
-		public static void  WriteLogFile(string message)
+		public static void  WriteLogFile(string message,string path)
 		{
 			//static object lockLog = new object();
 			var lockLog = "";
 
-			DateTime date = DateTime.Now;
+			DateTime date = DateTime.Now;			
 
 			string todaytime = date.ToString("yyyy/MM/dd HH:mm:ss");
 			string today = date.ToString("yyy-MM-dd");
 
-			if (!Directory.Exists(@"H:\Log"))
+			if (!Directory.Exists(path))
 			{
-				Directory.CreateDirectory(@"H:\Log");
+				Directory.CreateDirectory(path);
 			}
 
 
@@ -669,7 +691,8 @@ namespace ExportExcel
 			lock (lockLog)
 			{
 				//File.AppendAllText(@"H:\Log\" + "1" + ".txt", "\r\n" + todaytime + ":" + " " + " 下載:" + downloadcount);
-				File.AppendAllText(@"H:\Log\" + today + ".txt", "\r\n" + todaytime + ":" + message);
+				File.AppendAllText(path+@"\" + today + ".txt", "\r\n" + todaytime + ":" + message);
+				
 			}
 		}
 	}

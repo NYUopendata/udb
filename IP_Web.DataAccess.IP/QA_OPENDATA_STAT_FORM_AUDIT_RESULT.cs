@@ -14,6 +14,7 @@ namespace IP_Web.DataAccess.IP
     
     public partial class QA_OPENDATA_STAT_FORM_AUDIT_RESULT
     {
+        public Nullable<long> SERIALNO { get; set; }
         public Nullable<int> YEAR { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }

@@ -2269,6 +2269,7 @@
             <PropertyRef Name="ERROR_ID" />
             <PropertyRef Name="TRX_DATE" />
           </Key>
+          <Property Name="SERIALNO" Type="bigint" />
           <Property Name="YEAR" Type="int" />
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" />
@@ -2479,6 +2480,7 @@
           </EntitySet>
           <EntitySet Name="QA_OPENDATA_STAT_FORM_AUDIT_RESULT" EntityType="Self.QA_OPENDATA_STAT_FORM_AUDIT_RESULT" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
+    [QA_OPENDATA_STAT_FORM_AUDIT_RESULT].[SERIALNO] AS [SERIALNO], 
     [QA_OPENDATA_STAT_FORM_AUDIT_RESULT].[YEAR] AS [YEAR], 
     [QA_OPENDATA_STAT_FORM_AUDIT_RESULT].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
     [QA_OPENDATA_STAT_FORM_AUDIT_RESULT].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
@@ -4044,7 +4046,6 @@
             <Parameter Name="LINK_QUERY_KEY" Mode="In" Type="String" />
             <Parameter Name="CHECK_STATUS" Mode="In" Type="String" />
           </FunctionImport>
-          <EntitySet Name="QA_OPENDATA_STAT_AUDIT_RESULT" EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_RESULT" />
           <EntitySet Name="QA_OPENDATA_STAT_AUDIT_RESULT_LOG" EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_RESULT_LOG" />
           <EntitySet Name="QA_OPENDATA_STAT_FORM" EntityType="IPModel.QA_OPENDATA_STAT_FORM" />
           <EntitySet Name="QA_OPENDATA_STAT_FORM_LOG" EntityType="IPModel.QA_OPENDATA_STAT_FORM_LOG" />
@@ -4069,6 +4070,7 @@
           <EntitySet Name="SYS_B_TEACHER_WRONG" EntityType="IPModel.SYS_B_TEACHER_WRONG" />
           <EntitySet Name="SYS_B_NOTICE" EntityType="IPModel.SYS_B_NOTICE" />
           <EntitySet Name="SYS_B_NOTICE_LOG" EntityType="IPModel.SYS_B_NOTICE_LOG" />
+          <EntitySet Name="QA_OPENDATA_STAT_AUDIT_RESULT" EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_RESULT" />
           <EntitySet Name="QA_OPENDATA_STAT_FORM_AUDIT_RESULT" EntityType="IPModel.QA_OPENDATA_STAT_FORM_AUDIT_RESULT" />
         </EntityContainer>
         <EntityType Name="QCT_EXPERTISE_ERROR">
@@ -4419,22 +4421,6 @@
           <Property Type="String" Name="TRX_DATE" Nullable="false" MaxLength="19" />
           <Property Type="String" Name="USER_NAME" Nullable="false" MaxLength="80" />
         </ComplexType>
-        <EntityType Name="QA_OPENDATA_STAT_AUDIT_RESULT">
-          <Key>
-            <PropertyRef Name="RPT_SEQ" />
-          </Key>
-          <Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="AUDIT_RESULT_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="AUDIT_RESULT_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="QA_OPENDATA_STAT_KEY" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ERROR_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="COMMENT" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
-          <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="true" />
-          <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="QA_OPENDATA_STAT_AUDIT_RESULT_LOG">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
@@ -4960,11 +4946,28 @@
           <Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="FILE_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
+        <EntityType Name="QA_OPENDATA_STAT_AUDIT_RESULT">
+          <Key>
+            <PropertyRef Name="RPT_SEQ" />
+          </Key>
+          <Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AUDIT_RESULT_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="AUDIT_RESULT_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="QA_OPENDATA_STAT_KEY" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ERROR_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="COMMENT" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
+          <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="true" />
+          <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
         <EntityType Name="QA_OPENDATA_STAT_FORM_AUDIT_RESULT">
           <Key>
             <PropertyRef Name="ERROR_ID" />
             <PropertyRef Name="TRX_DATE" />
           </Key>
+          <Property Name="SERIALNO" Type="Int64" />
           <Property Name="YEAR" Type="Int32" />
           <Property Name="BUILD_TYPE_NAME" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
@@ -6794,23 +6797,6 @@
           </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="TEACHER_CHECK_STATUS" FunctionName="IPModel.Store.TEACHER_CHECK_STATUS" />
           <FunctionImportMapping FunctionImportName="WEB_ADDRESS_CHECK_STATUS" FunctionName="IPModel.Store.WEB_ADDRESS_CHECK_STATUS" />
-          <EntitySetMapping Name="QA_OPENDATA_STAT_AUDIT_RESULT">
-            <EntityTypeMapping TypeName="IPModel.QA_OPENDATA_STAT_AUDIT_RESULT">
-              <MappingFragment StoreEntitySet="QA_OPENDATA_STAT_AUDIT_RESULT">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
-                <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
-                <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="COMMENT" ColumnName="COMMENT" />
-                <ScalarProperty Name="ERROR_ID" ColumnName="ERROR_ID" />
-                <ScalarProperty Name="QA_OPENDATA_STAT_KEY" ColumnName="QA_OPENDATA_STAT_KEY" />
-                <ScalarProperty Name="AUDIT_RESULT_SERIAL_KEY" ColumnName="AUDIT_RESULT_SERIAL_KEY" />
-                <ScalarProperty Name="AUDIT_RESULT_KEY" ColumnName="AUDIT_RESULT_KEY" />
-                <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="QA_OPENDATA_STAT_AUDIT_RESULT_LOG">
             <EntityTypeMapping TypeName="IPModel.QA_OPENDATA_STAT_AUDIT_RESULT_LOG">
               <MappingFragment StoreEntitySet="QA_OPENDATA_STAT_AUDIT_RESULT_LOG">
@@ -7356,6 +7342,23 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="QA_OPENDATA_STAT_AUDIT_RESULT">
+            <EntityTypeMapping TypeName="IPModel.QA_OPENDATA_STAT_AUDIT_RESULT">
+              <MappingFragment StoreEntitySet="QA_OPENDATA_STAT_AUDIT_RESULT">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
+                <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
+                <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="COMMENT" ColumnName="COMMENT" />
+                <ScalarProperty Name="ERROR_ID" ColumnName="ERROR_ID" />
+                <ScalarProperty Name="QA_OPENDATA_STAT_KEY" ColumnName="QA_OPENDATA_STAT_KEY" />
+                <ScalarProperty Name="AUDIT_RESULT_SERIAL_KEY" ColumnName="AUDIT_RESULT_SERIAL_KEY" />
+                <ScalarProperty Name="AUDIT_RESULT_KEY" ColumnName="AUDIT_RESULT_KEY" />
+                <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="QA_OPENDATA_STAT_FORM_AUDIT_RESULT">
             <EntityTypeMapping TypeName="IPModel.QA_OPENDATA_STAT_FORM_AUDIT_RESULT">
               <MappingFragment StoreEntitySet="QA_OPENDATA_STAT_FORM_AUDIT_RESULT">
@@ -7372,6 +7375,7 @@
                 <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
                 <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+                <ScalarProperty Name="SERIALNO" ColumnName="SERIALNO" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
