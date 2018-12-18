@@ -59,8 +59,8 @@ namespace IP_Web.Service.Student.OpenData.ViewModel
         [Display(Name = "女")]
         public int D_11_COUNT { get; set; }
 
-        [DisplayFormat(DataFormatString = "{0}%")]
-        [Display(Name = "僑生及港澳生數之在學比率")]
+        [DisplayFormat(DataFormatString = "{0}")]
+        [Display(Name = "僑生及港澳生數之在學比率(%)")]
         public decimal D_8_COUNT { get; set; }
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

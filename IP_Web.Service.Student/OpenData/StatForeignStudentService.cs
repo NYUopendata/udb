@@ -83,7 +83,7 @@ namespace IP_Web.Service.Student.OpenData
         public override string[] ExportSheetHeader(bool IsAuthenticated)
         {
             string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別(日間)", "境外學位生數小計"
-                    , "境外學位生數男", "境外學位生數女","境外學位生數之在學比率" };
+                    , "境外學位生數男", "境外學位生數女","境外學位生數之在學比率(%)" };
             return sheet_header;
         }
 

@@ -151,201 +151,17 @@ namespace ExportExcel
 
 	public static class GenerateExcel
 	{
-		public static ExcelFile EntityToExcel<T>(this IEnumerable<T> enum_Object, string[] sheet_header, string[] columnList, string Table_Name, string[] Statistical, string University_Name)
-		{
-			var ExcelField = sheet_header;
-			int iStats_Row = 0, iStart_Row = 0, iEnds_Row = 0;
-			var strLength = 0;
-
-			GemBox.Spreadsheet.SpreadsheetInfo.SetLicense("EUZ7-XW8V-BDKD-ROCW");
-			ExcelFile obj_Exel = new ExcelFile();
-			ExcelWorksheet obj_Worksheet = obj_Exel.Worksheets.Add(Table_Name);
-			List<int> propertyIndices = new List<int>();
-			for (int i = 1; i < ExcelField.Length; i++)
-			{
-				obj_Worksheet.Cells[1, i - 1].Value = ExcelField[i];
-				///標題列顏色
-				obj_Worksheet.Cells[1, i - 1].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(194, 230, 153));
-				obj_Worksheet.Cells[1, i - 1].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
-				propertyIndices.Add(i - 1);
-			}
-			///表冊詳細名稱合併欄位
-			CellRange trange = obj_Worksheet.Cells.GetSubrangeAbsolute(0, 0, 0, columnList.Length - 1);
-			trange.Value = ExcelField[0];
-			trange.Merged = true;
-			trange.Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
-			///凍結窗格
-			obj_Worksheet.Panes = new WorksheetPanes(PanesState.Frozen, 0, 2, "A3", PanePosition.BottomLeft);
-			///標題列顏色
-			//obj_Worksheet.Rows[1].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(194, 230, 153));
-			int currentRow = 2;
-
-
-			Stopwatch s = new Stopwatch();
-			s.Start();
-			#region 資料列
-
-
-			foreach (T tRow in enum_Object)
-			{
-				//PropertyInfo[] properties = tRow.GetType().GetProperties();
-				int currentColumn = 0;
-				try
-				{
-					foreach (string column in columnList)
-					{
-						obj_Worksheet.Rows[currentRow].Cells[currentColumn].Value = tRow.GetType().InvokeMember(column, BindingFlags.GetProperty, null, tRow, null);
-						//外框 xlRow從[1,0] 開始因有表冊名與表頭欄位
-						obj_Worksheet.Cells[currentRow, currentColumn].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
-
-
-						Int64 cellValue;
-						decimal dotcellValue;
-						var cell = "";//20180427 加入改判斷cellvalue 值，因null異常
-
-						if (obj_Worksheet.Cells[currentRow, currentColumn].Value is null)
-						{
-							cell = "";
-						}
-						else
-						{
-							cell = obj_Worksheet.Cells[currentRow, currentColumn].Value.ToString();
-
-							//若為燈號欄位將cell值轉換顏色
-							if (column.IndexOf("LIGHT") > 0)
-							{
-								var color = cell; //ex:color = "blue";								
-								obj_Worksheet.Cells[currentRow, currentColumn].Value = "●";
-								obj_Worksheet.Cells[currentRow, currentColumn].Style.Font.Color = Color.FromName(color);
-							}
-						}
-
-						////自動欄寬
-						//strLength = cell.Length;
-						//if (strLength > 80)
-						//{
-						//	obj_Worksheet.Columns[currentColumn].AutoFit(strLength, obj_Worksheet.Rows[currentRow], obj_Worksheet.Rows[obj_Worksheet.Rows.Count]);
-						//}
-
-
-						if (Int64.TryParse(cell, out cellValue))
-							obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0";
-						//處理千分位
-						else
-						{
-							if (decimal.TryParse(cell, out dotcellValue))
-							{
-								if (sheet_header[currentColumn + 1].Contains("千元"))
-								{
-									obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.000#####";
-								}
-
-								else if (sheet_header[0].Contains("國立學校財務相關比率") /*|| sheet_header[0].Contains("私立學校財務相關比率")*/)
-								{
-									if (sheet_header[currentColumn + 1].Contains("比率"))
-									{
-										obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.#####";
-										obj_Worksheet.Cells[currentRow, currentColumn].Value = obj_Worksheet.Cells[currentRow, currentColumn].Value + "%";
-									}
-
-								}
-
-								else
-								{
-									if (dotcellValue.ToString().Contains(".00"))
-									{
-										obj_Worksheet.Rows[currentRow].Cells[currentColumn].Value = Convert.ToInt32(dotcellValue);
-										obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0";
-									}
-									else
-										obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.#####";
-
-									// var xxs =obj_Worksheet.Cells[currentRow, currentColumn].Value.ToString();
-								}
-
-							}
-						}
-						//偶數行換色與積數行換色
-						if (currentRow % 2 == 0)
-						{
-							obj_Worksheet.Cells[currentRow, currentColumn].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(255, 255, 204));
-						}
-						else
-						{
-							obj_Worksheet.Cells[currentRow, currentColumn].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(255, 255, 255));
-						}
-						//固定欄寬
-						int iColText = obj_Worksheet.Columns[currentColumn].Width;
-						int iColSize = 35 * 256;
-						int iColLSize = 110 * 256;
-
-						if (iColText > iColLSize)
-						{
-							obj_Worksheet.Columns[currentColumn].Width = 110 * 256;
-							obj_Worksheet.Columns[currentColumn].Style.WrapText = true;
-						}
-						else if (iColText > iColSize && iColText < iColLSize)
-						{
-							obj_Worksheet.Columns[currentColumn].Width = 35 * 256;
-							obj_Worksheet.Columns[currentColumn].Style.WrapText = true;
-						}
-
-						currentColumn++;
-
-					}
-				}
-				catch (Exception ex)
-				{
-					var result = ex.Message.ToString();
-
-				}
-
-				currentRow++;
-			}
-
-			#endregion
-
-			//int columnCount = obj_Worksheet.CalculateMaxUsedColumns();
-			//for (int i = 0; i < columnCount; i++)
-			//    obj_Worksheet.Columns[i].AutoFit(1, obj_Worksheet.Rows[1], obj_Worksheet.Rows[obj_Worksheet.Rows.Count - 1]);
-			s.Stop();
-			var e = string.Format("Worksheet Create Row It takes {0}", s.Elapsed.ToString());
-			Trace.WriteLine(e);
-			s.Reset();
-			iStats_Row = enum_Object.Count() + 2;
-			iEnds_Row = enum_Object.Count() + 2;
-			#region 統計說明
-			string[] arStats_Items = Statistical;
-			for (int i = 0; i < arStats_Items.Length; i++)
-			{
-				//列是變動值
-				iStart_Row = iStats_Row + i;
-				int iEnds_Colum = columnList.Length - 1;
-
-				//合併儲存格                   
-				CellRange range = obj_Worksheet.Cells.GetSubrangeAbsolute(iStart_Row, 0, iStart_Row, iEnds_Colum);
-				range.Value = arStats_Items[i];
-				range.Merged = true;
-
-				//邊線
-				range.Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
-				range.Style.WrapText = true;
-
-			}
-
-			var path = @"H:\Export";
-			var save_path = path + @"\" + University_Name + @"\";
-
-			System.IO.Directory.CreateDirectory(save_path);
-
-			obj_Exel.Save(save_path + Table_Name + ".xlsx");
-			#endregion
-
-
-			return obj_Exel;
-
-
-		}
+		/// <summary>
+		/// 
+		/// </summary>
+		/// <typeparam name="T"></typeparam>
+		/// <param name="enum_Object"></param>
+		/// <param name="sheet_header"></param>
+		/// <param name="columnList"></param>
+		/// <param name="Table_Name"></param>
+		/// <param name="University_Name"></param>
+		/// <param name="Exportpath"></param>
+		/// <returns></returns>
 		public static ExcelFile EntityToExcel<T>(this IEnumerable<T> enum_Object, string[] sheet_header, string[] columnList, string Table_Name, string University_Name,string Exportpath)
 		{
 			var path = @"H:\Log";
@@ -547,6 +363,202 @@ namespace ExportExcel
 
 		}
 
+
+		public static ExcelFile EntityToExcel<T>(this IEnumerable<T> enum_Object, string[] sheet_header, string[] columnList, string Table_Name, string[] Statistical, string University_Name)
+		{
+			var ExcelField = sheet_header;
+			int iStats_Row = 0, iStart_Row = 0, iEnds_Row = 0;
+			var strLength = 0;
+
+			GemBox.Spreadsheet.SpreadsheetInfo.SetLicense("EUZ7-XW8V-BDKD-ROCW");
+			ExcelFile obj_Exel = new ExcelFile();
+			ExcelWorksheet obj_Worksheet = obj_Exel.Worksheets.Add(Table_Name);
+			List<int> propertyIndices = new List<int>();
+			for (int i = 1; i < ExcelField.Length; i++)
+			{
+				obj_Worksheet.Cells[1, i - 1].Value = ExcelField[i];
+				///標題列顏色
+				obj_Worksheet.Cells[1, i - 1].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(194, 230, 153));
+				obj_Worksheet.Cells[1, i - 1].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
+				propertyIndices.Add(i - 1);
+			}
+			///表冊詳細名稱合併欄位
+			CellRange trange = obj_Worksheet.Cells.GetSubrangeAbsolute(0, 0, 0, columnList.Length - 1);
+			trange.Value = ExcelField[0];
+			trange.Merged = true;
+			trange.Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
+			///凍結窗格
+			obj_Worksheet.Panes = new WorksheetPanes(PanesState.Frozen, 0, 2, "A3", PanePosition.BottomLeft);
+			///標題列顏色
+			//obj_Worksheet.Rows[1].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(194, 230, 153));
+			int currentRow = 2;
+
+
+			Stopwatch s = new Stopwatch();
+			s.Start();
+			#region 資料列
+
+
+			foreach (T tRow in enum_Object)
+			{
+				//PropertyInfo[] properties = tRow.GetType().GetProperties();
+				int currentColumn = 0;
+				try
+				{
+					foreach (string column in columnList)
+					{
+						obj_Worksheet.Rows[currentRow].Cells[currentColumn].Value = tRow.GetType().InvokeMember(column, BindingFlags.GetProperty, null, tRow, null);
+						//外框 xlRow從[1,0] 開始因有表冊名與表頭欄位
+						obj_Worksheet.Cells[currentRow, currentColumn].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
+
+
+						Int64 cellValue;
+						decimal dotcellValue;
+						var cell = "";//20180427 加入改判斷cellvalue 值，因null異常
+
+						if (obj_Worksheet.Cells[currentRow, currentColumn].Value is null)
+						{
+							cell = "";
+						}
+						else
+						{
+							cell = obj_Worksheet.Cells[currentRow, currentColumn].Value.ToString();
+
+							//若為燈號欄位將cell值轉換顏色
+							if (column.IndexOf("LIGHT") > 0)
+							{
+								var color = cell; //ex:color = "blue";								
+								obj_Worksheet.Cells[currentRow, currentColumn].Value = "●";
+								obj_Worksheet.Cells[currentRow, currentColumn].Style.Font.Color = Color.FromName(color);
+							}
+						}
+
+						////自動欄寬
+						//strLength = cell.Length;
+						//if (strLength > 80)
+						//{
+						//	obj_Worksheet.Columns[currentColumn].AutoFit(strLength, obj_Worksheet.Rows[currentRow], obj_Worksheet.Rows[obj_Worksheet.Rows.Count]);
+						//}
+
+
+						if (Int64.TryParse(cell, out cellValue))
+							obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0";
+						//處理千分位
+						else
+						{
+							if (decimal.TryParse(cell, out dotcellValue))
+							{
+								if (sheet_header[currentColumn + 1].Contains("千元"))
+								{
+									obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.000#####";
+								}
+
+								else if (sheet_header[0].Contains("國立學校財務相關比率") /*|| sheet_header[0].Contains("私立學校財務相關比率")*/)
+								{
+									if (sheet_header[currentColumn + 1].Contains("比率"))
+									{
+										obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.#####";
+										obj_Worksheet.Cells[currentRow, currentColumn].Value = obj_Worksheet.Cells[currentRow, currentColumn].Value + "%";
+									}
+
+								}
+
+								else
+								{
+									if (dotcellValue.ToString().Contains(".00"))
+									{
+										obj_Worksheet.Rows[currentRow].Cells[currentColumn].Value = Convert.ToInt32(dotcellValue);
+										obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0";
+									}
+									else
+										obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.#####";
+
+									// var xxs =obj_Worksheet.Cells[currentRow, currentColumn].Value.ToString();
+								}
+
+							}
+						}
+						//偶數行換色與積數行換色
+						if (currentRow % 2 == 0)
+						{
+							obj_Worksheet.Cells[currentRow, currentColumn].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(255, 255, 204));
+						}
+						else
+						{
+							obj_Worksheet.Cells[currentRow, currentColumn].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(255, 255, 255));
+						}
+						//固定欄寬
+						int iColText = obj_Worksheet.Columns[currentColumn].Width;
+						int iColSize = 35 * 256;
+						int iColLSize = 110 * 256;
+
+						if (iColText > iColLSize)
+						{
+							obj_Worksheet.Columns[currentColumn].Width = 110 * 256;
+							obj_Worksheet.Columns[currentColumn].Style.WrapText = true;
+						}
+						else if (iColText > iColSize && iColText < iColLSize)
+						{
+							obj_Worksheet.Columns[currentColumn].Width = 35 * 256;
+							obj_Worksheet.Columns[currentColumn].Style.WrapText = true;
+						}
+
+						currentColumn++;
+
+					}
+				}
+				catch (Exception ex)
+				{
+					var result = ex.Message.ToString();
+
+				}
+
+				currentRow++;
+			}
+
+			#endregion
+
+			//int columnCount = obj_Worksheet.CalculateMaxUsedColumns();
+			//for (int i = 0; i < columnCount; i++)
+			//    obj_Worksheet.Columns[i].AutoFit(1, obj_Worksheet.Rows[1], obj_Worksheet.Rows[obj_Worksheet.Rows.Count - 1]);
+			s.Stop();
+			var e = string.Format("Worksheet Create Row It takes {0}", s.Elapsed.ToString());
+			Trace.WriteLine(e);
+			s.Reset();
+			iStats_Row = enum_Object.Count() + 2;
+			iEnds_Row = enum_Object.Count() + 2;
+			#region 統計說明
+			string[] arStats_Items = Statistical;
+			for (int i = 0; i < arStats_Items.Length; i++)
+			{
+				//列是變動值
+				iStart_Row = iStats_Row + i;
+				int iEnds_Colum = columnList.Length - 1;
+
+				//合併儲存格                   
+				CellRange range = obj_Worksheet.Cells.GetSubrangeAbsolute(iStart_Row, 0, iStart_Row, iEnds_Colum);
+				range.Value = arStats_Items[i];
+				range.Merged = true;
+
+				//邊線
+				range.Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
+				range.Style.WrapText = true;
+
+			}
+
+			var path = @"H:\Export";
+			var save_path = path + @"\" + University_Name + @"\";
+
+			System.IO.Directory.CreateDirectory(save_path);
+
+			obj_Exel.Save(save_path + Table_Name + ".xlsx");
+			#endregion
+
+
+			return obj_Exel;
+
+
+		}
 
 		public static ExcelFile EntityToExcel<T>(this IEnumerable<T> enum_Object, string[] sheet_header, string[] columnList, string University_Name)
 		{
