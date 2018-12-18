@@ -75,7 +75,7 @@ namespace IP_Web.Service.Finance.OpenData
 
         public override string[] ExportSheetHeader(bool IsAuthenticated)
         {
-            string[] sheet_header = { ExportSheetFormName(IsAuthenticated), "年度別", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "學雜費收入(單位：千元)", "業務總收入(總收入)(單位：千元)", "學雜費收入占總收入之比率" };
+            string[] sheet_header = { ExportSheetFormName(IsAuthenticated), "年度別", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "學雜費收入(單位：千元)", "業務總收入(總收入)(單位：千元)", "學雜費收入占總收入之比率(%)" };
             return sheet_header;
         }
 

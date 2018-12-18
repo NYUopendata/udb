@@ -37,9 +37,8 @@ namespace IP_Web.Service.Finance.OpenData.ViewModel
         [Display(Name = "總資產金額(單位：千元)")]
         public decimal D_6_COUNT { get; set; }
 
-        [DisplayFormat(DataFormatString = "	{0}%")]
-        //[DisplayFormat(DataFormatString = "	{0}")]
-        [Display(Name = "負債占資產比率")]
+        [DisplayFormat(DataFormatString = "	{0}")]        
+        [Display(Name = "負債占總資產比率(%)")]
         public decimal D_7_COUNT { get; set; }
 
         [Display(Name = "有效資料")]

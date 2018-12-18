@@ -74,7 +74,7 @@ namespace OpenData.Controllers.Report.Student
             get
             {
 				//string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "日間/進修", "學制班別", "當學年度各學制總量內核定新生招生名額(A)"
-				//    , "當學年度各學制新生保留入學資格人數(B)", "當學年度各學制總量內新生招生核定名額之實際註冊人數(C)","當學年度各學制新生註冊率(%)D=〔C/(A-B)〕＊100％","各學制招生特色說明"};
+				//    , "當學年度各學制新生保留入學資格人數(B)", "當學年度各學制總量內新生招生核定名額之實際註冊人數(C)","當學年度各學制新生註冊率(%)D=〔C/(A-B)〕*100%","各學制招生特色說明"};
 				//return sheet_header;
 				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
             }
