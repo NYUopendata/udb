@@ -63,7 +63,7 @@ namespace IP_Web.Service.Teacher.OpenData.ViewModel
 		public int D_11_COUNT { get; set; }
 
 	
-		[Display(Name = "專任教師通過升等比率(F)=(E/A)X100%")]
+		[Display(Name = "專任教師通過升等比率(%)(F)=(E/A)X100%")]
 		public decimal D_12_COUNT { get; set; }
 
 

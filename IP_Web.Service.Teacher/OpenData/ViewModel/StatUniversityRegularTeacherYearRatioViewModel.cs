@@ -39,11 +39,11 @@ namespace IP_Web.Service.Teacher.OpenData.ViewModel
         [Display(Name = "前三學年度")]
         public int NEARLY_3_TEACHER_COUNT { get; set; }
 
-        [Display(Name = "前一學年度比率")]
+        [Display(Name = "前一學年度比率(%)")]
         public decimal CURRENT_GROWTH_RATE { get; set; }
-        [Display(Name = "前二學年度比率")]
+        [Display(Name = "前二學年度比率(%)")]
         public decimal NEARLY_1_GROWTH_RATE { get; set; }
-        [Display(Name = "前三學年度比率")]
+        [Display(Name = "前三學年度比率(%)")]
         public decimal NEARLY_2_GROWTH_RATE { get; set; }
         
 

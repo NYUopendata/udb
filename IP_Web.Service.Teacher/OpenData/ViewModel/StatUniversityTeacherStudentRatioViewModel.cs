@@ -35,7 +35,7 @@ namespace IP_Web.Service.Teacher.OpenData.ViewModel
         public int STUDENT_COUNT { get; set; }
         [Display(Name = "日間專任教師(含助教)")]
         public int TEACHER_COUNT { get; set; }     
-        [Display(Name = "日間生師比")]
+        [Display(Name = "日間生師比(%)")]
         public decimal RATIO { get; set; }
        
         [Display(Name = "有效資料")]
