@@ -924,8 +924,18 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
         private string GetCellValue(IRow datarow, IRow headerRow, string HeaderColumnName)
         {
             string Value = string.Empty;
-            if (headerRow.Cells.Any(x => x.RichStringCellValue.String.Trim().Equals(HeaderColumnName)))
-                Value = datarow.GetCell(headerRow.Cells.Where(x => x.RichStringCellValue.String.Trim().Equals(HeaderColumnName)).FirstOrDefault().ColumnIndex).ToString().Trim().Replace("'", "''"); ;
+            try
+            {
+                if (headerRow.Cells.Any(x => x.RichStringCellValue.String.Trim().Equals(HeaderColumnName)))
+                {
+                    int ColumnIndex = headerRow.Cells.Where(x => x.RichStringCellValue.String.Trim().Equals(HeaderColumnName)).FirstOrDefault().ColumnIndex;
+                    if (ColumnIndex < datarow.Cells.Count)
+                        Value = datarow.GetCell(ColumnIndex).ToString().Trim().Replace("'", "''"); ;
+                }
+            }
+            catch (Exception ex)
+            {
+            }
             return Value;
         }
 
@@ -1117,7 +1127,6 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
             }
             catch (Exception ex)
             {
-
             }
 
             KeyIndex++;
@@ -1744,7 +1753,7 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
             DataRow drnew = InsertSchoolSystemDataTable.NewRow();
             drnew["DEP_DET_KEY"] = System.SchoolSystemKey;
             drnew["DEP_DET_SERIAL_KEY"] = 1;
-            drnew["CUSTOMIEZ_SYSTEM_ID"] = System.CUSTOMIEZ_SYSTEM_ID==null?"-": System.CUSTOMIEZ_SYSTEM_ID;
+            drnew["CUSTOMIEZ_SYSTEM_ID"] = System.CUSTOMIEZ_SYSTEM_ID == null ? "-" : System.CUSTOMIEZ_SYSTEM_ID;
             drnew["DEPARTMENT_KEY"] = objDepartment.DepartmentKey;
             drnew["DEP_DET_ID"] = System.System_id;
             drnew["DEP_CLASS_NAME"] = System.Class_Name;
@@ -2037,7 +2046,7 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
                 int DepartmentTeacherCount = objList.Values.Sum(x => x.CollegeList.Values.Sum(c => c.DepartmentList.Values.Sum(d => d.TeacherList.Count))) * 2;
                 int SchoolSystemCount = objList.Values.Sum(x => x.CollegeList.Values.Sum(c => c.DepartmentList.Values.Sum(d => d.SystemList.Count)));
 
-                int TotalDataCount = UniversityCount + DetailCount + AreaCount + UnitCount + UniversityTeacherCount + CollegeCount + CollegeTeacherCount + DepartmentCount + DepartmentTeacherCount + SchoolSystemCount+ CollegeDepartmentRelation;
+                int TotalDataCount = UniversityCount + DetailCount + AreaCount + UnitCount + UniversityTeacherCount + CollegeCount + CollegeTeacherCount + DepartmentCount + DepartmentTeacherCount + SchoolSystemCount + CollegeDepartmentRelation;
 
                 string[] DatakeyList = IPEntities.GetsysKey("SEQ_RPT", TotalDataCount);
 
@@ -2555,7 +2564,6 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
 
                     #endregion 學院與學系單位
 
-
                     //Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
 
                     //if (string.IsNullOrEmpty(Error))
@@ -2576,7 +2584,6 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
                 Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertDepartmentTeacherDataTable);
                 Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertSchoolSystemDataTable);
                 Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertTeacherDataTable);
-              
 
                 #endregion 匯入檢查
                 string[] ErrorMessageKey, ErrorCollegeKey, ErrorDepartmentKey, ErrorSchoolSystemKey, ErrorTeacherKey;
@@ -2585,11 +2592,11 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
                 ErrorDepartmentKey = IPEntities.GetsysKey("SEQ_RPT", InsertErrorDepartmentDataTable.Rows.Count);
                 ErrorSchoolSystemKey = IPEntities.GetsysKey("SEQ_RPT", InsertErrorSchoolSystemDataTable.Rows.Count);
                 ErrorTeacherKey = IPEntities.GetsysKey("SEQ_RPT", InsertErrorTeacherDataTable.Rows.Count);
-                InertKeytoDataTable(  InsertErrorMessageDataTable, ErrorMessageKey, "IMPORT_ERROR_KEY");
-                InertKeytoDataTable(  InsertErrrorCollegeDataTable, ErrorCollegeKey, "COLLEGE_KEY");
-                InertKeytoDataTable(  InsertErrorDepartmentDataTable, ErrorDepartmentKey, "DEPARTMENT_KEY");
-                InertKeytoDataTable(  InsertErrorSchoolSystemDataTable, ErrorSchoolSystemKey, "DET_WRONG_KEY");
-                InertKeytoDataTable(  InsertErrorTeacherDataTable, ErrorTeacherKey, "TEACHER_WRONG_KEY");
+                InertKeytoDataTable(InsertErrorMessageDataTable, ErrorMessageKey, "IMPORT_ERROR_KEY");
+                InertKeytoDataTable(InsertErrrorCollegeDataTable, ErrorCollegeKey, "COLLEGE_KEY");
+                InertKeytoDataTable(InsertErrorDepartmentDataTable, ErrorDepartmentKey, "DEPARTMENT_KEY");
+                InertKeytoDataTable(InsertErrorSchoolSystemDataTable, ErrorSchoolSystemKey, "DET_WRONG_KEY");
+                InertKeytoDataTable(InsertErrorTeacherDataTable, ErrorTeacherKey, "TEACHER_WRONG_KEY");
                 //Agent_Conn.ActiveucClient.SQLExec(ErrorListSql.ToArray(), out Error);
                 Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertErrorMessageDataTable);
                 Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertErrrorCollegeDataTable);
@@ -2605,7 +2612,7 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
             return true;
         }
 
-        public void InertKeytoDataTable( DataTable TargetTable, string[] KeyList, string PrimaryKey)
+        public void InertKeytoDataTable(DataTable TargetTable, string[] KeyList, string PrimaryKey)
         {
             int RowIndex = 0;
             foreach (string Key in KeyList)
@@ -3151,7 +3158,7 @@ VALUES
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY", "U_DATA", "ERROR_STRING", "含有不知名字元");
                 //InsertImportError(UniversityKey, string.Empty, "SYS_B_UNIVERSITY", "U_DATA", "ERROR_STRING", "含有不知名字元");
             }
-             
+
             if (UNI.Comment.Contains("<br>"))
             {
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY", "U_DATA", "ERROR_WEBSITE", "網址錯誤");
@@ -3182,7 +3189,6 @@ VALUES
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_ADDRESS", "無校本部");
                 //InsertImportError(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_ADDRESS", "無校本部");
             }
-
         }
 
         #endregion 匯入資料庫
