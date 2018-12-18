@@ -10,8 +10,8 @@ namespace IP_Web.Extension.Password.Interface
     {
         string GetRandomPassword(int length);
 
-        //string AutoCreatePassword();
+        string AutoCreatePassword();
 
-        //string EncryptPassWordSha256(string Password);
+        string EncryptPassWordSha256(string Password);
     }
 }

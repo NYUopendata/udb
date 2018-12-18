@@ -11,7 +11,7 @@ namespace IP_Web.Extension
     public class PasswordGenerator : IPasswordGenerator
     {
         private RNGCryptoServiceProvider rngp = new RNGCryptoServiceProvider();
-        private byte[] rb = new byte[4];
+        private readonly byte[] rb = new byte[4];
 
         /// <summary>
         /// 產生一個非負數的亂數
@@ -60,13 +60,13 @@ namespace IP_Web.Extension
             return Password;
         }
 
-        public static string AutoCreatePassword()
+        public string AutoCreatePassword()
         {
             PasswordGenerator password = new PasswordGenerator();
             return password.GetRandomPassword(8);
         }
 
-        public static string EncryptPassWordSha256(string PassWord)
+        public string EncryptPassWordSha256(string PassWord)
         {
             SHA256 sha256 = new SHA256CryptoServiceProvider();
             string Sha256Password = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(PassWord)));
