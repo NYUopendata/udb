@@ -47,7 +47,7 @@ namespace IP_Web.Service.Research.OpenData.ViewModel
         [Display(Name = "其他單位資助")]
         public decimal D_9_COUNT { get; set; }
 
-        [Display(Name = "承接計畫總經費佔全校總經費比率")]
+        [Display(Name = "承接計畫總經費佔全校總經費比率(%)")]
         public decimal FUNDS_RATIO { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
