@@ -29,24 +29,24 @@ namespace IP_Web.Service.Finance.OpenData.ViewModel
         [Display(Name = "學校名稱")]
         public string UNIVERSITY_NAME { get; set; }
 
-        [DisplayFormat(DataFormatString = "	{0}%")]
+        [DisplayFormat(DataFormatString = "	{0}")]
         //[DisplayFormat(DataFormatString = "	{0}")]
-        [Display(Name = "學雜費收入占總收入比率")]
+        [Display(Name = "學雜費收入占總收入比率(%)")]
         public decimal D_5_COUNT { get; set; }
 
-        [DisplayFormat(DataFormatString = "	{0}%")]
+        [DisplayFormat(DataFormatString = "	{0}")]
         //[DisplayFormat(DataFormatString = "	{0}")]
-        [Display(Name = "負債占總資產比率")]
+        [Display(Name = "負債占總資產比率(%)")]
         public decimal D_6_COUNT { get; set; }
 
-        [DisplayFormat(DataFormatString = "	{0}%")]
+        [DisplayFormat(DataFormatString = "	{0}")]
         //[DisplayFormat(DataFormatString = "	{0}")]
-        [Display(Name = "速動比率")]
+        [Display(Name = "速動比率(%)")]
         public decimal D_7_COUNT { get; set; }
 
-        [DisplayFormat(DataFormatString = "	{0}%")]
+        [DisplayFormat(DataFormatString = "	{0}")]
         //[DisplayFormat(DataFormatString = "	{0}")]
-        [Display(Name = "營運活動淨現金流量占流動負債比率")]
+        [Display(Name = "營運活動淨現金流量占流動負債比率(%)")]
         public decimal D_8_COUNT { get; set; }
 
         [Display(Name = "有效資料")]

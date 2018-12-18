@@ -85,12 +85,12 @@ namespace IP_Web.Service.Finance.OpenData
         {
             if (IsAuthenticated)
             {
-                string[] sheet_header = { ExportSheetFormName(IsAuthenticated), "年度別", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "負債金額(扣除應付代管資產)(單位：千元)", "總資產金額(扣除代管資產)(單位：千元)", "負債占總資產比率(扣除代管資產及應付代管資產)" };
+                string[] sheet_header = { ExportSheetFormName(IsAuthenticated), "年度別", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "負債金額(扣除應付代管資產)(單位：千元)", "總資產金額(扣除代管資產)(單位：千元)", "負債占總資產比率(%)(扣除代管資產及應付代管資產)" };
                 return sheet_header;
             }
             else
             {
-                string[] sheet_header = { ExportSheetFormName(IsAuthenticated), "年度別", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "負債金額(單位：千元)", "總資產金額(單位：千元)", "負債占總資產比率" };
+                string[] sheet_header = { ExportSheetFormName(IsAuthenticated), "年度別", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "負債金額(單位：千元)", "總資產金額(單位：千元)", "負債占總資產比率(%)" };
                 return sheet_header;
             }
         }
