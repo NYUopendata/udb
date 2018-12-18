@@ -62,8 +62,8 @@ namespace IP_Web.Service.School.OpenData.ViewModel
         [Display(Name = "學校租賃宿舍住宿人數女")]
         public int D_11_COUNT { get; set; }
 
-        [DisplayFormat(DataFormatString = "	{0}%")]
-        [Display(Name = "學校提供一年級學生住宿之比率D = (B + C) / A")]
+        [DisplayFormat(DataFormatString = "	{0}")]
+        [Display(Name = "學校提供一年級學生住宿之比率(%)D = (B + C) / A")]
         public decimal D_12_COUNT { get; set; }
 
         [Display(Name = "有效資料")]

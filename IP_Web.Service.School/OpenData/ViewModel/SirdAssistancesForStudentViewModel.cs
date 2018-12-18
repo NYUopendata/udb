@@ -54,7 +54,7 @@ namespace IP_Web.Service.School.OpenData.ViewModel
         [Display(Name = "獲弱勢學生助學計畫補助之受惠學生人數女")]
         public int D_10_COUNT { get; set; }
 
-        [DisplayFormat(DataFormatString = "{0}%")]
+        [DisplayFormat(DataFormatString = "{0}")]
         [Display(Name = "每千名學生獲弱勢學生助學計畫補助之受惠學生人數比率")]
         public decimal D_11_COUNT { get; set; }
 
