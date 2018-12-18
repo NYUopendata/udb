@@ -2,6 +2,7 @@
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.System;
 using IP_Web.Extension;
+using IP_Web.Extension.Password.Interface;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.Common.Email;
@@ -35,6 +36,8 @@ namespace IP_Web.Service.System
         {
             ResultList = new Result();
         }
+
+        private IPasswordGenerator Password => new PasswordGenerator();
 
         private List<SysUserAuthorizedFunctionViewModel> _FilterResult;
 
@@ -115,7 +118,7 @@ namespace IP_Web.Service.System
 
         public Result SendPasswordMail(string UserId)
         {
-            string NewPassword = PasswordGenerator.AutoCreatePassword();
+            string NewPassword = Password.AutoCreatePassword();
             if (IsResetPassWordSuccess(UserId, NewPassword))
             {
                 ResultList.InnerResults.Add(new Result { Success = true, Level = ResultLevel.Success, Messages = "重設密碼成功" });
@@ -190,7 +193,7 @@ namespace IP_Web.Service.System
 
         public bool IsExistUser(string UserId, string Password)
         {
-            bool IsExist = GetAll().Any(x => x.USER_ID.Equals(UserId) && x.PASSWORD.Equals(PasswordGenerator.EncryptPassWordSha256(Password)) && x.ACTIVE.Equals("Y"));
+            bool IsExist = base.GetAll().Any(x => x.USER_ID.Equals(UserId) && x.PASSWORD.Equals(this.Password.EncryptPassWordSha256(Password)) && x.ACTIVE.Equals("Y"));
             return IsExist;
         }
 
@@ -198,7 +201,7 @@ namespace IP_Web.Service.System
         {
             SysUserViewModel objUser = base.GetSingle(x => x.USER_ID.Equals(UserId));
             objUser.USER_SERIAL_KEY = objUser.USER_SERIAL_KEY + 1;
-            objUser.PASSWORD = PasswordGenerator.EncryptPassWordSha256(PassWord);
+            objUser.PASSWORD = Password.EncryptPassWordSha256(PassWord);
             objUser.TRX_DATE = IPEntities.GetSysDateTime();
             objUser.LOCAL_HOST_IP = HttpContext.Current.Request.UserHostAddress;
             objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;

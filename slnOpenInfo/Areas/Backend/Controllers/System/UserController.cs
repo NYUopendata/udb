@@ -17,6 +17,7 @@ using IP_Web.ReportBase;
 using System.Security.Cryptography;
 using System.Text;
 using IP_Web.Service.System.Interface;
+using IP_Web.Extension.Password.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
@@ -67,6 +68,8 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public override string RptType => throw new NotImplementedException();
 
+        private IPasswordGenerator password => new PasswordGenerator();
+
         public override Result AfterConfirm(SysUserViewModel obj, FormMode mode)
         {
             Result AfterConfirmResult = new Result();
@@ -74,11 +77,11 @@ namespace OpenData.Areas.Backend.Controllers.System
             switch (mode)
             {
                 case FormMode.AddNew:
-                    obj.PASSWORD = PasswordGenerator.AutoCreatePassword();
+                    obj.PASSWORD = password.AutoCreatePassword();
                     break;
 
                 case FormMode.Modify:
-                    obj.PASSWORD = PasswordGenerator.EncryptPassWordSha256(obj.PWD);
+                    obj.PASSWORD = password.EncryptPassWordSha256(obj.PWD);
                     break;
             }
 
