@@ -39,6 +39,11 @@ namespace IP_Web.Service.ReportVerification
             return result;
         }
 
+        public override List<QaOpenDataCurrentStatusViewModel> GetAll()
+        {
+            return base.GetAll().OrderBy(x => x.STAT_UNIVERSITY_ID).ToList();
+        }
+
         public Result SendUndoReportNotify(string UniversityId)
         {
             Result InfoList = new Result();
