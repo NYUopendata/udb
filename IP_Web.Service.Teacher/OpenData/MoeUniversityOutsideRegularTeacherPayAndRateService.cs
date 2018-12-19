@@ -19,14 +19,14 @@ using System.Web;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class SirdUniversityOutsideRegularTeacherPayAndRateService : FilterService<SirdUniversityOutsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, SirdUniversityOutsideRegularTeacherPayAndRate>, ISirdUniversityOutsideRegularTeacherPayAndRateService
+    public class MoeUniversityOutsideRegularTeacherPayAndRateService : FilterService<MoeUniversityOutsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, MoeUniversityOutsideRegularTeacherPayAndRate>, IMoeUniversityOutsideRegularTeacherPayAndRateService
     {
-        public SirdUniversityOutsideRegularTeacherPayAndRateService()
-            : this(new SirdUniversityOutsideRegularTeacherPayAndRate())
+        public MoeUniversityOutsideRegularTeacherPayAndRateService()
+            : this(new MoeUniversityOutsideRegularTeacherPayAndRate())
         {
         }
 
-        public SirdUniversityOutsideRegularTeacherPayAndRateService(SirdUniversityOutsideRegularTeacherPayAndRate obj)
+        public MoeUniversityOutsideRegularTeacherPayAndRateService(MoeUniversityOutsideRegularTeacherPayAndRate obj)
             : base(obj)
         { }
 
@@ -86,12 +86,12 @@ namespace IP_Web.Service.Teacher.OpenData
             return "教10. 公私立大專校院編制外專任教師平均支給數額與公立學校支給數額比較表-以「校」統計";
         }
 
-        public override IEnumerable<SirdUniversityOutsideRegularTeacherPayAndRateViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<MoeUniversityOutsideRegularTeacherPayAndRateViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdUniversityOutsideRegularTeacherPayAndRateViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
+            IEnumerable<MoeUniversityOutsideRegularTeacherPayAndRateViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                SirdUniversityOutsideRegularTeacherPayAndRateParameterRequest parameters = ParameterTranslate.Deserialize<SirdUniversityOutsideRegularTeacherPayAndRateParameterRequest>(Parameter);
+                MoeUniversityOutsideRegularTeacherPayAndRateParameterRequest parameters = ParameterTranslate.Deserialize<MoeUniversityOutsideRegularTeacherPayAndRateParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
                 {
                     try
