@@ -46,17 +46,17 @@ namespace OpenData.Controllers.Report.Teahcer
         // GET: StatStudentStatistics
         public override string ControllerName
         {
-            get { return "SirdUniversityOutsideRegularTeacherPayAndRate"; }
+            get { return "MoeUniversityOutsideRegularTeacherPayAndRate"; }
         }
 
         public override string DisplayForm
         {
-            get { return "_PartialSirdUniversityOutsideRegularTeacherPayAndRateList"; }
+            get { return "_PartialMoeUniversityOutsideRegularTeacherPayAndRateList"; }
         }
 
         public override string FilterForm
         {
-            get { return "_PartialSirdUniversityOutsideRegularTeacherPayAndRateFilter"; }
+            get { return "_PartialMoeUniversityOutsideRegularTeacherPayAndRateFilter"; }
         }
 
         public override string RptType
