@@ -8,7 +8,7 @@ namespace OpenData
         // 如需「搭配」的詳細資訊，請瀏覽 http://go.microsoft.com/fwlink/?LinkId=301862
         public static void RegisterBundles(BundleCollection bundles)
         {
-            BundleTable.EnableOptimizations = false;
+            BundleTable.EnableOptimizations = true;
 
             ///OpenData資料公開Jquery
             bundles.Add(new StyleBundle("~/Scripts/Jquery").Include(
@@ -119,62 +119,6 @@ namespace OpenData
                                                                              //"~/Scripts/jquery",                                    //驗證欄位使用
                    "~/Scripts/messages_zh_TW"                             //驗證欄位使用訊息
                        ));
-            //JS 外掛(舊版)
-            //bundles.Add(new ScriptBundle("~/bundles/JS_File").Include(
-            //           //2016/12/12
-            //           //必要
-            //           //"~/Scripts/jquery-2.1.4.js",
-            //           "~/Scripts/jquery-2.1.4.min.js",                       //JQuery
-            //           "~/Scripts/jquery-ui-1.11.4.min.js",                   //JQuery UI
-            //           "~/Scripts/jquery.wijmo-open.all.3.20143.59.min.js",   //Wijmo Dialog
-            //           "~/Scripts/jquery.multiselect.js"                      //舊版下拉選單
-            //            //==================================
-            //            //沒用的wijmo
-            //            //"~/Scripts/jquery.wijmo-pro.all.3.20143.59.js",
-            //            //"~/Scripts/jquery.wijmo-complete.all.2.4.1.min.js",
-
-            //           //"~/Scripts/bootstrap.min.js",
-            //           //"~/Scripts/bootstrap-multiselect.js"
-
-            //           ));
-
-            ////CSS(舊版)
-            //bundles.Add(new StyleBundle("~/Content/CSS_File").Include(
-            //          //2016/12/2
-            //          //必要
-            //          "~/Content/DBsite.css",                        //舊版CSS
-            //          "~/Content/jquery.multiselect.css",            //舊版多選下拉CSS
-            //           "~/Content/themes/aristo/jquery-wijmo.css",
-            //          "~/Content/jquery.wijmo-open.3.20143.59.css"   //Wijmo Dialog
-
-            //          //打開bootstrap.css,就有RWD功能,但原本DBsite.css格式會跑掉
-            //          //另外bootstrap.css和DBsite同時打開,RWD無法運作
-            //          //"~/Content/bootstrap.css",
-            //          //"~/Content/site.css",        引用它,畫面會整個跑掉
-            //          //"~/Content/bootstrap-multiselect.css",
-            //          //"~/Content/bootstrap.min.css",
-
-            //          //2016/12/2 沒有用
-            //          //"~/Content/Pager.css",
-
-            //          //2016/12/2 沒用的wijmo
-            //          //"~/Content/jquery.wijmo-pro.3.20143.59.css",
-            //          //"~/Content/jquery.wijmo-complete.2.4.1.css",
-
-            //          ));
-
-            // 使用開發版本的 Modernizr 進行開發並學習。然後，當您
-            // 準備好實際執行時，請使用 http://modernizr.com 上的建置工具，只選擇您需要的測試。
-            //2016/12/2
-            //bundles.Add(new ScriptBundle("~/bundles/modernizr").Include(
-            //            "~/Scripts/modernizr-*"));
-
-            //bootstrap for JS
-            //2016/12/2
-            //bundles.Add(new ScriptBundle("~/bundles/bootstrap").Include(
-            //          //"~/Scripts/bootstrap.js",
-            //          "~/Scripts/respond.js"      //2016/12/2沒有用
-            //          ));
         }
     }
 }
