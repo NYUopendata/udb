@@ -159,10 +159,10 @@ namespace ExportExcel
 		/// <param name="sheet_header"></param>
 		/// <param name="columnList"></param>
 		/// <param name="Table_Name"></param>
-		/// <param name="University_Name"></param>
-		/// <param name="Exportpath"></param>
+		/// <param name="ExportFolder"></param>
+		/// <param name="Exportpath">匯出路徑</param>
 		/// <returns></returns>
-		public static ExcelFile EntityToExcel<T>(this IEnumerable<T> enum_Object, string[] sheet_header, string[] columnList, string Table_Name, string University_Name,string Exportpath)
+		public static ExcelFile EntityToExcel<T>(this IEnumerable<T> enum_Object, string[] sheet_header, string[] columnList, string Table_Name, string ExportFolder, string Exportpath)
 		{
 			var path = @"H:\Log";
 			var ExcelField = sheet_header;
@@ -350,7 +350,7 @@ namespace ExportExcel
 			//#endregion
 
 			
-			var save_path = Exportpath + @"\" + University_Name + @"\";
+			var save_path = Exportpath + @"\" + ExportFolder + @"\";
 
 			System.IO.Directory.CreateDirectory(save_path);
 
