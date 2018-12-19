@@ -77,8 +77,8 @@ namespace ExportExcel
 
 			};
 			
-			var Exportpath = @"\\140.125.235.232\OpenInfo\整合平台暨一覽表\★整合平台行政相關資料\資訊公開\107年度\107.10期核章總表(更新時間：20181219)\10702";
-			//var Exportpath = @"H:\Export";
+			//var Exportpath = @"\\140.125.235.232\OpenInfo\整合平台暨一覽表\★整合平台行政相關資料\資訊公開\107年度\107.10期核章總表(更新時間：20181219)\10702";
+			var Exportpath = @"H:\Export";
 			var Logpath = @"H:\Log";
 			
 			var FilterData = (from a in IpDb.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT
@@ -109,7 +109,7 @@ namespace ExportExcel
 			foreach (var item in IpDb.QA_OPENDATA_STAT_FORM_CURRENT_STATUS)
 			{
 				GenerateExcel.WriteLogFile(item.STAT_UNIVERSITY_ID + ":" + item.UNIVERSITY_CHT_NAME, Logpath);
-				ExportFile = GenerateExcel.EntityToExcel(FilterData.Where(x => x.STAT_UNIVERSITY_ID == item.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, "檢核表", item.STAT_UNIVERSITY_ID + "-" + item.UNIVERSITY_CHT_NAME, Exportpath);
+				ExportFile = GenerateExcel.EntityToExcel(FilterData.Where(x => x.STAT_UNIVERSITY_ID == item.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, item.STAT_UNIVERSITY_ID + "-" + item.UNIVERSITY_CHT_NAME, item.STAT_UNIVERSITY_ID + "-" + item.UNIVERSITY_CHT_NAME, Exportpath);
 			}
 			ExportFile = GenerateExcel.EntityToExcel(FilterData.OrderBy(x=>x.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, "檢核總表", "00_總表", Exportpath);
 
