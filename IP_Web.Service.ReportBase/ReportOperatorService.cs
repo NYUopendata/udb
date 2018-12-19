@@ -42,8 +42,8 @@ namespace IP_Web.Service.ReportBase
                 var query = (from tblReportOperator in db.SBR_REPORT_OPERATOR.Where(whereCondition)
                              join tblReportDisplay in db.SBR_REPORT_DISPLAY on tblReportOperator.REPORT_DISPLAY_KEY equals tblReportDisplay.REPORT_DISPLAY_KEY
                              join tblUserGroup in db.SYS_B_USER_GROUP on tblReportOperator.OPERATOR_KEY equals tblUserGroup.USER_GROUP_KEY
-                             join tblUserGroupMatch in db.SYS_B_USER_GROUP_MATCH on tblUserGroup.USER_GROUP_KEY equals tblUserGroupMatch.USER_GROUP_KEY
-                             join tbluser in db.SYS_B_USER on tblUserGroupMatch.USER_KEY equals tbluser.USER_KEY
+                             //join tblUserGroupMatch in db.SYS_B_USER_GROUP_MATCH on tblUserGroup.USER_GROUP_KEY equals tblUserGroupMatch.USER_GROUP_KEY
+                             //join tbluser in db.SYS_B_USER on tblUserGroupMatch.USER_KEY equals tbluser.USER_KEY
                              where tblReportOperator.ACTIVE.Equals("Y") && tblReportOperator.OPERATOR_TYPE.Equals("Group")
                              //orderby tblUnversityMtl.STAT_UNIVERSITY_ID
                              select new ReportOperatorViewModel()
@@ -56,9 +56,9 @@ namespace IP_Web.Service.ReportBase
                                  REPORT_NAME = tblReportDisplay.REPORT_NAME,
                                  OPERATOR_ID = tblUserGroup.USER_GROUP_ID,
                                  OPERATOR_NAME = tblUserGroup.USER_GROUP_NAME,
-                                 USER_KEY = tbluser.USER_KEY,
-                                 USER_ID = tbluser.USER_ID,
-                                 USER_NAME = tbluser.USER_NAME,
+                                 //USER_KEY = tbluser.USER_KEY,
+                                 //USER_ID = tbluser.USER_ID,
+                                 //USER_NAME = tbluser.USER_NAME,
                                  OPERATOR_TYPE = tblReportOperator.OPERATOR_TYPE,
                                  OPERATOR_STATUS = tblReportOperator.OPERATOR_STATUS,
                                  ACTIVE = tblReportOperator.ACTIVE,

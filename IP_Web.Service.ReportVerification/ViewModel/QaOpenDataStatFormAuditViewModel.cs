@@ -81,6 +81,8 @@ namespace IP_Web.Service.ReportVerification.ViewModel
         //[Required(AllowEmptyStrings = false, ErrorMessage = "表冊名稱為必填欄位")]
         public string REPORT_NAME { get; set; }
 
+        public string USER_KEY { get; set; }
+
         [Display(Name = "表冊順序")]
         [DataType(DataType.Text)]
         public int REPORT_SEQ { get; set; }

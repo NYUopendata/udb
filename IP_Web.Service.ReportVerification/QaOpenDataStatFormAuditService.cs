@@ -117,6 +117,9 @@ namespace IP_Web.Service.ReportVerification
                              join tblPeriod in db.SYS_B_PERIOD on QaForm.PERIOD_KEY equals tblPeriod.PERIOD_KEY
                              join tblReportDisplay in db.SBR_REPORT_DISPLAY on QaForm.FORM_KEY equals tblReportDisplay.REPORT_DISPLAY_KEY
                              join tblReportGroup in db.SBR_REPORT_GROUP on tblReportDisplay.REPORT_GROUP_KEY equals tblReportGroup.REPORT_GROUP_KEY
+                             join tblReportOperator in db.SBR_REPORT_OPERATOR on tblReportDisplay.REPORT_DISPLAY_KEY equals tblReportOperator.REPORT_DISPLAY_KEY
+                             join tblUserGroupMatch in db.SYS_B_USER_GROUP_MATCH on tblReportOperator.OPERATOR_KEY equals tblUserGroupMatch.USER_GROUP_KEY
+                             join tblUser in db.SYS_B_USER on tblUserGroupMatch.USER_KEY equals tblUser.USER_KEY
                              orderby tblReportGroup.GROUP_SEQ, tblReportDisplay.REPORT_SEQ
                              select new
                              {
@@ -132,6 +135,7 @@ namespace IP_Web.Service.ReportVerification
                                  tblReportDisplay.REPORT_SEQ,
                                  tblReportGroup.GROUP_SEQ,
                                  tblReportDisplay.REPORT_NAME,
+                                 tblUser.USER_KEY,
                                  QaForm.CHECK_STATUS,
                                  QaForm.COMMENT,
                                  QaForm.ACTIVE,
@@ -147,6 +151,7 @@ namespace IP_Web.Service.ReportVerification
                                  SECTION = viewColumns.SECTION,
                                  FORM_KEY = viewColumns.REPORT_DISPLAY_KEY,
                                  REPORT_ID = viewColumns.REPORT_ID,
+                                 USER_KEY = viewColumns.USER_KEY,
                                  REPORT_SEQ = viewColumns.REPORT_SEQ,
                                  GROUP_SEQ = viewColumns.GROUP_SEQ,
                                  REPORT_NAME = viewColumns.REPORT_NAME,

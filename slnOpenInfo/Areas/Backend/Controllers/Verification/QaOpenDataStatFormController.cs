@@ -141,7 +141,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             }
             else
             {
-                FormModel.DataList = qaService.GetMangerData(x => x.ACTIVE.Equals("Y")).AsPagination(base.PageIndex, base.PageSize);
+                FormModel.DataList = qaService.GetMangerData(x => x.ACTIVE.Equals("Y")).Where(x => x.USER_KEY.Equals(User.GetUserKey())).AsPagination(base.PageIndex, base.PageSize);
             }
 
             if (InitialResult.InnerResults.Count == 0)
