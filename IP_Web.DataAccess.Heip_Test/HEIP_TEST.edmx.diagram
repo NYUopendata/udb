@@ -97,7 +97,7 @@
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VIEW" Width="1.5" PointX="10.75" PointY="33.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW" Width="1.5" PointX="33.75" PointY="11.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW" Width="1.5" PointX="0.75" PointY="0.75" />
-        <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" Width="1.5" PointX="13.375" PointY="33.75" />
+        <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" Width="1.5" PointX="13.375" PointY="33.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
