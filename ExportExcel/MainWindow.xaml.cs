@@ -152,14 +152,14 @@ namespace ExportExcel
 	public static class GenerateExcel
 	{
 		/// <summary>
-		/// 
+		/// IEnumeralbe Export 
 		/// </summary>
 		/// <typeparam name="T"></typeparam>
 		/// <param name="enum_Object"></param>
 		/// <param name="sheet_header"></param>
 		/// <param name="columnList"></param>
-		/// <param name="Table_Name"></param>
-		/// <param name="ExportFolder"></param>
+		/// <param name="Table_Name">資料表titleName</param>
+		/// <param name="ExportFolder">匯出資料夾</param>
 		/// <param name="Exportpath">匯出路徑</param>
 		/// <returns></returns>
 		public static ExcelFile EntityToExcel<T>(this IEnumerable<T> enum_Object, string[] sheet_header, string[] columnList, string Table_Name, string ExportFolder, string Exportpath)
@@ -686,6 +686,11 @@ namespace ExportExcel
 
 		}
 
+		/// <summary>
+		///  WriteLog
+		/// </summary>
+		/// <param name="message">記錄訊息</param>
+		/// <param name="path">路徑</param>
 		public static void  WriteLogFile(string message,string path)
 		{
 			//static object lockLog = new object();

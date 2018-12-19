@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Teacher.OpenData
 {
-    public class SirdUniversityOutsideRegularTeacherPayAndRate : RepositoryBase<OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW>, ISirdUniversityOutsideRegularTeacherPayAndRate
+    public class SirdUniversityOutsideRegularTeacherPayAndRate : RepositoryBase<OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW>, ISirdUniversityOutsideRegularTeacherPayAndRate
 	{
         public SirdUniversityOutsideRegularTeacherPayAndRate()
             : this(new HeipContextFactory())
@@ -24,22 +24,22 @@ namespace IP_Web.Domain.Teacher.OpenData
         {
         }
 
-        protected override Expression<Func<OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, object>> pkFieldExpression
+        protected override Expression<Func<OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, object>> pkFieldExpression
         {
             get { return ent => ent.UNIVERSITY_ID; }
         }
 
-        public override Expression<Func<OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, bool>> GetFilters()
+        public override Expression<Func<OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, bool>> GetFilters()
         {
             return x => x.ACTIVE.Equals("Y");
         }
 
-        public override Expression<Func<OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, bool>> SearchFilters(OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW obj)
+        public override Expression<Func<OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, bool>> SearchFilters(OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW obj)
         {
             return x => x.UNIVERSITY_ID == obj.UNIVERSITY_ID;
         }
 
-        public override Expression<Func<OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, bool>> SearchFiltersByPk(string pk)
+        public override Expression<Func<OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, bool>> SearchFiltersByPk(string pk)
         {
             return x => x.UNIVERSITY_ID == pk;
         }

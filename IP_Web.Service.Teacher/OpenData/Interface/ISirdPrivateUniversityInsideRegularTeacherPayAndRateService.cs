@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Teacher.OpenData.Interface
 {
-    public interface ISirdPrivateUniversityInsideRegularTeacherPayAndRateService : IFilterBaseService<SirdPrivateUniversityInsideRegularTeacherPayAndRateViewModel, OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, ISirdPrivateUniversityInsideRegularTeacherPayAndRate>
+    public interface ISirdPrivateUniversityInsideRegularTeacherPayAndRateService : IFilterBaseService<SirdPrivateUniversityInsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, ISirdPrivateUniversityInsideRegularTeacherPayAndRate>
     {
 
     }

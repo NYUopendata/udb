@@ -29,7 +29,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class SirdUniversityOutsideRegularTeacherPayAndRateController : ReportBaseController<SirdUniversityOutsideRegularTeacherPayAndRateViewModel, OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, ISirdUniversityOutsideRegularTeacherPayAndRate>
+    public class SirdUniversityOutsideRegularTeacherPayAndRateController : ReportBaseController<SirdUniversityOutsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, ISirdUniversityOutsideRegularTeacherPayAndRate>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdUniversityOutsideRegularTeacherPayAndRateController()

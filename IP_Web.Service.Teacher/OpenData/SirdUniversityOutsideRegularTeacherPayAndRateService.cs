@@ -19,7 +19,7 @@ using System.Web;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class SirdUniversityOutsideRegularTeacherPayAndRateService : FilterService<SirdUniversityOutsideRegularTeacherPayAndRateViewModel, OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, SirdUniversityOutsideRegularTeacherPayAndRate>, ISirdUniversityOutsideRegularTeacherPayAndRateService
+    public class SirdUniversityOutsideRegularTeacherPayAndRateService : FilterService<SirdUniversityOutsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, SirdUniversityOutsideRegularTeacherPayAndRate>, ISirdUniversityOutsideRegularTeacherPayAndRateService
     {
         public SirdUniversityOutsideRegularTeacherPayAndRateService()
             : this(new SirdUniversityOutsideRegularTeacherPayAndRate())

@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Teacher.OpenData.Interface
 {
-    public interface ISirdUniversityOutsideRegularTeacherPayAndRate : IRepository<OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW>
+    public interface ISirdUniversityOutsideRegularTeacherPayAndRate : IRepository<OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW>
     {
     }
 }
