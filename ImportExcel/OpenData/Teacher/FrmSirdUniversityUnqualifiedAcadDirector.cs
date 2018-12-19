@@ -1,5 +1,6 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel.Teacher;
+using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
@@ -116,16 +117,41 @@ namespace ImportExcel.OpenData.Teacher
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學年度"))
                         objRequirement.Year = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學校代碼"))
+                    {
                         objRequirement.UniversityId = cellValue;
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("身分類別"))
-                        objRequirement.ManagerType = cellValue;
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學術主管不符合聘任資格之單位名稱"))
+                        objRequirement.UniversityKey = Public.GetUniversityKey(objRequirement.UniversityId);
+                    }
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("單位主管類別"))
+                    {
+                        switch (cellValue)
+                        {
+                            case "學術(學院)主管":
+                                objRequirement.ManagerType = "Col";
+                                break;
+
+                            case "學術(系、所、學位學程)主管":
+                                objRequirement.ManagerType = "Dept";
+                                break;
+
+                            case "學術(科)主管":
+                                objRequirement.ManagerType = "Div";
+                                break;
+
+                            default:
+                                break;
+                        }
+                    }
+
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("單位名稱"))
                         objRequirement.Organize = cellValue;
                 }
 
                 #endregion Cell填值
 
-                requirementList.Add(objRequirement);
+                if (requirementList.Any(x => x.UniversityKey.Equals(objRequirement.UniversityKey) && x.Organize.Equals(objRequirement.Organize)))
+                    Console.WriteLine($"學校代碼：{objRequirement.UniversityId }；學校名稱：{objRequirement.UniversityName}；單位名稱{objRequirement.Organize}");
+                else
+                    requirementList.Add(objRequirement);
             }
             Execute(requirementList);
             return true;
@@ -133,7 +159,52 @@ namespace ImportExcel.OpenData.Teacher
 
         public void Execute(IEnumerable<SirdUniversityUnqualifiedAcadDirector> dataList)
         {
-            throw new NotImplementedException();
+            DataSource = "MOE";
+            dataList.ToList().ForEach(x => x.DataSource = DataSource);
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count());
+            DataTable insertDataTable = Data();
+            insertDataTable.TableName = "SIRD_UNQUALIFIED_ACAD_DIRECTOR";
+            int i = 0;
+            foreach (var data in dataList)
+            {
+                DataRow dr = insertDataTable.NewRow();
+                dr["UNQUALIFIED_DIRECTOR_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
+                dr["UNQUALIFIED_DIRECTOR_SERIAL_KEY"] = 1;
+                dr["DATA_SOURCE"] = data.DataSource;
+                dr["YEAR"] = data.Year;
+                dr["UNIVERSITY_KEY"] = data.UniversityKey;
+                dr["UNIT_NAME"] = data.Organize;
+                dr["MANAGER_TYPE"] = data.ManagerType;
+                dr["HAVE_DATA"] = Public.YN.Y.ToString();
+                dr["ACTIVE"] = Public.YN.N.ToString();
+                dr["TRX_DATE"] = IPEntities.GetSysDateTime();
+                dr["TRX_USER_KEY"] = "Robot";
+                dr["TRX_USER_SERIAL_KEY"] = 1;
+                insertDataTable.Rows.Add(dr);
+                i++;
+            }
+            string Error = string.Empty;
+            Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
+        }
+
+        public DataTable Data()
+        {
+            DataTable obj = new DataTable();
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            obj.Columns.Add("UNQUALIFIED_DIRECTOR_KEY");
+            obj.Columns.Add("UNQUALIFIED_DIRECTOR_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("YEAR");
+            obj.Columns.Add("DATA_SOURCE");
+            obj.Columns.Add("UNIVERSITY_KEY");
+            obj.Columns.Add("UNIT_NAME");
+            obj.Columns.Add("MANAGER_TYPE");
+            obj.Columns.Add("HAVE_DATA");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            return obj;
         }
     }
 }

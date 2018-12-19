@@ -2237,6 +2237,7 @@
             this.button118.TabIndex = 83;
             this.button118.Text = "學校學術主管不符合聘任資格統計表";
             this.button118.UseVisualStyleBackColor = false;
+            this.button118.Click += new System.EventHandler(this.button118_Click);
             // 
             // button116
             // 

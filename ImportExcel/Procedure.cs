@@ -145,11 +145,6 @@ namespace ImportExcel
                     public const string SirdUniversityOutsideTeacherAndRate = "SirdUniversityOutsideTeacherAndRate";
 
                     /// <summary>
-                    /// 學校學術主管不符合聘任資格統計表
-                    /// </summary>
-                    public const string SirdUniversityUnqualifiedAcadDirector = "SirdUniversityUnqualifiedAcadDirector";
-
-                    /// <summary>
                     /// 專任研究人員及博士後研究人員表
                     /// </summary>
                     public const string SirdUniversityRegularResearchers = "SirdUniversityRegularResearchers";
@@ -193,6 +188,11 @@ namespace ImportExcel
                     public const string MoeNonRegularTeacherAvgSalary = "MoeNonRegularTeacherAvgSalary";
 
                     public const string MoeNonRegularTeacherStatistics = "MoeNonRegularTeacherStatistics";
+
+                    /// <summary>
+                    /// 學校學術主管不符合聘任資格統計表
+                    /// </summary>
+                    public const string SirdUniversityUnqualifiedAcadDirector = "SirdUniversityUnqualifiedAcadDirector";
                 }
             }
 

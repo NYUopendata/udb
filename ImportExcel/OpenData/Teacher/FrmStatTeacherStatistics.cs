@@ -153,6 +153,7 @@ namespace ImportExcel.OpenData
                     {
                         objRequirement.DNS = cellValue.ToString();
                     }
+                    objRequirement.DNS = "D";
                     if (HeaderValue.Trim() == "縣市名稱")
                     {
                         objRequirement.COUNTY_ID = Public.GetCountID(Regex.Replace(cellValue, @"[\d-]", string.Empty).ToString().Trim());

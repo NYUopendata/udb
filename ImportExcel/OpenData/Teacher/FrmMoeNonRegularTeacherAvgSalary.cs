@@ -274,7 +274,7 @@ namespace ImportExcel.OpenData.Teacher
                     dr["AVG_SALARY"] = item.AVG_SALARY;
                     dr["AVG_RATIO"] = item.AVG_RATIO;
                     dr["HAVE_DATA"] = Public.YN.Y.ToString();
-                    dr["ACTIVE"] = "-";
+                    dr["ACTIVE"] = Public.YN.N.ToString();
                     dr["TRX_DATE"] = IPEntities.GetSysDateTime();
                     dr["TRX_USER_KEY"] = "Robot";
                     dr["TRX_USER_SERIAL_KEY"] = 1;

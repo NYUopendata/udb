@@ -938,7 +938,7 @@ namespace ImportExcel
 
         private void button118_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.OpenData.Teacher.HedbAndTvedb.SirdUniversityUnqualifiedAcadDirector);
+            ProcRptImportTime(Procedure.OpenData.Teacher.Moe.SirdUniversityUnqualifiedAcadDirector);
         }
 
         private void button119_Click(object sender, EventArgs e)

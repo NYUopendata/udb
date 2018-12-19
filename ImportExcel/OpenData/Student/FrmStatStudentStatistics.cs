@@ -373,7 +373,7 @@ namespace ImportExcel.OpenData
                     dr["DNS"] = data.DNS;
                     dr["CLASS"] = data.CLASS;
                     dr["STATUS"] = student.STUDENT_STATUS;
-                    dr["GRADE"] = student.GRADE;
+                    dr["GRADE"] = 0;
                     dr["GENDER"] = student.GENDER;
                     dr["COUNT"] = student.COUNT;
                     dr["HAVE_DATA"] = Public.YN.Y.ToString();
