@@ -19,14 +19,14 @@ using System.Web;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class SirdPrivateUniversityInsideRegularTeacherPayAndRateService : FilterService<SirdPrivateUniversityInsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, SirdPrivateUniversityInsideRegularTeacherPayAndRate>, ISirdPrivateUniversityInsideRegularTeacherPayAndRateService
+    public class MoePrivateUniversityInsideRegularTeacherPayAndRateService : FilterService<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, MoePrivateUniversityInsideRegularTeacherPayAndRate>, IMoePrivateUniversityInsideRegularTeacherPayAndRateService
     {
-        public SirdPrivateUniversityInsideRegularTeacherPayAndRateService()
-            : this(new SirdPrivateUniversityInsideRegularTeacherPayAndRate())
+        public MoePrivateUniversityInsideRegularTeacherPayAndRateService()
+            : this(new MoePrivateUniversityInsideRegularTeacherPayAndRate())
         {
         }
 
-        public SirdPrivateUniversityInsideRegularTeacherPayAndRateService(SirdPrivateUniversityInsideRegularTeacherPayAndRate obj)
+        public MoePrivateUniversityInsideRegularTeacherPayAndRateService(MoePrivateUniversityInsideRegularTeacherPayAndRate obj)
             : base(obj)
         { }
 
@@ -81,14 +81,14 @@ namespace IP_Web.Service.Teacher.OpenData
             return "教9. 私立學校編制內專任教師平均支給數額與公立學校支給數額比較表-以「校」統計";
         }
 
-        private SirdPrivateUniversityInsideRegularTeacherPayAndRateParameterRequest parameters;
+        private MoePrivateUniversityInsideRegularTeacherPayAndRateParameterRequest parameters;
 
-        public override IEnumerable<SirdPrivateUniversityInsideRegularTeacherPayAndRateViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdPrivateUniversityInsideRegularTeacherPayAndRateViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
+            IEnumerable<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                parameters = ParameterTranslate.Deserialize<SirdPrivateUniversityInsideRegularTeacherPayAndRateParameterRequest>(Parameter);
+                parameters = ParameterTranslate.Deserialize<MoePrivateUniversityInsideRegularTeacherPayAndRateParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
                 {
                     try

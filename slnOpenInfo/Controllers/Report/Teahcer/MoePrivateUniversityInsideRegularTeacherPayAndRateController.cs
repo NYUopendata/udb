@@ -29,15 +29,15 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class SirdPrivateUniversityInsideRegularTeacherPayAndRateController : ReportBaseController<SirdPrivateUniversityInsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, ISirdPrivateUniversityInsideRegularTeacherPayAndRate>
+    public class MoePrivateUniversityInsideRegularTeacherPayAndRateController : ReportBaseController<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, IMoePrivateUniversityInsideRegularTeacherPayAndRate>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdPrivateUniversityInsideRegularTeacherPayAndRateController()
-            : this(new SirdPrivateUniversityInsideRegularTeacherPayAndRateService())
+        public MoePrivateUniversityInsideRegularTeacherPayAndRateController()
+            : this(new MoePrivateUniversityInsideRegularTeacherPayAndRateService())
         {
 
         }
-        public SirdPrivateUniversityInsideRegularTeacherPayAndRateController(SirdPrivateUniversityInsideRegularTeacherPayAndRateService service)
+        public MoePrivateUniversityInsideRegularTeacherPayAndRateController(MoePrivateUniversityInsideRegularTeacherPayAndRateService service)
             : base(service)
         {
 
@@ -46,17 +46,17 @@ namespace OpenData.Controllers.Report.Teahcer
         // GET: StatStudentStatistics
         public override string ControllerName
         {
-            get { return "SirdPrivateUniversityInsideRegularTeacherPayAndRate"; }
+            get { return "MoePrivateUniversityInsideRegularTeacherPayAndRate"; }
         }
 
         public override string DisplayForm
         {
-            get { return "_PartialSirdPrivateUniversityInsideRegularTeacherPayAndRateList"; }
+            get { return "_PartialMoePrivateUniversityInsideRegularTeacherPayAndRateList"; }
         }
 
         public override string FilterForm
         {
-            get { return "_PartialSirdPrivateUniversityInsideRegularTeacherPayAndRateFilter"; }
+            get { return "_PartialMoePrivateUniversityInsideRegularTeacherPayAndRateFilter"; }
         }
 
         public override string RptType
@@ -106,7 +106,7 @@ namespace OpenData.Controllers.Report.Teahcer
             ViewBag.universityTypeList = new SelectList(universityTypeList.ToList(), "DATA_ID", "DATA_NAME");
             ViewBag.universityList = new SelectList(universityList.ToList(), "UNIVERSITY_KEY", "UNIVERSITY_NAME");
 
-            FormModel.Entity = new SirdPrivateUniversityInsideRegularTeacherPayAndRateViewModel();
+            FormModel.Entity = new MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;

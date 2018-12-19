@@ -348,7 +348,7 @@
     <Compile Include="Controllers\Report\Student\StatUniversityStudentController.cs" />
     <Compile Include="Controllers\Report\Student\StatUniversitySuspendStudentController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityFullTeacherLvUpAndRateController.cs" />
-    <Compile Include="Controllers\Report\Teahcer\SirdPrivateUniversityInsideRegularTeacherPayAndRateController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\MoePrivateUniversityInsideRegularTeacherPayAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\MoeUniversityOutsideRegularTeacherPayAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityOutsideTeacherAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityRegularResearchersController.cs" />
@@ -2349,8 +2349,8 @@
     <Content Include="Views\Report\Student\_PartialStatUniversityForeignGraduateStudentList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialMoeUniversityOutsideRegularTeacherPayAndRateFilter.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialMoeUniversityOutsideRegularTeacherPayAndRateList.cshtml" />
-    <Content Include="Views\Report\Teacher\_PartialSirdPrivateUniversityInsideRegularTeacherPayAndRateFilter.cshtml" />
-    <Content Include="Views\Report\Teacher\_PartialSirdPrivateUniversityInsideRegularTeacherPayAndRateList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialMoePrivateUniversityInsideRegularTeacherPayAndRateFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialMoePrivateUniversityInsideRegularTeacherPayAndRateList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityOutsideTeacherAndRateFilter.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityOutsideTeacherAndRateList.cshtml" />
     <Content Include="Views\Report\Student\_PartialStudbUniversityStudentSchoolAttendanceRateList.cshtml" />
