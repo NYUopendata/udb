@@ -433,9 +433,9 @@ namespace OpenInfoUnitTestProject
             if (combox.compareAllFilter)
             {
                 //直接查詢全部結果
-                var actual1 = new SirdUniversityOutsideRegularTeacherPayAndRateController().FilterExecuting(combox.DefaultPamarter()).ToList();
+                var actual1 = new MoeUniversityOutsideRegularTeacherPayAndRateController().FilterExecuting(combox.DefaultPamarter()).ToList();
                 //直接勾選所有查詢條件，再查詢
-                var actual2 = new SirdUniversityOutsideRegularTeacherPayAndRateController().FilterExecuting("").ToList();
+                var actual2 = new MoeUniversityOutsideRegularTeacherPayAndRateController().FilterExecuting("").ToList();
                 Assert.AreEqual(actual1.Count(), actual2.Count());
             }
 

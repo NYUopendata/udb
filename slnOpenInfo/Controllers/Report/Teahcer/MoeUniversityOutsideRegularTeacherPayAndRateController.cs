@@ -29,15 +29,15 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class SirdUniversityOutsideRegularTeacherPayAndRateController : ReportBaseController<SirdUniversityOutsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, ISirdUniversityOutsideRegularTeacherPayAndRate>
+    public class MoeUniversityOutsideRegularTeacherPayAndRateController : ReportBaseController<MoeUniversityOutsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, IMoeUniversityOutsideRegularTeacherPayAndRate>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdUniversityOutsideRegularTeacherPayAndRateController()
-            : this(new SirdUniversityOutsideRegularTeacherPayAndRateService())
+        public MoeUniversityOutsideRegularTeacherPayAndRateController()
+            : this(new MoeUniversityOutsideRegularTeacherPayAndRateService())
         {
 
         }
-        public SirdUniversityOutsideRegularTeacherPayAndRateController(SirdUniversityOutsideRegularTeacherPayAndRateService service)
+        public MoeUniversityOutsideRegularTeacherPayAndRateController(MoeUniversityOutsideRegularTeacherPayAndRateService service)
             : base(service)
         {
 
@@ -106,7 +106,7 @@ namespace OpenData.Controllers.Report.Teahcer
             ViewBag.universityTypeList = new SelectList(universityTypeList.ToList(), "DATA_ID", "DATA_NAME");
             ViewBag.universityList = new SelectList(universityList.ToList(), "UNIVERSITY_KEY", "UNIVERSITY_NAME");
 
-            FormModel.Entity = new SirdUniversityOutsideRegularTeacherPayAndRateViewModel();
+            FormModel.Entity = new MoeUniversityOutsideRegularTeacherPayAndRateViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;
