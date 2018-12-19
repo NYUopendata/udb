@@ -59,10 +59,10 @@ namespace ExportExcel
 					,"統計處學校代碼"
 					,"學校名稱"
 					,"表冊類別"
-					,"REPORT_NAME"
-					,"ERROR_ID"
-					,"COMMENT"
-					,"TRX_DATE"
+					,"表冊名稱"
+					,"檢核狀態"
+					,"備註"
+					,"檢核日期"
 			};
 			string[] ReportColumn = { "YEAR"
 					,"BUILD_TYPE_NAME"
@@ -77,7 +77,7 @@ namespace ExportExcel
 
 			};
 			
-			var Exportpath = @"\\140.125.235.232\OpenInfo\整合平台暨一覽表\★整合平台行政相關資料\資訊公開\程式參照\Export";
+			var Exportpath = @"\\140.125.235.232\OpenInfo\整合平台暨一覽表\★整合平台行政相關資料\資訊公開\107年度\107.10期核章總表(更新時間：20181219)\10702";
 			//var Exportpath = @"H:\Export";
 			var Logpath = @"H:\Log";
 			
