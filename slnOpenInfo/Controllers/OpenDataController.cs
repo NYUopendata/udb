@@ -163,9 +163,16 @@ namespace OpenData.Controllers
             EduSystemViewModel.EDU_SYSTEM = HEIP_SYSTEM_ID;
             EduSystemViewModel.EDU_SYSTEM_NAME = HEIP_SYSTEM_NAME;
             StatStudentService StatStudent = new StatStudentService();
-            var SchoolList = StatStudent.FilterExecuting(string.Empty)
-                .Where(x => x.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID) && x.UNIVERSITY_TYPE_ID != "Air")
-                .Select(stat => new
+
+			var FliterData = HeipDb.OPENDATA_B_EDU_SCHOOL
+				.Where(x => x.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID) && x.UNIVERSITY_TYPE_ID != "Air" && x.ACTIVE.Equals("Y"));
+
+
+			var SchoolList = FliterData.Where(y=>y.YEAR.Equals(FliterData.Max(x=>x.YEAR)))
+				//StatStudent.FilterExecuting(string.Empty)
+
+
+				.Select(stat => new
                 {
                     SEMESTER = stat.SEMESTER.ToString(),
                     UNIVERSITY_KEY = stat.UNIVERSITY_KEY,
