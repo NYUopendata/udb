@@ -153,6 +153,9 @@
     <Compile Include="OPENDATA_B_AREA_SCHOOL.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
+    <Compile Include="OPENDATA_B_EDU_SCHOOL.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
     <Compile Include="OPENDATA_B_EDU_SYSTEM.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>

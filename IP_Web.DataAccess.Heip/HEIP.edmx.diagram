@@ -350,6 +350,7 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" Width="1.5" PointX="32.375" PointY="66.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" Width="1.5" PointX="66.375" PointY="20.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW" Width="1.5" PointX="49.375" PointY="41.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_EDU_SCHOOL" Width="1.5" PointX="66.375" PointY="25.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
