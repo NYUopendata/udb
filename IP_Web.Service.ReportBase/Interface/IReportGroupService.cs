@@ -11,7 +11,8 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.ReportBase.Interface
 {
-    public interface  IReportGroupService : IService<ReportGroupViewModel, SBR_REPORT_GROUP, IReportGroup>,IServiceLog<ReportGroupViewModel, SBR_REPORT_GROUP_LOG>
+    public interface IReportGroupService : IService<ReportGroupViewModel, SBR_REPORT_GROUP, IReportGroup>, IServiceLog<ReportGroupViewModel, SBR_REPORT_GROUP_LOG>
     {
+        List<ReportGroupViewModel> GetReportGroupList(string GroupId);
     }
 }

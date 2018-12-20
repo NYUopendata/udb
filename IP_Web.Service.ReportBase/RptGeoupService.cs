@@ -17,16 +17,21 @@ namespace IP_Web.Service.ReportBase
         public RptGeoupService()
             : this(new ReportGroup(), new ReportGroupLog())
         {
-
         }
+
         public RptGeoupService(ReportGroup rptgroup, ReportGroupLog log)
             : base(rptgroup, log)
         { }
 
-		public override IResult Validation(ReportGroupViewModel entity)
+        public List<ReportGroupViewModel> GetReportGroupList(string GroupId)
+        {
+            return GetAll(x => x.ACTIVE.Equals("Y") && x.GROUP_TYPE.Equals(GroupId)).OrderBy(x => x.GROUP_SEQ).ToList();
+        }
+
+        public override IResult Validation(ReportGroupViewModel entity)
         {
             Result Validationresult = new Result();
-            if(Validationresult.InnerResults.Count==0)
+            if (Validationresult.InnerResults.Count == 0)
                 Validationresult.Success = true;
             return Validationresult;
         }
