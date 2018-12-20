@@ -14,10 +14,10 @@ namespace IP_Web.DataAccess.Heip
     
     public partial class OPENDATA_B_EDU_SCHOOL
     {
-        public int year { get; set; }
+        public int YEAR { get; set; }
         public int SEMESTER { get; set; }
         public string BUILD_TYPE_ID { get; set; }
-        public string BUILD_TYPE { get; set; }
+        public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_ID { get; set; }
@@ -25,5 +25,7 @@ namespace IP_Web.DataAccess.Heip
         public string HEIP_SYSTEM_ID { get; set; }
         public string HEIP_SYSTEM_NAME { get; set; }
         public string UNIVERSITY_KEY { get; set; }
+        public string ACTIVE { get; set; }
+        public Nullable<int> SORTING_CODE { get; set; }
     }
 }
