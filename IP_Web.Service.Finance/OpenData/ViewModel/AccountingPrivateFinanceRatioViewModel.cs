@@ -87,7 +87,7 @@ namespace IP_Web.Service.Finance.OpenData.ViewModel
 
 		//[DisplayFormat(DataFormatString = "	{0}%")]
         //[DisplayFormat(DataFormatString = "	{0}")]
-        [Display(Name = "舉債指數")]
+        [Display(Name = "舉債指數(%)")]
         public decimal D_11_COUNT { get; set; }
 
         [Display(Name = "有效資料")]
