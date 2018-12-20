@@ -31,13 +31,15 @@ namespace IP_Web.Service.Teacher.OpenData.ViewModel
         public string UNIVERSITY_NAME { get; set; }
 
         [Display(Name = "專任教師數(不含其他教師)")]
-        public int D_5_COUNT { get; set; }
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
+		public int D_5_COUNT { get; set; }
 
 		/// <summary>
 		/// 編制外專任教師數-教師總數總計
 		/// </summary>
 		[Display(Name = "總計")]
-        public int D_6_COUNT { get; set; }
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
+		public int D_6_COUNT { get; set; }
 
 		/// <summary> 
 		/// 編制外專任教師數-專案教學人員 教授
