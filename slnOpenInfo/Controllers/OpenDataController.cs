@@ -162,7 +162,7 @@ namespace OpenData.Controllers
 
             EduSystemViewModel.EDU_SYSTEM = HEIP_SYSTEM_ID;
             EduSystemViewModel.EDU_SYSTEM_NAME = HEIP_SYSTEM_NAME;
-            StatStudentService StatStudent = new StatStudentService();
+           // StatStudentService StatStudent = new StatStudentService();
 
 			var FliterData = HeipDb.OPENDATA_B_EDU_SCHOOL
 				.Where(x => x.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID) && x.UNIVERSITY_TYPE_ID != "Air" && x.ACTIVE.Equals("Y"));
