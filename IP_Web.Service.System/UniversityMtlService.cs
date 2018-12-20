@@ -17,13 +17,31 @@ namespace IP_Web.Service.System
         public UniversityMtlService()
             : this(new UniversityMtl(), new UniversityMtlLog())
         {
-
         }
+
         public UniversityMtlService(UniversityMtl universityMtl, UniversityMtlLog universityMtllog)
             : base(universityMtl, universityMtllog)
         { }
 
-		public override IResult Validation(UniversityMtlViewModel entity)
+        public List<UniversityMtlViewModel> GetPrivateUniversityList()
+        {
+            return GetUniversityList().Where(x => x.BUILD_TYPE.Equals("Private")).ToList();
+        }
+
+        public List<UniversityMtlViewModel> GetPublicUniversityList()
+        {
+            return GetUniversityList().Where(x => x.BUILD_TYPE.Equals("Public")).ToList();
+        }
+
+        public List<UniversityMtlViewModel> GetUniversityList()
+        {
+            var allowedUniversityType = new[] { "Reg", "Rel", "Tech" };
+            var query = GetAll(x => x.ACTIVE.Equals("Y") && x.UNIVERSITY_STATE.Equals("Current") && allowedUniversityType.Contains(x.UNIVERSITY_TYPE))
+                .OrderBy(x => x.STAT_UNIVERSITY_ID);
+            return query.ToList();
+        }
+
+        public override IResult Validation(UniversityMtlViewModel entity)
         {
             Result result = new Result();
             result.Success = true;

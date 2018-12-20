@@ -32,16 +32,14 @@ namespace OpenData.Controllers.Report.Student
 {
     public class StatForeignGraduateStudentController : ReportBaseController<StatForeignGraduateStudentViewModel, OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW, IStatForeignGraduateStudent>
     {
-
         public StatForeignGraduateStudentController()
             : this(new StatForeignGraduateStudentService())
         {
-
         }
+
         public StatForeignGraduateStudentController(StatForeignGraduateStudentService service)
             : base(service)
         {
-
         }
 
         // GET: StatStudentStatistics
@@ -54,7 +52,7 @@ namespace OpenData.Controllers.Report.Student
         {
             get { return "_PartialStatForeignGraduateStudentList"; }
         }
-        
+
         public override string FilterForm
         {
             get { return "_PartialStatForeignGraduateStudentFilter"; }
@@ -64,25 +62,28 @@ namespace OpenData.Controllers.Report.Student
         {
             get { return "學生類"; }
         }
+
         public override string FormName
-        {			
-			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-		}
+        {
+            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+        }
+
         public override string[] SheetHeader
         {
             get
-            {			
-				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-			}
+            {
+                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
+            }
         }
+
         public override string[] SheetColumn
         {
             get
             {
-				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-			}
+                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+            }
         }
-       
+
         public override Result Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
@@ -94,19 +95,18 @@ namespace OpenData.Controllers.Report.Student
             var BuildTypeList = ContextManager.GetObjectSet(new SSYS_COMBOBOX_LIST(), "BUILD_TYPE")
                 .Where(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("BUILD_TYPE")).OrderBy(x => x.SORTING_CODE).Select(c => new { c.DATA_ID, c.DATA_NAME }).AsNoTracking().ToList();
 
-            var allowedUniversityType = new[] { "Reg", "Tech","Rel" };
+            var allowedUniversityType = new[] { "Reg", "Tech", "Rel" };
             var universityTypeList = ContextManager.GetObjectSet(new SSYS_COMBOBOX_LIST(), "UNIVERSITY_TYPE")
-                .Where(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("UNIVERSITY_TYPE") && allowedUniversityType.Contains(x.DATA_ID)).OrderBy(x=>x.SORTING_CODE).Select(c => new { c.DATA_ID, c.DATA_NAME }).AsNoTracking().ToList();
+                .Where(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("UNIVERSITY_TYPE") && allowedUniversityType.Contains(x.DATA_ID)).OrderBy(x => x.SORTING_CODE).Select(c => new { c.DATA_ID, c.DATA_NAME }).AsNoTracking().ToList();
 
-
-            var universityList = DropDownList.GetUniversityList().Select(c => new { c.UNIVERSITY_KEY, c.UNIVERSITY_NAME}).ToList();
+    
 
             var heipEduSystemList = DropDownList.GetHeipEduSystemList().Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
 
             //ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "DATA_ID", "DATA_NAME");
             ViewBag.BuildTypeList = new SelectList(BuildTypeList.ToList(), "DATA_ID", "DATA_NAME");
             ViewBag.universityTypeList = new SelectList(universityTypeList.ToList(), "DATA_ID", "DATA_NAME");
-            ViewBag.universityList = new SelectList(universityList.ToList(), "UNIVERSITY_KEY", "UNIVERSITY_NAME");
+            ViewBag.universityList = DropDownList.GetUniversityList();
             ViewBag.heipEduSystemList = new SelectList(heipEduSystemList.ToList(), "HEIP_EDU_SYSTEM", "HEIP_EDU_SYSTEM_NAME");
 
             FormModel.Entity = new StatForeignGraduateStudentViewModel();
@@ -114,6 +114,5 @@ namespace OpenData.Controllers.Report.Student
                 InitialResult.Success = true;
             return InitialResult;
         }
-
     }
 }

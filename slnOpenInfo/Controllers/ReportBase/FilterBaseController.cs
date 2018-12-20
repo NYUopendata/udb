@@ -25,6 +25,7 @@ using OpenData.ActionFilter;
 using OpenData.Models.PageParameter;
 using System.Linq.Expressions;
 using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Service.System.ViewModel;
 
 namespace OpenData.Controllers.ReportBase
 {
@@ -35,58 +36,70 @@ namespace OpenData.Controllers.ReportBase
         /// 控制器名稱
         /// </summary>
         public abstract string ControllerName { get; }
+
         /// <summary>
         /// 顯示頁面
         /// </summary>
         public abstract string DisplayForm { get; }
+
         /// <summary>
         /// 查詢條件介面
         /// </summary>
         public abstract string FilterForm { get; }
+
         /// <summary>
         /// 表冊種類
         /// </summary>
         public abstract string RptType { get; }
+
         /// <summary>
         /// 功能名稱
         /// </summary>
         public abstract string FormName { get; }
+
         /// <summary>
         /// 匯出檔案表頭
         /// </summary>
         public abstract string[] SheetHeader { get; }
+
         /// <summary>
         /// 匯出檔案欄位
         /// </summary>
         public abstract string[] SheetColumn { get; }
+
         /// <summary>
         /// 頁面Model
         /// </summary>
         public FormModel<M> FormModel { get; set; }
+
         /// <summary>
         /// 表冊基礎資料表
         /// </summary>
         private RepositoryBase<T> Entity;
+
         /// <summary>
         /// 表冊邏輯
         /// </summary>
         protected IService<M, T, E> Service;
+
         /// <summary>
         /// 執行結果
         /// </summary>
         protected Result result;
+
         protected int DefaultPageNumber = 1;
         protected int CurrentPageNumber { get; set; }
         protected int DefaultPageSize = 10;
         protected int CurrentPageSize { get; set; }
+
         /// <summary>
         /// 建構子
         /// </summary>
         /// <param name="service"></param>
         public FilterBaseController(IService<M, T, E> service)
         {
-			//string[] ReportStatisticalDefinition = service.ReportStatisticalDefinition();
-			Service = service;
+            //string[] ReportStatisticalDefinition = service.ReportStatisticalDefinition();
+            Service = service;
             FormModel = new FormModel<M>();
             result = new Result(true);
             FormModel.ControllerName = ControllerName;
@@ -96,21 +109,19 @@ namespace OpenData.Controllers.ReportBase
             FormModel.RptType = RptType;
         }
 
-	
-
-		public virtual IPagination<M> FilterExecuted(string Parameter)
+        public virtual IPagination<M> FilterExecuted(string Parameter)
         {
             IEnumerable<M> FilterDate = FilterExecuting(Parameter);
             return FilterDate.AsPagination(CurrentPageNumber, CurrentPageSize);
         }
 
         public abstract IEnumerable<M> FilterExecuting(string Parameter);
+
         public abstract Result Initial(FormDataRequest Parameter);
 
         [HttpGet]
         public ActionResult Index(int? PageNumber)
         {
-
             FormDataRequest Parameter = new FormDataRequest();
             int _PageIndex = 1;
             if (!PageNumber.Equals(null))
@@ -123,7 +134,6 @@ namespace OpenData.Controllers.ReportBase
                 if (FormModel.DataList == null)
                 {
                     //MemoryCache.Cache.Get(this.FormName, () => Service.GetAll()).AsPagination(_PageIndex);
-                   
                 }
             }
             catch (Exception ex)
@@ -131,7 +141,7 @@ namespace OpenData.Controllers.ReportBase
                 result.InnerResults.Add(new Result() { Exception = ex, Messages = ex.Message, Success = false });
                 throw ex;
             }
-            return View("ReportBasePage",FormModel);
+            return View("ReportBasePage", FormModel);
         }
 
         [HttpPost]
@@ -149,7 +159,7 @@ namespace OpenData.Controllers.ReportBase
         {
             try
             {
-                if(!string.IsNullOrEmpty(Parameter.FilterParameters))
+                if (!string.IsNullOrEmpty(Parameter.FilterParameters))
                     FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
                 if (Parameter.PageSize == 0)
                     Parameter.PageSize = DefaultPageSize;
@@ -158,7 +168,7 @@ namespace OpenData.Controllers.ReportBase
                     FormModel.DataList = MemoryCache.Cache.Get(this.FormName, () => Service.GetAll()).AsPagination(Parameter.PageNumber, Parameter.PageSize);
                     //FormModel.DataList = Service.GetAll().AsPagination(_PageIndex);
                 }
-                FormModel .PageNumber= Parameter.PageNumber;
+                FormModel.PageNumber = Parameter.PageNumber;
                 FormModel.PageSize = Parameter.PageSize;
                 //FormModel.DataList = Service.GetAll().AsPagination(Parameter.PageNumber, Parameter.PageSize);
             }
@@ -168,62 +178,63 @@ namespace OpenData.Controllers.ReportBase
             }
             return PartialView(FormModel.DisplayForm, FormModel);
         }
-		
+
         [HttpPost]
-		//[LogActionFilter(UserID = "Guest", RptName = "123")]
-		[LogActionFilter(UserID = "Guest", RptName = "")]
-		[Throttle(TimeUnit = TimeUnit.Second, Count = 1)]
+        //[LogActionFilter(UserID = "Guest", RptName = "123")]
+        [LogActionFilter(UserID = "Guest", RptName = "")]
+        [Throttle(TimeUnit = TimeUnit.Second, Count = 1)]
         public JsonResult Export(string FileType, string Parameter)
         {
-			ViewData["fileName"] = this.FormName +"."+ FileType;
-			IEnumerable<M> FilterDate = FilterExecuting(Parameter);
+            ViewData["fileName"] = this.FormName + "." + FileType;
+            IEnumerable<M> FilterDate = FilterExecuting(Parameter);
             //通知UI所撈的資料是否為空
             bool FilterDateResult = true;
             if (FilterDate.Count() == 0)
                 FilterDateResult = false;
-			//Stopwatch s = new Stopwatch();
-			//開始計時
-			//s.Start();
-			//DataTable dt = GenerateTable.Generate(FilterDate, SheetColumn);
-			////停止計時
-			//s.Stop();
-			//var e = string.Format("GenerateTable It takes {0}", s.Elapsed.ToString());
-			//Trace.WriteLine(e);
-			//s.Reset();
-			
+            //Stopwatch s = new Stopwatch();
+            //開始計時
+            //s.Start();
+            //DataTable dt = GenerateTable.Generate(FilterDate, SheetColumn);
+            ////停止計時
+            //s.Stop();
+            //var e = string.Format("GenerateTable It takes {0}", s.Elapsed.ToString());
+            //Trace.WriteLine(e);
+            //s.Reset();
 
-
-			string exportFileName = string.Empty;
+            string exportFileName = string.Empty;
             SaveOptions fileType;
             switch (FileType)
             {
                 case "xlsx":
                     fileType = SaveOptions.XlsxDefault;
                     break;
+
                 case "ods":
                     fileType = SaveOptions.OdsDefault;
                     break;
+
                 case "csv":
                     fileType = SaveOptions.CsvDefault;
                     break;
+
                 default:
                     fileType = SaveOptions.XlsxDefault;
                     break;
             }
-			//DownloadLog download= new DownloadLog("Guest", this.FormName+FileType);
-			//LogActionFilterAttribute actionfilter = new LogActionFilterAttribute();
-			//actionfilter.GetTblName("Guest", this.FormName + FileType);
-			
-			var fileName = string.Format("{0}.{1}", this.FormName, FileType);
+            //DownloadLog download= new DownloadLog("Guest", this.FormName+FileType);
+            //LogActionFilterAttribute actionfilter = new LogActionFilterAttribute();
+            //actionfilter.GetTblName("Guest", this.FormName + FileType);
+
+            var fileName = string.Format("{0}.{1}", this.FormName, FileType);
             string fullPath = Path.Combine(Server.MapPath("~/Temp"), fileName);
-           
+
             string handle = Guid.NewGuid().ToString();
             TempData["Guid"] = handle;
             using (var memoryStream = new MemoryStream())
             {
-                ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current",null);
-				//ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", ReportDefinition.ReportStatisticalDefinition(ControllerName));
-				ExportFile.Save(memoryStream, fileType);
+                ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", null);
+                //ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", ReportDefinition.ReportStatisticalDefinition(ControllerName));
+                ExportFile.Save(memoryStream, fileType);
                 //FileStream file = new FileStream(fullPath, FileMode.Create, FileAccess.Write);
                 //memoryStream.WriteTo(file);
 
@@ -247,12 +258,11 @@ namespace OpenData.Controllers.ReportBase
             //    ExportData = dt
             //};
 
-
             return Json(new { handle = handle, fileName = fileName, fileResult = FilterDateResult });
         }
 
         [HttpGet]
-        //[DeleteFileAttribute] 
+        //[DeleteFileAttribute]
         public ActionResult Download(string fileGuid, string filename)
         {
             if (TempData["Guid"] != null)
@@ -261,14 +271,14 @@ namespace OpenData.Controllers.ReportBase
             {
                 byte[] data = TempData[fileGuid] as byte[];
                 TempData.Remove(fileGuid);  // Cleanup session data
-				//excel
+                                            //excel
                 return File(data, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", filename);
-				//ods
-				//return File(data, "application/vnd.oasis.opendocument.spreadsheet", filename);
-				//csv
-				//return File(data, "text/csv", filename);
-			}
-			else
+                //ods
+                //return File(data, "application/vnd.oasis.opendocument.spreadsheet", filename);
+                //csv
+                //return File(data, "text/csv", filename);
+            }
+            else
             {
                 // Log the error if you want
                 return new EmptyResult();
@@ -277,30 +287,31 @@ namespace OpenData.Controllers.ReportBase
             //get the temp folder and file path in server
             //string fullPath = Path.Combine(Server.MapPath("~/temp"), file);
 
-            //return the file for download, this is an Excel 
+            //return the file for download, this is an Excel
             //so I set the file content type to "application/vnd.ms-excel"
             //return File(fullPath, "application/vnd.ms-excel", file);
         }
 
         public ActionResult CreateUniversityList(string[] BuildType, string[] UniversityType)
         {
-            IEnumerable<UniversityListViewModel> resultTable = DropDownList.GetUniversityList();
+            IEnumerable<UniversityMtlViewModel> resultTable = DropDownList.GetUniversityMtlList();
 
             if (BuildType != null)
-                resultTable = resultTable.Where(x => BuildType.Contains(x.UNIVERSITY_KIND.ToUpper()));
+                resultTable = resultTable.Where(x => BuildType.Contains(x.BUILD_TYPE.ToUpper()));
             if (UniversityType != null)
                 resultTable = resultTable.Where(x => UniversityType.Contains(x.UNIVERSITY_TYPE));
 
             resultTable = (from build in resultTable
-                           select new UniversityListViewModel()
+                           select new UniversityMtlViewModel()
                            {
                                UNIVERSITY_KEY = build.UNIVERSITY_KEY,
-                               UNIVERSITY_ID = build.UNIVERSITY_ID,
-                               UNIVERSITY_NAME = build.UNIVERSITY_NAME,
+                               STAT_UNIVERSITY_ID = build.STAT_UNIVERSITY_ID,
+                               UNIVERSITY_CHT_NAME = build.UNIVERSITY_CHT_NAME,
                            }).ToList();
-            ViewBag.universityList = new SelectList(resultTable.ToList(), "UNIVERSITY_KEY", "UNIVERSITY_NAME");
+            ViewBag.universityList = new SelectList(resultTable.ToList(), "UNIVERSITY_KEY", "UNIVERSITY_CHT_NAME");
             return PartialView("_PartialUniversityList");
         }
+
         //在Controller第一次執行時，強塞HttpContext.Request的資料
         //資料來源：https://sujithin.wordpress.com/2014/06/24/accessing-httpcontext-request-in-a-controllers-constructor-asp-net-mvc/
         protected override void OnActionExecuted(ActionExecutedContext ctx)
@@ -309,48 +320,49 @@ namespace OpenData.Controllers.ReportBase
             ViewData["IsAuthenticated"] = HttpContext.Request.IsAuthenticated;
         }
     }
-	//public class DownloadLog : ActionFilterAttribute
-	//{
-	//	public string USER_ID { get; set; }
-	//	public string SYSTEM_NAME { get; set; }
 
-	//	public DownloadLog(string user_id,string system_name)
-	//	{
-	//		this.USER_ID = user_id;
-	//		this.SYSTEM_NAME = system_name;
-	//	}
+    //public class DownloadLog : ActionFilterAttribute
+    //{
+    //	public string USER_ID { get; set; }
+    //	public string SYSTEM_NAME { get; set; }
 
-	//	public override void OnActionExecuted(ActionExecutedContext filterContext)
-	//	{
-	//		base.OnActionExecuted(filterContext);
-	//	}
+    //	public DownloadLog(string user_id,string system_name)
+    //	{
+    //		this.USER_ID = user_id;
+    //		this.SYSTEM_NAME = system_name;
+    //	}
 
-	//	static object lockLog = new object();
-	//	public override void OnResultExecuted(ResultExecutedContext filterContext)
-	//	{
-	//		string n = this.SYSTEM_NAME;
-	//		DateTime date = DateTime.Now;
-	//		string todaytime = date.ToString("yyyy/MM/dd HH:mm:ss");
-	//		string today = date.ToString("yyy/MM/dd");
+    //	public override void OnActionExecuted(ActionExecutedContext filterContext)
+    //	{
+    //		base.OnActionExecuted(filterContext);
+    //	}
 
-	//		if (!Directory.Exists(@"e:\log"))
-	//		{
-	//			Directory.CreateDirectory(@"e:\log");
-	//		}
+    //	static object lockLog = new object();
+    //	public override void OnResultExecuted(ResultExecutedContext filterContext)
+    //	{
+    //		string n = this.SYSTEM_NAME;
+    //		DateTime date = DateTime.Now;
+    //		string todaytime = date.ToString("yyyy/MM/dd HH:mm:ss");
+    //		string today = date.ToString("yyy/MM/dd");
 
-	//		DownloadCout();
+    //		if (!Directory.Exists(@"e:\log"))
+    //		{
+    //			Directory.CreateDirectory(@"e:\log");
+    //		}
 
-	//		lock (lockLog)
-	//		{
-	//			//File.AppendAllText("D:\\Thisway_Log\\" + today + ".txt", "\r\n" + TodyMillisecond + "：" + e);
-	//			File.AppendAllText(@"e:\log\" +today + ".txt", "\r\n" + todaytime + ":" + this.USER_ID+" "+this.SYSTEM_NAME +" 下載:"+downloadcount);
-	//		}
-	//	}
-	//	public int downloadcount { get; set; }
-	//	public void DownloadCout()
-	//	{
-	//		downloadcount += 1;
-	//	}
+    //		DownloadCout();
 
-	//}
+    //		lock (lockLog)
+    //		{
+    //			//File.AppendAllText("D:\\Thisway_Log\\" + today + ".txt", "\r\n" + TodyMillisecond + "：" + e);
+    //			File.AppendAllText(@"e:\log\" +today + ".txt", "\r\n" + todaytime + ":" + this.USER_ID+" "+this.SYSTEM_NAME +" 下載:"+downloadcount);
+    //		}
+    //	}
+    //	public int downloadcount { get; set; }
+    //	public void DownloadCout()
+    //	{
+    //		downloadcount += 1;
+    //	}
+
+    //}
 }

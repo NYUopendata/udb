@@ -28,16 +28,14 @@ namespace OpenData.Controllers.Report.Teahcer
 {
     public class StatForeignTeacherUniversityController : ReportBaseController<StatForeignTeacherUniversityViewModel, OPENDATA_STAT_T_FOREIGN_TEACHER_UNIVERSITY_STATISTICS_REPORT_VIEW, IStatForeignTeacherUniversity>
     {
-
         public StatForeignTeacherUniversityController()
             : this(new StatForeignTeacherUniversityService())
         {
-
         }
+
         public StatForeignTeacherUniversityController(StatForeignTeacherUniversityService service)
             : base(service)
         {
-
         }
 
         // GET: StatStudentStatistics
@@ -60,38 +58,41 @@ namespace OpenData.Controllers.Report.Teahcer
         {
             get { return "教職類"; }
         }
+
         public override string FormName
         {
-			//get { return "教3-2.外籍專任教師數-以「校」統計"; }
-			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-		}
+            //get { return "教3-2.外籍專任教師數-以「校」統計"; }
+            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+        }
+
         public override string[] SheetHeader
         {
             get
             {
-				//           string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "外籍專任教師-教師總數", "外籍專任教師-教師總數男"
-				//, "外籍專任教師-教師總數女", "外籍專任教師-教授男","外籍專任教師-教授女","外籍專任教師-副教授男","外籍專任教師-副教授女","外籍專任教師-助理教授男","外籍專任教師-助理教授女","外籍專任教師-講師男","外籍專任教師-講師女"
-				//               ,"外籍專任教師-其他教師男","外籍專任教師-其他教師女"
+                //           string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "外籍專任教師-教師總數", "外籍專任教師-教師總數男"
+                //, "外籍專任教師-教師總數女", "外籍專任教師-教授男","外籍專任教師-教授女","外籍專任教師-副教授男","外籍專任教師-副教授女","外籍專任教師-助理教授男","外籍專任教師-助理教授女","外籍專任教師-講師男","外籍專任教師-講師女"
+                //               ,"外籍專任教師-其他教師男","外籍專任教師-其他教師女"
 
-				//           };
-				//           return sheet_header;
-				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-			}
+                //           };
+                //           return sheet_header;
+                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
+            }
         }
+
         public override string[] SheetColumn
         {
             get
             {
-				//string[] columnList = { "YEAR","BUILD_TYPE_NAME","UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID","UNIVERSITY_NAME"
-				//                          ,"D_5_COUNT","D_6_COUNT","D_7_COUNT","D_8_COUNT","D_9_COUNT","D_10_COUNT","D_11_COUNT","D_12_COUNT","D_13_COUNT"
-				//                          ,"D_14_COUNT","D_15_COUNT","D_16_COUNT","D_17_COUNT"
+                //string[] columnList = { "YEAR","BUILD_TYPE_NAME","UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID","UNIVERSITY_NAME"
+                //                          ,"D_5_COUNT","D_6_COUNT","D_7_COUNT","D_8_COUNT","D_9_COUNT","D_10_COUNT","D_11_COUNT","D_12_COUNT","D_13_COUNT"
+                //                          ,"D_14_COUNT","D_15_COUNT","D_16_COUNT","D_17_COUNT"
 
-				//                       };
-				//return columnList;
-				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-			}
+                //                       };
+                //return columnList;
+                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+            }
         }
-     
+
         public override Result Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
@@ -103,23 +104,21 @@ namespace OpenData.Controllers.Report.Teahcer
             var BuildTypeList = ContextManager.GetObjectSet(new SSYS_COMBOBOX_LIST(), "BUILD_TYPE")
                 .Where(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("BUILD_TYPE")).OrderBy(x => x.SORTING_CODE).Select(c => new { c.DATA_ID, c.DATA_NAME }).AsNoTracking().ToList();
 
-            var allowedUniversityType = new[] { "Reg", "Tech","Rel" };
+            var allowedUniversityType = new[] { "Reg", "Tech", "Rel" };
             var universityTypeList = ContextManager.GetObjectSet(new SSYS_COMBOBOX_LIST(), "UNIVERSITY_TYPE")
                 .Where(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("UNIVERSITY_TYPE") && allowedUniversityType.Contains(x.DATA_ID)).OrderBy(x => x.SORTING_CODE).Select(c => new { c.DATA_ID, c.DATA_NAME }).AsNoTracking().ToList();
 
-
-            var universityList = DropDownList.GetUniversityList().Select(c => new { c.UNIVERSITY_KEY, c.UNIVERSITY_NAME }).ToList();
+    
 
             //ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "DATA_ID", "DATA_NAME");
             ViewBag.BuildTypeList = new SelectList(BuildTypeList.ToList(), "DATA_ID", "DATA_NAME");
             ViewBag.universityTypeList = new SelectList(universityTypeList.ToList(), "DATA_ID", "DATA_NAME");
-            ViewBag.universityList = new SelectList(universityList.ToList(), "UNIVERSITY_KEY", "UNIVERSITY_NAME");
+            ViewBag.universityList = DropDownList.GetUniversityList();
 
             FormModel.Entity = new StatForeignTeacherUniversityViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;
         }
-
     }
 }

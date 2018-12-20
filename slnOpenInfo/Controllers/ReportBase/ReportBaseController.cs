@@ -8,6 +8,7 @@ using IP_Web.ReportBase.FormModel;
 using IP_Web.ReportBase.Interface;
 using IP_Web.ReportBase.MemoryCache;
 using IP_Web.Service.Base.BaseInterface;
+using IP_Web.Service.System.ViewModel;
 using OpenData.ActionFilter;
 using OpenData.Models.ComBoBoxList;
 using OpenData.Models.CustomResult;
@@ -28,36 +29,44 @@ namespace OpenData.Controllers.ReportBase
         /// 控制器名稱
         /// </summary>
         public abstract string ControllerName { get; }
+
         /// <summary>
         /// 顯示頁面
         /// </summary>
         public abstract string DisplayForm { get; }
+
         /// <summary>
         /// 查詢條件介面
         /// </summary>
         public abstract string FilterForm { get; }
+
         /// <summary>
         /// 表冊種類
         /// </summary>
         public abstract string RptType { get; }
+
         /// <summary>
         /// 功能名稱
         /// </summary>
         public abstract string FormName { get; }
+
         /// <summary>
         /// 匯出檔案表頭
         /// </summary>
         public abstract string[] SheetHeader { get; }
+
         /// <summary>
         /// 匯出檔案欄位
         /// </summary>
         public abstract string[] SheetColumn { get; }
+
         /// <summary>
         /// 頁面Model
         /// </summary>
         public FormModel<TViewModel> FormModel { get; set; }
 
         protected IReportService<TViewModel> Service;
+
         /// <summary>
         /// 執行結果
         /// </summary>
@@ -85,7 +94,6 @@ namespace OpenData.Controllers.ReportBase
             FormModel.RptType = RptType;
         }
 
-
         public virtual IPagination<TViewModel> FilterExecuted(string Parameter)
         {
             IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
@@ -96,12 +104,12 @@ namespace OpenData.Controllers.ReportBase
         {
             return Service.FilterExecuting(Parameter);
         }
+
         public abstract Result Initial(FormDataRequest Parameter);
 
         [HttpGet]
         public ActionResult Index(int? PageNumber)
         {
-
             FormDataRequest Parameter = new FormDataRequest();
             int _PageIndex = 1;
             if (!PageNumber.Equals(null))
@@ -139,7 +147,7 @@ namespace OpenData.Controllers.ReportBase
                     FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
                 if (Service.CurrentPageSize == 0)
                     Service.CurrentPageSize = DefaultPageSize;
-                FormModel.DataList=FormModel.DataList??FilterExecuted(Parameter.FilterParameters);
+                FormModel.DataList = FormModel.DataList ?? FilterExecuted(Parameter.FilterParameters);
                 FormModel.PageNumber = Parameter.PageNumber;
                 FormModel.PageSize = Parameter.PageSize;
             }
@@ -169,12 +177,15 @@ namespace OpenData.Controllers.ReportBase
                 case "xlsx":
                     fileType = SaveOptions.XlsxDefault;
                     break;
+
                 case "ods":
                     fileType = SaveOptions.OdsDefault;
                     break;
+
                 case "csv":
                     fileType = SaveOptions.CsvDefault;
                     break;
+
                 default:
                     fileType = SaveOptions.XlsxDefault;
                     break;
@@ -194,7 +205,7 @@ namespace OpenData.Controllers.ReportBase
         }
 
         [HttpGet]
-        //[DeleteFileAttribute] 
+        //[DeleteFileAttribute]
         public ActionResult Download(string fileGuid, string filename)
         {
             if (TempData["Guid"] != null)
@@ -214,23 +225,24 @@ namespace OpenData.Controllers.ReportBase
 
         public ActionResult CreateUniversityList(string[] BuildType, string[] UniversityType)
         {
-            IEnumerable<UniversityListViewModel> resultTable = DropDownList.GetUniversityList();
+            IEnumerable<UniversityMtlViewModel> resultTable = DropDownList.GetUniversityMtlList();
 
             if (BuildType != null)
-                resultTable = resultTable.Where(x => BuildType.Contains(x.UNIVERSITY_KIND.ToUpper()));
+                resultTable = resultTable.Where(x => BuildType.Contains(x.BUILD_TYPE.ToUpper()));
             if (UniversityType != null)
                 resultTable = resultTable.Where(x => UniversityType.Contains(x.UNIVERSITY_TYPE));
 
             resultTable = (from build in resultTable
-                           select new UniversityListViewModel()
+                           select new UniversityMtlViewModel()
                            {
                                UNIVERSITY_KEY = build.UNIVERSITY_KEY,
-                               UNIVERSITY_ID = build.UNIVERSITY_ID,
-                               UNIVERSITY_NAME = build.UNIVERSITY_NAME,
+                               STAT_UNIVERSITY_ID = build.STAT_UNIVERSITY_ID,
+                               UNIVERSITY_CHT_NAME = build.UNIVERSITY_CHT_NAME,
                            }).ToList();
-            ViewBag.universityList = new SelectList(resultTable.ToList(), "UNIVERSITY_KEY", "UNIVERSITY_NAME");
+            ViewBag.universityList = new SelectList(resultTable.ToList(), "UNIVERSITY_KEY", "UNIVERSITY_CHT_NAME");
             return PartialView("_PartialUniversityList");
         }
+
         //在Controller第一次執行時，強塞HttpContext.Request的資料
         //資料來源：https://sujithin.wordpress.com/2014/06/24/accessing-httpcontext-request-in-a-controllers-constructor-asp-net-mvc/
         protected override void OnActionExecuted(ActionExecutedContext ctx)
@@ -239,5 +251,4 @@ namespace OpenData.Controllers.ReportBase
             ViewData["IsAuthenticated"] = HttpContext.Request.IsAuthenticated;
         }
     }
-
 }

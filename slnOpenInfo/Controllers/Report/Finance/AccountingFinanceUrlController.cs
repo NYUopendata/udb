@@ -33,12 +33,11 @@ namespace OpenData.Controllers.Report.Finance
         public AccountingFinanceUrlController()
             : this(new AccountingFinanceUrlService())
         {
-
         }
+
         public AccountingFinanceUrlController(AccountingFinanceUrlService service)
             : base(service)
         {
-
         }
 
         // GET: StatStudentStatistics
@@ -64,27 +63,30 @@ namespace OpenData.Controllers.Report.Finance
 
         public override string FormName
         {
-			//get { return "財1-4.國立學校財務報表公告網址"; }
-			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-		}
+            //get { return "財1-4.國立學校財務報表公告網址"; }
+            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+        }
+
         public override string[] SheetHeader
         {
             get
             {
-				//string[] sheet_header =  {this.FormName, "設立別", "學校類別", "學校統計處代碼", "學校名稱", "財務報告公告網址" };
-				//return sheet_header;
-				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-			}
+                //string[] sheet_header =  {this.FormName, "設立別", "學校類別", "學校統計處代碼", "學校名稱", "財務報告公告網址" };
+                //return sheet_header;
+                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
+            }
         }
+
         public override string[] SheetColumn
         {
             get
             {
-				//string[] columnList = { "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "URL" };
-				//return columnList;
-				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-			}
+                //string[] columnList = { "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "URL" };
+                //return columnList;
+                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+            }
         }
+
         public override IEnumerable<AccountingFinanceUrlViewModel> FilterExecuting(string Parameter)
         {
             //取得財4更新時間
@@ -99,24 +101,21 @@ namespace OpenData.Controllers.Report.Finance
             var BuildTypeList = ContextManager.GetObjectSet(new SSYS_COMBOBOX_LIST(), "BUILD_TYPE")
                 .Where(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("BUILD_TYPE")).OrderBy(x => x.SORTING_CODE).Select(c => new { c.DATA_ID, c.DATA_NAME }).AsNoTracking().ToList();
 
-            var allowedUniversityType = new[] { "Reg", "Tech","Rel" };
+            var allowedUniversityType = new[] { "Reg", "Tech", "Rel" };
             var universityTypeList = ContextManager.GetObjectSet(new SSYS_COMBOBOX_LIST(), "UNIVERSITY_TYPE")
                 .Where(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("UNIVERSITY_TYPE") && allowedUniversityType.Contains(x.DATA_ID)).OrderBy(x => x.SORTING_CODE).Select(c => new { c.DATA_ID, c.DATA_NAME }).AsNoTracking().ToList();
 
+            //var universityList = DropDownList.GetUniversityList().Select(c => new { c.UNIVERSITY_KEY, c.UNIVERSITY_NAME }).ToList();
 
-			//var universityList = DropDownList.GetUniversityList().Select(c => new { c.UNIVERSITY_KEY, c.UNIVERSITY_NAME }).ToList();
-			var universityList = DropDownList.GetUniversityList().Where(x => x.UNIVERSITY_KIND.Equals("Public")).Select(c => new { c.UNIVERSITY_KEY, c.UNIVERSITY_NAME }).ToList();
-
-			//ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "DATA_ID", "DATA_NAME");
-			ViewBag.BuildTypeList = new SelectList(BuildTypeList.ToList(), "DATA_ID", "DATA_NAME");
+            //ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "DATA_ID", "DATA_NAME");
+            ViewBag.BuildTypeList = new SelectList(BuildTypeList.ToList(), "DATA_ID", "DATA_NAME");
             ViewBag.universityTypeList = new SelectList(universityTypeList.ToList(), "DATA_ID", "DATA_NAME");
-            ViewBag.universityList = new SelectList(universityList.ToList(), "UNIVERSITY_KEY", "UNIVERSITY_NAME");
+            ViewBag.universityList = DropDownList.GetPublicUniversityList();
 
-			Bible b = new Bible();
-			ViewBag.UpdateTime =b.GetFinUrlUpdateTime();//"107.4.12"
+            Bible b = new Bible();
+            ViewBag.UpdateTime = b.GetFinUrlUpdateTime();//"107.4.12"
 
-
-			FormModel.Entity = new AccountingFinanceUrlViewModel();
+            FormModel.Entity = new AccountingFinanceUrlViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;

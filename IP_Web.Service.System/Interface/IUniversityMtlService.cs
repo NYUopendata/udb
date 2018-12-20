@@ -12,5 +12,10 @@ namespace IP_Web.Service.System.Interface
 {
     public interface IUniversityMtlService : IService<UniversityMtlViewModel, SBRD_UNIVERSITY_MTL, IUniversityMtl>
     {
+        List<UniversityMtlViewModel> GetUniversityList();
+
+        List<UniversityMtlViewModel> GetPublicUniversityList();
+
+        List<UniversityMtlViewModel> GetPrivateUniversityList();
     }
 }
