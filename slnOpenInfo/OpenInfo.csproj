@@ -403,6 +403,7 @@
     <Compile Include="Models\CardModel\Student\SirdContinuingEducationAndExchangeStudentCardModel.cs" />
     <Compile Include="Models\CardModel\Teacher\StatForeignTeacherCardModel.cs" />
     <Compile Include="Models\CardModel\Teacher\StatUniversityTeacherStudentRatioCardModel.cs" />
+    <Compile Include="Models\ComBoBoxList\SystemComboBoxList.cs" />
     <Compile Include="Models\ComBoBoxList\UniversityList.cs" />
     <Compile Include="Models\CardModel\CardModel.cs" />
     <Compile Include="Models\CardModel\Finance\AccountingBalanceSheetCardModel.cs" />

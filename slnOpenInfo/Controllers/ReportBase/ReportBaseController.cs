@@ -1,23 +1,19 @@
 ﻿using GemBox.Spreadsheet;
-using IP_Web.DataAccess.Repository.Repository;
 using IP_Web.Extension.Pagination;
 using IP_Web.ReportBase.ActionFilter;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.ReportBase.FormModel;
 using IP_Web.ReportBase.Interface;
-using IP_Web.ReportBase.MemoryCache;
 using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.System.ViewModel;
 using OpenData.ActionFilter;
 using OpenData.Models.ComBoBoxList;
 using OpenData.Models.CustomResult;
-using OpenData.Models.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 namespace OpenData.Controllers.ReportBase

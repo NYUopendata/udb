@@ -17,13 +17,19 @@ namespace IP_Web.Service.System
         public SysComboBoxListService()
             : this(new SysComboBoxList())
         {
-
         }
+
         public SysComboBoxListService(SysComboBoxList rptgroup)
             : base(rptgroup)
         { }
 
-		public override IResult Validation(SysComboBoxListViewModel entity)
+        public List<SysComboBoxListViewModel> GetDataTypeList(string DataType)
+        {
+            return GetAll(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals(DataType))
+             .OrderBy(x => x.SORTING_CODE).ToList();
+        }
+
+        public override IResult Validation(SysComboBoxListViewModel entity)
         {
             Result Validationresult = new Result();
             if (Validationresult.InnerResults.Count == 0)

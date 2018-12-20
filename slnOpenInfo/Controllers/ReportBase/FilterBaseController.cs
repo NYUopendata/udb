@@ -2,7 +2,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ActionFilter;
@@ -12,18 +11,11 @@ using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Extension.Pagination;
 using IP_Web.ReportBase.MemoryCache;
 using GemBox.Spreadsheet;
-using OpenData.Models.ExportModel;
 using OpenData.Models.CustomResult;
-using OpenData.Models.StatisticalDefinition;
 using System.Data;
-using System.Diagnostics;
-using OpenData.Models.ViewModel;
 using OpenData.Models.ComBoBoxList;
-using System.Threading.Tasks;
 using System.IO;
 using OpenData.ActionFilter;
-using OpenData.Models.PageParameter;
-using System.Linq.Expressions;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.System.ViewModel;
 
