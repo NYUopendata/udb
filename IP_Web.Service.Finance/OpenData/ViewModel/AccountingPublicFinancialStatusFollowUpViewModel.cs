@@ -35,19 +35,24 @@ namespace IP_Web.Service.Finance.OpenData.ViewModel
         public string D_5_COUNT { get; set; }
                
         [Display(Name = "建議改進事項(件)")]
-        public int D_6_COUNT { get; set; }
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
+		public int D_6_COUNT { get; set; }
 
         [Display(Name = "更正事項(件)")]
-        public int D_7_COUNT { get; set; }
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
+		public int D_7_COUNT { get; set; }
 
         [Display(Name = "收回事項(件)")]
-        public int D_8_COUNT { get; set; }
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
+		public int D_8_COUNT { get; set; }
 
         [Display(Name = "查明事項(件)")]
-        public int D_9_COUNT { get; set; }
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
+		public int D_9_COUNT { get; set; }
 
         [Display(Name = "其他事項(件)")]
-        public int D_10_COUNT { get; set; }
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
+		public int D_10_COUNT { get; set; }
 
         [Display(Name = "本部持續追蹤改善結果說明")]
         public string D_11_COUNT { get; set; }
