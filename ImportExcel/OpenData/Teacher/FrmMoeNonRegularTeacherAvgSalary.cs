@@ -163,7 +163,7 @@ namespace ImportExcel.OpenData.Teacher
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任教授平均支給數額"))
                     {
                         if (decimal.TryParse(cellValue, out decimal Salary))
-                            objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "PROF", AVG_SALARY = Math.Round(Salary, 0).ToString() });
+                            objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "PROF", AVG_SALARY = Math.Round(Salary, 0).ToString("#,0") });
                         else
                             objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "PROF", AVG_SALARY = cellValue });
                         continue;
@@ -183,7 +183,7 @@ namespace ImportExcel.OpenData.Teacher
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任副教授平均支給數額"))
                     {
                         if (decimal.TryParse(cellValue, out decimal Salary))
-                            objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "AP", AVG_SALARY = Math.Round(Salary, 0).ToString() });
+                            objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "AP", AVG_SALARY = Math.Round(Salary, 0).ToString("#,0") });
                         else
                             objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "AP", AVG_SALARY = cellValue });
                         continue;
@@ -203,7 +203,7 @@ namespace ImportExcel.OpenData.Teacher
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任助理教授平均支給數額"))
                     {
                         if (decimal.TryParse(cellValue, out decimal Salary))
-                            objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "ASST_PROF", AVG_SALARY = Math.Round(Salary, 0).ToString() });
+                            objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "ASST_PROF", AVG_SALARY = Math.Round(Salary, 0).ToString("#,0") });
                         else
                             objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "ASST_PROF", AVG_SALARY = cellValue });
                         continue;
@@ -223,7 +223,7 @@ namespace ImportExcel.OpenData.Teacher
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任講師平均支給數額"))
                     {
                         if (decimal.TryParse(cellValue, out decimal Salary))
-                            objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "INSTRUCTOR", AVG_SALARY = Math.Round(Salary, 0).ToString() });
+                            objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "INSTRUCTOR", AVG_SALARY = Math.Round(Salary, 0).ToString("#,0") });
                         else
                             objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "INSTRUCTOR", AVG_SALARY = cellValue });
                         continue;
