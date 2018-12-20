@@ -60,8 +60,8 @@ namespace OpenData.Controllers
 
             BrowseView.UNIVERSITY_LIST = from q in (HeipDb.OPENDATA_B_SBRD_UNIVERSITY_MTL
                                          .Where(x => allowedUniversityType.Contains(x.UNIVERSITY_TYPE) && x.UNIVERSITY_STATE.Equals("Current")
-                                          && !x.UNIVERSITY_KEY.Equals("00001476A5D4")
-                                        || x.UNIVERSITY_GROUP_KEY.Equals("00001476A5D4")
+                                        //  && !x.UNIVERSITY_KEY.Equals("00001476A5D4")
+                                        //|| x.UNIVERSITY_GROUP_KEY.Equals("00001476A5D4")
                                          )
 
                                          .OrderBy(x => x.STAT_UNIVERSITY_ID).AsNoTracking())
