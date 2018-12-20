@@ -248,6 +248,7 @@ namespace IP_Web.Service.Student.OpenData
             StatDropOutStudentCardModel card = new StatDropOutStudentCardModel();
             if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
                 card.IsCombine = false;
+            else
             {
                 card.CardList = (from filterdata in FilterCard
                                  where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
@@ -261,7 +262,6 @@ namespace IP_Web.Service.Student.OpenData
                                  }).OrderBy(x => x.Year).OrderBy(x => x.Semester).ToList<CardModel>();
                 card.IsCombine = true;
             }
-
             return card;
         }
     }
