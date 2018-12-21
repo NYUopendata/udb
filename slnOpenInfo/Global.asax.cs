@@ -29,11 +29,12 @@ namespace OpenData
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             //WebApiConfig.Register(GlobalConfiguration.Configuration);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
-			
 
-			
+			var cache = ConfigurationManager.AppSettings["ReportCache"];
+			ReportCacheConfig.RegisterReportCache(bool.Parse(cache));
 
-            ViewEngines.Engines.Clear();// 全部清除
+
+			ViewEngines.Engines.Clear();// 全部清除
             var customEngine = new ReportBaseViewEngine();
             ViewEngines.Engines.Add(new ReportBaseViewEngine());
             // 只保留 RazorViewEngine 可以提昇執行速度
@@ -50,11 +51,7 @@ namespace OpenData
             GlobalFilters.Filters.Add(handleError);
         }
 
-		protected void Application_OnStart()
-		{
-			var cache = ConfigurationManager.AppSettings["ReportCache"];
-			ReportCacheConfig.RegisterReportCache(bool.Parse(cache));
-		}
+	
 		//public class ReportBaseViewEngine : RazorViewEngine
 		//{
 		//    private static readonly string[] NewPartialViewFormats =

@@ -18,6 +18,8 @@ namespace OpenData.App_Start
 			if (cache)
 			{
 				Bible Config = new Bible();
+								
+
 				string message = "開始預載";
 				Config.WriteLogFile(message, HttpContext.Current.Server.MapPath("~/Log"));
 
