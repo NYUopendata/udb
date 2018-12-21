@@ -113,56 +113,22 @@ namespace OpenData.Controllers
             ViewBag.Class_Name = sClass_Name;            
             ViewBag.Class_ID = sClass_ID;
 
-            IQueryable<StatSch_ViewModel> IQ_School = (from stat in HeipDb.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW
-                                                           //join stat_isced in HeipDb.STAT_ISCED
-                                                           //on stat.DEPARTMENT_ID equals stat_isced.ISCED_ID
-                                                       where stat.ISCED_ID.Contains(sClass_ID)
-                                                       //group stat by new { stat.UNIVERSITY_ID, stat.D_1_COUNT, stat.D_2_COUNT, stat.DEPARTMENT_ID, stat.D_3_COUNT } into g
-                                                       group stat by new { stat.UNIVERSITY_KEY, stat.UNIVERSITY_ID, stat.BUILD_TYPE_NAME, stat.UNIVERSITY_TYPE_NAME, stat.UNIVERSITY_NAME } into g
-                                                       select new StatSch_ViewModel()
-                                                       {
-                                                           UniversityKey= g.Key.UNIVERSITY_KEY,
-                                                           University_ID = g.Key.UNIVERSITY_ID,
-                                                           University_Kind = g.Key.BUILD_TYPE_NAME,
-                                                           University_Type = g.Key.UNIVERSITY_TYPE_NAME,
-                                                           University_Name = g.Key.UNIVERSITY_NAME,
-                                                           //Department_ID = stat.DEPARTMENT_ID,
-                                                           //Department_Name = g.Key.D_4_COUNT,
-                                                           //Department_Count=g.Count(stat.D_4_COUNT)
-                                                           // Department_Count = g.Sum(x => Int32.Parse(x.DEPARTMENT_ID))
-                                                           //Department_Count = g.Sum(p => p.D_7_COUNT.Value)
-                                                           // Department_Count = g.Count(DEPARTMENT_ID)
-                                                       });
+			var FliterData = HeipDb.OPENDATA_B_CLASS_SCHOOL
+				.Where(x => x.ISCED_ID.Contains(sClass_ID) && x.UNIVERSITY_TYPE_ID != "Air" && x.ACTIVE.Equals("Y"));
 
 
-            //(from stat in HeipDb.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW
-            // where stat.UNIVERSITY_ID.Equals(UNIVERSITY_ID)
-            // group stat by new { stat.YEAR, stat.SEMESTER, stat.UNIVERSITY_ID } into g
-            // select new Student_Sum
-            // {
-            //     YEAR = g.Key.YEAR.ToString(),
-            //     SEMESTER = g.Key.SEMESTER.ToString(),
-            //     UNIVERSITY_ID = "",
-            //     UNIVERSITY_KIND = "",
-            //     UNIVERSITY_TYPE = "",
-            //     UNIVERSITY_NAME = "",
+			IQueryable<StatSch_ViewModel> SchoolList = FliterData.Where(y => y.YEAR.Equals(FliterData.Max(x => x.YEAR)))
+				.Select(stat => new StatSch_ViewModel
+				{
+					UniversityKey = stat.UNIVERSITY_KEY,
+					University_ID = stat.UNIVERSITY_ID,
+					University_Kind = stat.BUILD_TYPE_NAME,
+					University_Type = stat.UNIVERSITY_TYPE_NAME,
+					University_Name = stat.UNIVERSITY_NAME
+				}).Distinct().OrderBy(x => x.University_ID);
+								   		
 
-            //     TOTAL = g.Sum(p => p.D_6_COUNT.Value)
-            //     ,
-            //     MALE = g.Sum(p => p.D_7_COUNT.Value)
-            //     ,
-            //     FEMALE = g.Sum(p => p.D_8_COUNT.Value)
-            // })
-
-            //Sql sql = new Sql();
-            //string str_sql = " select  UNIVERSITY_ID ,D_1_COUNT ,D_2_COUNT ,DEPARTMENT_ID ,count(DEPARTMENT_ID) as DEPARTMENT_count  from HEIP_DB.[HEIP].[dbo].[OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW]";
-            //str_sql += " where department_Id like  " + "'" + sClass_ID + "'";
-            //str_sql += " group by  UNIVERSITY_ID ,D_1_COUNT ,D_2_COUNT ,DEPARTMENT_ID";
-
-            ////string str_sql = "select *,count(DEPARTMENT_ID) as DEPARTMENT_count from HEIP_DB.[HEIP].[dbo].[OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW] where department_Id like " + "'"+ sClass_ID+"'";
-            //ViewBag.Department_Count=sql.Get_Data(str_sql, "DEPARTMENT_count");
-
-            return View(IQ_School);
+            return View(SchoolList);
         }
 
         //顯示學校清單
