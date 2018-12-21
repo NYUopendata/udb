@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Web;
 using System.Web.Http;
@@ -28,7 +29,9 @@ namespace OpenData
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             //WebApiConfig.Register(GlobalConfiguration.Configuration);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
-            ReportCacheConfig.RegisterReportCache();
+			var cache =ConfigurationManager.AppSettings["ReportCache"];
+
+			ReportCacheConfig.RegisterReportCache(bool.Parse(cache));
 
             ViewEngines.Engines.Clear();// 全部清除
             var customEngine = new ReportBaseViewEngine();
