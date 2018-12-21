@@ -384,7 +384,7 @@ WHERE ID = '{0}'
 			}
 		}
 
-		public void WriteLogFile(string message)
+		public void WriteLogFile(string message,string path)
 		{
 			//static object lockLog = new object();
 			var lockLog = "";
@@ -394,9 +394,9 @@ WHERE ID = '{0}'
 			string todaytime = date.ToString("yyyy/MM/dd HH:mm:ss");
 			string today = date.ToString("yyy-MM-dd");
 
-			if (!Directory.Exists(@"H:\Log"))
+			if (!Directory.Exists(path))
 			{
-				Directory.CreateDirectory(@"H:\Log");
+				Directory.CreateDirectory(path);
 			}
 
 
@@ -405,7 +405,7 @@ WHERE ID = '{0}'
 			lock (lockLog)
 			{
 				//File.AppendAllText(@"H:\Log\" + "1" + ".txt", "\r\n" + todaytime + ":" + " " + " 下載:" + downloadcount);
-				File.AppendAllText(@"H:\Log\" + today + ".txt", "\r\n" + todaytime + ":" + message);
+				File.AppendAllText(path + today + ".txt", "\r\n" + todaytime + ":" + message);
 			}
 		}
 
