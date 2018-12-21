@@ -12,7 +12,7 @@ namespace OpenData.App_Start
 {
     public class ReportCacheConfig
     {
-        public static void RegisterReportCache(string cache)
+        public static void RegisterReportCache(bool cache)
         {
 			if (cache)
 			{
