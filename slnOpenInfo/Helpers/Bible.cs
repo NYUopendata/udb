@@ -405,7 +405,7 @@ WHERE ID = '{0}'
 			lock (lockLog)
 			{
 				//File.AppendAllText(@"H:\Log\" + "1" + ".txt", "\r\n" + todaytime + ":" + " " + " 下載:" + downloadcount);
-				File.AppendAllText(path + today + ".txt", "\r\n" + todaytime + ":" + message);
+				File.AppendAllText(path + @"\" + today + ".txt", "\r\n" + todaytime + ":" + message);
 			}
 		}
 
