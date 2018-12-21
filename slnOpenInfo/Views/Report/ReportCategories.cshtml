@@ -5,14 +5,10 @@
 }
 
 @using IP_Web.Service.ReportBase.ViewModel
-@*@model FormModel<ReportGroupViewModel>*@
 @model IEnumerable<ReportGroupViewModel>
-@*@using IP_Web.DataAccess.IP
-    @model IEnumerable<SBR_REPORT_GROUP>*@
-
 
 @section MainContent
-{ 
+{
 
     <div class="container">
         <div class="path">
@@ -33,7 +29,7 @@
     <article>
         <div class="container-fluid">
             @foreach (var item in Model)
-            {                
+            {
                 <div class="col-md-6" style="min-height:150px">
                     <div class="panel panel-success">
                         <div class="panel-heading">
@@ -54,13 +50,10 @@
                     </div>
                 </div>
             }
-
         </div>
     </article>
 
-
 }
-
 
 @section scripts
 {

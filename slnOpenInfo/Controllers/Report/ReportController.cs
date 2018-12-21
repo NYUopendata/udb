@@ -1,6 +1,7 @@
 ﻿using IP_Web.DataAccess.IP;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Service.ReportBase;
+using IP_Web.Service.ReportBase.Interface;
 using IP_Web.Service.ReportBase.ViewModel;
 using OpenData.Models.ViewModel;
 using System;
@@ -18,13 +19,8 @@ namespace OpenData.Controllers.Report
         // GET: Report
         public ActionResult ReportCategories()
         {
-            //var ReportGroup = ContextManager.GetObjectSet(new SBR_REPORT_GROUP(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).OrderBy(x => x.RPT_SEQ).AsNoTracking().ToList();
-
-            RptGeoupService ReportGroupS = new RptGeoupService();
-
-            IQueryable<ReportGroupViewModel> ReportG_List = ReportGroupS.GetAll().Where(x => x.GROUP_TYPE.Contains("OpenData")).AsQueryable();
-
-            return View(ReportG_List);
+            IReportGroupService ReportGroups = new RptGeoupService();
+            return View(ReportGroups.GetReportGroupList("OpenData"));
         }
 
         [Route("DetailReportList/{RptType}")]

@@ -13,7 +13,7 @@
             {
                 <strong>私立學校可用資金</strong>
                 <br />
-                if (Model.IsCombine == true)
+                if (Model.IsCombine)
                 { <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Math.Round(double.Parse(Model.AvailableFunds.ToString()), MidpointRounding.AwayFromZero))  (千元)</span>}
                 
             }

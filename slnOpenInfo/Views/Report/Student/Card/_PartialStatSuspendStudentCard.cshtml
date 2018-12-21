@@ -3,7 +3,7 @@
 <div class="card h-100">
     <div class="card-body">
         <h2 class="card-title">
-            @if (Model == null || Model.CardList.Count() == 0)
+            @if (Model == null )
             {
                 <strong>至學期底總休學人數</strong>
                 <br />
@@ -29,7 +29,7 @@
             係指至學期底仍為「休學」之學生數，亦即除學期內新增辦理休學人數外，尚包括以前學期休學尚未復學之人數。
         </p>
     </div>
-    @if (Model != null && Model.CardList.Count() > 0)
+    @if (Model != null)
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

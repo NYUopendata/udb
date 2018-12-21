@@ -51,7 +51,7 @@ namespace IP_Web.Service.Student.OpenData.ViewModel
         [Display(Name = "女")]
         public int D_7_COUNT { get; set; }
 
-        [DisplayFormat(DataFormatString = "{0}%")]
+        [DisplayFormat(DataFormatString = "{0}")]
         [Display(Name = "大陸地區來臺學位生數之在學比率")]
         public decimal D_8_COUNT { get; set; }
         [Display(Name = "有效資料")]

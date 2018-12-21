@@ -5,28 +5,14 @@ using OpenData.Controllers.ReportBase;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Student.OpenData;
-using IP_Web.DataAccess.Repository.DbContextFactory;
-using System.Data.Entity;
-using IP_Web.ReportBase.MemoryCache;
 using IP_Web.Extension.Pagination;
-using System.Collections;
-using System.Text.RegularExpressions;
-using IP_Web.ReportBase.ActionFilter;
-using System.Web.Script.Serialization;
-using System.IO;
-using System.Runtime.Serialization.Json;
-using System.Text;
-using OpenData.Models.ViewModel;
-using OpenData.Models.PageParameter.Student;
 using OpenData.Models.ComBoBoxList;
 using OpenData.Models.PageParameter;
 using Newtonsoft.Json;
-using OpenData.Models.CardModel.Student;
 using IP_Web.ReportBase.ToruCard;
 
 namespace OpenData.Controllers.Report.Student
@@ -36,12 +22,11 @@ namespace OpenData.Controllers.Report.Student
         public StatSystemRegistrationRateController()
             : this(new StatSystemRegistrationRateService())
         {
-
         }
+
         public StatSystemRegistrationRateController(StatSystemRegistrationRateService service)
             : base(service)
         {
-
         }
 
         // GET: StatStudentStatistics
@@ -64,32 +49,34 @@ namespace OpenData.Controllers.Report.Student
         {
             get { return "學生類"; }
         }
+
         public override string FormName
         {
-			//get { return "學12-2.新生註冊率-以「校、學制」統計"; }
-			get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-		}
+            //get { return "學12-2.新生註冊率-以「校、學制」統計"; }
+            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
+        }
+
         public override string[] SheetHeader
         {
             get
             {
-				//string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "日間/進修", "學制班別", "當學年度各學制總量內核定新生招生名額(A)"
-				//    , "當學年度各學制新生保留入學資格人數(B)", "當學年度各學制總量內新生招生核定名額之實際註冊人數(C)","當學年度各學制新生註冊率(%)D=〔C/(A-B)〕*100%","各學制招生特色說明"};
-				//return sheet_header;
-				return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
+                //string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "日間/進修", "學制班別", "當學年度各學制總量內核定新生招生名額(A)"
+                //    , "當學年度各學制新生保留入學資格人數(B)", "當學年度各學制總量內新生招生核定名額之實際註冊人數(C)","當學年度各學制新生註冊率(%)D=〔C/(A-B)〕*100%","各學制招生特色說明"};
+                //return sheet_header;
+                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
             }
         }
+
         public override string[] SheetColumn
         {
             get
             {
-				//string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "DNS_NAME","LEVEL_NAME"
-				//        , "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT" };
-				//return columnList;
-				return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-			}
+                //string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "DNS_NAME","LEVEL_NAME"
+                //        , "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT" };
+                //return columnList;
+                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+            }
         }
-      
 
         //[ChildActionOnly]
         public ActionResult TourCard(string Card, string Parameter)
@@ -117,15 +104,15 @@ namespace OpenData.Controllers.Report.Student
             FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
             FormModel.PageNumber = Param.PageNumber;
             FormModel.PageSize = Param.PageSize;
-            ViewData["AREA_ID"] = Param.AreaId??"N";
-            ViewData["AREA_NAME"] = Param.AreaName??"N";
+            ViewData["AREA_ID"] = Param.AreaId ?? "N";
+            ViewData["AREA_NAME"] = Param.AreaName ?? "N";
             ViewData["UNIVERSITY_KEY"] = Param.UniversityKey;
             ViewData["UNIVERSITY_ID"] = Param.UniversityId;
             ViewData["UNIVERSITY_NAME"] = Param.UniversityName;
-            ViewData["ISCED_ID"] =  Param.IscedId??"N";
-            ViewData["ISCED_NAME"] =Param.IscedName??"N";
-            ViewData["EDU_SYSTEM_ID"] =Param.EduSystemId??"N";
-            ViewData["EDU_SYSTEM_NAME"] = Param.EduSystemName??"N";
+            ViewData["ISCED_ID"] = Param.IscedId ?? "N";
+            ViewData["ISCED_NAME"] = Param.IscedName ?? "N";
+            ViewData["EDU_SYSTEM_ID"] = Param.EduSystemId ?? "N";
+            ViewData["EDU_SYSTEM_NAME"] = Param.EduSystemName ?? "N";
 
             //StatSystemRegistrationRateParameterRequest UniversityRegistrationRate = new StatSystemRegistrationRateParameterRequest();
             //List<string> universitylist = new List<string>();
@@ -145,28 +132,17 @@ namespace OpenData.Controllers.Report.Student
             //var PeriodList = ContextManager.GetObjectSet(new SYS_RPT_MST(), "RPT_MST")
             //    .Where(x => x.ACTIVE.Equals("Y") && x.YEAR.Equals("106")).Select(c => new { c.YEAR }).Distinct().AsNoTracking().ToList();
 
-            var BuildTypeList = ContextManager.GetObjectSet(new SSYS_COMBOBOX_LIST(), "BUILD_TYPE")
-                .Where(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("BUILD_TYPE")).OrderBy(x => x.SORTING_CODE).Select(c => new { c.DATA_ID, c.DATA_NAME }).AsNoTracking().ToList();
+            //var heipEduSystemList = ContextManager.GetObjectSet(new SYS_HEIP_EDU_SYSTEM(), "SYS_HEIP_EDU_SYSTEM")
+            //   .Where(x => x.ACTIVE.Equals("Y") && x.HEIP_EDU_SYSTEM != "Other").OrderBy(x => x.SORTING_CODE).Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).Distinct().AsNoTracking().ToList();
 
-            var allowedUniversityType = new[] { "Reg", "Tech","Rel" };
-            var universityTypeList = ContextManager.GetObjectSet(new SSYS_COMBOBOX_LIST(), "UNIVERSITY_TYPE")
-                .Where(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("UNIVERSITY_TYPE") && allowedUniversityType.Contains(x.DATA_ID)).OrderBy(x => x.SORTING_CODE).Select(c => new { c.DATA_ID, c.DATA_NAME }).AsNoTracking().ToList();
+            //12-1、12-2 修改先暫時註記，待修改
+            var heipEduSystemList = DropDownList.GetHeipEduSystemAllList().Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
+            //var heipEduSystemList = DropDownList.GetHeipEduSystemList().Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
 
-
-            var universityList = DropDownList.GetUniversityList().Select(c => new { c.UNIVERSITY_KEY, c.UNIVERSITY_NAME }).ToList();
-
-			//var heipEduSystemList = ContextManager.GetObjectSet(new SYS_HEIP_EDU_SYSTEM(), "SYS_HEIP_EDU_SYSTEM")
-			//   .Where(x => x.ACTIVE.Equals("Y") && x.HEIP_EDU_SYSTEM != "Other").OrderBy(x => x.SORTING_CODE).Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).Distinct().AsNoTracking().ToList();
-
-			//12-1、12-2 修改先暫時註記，待修改
-			var heipEduSystemList = DropDownList.GetHeipEduSystemAllList().Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
-			//var heipEduSystemList = DropDownList.GetHeipEduSystemList().Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
-
-
-			//ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "DATA_ID", "DATA_NAME");
-			ViewBag.BuildTypeList = new SelectList(BuildTypeList.ToList(), "DATA_ID", "DATA_NAME");
-            ViewBag.universityTypeList = new SelectList(universityTypeList.ToList(), "DATA_ID", "DATA_NAME");
-            ViewBag.universityList = new SelectList(universityList.ToList(), "UNIVERSITY_KEY", "UNIVERSITY_NAME");
+            //ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "DATA_ID", "DATA_NAME");
+            ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
+            ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
+            ViewBag.universityList = DropDownList.GetUniversityList();
             ViewBag.heipEduSystemList = new SelectList(heipEduSystemList.ToList(), "HEIP_EDU_SYSTEM", "HEIP_EDU_SYSTEM_NAME");
 
             FormModel.Entity = new StatSystemRegistrationRateViewModel();
@@ -174,6 +150,5 @@ namespace OpenData.Controllers.Report.Student
                 InitialResult.Success = true;
             return InitialResult;
         }
-
     }
 }

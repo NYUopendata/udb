@@ -145,7 +145,7 @@
                                     @string.Format("{0:#,##0.#####}", item.RENT_RESIDENCE_FEMALE)
                                 </td>
                                 <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.RESIDENCE_PERCENT)
+                                    @String.Format("{0:#,##0.0##}", item.RESIDENCE_PERCENT)
                                 </td>
                                 @*<td class="text-right">
                                         @string.Format("{0:#,##0.#####}", item.RESIDENCE_PERCENT)
@@ -218,7 +218,7 @@
                     </td>
                 </tr>
                 <tr>
-                    <td><p>學校提供住宿之比率</p></td>
+                    <td><p>學校提供住宿之比率(%)</p></td>
                     <td>
                         <p>學校提供全體學生實際住宿之比率(D)：係指【學生實際住宿人數(B+C)】除以【申請學校宿舍人數(A)】。</p>
                     </td>

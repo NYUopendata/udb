@@ -65,7 +65,7 @@ namespace IP_Web.Service.School.OpenData.ViewModel
         [Display(Name = "每生平均圖書經費")]
         public decimal D_13_COUNT { get; set; }
 
-        [DisplayFormat(DataFormatString = "{0}%")]
+        [DisplayFormat(DataFormatString = "{0}")]
         [Display(Name = "近3年圖書經費之平均")]
         public decimal D_14_COUNT { get; set; }
 

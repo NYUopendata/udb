@@ -60,8 +60,8 @@ namespace OpenData.Controllers
 
             BrowseView.UNIVERSITY_LIST = from q in (HeipDb.OPENDATA_B_SBRD_UNIVERSITY_MTL
                                          .Where(x => allowedUniversityType.Contains(x.UNIVERSITY_TYPE) && x.UNIVERSITY_STATE.Equals("Current")
-                                          && !x.UNIVERSITY_KEY.Equals("00001476A5D4")
-                                        || x.UNIVERSITY_GROUP_KEY.Equals("00001476A5D4")
+                                        //  && !x.UNIVERSITY_KEY.Equals("00001476A5D4")
+                                        //|| x.UNIVERSITY_GROUP_KEY.Equals("00001476A5D4")
                                          )
 
                                          .OrderBy(x => x.STAT_UNIVERSITY_ID).AsNoTracking())
@@ -162,10 +162,17 @@ namespace OpenData.Controllers
 
             EduSystemViewModel.EDU_SYSTEM = HEIP_SYSTEM_ID;
             EduSystemViewModel.EDU_SYSTEM_NAME = HEIP_SYSTEM_NAME;
-            StatStudentService StatStudent = new StatStudentService();
-            var SchoolList = StatStudent.FilterExecuting(string.Empty)
-                .Where(x => x.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID) && x.UNIVERSITY_TYPE_ID != "Air")
-                .Select(stat => new
+           // StatStudentService StatStudent = new StatStudentService();
+
+			var FliterData = HeipDb.OPENDATA_B_EDU_SCHOOL
+				.Where(x => x.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID) && x.UNIVERSITY_TYPE_ID != "Air" && x.ACTIVE.Equals("Y"));
+
+
+			var SchoolList = FliterData.Where(y=>y.YEAR.Equals(FliterData.Max(x=>x.YEAR)))
+				//StatStudent.FilterExecuting(string.Empty)
+
+
+				.Select(stat => new
                 {
                     SEMESTER = stat.SEMESTER.ToString(),
                     UNIVERSITY_KEY = stat.UNIVERSITY_KEY,

@@ -12,5 +12,6 @@ namespace IP_Web.Service.System.Interface
 {
     public interface ISysComboBoxListService : IService<SysComboBoxListViewModel, SSYS_COMBOBOX_LIST, ISysComboBoxList>
     {
+        List<SysComboBoxListViewModel> GetDataTypeList(string DataType);
     }
 }
