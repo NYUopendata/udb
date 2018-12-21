@@ -160,16 +160,19 @@ namespace IP_Web.Service.Student.OpenData
                 card.IsCombine = false;
             else
             {
-                card = (from filterdata in FilterCard
-                        where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR)) && filterdata.SEMESTER.Equals(2)
-                        group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                        select new SirdStudySituationMinorCardModel()
-                        {
-                            Year = TourCard.Key.YEAR,
-                            Total = TourCard.Sum(x => x.D_6_COUNT),
-                            Definition = "",
-                        }).SingleOrDefault();
-                card.IsCombine = true;
+                if (FilterCard.Count() > 0)
+                {
+                    card = (from filterdata in FilterCard
+                            where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR)) && filterdata.SEMESTER.Equals(2)
+                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
+                            select new SirdStudySituationMinorCardModel()
+                            {
+                                Year = TourCard.Key.YEAR,
+                                Total = TourCard.Sum(x => x.D_6_COUNT),
+                                Definition = "",
+                            }).SingleOrDefault();
+                    card.IsCombine = true;
+                }
             }
             return card;
         }
