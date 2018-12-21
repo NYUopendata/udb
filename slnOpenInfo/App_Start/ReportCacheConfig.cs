@@ -3,6 +3,7 @@ using IP_Web.Service.Research.OpenData;
 using IP_Web.Service.School.OpenData;
 using IP_Web.Service.Student.OpenData;
 using IP_Web.Service.Teacher.OpenData;
+using OpenData.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,9 +14,13 @@ namespace OpenData.App_Start
     public class ReportCacheConfig
     {
         public static void RegisterReportCache(bool cache)
-        {
+        {			
 			if (cache)
 			{
+				Bible Config = new Bible();
+				string message = "開始預載";
+				Config.WriteLogFile(message, HttpContext.Current.Server.MapPath("~/Log"));
+
 				StatStudentService Student = new StatStudentService();
 				Student.FilterExecuting(string.Empty);
 				StatUniversityStudentService UniversityStudent = new StatUniversityStudentService();
@@ -195,6 +200,9 @@ namespace OpenData.App_Start
 				PrivateFinancialStatusFollowUp.FilterExecuting(string.Empty);
 				AccountingPrivateBalanceOfPaymentsService PrivateBalanceOfPayments = new AccountingPrivateBalanceOfPaymentsService();
 				PrivateFinancialStatusFollowUp.FilterExecuting(string.Empty);
+
+				message = "預載結束";
+				Config.WriteLogFile(message, HttpContext.Current.Server.MapPath("~"));
 			}
           
         }
