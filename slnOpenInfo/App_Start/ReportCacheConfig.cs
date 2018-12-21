@@ -202,7 +202,7 @@ namespace OpenData.App_Start
 				PrivateFinancialStatusFollowUp.FilterExecuting(string.Empty);
 
 				message = "預載結束";
-				Config.WriteLogFile(message, HttpContext.Current.Server.MapPath("~"));
+				Config.WriteLogFile(message, HttpContext.Current.Server.MapPath("~/Log"));
 			}
           
         }
