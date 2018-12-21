@@ -24,9 +24,10 @@ namespace OpenData.Controllers
 {
     public class HomeController : Controller
     {
-		//private HeipEntities HeipDb = new HeipEntities();
-		private IPEntities IpDb = new IPEntities();
-		private HEIPEntities HeipDb = new HEIPEntities();
+        //private HeipEntities HeipDb = new HeipEntities();
+        private IPEntities IpDb = new IPEntities();
+
+        private HEIPEntities HeipDb = new HEIPEntities();
 
         private ProjectEntities db = new ProjectEntities();
 
@@ -38,47 +39,21 @@ namespace OpenData.Controllers
             return View();
         }
 
-        public async Task<ActionResult> Notice()
+        public ActionResult Notice()
         {
             //公告,日期最大放上面
-            //var vNotice_List = await db.NOTICE.OrderByDescending(p => p.TRX_DATE).AsNoTracking().ToListAsync();
-            ////var vNotice_List = await HeipDb.SYS_OPENINFO_NOTICE_BOARD.OrderByDescending(p => p.TRX_Date).AsNoTracking().ToListAsync();
-
-            //var vNotice_List = await HeipDb.SYS_OPENINFO_NOTICE_BOARD.OrderByDescending(p => p.TRX_DATE).AsNoTracking().ToListAsync();
-
             SysNoticeService sysNotice = new SysNoticeService();
 
             IQueryable<SysNoticeViewModel> sysNoticeList = sysNotice.GetAll().Where(x => x.WEB_SITE.ToUpper().Contains("OPENDATA")).OrderByDescending(x => x.RPT_SEQ).AsQueryable();
 
-            var vNotice_List = await (from stat in IpDb.SYS_B_NOTICE
-									  select new SYS_NOTICE_BOARD
-                                      {
-                                          NOTICE_KEY = stat.NOTICE_KEY,
-                                          NOTICE_SERIAL_KEY = stat.NOTICE_SERIAL_KEY,
-                                          NOTICE_TITLE = stat.NOTICE_TITLE,
-
-                                          CONTENT_TITLE = stat.CONTENT_TITLE,
-                                          NOTICE_CONTENT = stat.NOTICE_CONTENT,
-                                          REGARDS = stat.REGARDS,
-                                          UNIT = stat.UNIT,
-                                          TRX_DATE = stat.TRX_DATE.ToString(),
-                                          NOTICE_GROUP = stat.NOTICE_GROUP,
-                                          FILE_NAME = stat.FILE_NAME,
-                                          ACTIVE = stat.ACTIVE,
-                                          TRX_USER_KEY = stat.TRX_USER_KEY,
-                                          TRX_USER_SERIAL_KEY = stat.TRX_USER_SERIAL_KEY,
-                                      }).OrderByDescending(x => x.TRX_DATE).AsNoTracking().ToListAsync();
-
-            //return View(vNotice_List);
             return View(sysNoticeList);
-            //return View(BrowseView);
         }
 
         //取得公告內容
         [HttpGet]
         [Route("Home/Notice_Content")]
         [ValidateInput(false)]
-        public async Task<ActionResult> Notice_Content(string sNotice_Key)
+        public ActionResult Notice_Content(string sNotice_Key)
         {
             //檢查公告編號
             if (sNotice_Key == null)
@@ -86,48 +61,9 @@ namespace OpenData.Controllers
                 //HTTP 400.0 Bad Request
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
-
-            //取得公告編號內容
-            //var vNotice_Content = await db.NOTICE
-            //							.Where(p => p.NOTICE_KEY == sNotice_Key)
-            //							.OrderByDescending(p => p.TRX_DATE)
-            //							.SingleAsync();
-
             SysNoticeService sysNotice = new SysNoticeService();
-
             IEnumerable<SysNoticeViewModel> sysNoticeList = sysNotice.GetAll()
                 .Where(x => x.NOTICE_KEY == sNotice_Key).AsQueryable();
-
-            //var vNotice_Content = await (from stat in HeipDb.SYS_OPENINFO_NOTICE_BOARD
-            //							 .Where(p => p.NOTICE_KEY == sNotice_Key)
-            //							 select new SYS_NOTICE_BOARD
-            //							 {
-            //								 NOTICE_KEY = stat.NOTICE_KEY,
-            //								 NOTICE_SERIAL_KEY = stat.NOTICE_SERIAL_KEY,
-            //								 NOTICE_TITLE = stat.NOTICE_TITLE,
-
-            //								 CONTENT_TITLE = stat.CONTENT_TITLE,
-            //								 NOTICE_CONTENT = stat.NOTICE_CONTENT,
-            //								 REGARDS = stat.REGARDS,
-            //								 UNIT = stat.UNIT,
-            //								 TRX_DATE = stat.TRX_DATE.ToString(),
-            //								 NOTICE_GROUP = stat.NOTICE_GROUP,
-            //								 FILE_NAME = stat.FILE_NAME,
-            //								 ACTIVE = stat.ACTIVE,
-            //								 TRX_USER_KEY = stat.TRX_USER_KEY,
-            //								 TRX_USER_SERIAL_KEY = stat.TRX_USER_SERIAL_KEY,
-
-            //							 })
-            //							 .OrderByDescending(p => p.TRX_DATE).SingleAsync();
-
-            //內容如果是空的,則回傳找不到網頁
-            //if (vNotice_Content == null)
-            //         {
-            //             //HTTP 404.0 HttpNotFound
-            //             return HttpNotFound();
-            //         }
-
-            //return View(vNotice_Content);
             return View(sysNoticeList);
         }
 
