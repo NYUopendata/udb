@@ -131,7 +131,7 @@
                                     @*@Html.DisplayFor(modelItem => item.D_9_COUNT)*@
                                 </td>
                                 <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.FUNDS_RATIO)
+                                    @string.Format("{0:#,##0.#####}", item.FUNDS_RATIO)
                                 </td>
 
                                 <td class="text-right">
