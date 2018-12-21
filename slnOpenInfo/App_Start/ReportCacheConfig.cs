@@ -168,6 +168,31 @@ namespace OpenData.App_Start
             BalanceSheet.FilterExecuting(string.Empty);
             AccountingFinanceUrlService FinanceUrl = new AccountingFinanceUrlService();
             FinanceUrl.FilterExecuting(string.Empty);
+            AccountingPublicFinanceRatioService PublicFinanceRatio = new AccountingPublicFinanceRatioService();
+            PublicFinanceRatio.FilterExecuting(string.Empty);
+            AccountingPublicFinancialStatusFollowUpService PublicFinancialStatusFollowUp = new AccountingPublicFinancialStatusFollowUpService();
+            PublicFinancialStatusFollowUp.FilterExecuting(string.Empty);
+
+            AccountingPrivateCashFlowsStatementService PrivateCashFlowsStatement = new AccountingPrivateCashFlowsStatementService();
+            PrivateCashFlowsStatement.FilterExecuting(string.Empty);
+            AccountingPrivateTuitionsFeesIncomeService PrivateTuitionsFeesIncome = new AccountingPrivateTuitionsFeesIncomeService();
+            PrivateTuitionsFeesIncome.FilterExecuting(string.Empty);
+            AccountingPrivateBalanceSheetService PrivateBalanceSheet = new AccountingPrivateBalanceSheetService();
+            PrivateBalanceSheet.FilterExecuting(string.Empty);
+            AccountingPrivateFinanceUrlService PrivateFinanceUrl = new AccountingPrivateFinanceUrlService();
+            PrivateFinanceUrl.FilterExecuting(string.Empty);
+            AccountingPrivateFinanceRatioService PrivateFinanceRatio = new AccountingPrivateFinanceRatioService();
+            PrivateFinanceRatio.FilterExecuting(string.Empty);
+            AccountingPrivateIncomeService PrivateIncome = new AccountingPrivateIncomeService();
+            PrivateIncome.FilterExecuting(string.Empty);
+            AccountingPrivateCurrentExpenditureService PrivateCurrentExpenditure = new AccountingPrivateCurrentExpenditureService();
+            PrivateCurrentExpenditure.FilterExecuting(string.Empty);
+            AccountingPrivateCapitalExpendituresService PrivateCapitalExpenditures = new AccountingPrivateCapitalExpendituresService();
+            PrivateCapitalExpenditures.FilterExecuting(string.Empty);
+            AccountingPrivateFinancialStatusFollowUpService PrivateFinancialStatusFollowUp = new AccountingPrivateFinancialStatusFollowUpService();
+            PrivateFinancialStatusFollowUp.FilterExecuting(string.Empty);
+            AccountingPrivateBalanceOfPaymentsService PrivateBalanceOfPayments = new AccountingPrivateBalanceOfPaymentsService();
+            PrivateFinancialStatusFollowUp.FilterExecuting(string.Empty);
         }
     }
 }
