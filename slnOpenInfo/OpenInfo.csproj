@@ -260,7 +260,6 @@
     <Compile Include="Controllers\Audit\Class1.cs" />
     <Compile Include="Controllers\DownloadController.cs" />
     <Compile Include="Controllers\ErrorController.cs" />
-    <Compile Include="Controllers\FormController.cs" />
     <Compile Include="Controllers\HistoricalController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\OpenDataController.cs" />
@@ -2491,10 +2490,6 @@
     <Content Include="Scripts\umd\popper-utils.min.js" />
     <Content Include="Scripts\umd\popper.js" />
     <Content Include="Scripts\umd\popper.min.js" />
-    <Content Include="Views\Form\_Finance_02_1.cshtml" />
-    <Content Include="Views\Form\_Finance_02_2.cshtml">
-      <SubType>Code</SubType>
-    </Content>
     <Content Include="Views\Shared\Error.html" />
     <Content Include="Views\Shared\_Layout.cshtml">
       <SubType>Code</SubType>
@@ -2503,71 +2498,11 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="Views\_ViewStart.cshtml" />
-    <Content Include="Views\Form\Index.cshtml" />
-    <Content Include="Views\Form\I_02_DataArea.cshtml" />
-    <Content Include="Views\Form\_Student_01.cshtml" />
     <Content Include="Views\Home\AboutProject.cshtml" />
     <Content Include="Views\Home\Notice.cshtml" />
-    <Content Include="Views\Form\AllFormList.cshtml" />
-    <Content Include="Views\Form\_Student_12.cshtml" />
-    <Content Include="Views\Form\_Student_13.cshtml" />
-    <Content Include="Views\Form\_Student_02.cshtml" />
-    <Content Include="Views\Form\I_04_StaticNote.cshtml" />
     <Content Include="Views\Home\Sitemap.cshtml" />
-    <Content Include="Views\Form\I_01_Filter.cshtml" />
     <Content Include="Views\Home\Notice_List.cshtml" />
-    <Content Include="Views\Form\_Student_03.cshtml" />
-    <Content Include="Views\Form\_Student_04.cshtml" />
-    <Content Include="Views\Form\_Student_05.cshtml" />
-    <Content Include="Views\Form\_Student_07.cshtml" />
-    <Content Include="Views\Form\_Student_08.cshtml" />
-    <Content Include="Views\Form\_Student_09.cshtml" />
-    <Content Include="Views\Form\_Student_10.cshtml" />
-    <Content Include="Views\Form\_Student_11.cshtml" />
-    <Content Include="Views\Form\_Student_14.cshtml" />
-    <Content Include="Views\Form\_Student_15_1.cshtml" />
-    <Content Include="Views\Form\_Student_16.cshtml" />
-    <Content Include="Views\Form\_School_01.cshtml" />
-    <Content Include="Views\Form\_School_02.cshtml" />
-    <Content Include="Views\Form\_School_03.cshtml" />
-    <Content Include="Views\Form\_School_04.cshtml" />
-    <Content Include="Views\Form\_School_05.cshtml" />
-    <Content Include="Views\Form\_School_06.cshtml" />
-    <Content Include="Views\Form\_Student_06.cshtml" />
-    <Content Include="Views\Form\I_03_DataSum.cshtml" />
-    <Content Include="Views\Form\_New_Student_03_2.cshtml" />
-    <Content Include="Views\Form\_Det_Student_03_3-.cshtml" />
-    <Content Include="Views\Form\_New_Student_03_3.cshtml" />
-    <Content Include="Views\Form\_New_Student_03_4.cshtml" />
-    <Content Include="Views\Form\_Student_17_3_bk - 複製.cshtml" />
-    <Content Include="Views\Form\_New_Student_03_1.cshtml" />
-    <Content Include="Views\Form\_New_Student_08.cshtml" />
-    <Content Include="Views\Form\_New_Student_09.cshtml" />
-    <Content Include="Views\Form\_New_Teacher_01_1.cshtml" />
-    <Content Include="Views\Form\_New_Student_04.cshtml" />
-    <Content Include="Views\Form\_New_Student_05.cshtml" />
-    <Content Include="Views\Form\_New_Student_06.cshtml" />
-    <Content Include="Views\Form\_New_Student_10.cshtml" />
-    <Content Include="Views\Form\_New_Student_11.cshtml" />
-    <Content Include="Views\Form\_New_Teacher_01_2.cshtml" />
-    <Content Include="Views\Form\_New_Teacher_02_2.cshtml" />
-    <Content Include="Views\Form\_New_Teacher_02_1.cshtml" />
-    <Content Include="Views\Form\_New_Teacher_04_1.cshtml" />
-    <Content Include="Views\Form\_New_Teacher_04_2.cshtml" />
-    <Content Include="Views\Form\_New_School_10.cshtml" />
-    <Content Include="Views\Form\_New_School_11.cshtml" />
-    <Content Include="Views\Form\_New_School_09.cshtml" />
-    <Content Include="Views\Form\_New_Survey_01.cshtml" />
-    <Content Include="Views\Form\_New_Survey_02.cshtml" />
-    <Content Include="Views\Form\_New_Survey_03.cshtml" />
-    <Content Include="Views\Form\_New_Survey_04.cshtml" />
-    <Content Include="Views\Form\_New_Survey_05.cshtml" />
     <Content Include="Views\Home\Contact.cshtml" />
-    <Content Include="Views\Form\StudentFormList.cshtml" />
-    <Content Include="Views\Form\TeacherFormList.cshtml" />
-    <Content Include="Views\Form\ResearchFormList.cshtml" />
-    <Content Include="Views\Form\SchoolStuffFormList.cshtml" />
-    <Content Include="Views\Form\FinanceFormList.cshtml" />
     <Content Include="Scripts\umd\popper.min.js.map" />
     <Content Include="Scripts\umd\popper.js.map" />
     <Content Include="Scripts\umd\popper-utils.min.js.map" />
@@ -2580,29 +2515,8 @@
     <Content Include="Areas\Backend\Views\Account\Login.cshtml" />
     <None Include="Scripts\jquery-2.1.4.intellisense.js" />
     <Content Include="Views\Home\Notice_Content.cshtml" />
-    <Content Include="Views\Form\_Student_17.cshtml" />
-    <Content Include="Views\Form\_Student_19_1.cshtml">
-      <SubType>Code</SubType>
-    </Content>
-    <Content Include="Views\Form\_Student_19_2.cshtml" />
-    <Content Include="Views\Form\_Finance_04_2_1.cshtml" />
-    <Content Include="Views\Form\_Finance_04_2_2.cshtml" />
-    <Content Include="Views\Form\Work.cshtml" />
-    <Content Include="Views\Form\_Finance_04_1_1.cshtml" />
-    <Content Include="Views\Form\_Finance_04_1_2.cshtml" />
-    <Content Include="Views\Form\_Student_15_2.cshtml" />
-    <Content Include="Views\Form\_Finance_02_2_3.cshtml" />
-    <Content Include="Views\Form\_Finance_02_2_4.cshtml" />
-    <Content Include="Views\Form\_Finance_02_2_2.cshtml" />
-    <Content Include="Views\Form\_Finance_02_2_1.cshtml" />
     <Content Include="Views\Error\Error.cshtml" />
-    <Content Include="Views\Form\_Student_17_2.cshtml" />
-    <Content Include="Views\Form\_Student_17_1_Dialog.cshtml" />
-    <Content Include="Views\Form\_Student_17_1.cshtml" />
-    <Content Include="Views\Form\_Student_17_3_bk.cshtml" />
-    <Content Include="Views\Form\_Student_17_2_Dialog.cshtml" />
     <Content Include="Views\Home\RelationLink.cshtml" />
-    <Content Include="Views\Form\Explain_University.cshtml" />
     <Content Include="Views\Historical\DataDownload_From_105.cshtml" />
     <Content Include="Views\Home\MyView.cshtml" />
     <Content Include="Views\OpenData\Index.cshtml" />
@@ -2820,9 +2734,6 @@
     <Folder Include="Content\adminBootstrap\Images\" />
     <Folder Include="Uploads\" />
     <Folder Include="Views\Download\" />
-    <Folder Include="Views\EditFormBase\" />
-    <Folder Include="Views\FilterBase\" />
-    <Folder Include="Views\HistoricalS\" />
     <Folder Include="Views\ReportBase\" />
   </ItemGroup>
   <ItemGroup>
