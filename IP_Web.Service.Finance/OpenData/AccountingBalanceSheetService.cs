@@ -45,7 +45,7 @@ namespace IP_Web.Service.Finance.OpenData
                                                       , "五、負債金額：係指【負債金額】，亦即負債總額扣除應付代管資產。"
                                                       , "六、總資產金額：係指【總資產金額】，亦即資產總額扣除代管資產淨額。"
                                                       , "七、負債占總資產比率(%)   ："
-													  , "1.  負債占總資產比率＝（負債總額-應付代管資產）／（資產總額－代管資產淨額）"
+                                                      , "1.  負債占總資產比率＝（負債總額-應付代管資產）／（資產總額－代管資產淨額）"
                                                       , "2.  說明："
                                                       , "(1) 負債占總資產比率是表示負債總額在資產總額中的比重，是測度學校總資產中由債權人提供資金比率的大小。其比率愈高，學校的財務結構愈不安全，因此其比率愈小愈好。"
                                                       , "(2) 因代管資產非屬學校財產，應付代管資產非屬學校負債，故予以扣除。"
@@ -68,7 +68,7 @@ namespace IP_Web.Service.Finance.OpenData
                                                       , "五、負債金額：係指【負債金額】，亦即負債總額扣除應付代管資產。"
                                                       , "六、總資產金額：係指【總資產金額】，亦即資產總額扣除代管資產淨額。"
                                                       , "七、負債占總資產比率(%)   ："
-													  , "1.  負債占總資產比率＝（負債總額-應付代管資產）／（資產總額－代管資產淨額）"
+                                                      , "1.  負債占總資產比率＝（負債總額-應付代管資產）／（資產總額－代管資產淨額）"
                                                       , "2.  說明："
                                                       , "(1) 負債占總資產比率是表示負債總額在資產總額中的比重，是測度學校總資產中由債權人提供資金比率的大小。其比率愈高，學校的財務結構愈不安全，因此其比率愈小愈好。"
                                                       , "(2) 因代管資產非屬學校財產，應付代管資產非屬學校負債，故予以扣除。"
@@ -152,22 +152,26 @@ namespace IP_Web.Service.Finance.OpenData
         {
             IEnumerable<AccountingBalanceSheetViewModel> FilterCard = FilterExecuting(Parameter);
             AccountingBalanceSheetCardModel card = new AccountingBalanceSheetCardModel();
-            if (FilterCard.Select(x => new { university_id = x.UNIVERSITY_ID }).Distinct().Count() > 1)
-            {
-                card.IsCombine = false;
-            }
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
             else
             {
-                card = (from filterdata in FilterCard
-                        where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
-                        select new AccountingBalanceSheetCardModel()
-                        {
-                            Year = filterdata.YEAR,
-                            DebtsRatio = filterdata.D_7_COUNT,
-                            Definition = "",
-                        }).SingleOrDefault();
+                if (FilterCard.Select(x => new { university_id = x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card = (from filterdata in FilterCard
+                            where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
+                            select new AccountingBalanceSheetCardModel()
+                            {
+                                Year = filterdata.YEAR,
+                                DebtsRatio = filterdata.D_7_COUNT,
+                                Definition = "",
+                            }).SingleOrDefault();
 
-                card.IsCombine = true;
+                    card.IsCombine = true;
+                }
+                card.IsEmpty = false;
             }
 
             return card;

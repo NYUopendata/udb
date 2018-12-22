@@ -3,7 +3,7 @@
 <div class="card h-100">
     <div class="card-body">
         <h2 class="card-title">
-            @if (Model == null)
+            @if (Model.IsEmpty)
             {
                 <strong>專任教師平均每週授課時數</strong>
                 <br />
@@ -35,7 +35,7 @@
             係統計學校聘任專任教師之實際授課時數，並分別以【教授、副教授、助理教授、講師、其他教師】等職級進行計算，且其授課時數大於0小時者。其計算公式為學校教師【各該職級每週授課時數加總】除以【各該職級之教師總人數】之平均。
         </p>
     </div>
-    @if (Model != null)
+    @if (Model.IsEmpty.Equals(false))
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

@@ -3,7 +3,7 @@
 <div class="card h-100">
     <div class="card-body">
         <h2 class="card-title">
-            @if (Model == null)
+            @if (Model.IsEmpty)
             {
                 <strong>畢業生數</strong>
                 <br />
@@ -25,7 +25,7 @@
             係指學校前一學年度畢業學生人數，包括原住民畢業生、畢業僑生等。例如106學年度統計105學年度畢業生數
         </p>
     </div>
-    @if (Model != null)
+    @if (Model.IsEmpty.Equals(false))
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

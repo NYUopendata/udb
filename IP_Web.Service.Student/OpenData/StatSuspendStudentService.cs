@@ -246,29 +246,34 @@ namespace IP_Web.Service.Student.OpenData
         {
             IEnumerable<StatSuspendStudentViewModel> FilterCard = FilterExecuting(Parameter);
             StatSuspendStudentCardModel card = new StatSuspendStudentCardModel();
-            if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                card.IsCombine = false;
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
             else
             {
-                card.CardList = (from filterdata in FilterCard
-                                 where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
-                                 group filterdata by new { filterdata.YEAR, filterdata.SEMESTER, filterdata.UNIVERSITY_KEY, } into TourCard
-                                 select new StatSuspendStudentCardModel()
-                                 {
-                                     Year = TourCard.Key.YEAR,
-                                     Semester = TourCard.Key.SEMESTER == 1 ? "上" : "下",
-                                     Total = TourCard.Sum(x => x.D_17_COUNT),
-                                     Sick = TourCard.Sum(x => x.D_18_COUNT),
-                                     Economic = TourCard.Sum(x => x.D_19_COUNT),
-                                     Academic = TourCard.Sum(x => x.D_20_COUNT),
-                                     Interest = TourCard.Sum(x => x.D_21_COUNT),
-                                     Work = TourCard.Sum(x => x.D_22_COUNT),
-                                     Pregnancy = TourCard.Sum(x => x.D_23_COUNT),
-                                     MaternityLeave = TourCard.Sum(x => x.D_24_COUNT),
-                                     Other = TourCard.Sum(x => x.D_25_COUNT),
-                                     Definition = "",
-                                 }).OrderBy(x => x.Semester).ToList<CardModel>();
-                card.IsCombine = true;
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card.CardList = (from filterdata in FilterCard
+                                     where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
+                                     group filterdata by new { filterdata.YEAR, filterdata.SEMESTER, filterdata.UNIVERSITY_KEY, } into TourCard
+                                     select new StatSuspendStudentCardModel()
+                                     {
+                                         Year = TourCard.Key.YEAR,
+                                         Semester = TourCard.Key.SEMESTER == 1 ? "上" : "下",
+                                         Total = TourCard.Sum(x => x.D_17_COUNT),
+                                         Sick = TourCard.Sum(x => x.D_18_COUNT),
+                                         Economic = TourCard.Sum(x => x.D_19_COUNT),
+                                         Academic = TourCard.Sum(x => x.D_20_COUNT),
+                                         Interest = TourCard.Sum(x => x.D_21_COUNT),
+                                         Work = TourCard.Sum(x => x.D_22_COUNT),
+                                         Pregnancy = TourCard.Sum(x => x.D_23_COUNT),
+                                         MaternityLeave = TourCard.Sum(x => x.D_24_COUNT),
+                                         Other = TourCard.Sum(x => x.D_25_COUNT),
+                                         Definition = "",
+                                     }).OrderBy(x => x.Semester).ToList<CardModel>();
+                    card.IsCombine = true;
+                }
             }
             return card;
         }

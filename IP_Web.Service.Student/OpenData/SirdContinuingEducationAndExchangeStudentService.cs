@@ -167,21 +167,26 @@ namespace IP_Web.Service.Student.OpenData
         {
             IEnumerable<SirdContinuingEducationAndExchangeStudentViewModel> FilterCard = FilterExecuting(Parameter);
             SirdContinuingEducationAndExchangeStudentCardModel card = new SirdContinuingEducationAndExchangeStudentCardModel();
-            if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                card.IsCombine = false;
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
             else
             {
-                card = (from filterdata in FilterCard
-                        where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
-                        group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                        select new SirdContinuingEducationAndExchangeStudentCardModel()
-                        {
-                            Year = TourCard.Key.YEAR,
-                            ExpiredTerm = TourCard.Sum(x => x.D_7_COUNT),
-                            UnexpiredTerm = TourCard.Sum(x => x.D_10_COUNT),
-                            Definition = "",
-                        }).SingleOrDefault();
-                card.IsCombine = true;
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card = (from filterdata in FilterCard
+                            where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
+                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
+                            select new SirdContinuingEducationAndExchangeStudentCardModel()
+                            {
+                                Year = TourCard.Key.YEAR,
+                                ExpiredTerm = TourCard.Sum(x => x.D_7_COUNT),
+                                UnexpiredTerm = TourCard.Sum(x => x.D_10_COUNT),
+                                Definition = "",
+                            }).SingleOrDefault();
+                    card.IsCombine = true;
+                }
             }
             return card;
         }

@@ -3,7 +3,7 @@
 <div class="card h-100">
     <div class="card-body">
         <h2 class="card-title">
-            @if (Model == null)
+            @if (Model.IsEmpty)
             {
                 <strong>日間學制本國學生出國進修交流人數</strong>
                 <br />
@@ -29,7 +29,7 @@
             ，資料將以出國進修、交流至少1學期修讀學分者及未滿1學期且修讀學分者呈現。
         </p>
     </div>
-    @if (Model != null)
+    @if (Model.IsEmpty.Equals(false))
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

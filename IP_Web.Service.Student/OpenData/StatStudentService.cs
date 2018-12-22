@@ -153,22 +153,26 @@ namespace IP_Web.Service.Student.OpenData
         {
             IEnumerable<StatStudentViewModel> FilterCard = FilterExecuting(Parameter);
             StatStudentCardModel card = new StatStudentCardModel();
-            if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                card.IsCombine = false;
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
             else
             {
-                card = (from filterdata in FilterCard
-                        where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
-                        group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                        select new StatStudentCardModel()
-                        {
-                            Year = TourCard.Key.YEAR,
-                            Total = TourCard.Sum(x => x.D_6_COUNT),
-                            Definition = "",
-                        }).SingleOrDefault();
-                card.IsCombine = true;
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card = (from filterdata in FilterCard
+                            where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
+                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
+                            select new StatStudentCardModel()
+                            {
+                                Year = TourCard.Key.YEAR,
+                                Total = TourCard.Sum(x => x.D_6_COUNT),
+                                Definition = "",
+                            }).SingleOrDefault();
+                    card.IsCombine = true;
+                }
             }
-
             return card;
         }
     }

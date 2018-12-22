@@ -145,21 +145,26 @@ namespace IP_Web.Service.Teacher.OpenData
         {
             IEnumerable<SirdEmplotmentCounselorViewModel> FilterCard = FilterExecuting(Parameter);
             SirdEmplotmentCounselorCardModel card = new SirdEmplotmentCounselorCardModel();
-            if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                card.IsCombine = false;
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
             else
             {
-                card = (from filterdata in FilterCard
-                        where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
-                        group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                        select new SirdEmplotmentCounselorCardModel()
-                        {
-                            Year = TourCard.Key.YEAR,
-                            Total = TourCard.Sum(x => x.D_5_COUNT) + TourCard.Sum(x => x.D_6_COUNT),
-                            JobTotal = TourCard.Sum(x => x.D_7_COUNT) + TourCard.Sum(x => x.D_8_COUNT),
-                            Definition = "",
-                        }).SingleOrDefault();
-                card.IsCombine = true;
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card = (from filterdata in FilterCard
+                            where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
+                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
+                            select new SirdEmplotmentCounselorCardModel()
+                            {
+                                Year = TourCard.Key.YEAR,
+                                Total = TourCard.Sum(x => x.D_5_COUNT) + TourCard.Sum(x => x.D_6_COUNT),
+                                JobTotal = TourCard.Sum(x => x.D_7_COUNT) + TourCard.Sum(x => x.D_8_COUNT),
+                                Definition = "",
+                            }).SingleOrDefault();
+                    card.IsCombine = true;
+                }
             }
             return card;
         }

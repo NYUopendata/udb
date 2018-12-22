@@ -1,11 +1,10 @@
 ﻿@using IP_Web.Service.Student.OpenData.ToruCard;
 @model StatSystemRegistrationRateCardModel
 
-
 <div class="card h-100">
     <div class="card-body">
         <h2 class="card-title text-center">
-            @if (Model == null)
+            @if (Model.IsEmpty)
             {
                 <br />
                 <strong>各學制</strong>
@@ -23,7 +22,6 @@
                 @*<br />
                     <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.RegistrationRate)%</span>*@
             }
-
         </h2>
         @*<p align="justify">
                 <strong>說明：</strong>
@@ -31,13 +29,10 @@
                 <br />2.	若學校因「增額錄取」因素造成學校實際註冊人數高於核定招生名額，其註冊率超過100%者，將以100%呈現。
             </p>*@
     </div>
-    @if (Model != null)
+    @if (Model.IsEmpty.Equals(false))
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
         </div>
     }
 </div>
-
-
-

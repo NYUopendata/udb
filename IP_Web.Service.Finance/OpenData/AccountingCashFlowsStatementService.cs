@@ -46,20 +46,19 @@ namespace IP_Web.Service.Finance.OpenData
                                                       , "四、學校名稱：係指【學校校名】。"
                                                       , "五、國立學校可用現金"
                                                       , "1.	國立學校決算之【可用資金】，係指學校短期內可自由運用之資金，依國立大學校務基金管理及監督辦法第10條第2項規定，可用資金指現金(含銀行存款)加上短期可變現資產及扣除短期須償還負債之合計數。"
-													  , "2.	國立學校可用資金計算公式如下："
-													  , "現金(A)"
-													  , "加：短期可變現資產（B＝1+2+3）"
-													  , "流動金融資產（1）"
-													  , "應收款項淨額（2）"
-													  ,"短期貸墊款（3）"
-													  ,"減：短期須償還負債（C＝4-5+6+7+8）"
-													  ,"流動負債（4）"
-													  ,"預收收入屬指定經常門支出捐贈款已提撥準備金之部（5）"
-													  ,"存入保證金（6）"
-													  ,"應付保管款（7）"
-													  ,"暫收及待結轉帳項（8）"
-													  ," ＝可用資金（D＝A＋B－C）"
-
+                                                      , "2.	國立學校可用資金計算公式如下："
+                                                      , "現金(A)"
+                                                      , "加：短期可變現資產（B＝1+2+3）"
+                                                      , "流動金融資產（1）"
+                                                      , "應收款項淨額（2）"
+                                                      ,"短期貸墊款（3）"
+                                                      ,"減：短期須償還負債（C＝4-5+6+7+8）"
+                                                      ,"流動負債（4）"
+                                                      ,"預收收入屬指定經常門支出捐贈款已提撥準備金之部（5）"
+                                                      ,"存入保證金（6）"
+                                                      ,"應付保管款（7）"
+                                                      ,"暫收及待結轉帳項（8）"
+                                                      ," ＝可用資金（D＝A＋B－C）"
 
                                                       , "六、國立學校本年度現金增減情形： "
                                                       , "1.  國立學校決算之【本年度現金增減情形】，係指學校於1個年度內，透過業務活動、投資活動及融資活動而產生之現金及約當現金數流入和流出之總量。"
@@ -197,22 +196,26 @@ namespace IP_Web.Service.Finance.OpenData
         {
             IEnumerable<AccountingCashFlowsStatementViewModel> FilterCard = FilterExecuting(Parameter);
             AccountingCashFlowsStatementCardModel card = new AccountingCashFlowsStatementCardModel();
-            if (FilterCard.Select(x => new { university_id = x.UNIVERSITY_ID }).Distinct().Count() > 1)
-            {
-                card.IsCombine = false;
-            }
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
             else
             {
-                card = (from filterdata in FilterCard
-                        where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
-                        select new AccountingCashFlowsStatementCardModel()
-                        {
-                            Year = filterdata.YEAR,
-                            AvailableFunds = filterdata.D_5_COUNT,
-                            Definition = "",
-                        }).SingleOrDefault();
+                if (FilterCard.Select(x => new { university_id = x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card = (from filterdata in FilterCard
+                            where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
+                            select new AccountingCashFlowsStatementCardModel()
+                            {
+                                Year = filterdata.YEAR,
+                                AvailableFunds = filterdata.D_5_COUNT,
+                                Definition = "",
+                            }).SingleOrDefault();
 
-                card.IsCombine = true;
+                    card.IsCombine = true;
+                }
+                card.IsEmpty = false;
             }
             return card;
         }
