@@ -3,7 +3,7 @@
 <div class="card h-100">
     <div class="card-body">
         <h2 class="card-title">
-            @if (Model == null)
+            @if (Model.IsEmpty)
             {
                 <strong>兼任教師數</strong>
                 <br />
@@ -26,7 +26,7 @@
             係指學校依據「教師法」、「教育人員任用條例」、「專科以上學校兼任教師聘任辦法」、「大學聘任專業技術人員擔任教學辦法」或「專科學校專業及技術教師遴聘辦法」等相關規定，並依學校程序完成聘任之兼任教師、兼任專業技術人員或兼任專業及技術教師等。
         </p>
     </div>
-    @if (Model != null)
+    @if (Model.IsEmpty.Equals(false))
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

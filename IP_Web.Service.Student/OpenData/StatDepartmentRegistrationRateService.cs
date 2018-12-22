@@ -74,9 +74,9 @@ namespace IP_Web.Service.Student.OpenData
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
-        {   
-                string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "ISCED_ID", "ISCED_NAME", "DNS_NAME", "HEIP_SYSTEM_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT" };
-                return columnList;
+        {
+            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "ISCED_ID", "ISCED_NAME", "DNS_NAME", "HEIP_SYSTEM_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT" };
+            return columnList;
         }
 
         public override string ExportSheetFormName(bool IsAuthenticated)
@@ -151,21 +151,25 @@ namespace IP_Web.Service.Student.OpenData
         {
             IEnumerable<StatDepartmentRegistrationRateViewModel> FilterCard = FilterExecuting(Parameter);
             StatDepartmentRegistrationRateCardModel card = new StatDepartmentRegistrationRateCardModel();
-            if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                card.IsCombine = false;
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
             else
             {
-                card = (from filterdata in FilterCard
-                        where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
-                        select new StatDepartmentRegistrationRateCardModel()
-                        {
-                            Year = filterdata.YEAR,
-                            RegistrationRate = filterdata.D_8_COUNT,
-                            Definition = "",
-                        }).Skip(1).Take(1).SingleOrDefault();
-                card.IsCombine = true;
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card = (from filterdata in FilterCard
+                            where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
+                            select new StatDepartmentRegistrationRateCardModel()
+                            {
+                                Year = filterdata.YEAR,
+                                RegistrationRate = filterdata.D_8_COUNT,
+                                Definition = "",
+                            }).Skip(1).Take(1).SingleOrDefault();
+                    card.IsCombine = true;
+                }
             }
-
             return card;
         }
     }

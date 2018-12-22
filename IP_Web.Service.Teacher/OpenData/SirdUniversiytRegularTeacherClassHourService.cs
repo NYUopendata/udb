@@ -111,23 +111,28 @@ namespace IP_Web.Service.Teacher.OpenData
         {
             IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterCard = FilterExecuting(Parameter);
             UniversityRegularTeacherClassHourCardModel card = new UniversityRegularTeacherClassHourCardModel();
-            if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                card.IsCombine = false;
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
             else
             {
-                card = (from filterdata in FilterCard
-                        where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
-                        select new UniversityRegularTeacherClassHourCardModel()
-                        {
-                            Year = filterdata.YEAR,
-                            Professor = filterdata.D_5_COUNT,
-                            AssociateProfessor = filterdata.D_6_COUNT,
-                            AssistantProfessor = filterdata.D_7_COUNT,
-                            Lecturer = filterdata.D_8_COUNT,
-                            Other = filterdata.D_9_COUNT,
-                            Definition = "",
-                        }).SingleOrDefault();
-                card.IsCombine = true;
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card = (from filterdata in FilterCard
+                            where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
+                            select new UniversityRegularTeacherClassHourCardModel()
+                            {
+                                Year = filterdata.YEAR,
+                                Professor = filterdata.D_5_COUNT,
+                                AssociateProfessor = filterdata.D_6_COUNT,
+                                AssistantProfessor = filterdata.D_7_COUNT,
+                                Lecturer = filterdata.D_8_COUNT,
+                                Other = filterdata.D_9_COUNT,
+                                Definition = "",
+                            }).SingleOrDefault();
+                    card.IsCombine = true;
+                }
             }
             return card;
         }

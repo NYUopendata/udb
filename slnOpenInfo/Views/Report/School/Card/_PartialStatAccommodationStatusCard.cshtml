@@ -3,7 +3,7 @@
 <div class="card h-100">
     <div class="card-body">
         <h2 class="card-title">
-            @if (Model == null)
+            @if (Model.IsEmpty)
             {
                 <strong>學校提供一年級學生住宿之比率</strong>
                 <br />
@@ -29,7 +29,7 @@
             <br />係指學校提供一年級學生住宿之比率，其計算為【一年級學生實際住宿人數】除以【一年級學生申請學校宿舍人數】。
         </p>
     </div>
-    @if (Model != null)
+    @if (Model.IsEmpty.Equals(false))
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

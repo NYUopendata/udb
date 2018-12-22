@@ -174,21 +174,26 @@ namespace IP_Web.Service.Student.OpenData
         {
             IEnumerable<StatDropOutStudentViewModel> FilterCard = FilterExecuting(Parameter);
             StatDropOutStudentCardModel card = new StatDropOutStudentCardModel();
-            if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                card.IsCombine = false;
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
             else
             {
-                card.CardList = (from filterdata in FilterCard
-                                 where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
-                                 group filterdata by new { filterdata.YEAR, filterdata.SEMESTER, filterdata.UNIVERSITY_KEY, } into TourCard
-                                 select new StatDropOutStudentCardModel()
-                                 {
-                                     Year = TourCard.Key.YEAR,
-                                     Semester = TourCard.Key.SEMESTER == 1 ? "上" : "下",
-                                     Total = TourCard.Sum(x => x.D_8_COUNT),
-                                     Definition = "",
-                                 }).OrderBy(x => x.Year).OrderBy(x => x.Semester).ToList<CardModel>();
-                card.IsCombine = true;
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card.CardList = (from filterdata in FilterCard
+                                     where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
+                                     group filterdata by new { filterdata.YEAR, filterdata.SEMESTER, filterdata.UNIVERSITY_KEY, } into TourCard
+                                     select new StatDropOutStudentCardModel()
+                                     {
+                                         Year = TourCard.Key.YEAR,
+                                         Semester = TourCard.Key.SEMESTER == 1 ? "上" : "下",
+                                         Total = TourCard.Sum(x => x.D_8_COUNT),
+                                         Definition = "",
+                                     }).OrderBy(x => x.Year).OrderBy(x => x.Semester).ToList<CardModel>();
+                    card.IsCombine = true;
+                }
             }
             return card;
         }

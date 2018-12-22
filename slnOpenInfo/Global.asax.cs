@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Web;
 using System.Web.Http;
@@ -28,9 +29,12 @@ namespace OpenData
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             //WebApiConfig.Register(GlobalConfiguration.Configuration);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
-            ReportCacheConfig.RegisterReportCache();
 
-            ViewEngines.Engines.Clear();// 全部清除
+			var cache = ConfigurationManager.AppSettings["ReportCache"];
+			ReportCacheConfig.RegisterReportCache(bool.Parse(cache));
+
+
+			ViewEngines.Engines.Clear();// 全部清除
             var customEngine = new ReportBaseViewEngine();
             ViewEngines.Engines.Add(new ReportBaseViewEngine());
             // 只保留 RazorViewEngine 可以提昇執行速度
@@ -47,29 +51,30 @@ namespace OpenData
             GlobalFilters.Filters.Add(handleError);
         }
 
-        //public class ReportBaseViewEngine : RazorViewEngine
-        //{
-        //    private static readonly string[] NewPartialViewFormats =
-        //    {
-        //        "~/Views/ReportBase//{1}/{0}.cshtml",
-        //        "~/Views/ReportBase/Shared/{0}.cshtml",
-        //        "~/Views/System//{1}/{0}.cshtml",
-        //        "~/Views/System/Shared/{0}.cshtml",
-        //        "~/Views/Verification//{1}/{0}.cshtml",
-        //        "~/Views/Verification/Shared/{0}.cshtml"
-        //    };
+	
+		//public class ReportBaseViewEngine : RazorViewEngine
+		//{
+		//    private static readonly string[] NewPartialViewFormats =
+		//    {
+		//        "~/Views/ReportBase//{1}/{0}.cshtml",
+		//        "~/Views/ReportBase/Shared/{0}.cshtml",
+		//        "~/Views/System//{1}/{0}.cshtml",
+		//        "~/Views/System/Shared/{0}.cshtml",
+		//        "~/Views/Verification//{1}/{0}.cshtml",
+		//        "~/Views/Verification/Shared/{0}.cshtml"
+		//    };
 
-        //    public ReportBaseViewEngine()
-        //    {
-        //        base.PartialViewLocationFormats = base.PartialViewLocationFormats.Union(NewPartialViewFormats).ToArray();
-        //        base.AreaPartialViewLocationFormats = base.AreaPartialViewLocationFormats.Union(NewPartialViewFormats).ToArray();
-        //        base.AreaViewLocationFormats = base.AreaViewLocationFormats.Union(NewPartialViewFormats).ToArray();
-        //        base.AreaMasterLocationFormats = base.AreaMasterLocationFormats.Union(NewPartialViewFormats).ToArray();
-        //        base.ViewLocationFormats = base.ViewLocationFormats.Union(NewPartialViewFormats).ToArray();
-        //    }
+		//    public ReportBaseViewEngine()
+		//    {
+		//        base.PartialViewLocationFormats = base.PartialViewLocationFormats.Union(NewPartialViewFormats).ToArray();
+		//        base.AreaPartialViewLocationFormats = base.AreaPartialViewLocationFormats.Union(NewPartialViewFormats).ToArray();
+		//        base.AreaViewLocationFormats = base.AreaViewLocationFormats.Union(NewPartialViewFormats).ToArray();
+		//        base.AreaMasterLocationFormats = base.AreaMasterLocationFormats.Union(NewPartialViewFormats).ToArray();
+		//        base.ViewLocationFormats = base.ViewLocationFormats.Union(NewPartialViewFormats).ToArray();
+		//    }
 
-        //}
-        protected void Application_Error(object sender, EventArgs e)
+		//}
+		protected void Application_Error(object sender, EventArgs e)
         {
             var exception = Server.GetLastError();
             var httpContext = ((HttpApplication)sender).Context;

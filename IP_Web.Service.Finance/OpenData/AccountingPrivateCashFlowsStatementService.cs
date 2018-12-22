@@ -132,23 +132,28 @@ namespace IP_Web.Service.Finance.OpenData
         {
             IEnumerable<AccountingCashFlowsStatementViewModel> FilterCard = FilterExecuting(Parameter);
             PrivateAccountingCashFlowsStatementCardModel card = new PrivateAccountingCashFlowsStatementCardModel();
-            if (FilterCard.Select(x => new { university_id = x.UNIVERSITY_ID }).Distinct().Count() > 1)
-            {
-                card.IsCombine = false;
-            }
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
             else
             {
-                card = (from filterdata in FilterCard
-                        where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
-                        select new PrivateAccountingCashFlowsStatementCardModel()
-                        {
-                            Year = filterdata.YEAR,
-                            AvailableFunds = filterdata.D_5_COUNT,
-                            Definition = "",
-                        }).SingleOrDefault();
+                if (FilterCard.Select(x => new { university_id = x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card = (from filterdata in FilterCard
+                            where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
+                            select new PrivateAccountingCashFlowsStatementCardModel()
+                            {
+                                Year = filterdata.YEAR,
+                                AvailableFunds = filterdata.D_5_COUNT,
+                                Definition = "",
+                            }).SingleOrDefault();
 
-                card.IsCombine = true;
+                    card.IsCombine = true;
+                }
+                card.IsEmpty = false;
             }
+
             return card;
         }
     }

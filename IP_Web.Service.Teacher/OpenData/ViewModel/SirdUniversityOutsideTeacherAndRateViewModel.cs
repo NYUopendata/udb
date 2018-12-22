@@ -70,7 +70,8 @@ namespace IP_Web.Service.Teacher.OpenData.ViewModel
 		/// 編制外專任教師數之比率
 		/// </summary>
 		[Display(Name = "編制外專任教師數之比率(%)")]
-		public string D_11_COUNT { get; set; }
+		[DisplayFormat(DataFormatString = "{0:0,0.##}")]
+		public decimal D_11_COUNT { get; set; }
 
 		[Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

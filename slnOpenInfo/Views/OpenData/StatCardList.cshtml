@@ -262,7 +262,7 @@
 
                                             @*臨時用,因高雄三校合一會帶不出來*@
                                             @*@if (DropDownList.TempGetUniversityList().Where(x => x.UNIVERSITY_ID.Equals(Model.UNIVERSITY_ID)).Select(x => new { x.UNIVERSITY_KIND }).SingleOrDefault().UNIVERSITY_KIND.Equals("Public"))*@
-                                            @if (DropDownList.GetUniversityList().Where(x => x.UNIVERSITY_ID.Equals(Model.UNIVERSITY_ID)).Select(x => new { x.UNIVERSITY_KIND }).SingleOrDefault().UNIVERSITY_KIND.Equals("Public"))
+                                            @if (DropDownList.GetUniversityMtlList().Where(x => x.STAT_UNIVERSITY_ID.Equals(Model.UNIVERSITY_ID)).Select(x => new { x.BUILD_TYPE }).SingleOrDefault().BUILD_TYPE.Equals("Public"))
                                             {
                                                 <div class="col-md-4 mb-4" id="AccountingCashFlowsStatementCard">
                                                     <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>

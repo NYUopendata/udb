@@ -126,10 +126,10 @@ namespace OpenData.Controllers
 					University_Type = stat.UNIVERSITY_TYPE_NAME,
 					University_Name = stat.UNIVERSITY_NAME
 				}).Distinct().OrderBy(x => x.University_ID);
-								   		
 
-            return View(SchoolList);
-        }
+
+			return View(SchoolList);
+		}
 
         //顯示學校清單
         public ActionResult School_List(string sClass_ID)

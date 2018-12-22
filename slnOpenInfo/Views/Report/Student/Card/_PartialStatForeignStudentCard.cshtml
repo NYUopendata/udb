@@ -4,7 +4,7 @@
 <div class="card h-100">
     <div class="card-body">
         <h2 class="card-title">
-            @if (Model == null)
+            @if (Model.IsEmpty)
             {
                 <strong>境外學位生數</strong>
                 <br />
@@ -27,7 +27,7 @@
             係指學校當學年度具備正式學籍之【外國學生、僑生、港澳生、大陸地區來臺】就讀之學位生人數。
         </p>
     </div>
-    @if (Model != null)
+    @if (Model.IsEmpty.Equals(false))
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
