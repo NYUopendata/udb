@@ -108,7 +108,7 @@ namespace IP_Web.Service.Finance.OpenData
                 base.CurrentPageNumber = parameters.PageNumber;
                 base.CurrentPageSize = parameters.PageSize;
             }
-            return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
+            return FilterData.OrderByDescending(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
         }
 
         public override CardModel GetTourCard(string Card, string Parameter)
