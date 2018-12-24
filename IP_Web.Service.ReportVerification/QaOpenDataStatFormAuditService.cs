@@ -71,20 +71,20 @@ namespace IP_Web.Service.ReportVerification
                                  GROUP_SEQ = tblReportGroup.GROUP_SEQ,
                                  REPORT_NAME = tblReportDisplay.REPORT_NAME,
                                  ReportContact = db.SBR_REPORT_DISPLAY_CONTACT.Where(x => x.REPORT_DISPLAY_KEY.Equals(tblReportDisplay.REPORT_DISPLAY_KEY)).ToList(),
-                                 AuditResult = db.QA_OPENDATA_STAT_AUDIT_RESULT.Join(db.SYS_B_USER,
-    c => c.TRX_USER_KEY,//主表要join的值
-    s => s.USER_KEY,//次表要join的值
-    (c, s) => new AuditResult // (c,s)代表將資料集合起來
-    {
-        QaOpenDataStatReportKey = c.QA_OPENDATA_STAT_KEY,
-        UserName = s.USER_NAME,
-        UniversityId = s.ORGAN_ID,
-        UniversityName = s.ORGAN_NAME,
-        ErrorId = c.ERROR_ID,
-        Comment = c.COMMENT
-    }).Where(x => x.QaOpenDataStatReportKey.Equals(QaForm.QA_OPENDATA_STAT_KEY) && x.UniversityId.Equals(tblUniversityMtl.STAT_UNIVERSITY_ID)).ToList(),
+                                 AuditResult = db.QA_OPENDATA_STAT_AUDIT_RESULT.Join(db.SYS_B_USER
+                                 , c => c.TRX_USER_KEY,//主表要join的值
+                                 s => s.USER_KEY,//次表要join的值
+                                 (c, s) => new AuditResult // (c,s)代表將資料集合起來
+                                 {
+                                     QaOpenDataStatReportKey = c.QA_OPENDATA_STAT_KEY,
+                                     UserName = s.USER_NAME,
+                                     UniversityId = s.ORGAN_ID,
+                                     UniversityName = s.ORGAN_NAME,
+                                     ErrorId = c.ERROR_ID,
+                                     Comment = c.COMMENT
+                                 }).Where(x => x.QaOpenDataStatReportKey.Equals(QaForm.QA_OPENDATA_STAT_KEY) && x.UniversityId.Equals(tblUniversityMtl.STAT_UNIVERSITY_ID)).ToList(),
                                  ACTIVE = QaForm.ACTIVE,
-                             }).Distinct().AsNoTracking();
+                             }).AsNoTracking();
                 resultTable = query.OrderBy(x => x.GROUP_SEQ).ThenBy(x => x.REPORT_SEQ).ToList();
                 //resultTable = query.Where(x => x.UNIVERSITY_ID.Equals("0047")).ToList();
                 db.Dispose();
