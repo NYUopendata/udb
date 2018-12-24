@@ -22,7 +22,7 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
         public string AUDIT_RANGE { get; set; }
-        public Nullable<int> D_5_COUNT { get; set; }
+        public string D_5_COUNT { get; set; }
         public Nullable<int> D_6_COUNT { get; set; }
         public Nullable<int> D_7_COUNT { get; set; }
         public Nullable<int> D_8_COUNT { get; set; }
