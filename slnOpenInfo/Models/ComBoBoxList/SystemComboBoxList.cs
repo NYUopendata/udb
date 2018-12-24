@@ -22,7 +22,8 @@ namespace OpenData.Models.ComBoBoxList
         public static SelectList GetBuildTypeList()
         {
             ISysComboBoxListService ComboBoxList = new SysComboBoxListService();
-            var universityTypeList = ComboBoxList.GetDataTypeList("BUILD_TYPE").Select(c => new { c.DATA_ID, c.DATA_NAME }).ToList();
+            var universityTypeList = ComboBoxList.GetDataTypeList("BUILD_TYPE")
+                .Select(c => new { DATA_ID = c.DATA_ID.ToUpper(), DATA_NAME = c.DATA_NAME == "公立(含市立)" ? "公立" : c.DATA_NAME }).ToList();
             return new SelectList(universityTypeList, "DATA_ID", "DATA_NAME");
         }
 
