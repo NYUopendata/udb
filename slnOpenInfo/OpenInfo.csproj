@@ -75,10 +75,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\IP_Web.Domain.Common\bin\Debug\IP_Web.Domain.Common.dll</HintPath>
     </Reference>
-    <Reference Include="IP_Web.Domain.Finance, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\IP_Web.Domain.Finance\bin\Debug\IP_Web.Domain.Finance.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.2\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
     </Reference>
@@ -2767,6 +2763,10 @@
     <ProjectReference Include="..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
       <Project>{a32342b1-dff9-4467-a2ef-f9801ea84f86}</Project>
       <Name>IP_Web.DataAccess.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain.Finance\IP_Web.Domain.Finance.csproj">
+      <Project>{a8fed459-840f-4edb-9504-117a2eb6dfd9}</Project>
+      <Name>IP_Web.Domain.Finance</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Domain.ReportBase\IP_Web.Domain.ReportBase.csproj">
       <Project>{d6d53b91-8476-4536-871a-7e0279a8c07f}</Project>

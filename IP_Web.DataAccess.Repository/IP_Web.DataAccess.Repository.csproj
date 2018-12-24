@@ -39,7 +39,7 @@
   <ItemGroup>
     <Reference Include="IP_Web.DataAccess.IP, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>E:\G\Source\System_Design\SourceCode\Source\IP_Web\IP_Web.DataAccess.Repository\bin\Debug\IP_Web.DataAccess.IP.dll</HintPath>
+      <HintPath>..\IP_Web.DataAccess.IP\bin\Debug\IP_Web.DataAccess.IP.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
