@@ -84,7 +84,7 @@ namespace IP_Web.Service.ReportVerification
         Comment = c.COMMENT
     }).Where(x => x.QaOpenDataStatReportKey.Equals(QaForm.QA_OPENDATA_STAT_KEY) && x.UniversityId.Equals(tblUniversityMtl.STAT_UNIVERSITY_ID)).ToList(),
                                  ACTIVE = QaForm.ACTIVE,
-                             }).AsNoTracking();
+                             }).Distinct().AsNoTracking();
                 resultTable = query.OrderBy(x => x.GROUP_SEQ).ThenBy(x => x.REPORT_SEQ).ToList();
                 //resultTable = query.Where(x => x.UNIVERSITY_ID.Equals("0047")).ToList();
                 db.Dispose();
