@@ -74,8 +74,8 @@ namespace IP_Web.Service.Finance.OpenData
 
 		public override string[] ExportSheetHeader(bool IsAuthenticated)
 		{
-			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "私立學校可用資金(單位：千元)", "營運活動淨現金流入(出)(單位：千元)", "投資活動淨現金流入(出)(單位：千元)"
-					, "融資活動淨現金流入(出)(單位：千元)", "匯率變動影響數(107新增)(單位：千元)", "小計(單位：千元)" };
+			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "私立學校可用資金(單位：千元)", "私立學校營運活動淨現金流入(出)(單位：千元)", "私立學校投資活動淨現金流入(出)(單位：千元)"
+                    , "私立學校融資活動淨現金流入(出)(單位：千元)", "私立學校匯率變動影響數(107新增)(單位：千元)", "私立學校小計(單位：千元)" };
 			return sheet_header;
 		}
 
