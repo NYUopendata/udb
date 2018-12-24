@@ -16,17 +16,23 @@ namespace IP_Web.DataAccess.Heip
     {
         public int YEAR { get; set; }
         public int SEMESTER { get; set; }
+        public string UNIVERSITY_ID { get; set; }
         public string BUILD_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_ID { get; set; }
-        public string UNIVERSITY_ID { get; set; }
+        public string COUNTY_ID { get; set; }
+        public string BUILD_TYPE_NAME { get; set; }
+        public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public Nullable<int> A_COUNT { get; set; }
-        public Nullable<int> B_COUNT { get; set; }
-        public Nullable<int> B_MALE_COUNT { get; set; }
-        public Nullable<int> B_FEMALE_COUNT { get; set; }
-        public Nullable<int> C_COUNT { get; set; }
-        public Nullable<int> C_MALE_COUNT { get; set; }
-        public Nullable<int> C_FEMALE_COUNT { get; set; }
-        public Nullable<decimal> RATE { get; set; }
+        public string COUNTY_NAME { get; set; }
+        public int D_5_COUNT { get; set; }
+        public Nullable<int> D_6_COUNT { get; set; }
+        public int D_7_COUNT { get; set; }
+        public int D_8_COUNT { get; set; }
+        public Nullable<int> D_9_COUNT { get; set; }
+        public int D_10_COUNT { get; set; }
+        public int D_11_COUNT { get; set; }
+        public Nullable<decimal> D_12_COUNT { get; set; }
+        public string ACTIVE { get; set; }
+        public string UNIVERSITY_KEY { get; set; }
     }
 }
