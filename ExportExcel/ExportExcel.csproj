@@ -167,7 +167,7 @@
       <Name>IP_Web.Service.Teacher</Name>
     </ProjectReference>
     <ProjectReference Include="..\OpenInfoUnitTestProject\OpenInfoUnitTestProject.csproj">
-      <Project>{71B69E6F-9D6D-4BC0-9CB8-D5353FFB96F2}</Project>
+      <Project>{71b69e6f-9d6d-4bc0-9cb8-d5353ffb96f2}</Project>
       <Name>OpenInfoUnitTestProject</Name>
     </ProjectReference>
   </ItemGroup>
