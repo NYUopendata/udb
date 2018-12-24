@@ -19,8 +19,10 @@ namespace OpenInfoUnitTestProject
     {
         //比對兩個資料庫之sql_view是否一致
         public bool compareDB { get { return false; } }
+
         //直接查詢全部結果 Vs. 直接勾選所有查詢條件，再查詢
         public bool compareAllFilter { get { return true; } }
+
         //全選網頁上所有checkbox
         public string DefaultPamarter()
         {
@@ -32,10 +34,10 @@ namespace OpenInfoUnitTestProject
             string[] MergeredSchool = { "00001476A5D4" };
 
             string Parameter = string.Empty;
-            StudentParameterRequest Param = new StudentParameterRequest();            
+            StudentParameterRequest Param = new StudentParameterRequest();
             //Param.UniversityList = GetMergeredUniversityList();
             Param.UniversityList = MergeredSchool;
-            
+
             Parameter = JsonConvert.SerializeObject(Param);
             return Parameter;
         }
@@ -79,28 +81,12 @@ namespace OpenInfoUnitTestProject
 
         private string[] GetUniversityList()
         {
-            return DropDownList.GetUniversityList().Select(x => x.UNIVERSITY_KEY).ToArray();
+            return DropDownList.GetUniversityMtlList().Select(x => x.UNIVERSITY_KEY).ToArray();
         }
-
-        //private string[] GetMergeredUniversityList()
-        //{
-        //    var allowedUniversityType = new[] { "Reg", "Rel", "Tech" };
-
-        //    using (IP_Web.DataAccess.IP.IPEntities db = (IP_Web.DataAccess.IP.IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))
-        //    {
-        //        var query = (from opendataStudent in db.SBRD_UNIVERSITY_MTL
-        //                     where opendataStudent.ACTIVE.Equals("Y") && allowedUniversityType.Contains(opendataStudent.UNIVERSITY_TYPE) && opendataStudent.UNIVERSITY_STATE.Equals("Mergered")
-        //                     select opendataStudent.UNIVERSITY_KEY).Distinct().AsNoTracking().ToList();
-
-        //        db.Dispose();
-
-        //        return query.ToArray();
-        //    }
-        //}
 
         private string[] GetEduSystem()
         {
-            return DropDownList.GetHeipEduSystemAllList().Select(x=>x.HEIP_EDU_SYSTEM).ToArray();
+            return DropDownList.GetHeipEduSystemAllList().Select(x => x.HEIP_EDU_SYSTEM).ToArray();
         }
 
         internal IEnumerable<OpenDataViewModelForTesting> FilterExecuting(IEnumerable<OpenDataViewModelForTesting> FilterData, string Parameter)
