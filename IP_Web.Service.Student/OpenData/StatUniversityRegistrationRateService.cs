@@ -76,7 +76,7 @@ namespace IP_Web.Service.Student.OpenData
 
         public override string ExportSheetFormName(bool IsAuthenticated)
         {
-            return "學12-3.新生註冊率-以「校」統計";
+            return "學12-3.新生(含境外學生)註冊率-以「校」統計";
         }
 
         private StatUniversityRegistrationRateParameterRequest parameters;
