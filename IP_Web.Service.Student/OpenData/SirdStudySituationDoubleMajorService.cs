@@ -145,15 +145,15 @@ namespace IP_Web.Service.Student.OpenData
                     card.IsCombine = false;
                 else
                 {
-                    card = (from filterdata in FilterCard
-                            where filterdata.SEMESTER.Equals(2)
-                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                            select new SirdStudySituationDoubleMajorCardModel()
-                            {
-                                Year = TourCard.Key.YEAR,
-                                Total = TourCard.Sum(x => x.D_6_COUNT),
-                                Definition = "",
-                            }).SingleOrDefault();
+                    card.CardList = (from filterdata in FilterCard
+                                     group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, filterdata.SEMESTER } into TourCard
+                                     select new SirdStudySituationDoubleMajorCardModel()
+                                     {
+                                         Year = TourCard.Key.YEAR,
+                                         Semester = TourCard.Key.SEMESTER == 1 ? "上" : "下",
+                                         Total = TourCard.Sum(x => x.D_6_COUNT),
+                                         Definition = "",
+                                     }).OrderBy(x => x.Year).OrderBy(x => x.Semester).ToList<CardModel>();
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();

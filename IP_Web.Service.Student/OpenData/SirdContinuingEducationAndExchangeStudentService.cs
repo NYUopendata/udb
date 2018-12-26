@@ -152,15 +152,16 @@ namespace IP_Web.Service.Student.OpenData
                     card.IsCombine = false;
                 else
                 {
-                    card = (from filterdata in FilterCard
-                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                            select new SirdContinuingEducationAndExchangeStudentCardModel()
-                            {
-                                Year = TourCard.Key.YEAR,
-                                ExpiredTerm = TourCard.Sum(x => x.D_7_COUNT),
-                                UnexpiredTerm = TourCard.Sum(x => x.D_10_COUNT),
-                                Definition = "",
-                            }).SingleOrDefault();
+                    card.CardList = (from filterdata in FilterCard
+                                     group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, filterdata.SEMESTER } into TourCard
+                                     select new SirdContinuingEducationAndExchangeStudentCardModel()
+                                     {
+                                         Year = TourCard.Key.YEAR,
+                                         Semester = TourCard.Key.SEMESTER == 1 ? "上" : "下",
+                                         ExpiredTerm = TourCard.Sum(x => x.D_7_COUNT),
+                                         UnexpiredTerm = TourCard.Sum(x => x.D_10_COUNT),
+                                         Definition = "",
+                                     }).OrderBy(x => x.Year).OrderBy(x => x.Semester).ToList<CardModel>();
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
