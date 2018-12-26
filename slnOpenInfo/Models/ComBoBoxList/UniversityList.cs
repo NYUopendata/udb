@@ -95,8 +95,9 @@ namespace OpenData.Models.ComBoBoxList
 			using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SYS_HEIP_EDU_SYSTEM"))
 			{
 				var query = (from opendataStudent in db.SYS_HEIP_EDU_SYSTEM
-							 where opendataStudent.ACTIVE.Equals("Y") && opendataStudent.HEIP_EDU_SYSTEM.Contains("R")
+							 where opendataStudent.ACTIVE.Equals("Y") && !(opendataStudent.HEIP_EDU_SYSTEM.Contains("T"))
 							 && opendataStudent.LEVEL.Contains("B")
+
 
 							 select new HeipEduSystemViewModel()
 							 {
