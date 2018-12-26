@@ -59,7 +59,7 @@
                             <a data-toggle="pill" href="#Degree_List" >以學位查詢</a>
                         </li>
                         <li id="RegistrationRate">
-                            <a data-toggle="pill" href="#RegistrationRate_List"> 106學年度全校新生註冊率</a>
+                            <a data-toggle="pill" href="#RegistrationRate_List"> 107學年度全校新生註冊率</a>
                         </li>
                     </ul>
                 </div>
@@ -648,7 +648,7 @@
                                     <table class="table table-bordered">
                                         <thead>
                                             <tr>
-                                                <th class="text-center"><strong>博士</strong></thclass="text-center">
+                                                <th class="text-center"><strong>博士</strong></th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -675,7 +675,11 @@
 
                         <div id="RegistrationRate_List" class="tab-pane fade">
                             <div class="row">
-                                <h3 style="margin-left:10px">*以統計處學校代碼排序</h3>
+                                <h3 style="margin-left:10px">
+                                    *以統計處學校代碼排序<br />
+                                    ※備註：自107學年度起全校新生註冊率納入實際註冊之境外新生人數進行統計計算。
+
+                                </h3>
                             </div>
 
                             <div class="row">
@@ -687,7 +691,7 @@
                                             <tr>
                                                 <th class="text-center" colspan="2">
                                                     <strong>
-                                                        106學年度
+                                                        107學年度
                                                         </br>
                                                         公立大學
                                                     </strong>
@@ -730,7 +734,7 @@
                                             <tr>
                                                 <th class="text-center" colspan="2">
                                                     <strong>
-                                                        106學年度
+                                                        107學年度
                                                         </br>
                                                         公立技專
                                                     </strong>
@@ -772,9 +776,9 @@
                                             <tr>
                                                 <th class="text-center" colspan="2">
                                                     <strong>
-                                                        106學年度
+                                                        107學年度
                                                         </br>
-                                                        私立大學
+                                                        私立大學(含宗教研修學院)
                                                     </strong>
                                                 </th>
                                             </tr>
@@ -790,7 +794,7 @@
                                             <tbody>
                                                 @foreach (var item in Model.UNIVERSITY_REGISTRATION_RATE.ToList())
                                                 {
-                                                    if (item.BUILD_TYPE_ID == "Private" & item.UNIVERSITY_TYPE_ID == "Reg")
+                                                    if (item.BUILD_TYPE_ID == "Private" & item.UNIVERSITY_TYPE_ID == "Reg" ||item.UNIVERSITY_TYPE_ID == "Rel")
                                                     {
                                                         <tr role="row">
                                                             <td headers="private_UNIVERSITY_NAME" class="text-left">
@@ -815,7 +819,7 @@
                                             <tr>
                                                 <th class="text-center" colspan="2">
                                                     <strong>
-                                                        106學年度
+                                                        107學年度
                                                         </br>
                                                         私立技專
                                                     </strong>

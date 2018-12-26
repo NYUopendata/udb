@@ -26,46 +26,21 @@ namespace OpenData.Controllers.Report.Teahcer
         }
 
         // GET: StatStudentStatistics
-        public override string ControllerName
-        {
-            get { return "MoeUniversityOutsideRegularTeacherPayAndRate"; }
-        }
+        public override string ControllerName => "MoeUniversityOutsideRegularTeacherPayAndRate";
 
-        public override string DisplayForm
-        {
-            get { return "_PartialMoeUniversityOutsideRegularTeacherPayAndRateList"; }
-        }
+        public override string DisplayForm => "_PartialMoeUniversityOutsideRegularTeacherPayAndRateList";
 
-        public override string FilterForm
-        {
-            get { return "_PartialMoeUniversityOutsideRegularTeacherPayAndRateFilter"; }
-        }
+        public override string FilterForm => "_PartialMoeUniversityOutsideRegularTeacherPayAndRateFilter";
 
-        public override string RptType
-        {
-            get { return "教職類"; }
-        }
+        public override string RptType => "教職類";
 
-        public override string FormName
-        {
-            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-        }
+        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader
-        {
-            get
-            {
-                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn
-        {
-            get
-            {
-                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+
+        public override string CardForm => string.Empty;
 
         public override Result Initial(FormDataRequest Parameter)
         {

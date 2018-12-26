@@ -36,9 +36,7 @@ namespace IP_Web.Service.Student.OpenData
 
         public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
-            if (IsAuthenticated)
-            {
-                string[] arStats_Items =  {" "
+            string[] arStats_Items =  {" "
                                                       , "統計說明"
                                                       , "一、學年度：係指【學年度】為篩選條件。"
                                                       , "二、設立別：係指【公立、私立】大學校院等分類。"
@@ -55,26 +53,7 @@ namespace IP_Web.Service.Student.OpenData
                                                       , "2.	本表106學年度在學學生數不包括「附設進修專校及附設進修學院」人數，若須查詢請見網址：http://stats.moe.gov.tw/files/ebook/higher/106/106_highera-temp.xls。自107學年度起將增列「附設進修專校及附設進修學院」等二類學制班別之在學學生人數(不含國立臺北商業大學附設空中進修學院及國立臺中科技大學附設空中進修學院)。"
                                                       , "八、資料來源：資料由【教育部高教司大學校院校務資料庫】之「學1.正式學籍在學學生人數統計表」、【教育部技職司技專校院校務資料庫】之「表4-2 各年級實際在學學生人數」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。"
                         };
-                return arStats_Items;
-            }
-            else
-            {
-                string[] arStats_Items =  {" "
-                                                      , "統計說明"
-                                                      , "一、學年度：係指【學年度】為篩選條件。"
-                                                      , "二、設立別：係指【公立、私立】大學校院等分類。"
-                                                      , "三、學校類別：係指【一般大學、技專校院】等。"
-                                                      , "四、學校名稱：係指【學校校名】。"
-                                                      , "五、系所名稱：係指【學校系、所、學位學程】之名稱。"
-                                                      , "六、學制班別：係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
-                                                      , "七、在學學生數："
-                                                      ,"1.係指學校當學年度(10月15日)具備正式學籍之在學學生【男、女】總人數，包括本國籍學生、僑生、外國學生(含雙聯學制學生)、大陸地區來台就讀之學位生等；但不包括選讀生、休退學生、學分班、交換生(非學位生)、保留入學資格或無學籍學生等。"
-                                                      ,"2.不包括「附設進修專校及附設進修學院」之在學學生數，若欲查詢請連結下列網址。"
-                                                      ,"網址：http://stats.moe.gov.tw/files/ebook/higher/106/106_highera-temp.xls"
-                                                      , "八、資料來源：資料由【教育部統計處】提供，以每年10月15日為統計基準日。"
-                        };
-                return arStats_Items;
-            }
+            return arStats_Items;
         }
 
         public override string[] ExportSheetHeader(bool IsAuthenticated)
@@ -157,12 +136,13 @@ namespace IP_Web.Service.Student.OpenData
                 card.IsEmpty = true;
             else
             {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
                 if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
                     card.IsCombine = false;
                 else
                 {
                     card = (from filterdata in FilterCard
-                            where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                             group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
                             select new StatStudentCardModel()
                             {
@@ -172,6 +152,7 @@ namespace IP_Web.Service.Student.OpenData
                             }).SingleOrDefault();
                     card.IsCombine = true;
                 }
+                card.CurrentPeriod = Year.ToString();
             }
             return card;
         }

@@ -14,10 +14,16 @@
                 <strong>日間學制本國學生出國進修交流人數</strong>
                 if (Model.IsCombine)
                 {
-                    <br />
-                    <span style="font-size:20px">至少1學期(修讀學分)以上：@String.Format("{0:#,##0.#####}", double.Parse(Model.ExpiredTerm.ToString())) 人</span>
-                    <br />
-                    <span style="font-size:20px">未滿1學期(修讀學分)以下：@String.Format("{0:#,##0.#####}", double.Parse(Model.UnexpiredTerm.ToString())) 人</span>
+                    foreach (SirdContinuingEducationAndExchangeStudentCardModel data in Model.CardList)
+                    {
+                        <br />
+                        <span style="font-size:24px"> @string.Format("{0}學期:", data.Semester)</span>
+                        <br />
+                        <span style="font-size:20px">@string.Format("至少1學期(修讀學分)以上：{0}人", string.Format("{0:#,##0.#####}", double.Parse(data.ExpiredTerm.ToString()))) </span>
+                        <br />
+                        <span style="font-size:20px">@string.Format("未滿1學期(修讀學分)以下：{0}人", string.Format("{0:#,##0.#####}", double.Parse(data.UnexpiredTerm.ToString()))) </span>
+                    }
+
                 }
             }
         </h2>

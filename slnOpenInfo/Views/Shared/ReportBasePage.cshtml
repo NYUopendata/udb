@@ -69,13 +69,13 @@
 
         //});
 
-        $(".dropdown-menu li a").click(function () {
+        $(".dropdown-menu li a").click(function (event) {
             ///暫時解，因會影響mutiselect ，同樣參考dropdown-menu css樣式
             if ($(this).data('value') == 10 || $(this).data('value') == 50 || $(this).data('value') == 100) {
                 $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
                 $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
                 $('#PageSize').val($(this).data('value'));
-
+                event.preventDefault(); 
                     AjaxPageSize();
                 }
         });

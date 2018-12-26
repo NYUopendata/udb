@@ -94,9 +94,9 @@ namespace OpenData.Areas.Backend.Controllers.System
             }
         }
 
-        public override string FilterForm => throw new NotImplementedException();
+        public override string FilterForm => string.Empty;
 
-        public override string RptType => throw new NotImplementedException();
+        public override string RptType => string.Empty;
 
         public override string ReturnUrl => Url.Action("Index", MasterControllerName, new { PageSize = 10, PageNumber = 1 });
 
@@ -142,8 +142,8 @@ namespace OpenData.Areas.Backend.Controllers.System
                                join user in userList on qcStepUserMatch.USER_KEY equals user.USER_KEY
                                select new
                                {
-                                   USER_KEY = user.USER_KEY,
-                                   USER_NAME = user.USER_NAME
+                                   user.USER_KEY,
+                                   user.USER_NAME
                                };
             var CheckColumnList = ContextManager.GetObjectSet(new SSYS_COMBOBOX_LIST(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("CHECK_COLUMN")).Select(c => new { c.DATA_ID, c.DATA_NAME }).AsNoTracking().ToList();
             var qcTypeList = ContextManager.GetObjectSet(new SSYS_COMBOBOX_LIST(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("QC_TYPE")).Select(c => new { c.DATA_ID, c.DATA_NAME }).AsNoTracking().ToList();

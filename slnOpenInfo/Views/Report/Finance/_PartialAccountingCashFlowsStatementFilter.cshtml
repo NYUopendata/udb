@@ -22,7 +22,9 @@
             <label class="control-label col-sm-2" for="ddlYearList">年度：</label>
             <div class="col-sm-10">
                 <select id="ddlYearList" class="selectpicker" multiple title="請選擇">
+                    @*@Model.DataList.Max(x => x.YEAR);*@
                     <option value="105">105</option>
+                    <option value="106">106</option>
                 </select>
             </div>
         </div>

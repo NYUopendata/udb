@@ -34,9 +34,7 @@ namespace IP_Web.Service.Teacher.OpenData
 
         public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
-            if (IsAuthenticated)
-            {
-                string[] arStats_Items =   {" "
+            string[] arStats_Items =   {" "
                                                       , "統計說明"
                                                       , "一、學年度：係指【學年度】為篩選條件。"
                                                       , "二、設立別：係指【公立、私立】大學校院等分類。"
@@ -54,29 +52,7 @@ namespace IP_Web.Service.Teacher.OpenData
                                                       , "八、兼任講師以上人數 ：係指學校依相關規定聘任之兼任【教授、副教授、助理教授、講師】之教師人數加總。"
                                                       , "九、資料來源 ：資料由【教育部高教司大學校院校務資料庫】之「教1. 專兼任教師明細表」、【教育部技職司技專校院校務資料庫】之「表1-1教師基本資料表」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。"
                         };
-                return arStats_Items;
-            }
-            else
-            {
-                string[] arStats_Items =   {" "
-                                                      , "統計說明"
-                                                      , "一、學年度：係指【學年度】為篩選條件。"
-                                                      , "二、設立別：係指【公立、私立】大學校院等分類。"
-                                                      , "三、學校類別：係指【一般大學、技專校院】等。"
-                                                      , "四、學校名稱：係指【學校校名】。"
-                                                      , "五、單位名稱：係指【學校院、系、所、學位學程、行政單位部門、處、室、各中心】之名稱。"
-                                                      , "六、兼任教師數 ："
-                                                      , "1.	兼任教師：係指學校依據「教師法」、「教育人員任用條例」及下列條件之一者，且依學校程序完成聘任之【男、女】兼任教師。"
-                                                      , "(1)  公立大專院校：依「專科以上學校兼任教師聘任辦法」、「大學聘任專業技術人員擔任教學辦法」或「專科學校專業及技術教師遴聘辦法」進用之兼任教師、兼任專業技術人員或兼任專業及技術教師，且依學校程序完成聘任及具授課事實之兼任教師。"
-                                                      , "(2) 私立大專院校：僅從事發給學分或授予學位之課程教學，且為「專科以上學校兼任教師聘任辦法」、「大學聘任專業技術人員擔任教學辦法」或「專科學校專業及技術教師遴聘辦法」所稱之兼任教師、兼任專業技術人員或兼任專業及技術教師。"
-                                                      , "2.	各職級兼任教師數：係指學校依相關規定「聘任」之兼任【教授、副教授、助理教授、講師、其他教師】等職級之【男、女】教師人數。"
-                                                      , "3.  其他教師：係指學校軍訓教官、護理教師、運動教練、86年3月21日前之助教、護理臨床指導教師及其他不具有教授、副教授、助理教授、講師等名義之教師。"
-                                                      , "七、兼任助理教授以上人數：係指學校依相關規定聘任之兼任【教授、副教授、助理教授】之教師人數加總。"
-                                                      , "八、兼任講師以上人數 ：係指學校依相關規定聘任之兼任【教授、副教授、助理教授、講師】之教師人數加總。"
-                                                      , "九、資料來源    資料由【教育部統計處】提供，以每年10月15日為統計基準日。"
-                        };
-                return arStats_Items;
-            }
+            return arStats_Items;
         }
 
         public override string[] ExportSheetHeader(bool IsAuthenticated)
@@ -169,12 +145,13 @@ namespace IP_Web.Service.Teacher.OpenData
                 card.IsEmpty = true;
             else
             {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
                 if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
                     card.IsCombine = false;
                 else
                 {
                     card = (from filterdata in FilterCard
-                            where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                             group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
                             select new StatPartTimeTeacherCardModel()
                             {
@@ -184,6 +161,7 @@ namespace IP_Web.Service.Teacher.OpenData
                             }).SingleOrDefault();
                     card.IsCombine = true;
                 }
+                card.CurrentPeriod = Year.ToString();
             }
             return card;
         }

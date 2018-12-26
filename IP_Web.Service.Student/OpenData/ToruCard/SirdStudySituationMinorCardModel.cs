@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using IP_Web.ReportBase.ToruCard;
+
 namespace IP_Web.Service.Student.OpenData.ToruCard
 {
     public class SirdStudySituationMinorCardModel : CardModel
@@ -11,10 +12,14 @@ namespace IP_Web.Service.Student.OpenData.ToruCard
         /// 年度
         /// </summary>
         public int Year { get; set; }
+
+        public string Semester { get; set; }
+
         /// <summary>
         /// 加總數
         /// </summary>
         public int Total { get; set; }
+
         /// <summary>
         /// 定義
         /// </summary>

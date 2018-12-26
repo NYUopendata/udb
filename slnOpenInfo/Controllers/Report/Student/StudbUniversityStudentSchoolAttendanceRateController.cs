@@ -25,46 +25,21 @@ namespace OpenData.Controllers.Report.Student
         }
 
         // GET: StatStudentStatistics
-        public override string ControllerName
-        {
-            get { return "StudbUniversityStudentSchoolAttendanceRate"; }
-        }
+        public override string ControllerName => "StudbUniversityStudentSchoolAttendanceRate";
 
-        public override string DisplayForm
-        {
-            get { return "_PartialStudbUniversityStudentSchoolAttendanceRateList"; }
-        }
+        public override string DisplayForm => "_PartialStudbUniversityStudentSchoolAttendanceRateList";
 
-        public override string FilterForm
-        {
-            get { return "_PartialStudbUniversityStudentSchoolAttendanceRateFilter"; }
-        }
+        public override string FilterForm => "_PartialStudbUniversityStudentSchoolAttendanceRateFilter";
 
-        public override string RptType
-        {
-            get { return "學生類"; }
-        }
+        public override string RptType => "學生類";
 
-        public override string FormName
-        {
-            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-        }
+        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader
-        {
-            get
-            {
-                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn
-        {
-            get
-            {
-                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+
+        public override string CardForm => string.Empty;
 
         public override Result Initial(FormDataRequest Parameter)
         {
@@ -74,7 +49,7 @@ namespace OpenData.Controllers.Report.Student
             //var PeriodList = ContextManager.GetObjectSet(new SYS_RPT_MST(), "RPT_MST")
             //    .Where(x => x.ACTIVE.Equals("Y") && x.YEAR.Equals("106")).Select(c => new { c.YEAR }).Distinct().AsNoTracking().ToList();
 
-            var heipEduSystemList = DropDownList.GetHeipEduSystemAllList().Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
+            var heipEduSystemList = DropDownList.GetHeipEduSystemUnderBachelorOfDayList().Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
 
             //ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "DATA_ID", "DATA_NAME");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();

@@ -24,53 +24,21 @@ namespace OpenData.Controllers.Report.Research
         }
 
         // GET: StatStudentStatistics
-        public override string ControllerName
-        {
-            get { return "SirdRegularTeacherSurveyProjectFunds"; }
-        }
+        public override string ControllerName => "SirdRegularTeacherSurveyProjectFunds";
 
-        public override string DisplayForm
-        {
-            get { return "_PartialSirdRegularTeacherSurveyProjectFundsList"; }
-        }
+        public override string DisplayForm => "_PartialSirdRegularTeacherSurveyProjectFundsList";
 
-        public override string FilterForm
-        {
-            get { return "_PartialSirdRegularTeacherSurveyProjectFundsFilter"; }
-        }
+        public override string FilterForm => "_PartialSirdRegularTeacherSurveyProjectFundsFilter";
 
-        public override string RptType
-        {
-            get { return "研究類"; }
-        }
+        public override string RptType => "研究類";
 
-        public override string FormName
-        {
-            //get { return "研5.專任教師獲資助「學術研究」計畫經費及其每師平均承接金額-以「校」統計"; }
-            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-        }
+        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader
-        {
-            get
-            {
-                //string[] sheet_header =  {this.FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "專任教師數", "學校承接「學術研究」計畫經費(單位：元)-小計", "學校承接「學術研究」計畫經費(單位：元)-政府部門資助"
-                //    , "學校承接「學術研究」計畫經費(單位：元)-企業部門資助", "學校承接「學術研究」計畫經費(單位：元)-其他單位資助","學校承接「學術研究」計畫經費(單位：元)-學校自籌經費","專任教師每師平均-承接政府、企業及其他部門資助學術研究計畫經費(單位：元)","專任教師每師平均-承接學校自籌補助學術研究計畫經費(單位：元)" };
-                //return sheet_header;
-                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn
-        {
-            get
-            {
-                // ,[Teacher_Count] ,[Detials_Total] ,[Gov_Total] ,[Ent_Total] ,[Other_Total] ,[Sch_Dollar] ,[Geo_Each_Teacher],[S_Each_Teacher]
-                //string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "Teacher_Count", "Detials_Total", "Gov_Total", "Ent_Total", "Other_Total", "Sch_Dollar", "Geo_Each_Teacher", "S_Each_Teacher" };
-                //return columnList;
-                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+
+        public override string CardForm => string.Empty;
 
         public override Result Initial(FormDataRequest Parameter)
         {

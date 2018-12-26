@@ -12,7 +12,7 @@ namespace OpenData.Models.ComBoBoxList
     {
         public static SelectList GetUniversityTypeList()
         {
-            var allowedUniversityType = new[] { "Reg", "Tech", "Rel" };
+            string[] allowedUniversityType = new[] { "Reg", "Tech", "Rel" };
             ISysComboBoxListService ComboBoxList = new SysComboBoxListService();
             var universityTypeList = ComboBoxList.GetDataTypeList("UNIVERSITY_TYPE").Where(x => allowedUniversityType.Contains(x.DATA_ID))
                 .Select(c => new { c.DATA_ID, c.DATA_NAME }).ToList();

@@ -7,6 +7,7 @@ namespace IP_Web.ReportBase.ToruCard
 {
     public abstract class CardModel
     {
+        public string CurrentPeriod { get; set; }
         public string ControllerName { get; set; }
         public string ActionName { get; set; }
 

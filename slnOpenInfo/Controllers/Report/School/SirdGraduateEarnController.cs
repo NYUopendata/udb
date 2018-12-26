@@ -26,58 +26,21 @@ namespace OpenData.Controllers.Report.School
         }
 
         // GET: StatStudentStatistics
-        public override string ControllerName
-        {
-            get { return "SirdGraduateEarn"; }
-        }
+        public override string ControllerName => "SirdGraduateEarn";
 
-        public override string DisplayForm
-        {
-            get { return "_Partial" + this.ControllerName + "List"; }
-            //get { return "_PartialSirdRequiredElectiveSubjectEarnList"; }
-        }
+        public override string DisplayForm => $"_Partial{ControllerName }List";
 
-        public override string FilterForm
-        {
-            get { return "_Partial" + this.ControllerName + "Filter"; }
-            //get { return "_PartialSirdRequiredElectiveSubjectEarnFilter"; }
-        }
+        public override string FilterForm => $"_Partial{ControllerName}Filter";
 
-        public override string RptType
-        {
-            get { return "校務類"; }
-        }
+        public override string RptType => "校務類";
 
-        public override string FormName
-        {
-            //get { return "校3.日間學士班以下畢業學分結構-以「系(所)」統計"; }
-            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-        }
+        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader
-        {
-            get
-            {
-                //畢業專業學分數	畢業通識/共同學分數	畢業實習學分數	畢業其他畢業學分數	畢業總學分數	專業選修實際開設學分數
-                //string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼","系所名稱","學制班別(日間)"
-                //        ,"畢業專業學分數","畢業通識/共同學分數","畢業實習學分數","畢業其他畢業學分數","畢業總學分數"
-                //};
-                //return sheet_header;
-                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn
-        {
-            get
-            {
-                //string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID","ISCED_NAME","SYSTEM_NAME"
-                //        , "D_5_COUNT", "D_6_COUNT","D_7_COUNT","D_8_COUNT","D_9_COUNT"
-                //};
-                //return columnList;
-                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+
+        public override string CardForm => string.Empty;
 
         public override Result Initial(FormDataRequest Parameter)
         {

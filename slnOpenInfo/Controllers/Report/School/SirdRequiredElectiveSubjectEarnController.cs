@@ -26,56 +26,21 @@ namespace OpenData.Controllers.Report.School
         }
 
         // GET: StatStudentStatistics
-        public override string ControllerName
-        {
-            get { return "SirdRequiredElectiveSubjectEarn"; }
-        }
+        public override string ControllerName => "SirdRequiredElectiveSubjectEarn";
 
-        public override string DisplayForm
-        {
-            get { return "_PartialSirdRequiredElectiveSubjectEarnList"; }
-        }
+        public override string DisplayForm => "_PartialSirdRequiredElectiveSubjectEarnList";
 
-        public override string FilterForm
-        {
-            get { return "_PartialSirdRequiredElectiveSubjectEarnFilter"; }
-        }
+        public override string FilterForm => "_PartialSirdRequiredElectiveSubjectEarnFilter";
 
-        public override string RptType
-        {
-            get { return "校務類"; }
-        }
+        public override string RptType => "校務類";
 
-        public override string FormName
-        {
-            //get { return "校2. 日間學士班以下專業必、選修實際開設學分數-「以系(所)」統計"; }
-            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-        }
+        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader
-        {
-            get
-            {
-                //學期	設立別	學校類別	學校名稱	系所名稱	學制班別	專業必修實際開設學分數	專業選修實際開設學分數
-                //string[] sheet_header =  {this.FormName,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼","系所名稱","學制班別"
-                //        ,"專業必修實際開設學分數","專業選修實際開設學分數"
-                //};
-                //return sheet_header;
-                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn
-        {
-            get
-            {
-                //string[] columnList = { "YEAR","SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID","ISCED_NAME","SYSTEM_NAME"
-                //        , "EARN_01", "EARN_02"
-                //};
-                //return columnList;
-                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+
+        public override string CardForm => string.Empty;
 
         public override Result Initial(FormDataRequest Parameter)
         {

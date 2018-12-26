@@ -5,8 +5,11 @@ using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.ReportBase.FormModel;
 using IP_Web.ReportBase.Interface;
+using IP_Web.ReportBase.PageParameter;
+using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.System.ViewModel;
+using Newtonsoft.Json;
 using OpenData.ActionFilter;
 using OpenData.Models.ComBoBoxList;
 using OpenData.Models.CustomResult;
@@ -35,6 +38,11 @@ namespace OpenData.Controllers.ReportBase
         /// 查詢條件介面
         /// </summary>
         public abstract string FilterForm { get; }
+
+        /// <summary>
+        /// 統計卡片
+        /// </summary>
+        public abstract string CardForm { get; }
 
         /// <summary>
         /// 表冊種類
@@ -134,6 +142,46 @@ namespace OpenData.Controllers.ReportBase
             return PartialView(FormModel.DisplayForm, FormModel);
         }
 
+        public ActionResult TourCard(string Card, string Parameter)
+        {
+            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
+            if (Param.PageNumber.Equals(0))
+                Param.PageNumber = 1;
+            if (Param.PageSize.Equals(0))
+                Param.PageSize = 10;
+            CardModel card = Service.GetTourCard(Card, Parameter);
+            List<string> Period = new List<string> { card.CurrentPeriod };
+            Param.Year = Period.ToArray();
+            string jsonParameter = JsonConvert.SerializeObject(Param);
+            if (card != null)
+            {
+                card.ControllerName = this.ControllerName;
+                card.ActionName = "TourFilter";
+                card.ParameterRequest = jsonParameter;
+            }
+            return PartialView(CardForm, card);
+        }
+
+        public ActionResult TourFilter(string Parameter)
+        {
+            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
+            IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
+            FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
+            FormModel.PageNumber = Param.PageNumber;
+            FormModel.PageSize = Param.PageSize;
+            ViewData["Parameter"] = Parameter;
+            ViewData["AREA_ID"] = Param.AreaId ?? "N";
+            ViewData["AREA_NAME"] = Param.AreaName ?? "N";
+            ViewData["UNIVERSITY_KEY"] = Param.UniversityKey;
+            ViewData["UNIVERSITY_ID"] = Param.UniversityId;
+            ViewData["UNIVERSITY_NAME"] = Param.UniversityName;
+            ViewData["ISCED_ID"] = Param.IscedId ?? "N";
+            ViewData["ISCED_NAME"] = Param.IscedName ?? "N";
+            ViewData["EDU_SYSTEM_ID"] = Param.EduSystemId ?? "N";
+            ViewData["EDU_SYSTEM_NAME"] = Param.EduSystemName ?? "N";
+            return View("TourReportBasePage", FormModel);
+        }
+
         [PagingAttribute]
         public virtual ActionResult Read(FormDataRequest Parameter)
         {
@@ -197,7 +245,7 @@ namespace OpenData.Controllers.ReportBase
                 TempData[handle] = memoryStream.ToArray();
                 memoryStream.Close();
             }
-            return Json(new { handle = handle, fileName = fileName, fileResult = FilterDateResult });
+            return Json(new { handle, fileName, fileResult = FilterDateResult });
         }
 
         [HttpGet]
