@@ -96,7 +96,7 @@ namespace OpenData.Models.ComBoBoxList
 			{
 				var query = (from opendataStudent in db.SYS_HEIP_EDU_SYSTEM
 							 where opendataStudent.ACTIVE.Equals("Y") && opendataStudent.HEIP_EDU_SYSTEM.Contains("R")
-							 && opendataStudent.HEIP_EDU_SYSTEM.Contains("B")
+							 && opendataStudent.LEVEL.Contains("B")
 
 							 select new HeipEduSystemViewModel()
 							 {
