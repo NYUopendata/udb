@@ -778,7 +778,7 @@
                                                     <strong>
                                                         107學年度
                                                         </br>
-                                                        私立大學
+                                                        私立大學(含宗教研修學院)
                                                     </strong>
                                                 </th>
                                             </tr>
@@ -794,7 +794,7 @@
                                             <tbody>
                                                 @foreach (var item in Model.UNIVERSITY_REGISTRATION_RATE.ToList())
                                                 {
-                                                    if (item.BUILD_TYPE_ID == "Private" & item.UNIVERSITY_TYPE_ID == "Reg")
+                                                    if (item.BUILD_TYPE_ID == "Private" & item.UNIVERSITY_TYPE_ID == "Reg" ||item.UNIVERSITY_TYPE_ID == "Rel")
                                                     {
                                                         <tr role="row">
                                                             <td headers="private_UNIVERSITY_NAME" class="text-left">
