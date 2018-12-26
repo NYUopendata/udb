@@ -25,56 +25,21 @@ namespace OpenData.Controllers.Report.Student
         }
 
         // GET: StatStudentStatistics
-        public override string ControllerName
-        {
-            get { return "SirdFreshmanSource"; }
-        }
+        public override string ControllerName => "SirdFreshmanSource";
 
-        public override string DisplayForm
-        {
-            get { return "_PartialSirdFreshmanSourceList"; }
-        }
+        public override string DisplayForm => "_PartialSirdFreshmanSourceList";
 
-        public override string FilterForm
-        {
-            get { return "_PartialSirdFreshmanSourceFilter"; }
-        }
+        public override string FilterForm => "_PartialSirdFreshmanSourceFilter";
 
-        public override string RptType
-        {
-            get { return "學生類"; }
-        }
+        public override string RptType => "學生類";
 
-        public override string FormName
-        {
-            //get { return "學15.日間學制學士班(含副學士)一年級入學新生來源表-以「校(含學制班別)」統計"; }
-            //get { return Service.ExportSheetFormName(User.Identity.IsAuthenticated); }
-            //在controller執行時，取得HttpContext.Request的資料：
-            //FilterBaseController的OnActionExecuted()執行ViewData["IsAuthenticated"] = HttpContext.Request.IsAuthenticated;
-            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-        }
+        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader
-        {
-            get
-            {
-                //string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別", "在學學生數小計"
-                //    , "在學學生數男", "在學學生數女" };
-                //return sheet_header;
-                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn
-        {
-            get
-            {
-                //string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME"
-                //        , "D_6_COUNT", "D_7_COUNT", "D_8_COUNT" };
-                //return columnList;
-                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+
+        public override string CardForm => string.Empty;
 
         public override Result Initial(FormDataRequest Parameter)
         {

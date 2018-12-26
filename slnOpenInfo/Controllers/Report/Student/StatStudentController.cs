@@ -30,93 +30,21 @@ namespace OpenData.Controllers.Report.Student
         }
 
         // GET: StatStudentStatistics
-        public override string ControllerName
-        {
-            get { return "StatStudent"; }
-        }
+        public override string ControllerName => "StatStudent";
 
-        public override string DisplayForm
-        {
-            get { return "_PartialStatStudentList"; }
-        }
+        public override string DisplayForm => "_PartialStatStudentList";
 
-        public override string FilterForm
-        {
-            get { return "_PartialStatStudentFilter"; }
-        }
+        public override string FilterForm => "_PartialStatStudentFilter";
 
-        public override string RptType
-        {
-            get { return "學生類"; }
-        }
+        public override string RptType => "學生類";
 
-        public override string FormName
-        {
-            //get { return "學1-1.正式學籍在學學生人數-以「系(所)」統計"; }
-            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-        }
+        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader
-        {
-            get
-            {
-                //string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別", "在學學生數小計"
-                //    , "在學學生數男", "在學學生數女" };
-                //return sheet_header;
-                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn
-        {
-            get
-            {
-                //string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME"
-                //        , "D_6_COUNT", "D_7_COUNT", "D_8_COUNT" };
-                //return columnList;
-                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
-        //[ChildActionOnly]
-        public ActionResult TourCard(string Card, string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            if (Param.PageNumber.Equals(0))
-                Param.PageNumber = 1;
-            if (Param.PageSize.Equals(0))
-                Param.PageSize = 10;
-            string jsonParameter = JsonConvert.SerializeObject(Param);
-            CardModel card = Service.GetTourCard(Card, Parameter);
-            if (card != null)
-            {
-                card.ControllerName = this.ControllerName;
-                card.ActionName = "TourFilter";
-                card.ParameterRequest = jsonParameter;
-            }
-            return PartialView("_PartialStatStudentCard", card);
-        }
-
-        public ActionResult TourFilter(string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<StatStudentViewModel> FilterDate = FilterExecuting(Parameter);
-            ViewData["AREA_ID"] = Param.AreaId ?? "N";
-
-            FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
-            FormModel.PageNumber = Param.PageNumber;
-            FormModel.PageSize = Param.PageSize;
-            ViewData["AREA_ID"] = Param.AreaId == null ? "N" : Param.AreaId;
-            ViewData["AREA_NAME"] = Param.AreaName ?? "N";
-            ViewData["UNIVERSITY_KEY"] = Param.UniversityKey;
-            ViewData["UNIVERSITY_ID"] = Param.UniversityId;
-            ViewData["UNIVERSITY_NAME"] = Param.UniversityName;
-            ViewData["ISCED_ID"] = Param.IscedId == null ? "N" : Param.IscedId;
-            ViewData["ISCED_NAME"] = Param.IscedName ?? "N";
-            ViewData["EDU_SYSTEM_ID"] = Param.EduSystemId ?? "N";
-            ViewData["EDU_SYSTEM_NAME"] = Param.EduSystemName ?? "N";
-            return View("TourReportBasePage", FormModel);
-        }
+        public override string CardForm => "_PartialStatStudentCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {

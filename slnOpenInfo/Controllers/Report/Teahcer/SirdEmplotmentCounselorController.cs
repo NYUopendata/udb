@@ -30,38 +30,21 @@ namespace OpenData.Controllers.Report.Teahcer
         }
 
         // GET: StatStudentStatistics
-        public override string ControllerName
-        {
-            get { return "SirdEmplotmentCounselor"; }
-        }
+        public override string ControllerName => "SirdEmplotmentCounselor";
 
-        public override string DisplayForm
-        {
-            get { return "_PartialSirdEmplotmentCounselorList"; }
-        }
+        public override string DisplayForm => "_PartialSirdEmplotmentCounselorList";
 
-        public override string FilterForm
-        {
-            get { return "_PartialSirdEmplotmentCounselorFilter"; }
-        }
+        public override string FilterForm => "_PartialSirdEmplotmentCounselorFilter";
 
-        public override string RptType
-        {
-            get { return "教職類"; }
-        }
+        public override string RptType => "教職類";
 
-        public override string FormName
-        {
-            //get { return "教8.專、兼任輔導人員數-以「校」統計"; }
-            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-        }
+        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
         public override string[] SheetHeader
         {
             get
             {
                 string[] sheet_header = { this.FormName, "學年度", "學期", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "專任輔導人員數", "兼任輔導人員數", "專任就業輔導人員數", "兼任就業輔導人員數" };
-
                 return sheet_header;
             }
         }
@@ -75,51 +58,7 @@ namespace OpenData.Controllers.Report.Teahcer
             }
         }
 
-        //[ChildActionOnly]
-        public ActionResult TourCard(string Card, string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            if (Param.PageNumber.Equals(0))
-                Param.PageNumber = 1;
-            if (Param.PageSize.Equals(0))
-                Param.PageSize = 10;
-            string jsonParameter = JsonConvert.SerializeObject(Param);
-            CardModel card = Service.GetTourCard(Card, Parameter);
-            if (card != null)
-            {
-                card.ControllerName = this.ControllerName;
-                card.ActionName = "TourFilter";
-                card.ParameterRequest = jsonParameter;
-            }
-            return PartialView("_PartialSirdEmplotmentCounselorCard", card);
-        }
-
-        public ActionResult TourFilter(string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<SirdEmplotmentCounselorViewModel> FilterDate = FilterExecuting(Parameter);
-            FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
-            FormModel.PageNumber = Param.PageNumber;
-            FormModel.PageSize = Param.PageSize;
-            ViewData["AREA_ID"] = Param.AreaId ?? "N";
-            ViewData["AREA_NAME"] = Param.AreaName ?? "N";
-            ViewData["UNIVERSITY_KEY"] = Param.UniversityKey;
-            ViewData["UNIVERSITY_ID"] = Param.UniversityId;
-            ViewData["UNIVERSITY_NAME"] = Param.UniversityName;
-            ViewData["ISCED_ID"] = Param.IscedId ?? "N";
-            ViewData["ISCED_NAME"] = Param.IscedName ?? "N";
-            ViewData["EDU_SYSTEM_ID"] = Param.EduSystemId ?? "N";
-            ViewData["EDU_SYSTEM_NAME"] = Param.EduSystemName ?? "N";
-
-            //SirdEmplotmentCounselorParameterRequest EmplotmentCounselor = new SirdEmplotmentCounselorParameterRequest();
-            //List<string> universitylist = new List<string>();
-            //universitylist.Add(Param.UniversityKey);
-            //EmplotmentCounselor.UniversityList = universitylist.ToArray();
-
-            //FormModel.FilterParameters = ParameterTranslate.Serialize(EmplotmentCounselor);
-
-            return View("TourReportBasePage", FormModel);
-        }
+        public override string CardForm => "_PartialSirdEmplotmentCounselorCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {

@@ -24,61 +24,21 @@ namespace OpenData.Controllers.Report.School
         }
 
         // GET: StatStudentStatistics
-        public override string ControllerName
-        {
-            get { return "StatStudentDormitory"; }
-        }
+        public override string ControllerName => "StatStudentDormitory";
 
-        public override string DisplayForm
-        {
-            get { return "_PartialStatStudentDormitoryList"; }
-        }
+        public override string DisplayForm => "_PartialStatStudentDormitoryList";
 
-        public override string FilterForm
-        {
-            get { return "_PartialStatStudentDormitoryFilter"; }
-        }
+        public override string FilterForm => "_PartialStatStudentDormitoryFilter";
 
-        public override string RptType
-        {
-            get { return "校務類"; }
-        }
+        public override string RptType => "校務類";
 
-        public override string FormName
-        {
-            //get { return "校8.學生宿舍床位數及其比率-以「校」統計"; }
-            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-        }
+        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader
-        {
-            get
-            {
-                //string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","縣市別"
-                //        ,"申請學校宿舍人數(A)","學生實際住宿情形-自有宿舍住宿人數-小計(B)","學生實際住宿情形-自有宿舍住宿人數-男","學生實際住宿情形-自有宿舍住宿人數-女"
-                //        ,"學生實際住宿情形-學校租賃宿舍住宿人數-小計(C)","學生實際住宿情形-學校租賃宿舍住宿人數-男","學生實際住宿情形-學校租賃宿舍住宿人數-女"
-                //        ,"學校提供住宿之比率D=(B+C)/A"
-                //};
-                //return sheet_header;
-                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn
-        {
-            get
-            {
-                //string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-                //        ,"CITY"
-                //        , "NUMBER_OF_APPLICANTS", "OWNERS_RESIDENCE_TOTAL"
-                //        , "OWNERS_RESIDENCE_MALE", "OWNERS_RESIDENCE_FEMALE", "RENT_RESIDENCE_TOTAL", "RENT_RESIDENCE_MALE"
-                //        , "RENT_RESIDENCE_FEMALE", "RESIDENCE_PERCENT"
+        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
-                //};
-                //return columnList;
-                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string CardForm => string.Empty;
 
         public override Result Initial(FormDataRequest Parameter)
         {

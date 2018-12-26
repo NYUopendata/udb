@@ -30,108 +30,21 @@ namespace OpenData.Controllers.Report.Student
         }
 
         // GET: StatStudentStatistics
-        public override string ControllerName
-        {
-            get { return "StatSuspendStudent"; }
-        }
+        public override string ControllerName => "StatSuspendStudent";
 
-        public override string DisplayForm
-        {
-            get { return "_PartialStatSuspendStudentList"; }
-        }
+        public override string DisplayForm => "_PartialStatSuspendStudentList";
 
-        public override string FilterForm
-        {
-            get { return "_PartialStatSuspendStudentFilter"; }
-        }
+        public override string FilterForm => "_PartialStatSuspendStudentFilter";
 
-        public override string RptType
-        {
-            get { return "學生類"; }
-        }
+        public override string RptType => "學生類";
 
-        public override string FormName
-        {
-            //get { return "學13-1.休學人數-以「系(所)」統計"; }
-            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-        }
+        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader
-        {
-            get
-            {
-                //            string[] sheet_header =  {this.FormName,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別", "性別"
-                //                , "在學學生數","學期內新辦理休學人數小計","因病學期內新辦理休學人數","因經濟困難學期內新辦理休學人數"
-                //                ,"因學業成績學期內新辦理休學人數" ,"因志趣不合學期內新辦理休學人數","因工作需求學期內新辦理休學人數"
-                //                ,"因懷孕學期內新辦理休學人數","因育嬰學期內新辦理休學人數"
-                //	,"因兵役學期內新辦理休學人數","因出國學期內新辦理休學人數","因論文學期內新辦理休學人數","因適應不良學期內新辦理休學人數","因家人傷病學期內新辦理休學人數","因考試訓練學期內新辦理休學人數"
-                //	,"其他學期內新辦理休學人數"
-                //            ,"至學期底總休學人數小計","因病至學期底總休學人數","因經濟困難至學期底總休學人數","因學業成績至學期底總休學人數","因志趣不合至學期底總休學人數","因工作需求至學期底總休學人數"
-                //            ,"因懷孕至學期底總休學人數","因育嬰至學期底總休學人數"
-                //,"因兵役至學期底總休學人數","因出國至學期底總休學人數","因論文至學期底總休學人數","因適應不良至學期底總休學人數","因家人傷病至學期底總休學人數","因考試訓練至學期底總休學人數"
-                //,"其他至學期底總休學人數"};
-                //            return sheet_header;
-                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn
-        {
-            get
-            {
-                //          string[] columnList = { "YEAR","SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME", "GENDER_NAME"
-                //                  , "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT", "D_11_COUNT", "D_12_COUNT", "D_13_COUNT", "D_14_COUNT", "D_15_COUNT"
-                //,"D_26_COUNT","D_27_COUNT","D_28_COUNT","D_29_COUNT","D_30_COUNT","D_31_COUNT"
-                //, "D_16_COUNT"
-                //, "D_17_COUNT", "D_18_COUNT", "D_19_COUNT", "D_20_COUNT", "D_21_COUNT", "D_22_COUNT", "D_23_COUNT", "D_24_COUNT"
-                //,"D_32_COUNT","D_33_COUNT","D_34_COUNT","D_35_COUNT","D_36_COUNT","D_37_COUNT"
-                //, "D_25_COUNT"
-                //          };
-                //          return columnList;
-                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
-        //[ChildActionOnly]
-        public ActionResult TourCard(string Card, string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            if (Param.PageNumber.Equals(0))
-                Param.PageNumber = 1;
-            if (Param.PageSize.Equals(0))
-                Param.PageSize = 10;
-            string jsonParameter = JsonConvert.SerializeObject(Param);
-            CardModel card = Service.GetTourCard(Card, Parameter);
-            if (card != null)
-            {
-                card.ControllerName = this.ControllerName;
-                card.ActionName = "TourFilter";
-                card.ParameterRequest = jsonParameter;
-            }
-            return PartialView("_PartialStatSuspendStudentCard", card);
-        }
-
-        public ActionResult TourFilter(string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-
-            IEnumerable<StatSuspendStudentViewModel> FilterDate = FilterExecuting(Parameter);
-
-            FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
-            FormModel.PageNumber = Param.PageNumber;
-            FormModel.PageSize = Param.PageSize;
-            ViewData["AREA_ID"] = Param.AreaId ?? "N";
-            ViewData["AREA_NAME"] = Param.AreaName ?? "N";
-            ViewData["UNIVERSITY_KEY"] = Param.UniversityKey;
-            ViewData["UNIVERSITY_ID"] = Param.UniversityId;
-            ViewData["UNIVERSITY_NAME"] = Param.UniversityName;
-            ViewData["ISCED_ID"] = Param.IscedId ?? "N";
-            ViewData["ISCED_NAME"] = Param.IscedName ?? "N";
-            ViewData["EDU_SYSTEM_ID"] = Param.EduSystemId ?? "N";
-            ViewData["EDU_SYSTEM_NAME"] = Param.EduSystemName ?? "N";
-
-            return View("TourReportBasePage", FormModel);
-        }
+        public override string CardForm => "_PartialStatSuspendStudentCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {

@@ -93,42 +93,7 @@ namespace OpenData.Controllers.Report.Student
             }
         }
 
-        public ActionResult TourCard(string Card, string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            if (Param.PageNumber.Equals(0))
-                Param.PageNumber = 1;
-            if (Param.PageSize.Equals(0))
-                Param.PageSize = 10;
-            string jsonParameter = JsonConvert.SerializeObject(Param);
-            CardModel card = Service.GetTourCard(Card, Parameter);
-            if (card != null)
-            {
-                card.ControllerName = this.ControllerName;
-                card.ActionName = "TourFilter";
-                card.ParameterRequest = jsonParameter;
-            }
-            return PartialView("_PartialSirdContinuingEducationAndExchangeStudentCard", card);
-        }
-
-        public ActionResult TourFilter(string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<SirdContinuingEducationAndExchangeStudentViewModel> FilterDate = FilterExecuting(Parameter);
-            FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
-            FormModel.PageNumber = Param.PageNumber;
-            FormModel.PageSize = Param.PageSize;
-            ViewData["AREA_ID"] = Param.AreaId ?? "N";
-            ViewData["AREA_NAME"] = Param.AreaName ?? "N";
-            ViewData["UNIVERSITY_KEY"] = Param.UniversityKey;
-            ViewData["UNIVERSITY_ID"] = Param.UniversityId;
-            ViewData["UNIVERSITY_NAME"] = Param.UniversityName;
-            ViewData["ISCED_ID"] = Param.IscedId ?? "N";
-            ViewData["ISCED_NAME"] = Param.IscedName ?? "N";
-            ViewData["EDU_SYSTEM_ID"] = Param.EduSystemId ?? "N";
-            ViewData["EDU_SYSTEM_NAME"] = Param.EduSystemName ?? "N";
-            return View("TourReportBasePage", FormModel);
-        }
+        public override string CardForm => "_PartialSirdContinuingEducationAndExchangeStudentCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {

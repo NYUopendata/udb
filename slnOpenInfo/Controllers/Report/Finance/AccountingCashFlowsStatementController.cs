@@ -33,91 +33,21 @@ namespace OpenData.Controllers.Report.Finance
         }
 
         // GET: StatStudentStatistics
-        public override string ControllerName
-        {
-            get { return "AccountingCashFlowsStatement"; }
-        }
+        public override string ControllerName => "AccountingCashFlowsStatement";
 
-        public override string DisplayForm
-        {
-            get { return "_PartialAccountingCashFlowsStatementList"; }
-        }
+        public override string DisplayForm => "_PartialAccountingCashFlowsStatementList";
 
-        public override string FilterForm
-        {
-            get { return "_PartialAccountingCashFlowsStatementFilter"; }
-        }
+        public override string FilterForm => "_PartialAccountingCashFlowsStatementFilter";
 
-        public override string RptType
-        {
-            get { return "財務類"; }
-        }
+        public override string RptType => "財務類";
 
-        public override string FormName
-        {
-            //get { return "財1-1.國立學校可用資金、本年度現金增減情形-以「校」統計"; }
-            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-        }
+        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader
-        {
-            get
-            {
-                //string[] sheet_header =  {this.FormName,"年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "國立學校可用資金(單位：千元)", "業務活動之淨現金流入(出)(單位：千元)", "投資活動之淨現金流入(出)(單位：千元)"
-                //    , "融資活動之淨現金流入(出)(單位：千元)", "小計(單位：千元)" };
-                //return sheet_header;
-                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn
-        {
-            get
-            {
-                //string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT" };
-                //return columnList;
-                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
-        //[ChildActionOnly]
-        public ActionResult TourCard(string Card, string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            if (Param.PageNumber.Equals(0))
-                Param.PageNumber = 1;
-            if (Param.PageSize.Equals(0))
-                Param.PageSize = 10;
-            string jsonParameter = JsonConvert.SerializeObject(Param);
-            CardModel card = Service.GetTourCard(Card, Parameter);
-            if (card != null)
-            {
-                card.ControllerName = this.ControllerName;
-                card.ActionName = "TourFilter";
-                card.ParameterRequest = jsonParameter;
-            }
-            return PartialView("_PartialAccountingCashFlowsStatementCard", card);
-        }
-
-        public ActionResult TourFilter(string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<AccountingCashFlowsStatementViewModel> FilterDate = FilterExecuting(Parameter);
-            FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
-            FormModel.PageNumber = Param.PageNumber;
-            FormModel.PageSize = Param.PageSize;
-            ViewData["AREA_ID"] = Param.AreaId ?? "N";
-            ViewData["AREA_NAME"] = Param.AreaName ?? "N";
-            ViewData["UNIVERSITY_KEY"] = Param.UniversityKey;
-            ViewData["UNIVERSITY_ID"] = Param.UniversityId;
-            ViewData["UNIVERSITY_NAME"] = Param.UniversityName;
-            ViewData["ISCED_ID"] = Param.IscedId ?? "N";
-            ViewData["ISCED_NAME"] = Param.IscedName ?? "N";
-            ViewData["EDU_SYSTEM_ID"] = Param.EduSystemId ?? "N";
-            ViewData["EDU_SYSTEM_NAME"] = Param.EduSystemName ?? "N";
-
-            return View("TourReportBasePage", FormModel);
-        }
+        public override string CardForm => "_PartialAccountingCashFlowsStatementCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {

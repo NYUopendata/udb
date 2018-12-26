@@ -35,7 +35,6 @@
         {
             Header = string.Format("{0}-{1}-{2}", universityName, Model.FormName, EduSystemName);
         }
-
     }
     <div class="container">
         <div class="path">
@@ -128,15 +127,7 @@
                 <a href="/Home/DataDownload?RptType=@sRptType"><i class="fa fa-download" aria-hidden="true"></i> 資料下載</a>*@
         </div>
     </div>
-
-    @*@using (Ajax.BeginForm("Read", new AjaxOptions { HttpMethod = "Post", UpdateTargetId = "replacetarget", InsertionMode = InsertionMode.Replace }))
-        {*@
-    @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
-    @Html.HiddenFor(p => DataRequest.PageNumber, new { id = "PageNumber" })
-    @Html.Hidden("UniversityKey", ViewData["UNIVERSITY_KEY"].ToString())
-    @Html.Hidden("UniversityId", ViewData["UNIVERSITY_ID"].ToString())
-    @Html.Hidden("ISCED_ID", ViewData["ISCED_ID"].ToString())
-    @Html.Hidden("EduSystem", ViewData["EDU_SYSTEM_ID"].ToString())
+    @Html.Hidden("Parameter", ViewData["Parameter"].ToString())
     <div class="row">
         <div class="panel-default">
             <div class="panel-heading">
@@ -144,12 +135,9 @@
             </div>
         </div>
     </div>
-
     <div class="row" id="replacetarget">
-        @*@Html.Partial(string .Format("~/Views/ReportBase/{0}/{1}.cshtml",Model.ControllerName, Model.DisplayForm), Model)*@
         @Html.Partial(Model.DisplayForm, Model)
     </div>
-    @*}*@
 }
 
 @section scripts
@@ -175,7 +163,6 @@
                 $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
                 $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
                 $('#PageSize').val($(this).data('value'));
-
                     AjaxPageSize();
                 }
         });
@@ -186,22 +173,11 @@
         });
     }
 
-    function GetFilterValue(pagenumber) {
-        var UniversityKey = $('#UniversityKey').val();
-        var UniversityId = $('#UniversityId').val();
-        var ISCED_ID = $('#ISCED_ID').val();
-        var EduSystem = $('#EduSystem').val();
-        var PageNumber = $('#PageNumber').val();
-        var pageSize = $("#PageSize").val();
-        parameters = JSON.stringify({
-            UniversityKey:UniversityKey
-              ,UniversityId: UniversityId
-            , IscedId: ISCED_ID
-            , EduSystemId: EduSystem
-            , PageSize: pageSize
-            , PageNumber: pagenumber
-        });
-        return parameters;
+        function GetFilterValue(pagenumber) {
+            parameters = $("#Parameter").val();
+            var Parameters = JSON.parse(parameters);
+            Parameters.PageNumber = pagenumber;
+            return JSON.stringify(Parameters);
     }
 
     function AjaxPaging(page) {
@@ -210,8 +186,6 @@
         $.ajax({
             url: '@Url.Action("Read", Model.ControllerName)',
             data: {
-                PageNumber: page[1],
-                PageSize: pageSize,
                 FilterParameters: GetFilterValue(page[1])
             },
             type: "POST",

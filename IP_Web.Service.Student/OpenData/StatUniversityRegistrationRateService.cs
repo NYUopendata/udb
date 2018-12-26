@@ -33,8 +33,8 @@ namespace IP_Web.Service.Student.OpenData
         { }
 
         public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-        {           
-                string[] arStats_Items =  {" "
+        {
+            string[] arStats_Items =  {" "
                                                       , "統計說明"
                                                       , "一、學年度：係指【學年度】為篩選條件。"
                                                       , "二、設立別：係指【公立、私立】大學校院等分類。"
@@ -56,23 +56,22 @@ namespace IP_Web.Service.Student.OpenData
                                                       , "十一、備註：本表自107學年度起全校新生註冊率納入實際註冊之境外新生人數進行統計計算。"
                                                       , "十二、資料來源：資料由【教育部高教司大學校院校務資料庫】之「學24-2.大學核定招生名額「總量內新生註冊率」統計表」、【教育部技職司技專校院校務資料庫】之「報表2-1-3-3技專校院招生名額總量內新生註冊率統計表」產出，並由【教育部統計處】提供，以每年10月15日為統計基準日。"
                                                  };
-                return arStats_Items;
-          
+            return arStats_Items;
         }
 
         public override string[] ExportSheetHeader(bool IsAuthenticated)
         {
-			string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "當學年度全校總量內核定新生招生名額(A)"
-					, "當學年度全校新生保留入學資格人數(B)", "當學年度全校總量內新生招生核定名額之實際註冊人數(C)","當學年度全校境外(新生)學生實際註冊人數（D）全校境外(新生)學生實際註冊人數(D)(107學年度新增)","當學年度全校新生註冊率(％)E=〔(C+D)/(A-B+D)〕*100％","全校招生特色說明" };
-			return sheet_header;
-		}
+            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "當學年度全校總量內核定新生招生名額(A)"
+                    , "當學年度全校新生保留入學資格人數(B)", "當學年度全校總量內新生招生核定名額之實際註冊人數(C)","當學年度全校境外(新生)學生實際註冊人數（D）全校境外(新生)學生實際註冊人數(D)(107學年度新增)","當學年度全校新生註冊率(％)E=〔(C+D)/(A-B+D)〕*100％","全校招生特色說明" };
+            return sheet_header;
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-			string[] columnList = {"YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-						, "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_10_COUNT", "D_8_COUNT", "D_9_COUNT" };
-			return columnList;
-		}
+            string[] columnList = {"YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
+                        , "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_10_COUNT", "D_8_COUNT", "D_9_COUNT" };
+            return columnList;
+        }
 
         public override string ExportSheetFormName(bool IsAuthenticated)
         {
@@ -123,12 +122,13 @@ namespace IP_Web.Service.Student.OpenData
                 card.IsEmpty = true;
             else
             {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
                 if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
                     card.IsCombine = false;
                 else
                 {
                     card = (from filterdata in FilterCard
-                            where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                             select new StatUniversityRegistrationRateCardModel()
                             {
                                 Year = filterdata.YEAR,
@@ -137,6 +137,7 @@ namespace IP_Web.Service.Student.OpenData
                             }).SingleOrDefault();
                     card.IsCombine = true;
                 }
+                card.CurrentPeriod = Year.ToString();
             }
             return card;
         }

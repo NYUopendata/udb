@@ -26,52 +26,21 @@ namespace OpenData.Controllers.Report.Teahcer
         }
 
         // GET: StatStudentStatistics
-        public override string ControllerName
-        {
-            get { return "SirdUniversityRegularResearchers"; }
-        }
+        public override string ControllerName => "SirdUniversityRegularResearchers";
 
-        public override string DisplayForm
-        {
-            get { return "_PartialSirdUniversityRegularResearchersList"; }
-        }
+        public override string DisplayForm => "_PartialSirdUniversityRegularResearchersList";
 
-        public override string FilterForm
-        {
-            get { return "_PartialSirdUniversityRegularResearchersFilter"; }
-        }
+        public override string FilterForm => "_PartialSirdUniversityRegularResearchersFilter";
 
-        public override string RptType
-        {
-            get { return "教職類"; }
-        }
+        public override string RptType => "教職類";
 
-        public override string FormName
-        {
-            //get { return "教16-2. 專任研究人員及博士後研究人員表-以「校」統計"; }
-            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-        }
+        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader
-        {
-            get
-            {
-                //string[] sheet_header =  {this.FormName,"學年度", "學期", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "國家(地區)區域別", "各等級 專任研究人員數-研究員", "各等級 專任研究人員數-副研究員", "各等級 專任研究人員數-助理研究員", "各等級 專任研究人員數-研究助理", "博士後研究人員數" };
+        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-                //return sheet_header;
-                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn
-        {
-            get
-            {
-                //string[] columnList = { "YEAR", "SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","AREA","D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT" };
-                //return columnList;
-                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string CardForm => string.Empty;
 
         public override Result Initial(FormDataRequest Parameter)
         {

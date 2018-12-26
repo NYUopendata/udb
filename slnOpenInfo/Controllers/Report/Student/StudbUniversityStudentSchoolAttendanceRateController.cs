@@ -25,46 +25,21 @@ namespace OpenData.Controllers.Report.Student
         }
 
         // GET: StatStudentStatistics
-        public override string ControllerName
-        {
-            get { return "StudbUniversityStudentSchoolAttendanceRate"; }
-        }
+        public override string ControllerName => "StudbUniversityStudentSchoolAttendanceRate";
 
-        public override string DisplayForm
-        {
-            get { return "_PartialStudbUniversityStudentSchoolAttendanceRateList"; }
-        }
+        public override string DisplayForm => "_PartialStudbUniversityStudentSchoolAttendanceRateList";
 
-        public override string FilterForm
-        {
-            get { return "_PartialStudbUniversityStudentSchoolAttendanceRateFilter"; }
-        }
+        public override string FilterForm => "_PartialStudbUniversityStudentSchoolAttendanceRateFilter";
 
-        public override string RptType
-        {
-            get { return "學生類"; }
-        }
+        public override string RptType => "學生類";
 
-        public override string FormName
-        {
-            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-        }
+        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader
-        {
-            get
-            {
-                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn
-        {
-            get
-            {
-                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+
+        public override string CardForm => string.Empty;
 
         public override Result Initial(FormDataRequest Parameter)
         {

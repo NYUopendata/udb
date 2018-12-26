@@ -33,7 +33,7 @@ namespace IP_Web.Service.Finance.OpenData
         { }
 
         public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-        {            
+        {
             string[] arStats_Items =  { " "
                                                     , "統計說明"
                                                     , "一、年度別：係指【年度】為篩選條件。"
@@ -58,9 +58,9 @@ namespace IP_Web.Service.Finance.OpenData
 
         public override string[] ExportSheetHeader(bool IsAuthenticated)
         {
-			string[] sheet_header = { ExportSheetFormName(IsAuthenticated), "年度別", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "負債金額(扣除應付代管資產)(單位：千元)", "總資產金額(扣除代管資產)(單位：千元)", "負債占總資產比率(%)(扣除代管資產及應付代管資產)" };
-			return sheet_header;
-		}
+            string[] sheet_header = { ExportSheetFormName(IsAuthenticated), "年度別", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "負債金額(扣除應付代管資產)(單位：千元)", "總資產金額(扣除代管資產)(單位：千元)", "負債占總資產比率(%)(扣除代管資產及應付代管資產)" };
+            return sheet_header;
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
@@ -123,12 +123,13 @@ namespace IP_Web.Service.Finance.OpenData
                 card.IsEmpty = true;
             else
             {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
                 if (FilterCard.Select(x => new { university_id = x.UNIVERSITY_ID }).Distinct().Count() > 1)
                     card.IsCombine = false;
                 else
                 {
                     card = (from filterdata in FilterCard
-                            where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                             select new AccountingBalanceSheetCardModel()
                             {
                                 Year = filterdata.YEAR,
@@ -138,7 +139,7 @@ namespace IP_Web.Service.Finance.OpenData
 
                     card.IsCombine = true;
                 }
-                card.IsEmpty = false;
+                card.CurrentPeriod = Year.ToString();
             }
 
             return card;

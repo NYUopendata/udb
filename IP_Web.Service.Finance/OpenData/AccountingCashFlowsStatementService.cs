@@ -35,7 +35,7 @@ namespace IP_Web.Service.Finance.OpenData
         { }
 
         public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-        {            
+        {
             string[] arStats_Items =   {" "
                                                     , "統計說明"
                                                     , "一、年度：係指【年度】為篩選條件。"
@@ -74,22 +74,22 @@ namespace IP_Web.Service.Finance.OpenData
                                                     , "3.  本表之各項金額數據以新臺幣「千元」為統計單位。另本表不包括臺北市立大學資訊。"
                                                     , "九、資料來源 ：資料由【教育部會計處】提供，並以學校決算數為主。"
                     };
-            return arStats_Items;            
+            return arStats_Items;
         }
 
         public override string[] ExportSheetHeader(bool IsAuthenticated)
-        {            
+        {
             string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "國立學校可用資金(單位：千元)", "國立學校業務活動之淨現金流入(出)(單位：千元)", "國立學校投資活動之淨現金流入(出)(單位：千元)"
                 , "國立學校融資活動之淨現金流入(出)(單位：千元)", "國立學校匯率變動影響數(107新增)(單位：千元)", "國立學校小計(單位：千元)" };
 
-            return sheet_header;            
+            return sheet_header;
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-			string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_10_COUNT", "D_9_COUNT" };
-			return columnList;
-		}
+            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_10_COUNT", "D_9_COUNT" };
+            return columnList;
+        }
 
         public override string ExportSheetFormName(bool IsAuthenticated)
         {
@@ -140,12 +140,13 @@ namespace IP_Web.Service.Finance.OpenData
                 card.IsEmpty = true;
             else
             {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
                 if (FilterCard.Select(x => new { university_id = x.UNIVERSITY_ID }).Distinct().Count() > 1)
                     card.IsCombine = false;
                 else
                 {
                     card = (from filterdata in FilterCard
-                            where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                             select new AccountingCashFlowsStatementCardModel()
                             {
                                 Year = filterdata.YEAR,
@@ -155,7 +156,7 @@ namespace IP_Web.Service.Finance.OpenData
 
                     card.IsCombine = true;
                 }
-                card.IsEmpty = false;
+                card.CurrentPeriod = Year.ToString();
             }
             return card;
         }

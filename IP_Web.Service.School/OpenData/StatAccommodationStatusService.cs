@@ -33,8 +33,8 @@ namespace IP_Web.Service.School.OpenData
         { }
 
         public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-        {            
-                string[] arStats_Items =   {" "
+        {
+            string[] arStats_Items =   {" "
                                                       , "統計說明"
                                                       , "一、學年度：係指【學年度】為篩選條件。"
                                                       , "二、設立別：係指【公立、私立】大學校院等分類。"
@@ -50,8 +50,7 @@ namespace IP_Web.Service.School.OpenData
                                                       , "八、學校提供一年級學生實際住宿之比率(%) ： 學校提供一年級學生實際住宿之比率(D)係指【一年級學生實際住宿人數(B+C)】除以【一年級學生申請學校宿舍人數(A)】。"
                                                       , "九、資料來源 ：  資料由【教育部高教司大學校院校務資料庫】之「校3.學校自有學生宿舍表、校4.學校租用學生宿舍表、校5.學校學生住宿狀況表」、【教育部技職司技專校院校務資料庫】之「表4-9-1學校學生宿舍使用資料表、表4-9-2學校學生住宿狀況資料表」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。"
                         };
-                return arStats_Items;
-          
+            return arStats_Items;
         }
 
         public override string[] ExportSheetHeader(bool IsAuthenticated)
@@ -115,12 +114,13 @@ namespace IP_Web.Service.School.OpenData
                 card.IsEmpty = true;
             else
             {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
                 if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
                     card.IsCombine = false;
                 else
                 {
                     card.CardList = (from filterdata in FilterCard
-                                     where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                                      select new StatAccommodationStatusCardModel()
                                      {
                                          Year = filterdata.YEAR,
@@ -129,8 +129,8 @@ namespace IP_Web.Service.School.OpenData
                                          Definition = "",
                                      }).ToList<CardModel>();
                     card.IsCombine = true;
-                    card.IsEmpty = false;
-                };
+                }
+                card.CurrentPeriod = Year.ToString();
             }
             return card;
         }

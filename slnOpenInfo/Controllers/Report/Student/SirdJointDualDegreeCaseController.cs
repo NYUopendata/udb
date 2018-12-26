@@ -25,56 +25,21 @@ namespace OpenData.Controllers.Report.Student
         }
 
         // GET: StatStudentStatistics
-        public override string ControllerName
-        {
-            get { return "SirdJointDualDegreeCase"; }
-        }
+        public override string ControllerName => "SirdJointDualDegreeCase";
 
-        public override string DisplayForm
-        {
-            get { return "_PartialSirdJointDualDegreeCaseList"; }
-        }
+        public override string DisplayForm => "_PartialSirdJointDualDegreeCaseList";
 
-        public override string FilterForm
-        {
-            get { return "_PartialSirdJointDualDegreeCaseFilter"; }
-        }
+        public override string FilterForm => "_PartialSirdJointDualDegreeCaseFilter";
 
-        public override string RptType
-        {
-            get { return "學生類"; }
-        }
+        public override string RptType => "學生類";
 
-        public override string FormName
-        {
-            //get { return "學9.學校雙聯合作案件數-以「系(所)」統計"; }
-            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-        }
+        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader
-        {
-            get
-            {
-                //string[] sheet_header =  {
-                //    this.FormName,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別"
-                //    , "合作學校國家(地區)區域別", "雙聯合作案件數"
-                //   };
-                //return sheet_header;
-                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn
-        {
-            get
-            {
-                //string[] columnList = { "YEAR","SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME"
-                //        , "AREA", "COUNT"
-                //};
-                //return columnList;
-                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+
+        public override string CardForm => string.Empty;
 
         public override Result Initial(FormDataRequest Parameter)
         {

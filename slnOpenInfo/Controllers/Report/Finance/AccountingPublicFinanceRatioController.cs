@@ -24,53 +24,21 @@ namespace OpenData.Controllers.Report.Finance
         }
 
         // GET: StatStudentStatistics
-        public override string ControllerName
-        {
-            get { return "AccountingPublicFinanceRatio"; }
-        }
+        public override string ControllerName => "AccountingPublicFinanceRatio";
 
-        public override string DisplayForm
-        {
-            get { return "_PartialAccountingPublicFinanceRatioList"; }
-        }
+        public override string DisplayForm => "_PartialAccountingPublicFinanceRatioList";
 
-        public override string FilterForm
-        {
-            get { return "_PartialAccountingPublicFinanceRatioFilter"; }
-        }
+        public override string FilterForm => "_PartialAccountingPublicFinanceRatioFilter";
 
-        public override string RptType
-        {
-            get { return "財務類"; }
-        }
+        public override string RptType => "財務類";
 
-        public override string FormName
-        {
-            //get { return "財1-5.國立學校財務相關比率-以「校」統計"; }
-            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-        }
+        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader
-        {
-            get
-            {
-                //string[] sheet_header =  {this.FormName, "年度", "學校類別", "學校統計處代碼", "基金名稱", "學雜費收入占總收入比率(財務結構，註1)","負債占總資產比率(財務結構允當性)","速動比率(短期償債能力)","營運活動淨現金流量占流動負債比率(指學校營運產生的主要收支現金賸餘，用以償還流動負債之能力)"
+        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-                //};
-                //return sheet_header;
-                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn
-        {
-            get
-            {
-                //string[] columnList = { "YEAR",/* "BUILD_TYPE_NAME",*/ "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT" };
-                //return columnList;
-                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string CardForm => string.Empty;
 
         public override Result Initial(FormDataRequest Parameter)
         {

@@ -9,11 +9,11 @@ namespace IP_Web.ReportBase.DataRequest
 {
     public class FormDataRequest : IFormDataRequest
     {
-
         public FormDataRequest()
         {
             _ValueList = new Dictionary<string, object>();
         }
+
         private string _PrimaryKey;
         private string _MasterPrimaryKey;
         private string _DetialPrimaryKey;
@@ -114,14 +114,17 @@ namespace IP_Web.ReportBase.DataRequest
         /// 頁數
         /// </summary>
         public int PageSize { get; set; }
+
         /// <summary>
         /// 頁碼
         /// </summary>
         public int PageNumber { get; set; }
+
         /// <summary>
         /// 匯出格式
         /// </summary>
         public string ExportType { get; set; }
+
         /// <summary>
         /// 檢核狀態
         /// </summary>

@@ -34,23 +34,23 @@ namespace IP_Web.Service.Finance.OpenData
 
         public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
-			string[] arStats_Items =   {" "
-													  , "統計說明"
-													  , "一、年度別：係指【年度】為篩選條件。"
-													  , "二、設立別：係指【國立】大學校院等分類。"
-													  , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
-													  , "四、學校名稱：係指【學校校名】。"
-													  , "五、學雜費收入：	係指國立學校【學雜費收入】，其中不包括學雜費減免金額。"
-													  , "六、總收入 ：係指國立學校【業務總收入】，為學校收支餘絀決算表之「業務收入」與「業務外收入」之合計數。"
-													  , "七、學雜費收入占總收入之比率(%)：係指學校【學雜費收入占總收入比率】，係指學校收入來源中，仰賴學雜費收入之比率，其比率愈高，將顯示學校越容易受學生招生情形，影響學校整體收入。"
-													  , "八、備註："
-													  , "1.  國立清華大學及國立新竹教育大學於105年11月1日合併為國立清華大學，爰國立清華大學數據包括原國立新竹教育大學資料。"
-													  ,"2.	國立高雄第一科技大學、國立高雄海洋科技大學及國立高雄應用科技大學為107年2月1日合併為國立高雄科技大學，爰106年度數據仍以合併前情形分開列示。"
-													  , "3.  本表之各項金額數據以新臺幣「千元」為統計單位。另本表不包括臺北市立大學資訊。"
-													  , "九、資料來源：資料由【教育部會計處】提供，並以學校決算數為主。"
-						};
-			return arStats_Items;
-		}
+            string[] arStats_Items =   {" "
+                                                      , "統計說明"
+                                                      , "一、年度別：係指【年度】為篩選條件。"
+                                                      , "二、設立別：係指【國立】大學校院等分類。"
+                                                      , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
+                                                      , "四、學校名稱：係指【學校校名】。"
+                                                      , "五、學雜費收入：	係指國立學校【學雜費收入】，其中不包括學雜費減免金額。"
+                                                      , "六、總收入 ：係指國立學校【業務總收入】，為學校收支餘絀決算表之「業務收入」與「業務外收入」之合計數。"
+                                                      , "七、學雜費收入占總收入之比率(%)：係指學校【學雜費收入占總收入比率】，係指學校收入來源中，仰賴學雜費收入之比率，其比率愈高，將顯示學校越容易受學生招生情形，影響學校整體收入。"
+                                                      , "八、備註："
+                                                      , "1.  國立清華大學及國立新竹教育大學於105年11月1日合併為國立清華大學，爰國立清華大學數據包括原國立新竹教育大學資料。"
+                                                      ,"2.	國立高雄第一科技大學、國立高雄海洋科技大學及國立高雄應用科技大學為107年2月1日合併為國立高雄科技大學，爰106年度數據仍以合併前情形分開列示。"
+                                                      , "3.  本表之各項金額數據以新臺幣「千元」為統計單位。另本表不包括臺北市立大學資訊。"
+                                                      , "九、資料來源：資料由【教育部會計處】提供，並以學校決算數為主。"
+                        };
+            return arStats_Items;
+        }
 
         public override string[] ExportSheetHeader(bool IsAuthenticated)
         {
@@ -116,12 +116,13 @@ namespace IP_Web.Service.Finance.OpenData
                 card.IsEmpty = true;
             else
             {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
                 if (FilterCard.Select(x => new { university_id = x.UNIVERSITY_ID }).Distinct().Count() > 1)
                     card.IsCombine = false;
                 else
                 {
                     card = (from filterdata in FilterCard
-                            where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
                             select new AccountingTuitionsFeesIncomeCardModel()
                             {
                                 Year = filterdata.YEAR,
@@ -131,7 +132,7 @@ namespace IP_Web.Service.Finance.OpenData
 
                     card.IsCombine = true;
                 }
-                card.IsEmpty = false;
+                card.CurrentPeriod = Year.ToString();
             }
 
             return card;

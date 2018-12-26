@@ -23,58 +23,21 @@ namespace OpenData.Controllers.Report.Teahcer
         }
 
         // GET: StatStudentStatistics
-        public override string ControllerName
-        {
-            get { return "StatUniversityRegularTeacherYearRatio"; }
-        }
+        public override string ControllerName => "StatUniversityRegularTeacherYearRatio";
 
-        public override string DisplayForm
-        {
-            get { return "_PartialStatUniversityRegularTeacherYearRatioList"; }
-        }
+        public override string DisplayForm => "_PartialStatUniversityRegularTeacherYearRatioList";
 
-        public override string FilterForm
-        {
-            get { return "_PartialStatUniversityRegularTeacherYearRatioFilter"; }
-        }
+        public override string FilterForm => "_PartialStatUniversityRegularTeacherYearRatioFilter";
 
-        public override string RptType
-        {
-            get { return "教職類"; }
-        }
+        public override string RptType => "教職類";
 
-        public override string FormName
-        {
-            //get { return "教6.近3年專任教師數增減比率-以「校」統計"; }
-            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-        }
+        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader
-        {
-            get
-            {
-                //string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-                //        ,"專任教師數106學年度", "專任教師數105學年度" , "專任教師數104學年度",  "專任教師數103學年度"
-                //         ,"專任教師增減比率(%) 106學年度", "專任教師增減比率(%) 105學年度" , "專任教師增減比率(%) 104學年度"
+        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-                //};
-                //return sheet_header;
-                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn
-        {
-            get
-            {
-                //string[] columnList = { "YEAR","BUILD_TYPE_NAME","UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID","UNIVERSITY_NAME"
-                //                          ,"CURRENT_TEACHER_COUNT","NEARLY_1_TEACHER_COUNT","NEARLY_2_TEACHER_COUNT","NEARLY_3_TEACHER_COUNT"
-                //                          ,"CURRENT_GROWTH_RATE","NEARLY_1_GROWTH_RATE","NEARLY_2_GROWTH_RATE"
-                //                       };
-                //return columnList;
-                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string CardForm => string.Empty;
 
         public override Result Initial(FormDataRequest Parameter)
         {

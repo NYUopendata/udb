@@ -9,15 +9,11 @@ using System.Web.Mvc;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Student.OpenData;
-using IP_Web.Extension.Pagination;
-
-//using OpenData.Models.PageParameter.Student;
-//using OpenData.Models.PageParameter;
 using Newtonsoft.Json;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Student.OpenData.PageParameter;
-using IP_Web.Service.ReportBase.PageParameter;
 using IP_Web.ReportBase.ToruCard;
+using IP_Web.ReportBase.PageParameter;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -34,113 +30,21 @@ namespace OpenData.Controllers.Report.Student
         }
 
         // GET: StatStudentStatistics
-        public override string ControllerName
-        {
-            get { return "SirdStudySituationDoubleMajor"; }
-        }
+        public override string ControllerName => "SirdStudySituationDoubleMajor";
 
-        public override string DisplayForm
-        {
-            get { return "_PartialSirdStudySituationDoubleMajorList"; }
-        }
+        public override string DisplayForm => "_PartialSirdStudySituationDoubleMajorList";
 
-        public override string FilterForm
-        {
-            get { return "_PartialSirdStudySituationDoubleMajorFilter"; }
-        }
+        public override string FilterForm => "_PartialSirdStudySituationDoubleMajorFilter";
 
-        public override string RptType
-        {
-            get { return "學生類"; }
-        }
+        public override string RptType => "學生類";
 
-        public override string FormName
-        {
-            //get { return "學8.修讀雙主修人次-以「系(所)」統計"; }
-            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-        }
+        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader
-        {
-            get
-            {
-                //string[] sheet_header =  {this.FormName,"學年度","學期", "設立別"
-                //        , "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別", "修讀雙主修人次小計"
-                //    , "修讀雙主修人次男", "修讀雙主修人次女" };
-                //return sheet_header;
-                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn
-        {
-            get
-            {
-                //string[] columnList = { "YEAR", "SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT" };
-                //return columnList;
-                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
-        public static string ParameterSerialize(SirdStudySituationDoubleMajorParameterRequest Parameter)
-        {
-            string json = JsonConvert.SerializeObject(Parameter);
-            return json;
-        }
-
-        //[ChildActionOnly]
-        public ActionResult TourCard(string Card, string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            if (Param.PageNumber.Equals(0))
-                Param.PageNumber = 1;
-            if (Param.PageSize.Equals(0))
-                Param.PageSize = 10;
-            string jsonParameter = JsonConvert.SerializeObject(Param);
-            CardModel card = Service.GetTourCard(Card, Parameter);
-            if (card != null)
-            {
-                card.ControllerName = this.ControllerName;
-                card.ActionName = "TourFilter";
-                card.ParameterRequest = jsonParameter;
-            }
-            return PartialView("_PartialSirdStudySituationDoubleMajorCard", card);
-        }
-
-        public ActionResult TourFilter(string Parameter)
-        {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<SirdStudySituationDoubleMajorViewModel> FilterDate = FilterExecuting(Parameter);
-            FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
-            FormModel.PageNumber = Param.PageNumber;
-            FormModel.PageSize = Param.PageSize;
-            ViewData["AREA_ID"] = Param.AreaId ?? "N";
-            ViewData["AREA_NAME"] = Param.AreaName ?? "N";
-            ViewData["UNIVERSITY_KEY"] = Param.UniversityKey;
-            ViewData["UNIVERSITY_ID"] = Param.UniversityId;
-            ViewData["UNIVERSITY_NAME"] = Param.UniversityName;
-            ViewData["ISCED_ID"] = Param.IscedId ?? "N";
-            ViewData["ISCED_NAME"] = Param.IscedName ?? "N";
-            ViewData["EDU_SYSTEM_ID"] = Param.EduSystemId ?? "N";
-            ViewData["EDU_SYSTEM_NAME"] = Param.EduSystemName ?? "N";
-
-            //SirdStudySituationDoubleMajorParameterRequest student = new SirdStudySituationDoubleMajorParameterRequest();
-            //List<string> universitylist = new List<string>();
-            //universitylist.Add(Param.UniversityKey);
-            //student.UniversityList = universitylist.ToArray();
-
-            //List<string> iscedlist = new List<string>();
-            //iscedlist.Add(Param.IscedId);
-            //student.IscedId = iscedlist.ToArray();
-
-            //List<string> edusystemlist = new List<string>();
-            //iscedlist.Add(Param.EduSystemId);
-            //student.EduSystem = edusystemlist.ToArray();
-
-            //FormModel.FilterParameters = ParameterSerialize(student);
-
-            return View("TourReportBasePage", FormModel);
-        }
+        public override string CardForm => "_PartialSirdStudySituationDoubleMajorCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {

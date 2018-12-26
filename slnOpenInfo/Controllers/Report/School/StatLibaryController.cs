@@ -24,62 +24,21 @@ namespace OpenData.Controllers.Report.School
         }
 
         // GET: StatStudentStatistics
-        public override string ControllerName
-        {
-            get { return "StatLibary"; }
-        }
+        public override string ControllerName => "StatLibary";
 
-        public override string DisplayForm
-        {
-            get { return "_PartialStatLibaryList"; }
-        }
+        public override string DisplayForm => "_PartialStatLibaryList";
 
-        public override string FilterForm
-        {
-            get { return "_PartialStatLibaryFilter"; }
-        }
+        public override string FilterForm => "_PartialStatLibaryFilter";
 
-        public override string RptType
-        {
-            get { return "校務類"; }
-        }
+        public override string RptType => "校務類";
 
-        public override string FormName
-        {
-            //get { return "校5.圖書館統計-以「校」統計"; }
-            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-        }
+        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader
-        {
-            get
-            {
-                //string[] sheet_header =  {this.FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-                //        //圖書收藏冊數 總類	哲學類	宗教類	自然科學類	應用科學類	社會科學類	史地類(含世界史地類)	語言文學類	藝術類
-                //    , "圖書收藏冊數-中文圖書-總類", "圖書收藏冊數-中文圖書-哲學類", "圖書收藏冊數-中文圖書-宗教類", "圖書收藏冊數-中文圖書-自然科學類", "圖書收藏冊數-中文圖書-應用科學類", "圖書收藏冊數-中文圖書-社會科學類", "圖書收藏冊數-中文圖書-史地類(含世界史地類)", "圖書收藏冊數-中文圖書-語言文學類", "圖書收藏冊數-中文圖書-藝術類"
-                //    ,"圖書收藏冊數-外文圖書","期刊合訂本(含未以圖書編目/冊數)"
-                //    ,"電子資料(種)-線上資料庫(種)","電子資料(種)-光碟及其他類型資料庫(種)","電子資料(種)-電子期刊(種)","電子資料(種)-電子書(種)"
-                //    ,"視聽資料(件)"
-                //    ,"現期書報(種)-報紙(種)","現期書報(種)期刊-中日文(種)","現期書報(種)期刊-西文(種)","現期書報(種)-圖書閱覽座位數"
-                //    ,"圖書館服務(人次)-借書(含視聽資料及其他館藏)人次","圖書館服務(人次)-圖書(含視聽資料及其他館藏)借閱冊數","圖書館服務(人次)-線上及光碟資料庫(含電子書及電子期刊)檢索人次"
-                //};
-                //return sheet_header;
-                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn
-        {
-            get
-            {
-                //string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT"
-                //        , "D_10_COUNT", "D_11_COUNT", "D_12_COUNT", "D_13_COUNT", "D_14_COUNT", "D_15_COUNT", "D_16_COUNT", "D_17_COUNT", "D_18_COUNT", "D_19_COUNT"
-                //        , "D_20_COUNT" , "D_21_COUNT" , "D_22_COUNT" , "D_23_COUNT" , "D_24_COUNT" , "D_25_COUNT" , "D_26_COUNT", "D_27_COUNT"
-                //};
-                //return columnList;
-                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+
+        public override string CardForm => string.Empty;
 
         public override Result Initial(FormDataRequest Parameter)
         {

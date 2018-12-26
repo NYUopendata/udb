@@ -34,7 +34,6 @@ namespace IP_Web.Service.Finance.OpenData
 
         public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
-            
             string[] arStats_Items =  { " "
                                                     , "統計說明"
                                                     , "一、年度別：係指【學年度】為篩選條件。"
@@ -52,7 +51,7 @@ namespace IP_Web.Service.Finance.OpenData
                                                     , "  本表之各項金額數據以新臺幣「千元」為統計單位。"
                                                     , "九、資料來源：資料由【教育部會計處】提供，並以學校決算數為主。"
                     };
-            return arStats_Items;            
+            return arStats_Items;
         }
 
         public override string[] ExportSheetHeader(bool IsAuthenticated)
@@ -120,6 +119,8 @@ namespace IP_Web.Service.Finance.OpenData
                 card.IsEmpty = true;
             else
             {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
                 if (FilterCard.Select(x => new { university_id = x.UNIVERSITY_ID }).Distinct().Count() > 1)
                     card.IsCombine = false;
                 else
@@ -134,7 +135,7 @@ namespace IP_Web.Service.Finance.OpenData
 
                     card.IsCombine = true;
                 }
-                card.IsEmpty = false;
+                card.CurrentPeriod = Year.ToString();
             }
             return card;
         }

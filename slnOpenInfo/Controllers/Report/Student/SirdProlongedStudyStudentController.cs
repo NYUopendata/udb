@@ -25,65 +25,21 @@ namespace OpenData.Controllers.Report.Student
         }
 
         // GET: StatStudentStatistics
-        public override string ControllerName
-        {
-            get { return "SirdProlongedStudyStudent"; }
-        }
+        public override string ControllerName => "SirdProlongedStudyStudent";
 
-        public override string DisplayForm
-        {
-            get { return "_PartialSirdProlongedStudyStudentList"; }
-        }
+        public override string DisplayForm => "_PartialSirdProlongedStudyStudentList";
 
-        public override string FilterForm
-        {
-            get { return "_PartialSirdProlongedStudyStudentFilter"; }
-        }
+        public override string FilterForm => "_PartialSirdProlongedStudyStudentFilter";
 
-        public override string RptType
-        {
-            get { return "學生類"; }
-        }
+        public override string RptType => "學生類";
 
-        public override string FormName
-        {
-            //get { return "學4.日間學士班以下申請延長修業年限之延修生數-以「系(所)」統計"; }
-            get { return Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"])); }
-        }
+        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader
-        {
-            get
-            {
-                //           string[] sheet_header =  {
-                //               this.FormName,"學年度"/*,"學期"*/, "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別", "性別"
-                //               , "申請延長修業年限因素之學生人數-小計"
-                //               ,"申請延長修業年限因素之學生人數-因畢業學分未修滿因素"
-                //               ,"申請延長修業年限因素之學生人數-因未通過畢業門檻(條件)因素"
-                //               ,"申請延長修業年限因素之學生人數-因修讀雙主修因素"
-                //               ,"申請延長修業年限因素之學生人數-因修讀輔系因素"
-                //               ,"申請延長修業年限因素之學生人數-因修讀跨校學位因素"
-                //               ,"申請延長修業年限因素之學生人數-因出國學習因素"
-                //,"申請延長修業年限因素之學生人數-因修讀教育學程(學分學程)因素"
-                //,"申請延長修業年限因素之學生人數-其他因素"};
-                //           return sheet_header;
-                return Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn
-        {
-            get
-            {
-                //string[] columnList = { "Year"/*,"Semester"*/, "University_Kind", "University_Type","University_ID", "University_Name"
-                //        ,"Department_ID", "Department_Name", "System_Name", "Gender"
-                //        , "Factor_count", "Factor1", "Factor2", "Factor3", "Factor4", "Factor5"
-                //         , "Factor6", "Factor8", "Factor7"
-                //};
-                //return columnList;
-                return Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-            }
-        }
+        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+
+        public override string CardForm => string.Empty;
 
         public override Result Initial(FormDataRequest Parameter)
         {
