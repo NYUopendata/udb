@@ -21,7 +21,7 @@
                         <br />
                         <span style="font-size:20px">@string.Format("至少1學期(修讀學分)以上：{0}人", string.Format("{0:#,##0.#####}", double.Parse(data.ExpiredTerm.ToString()))) </span>
                         <br />
-                        <span style="font-size:20px">@string.Format("未滿1學期(修讀學分)以下：{0}人", string.Format("{0:#,##0.#####}", double.Parse(data.UnexpiredTerm.ToString()))) </span>
+                        <span style="font-size:20px">@string.Format("未滿1學期(修讀學分)：{0}人", string.Format("{0:#,##0.#####}", double.Parse(data.UnexpiredTerm.ToString()))) </span>
                     }
 
                 }
