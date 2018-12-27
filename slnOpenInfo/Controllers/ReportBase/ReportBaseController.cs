@@ -86,9 +86,7 @@ namespace OpenData.Controllers.ReportBase
         /// <param name="service"></param>
         public ReportBaseController(IFilterBaseService<TViewModel, TEntity, TRepository> objService)
         {
-            //string[] ReportStatisticalDefinition = service.ReportStatisticalDefinition();
             Service = objService;
-            //IReportService = objService;
             FormModel = new FormModel<TViewModel>();
             result = new Result(true);
             FormModel.ControllerName = ControllerName;
@@ -169,16 +167,7 @@ namespace OpenData.Controllers.ReportBase
             FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
             FormModel.PageNumber = Param.PageNumber;
             FormModel.PageSize = Param.PageSize;
-            ViewData["Parameter"] = Parameter;
-            ViewData["AREA_ID"] = Param.AreaId ?? "N";
-            ViewData["AREA_NAME"] = Param.AreaName ?? "N";
-            ViewData["UNIVERSITY_KEY"] = Param.UniversityKey;
-            ViewData["UNIVERSITY_ID"] = Param.UniversityId;
-            ViewData["UNIVERSITY_NAME"] = Param.UniversityName;
-            ViewData["ISCED_ID"] = Param.IscedId ?? "N";
-            ViewData["ISCED_NAME"] = Param.IscedName ?? "N";
-            ViewData["EDU_SYSTEM_ID"] = Param.EduSystemId ?? "N";
-            ViewData["EDU_SYSTEM_NAME"] = Param.EduSystemName ?? "N";
+            FormModel.FilterParameters = Parameter;
             return View("TourReportBasePage", FormModel);
         }
 

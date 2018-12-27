@@ -1,5 +1,7 @@
 ﻿@using IP_Web.ReportBase.Interface
+@using IP_Web.ReportBase.PageParameter;
 @using IP_Web.DataAccess.Heip;
+@using Newtonsoft.Json;
 @model IFormInfo
 @{
     Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
@@ -15,25 +17,17 @@
 {
     @{
         IFormDataRequest DataRequest = (IFormDataRequest)Model;
+        TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(DataRequest.FilterParameters);
         HEIPEntities HeipDb = new HEIPEntities();
-        string AreaId = ViewData["AREA_ID"].ToString();
-        string AreaName = ViewData["AREA_NAME"].ToString();
-        string universityKey = ViewData["UNIVERSITY_KEY"].ToString();
-        string universityId = ViewData["UNIVERSITY_ID"].ToString();
-        string universityName = ViewData["UNIVERSITY_NAME"].ToString();
-        string IscedId = ViewData["ISCED_ID"].ToString();
-        string IscedName = ViewData["ISCED_NAME"].ToString();
-        string IscednarrowName = HeipDb.STAT_ISCED.Where(x => x.ISCED_LEVEL.Equals("2") && x.ISCED_ID.Equals(IscedId.Substring(0, 3))).Select(x => x.CHT_NAME).FirstOrDefault();
-        string EduSystemId = ViewData["EDU_SYSTEM_ID"].ToString();
-        string EduSystemName = ViewData["EDU_SYSTEM_NAME"].ToString();
-        string Header = string.Format("{0}-{1}", universityName, Model.FormName);
-        if (!IscedId.Equals("N"))
+        string IscednarrowName = HeipDb.STAT_ISCED.Where(x => x.ISCED_LEVEL.Equals("2") && x.ISCED_ID.Equals(Param.IscedId.Substring(0, 3))).Select(x => x.CHT_NAME).FirstOrDefault();
+        string Header = string.Format("{0}-{1}", Param.UniversityName, Model.FormName);
+        if (!Param.IscedId.Equals("N"))
         {
-            Header = string.Format("{0}-{1}-{2}", universityName, Model.FormName, IscedName) + "細學類";
+            Header = string.Format("{0}-{1}-{2}", Param.UniversityName, Model.FormName, Param.IscedName) + "細學類";
         }
-        if (!EduSystemId.Equals("N"))
+        if (!Param.EduSystemId.Equals("N"))
         {
-            Header = string.Format("{0}-{1}-{2}", universityName, Model.FormName, EduSystemName);
+            Header = string.Format("{0}-{1}-{2}", Param.UniversityName, Model.FormName, Param.EduSystemName);
         }
     }
     <div class="container">
@@ -43,15 +37,15 @@
             </a>
             網站尋覽列：
             @*<a href="@Url.Action("Index","OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>*@
-            @if (IscedId == "N" && EduSystemId == "N" && AreaId == "N")
+            @if (Param.IscedId == "N" && Param.EduSystemId == "N" && Param.AreaId == "N")
             {
                 <a href="@Url.Action("Index","OpenData",new { TabPageIndex="School" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學校設立別查詢)</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
                 <a href="@Url.Action("StatCardList","OpenData",new {
                                     CardType = "University",
-                                    UNIVERSITY_NAME =universityName,
-                                    UNIVERSITY_ID = universityId,
-                                    UNIVERSITY_KEY=universityKey,
+                                    UNIVERSITY_NAME =Param.UniversityName,
+                                    UNIVERSITY_ID = Param.UniversityId,
+                                    UNIVERSITY_KEY=Param.UniversityKey,
 
                                 })">
                     統計資訊一覽
@@ -59,76 +53,69 @@
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
                 <a href="#">@Model.FormName</a>
             }
-            @if (IscedId != "N")
+            @if (Param.IscedId != "N")
             {
                 <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("Discpline_List","Query",new { sDep_ID=IscedId.Substring(0, 3) })">@(IscednarrowName)學門</a>
+                <a href="@Url.Action("Discpline_List","Query",new { sDep_ID=Param.IscedId.Substring(0, 3) })">@(IscednarrowName)學門</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("Discpline_To_Sch","Query",new { Dis_ID=IscedId.Substring(0, 3),Dis_Name="N",sClass_ID=IscedId,sClass_Name=IscedName })">@(IscedName)細學類</a>
+                <a href="@Url.Action("Discpline_To_Sch","Query",new { Dis_ID=Param.IscedId.Substring(0, 3),Dis_Name="N",sClass_ID=Param.IscedId,sClass_Name=Param.IscedName })">@(Param.IscedName)細學類</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
                 <a href="@Url.Action("ISCEDStatCardList","OpenData",new {
                         CardType = "ISCED",
-                    UNIVERSITY_NAME =universityName,
-                    UNIVERSITY_ID = universityId,
-                    UNIVERSITY_KEY=universityKey,
-                    ISCED_NAME=IscedName,
-                    ISCED_ID=IscedId
+                                    UNIVERSITY_NAME =Param.UniversityName,
+                                    UNIVERSITY_ID = Param.UniversityId,
+                                    UNIVERSITY_KEY=Param.UniversityKey,
+                    ISCED_NAME=Param.IscedName,
+                    ISCED_ID=Param.IscedId
                 })">
                     統計資訊一覽
                 </a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
                 <a href="#">@Model.FormName</a>
             }
-            @if (EduSystemId != "N")
+            @if (Param.EduSystemId != "N")
             {
                 <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Degree" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("SearchSchoolByEduSystem","OpenData",new { HEIP_SYSTEM_ID=EduSystemId, HEIP_SYSTEM_NAME=EduSystemName})">@EduSystemName</a>
+                <a href="@Url.Action("SearchSchoolByEduSystem","OpenData",new { HEIP_SYSTEM_ID=Param.EduSystemId, HEIP_SYSTEM_NAME=Param.EduSystemName})">@Param.EduSystemName</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
                 <a href="@Url.Action("EduSystemStatCardList","OpenData",new {
                      CardType = "EduSystem",
-                    UNIVERSITY_NAME =universityName,
-                    UNIVERSITY_ID = universityId,
-                    UNIVERSITY_KEY=universityKey,
-                    HEIP_SYSTEM_NAME=EduSystemName,
-                    HEIP_SYSTEM_ID=EduSystemId
+                                    UNIVERSITY_NAME =Param.UniversityName,
+                                    UNIVERSITY_ID = Param.UniversityId,
+                                    UNIVERSITY_KEY=Param.UniversityKey,
+                    HEIP_SYSTEM_NAME=Param.EduSystemName,
+                    HEIP_SYSTEM_ID=Param.EduSystemId
                 })">
                     統計資訊一覽
                 </a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
                 <a href="#">@Model.FormName</a>
             }
-            @if (AreaId != "N")
+            @if (Param.AreaId != "N")
             {
                 <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Area" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以地區查詢)</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("SearchSchoolByArea","OpenData",new { City_id= AreaId,City_name=AreaName})">@(AreaName)</a>
+                <a href="@Url.Action("SearchSchoolByArea","OpenData",new { City_id= Param.AreaId,City_name=Param.AreaName})">@(Param.AreaName)</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
                 <a href="@Url.Action("AreaStatCardList","OpenData",new {
                      CardType = "Area",
-                    UNIVERSITY_NAME =universityName,
-                    UNIVERSITY_ID = universityId,
-                    UNIVERSITY_KEY=universityKey,
-                    AREA_ID=AreaId,
-                    AREA_NAME=AreaName
+                                    UNIVERSITY_NAME =Param.UniversityName,
+                                    UNIVERSITY_ID = Param.UniversityId,
+                                    UNIVERSITY_KEY=Param.UniversityKey,
+                    AREA_ID=Param.AreaId,
+                    AREA_NAME=Param.AreaName
                 })">
                     統計資訊一覽
                 </a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
                 <a href="#">@Model.FormName</a>
             }
-            @*<a href="/Report/ReportCategories">校務統計資訊</a>*@
-            @*<i class="fa fa-angle-double-right" aria-hidden="true"></i>*@
-            @*<a href="/Report/DetailReportList?RptType=@Model.RptType">@Model.RptType</a>
-                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="/@Model.ControllerName">@Model.FormName</a>*@
-            @*<i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="/Home/DataDownload?RptType=@sRptType"><i class="fa fa-download" aria-hidden="true"></i> 資料下載</a>*@
         </div>
     </div>
     @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
-    @Html.Hidden("Parameter", ViewData["Parameter"].ToString())
+    @Html.Hidden("Parameter", DataRequest.FilterParameters)
     <div class="row">
         <div class="panel-default">
             <div class="panel-heading">
@@ -163,7 +150,7 @@
             if ($(this).data('value') == 10 || $(this).data('value') == 50 || $(this).data('value') == 100) {
                 $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
                 $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
-                event.preventDefault(); 
+                event.preventDefault();
                 $('#PageSize').val($(this).data('value'));
                     AjaxPageSize();
                 }
@@ -176,7 +163,7 @@
     }
 
         function GetFilterValue(pagenumber,pagesize) {
-            parameters = $("#Parameter").val();
+            parameters =$("#Parameter").val();
             var Parameters = JSON.parse(parameters);
             Parameters.PageNumber = pagenumber;
             Parameters.PageSize = pagesize;
@@ -188,9 +175,7 @@
         var PageSize = $("#PageSize").val();
         $.ajax({
             url: '@Url.Action("Read", Model.ControllerName)',
-            data: {
-                FilterParameters: GetFilterValue(page[1], PageSize)
-            },
+            data: {FilterParameters: GetFilterValue(page[1], PageSize)},
             type: "POST",
             cache: true,
             traditional: true,
@@ -208,9 +193,7 @@
         var PageSize = $("#PageSize").val();
         $.ajax({
             url: '@Url.Action("Read", Model.ControllerName)',
-            data: {
-                FilterParameters: GetFilterValue(1, PageSize)
-            },
+            data: {FilterParameters: GetFilterValue(1, PageSize)},
             type: "POST",
             traditional: true,
             async: true,
