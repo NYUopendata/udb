@@ -22,7 +22,8 @@ namespace OpenData.Controllers
     public class OpenDataController : Controller
     {
         private HEIPEntities HeipDb = new HEIPEntities();
-        //private ProjectEntities db = new ProjectEntities();
+
+        private IUniversityMtlService UniversityMtl = new UniversityMtlService();
 
         private Models.ViewModel.BrowseViewModels BrowseView = new Models.ViewModel.BrowseViewModels();
 
@@ -58,28 +59,14 @@ namespace OpenData.Controllers
                                }).Distinct();
             BrowseView.SYS_DEP_Dis = SYS_DEP_Dis;
             //學校清單
-            var allowedUniversityType = new[] { "Reg", "Rel", "Tech" };
-
-            BrowseView.UNIVERSITY_LIST = from q in (HeipDb.OPENDATA_B_SBRD_UNIVERSITY_MTL
-                                         .Where(x => allowedUniversityType.Contains(x.UNIVERSITY_TYPE) && x.UNIVERSITY_STATE.Equals("Current")
-                                         //  && !x.UNIVERSITY_KEY.Equals("00001476A5D4")
-                                         //|| x.UNIVERSITY_GROUP_KEY.Equals("00001476A5D4")
-                                         )
-
-                                         .OrderBy(x => x.STAT_UNIVERSITY_ID).AsNoTracking())
-                                         select new UniversityListViewModel
-                                         {
-                                             YEAR = "",
-                                             SEMESTER = "",
-                                             UNIVERSITY_KEY = (
-                                             q.UNIVERSITY_GROUP_KEY != "N" ? q.UNIVERSITY_GROUP_KEY : q.UNIVERSITY_KEY
-                                             )
-                                             ,
-                                             UNIVERSITY_ID = q.STAT_UNIVERSITY_ID,
-                                             UNIVERSITY_KIND = q.BUILD_TYPE,
-                                             UNIVERSITY_TYPE = q.UNIVERSITY_TYPE /*== "Rel" ? "Reg" : q.UNIVERSITY_TYPE*/,
-                                             UNIVERSITY_NAME = q.UNIVERSITY_CHT_NAME
-                                         };
+            BrowseView.UNIVERSITY_LIST = UniversityMtl.GetUniversityList().Select(x => new UniversityListViewModel
+            {
+                UNIVERSITY_KEY = (x.UNIVERSITY_GROUP_KEY != "N" ? x.UNIVERSITY_GROUP_KEY : x.UNIVERSITY_KEY),
+                UNIVERSITY_ID = x.STAT_UNIVERSITY_ID,
+                UNIVERSITY_KIND = x.BUILD_TYPE,
+                UNIVERSITY_TYPE = x.UNIVERSITY_TYPE,
+                UNIVERSITY_NAME = x.UNIVERSITY_CHT_NAME
+            }).AsQueryable();
 
             //地區&縣市
             BrowseView.City_LIST = (from stat in HeipDb.OPENDATA_AREA_SCHOOL_REPORT_VIEW
@@ -279,7 +266,6 @@ namespace OpenData.Controllers
         public ActionResult QuickSearch(string KeyWord)
         {
             OpenData_School_List_ViewModel UniversityList = new OpenData_School_List_ViewModel();
-            IUniversityMtlService UniversityMtl = new UniversityMtlService();
             UniversityList.School_List = UniversityMtl.GetUniversityList().Select(x => new UniversityListViewModel
             {
                 UNIVERSITY_KEY = x.UNIVERSITY_KEY,
