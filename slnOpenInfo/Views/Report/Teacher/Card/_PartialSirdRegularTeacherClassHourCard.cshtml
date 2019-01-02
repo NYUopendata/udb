@@ -3,6 +3,7 @@
 <div class="card h-100">
     <div class="card-body">
         <h2 class="card-title">
+
             @if (Model.IsEmpty)
             {
                 <strong>專任教師平均每週授課時數</strong>
@@ -11,7 +12,7 @@
             }
             else
             {
-                <strong>專任教師平均每週授課時數</strong>
+                <strong>@string.Format("{0}學年專任教師平均每週授課時數", Model.CurrentPeriod) </strong>
                 <br />
                 <span style="font-size:24px">教授：@String.Format("{0:#,##0.#####}", Model.Professor)小時</span>
                 <br />

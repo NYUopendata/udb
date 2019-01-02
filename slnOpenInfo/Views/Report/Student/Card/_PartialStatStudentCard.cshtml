@@ -3,6 +3,7 @@
 <div class="card h-100">
     <div class="card-body">
         <h2 class="card-title">
+
             @if (Model.IsEmpty)
             {
                 <strong>在學學生數</strong>
@@ -11,11 +12,10 @@
             }
             else
             {
-                <strong>在學學生數</strong>
+                <strong>@string.Format("{0}學年在學學生數", Model.CurrentPeriod) </strong>
+                <br />
                 if (Model.IsCombine)
                 {
-                    <span style="font-size:24px"></span>
-                    <br />
                     <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", double.Parse(Model.Total.ToString())) 人</span>
                 }
             }

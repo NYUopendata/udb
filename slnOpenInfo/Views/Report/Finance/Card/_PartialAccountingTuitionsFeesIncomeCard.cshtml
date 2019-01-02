@@ -3,6 +3,7 @@
 <div class="card h-100">
     <div class="card-body">
         <h2 class="card-title">
+
             @if (Model.IsEmpty)
             {
                 <strong>學雜費收入占總收入之比率</strong>
@@ -11,7 +12,7 @@
             }
             else
             {
-                <strong>學雜費收入占總收入之比率</strong>
+                <strong>@string.Format("{0}年學雜費收入占總收入之比率", Model.CurrentPeriod) </strong>
                 <br />
                 if (Model.IsCombine)
                 {<span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.TuitionsRatio.ToString()) %</span>

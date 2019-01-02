@@ -3,6 +3,7 @@
 <div class="card h-100">
     <div class="card-body">
         <h2 class="card-title">
+
             @if (Model.IsEmpty)
             {
                 <strong>國立學校可用資金</strong>
@@ -11,7 +12,7 @@
             }
             else
             {
-                <strong>國立學校可用資金</strong>
+                <strong>@string.Format("{0}年國立學校可用資金", Model.CurrentPeriod) </strong>
                 <br />
                 if (Model.IsCombine)
                 {

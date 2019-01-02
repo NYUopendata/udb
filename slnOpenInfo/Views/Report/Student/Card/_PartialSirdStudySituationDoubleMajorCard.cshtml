@@ -4,18 +4,19 @@
 <div class="card h-100">
     <div class="card-body">
         <h2 class="card-title">
+
             @if (Model.IsEmpty)
             {
-                <strong> 修讀雙主修人次 </strong>
+                <strong>修讀雙主修人次</strong>
                 <br />
                 <span style="font-size:24px"> 無相關數據 </span>
             }
             else
             {
-                <strong>修讀雙主修人次</strong>
+                <strong>@string.Format("{0}學年修讀雙主修人次", Model.CurrentPeriod) </strong>
+                <br />
                 if (Model.IsCombine)
                 {
-                    <br />
                     foreach (SirdStudySituationDoubleMajorCardModel data in Model.CardList)
                     {
                         <span style="font-size:24px">@string.Format("{0}學期 總計：{1}人", data.Semester, string.Format("{0:#,##0.#####}", double.Parse(data.Total.ToString())))</span><br />

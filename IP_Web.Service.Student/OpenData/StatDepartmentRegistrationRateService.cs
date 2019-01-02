@@ -166,7 +166,7 @@ namespace IP_Web.Service.Student.OpenData
                                 Year = filterdata.YEAR,
                                 RegistrationRate = filterdata.D_8_COUNT,
                                 Definition = "",
-                            }).Skip(1).Take(1).SingleOrDefault();
+                            }).FirstOrDefault();
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
