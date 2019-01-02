@@ -3,22 +3,24 @@
 <div class="card h-100">
     <div class="card-body">
         <h2 class="card-title">
+            <strong></strong>
             @if (Model.IsEmpty)
             {
-                <strong>輔導人員數</strong>
+            <strong>輔導人員數</strong>
+            <strong>就業輔導人員數</strong>
                 <br />
                 <span style="font-size:24px"> 無相關數據</span>
             }
             else
             {
-                <strong>輔導人員數</strong>
+                <strong>@string.Format("{0}學年輔導人員數", Model.CurrentPeriod) </strong>
                 if (Model.IsCombine)
                 {
                     <br />
                     <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Total)人</span>
                 }
                 <br />
-                <strong>就業輔導人員數</strong>
+                <strong>@string.Format("{0}學年就業輔導人員數", Model.CurrentPeriod) </strong>
                 if (Model.IsCombine)
                 {
                     <br />

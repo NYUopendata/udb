@@ -4,18 +4,19 @@
 <div class="card h-100">
     <div class="card-body">
         <h2 class="card-title">
+
             @if (Model.IsEmpty)
             {
-                <strong>全校新生註冊率</strong>
+                <strong>學年全校新生註冊率</strong>
                 <br />
                 <span style="font-size:24px"> 無相關數據</span>
             }
             else
             {
-                <strong>全校新生註冊率</strong>
+                <strong>@string.Format("{0}學年全校新生註冊率", Model.CurrentPeriod) </strong>
+                <br />
                 if (Model.IsCombine)
                 {
-                    <br />
                     <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.RegistrationRate)%</span>
                 }
             }

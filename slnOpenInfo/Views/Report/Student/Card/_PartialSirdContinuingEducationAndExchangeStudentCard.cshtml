@@ -3,6 +3,7 @@
 <div class="card h-100">
     <div class="card-body">
         <h2 class="card-title">
+
             @if (Model.IsEmpty)
             {
                 <strong>日間學制本國學生出國進修交流人數</strong>
@@ -11,7 +12,7 @@
             }
             else
             {
-                <strong>日間學制本國學生出國進修交流人數</strong>
+                <strong>@string.Format("{0}學年日間學制本國學生出國進修交流人數", Model.CurrentPeriod) </strong>
                 if (Model.IsCombine)
                 {
                     foreach (SirdContinuingEducationAndExchangeStudentCardModel data in Model.CardList)

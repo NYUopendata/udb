@@ -4,23 +4,16 @@
 <div class="card h-100">
     <div class="card-body text-center">
         <h2 class="card-title">
+
             @if (Model.IsEmpty)
             {
-                <br />
-                <strong>各系(所)</strong>
-                <br />
-                <strong>新生註冊率</strong>
+                <strong>各系(所)新生註冊率</strong>
                 <br />
                 <span style="font-size:24px"> 無相關數據</span>
             }
             else
             {
-                <br />
-                <strong>各系(所)</strong>
-                <br />
-                <strong>新生註冊率</strong>
-                @*<br />
-                    <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.RegistrationRate)%</span>*@
+                <strong>@string.Format("{0}學年各系(所)新生註冊率", Model.CurrentPeriod) </strong>
             }
         </h2>
         <p align="justify">
