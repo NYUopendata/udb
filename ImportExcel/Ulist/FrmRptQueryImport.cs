@@ -422,7 +422,15 @@ namespace ImportExcel
             objcollege.Name = GetCellValue(datarow, headerRow, "學院名稱");
 
             if (UniversityList.Any(x => x.Key.Equals(objcollege.CUSTOMIEZ_UNIVERSITY_ID)))
-                UniversityList[objcollege.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Add(objcollege.CUSTOMIEZ_COLLEGE_ID, objcollege);
+            {
+                if (UniversityList[objcollege.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(x => x.Key.Equals(objcollege.CUSTOMIEZ_COLLEGE_ID)))
+                {
+                    objcollege.ErrorMessage = "重覆資料列";
+                    AddErrorCollegeRow(objcollege);
+                }
+                else
+                    UniversityList[objcollege.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Add(objcollege.CUSTOMIEZ_COLLEGE_ID, objcollege);
+            }
             else
             {
                 AddErrorCollegeRow(objcollege);
@@ -581,7 +589,7 @@ namespace ImportExcel
             Area = GetCellValue(datarow, headerRow, "系統定義校區PK");
             objedu.CUSTOMIEZ_COLLEGE_ID = GetCellValue(datarow, headerRow, "系統定義學院PK");
             objedu.CUSTOMIEZ_DEPARTMENT_ID = GetCellValue(datarow, headerRow, "系統定義學系PK");
-            objedu.System_id = Public.GetSchoolSystembyID(GetCellValue(datarow, headerRow, "學制代碼"));
+            objedu.System_id = Public.GetSchoolSystembyDataBaseCode(GetCellValue(datarow, headerRow, "學制代碼"));
             objedu.Class_Name = GetCellValue(datarow, headerRow, "班別名稱");
             objedu.System_Name = GetCellValue(datarow, headerRow, "學制名稱");
             try
@@ -674,7 +682,7 @@ namespace ImportExcel
             if (TeacherName.IsChinese())
             {
                 if (TeacherName.Trim().Contains("&#"))
-                    TeacherName.Replace("'", "''").HtmlDecodeGenerateCorrectChineseWord();
+                    objTeacher.Name = TeacherName.Replace("'", "''").HtmlDecodeGenerateCorrectChineseWord();
                 else
                     objTeacher.Name = TeacherName.Replace("'", "''");
             }
@@ -2067,9 +2075,15 @@ namespace ImportExcel
                                 if (!IsValid(colTea.Email))
                                     AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_MAIL", "學院主管電子郵件格式");
 
-                                ///學院主管姓名亂碼
-                                if (colTea.Name.Contains("?") || colTea.Name.Contains("&#"))
-                                    AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_STRING", "學院主管姓名亂碼");
+                                try
+                                {
+                                    ///學院主管姓名亂碼
+                                    if (colTea.Name.Contains("?") || colTea.Name.Contains("&#"))
+                                        AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_STRING", "學院主管姓名亂碼");
+                                }
+                                catch (Exception ex1)
+                                {
+                                }
                             }
                             if (colTea.Type == "Teacher")
                             {
@@ -2256,6 +2270,7 @@ namespace ImportExcel
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.StackTrace);
             }
 
             return true;
