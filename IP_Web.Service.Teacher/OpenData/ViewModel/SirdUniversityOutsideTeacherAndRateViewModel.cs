@@ -45,24 +45,28 @@ namespace IP_Web.Service.Teacher.OpenData.ViewModel
 		/// 編制外專任教師數-專案教學人員 教授
 		/// </summary>
 		[Display(Name = "教授")]
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
 		public int D_7_COUNT { get; set; }
 
 		/// <summary> 
 		/// 編制外專任教師數-專案教學人員 副教授
 		/// </summary>
 		[Display(Name = "副教授")]
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
 		public int D_8_COUNT { get; set; }
 
 		/// <summary> 
 		/// 編制外專任教師數-專案教學人員 助理教授
 		/// </summary>
 		[Display(Name = "助理教授")]
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
 		public int D_9_COUNT { get; set; }
 
 		/// <summary> 
 		/// 編制外專任教師數-專案教學人員 講師
 		/// </summary>
 		[Display(Name = "講師")]
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
 		public int D_10_COUNT { get; set; }
 				
 
