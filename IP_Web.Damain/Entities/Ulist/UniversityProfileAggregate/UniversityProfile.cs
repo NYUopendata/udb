@@ -9,7 +9,7 @@ namespace IP_Web.Damain.Entities.Ulist
 {
     public class UniversityProfile : IAggregateRoot
     {
-        public string RootId => throw new NotImplementedException();
+        public string RootId => Guid.NewGuid().ToString();
 
         /// <summary>
         /// 期數
@@ -21,11 +21,8 @@ namespace IP_Web.Damain.Entities.Ulist
         /// </summary>
         public string UniversityKey { get; set; }
 
-        //public string UniversityType { get; set; }
+        public string StatUniverstityID { get; set; }
 
-        //public string BuildType { get; set; }
-
-        //public string StatUniverstityID { get; set; }
         /// <summary>
         /// 外部資料庫學校代碼
         /// </summary>
@@ -70,8 +67,6 @@ namespace IP_Web.Damain.Entities.Ulist
                 _Areas.Add(area);
                 return;
             }
-            //var existingItem = Items.FirstOrDefault(i => i.CatalogItemId == catalogItemId);
-            //existingItem.Quantity += quantity;
         }
 
         public void AddHistory(UniversityHistory history)
