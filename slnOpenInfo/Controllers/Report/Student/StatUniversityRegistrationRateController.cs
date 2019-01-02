@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Web.Mvc;
 using IP_Web.ReportBase.ToruCard;
+using System.Linq;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -49,12 +50,11 @@ namespace OpenData.Controllers.Report.Student
         public override Result Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
-            ///Check
-            ///
-            //var PeriodList = ContextManager.GetObjectSet(new SYS_RPT_MST(), "RPT_MST")
-            //    .Where(x => x.ACTIVE.Equals("Y") && x.YEAR.Equals("106")).Select(c => new { c.YEAR }).Distinct().AsNoTracking().ToList();
+			///Check
+			///
+			var PeriodList = Service.FilterExecuting(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
 
-            //ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "DATA_ID", "DATA_NAME");
+			ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetUniversityList();
