@@ -13,6 +13,8 @@ using OpenData.Models.PageParameter;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Service.System.ViewModel;
 using System.Collections;
+using IP_Web.Service.System.Interface;
+using IP_Web.Service.System;
 
 namespace OpenData.Controllers
 {
@@ -60,8 +62,8 @@ namespace OpenData.Controllers
 
             BrowseView.UNIVERSITY_LIST = from q in (HeipDb.OPENDATA_B_SBRD_UNIVERSITY_MTL
                                          .Where(x => allowedUniversityType.Contains(x.UNIVERSITY_TYPE) && x.UNIVERSITY_STATE.Equals("Current")
-                                        //  && !x.UNIVERSITY_KEY.Equals("00001476A5D4")
-                                        //|| x.UNIVERSITY_GROUP_KEY.Equals("00001476A5D4")
+                                         //  && !x.UNIVERSITY_KEY.Equals("00001476A5D4")
+                                         //|| x.UNIVERSITY_GROUP_KEY.Equals("00001476A5D4")
                                          )
 
                                          .OrderBy(x => x.STAT_UNIVERSITY_ID).AsNoTracking())
@@ -162,17 +164,15 @@ namespace OpenData.Controllers
 
             EduSystemViewModel.EDU_SYSTEM = HEIP_SYSTEM_ID;
             EduSystemViewModel.EDU_SYSTEM_NAME = HEIP_SYSTEM_NAME;
-           // StatStudentService StatStudent = new StatStudentService();
+            // StatStudentService StatStudent = new StatStudentService();
 
-			var FliterData = HeipDb.OPENDATA_B_EDU_SCHOOL
-				.Where(x => x.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID) && x.UNIVERSITY_TYPE_ID != "Air" && x.ACTIVE.Equals("Y"));
+            var FliterData = HeipDb.OPENDATA_B_EDU_SCHOOL
+                .Where(x => x.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID) && x.UNIVERSITY_TYPE_ID != "Air" && x.ACTIVE.Equals("Y"));
 
+            var SchoolList = FliterData.Where(y => y.YEAR.Equals(FliterData.Max(x => x.YEAR)))
+                //StatStudent.FilterExecuting(string.Empty)
 
-			var SchoolList = FliterData.Where(y=>y.YEAR.Equals(FliterData.Max(x=>x.YEAR)))
-				//StatStudent.FilterExecuting(string.Empty)
-
-
-				.Select(stat => new
+                .Select(stat => new
                 {
                     SEMESTER = stat.SEMESTER.ToString(),
                     UNIVERSITY_KEY = stat.UNIVERSITY_KEY,
@@ -190,18 +190,6 @@ namespace OpenData.Controllers
                 UNIVERSITY_TYPE = x.UNIVERSITY_TYPE,
                 UNIVERSITY_NAME = x.UNIVERSITY_NAME
             }).ToList();
-            //EduSystemViewModel.EduSystem_School_List = (from stat in StatStudent.GetAll()
-            //                                            .Where(x => x.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID) & x.UNIVERSITY_TYPE_ID != "Air")
-            //                                            //where stat.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID)
-            //                                            select new UniversityListViewModel
-            //                                            {
-            //                                                YEAR = stat.YEAR.ToString(),
-            //                                                SEMESTER = stat.SEMESTER.ToString(),
-            //                                                UNIVERSITY_ID = stat.UNIVERSITY_ID,
-            //                                                UNIVERSITY_KIND = stat.BUILD_TYPE_NAME,
-            //                                                UNIVERSITY_TYPE = stat.UNIVERSITY_TYPE_NAME,
-            //                                                UNIVERSITY_NAME = stat.UNIVERSITY_NAME
-            //                                            }).Distinct().OrderBy(x => x.UNIVERSITY_ID).ToList();
             return View(EduSystemViewModel);
         }
 
@@ -215,19 +203,10 @@ namespace OpenData.Controllers
             School_Sum.UNIVERSITY_KEY = UNIVERSITY_KEY;
             School_Sum.UNIVERSITY_ID = UNIVERSITY_ID;
             School_Sum.UNIVERSITY_NAME = UNIVERSITY_NAME;
-            //School_Sum.ISCED_ID = ISCED_ID;
-            //School_Sum.ISCED_NAME = ISCED_NAME;
-            //School_Sum.EDU_SYSTEM = HEIP_SYSTEM_ID;
-            //School_Sum.EDU_SYSTEM_NAME = HEIP_SYSTEM_NAME;
-
             TourParameterRequest Parameter = new TourParameterRequest();
             Parameter.UniversityKey = UNIVERSITY_KEY;
             Parameter.UniversityId = UNIVERSITY_ID;
             Parameter.UniversityName = UNIVERSITY_NAME;
-            //Parameter.IscedId = ISCED_ID;
-            //Parameter.IscedName = ISCED_NAME;
-            //Parameter.EduSystemId = HEIP_SYSTEM_ID;
-            //Parameter.EduSystemName = HEIP_SYSTEM_NAME;
             School_Sum.Parameter = ParameterTranslate.Serialize(Parameter);
 
             return View(School_Sum);
@@ -300,21 +279,15 @@ namespace OpenData.Controllers
         public ActionResult QuickSearch(string KeyWord)
         {
             OpenData_School_List_ViewModel UniversityList = new OpenData_School_List_ViewModel();
-            var UniversityMtl = ContextManager.GetObjectSet(new IP_Web.DataAccess.IP.SBRD_UNIVERSITY_MTL(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).OrderBy(x => x.UNIVERSITY_SERIAL_KEY).AsNoTracking().ToList();
-
-            UniversityList.School_List = (from stat in HeipDb.OPENDATA_B_SBRD_UNIVERSITY_MTL
-                                          where stat.UNIVERSITY_STATE.Equals("Current") && stat.UNIVERSITY_TYPE != "Air"
-                                          // && !stat.UNIVERSITY_KEY.Equals("00001476A5D4")
-                                          //|| stat.UNIVERSITY_GROUP_KEY.Equals("00001476A5D4")
-                                          select new UniversityListViewModel
-                                          {
-                                              //UNIVERSITY_KEY = (stat.UNIVERSITY_GROUP_KEY != "N" ? stat.UNIVERSITY_GROUP_KEY : stat.UNIVERSITY_KEY ),
-                                              UNIVERSITY_KEY = stat.UNIVERSITY_KEY,
-                                              UNIVERSITY_ID = stat.STAT_UNIVERSITY_ID,
-                                              UNIVERSITY_KIND = stat.BUILD_TYPE,
-                                              UNIVERSITY_TYPE = stat.UNIVERSITY_TYPE,
-                                              UNIVERSITY_NAME = stat.UNIVERSITY_CHT_NAME
-                                          }).OrderBy(x => x.UNIVERSITY_ID).AsQueryable().AsNoTracking();
+            IUniversityMtlService UniversityMtl = new UniversityMtlService();
+            UniversityList.School_List = UniversityMtl.GetUniversityList().Select(x => new UniversityListViewModel
+            {
+                UNIVERSITY_KEY = x.UNIVERSITY_KEY,
+                UNIVERSITY_ID = x.STAT_UNIVERSITY_ID,
+                UNIVERSITY_KIND = x.BUILD_TYPE,
+                UNIVERSITY_TYPE = x.UNIVERSITY_TYPE,
+                UNIVERSITY_NAME = x.UNIVERSITY_CHT_NAME
+            }).AsQueryable();
 
             //依[學校名稱]取得[學校清單]
             List<string> keywordlist = new List<string>();
