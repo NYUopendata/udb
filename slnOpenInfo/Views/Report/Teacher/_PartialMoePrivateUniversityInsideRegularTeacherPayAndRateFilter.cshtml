@@ -74,8 +74,8 @@
     });
 
     $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
-    $('#ddlUniversityType').on('changed.bs.select', function (e) {
-        var buildType = $('#ddlBuildTypeList').selectpicker('val');
+    $('#ddlUniversityType').on('changed.bs.select', function (e) {       
+        var buildType = ["PRIVATE"];
         var universityType = $('#ddlUniversityType').selectpicker('val');
         $.ajax({
             type: "POST",
