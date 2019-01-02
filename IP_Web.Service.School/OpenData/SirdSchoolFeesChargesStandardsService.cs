@@ -72,7 +72,7 @@ namespace IP_Web.Service.School.OpenData
 
         public override string ExportSheetFormName(bool IsAuthenticated)
         {
-            return "校1-1.日間學士班以下學費、雜費收費基準-以「系(所)」統計";
+            return "校1-1.本國籍日間學士班以下學費、雜費收費基準-以「系(所)」統計";
         }
 
         public override IEnumerable<SirdSchoolFeesChargesStandardsViewModel> FilterExecuting(string Parameter)
