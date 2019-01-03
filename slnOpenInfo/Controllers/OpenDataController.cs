@@ -20,6 +20,7 @@ namespace OpenData.Controllers
 
         private readonly IUniversityMtlService UniversityMtl = new UniversityMtlService();
         private readonly IStatIscedService StatIsced = new StatIscedService();
+		private readonly IAreaSchoolService area = new AreaSchoolService();
         private readonly IndexViewModel BrowseView = new IndexViewModel();
 
         /// <summary>
@@ -40,13 +41,8 @@ namespace OpenData.Controllers
             //學校清單
             BrowseView.UniversityList = UniversityMtl.GetUniversityList();
 
-            //地區&縣市
-            BrowseView.City_LIST = (from stat in HeipDb.OPENDATA_AREA_SCHOOL_REPORT_VIEW
-                                    select new AreaCity
-                                    {
-                                        CITY_ID = stat.CITY_ID,
-                                        CITY_NAME = stat.CITY_NAME
-                                    }).Distinct().OrderBy(x => x.CITY_ID).AsNoTracking();
+			//地區&縣市
+			BrowseView.City_LIST = area.GetAreaList();
 
             //學制
             var vHeipDb_EDU_SYSTEM = HeipDb.SYS_HEIP_EDU_SYSTEM.OrderBy(x => x.SORTING_CODE);

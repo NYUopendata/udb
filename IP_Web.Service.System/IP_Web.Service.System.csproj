@@ -49,6 +49,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Interface\ISqcmUniversityService.cs" />
+    <Compile Include="Interface\IAreaSchoolService.cs" />
     <Compile Include="Interface\IStatIscedService.cs" />
     <Compile Include="Interface\ISwipEntityService.cs" />
     <Compile Include="Interface\ISysComboBoxListService.cs" />
@@ -86,7 +87,9 @@
     <Compile Include="SysUserGroupMatchService.cs" />
     <Compile Include="SysUserGroupService.cs" />
     <Compile Include="SysUserService.cs" />
+    <Compile Include="AreaSchoolService.cs" />
     <Compile Include="UniversityMtlService.cs" />
+    <Compile Include="ViewModel\AreaSchoolViewModel.cs" />
     <Compile Include="ViewModel\StatIscedViewModel.cs" />
     <Compile Include="ViewModel\SysFileViewModel.cs" />
     <Compile Include="ViewModel\SqcmUniversityViewModel.cs" />

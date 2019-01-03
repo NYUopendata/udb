@@ -333,7 +333,6 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_SBRD_STAT_ISCED" Width="1.5" PointX="46.375" PointY="62.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_EDU_SYSTEM" Width="1.5" PointX="41.375" PointY="49.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4" Width="1.5" PointX="3.375" PointY="59.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_AREA_SCHOOL" Width="1.5" PointX="60.375" PointY="66.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="42.375" PointY="65.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW" Width="1.5" PointX="21.375" PointY="65.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW" Width="1.5" PointX="66.375" PointY="10.75" />
@@ -351,6 +350,7 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" Width="1.5" PointX="34.375" PointY="59.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_ACCOMMODATION_STATUS_REPORT_VIEW" Width="1.5" PointX="68.375" PointY="30.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" Width="1.5" PointX="68.375" PointY="36.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_AREA_SCHOOL" Width="1.5" PointX="16.375" PointY="59.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

@@ -23,5 +23,7 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<int> SORTING_CODE { get; set; }
         public Nullable<long> SEQ { get; set; }
         public string UNIVERSITY_KEY { get; set; }
+        public string UNIVERSITY_STATE { get; set; }
+        public string ACTIVE { get; set; }
     }
 }
