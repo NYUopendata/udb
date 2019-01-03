@@ -259,7 +259,6 @@
     <Compile Include="Controllers\HistoricalController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\OpenDataController.cs" />
-    <Compile Include="Controllers\QueryController.cs" />
     <Compile Include="Controllers\ReportBase\DetailBaseController.cs" />
     <Compile Include="Controllers\ReportBase\EditBaseController.cs" />
     <Compile Include="Controllers\ReportBase\EditFormBaseController.cs" />
@@ -2730,7 +2729,6 @@
     <Folder Include="Content\adminBootstrap\Images\" />
     <Folder Include="Uploads\" />
     <Folder Include="Views\Download\" />
-    <Folder Include="Views\Query\" />
     <Folder Include="Views\ReportBase\" />
   </ItemGroup>
   <ItemGroup>

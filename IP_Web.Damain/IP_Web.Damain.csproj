@@ -38,8 +38,8 @@
     <Reference Include="EntityFramework">
       <HintPath>..\IP_Web.Service.ReportVerification\bin\Debug\EntityFramework.dll</HintPath>
     </Reference>
-    <Reference Include="GemBox.Document, Version=29.0.35.1064, Culture=neutral, PublicKeyToken=b1b72c69714d4847, processorArchitecture=MSIL">
-      <HintPath>..\packages\GemBox.Document.29.0.0.1064\lib\net35\GemBox.Document.dll</HintPath>
+    <Reference Include="GemBox.Document, Version=25.3.30.1365, Culture=neutral, PublicKeyToken=b1b72c69714d4847, processorArchitecture=MSIL">
+      <HintPath>..\packages\GemBox.Document.25.3.30.1365\lib\net30\GemBox.Document.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
