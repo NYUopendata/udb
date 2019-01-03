@@ -20,8 +20,8 @@ namespace IP_Web.Service.ReportBase
         public ReportDisplayService()
             : this(new ReportDisplay(), new ReportDisplayLog())
         {
-
         }
+
         public ReportDisplayService(ReportDisplay rptgroup, ReportDisplayLog log)
             : base(rptgroup, log)
         { }
@@ -55,7 +55,7 @@ namespace IP_Web.Service.ReportBase
                                  REPORT_NAME = ReportDisplay.REPORT_NAME,
                                  REPORT_DESC = ReportDisplay.REPORT_DESC,
                                  REPORT_SEQ = ReportDisplay.REPORT_SEQ,
-								 COLLECTION_TIME=ReportDisplay.COLLECTION_TIME,
+                                 COLLECTION_TIME = ReportDisplay.COLLECTION_TIME,
                                  DISPLAY_ON_OPENDATA = ReportDisplay.DISPLAY_ON_OPENDATA,
 
                                  ACTIVE = ReportDisplay.ACTIVE,
@@ -81,5 +81,10 @@ namespace IP_Web.Service.ReportBase
             ReportDisplayViewModel model = this.GetAll(x => x.REPORT_DISPLAY_KEY.Equals(pk)).FirstOrDefault();
             return model;
         }
-	}
+
+        public string ReportName(string ControllerName)
+        {
+            return GetAll().Where(x => x.REPORT_ID.Equals(ControllerName)).SingleOrDefault().REPORT_NAME;
+        }
+    }
 }

@@ -1,18 +1,11 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.Teacher.OpenData.Interface;
-using IP_Web.Extension.Pagination;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Teacher.OpenData;
 using IP_Web.Service.Teacher.OpenData.ViewModel;
-using Newtonsoft.Json;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using OpenData.Models.PageParameter;
-using System;
-using System.Collections.Generic;
-using System.Web.Mvc;
-using IP_Web.ReportBase.ToruCard;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
@@ -36,12 +29,6 @@ namespace OpenData.Controllers.Report.Teahcer
         public override string FilterForm => "_PartialSirdUniversityRegularTeacherClassHourFilter";
 
         public override string RptType => "教職類";
-
-
-
-
-
-
 
         public override string CardForm => "_PartialUniversityRegularTeacherClassHourCard";
 

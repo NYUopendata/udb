@@ -5,10 +5,9 @@ using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Finance.OpenData;
 using IP_Web.Service.Finance.OpenData.ViewModel;
 using OpenData.Controllers.ReportBase;
-using OpenData.Models.ComBoBoxList;
-using System;
-using System.Collections.Generic;
 using OpenData.Helpers;
+using OpenData.Models.ComBoBoxList;
+using System.Collections.Generic;
 
 namespace OpenData.Controllers.Report.Finance
 {

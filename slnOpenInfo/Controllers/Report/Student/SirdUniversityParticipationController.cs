@@ -1,14 +1,13 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.Student.OpenData.Interface;
+using IP_Web.ReportBase.DataRequest;
+using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Service.Student.OpenData;
 using IP_Web.Service.Student.OpenData.ViewModel;
 using OpenData.Controllers.ReportBase;
-using System;
+using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.Service.Student.OpenData;
-using OpenData.Models.ComBoBoxList;
-using IP_Web.ReportBase.ExecuteResult;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -33,21 +32,15 @@ namespace OpenData.Controllers.Report.Student
 
         public override string RptType => "學生類";
 
-
-
-
-
-
-
         public override string CardForm => string.Empty;
 
         public override Result Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
 
-			var PeriodList = Service.FilterExecuting(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
+            var PeriodList = Service.FilterExecuting(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
 
-			var heipEduSystemList = DropDownList.GetHeipEduSystemList().Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
+            var heipEduSystemList = DropDownList.GetHeipEduSystemList().Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
 
             ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();

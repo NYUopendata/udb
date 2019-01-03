@@ -1,14 +1,11 @@
 ﻿using AutoMapper;
 using IP_Web.DataAccess.Repository.Repository;
 using IP_Web.ReportBase.MemoryCache;
-using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Base.BaseInterface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace IP_Web.Service.Base.BaseModel
 {

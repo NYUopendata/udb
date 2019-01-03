@@ -1,18 +1,11 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.School.OpenData.Interface;
-using IP_Web.Extension.Pagination;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.School.OpenData;
 using IP_Web.Service.School.OpenData.ViewModel;
-using Newtonsoft.Json;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using OpenData.Models.PageParameter;
-using System;
-using System.Collections.Generic;
-using System.Web.Mvc;
-using IP_Web.ReportBase.ToruCard;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -37,12 +30,6 @@ namespace OpenData.Controllers.Report.School
         public override string FilterForm => "_PartialSirdAssistancesForStudentResourceFilter";
 
         public override string RptType => "校務類";
-
-
-
-
-
-
 
         public override string CardForm => "_PartialSirdAssistancesForStudentResourceCard";
 

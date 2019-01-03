@@ -34,12 +34,6 @@ namespace OpenData.Controllers.Report.Teahcer
 
         public override string RptType => "教職類";
 
-
-
-
-
-
-
         public override string CardForm => throw new NotImplementedException();
 
         public override Result Initial(FormDataRequest Parameter)

@@ -32,12 +32,6 @@ namespace OpenData.Controllers.Report.School
 
         public override string RptType => "校務類";
 
-
-
-
-
-
-
         public override string CardForm => throw new NotImplementedException();
 
         public override Result Initial(FormDataRequest Parameter)

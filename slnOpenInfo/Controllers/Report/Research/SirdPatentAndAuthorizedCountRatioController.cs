@@ -6,7 +6,6 @@ using IP_Web.Service.Research.OpenData;
 using IP_Web.Service.Research.OpenData.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using System;
 
 namespace OpenData.Controllers.Report.Research
 {
@@ -31,12 +30,6 @@ namespace OpenData.Controllers.Report.Research
         public override string FilterForm => "_PartialSirdPatentAndAuthorizedCountRatioFilter";
 
         public override string RptType => "研究類";
-
-
-
-
-
-
 
         public override string CardForm => string.Empty;
 

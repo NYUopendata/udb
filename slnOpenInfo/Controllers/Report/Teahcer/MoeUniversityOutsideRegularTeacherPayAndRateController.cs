@@ -6,7 +6,6 @@ using IP_Web.Service.Teacher.OpenData;
 using IP_Web.Service.Teacher.OpenData.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using System;
 
 //建構Test
 
@@ -33,12 +32,6 @@ namespace OpenData.Controllers.Report.Teahcer
         public override string FilterForm => "_PartialMoeUniversityOutsideRegularTeacherPayAndRateFilter";
 
         public override string RptType => "教職類";
-
-
-
-
-
-
 
         public override string CardForm => string.Empty;
 

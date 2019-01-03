@@ -6,7 +6,6 @@ using IP_Web.Service.School.OpenData;
 using IP_Web.Service.School.OpenData.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using System;
 using System.Linq;
 using System.Web.Mvc;
 
@@ -33,12 +32,6 @@ namespace OpenData.Controllers.Report.School
         public override string FilterForm => $"_Partial{ControllerName}Filter";
 
         public override string RptType => "校務類";
-
-
-
-
-
-
 
         public override string CardForm => string.Empty;
 

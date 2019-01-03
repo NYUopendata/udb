@@ -1,14 +1,13 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.Student.OpenData.Interface;
-using IP_Web.Service.Student.OpenData.ViewModel;
-using OpenData.Controllers.ReportBase;
-using System;
-using System.Linq;
-using System.Web.Mvc;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Student.OpenData;
+using IP_Web.Service.Student.OpenData.ViewModel;
+using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
+using System.Linq;
+using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -33,24 +32,18 @@ namespace OpenData.Controllers.Report.Student
 
         public override string RptType => "學生類";
 
-
-
-
-
-
-
         public override string CardForm => string.Empty;
 
         public override Result Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
-			///Check
-			///
-			//var PeriodList = ContextManager.GetObjectSet(new SYS_RPT_MST(), "RPT_MST")
-			//    .Where(x => x.ACTIVE.Equals("Y") && x.YEAR.Equals("106")).Select(c => new { c.YEAR }).Distinct().AsNoTracking().ToList();
+            ///Check
+            ///
+            //var PeriodList = ContextManager.GetObjectSet(new SYS_RPT_MST(), "RPT_MST")
+            //    .Where(x => x.ACTIVE.Equals("Y") && x.YEAR.Equals("106")).Select(c => new { c.YEAR }).Distinct().AsNoTracking().ToList();
 
-			var PeriodList = Service.FilterExecuting(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
-			var heipEduSystemList = DropDownList.GetHeipEduSystemUnderBachelorOfDayList().Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
+            var PeriodList = Service.FilterExecuting(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
+            var heipEduSystemList = DropDownList.GetHeipEduSystemUnderBachelorOfDayList().Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
 
             ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
 
