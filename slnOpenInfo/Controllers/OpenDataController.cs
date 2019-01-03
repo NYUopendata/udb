@@ -1,18 +1,12 @@
 ﻿using IP_Web.DataAccess.Heip;
 using OpenData.Models;
-using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using OpenData.Models.ViewModel;
-using OpenData.Controllers.Report;
 using IP_Web.Service.Student.OpenData;
 using OpenData.Models.PageParameter;
-using IP_Web.DataAccess.Repository.DbContextFactory;
-using IP_Web.Service.System.ViewModel;
-using System.Collections;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System;
 
@@ -23,7 +17,8 @@ namespace OpenData.Controllers
     {
         private HEIPEntities HeipDb = new HEIPEntities();
 
-        private IUniversityMtlService UniversityMtl = new UniversityMtlService();
+        private readonly IUniversityMtlService UniversityMtl = new UniversityMtlService();
+        private readonly IStatIscedService StatIsced = new StatIscedService();
 
         private Models.ViewModel.BrowseViewModels BrowseView = new Models.ViewModel.BrowseViewModels();
 
@@ -37,27 +32,20 @@ namespace OpenData.Controllers
         public ActionResult Index(string TabPageIndex)
         {
             ViewBag.TabPageIndex = TabPageIndex;
-            //BrowseView.NOTICE = db.NOTICE.OrderByDescending(p => p.TRX_DATE);
             //學門
-            var SYS_DEP_Area = (from stat in HeipDb.OPENDATA_B_SBRD_STAT_ISCED
-                                where stat.ISCED_LEVEL.Equals("1")
-                                select new QUERY_DEP_Area_View
-                                {
-                                    AREA_ID = stat.ISCED_ID,
-                                    AREA_NAME = stat.CHT_NAME,
-                                    COMMENT = stat.COMMENT
-                                }).Distinct();
-            BrowseView.SYS_DEP_Area = SYS_DEP_Area;
+            BrowseView.SYS_DEP_Area = StatIsced.GetISCEDbyLevel(1).Select(stat => new QUERY_DEP_Area_View
+            {
+                AREA_ID = stat.ISCED_ID,
+                AREA_NAME = stat.CHT_NAME,
+                COMMENT = stat.COMMENT
+            });
             //學類
-            var SYS_DEP_Dis = (from stat in HeipDb.OPENDATA_B_SBRD_STAT_ISCED
-                               where stat.ISCED_LEVEL.Equals("2")
-                               select new QUERY_DEP_Dis_View
-                               {
-                                   DIS_ID = stat.ISCED_ID,
-                                   DIS_NAME = stat.CHT_NAME,
-                                   COMMENT = stat.COMMENT
-                               }).Distinct();
-            BrowseView.SYS_DEP_Dis = SYS_DEP_Dis;
+            BrowseView.SYS_DEP_Dis = StatIsced.GetISCEDbyLevel(2).Select(stat => new QUERY_DEP_Dis_View
+            {
+                DIS_ID = stat.ISCED_ID,
+                DIS_NAME = stat.CHT_NAME,
+                COMMENT = stat.COMMENT
+            });
             //學校清單
             BrowseView.UNIVERSITY_LIST = UniversityMtl.GetUniversityList().Select(x => new UniversityListViewModel
             {
