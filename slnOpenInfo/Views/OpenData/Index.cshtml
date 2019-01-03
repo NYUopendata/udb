@@ -105,8 +105,8 @@
                                                                     title = displine.DIS_NAME.Replace("學門", ""),
                                                                     onclick = string.Format("SetRoot({0});return false;", displine.DIS_ID)
                                                                 })*@
-                                                            @Html.ActionLink(displine.CHT_NAME, "Discpline_List", "Query"
-                                                       , new { sDep_ID = displine.ISCED_ID }
+                                                            @Html.ActionLink(displine.CHT_NAME, "ISCEDDetailedList", "OpenData"
+                                                       , new { ISCEDId = displine.ISCED_ID }
                                                        , new
                                                        {
                                                            title = displine.CHT_NAME,
@@ -144,8 +144,8 @@
                                                     {
                                                         if (item.ISCED_ID == displine.ISCED_ID.Substring(0, 2))
                                                         {
-                                                            @Html.ActionLink(displine.CHT_NAME, "Discpline_List", "Query"
-                                                       , new { sDep_ID = displine.ISCED_ID }
+                                                            @Html.ActionLink(displine.CHT_NAME, "ISCEDDetailedList", "OpenData"
+                                                       , new { ISCEDId = displine.ISCED_ID }
                                                        , new
                                                        {
                                                            title = displine.CHT_NAME,
@@ -183,8 +183,8 @@
                                                     {
                                                         if (item.ISCED_ID == displine.ISCED_ID.Substring(0, 2))
                                                         {
-                                                            @Html.ActionLink(displine.CHT_NAME, "Discpline_List", "Query"
-                                                       , new { sDep_ID = displine.ISCED_ID }
+                                                            @Html.ActionLink(displine.CHT_NAME, "ISCEDDetailedList", "OpenData"
+                                                       , new { ISCEDId = displine.ISCED_ID }
                                                        , new
                                                        {
                                                            title = displine.CHT_NAME,
@@ -222,8 +222,8 @@
                                                     {
                                                         if (item.ISCED_ID == displine.ISCED_ID.Substring(0, 2))
                                                         {
-                                                            @Html.ActionLink(displine.CHT_NAME, "Discpline_List", "Query"
-                                                       , new { sDep_ID = displine.ISCED_ID }
+                                                            @Html.ActionLink(displine.CHT_NAME, "ISCEDDetailedList", "OpenData"
+                                                       , new { ISCEDId = displine.ISCED_ID }
                                                        , new
                                                        {
                                                            title = displine.CHT_NAME,

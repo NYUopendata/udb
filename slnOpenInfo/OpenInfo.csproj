@@ -2534,7 +2534,7 @@
     <Content Include="Views\OpenData\SearchSchoolByEduSystem.cshtml" />
     <Content Include="Views\OpenData\UniversityList.cshtml" />
     <Content Include="Views\OpenData\StatCardList.cshtml" />
-    <Content Include="Views\Query\Discpline_List.cshtml" />
+    <Content Include="Views\OpenData\ISCEDDetailedList.cshtml" />
     <Content Include="Views\Query\Discpline_To_Sch.cshtml" />
     <Content Include="Views\Shared\_PartialUniversityList.cshtml" />
     <Content Include="Views\Report\Student\_PartialStatForeignStudentList.cshtml" />

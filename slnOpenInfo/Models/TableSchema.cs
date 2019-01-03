@@ -12,7 +12,6 @@ namespace OpenData.Models
     //基本檔父類別
     public abstract class BaseTable
     {
-
         [StringLength(1, MinimumLength = 1)]
         [Display(Name = "資料狀態")]
         [RegularExpression(@"(\S)+", ErrorMessage = "White space is not allowed")]
@@ -36,10 +35,10 @@ namespace OpenData.Models
         public int TRX_USER_SERIAL_KEY { get; set; }
     }
 
-    //[設立別]    
+    //[設立別]
     public class Tbl_B_University_Kind : BaseTable
     {
-        //ClassName一定要跟 DB Table名稱一致    
+        //ClassName一定要跟 DB Table名稱一致
 
         [Key]
         public int Code { get; set; }
@@ -49,7 +48,7 @@ namespace OpenData.Models
         public int University_Kind_ID { get; set; }
     }
 
-    //[學校類別]      
+    //[學校類別]
     public class Tbl_B_University_Type : BaseTable
     {
         [Key]
@@ -250,7 +249,7 @@ namespace OpenData.Models
     //    public int Grade_ID { get; set; }
     //    public string Grade_Name { get; set; }
     //    public int System_ID { get; set; }
-    //    public string System_Name { get; set; }        
+    //    public string System_Name { get; set; }
     //}
 
     ////[舊版-學校名稱]
@@ -259,7 +258,7 @@ namespace OpenData.Models
     //    //學校名稱基本檔,直接使用父類別(BASE_FORM)欄別
     //}
 
-    #endregion
+    #endregion ==== 基本檔 ====
 
     #region ==== 教學面、學務面、財務面 ===
 
@@ -307,7 +306,6 @@ namespace OpenData.Models
         [Key]
         [Display(Name = "代碼")]
         public int Code { get; set; }
-
     }
 
     //public class Tbl_B_University_List_2 : BASE_FORM
@@ -327,8 +325,6 @@ namespace OpenData.Models
     //    [Display(Name = "更改校名記號")]
     //    public string Chg_Sign { get; set; }
     //}
-
-
 
     #region 教學面
 
@@ -363,8 +359,6 @@ namespace OpenData.Models
 
         [Display(Name = "排序")]
         public int SEQ { get; set; }
-
-
     }
 
     // 正式學籍學生人數
@@ -377,8 +371,6 @@ namespace OpenData.Models
         //系所名稱
         [Display(Name = "系所名稱")]
         public string Department_Name { get; set; }
-
-
     }
 
     //2.畢業生人數
@@ -443,7 +435,7 @@ namespace OpenData.Models
         public int SEQ { get; set; }
     }
 
-    //4.外國生人數  
+    //4.外國生人數
     public class Tbl_Student_04 : BASE_FORM
     {
         [Display(Name = "學系代碼")]
@@ -508,7 +500,6 @@ namespace OpenData.Models
 
         [Display(Name = "排序")]
         public int SEQ { get; set; }
-
     }
 
     public class Tbl_Student_06 : BASE_FORM
@@ -575,8 +566,6 @@ namespace OpenData.Models
 
         [Display(Name = "排序")]
         public int SEQ { get; set; }
-
-
     }
 
     public class Tbl_Student_08 : BASE_FORM
@@ -598,7 +587,6 @@ namespace OpenData.Models
 
         [Display(Name = "排序")]
         public int SEQ { get; set; }
-
     }
 
     public class Tbl_Student_09 : BASE_FORM
@@ -824,7 +812,6 @@ namespace OpenData.Models
 
         [Display(Name = "專任助理教授以上總數")]
         public int Above_AT_SubTotal { get; set; }
-
     }
 
     public class Tbl_Student_15_2 : BASE_FORM
@@ -834,7 +821,6 @@ namespace OpenData.Models
 
         [Display(Name = "專任教師數增減比率")]
         public string Change_Rate { get; set; }
-
     }
 
     public class Tbl_Student_16 : BASE_FORM
@@ -1017,7 +1003,6 @@ namespace OpenData.Models
         public int SEQ { get; set; }
     }
 
-
     //Student19_1
     public class Tbl_Student_19_1 : BASE_FORM
     {
@@ -1027,7 +1012,7 @@ namespace OpenData.Models
 
         //[Key]
         //[Display(Name = "代碼")]
-        //public int Code { get; set; }     
+        //public int Code { get; set; }
 
         //[Display(Name = "學年度")]
         //public int Year { get; set; }
@@ -1071,17 +1056,13 @@ namespace OpenData.Models
         //[Display(Name = "可工作人數")]
         //public string Avail_Job_Num { get; set; }
 
-
-
         //[Display(Name = "占可工作人口比率")]
         //public string Income_Rate { get; set; }
-
-
 
         //下一步設定:Models\DataDb.cs
     }
 
-    //Student19_2  
+    //Student19_2
     public class Tbl_Student_19_2 : BASE_FORM
     {
         //以下欄位,在DB也要有相同欄位名稱(字母不分大小寫)
@@ -1149,10 +1130,8 @@ namespace OpenData.Models
         //[Display(Name = "平均月薪")]
         //public string Avg_Salary { get; set; }
 
-
         //下一步設定:Models\DataDb.cs
     }
-
 
     //public class SYS_RPT_Student1_VIEW
     //{
@@ -1187,7 +1166,7 @@ namespace OpenData.Models
     //    public int SEQ { get; set; }
     //}
 
-    #endregion
+    #endregion 教學面
 
     #region 學務面
 
@@ -1195,21 +1174,27 @@ namespace OpenData.Models
     {
         [Display(Name = "縣市別")]
         public string County { get; set; }
+
         [Display(Name = "宿舍類別")]
         public string KIND { get; set; }
+
         [Display(Name = "自有宿舍床位數(床)男")]
         public int Bunk_Male { get; set; }
+
         [Display(Name = "自有宿舍床位數(床)女")]
         public int Bunk_Female { get; set; }
+
         [Display(Name = "小計")]
         public int Bunk_Total { get; set; }
+
         [Display(Name = "租賃合約4年以上宿舍床位數(床)男")]
         public int Rent_Male { get; set; }
+
         [Display(Name = "租賃合約4年以上宿舍床位數(床)女")]
         public int Rent_Female { get; set; }
+
         [Display(Name = "小計")]
         public int Rent_Total { get; set; }
-
     }
 
     public class Tbl_School_02 : BASE_FORM
@@ -1249,18 +1234,18 @@ namespace OpenData.Models
 
         [Display(Name = "其他")]
         public string AD_Other { get; set; }
-
     }
 
     public class Tbl_School_03 : BASE_FORM
     {
         [Display(Name = "總計")]
         public int Total { get; set; }
+
         [Display(Name = "男")]
         public int Male { get; set; }
+
         [Display(Name = "女")]
         public int Female { get; set; }
-
     }
 
     public class Tbl_School_04 : BASE_FORM
@@ -1291,30 +1276,43 @@ namespace OpenData.Models
     {
         [Display(Name = "學期")]
         public int Semester { get; set; }
+
         [Display(Name = "日夜別")]
         public string Static_DNS { get; set; }
+
         [Display(Name = "等級別")]
         public string Static_Level { get; set; }
+
         [Display(Name = "學制")]
         public string System_Name { get; set; }
+
         [Display(Name = "學生總人數")]
         public int Student_Total { get; set; }
+
         [Display(Name = "學期內新增辦理休學人數男")]
         public int REST_NEW_Male { get; set; }
+
         [Display(Name = "學期內新增辦理休學人數女")]
         public int REST_NEW_Female { get; set; }
+
         [Display(Name = "學期內新增辦理休學人數總計")]
         public int REST_NEW_Total { get; set; }
+
         [Display(Name = "新增辦理休學比率")]
         public decimal NEW_PERCENT { get; set; }
+
         [Display(Name = "至學期底總休學人數男")]
         public int REST_END_Male { get; set; }
+
         [Display(Name = "至學期底總休學人數女")]
         public int REST_END_Female { get; set; }
+
         [Display(Name = "至學期底總休學人數總計")]
         public int REST_END_Total { get; set; }
+
         [Display(Name = "至學期底總休學率")]
         public decimal END_PERCENT { get; set; }
+
         [Display(Name = "排序")]
         public int SEQ { get; set; }
     }
@@ -1323,27 +1321,36 @@ namespace OpenData.Models
     {
         [Display(Name = "學期")]
         public int Semester { get; set; }
+
         [Display(Name = "日夜別")]
         public string Static_DNS { get; set; }
+
         [Display(Name = "等級別")]
         public string Static_Level { get; set; }
+
         [Display(Name = "學制")]
         public string System_Name { get; set; }
+
         [Display(Name = "學生總人數")]
         public int Student_Total { get; set; }
+
         [Display(Name = "學生學期內退學人數男")]
         public int LEAVE_Male { get; set; }
+
         [Display(Name = "學生學期內退學人數女")]
         public int LEAVE_Female { get; set; }
+
         [Display(Name = "學生學期內退學人數總計")]
         public int LEAVE_Total { get; set; }
+
         [Display(Name = "退學率")]
         public decimal Percent { get; set; }
+
         [Display(Name = "排序")]
         public int SEQ { get; set; }
     }
 
-    #endregion
+    #endregion 學務面
 
     #region 財務面
 
@@ -1440,7 +1447,6 @@ namespace OpenData.Models
         public string Other_PCT { get; set; }
         public string Total { get; set; }
         public string Total_PCT { get; set; }
-
     }
 
     public class Tbl_Finance_02_2_4 : BASE_FORM
@@ -1598,9 +1604,9 @@ namespace OpenData.Models
         public string Remark { get; set; }
     }
 
-    #endregion
+    #endregion 財務面
 
-    #endregion
+    #endregion ==== 教學面、學務面、財務面 ===
 
     #region === 公告 =====
 
@@ -1634,10 +1640,9 @@ namespace OpenData.Models
 
         [Display(Name = "檔案名稱")]
         public string FILE_NAME { get; set; }
-
     }
 
-    #endregion
+    #endregion === 公告 =====
 
     #region === 系統檔 =====
 
@@ -1679,7 +1684,7 @@ namespace OpenData.Models
         [Key]
         [Display(Name = "識別碼")]
         public string UNIVERSITY_KEY { get; set; }
-                
+
         [Display(Name = "公私立")]
         public string BUILD_TYPE { get; set; }
 
@@ -1696,7 +1701,7 @@ namespace OpenData.Models
         public string UNIVERSITY_ENG_NAME { get; set; }
     }
 
-    //學制    
+    //學制
     public class SYS_QUERY_EDU_SYSTEM : BaseTable
     {
         [Key]
@@ -1712,42 +1717,9 @@ namespace OpenData.Models
         public string LEVEL { get; set; }
 
         [Display(Name = "排序編號")]
-        public int SORING_CODE { get; set; }        
+        public int SORING_CODE { get; set; }
     }
 
-    //領域(前端使用)    
-    public class QUERY_DEP_Area_View
-    {
-        //[Display(Name = "學制編號")]
-        //public string AREA_ID { get; set; }
-        [Display(Name = "領域名稱")]
-        public string AREA_ID { get; set; }
-
-        [Display(Name = "領域名稱")]
-        public string AREA_NAME { get; set; }
-        /// <summary>
-        /// 說明
-        /// </summary>
-        [Display(Name = "說明")]
-        public string COMMENT { get; set; }        
-    }
-    //學門(前端使用)    
-    public class QUERY_DEP_Dis_View
-    {
-        //[Display(Name = "學制編號")]
-        //public string AREA_ID { get; set; }
-        [Display(Name = "學門名稱")]
-        public string DIS_ID { get; set; }
-
-        [Display(Name = "學門名稱")]
-        public string DIS_NAME { get; set; }
-
-        /// <summary>
-        /// 說明
-        /// </summary>
-        [Display(Name = "說明")]
-        public string COMMENT { get; set; }
-    }
     //地區查詢目錄
     public class SSYS_COMBOBOX_LIST : BaseTable
     {
@@ -1757,7 +1729,7 @@ namespace OpenData.Models
 
         [Display(Name = "資料類別")]
         public string DATA_TYPE { get; set; }
-        
+
         [Display(Name = "資料編號")]
         public string DATA_ID { get; set; }
 
@@ -1765,10 +1737,10 @@ namespace OpenData.Models
         public string DATA_NAME { get; set; }
 
         [Display(Name = "資料排序編號")]
-        public int SORTING_CODE { get; set; }        
+        public int SORTING_CODE { get; set; }
     }
 
-    #endregion
+    #endregion === 系統檔 =====
 
     #region ==new 學生類==
 
@@ -1797,6 +1769,7 @@ namespace OpenData.Models
 
         [Display(Name = "日間學制境外學位生數之比例")]
         public double Proportion { get; set; }
+
         //public string Proportion { get; set; }
     }
 
@@ -1825,6 +1798,7 @@ namespace OpenData.Models
 
         [Display(Name = "日間學制境外學位生數之比例")]
         public double Proportion { get; set; }
+
         //public string Proportion { get; set; }
     }
 
@@ -1866,7 +1840,6 @@ namespace OpenData.Models
 
         [Display(Name = "日間學制僑生及港澳生之比例")]
         public double Proportion { get; set; }
-
     }
 
     //學3-4.大陸學位生數及其在學比例
@@ -1944,7 +1917,6 @@ namespace OpenData.Models
 
         [Display(Name = "排序")]
         public int SEQ { get; set; }
-
     }
 
     //學5.本國學生出國進修交流數-以「校、系」統計(每年3月、10月)
@@ -1981,8 +1953,7 @@ namespace OpenData.Models
         public int Male { get; set; }
 
         [Display(Name = "女")]
-        public int Female { get; set; }      
-
+        public int Female { get; set; }
     }
 
     public class New_Tbl_Student_05_View : BASE_FORM
@@ -2019,7 +1990,6 @@ namespace OpenData.Models
 
         [Display(Name = "女")]
         public int Female { get; set; }
-
     }
 
     public class New_Tbl_Student_06 : BASE_FORM
@@ -2034,7 +2004,7 @@ namespace OpenData.Models
         public string Department_Name { get; set; }
 
         [Display(Name = "學制")]
-        public string System_Name { get; set; }               
+        public string System_Name { get; set; }
 
         [Display(Name = "國家別")]
         public string Area { get; set; }
@@ -2062,11 +2032,7 @@ namespace OpenData.Models
 
         [Display(Name = "交流人數比例女")]
         public double Proportion_Female { get; set; }
-
-
     }
-
-
 
     //學8.修讀輔系人次-以「校、系」統計
     public class New_Tbl_Student_08 : BASE_FORM
@@ -2094,7 +2060,6 @@ namespace OpenData.Models
 
         //[Display(Name = "排序")]
         //public int SEQ { get; set; }
-
     }
 
     //學9.修讀雙主修人次-以「校、系」統計
@@ -2123,7 +2088,6 @@ namespace OpenData.Models
 
         //[Display(Name = "排序")]
         //public int SEQ { get; set; }
-
     }
 
     //學10.雙聯合作案件數-以「校、系」統計
@@ -2140,13 +2104,12 @@ namespace OpenData.Models
 
         [Display(Name = "學制")]
         public string System_Name { get; set; }
-               
+
         [Display(Name = "合作學校國別(地區)")]
         public string Country { get; set; }
-              
+
         [Display(Name = "雙聯合作案件數")]
         public int Count { get; set; }
-               
     }
 
     //學10.雙聯合作案件數-以「校、系」統計
@@ -2169,7 +2132,7 @@ namespace OpenData.Models
 
         [Display(Name = "授予學位別")]
         public string Degree_Name { get; set; }
-        
+
         [Display(Name = "本國學生小計")]
         public int L_SubTotal { get; set; }
 
@@ -2190,19 +2153,18 @@ namespace OpenData.Models
 
         [Display(Name = "日間學制學生小計")]
         public int SubTotal { get; set; }
-        
+
         [Display(Name = "男")]
         public int Male { get; set; }
-        
+
         [Display(Name = "女")]
         public int Female { get; set; }
 
         [Display(Name = "修讀雙聯學制之學生人數比例")]
         public double Proportion { get; set; }
-
     }
 
-    #endregion
+    #endregion ==new 學生類==
 
     #region ==教職類==
 
@@ -2271,8 +2233,6 @@ namespace OpenData.Models
 
         [Display(Name = "專任講師以上總數")]
         public int Above_Instructor_SubTotal { get; set; }
-
-
     }
 
     public class New_Tbl_Teacher_01_1_View : BASE_FORM
@@ -2339,8 +2299,6 @@ namespace OpenData.Models
 
         [Display(Name = "專任講師以上總數")]
         public int Above_Instructor_SubTotal { get; set; }
-
-
     }
 
     //教1-2.專任教師數-以「校、系」統計(每年10月)
@@ -2408,9 +2366,7 @@ namespace OpenData.Models
 
         [Display(Name = "專任講師以上總數")]
         public int Above_Instructor_SubTotal { get; set; }
-
     }
-
 
     //教2-1.兼任教師數-以「校、系」統計(每年10月)
     public class New_Tbl_Teacher_02_1 : BASE_FORM
@@ -2477,9 +2433,8 @@ namespace OpenData.Models
 
         [Display(Name = "專任講師以上總數")]
         public int Above_Instructor_SubTotal { get; set; }
-
     }
-    
+
     //教2-2.兼任教師數-以「校」統計(每年10月)
     public class New_Tbl_Teacher_02_2 : BASE_FORM
     {
@@ -2545,16 +2500,15 @@ namespace OpenData.Models
 
         [Display(Name = "兼任講師以上總數")]
         public int Above_Instructor_SubTotal { get; set; }
-
     }
 
     //教4-1.專任教師每週授課時數-以「校、系」統計(每年10月)
-    public class New_Tbl_Teacher_04_1: BASE_FORM
+    public class New_Tbl_Teacher_04_1 : BASE_FORM
     {
         [Display(Name = "學系代碼")]
         public string Department_ID { get; set; }
 
-        [Display(Name = "系所名稱")] 
+        [Display(Name = "系所名稱")]
         public string Department_Name { get; set; }
 
         [Display(Name = "教授時數")]
@@ -2601,8 +2555,6 @@ namespace OpenData.Models
 
         [Display(Name = "其他教師平均")]
         public double Other_Avg { get; set; }
-       
-
     }
 
     //教4-2.專任教師每週授課時數-以「校」統計(每年10月)
@@ -2658,11 +2610,9 @@ namespace OpenData.Models
 
         [Display(Name = "其他教師平均")]
         public double Other_Avg { get; set; }
-
-
     }
 
-    #endregion
+    #endregion ==教職類==
 
     #region ==校務類==
 
@@ -2696,13 +2646,11 @@ namespace OpenData.Models
         //(B+C)/A
         [Display(Name = "學校提供一年級學生住宿之比例")]
         public double Proportion { get; set; }
-
     }
-
 
     //校10.獲弱勢學生助學計畫補助之受惠學生人數及其比例-以「校」統計
     public class New_Tbl_School_10 : BASE_FORM
-    {  
+    {
         [Display(Name = "男")]
         public int Male { get; set; }
 
@@ -2723,7 +2671,6 @@ namespace OpenData.Models
 
         [Display(Name = "比例")]
         public double Proportion { get; set; }
-        
     }
 
     //校11.學校以「自籌經費」提供學生之助學金額-以「校」統計
@@ -2743,12 +2690,12 @@ namespace OpenData.Models
 
         [Display(Name = "研究生獎助學金")]
         public decimal Stipend_05 { get; set; }
-
     }
 
-    #endregion
+    #endregion ==校務類==
 
     #region ==研究類==
+
     public class New_Tbl_Survey_01 : BASE_FORM
     {
         [Display(Name = "專任教師數")]
@@ -2774,13 +2721,12 @@ namespace OpenData.Models
 
         [Display(Name = "每師平均承接計畫總經費比例")]
         public decimal B_Percent { get; set; }
-       
     }
 
     public class New_Tbl_Survey_02 : BASE_FORM
     {
         [Display(Name = "專任教師數")]
-        public int Teacher_Count { get; set; }       
+        public int Teacher_Count { get; set; }
 
         [Display(Name = "小計")]
         public decimal Detials_Total { get; set; }
@@ -2796,7 +2742,6 @@ namespace OpenData.Models
 
         [Display(Name = "每師平均承接計畫總經費比例")]
         public decimal B_Percent { get; set; }
-
     }
 
     public class New_Tbl_Survey_03 : BASE_FORM
@@ -2824,7 +2769,6 @@ namespace OpenData.Models
 
         [Display(Name = "新品種數")]
         public int Authorised_New_Item { get; set; }
-      
     }
 
     public class New_Tbl_Survey_04 : BASE_FORM
@@ -2849,7 +2793,6 @@ namespace OpenData.Models
 
         [Display(Name = "每師智慧財產權衍生金額之比例")]
         public int Proportion { get; set; }
-
     }
 
     public class New_Tbl_Survey_05 : BASE_FORM
@@ -2877,9 +2820,9 @@ namespace OpenData.Models
 
         [Display(Name = "承接學校自籌補助學術研究計畫經費之比例")]
         public decimal S_Each_Teacher { get; set; }
-
     }
-    #endregion
+
+    #endregion ==研究類==
 
     #region "不使用"
 
@@ -2910,9 +2853,7 @@ namespace OpenData.Models
     //    [StringLength(255, MinimumLength = 3)]
     //    public string PASSWORD { get; set; }
 
-
     //}
-
 
     //public class SYS_RPT_USER_GROUP:BaseTable
     //{
@@ -2954,8 +2895,6 @@ namespace OpenData.Models
     //    [Display(Name = "表冊排序")]
     //    public int RPT_SEQ { get; set; }
     //}
-
-
 
     //public class SYS_SEQ
     //{
@@ -3033,5 +2972,5 @@ namespace OpenData.Models
     //    public string RESERVE { get; set; }
     //}
 
-    #endregion
+    #endregion "不使用"
 }

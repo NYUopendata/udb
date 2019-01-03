@@ -1,49 +1,49 @@
 ﻿@using OpenData.Models.ViewModel
-@model BrowseViewModels
+@model IndexViewModel
 @{
     int beginItem = 0;
     int takeItem = 3;
-    int totalItem = Model.SYS_DEP_Area.AsEnumerable().Count();
-    int rowCount = totalItem / 3+1;
+    int totalItem = Model.StatISCEDLevel1.AsEnumerable().Count();
+    int rowCount = totalItem / 3 + 1;
 }
 <div class="panel panel-info">
     <div class="panel-heading">
         <h2>領域</h2>
     </div>
     <div class=" panel-body">
-        @for (int i = 1; i< rowCount + 1; i++)
+        @for (int i = 1; i < rowCount + 1; i++)
         {
             <div class="row margin-bottom">
-                @foreach (var item in (Model.SYS_DEP_Area.AsEnumerable().OrderBy(d => d.AREA_ID).Distinct().Skip(beginItem).Take(takeItem)))
+                @foreach (var item in (Model.StatISCEDLevel1.AsEnumerable().OrderBy(d => d.ISCED_ID).Distinct().Skip(beginItem).Take(takeItem)))
                 {
 
                     <div class="col-md-4 mb-4">
                         <div class="modal-content h-100" style="height:200px">
                             <div class="modal-header">
                                 @*<button type="button" class="close" data-dismiss="modal">&times;</button>*@
-                                <h4 class="modal-title">@item.AREA_NAME.ToString()</h4>
+                                <h4 class="modal-title">@item.CHT_NAME.ToString()</h4>
                             </div>
                             <div class="modal-body">
                                 <div class=" row margin-bottom">
-                                    @foreach (var displine in (Model.SYS_DEP_Dis).Where(x=>x.DIS_ID.StartsWith(item.AREA_ID)))
+                                    @foreach (var displine in (Model.StatISCEDLevel2).Where(x => x.ISCED_ID.StartsWith(item.ISCED_ID)))
                                     {
-                                            <div class=" col-md-6 mb-4" style="padding-left:5px!important">
-                                                <p class="center-block">
+                                        <div class=" col-md-6 mb-4" style="padding-left:5px!important">
+                                            <p class="center-block">
 
-                                                    @Html.ActionLink(displine.DIS_NAME, "Discpline_List", "Query"
-                      , new { sDep_ID = displine.DIS_ID }
-                      , new
-                      {
-                          title = displine.DIS_NAME,
-                          data_toggle = "popover",
-                          data_trigger = "hover",
-                          data_content = displine.COMMENT,
-                          //@class = "alert alert-success text-center text-white"
-                      })
-                                                    @*<span class="alert alert-success text-center text-white ">確認無誤</span>*@
-                                                </p>
-                                            </div>
-                                        }
+                                                @Html.ActionLink(displine.CHT_NAME, "Discpline_List", "Query"
+                  , new { ISCED_ID = displine.ISCED_ID }
+                  , new
+                  {
+                      title = displine.CHT_NAME,
+                      data_toggle = "popover",
+                      data_trigger = "hover",
+                      data_content = displine.COMMENT,
+                      //@class = "alert alert-success text-center text-white"
+                  })
+                                                @*<span class="alert alert-success text-center text-white ">確認無誤</span>*@
+                                            </p>
+                                        </div>
+                                    }
                                 </div>
                             </div>
                             @*<div class="modal-footer">
@@ -60,8 +60,5 @@
             }
             beginItem = beginItem + takeItem;
         }
-
-
-
     </div>
 </div>

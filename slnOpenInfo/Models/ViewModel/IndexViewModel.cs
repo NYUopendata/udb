@@ -1,4 +1,5 @@
-﻿using IP_Web.Service.System.ViewModel;
+﻿using IP_Web.Service.Student.OpenData.ViewModel;
+using IP_Web.Service.System.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,7 +15,7 @@ namespace OpenData.Models.ViewModel
         public IQueryable<SYS_DEP_CODE> SYS_DEP_CODE { get; set; }
         public IEnumerable<StatIscedViewModel> StatISCEDLevel1 { get; set; }
         public IEnumerable<StatIscedViewModel> StatISCEDLevel2 { get; set; }
-        public List<IP_Web.Service.Student.OpenData.ViewModel.StatUniversityRegistrationRateViewModel> UNIVERSITY_REGISTRATION_RATE { get; set; }
+        public IEnumerable<StatUniversityRegistrationRateViewModel> UNIVERSITY_REGISTRATION_RATE { get; set; }
 
         //public string xxx { get; set; }
 

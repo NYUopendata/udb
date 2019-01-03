@@ -9,6 +9,7 @@ using IP_Web.Service.Student.OpenData;
 using OpenData.Models.PageParameter;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System;
+using IP_Web.Service.System.ViewModel;
 
 namespace OpenData.Controllers
 {
@@ -35,6 +36,7 @@ namespace OpenData.Controllers
             BrowseView.StatISCEDLevel1 = StatIsced.GetISCEDbyLevel(1);
             //學類
             BrowseView.StatISCEDLevel2 = StatIsced.GetISCEDbyLevel(2);
+
             //學校清單
             BrowseView.UNIVERSITY_LIST = UniversityMtl.GetUniversityList().Select(x => new UniversityListViewModel
             {
@@ -78,6 +80,12 @@ namespace OpenData.Controllers
             BrowseView.UNIVERSITY_REGISTRATION_RATE = REGISTRATION_RATE;
 
             return View(BrowseView);
+        }
+
+        public ActionResult ISCEDDetailedList(string ISCEDId)
+        {
+            StatIscedViewModel TotaISCEDlList = StatIsced.GetISCEDLevelList().Where(x => x.ISCED_ID.Equals(ISCEDId)).FirstOrDefault();
+            return View(TotaISCEDlList);
         }
 
         /// <summary>

@@ -37,24 +37,6 @@ namespace OpenData.Models.ViewModel
         public List<UniversityListViewModel> EduSystem_School_List { get; set; }
     }
 
-    //專門用來顯示頁面 Discpline_List.cshtml
-    public class DiscplineViewModel
-    {
-        public string ISCED_ID { get; set; }
-        public string ISCED_NAME { get; set; }
-        public string ISCED_LEVEL { get; set; }
-        public string COMMENT { get; set; }
-        public IQueryable<Discpline_List> Discpline_List { get; set; }
-    }
-
-    public class Discpline_List
-    {
-        public string ISCED_ID { get; set; }
-        public string ISCED_NAME { get; set; }
-        public string ISCED_LEVEL { get; set; }
-        public string COMMENT { get; set; }
-    }
-
     //simpleQuery
     public class Simple_Query_School_List
     {

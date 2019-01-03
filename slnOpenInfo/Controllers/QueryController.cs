@@ -22,12 +22,11 @@ namespace OpenData.Controllers
         private ProjectEntities db = new ProjectEntities();
 
         //例外錯誤訊息
-        string sErrorMsg = "";
+        private string sErrorMsg = "";
 
         // GET: Query
         public ActionResult Index()
         {
-
             IQueryable<StatISCEDViewModel> IQ_SYS_DEP_CODE = (from stat in HeipDb.STAT_ISCED
                                                               select new StatISCEDViewModel()
                                                               {
@@ -53,8 +52,6 @@ namespace OpenData.Controllers
 
             //            List<NormalView> Result = db.Database.SqlQuery<NormalView>(areaSql, new SqlParameter("@COUNTY_ID", string.Format("{0}%", Filters.Area))).ToList();
 
-
-
             //IQ_SYS_DEP_CODE = (from A in HeipDb.STAT_ISCED
             //                       //where A.AREA_ID == "8"
             //                   select A);
@@ -65,42 +62,8 @@ namespace OpenData.Controllers
             //                  {
             //                      AREA_ID = X.Key.AREA_ID,
             //                      AREA_NAME = X.Key.AREA_NAME
-            //                  });          
+            //                  });
 
-            return View(IQ_SYS_DEP_CODE);
-        }
-        
-        //顯示學門清單      
-        public ActionResult Discpline_List(string sDep_ID)
-        {
-            //IQueryable<StatISCEDViewModel> IQ_SYS_DEP_CODE = (from stat in HeipDb.STAT_ISCED
-            //                                                  where stat.ISCED_ID.Contains(sDep_ID)
-            //                                                  select new StatISCEDViewModel()
-            //                                                  {
-            //                                                      ISCED_ID = stat.ISCED_ID,
-            //                                                      CHT_NAME = stat.CHT_NAME,
-            //                                                      COMMENT = stat.COMMENT,
-            //                                                      ISCED_LEVEL = stat.ISCED_LEVEL,
-            //                                                  });
-            //DiscplineViewModel IQ_SYS_DEP_CODE = new DiscplineViewModel();
-            DiscplineViewModel IQ_SYS_DEP_CODE = new DiscplineViewModel();
-            
-            IQ_SYS_DEP_CODE.Discpline_List = (from stat in HeipDb.STAT_ISCED
-                                                  where stat.ISCED_ID.StartsWith(sDep_ID)
-                                                  select new Discpline_List
-                                                  {
-                                                      ISCED_ID = stat.ISCED_ID,
-                                                      ISCED_NAME = stat.CHT_NAME,
-                                                      COMMENT = stat.COMMENT,
-                                                      ISCED_LEVEL = stat.ISCED_LEVEL
-                                                  }).OrderBy(d => d.ISCED_ID).AsNoTracking();
-
-            foreach (var item in IQ_SYS_DEP_CODE.Discpline_List.Take(1))
-            {
-                IQ_SYS_DEP_CODE.ISCED_ID = item.ISCED_ID;
-                IQ_SYS_DEP_CODE.ISCED_NAME = item.ISCED_NAME;                        
-            }
-            
             return View(IQ_SYS_DEP_CODE);
         }
 
@@ -110,31 +73,28 @@ namespace OpenData.Controllers
             ViewBag.Dis_ID = sClass_ID.Substring(0, 3);
             string disName = HeipDb.STAT_ISCED.Where(x => x.ISCED_ID.Equals(sClass_ID.Substring(0, 3))).Select(x => new { x.CHT_NAME }).SingleOrDefault().CHT_NAME;
             ViewBag.Dis_Name = disName;
-            ViewBag.Class_Name = sClass_Name;            
+            ViewBag.Class_Name = sClass_Name;
             ViewBag.Class_ID = sClass_ID;
 
-			var FliterData = HeipDb.OPENDATA_B_CLASS_SCHOOL
-				.Where(x => x.ISCED_ID.Contains(sClass_ID) && x.UNIVERSITY_TYPE_ID != "Air" && x.ACTIVE.Equals("Y"));
+            var FliterData = HeipDb.OPENDATA_B_CLASS_SCHOOL
+                .Where(x => x.ISCED_ID.Contains(sClass_ID) && x.UNIVERSITY_TYPE_ID != "Air" && x.ACTIVE.Equals("Y"));
 
+            IQueryable<StatSch_ViewModel> SchoolList = FliterData.Where(y => y.YEAR.Equals(FliterData.Max(x => x.YEAR)))
+                .Select(stat => new StatSch_ViewModel
+                {
+                    UniversityKey = stat.UNIVERSITY_KEY,
+                    University_ID = stat.UNIVERSITY_ID,
+                    University_Kind = stat.BUILD_TYPE_NAME,
+                    University_Type = stat.UNIVERSITY_TYPE_NAME,
+                    University_Name = stat.UNIVERSITY_NAME
+                }).Distinct().OrderBy(x => x.University_ID);
 
-			IQueryable<StatSch_ViewModel> SchoolList = FliterData.Where(y => y.YEAR.Equals(FliterData.Max(x => x.YEAR)))
-				.Select(stat => new StatSch_ViewModel
-				{
-					UniversityKey = stat.UNIVERSITY_KEY,
-					University_ID = stat.UNIVERSITY_ID,
-					University_Kind = stat.BUILD_TYPE_NAME,
-					University_Type = stat.UNIVERSITY_TYPE_NAME,
-					University_Name = stat.UNIVERSITY_NAME
-				}).Distinct().OrderBy(x => x.University_ID);
-
-
-			return View(SchoolList);
-		}
+            return View(SchoolList);
+        }
 
         //顯示學校清單
         public ActionResult School_List(string sClass_ID)
         {
-
             IQueryable<BASE_FORM> IQ_Student_01 = db.Student_01;
 
             IEnumerable<BASE_FORM> IQ_Student_02 = db.Student_01;
@@ -177,10 +137,8 @@ namespace OpenData.Controllers
                                      //P.SEQ
                                  }
 
-
                                  ).ToList().Select(X => new Tbl_Student_01_View
                                  {
-
                                  }).OrderBy(P => P.Year)
                                    .ThenBy(P => P.University_Kind)
                                    .ThenBy(P => P.University_Type)
@@ -197,21 +155,16 @@ namespace OpenData.Controllers
                                      University_Name = P.University_Name,
                                      Department_ID = P.Department_ID,
                                      Department_Name = P.Department_Name
-
                                  }).Distinct();
 
                 // BrowseView.EDU_SYSTEM_NAME = EDU_SYSTEM.AsNoTracking();
-
-
-
             }
             catch (Exception e)
             {
                 sErrorMsg = e.InnerException.Message.ToString();
-
             }
 
-            //sUniversity_Type.Contains(A.New_Uni_Type_ID.ToString())        
+            //sUniversity_Type.Contains(A.New_Uni_Type_ID.ToString())
 
             return View(IQ_Student_02);
         }
@@ -219,13 +172,11 @@ namespace OpenData.Controllers
         //資訊公開五大類-依[校]表冊
         public ActionResult OpenInfo_for_School(string sUniversity_ID)
         {
-
             IQueryable<BASE_FORM> IQ_Student_01 = db.Student_01.AsNoTracking();
             //IEnumerable<BASE_FORM> IQ_Student_02 = db.Student_01;
 
             try
             {
-
                 //取得學類名稱
                 string sUniversity_Name = (from A in db.Tbl_B_Uni_Name
                                            where A.New_Uni_ID == sUniversity_ID + "_A"
@@ -288,18 +239,13 @@ namespace OpenData.Controllers
                 //                   .ThenBy(P => P.University_ID)
                 //                   .ThenBy(P => P.Department_ID)
                 //                   .ThenBy(P => P.SEQ);
-
-
-
-
             }
             catch (Exception e)
             {
                 sErrorMsg = e.InnerException.Message.ToString();
-
             }
 
-            //sUniversity_Type.Contains(A.New_Uni_Type_ID.ToString())        
+            //sUniversity_Type.Contains(A.New_Uni_Type_ID.ToString())
 
             return View(IQ_Student_01);
             //return View(IQ_Student_02);
@@ -310,13 +256,11 @@ namespace OpenData.Controllers
         //資訊公開五大類-依[系所]表冊
         public ActionResult OpenInfo_for_Deparment(string sUniversity_ID, string sDepartment_ID)
         {
-
             IQueryable<BASE_FORM> IQ_Student_01 = db.Student_01.AsNoTracking();
             //IEnumerable<BASE_FORM> IQ_Student_02 = db.Student_01;
 
             try
             {
-
                 //取得學校名稱
                 string sUniversity_Name = (from A in db.Student_01
                                            where A.University_ID.Substring(0, 4) == sUniversity_ID
@@ -328,7 +272,6 @@ namespace OpenData.Controllers
                                            where A.University_ID.Substring(0, 4) == sUniversity_ID
                                            && A.Department_ID == sDepartment_ID
                                            select A.Department_Name).First().ToString();
-
 
                 ViewBag.University_Name = sUniversity_Name;
                 ViewBag.Department_Name = sDepartment_Name;
@@ -389,18 +332,13 @@ namespace OpenData.Controllers
                 //                   .ThenBy(P => P.University_ID)
                 //                   .ThenBy(P => P.Department_ID)
                 //                   .ThenBy(P => P.SEQ);
-
-
-
-
             }
             catch (Exception e)
             {
                 sErrorMsg = e.InnerException.Message.ToString();
-
             }
 
-            //sUniversity_Type.Contains(A.New_Uni_Type_ID.ToString())        
+            //sUniversity_Type.Contains(A.New_Uni_Type_ID.ToString())
 
             return View(IQ_Student_01);
             //return View(IQ_Student_02);
@@ -466,25 +404,21 @@ namespace OpenData.Controllers
                                       where A.Department_Name.Contains(obj)
                                       select A);
                         }
-
                     }
                 }
             }
             catch (Exception e)
             {
                 sErrorMsg = e.InnerException.Message.ToString();
-
             }
 
             return View(Result);
-            //return PartialView("_QueryResult");            
+            //return PartialView("_QueryResult");
         }
 
         public ActionResult Discipline_Dep()
         {
             return View();
         }
-
-
     }
 }

@@ -7,7 +7,7 @@ using System.Web;
 
 namespace OpenData.Models
 {
-    public class ProjectEntities :DbContext
+    public class ProjectEntities : DbContext
     {
         #region === 連結資料庫 ===
 
@@ -18,8 +18,8 @@ namespace OpenData.Models
             this.Configuration.AutoDetectChangesEnabled = false;
         }
 
-        #endregion
-      
+        #endregion === 連結資料庫 ===
+
         #region === Get functions ===
 
         private static string GetHexKey(int int10)
@@ -61,10 +61,9 @@ namespace OpenData.Models
             string Key = GetHexKey(GetSysKey(SeqID));
 
             return Key;
-
         }
 
-        #endregion
+        #endregion === Get functions ===
 
         #region === 基本檔 ===
 
@@ -92,7 +91,6 @@ namespace OpenData.Models
         //[領域、學門、學類]
         public DbSet<SYS_DEP_CODE> SYS_DEP_CODE { get; set; }
 
-
         //public DbSet<SYS_B_UNIVERSITY> SCHOOL { get; set; }
         //public DbSet<SYS_B_DEPARTMENT> DEPARTMENT { get; set; }
         //public DbSet<SYS_DEP_CODE> SYS_DEP_CODE { get; set; }
@@ -100,7 +98,7 @@ namespace OpenData.Models
         ////舊版-待刪除
         //public DbSet<UNIVERSITY_LIST> UNIVERSITY { get; set; }
 
-        //public DbSet<Tbl_B_University_List_2> Tbl_B_Uni_List { get; set; }        
+        //public DbSet<Tbl_B_University_List_2> Tbl_B_Uni_List { get; set; }
 
         //public DbSet<SYS_RPT_USER> User { get; set; }
         ////public DbSet<SSYS_COMBOBOX_LIST_TYPE> ComboBoxType { get; set; }
@@ -110,7 +108,7 @@ namespace OpenData.Models
         //public DbSet<SYS_DEP_CODE> SYS_DEP_CODE { get; set; }
         //public DbSet<tbl_Grade_System_Basis> tbl_Grade_System_Basis { get; set; }
 
-        #endregion
+        #endregion === 基本檔 ===
 
         #region === 教學面 ===
 
@@ -144,7 +142,7 @@ namespace OpenData.Models
 
         //下一步:SelectModel.cs
 
-        #endregion
+        #endregion === 教學面 ===
 
         #region === 學務面 ===
 
@@ -153,9 +151,9 @@ namespace OpenData.Models
         public DbSet<Tbl_School_03> School_03 { get; set; }
         public DbSet<Tbl_School_04> School_04 { get; set; }
         public DbSet<Tbl_School_05> School_05 { get; set; }
-        public DbSet<Tbl_School_06> School_06 { get; set; }  
-        
-        #endregion
+        public DbSet<Tbl_School_06> School_06 { get; set; }
+
+        #endregion === 學務面 ===
 
         #region === 財務面 ===
 
@@ -170,16 +168,16 @@ namespace OpenData.Models
         public DbSet<Tbl_Finance_02_2_3> Finance_02_2_3 { get; set; }
         public DbSet<Tbl_Finance_02_2_4> Finance_02_2_4 { get; set; }
 
-
         public DbSet<Tbl_Finance_04_1_1> Finance_04_1_1 { get; set; }
         public DbSet<Tbl_Finance_04_1_2> Finance_04_1_2 { get; set; }
 
         public DbSet<Tbl_Finance_04_2_1> Finance_04_2_1 { get; set; }
         public DbSet<Tbl_Finance_04_2_2> Finance_04_2_2 { get; set; }
 
-        #endregion
+        #endregion === 財務面 ===
 
         #region == new 學生類 ==
+
         public DbSet<New_Tbl_Student_03_1> New_Student_03_1 { get; set; }
         public DbSet<New_Tbl_Student_03_2> New_Student_03_2 { get; set; }
         public DbSet<New_Tbl_Student_03_3> New_Student_03_3 { get; set; }
@@ -189,16 +187,19 @@ namespace OpenData.Models
         public DbSet<New_Tbl_Student_08> New_Student_08 { get; set; }
         public DbSet<New_Tbl_Student_09> New_Student_09 { get; set; }
 
-        //---------上方要重新命名-------------        
+        //---------上方要重新命名-------------
         public DbSet<New_Tbl_Student_05> New_Student_05 { get; set; }
+
         public DbSet<New_Tbl_Student_06> New_Student_06 { get; set; }
         public DbSet<New_Tbl_Student_10> New_Student_10 { get; set; }
         public DbSet<New_Tbl_Student_11> New_Student_11 { get; set; }
-        #endregion
+
+        #endregion == new 學生類 ==
 
         #region == new 教職類 ==
+
         public DbSet<New_Tbl_Teacher_01_1> New_Teacher_01_1 { get; set; }
-               
+
         public DbSet<New_Tbl_Teacher_01_2> New_Teacher_01_2 { get; set; }
 
         public DbSet<New_Tbl_Teacher_02_1> New_Teacher_02_1 { get; set; }
@@ -209,22 +210,25 @@ namespace OpenData.Models
 
         public DbSet<New_Tbl_Teacher_04_2> New_Teacher_04_2 { get; set; }
 
-        #endregion
+        #endregion == new 教職類 ==
 
         #region ==new 校務類==
+
         public DbSet<New_Tbl_School_09> New_School_09 { get; set; }
         public DbSet<New_Tbl_School_10> New_School_10 { get; set; }
         public DbSet<New_Tbl_School_11> New_School_11 { get; set; }
-        #endregion
+
+        #endregion ==new 校務類==
 
         #region ==new 研究類==
+
         public DbSet<New_Tbl_Survey_01> New_Survey_01 { get; set; }
         public DbSet<New_Tbl_Survey_02> New_Survey_02 { get; set; }
         public DbSet<New_Tbl_Survey_03> New_Survey_03 { get; set; }
         public DbSet<New_Tbl_Survey_04> New_Survey_04 { get; set; }
         public DbSet<New_Tbl_Survey_05> New_Survey_05 { get; set; }
-        #endregion
 
+        #endregion ==new 研究類==
     }
 
     public class HeipEntities : DbContext
@@ -244,34 +248,37 @@ namespace OpenData.Models
             this.Configuration.LazyLoadingEnabled = false;
         }
 
-        #endregion
-                
+        #endregion === 連結資料庫 ===
+
         //[領域、學門、學類]
         public DbSet<SYS_DEP_CODE> SYS_DEP_CODE { get; set; }
+
         //[下拉清單]
         public DbSet<SSYS_COMBOBOX_LIST> SSYS_COMBOBOX_LIST { get; set; }
+
         //學制清單
         public DbSet<SYS_QUERY_EDU_SYSTEM> EDU_SYSTEM_NAME { get; set; }
+
         //學校清單
         public DbSet<SBRD_UNIVERSITY_MTL> UNIVERSITY_LIST { get; set; }
+
         //地區
         //public DbSet<SSYS_COMBOBOX_LIST> Area_LIST { get; set; }
         //縣市
-        //public DbSet<SSYS_COMBOBOX_LIST> City_LIST { get; set; }        
+        //public DbSet<SSYS_COMBOBOX_LIST> City_LIST { get; set; }
     }
 
     public class BrowseViewModels
     {
         //[公告]
         public IQueryable<SYS_NOTICE_BOARD> NOTICE { get; set; }
+
         public IQueryable<IP_Web.DataAccess.Heip.SSYS_COMBOBOX_LIST> SSYS_COMBOBOX_LIST { get; set; }
         public IQueryable<IP_Web.DataAccess.Heip.SSYS_COMBOBOX_LIST> Area_LIST { get; set; }
         public IQueryable<IP_Web.DataAccess.Heip.SSYS_COMBOBOX_LIST> City_LIST { get; set; }
         public IQueryable<HeipEduSystemViewModel> EDU_SYSTEM_NAME { get; set; }
         public IQueryable<IP_Web.DataAccess.Heip.SYS_B_UNIVERSITY> UNIVERSITY_LIST { get; set; }
         public IQueryable<SYS_DEP_CODE> SYS_DEP_CODE { get; set; }
-        public IQueryable<QUERY_DEP_Area_View> SYS_DEP_Area { get; set; }
-        public IQueryable<QUERY_DEP_Dis_View> SYS_DEP_Dis { get; set; }
 
         public string xxx { get; set; }
 
