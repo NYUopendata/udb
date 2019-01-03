@@ -46,5 +46,7 @@ namespace IP_Web.Service.System.ViewModel
         public int ISCED_VER { get; set; }
 
         public string GENCODE { get; set; }
+
+        public IEnumerable<StatIscedViewModel> DetailedList { get; set; }
     }
 }

@@ -24,9 +24,29 @@ namespace IP_Web.Service.System
 
         public List<StatIscedViewModel> GetISCEDbyLevel(int Level)
         {
-            var Query = GetAll().Where(x => x.ISCED_LEVEL.Equals(Level.ToString()))
-                .Select(x => new StatIscedViewModel { ISCED_ID = x.ISCED_ID, CHT_NAME = x.CHT_NAME, COMMENT = x.COMMENT }).Distinct();
-            return Query.ToList();
+            var Query = GetAll().Where(x => x.ISCED_LEVEL.Equals(Level.ToString()));
+            return Query.OrderBy(x => x.ISCED_ID).ToList();
+        }
+
+        public List<StatIscedViewModel> GetISCEDLevelList()
+        {
+            List<StatIscedViewModel> ISCEDBroadList = GetISCEDbyLevel(2);
+            foreach (var item in ISCEDBroadList)
+            {
+                item.DetailedList = AddDetailedList(item.ISCED_PATH);
+            }
+            return ISCEDBroadList;
+        }
+
+        private List<StatIscedViewModel> AddDetailedList(string ParentId)
+        {
+            List<StatIscedViewModel> ChildList = GetAll().Where(x => x.ISCED_PARENT_ID.Equals(ParentId)).ToList();
+            foreach (var SubItem in ChildList)
+            {
+                if (GetAll().Any(x => x.ISCED_PARENT_ID.Equals(SubItem.ISCED_PATH)))
+                    SubItem.DetailedList = AddDetailedList(SubItem.ISCED_PATH);
+            }
+            return ChildList;
         }
 
         public override IResult Validation(StatIscedViewModel entity)

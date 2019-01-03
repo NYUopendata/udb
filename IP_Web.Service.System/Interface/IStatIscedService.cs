@@ -13,5 +13,7 @@ namespace IP_Web.Service.System.Interface
     public interface IStatIscedService : IService<StatIscedViewModel, STAT_ISCED, IStatIsced>
     {
         List<StatIscedViewModel> GetISCEDbyLevel(int Level);
+
+        List<StatIscedViewModel> GetISCEDLevelList();
     }
 }
