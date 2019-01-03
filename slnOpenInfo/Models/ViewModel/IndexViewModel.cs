@@ -1,23 +1,24 @@
-﻿using System;
+﻿using IP_Web.Service.System.ViewModel;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
 namespace OpenData.Models.ViewModel
 {
-    public class BrowseViewModels
+    public class IndexViewModel
     {
         public IQueryable<AreaCity> City_LIST { get; set; }
         public IQueryable<HeipEduSystemViewModel> EDU_SYSTEM_NAME { get; set; }
         public IQueryable<UniversityListViewModel> UNIVERSITY_LIST { get; set; }
         public IQueryable<SYS_DEP_CODE> SYS_DEP_CODE { get; set; }
-        public IEnumerable<QUERY_DEP_Area_View> SYS_DEP_Area { get; set; }
-        public IEnumerable<QUERY_DEP_Dis_View> SYS_DEP_Dis { get; set; }
+        public IEnumerable<StatIscedViewModel> StatISCEDLevel1 { get; set; }
+        public IEnumerable<StatIscedViewModel> StatISCEDLevel2 { get; set; }
         public List<IP_Web.Service.Student.OpenData.ViewModel.StatUniversityRegistrationRateViewModel> UNIVERSITY_REGISTRATION_RATE { get; set; }
 
         //public string xxx { get; set; }
 
-        public BrowseViewModels()
+        public IndexViewModel()
         {
             //Area = new Dictionary<string, string>();
             //Area.Add("N", "北部");

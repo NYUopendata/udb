@@ -19,8 +19,7 @@ namespace OpenData.Controllers
 
         private readonly IUniversityMtlService UniversityMtl = new UniversityMtlService();
         private readonly IStatIscedService StatIsced = new StatIscedService();
-
-        private Models.ViewModel.BrowseViewModels BrowseView = new Models.ViewModel.BrowseViewModels();
+        private readonly IndexViewModel BrowseView = new IndexViewModel();
 
         /// <summary>
         /// 資訊公開新版首頁
@@ -33,19 +32,9 @@ namespace OpenData.Controllers
         {
             ViewBag.TabPageIndex = TabPageIndex;
             //學門
-            BrowseView.SYS_DEP_Area = StatIsced.GetISCEDbyLevel(1).Select(stat => new QUERY_DEP_Area_View
-            {
-                AREA_ID = stat.ISCED_ID,
-                AREA_NAME = stat.CHT_NAME,
-                COMMENT = stat.COMMENT
-            });
+            BrowseView.StatISCEDLevel1 = StatIsced.GetISCEDbyLevel(1);
             //學類
-            BrowseView.SYS_DEP_Dis = StatIsced.GetISCEDbyLevel(2).Select(stat => new QUERY_DEP_Dis_View
-            {
-                DIS_ID = stat.ISCED_ID,
-                DIS_NAME = stat.CHT_NAME,
-                COMMENT = stat.COMMENT
-            });
+            BrowseView.StatISCEDLevel2 = StatIsced.GetISCEDbyLevel(2);
             //學校清單
             BrowseView.UNIVERSITY_LIST = UniversityMtl.GetUniversityList().Select(x => new UniversityListViewModel
             {
