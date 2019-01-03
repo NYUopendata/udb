@@ -44,8 +44,8 @@
                             {
                                 @*細學類*@
                                 <li class="list-group-item" style="float: left;margin-left:15px;">
-                                    @Html.ActionLink(MoreDetailed.CHT_NAME, "Discpline_To_Sch", "Query"
-                                                   , new { Dis_ID = Model.ISCED_ID, Dis_Name = Model.CHT_NAME, sClass_ID = MoreDetailed.ISCED_ID, sClass_Name = MoreDetailed.CHT_NAME }
+                                    @Html.ActionLink(MoreDetailed.CHT_NAME, "FindUniversityByISCED", "OpenData"
+                                                   , new { ISCED = "ISCED", DiscplineId = Model.ISCED_ID, DiscplineName = Model.CHT_NAME, ClassId = MoreDetailed.ISCED_ID, ClassName = MoreDetailed.CHT_NAME }
                                                    , new
                                                    {
                                                        title = MoreDetailed.CHT_NAME,

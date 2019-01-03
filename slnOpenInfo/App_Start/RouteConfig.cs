@@ -63,9 +63,11 @@ namespace OpenData
 
             ///細學類查詢
             routes.MapRoute(
-                name: "ISCEDDetial",
-                url: "ISCED/{Dis_Name}/{Dis_ID}/{sClass_Name}/{sClass_ID}",
-                defaults: new { controller = "Query", action = "Discpline_To_Sch", id = UrlParameter.Optional }, constraints: new { }, namespaces: new[] { "OpenData.Controllers" });
+                name: "FindUniversityByISCED",
+                url: "{ISCED}/{DiscplineName}/{DiscplineId}/{ClassName}/{ClassId}",
+                defaults: new { controller = "OpenData", action = "FindUniversityByISCED", id = UrlParameter.Optional }
+                , constraints: new { ISCED = "ISCED" }
+                , namespaces: new[] { "OpenData.Controllers" });
 
             ///學校、地區=>統計卡片
             routes.MapRoute(

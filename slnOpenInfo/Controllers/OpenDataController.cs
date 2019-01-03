@@ -81,6 +81,28 @@ namespace OpenData.Controllers
             return View(TotaISCEDlList);
         }
 
+        //學類找學校清單
+        public ActionResult FindUniversityByISCED(string ISCED, string DiscplineId, string DiscplineName, string ClassId, string ClassName)
+        {
+            ViewBag.Dis_ID = DiscplineId;
+            ViewBag.Dis_Name = DiscplineName;
+            ViewBag.Class_Name = ClassName;
+            ViewBag.Class_ID = ClassId;
+            var FliterData = HeipDb.OPENDATA_B_CLASS_SCHOOL
+                .Where(x => x.ISCED_ID.Contains(ClassId) && x.UNIVERSITY_TYPE_ID != "Air" && x.ACTIVE.Equals("Y"));
+            IQueryable<StatSch_ViewModel> SchoolList = FliterData.Where(y => y.YEAR.Equals(FliterData.Max(x => x.YEAR)))
+                .Select(stat => new StatSch_ViewModel
+                {
+                    UniversityKey = stat.UNIVERSITY_KEY,
+                    University_ID = stat.UNIVERSITY_ID,
+                    University_Kind = stat.BUILD_TYPE_NAME,
+                    University_Type = stat.UNIVERSITY_TYPE_NAME,
+                    University_Name = stat.UNIVERSITY_NAME
+                }).Distinct().OrderBy(x => x.University_ID);
+
+            return View(SchoolList);
+        }
+
         /// <summary>
         /// 校務資料介紹
         /// </summary>
