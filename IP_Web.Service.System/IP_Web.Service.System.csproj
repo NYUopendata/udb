@@ -49,6 +49,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Interface\ISqcmUniversityService.cs" />
+    <Compile Include="Interface\IStatIscedService.cs" />
     <Compile Include="Interface\ISwipEntityService.cs" />
     <Compile Include="Interface\ISysComboBoxListService.cs" />
     <Compile Include="Interface\ISysComboBoxTypeService.cs" />
@@ -67,6 +68,7 @@
     <Compile Include="Interface\IAccountingWebService.cs" />
     <Compile Include="Interface\IUniversityMtlService.cs" />
     <Compile Include="SqcmUniversityService.cs" />
+    <Compile Include="StatIscedService.cs" />
     <Compile Include="SwipEntityService.cs" />
     <Compile Include="SysComboBoxListService.cs" />
     <Compile Include="SysComboBoxTypeService.cs" />
@@ -85,6 +87,7 @@
     <Compile Include="SysUserGroupService.cs" />
     <Compile Include="SysUserService.cs" />
     <Compile Include="UniversityMtlService.cs" />
+    <Compile Include="ViewModel\StatIscedViewModel.cs" />
     <Compile Include="ViewModel\SysFileViewModel.cs" />
     <Compile Include="ViewModel\SqcmUniversityViewModel.cs" />
     <Compile Include="ViewModel\SwipEntityViewModel.cs" />
