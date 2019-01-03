@@ -241,7 +241,7 @@
                                     </div>
                                 </section>
                             </div>
-                            @*@Html.Partial("_StatIscedArea",Model)*@
+                            @*@Html.Partial("_StatISCEDList", Model)*@
                         </div>
                         <div id="School_List" class="tab-pane fade">
                             <table id="schooltree" class="table">
@@ -258,33 +258,33 @@
                                             <div class="cnt">
                                                 <section id="pBQbox">
                                                     <ul>
-                                                        @foreach (var PublicReg in Model.UNIVERSITY_LIST)
+                                                        @foreach (var PublicReg in Model.UniversityList)
                                                         {
-                                                            if (PublicReg.UNIVERSITY_KIND == "Public" && PublicReg.UNIVERSITY_TYPE == "Reg")
+                                                            if (PublicReg.BUILD_TYPE == "Public" && PublicReg.UNIVERSITY_TYPE == "Reg")
                                                             {
-                                                                if (PublicReg.UNIVERSITY_NAME == "國立清華大學")
+                                                                if (PublicReg.UNIVERSITY_CHT_NAME == "國立清華大學")
                                                                 {
                                                                     <li>
                                                                         @Html.ActionLink("國立清華大學(合併竹教大)", "StatCardList", "OpenData", new {
                                                                        CardType = "University",
                                                                        UNIVERSITY_KEY = PublicReg.UNIVERSITY_KEY,
-                                                                       UNIVERSITY_KIND = PublicReg.UNIVERSITY_KIND,
+                                                                       UNIVERSITY_KIND = PublicReg.BUILD_TYPE,
                                                                        UNIVERSITY_TYPE = PublicReg.UNIVERSITY_TYPE,
-                                                                       UNIVERSITY_ID = PublicReg.UNIVERSITY_ID, UNIVERSITY_NAME = "國立清華大學(合併竹教大)"
+                                                                       UNIVERSITY_ID = PublicReg.STAT_UNIVERSITY_ID, UNIVERSITY_NAME = "國立清華大學(合併竹教大)"
                                                                    }, new { title = "國立清華大學(合併竹教大)" })
                                                                     </li>
                                                                 }
                                                                 else
                                                                 {
                                                                     <li>
-                                                                        @Html.ActionLink(PublicReg.UNIVERSITY_NAME, "StatCardList", "OpenData", new {
+                                                                        @Html.ActionLink(PublicReg.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new {
                                                                        CardType = "University",
                                                                        UNIVERSITY_KEY = PublicReg.UNIVERSITY_KEY,
-                                                                       UNIVERSITY_KIND = PublicReg.UNIVERSITY_KIND,
+                                                                       UNIVERSITY_KIND = PublicReg.BUILD_TYPE,
                                                                        UNIVERSITY_TYPE = PublicReg.UNIVERSITY_TYPE,
-                                                                       UNIVERSITY_ID = PublicReg.UNIVERSITY_ID,
-                                                                       UNIVERSITY_NAME = PublicReg.UNIVERSITY_NAME
-                                                                   }, new { title = PublicReg.UNIVERSITY_NAME })
+                                                                       UNIVERSITY_ID = PublicReg.STAT_UNIVERSITY_ID,
+                                                                       UNIVERSITY_NAME = PublicReg.UNIVERSITY_CHT_NAME
+                                                                   }, new { title = PublicReg.UNIVERSITY_CHT_NAME })
                                                                     </li>
                                                                 }
                                                             }
@@ -306,20 +306,20 @@
                                             <div class="cnt">
                                                 <section id="pBQbox">
                                                     <ul>
-                                                        @foreach (var PublicTech in Model.UNIVERSITY_LIST)
+                                                        @foreach (var PublicTech in Model.UniversityList)
                                                         {
-                                                            if (PublicTech.UNIVERSITY_KIND == "Public" && PublicTech.UNIVERSITY_TYPE == "Tech")
+                                                            if (PublicTech.BUILD_TYPE == "Public" && PublicTech.UNIVERSITY_TYPE == "Tech")
                                                             {
 
                                                                 <li>
-                                                                    @Html.ActionLink(PublicTech.UNIVERSITY_NAME, "StatCardList", "OpenData", new {
+                                                                    @Html.ActionLink(PublicTech.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new {
                                                                    CardType = "University",
                                                                    UNIVERSITY_KEY = PublicTech.UNIVERSITY_KEY,
-                                                                   UNIVERSITY_KIND = PublicTech.UNIVERSITY_KIND,
+                                                                   UNIVERSITY_KIND = PublicTech.BUILD_TYPE,
                                                                    UNIVERSITY_TYPE = PublicTech.UNIVERSITY_TYPE,
-                                                                   UNIVERSITY_ID = PublicTech.UNIVERSITY_ID,
-                                                                   UNIVERSITY_NAME = PublicTech.UNIVERSITY_NAME
-                                                               }, new { title = PublicTech.UNIVERSITY_NAME })
+                                                                   UNIVERSITY_ID = PublicTech.STAT_UNIVERSITY_ID,
+                                                                   UNIVERSITY_NAME = PublicTech.UNIVERSITY_CHT_NAME
+                                                               }, new { title = PublicTech.UNIVERSITY_CHT_NAME })
                                                                 </li>
 
                                                             }
@@ -344,20 +344,20 @@
                                             <div class="cnt">
                                                 <section id="pBQbox">
                                                     <ul>
-                                                        @foreach (var PrivateReg in Model.UNIVERSITY_LIST)
+                                                        @foreach (var PrivateReg in Model.UniversityList)
                                                         {
-                                                            if (PrivateReg.UNIVERSITY_KIND == "Private" && PrivateReg.UNIVERSITY_TYPE == "Reg")
+                                                            if (PrivateReg.BUILD_TYPE == "Private" && PrivateReg.UNIVERSITY_TYPE == "Reg")
                                                             {
                                                                 <li>
-                                                                    @Html.ActionLink(PrivateReg.UNIVERSITY_NAME, "StatCardList", "OpenData"
+                                                                    @Html.ActionLink(PrivateReg.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData"
                                                                    , new {
                                                                        CardType = "University",
                                                                        UNIVERSITY_KEY = PrivateReg.UNIVERSITY_KEY,
-                                                                       UNIVERSITY_KIND = PrivateReg.UNIVERSITY_KIND,
+                                                                       UNIVERSITY_KIND = PrivateReg.BUILD_TYPE,
                                                                        UNIVERSITY_TYPE = PrivateReg.UNIVERSITY_TYPE,
-                                                                       UNIVERSITY_ID = PrivateReg.UNIVERSITY_ID,
-                                                                       UNIVERSITY_NAME = PrivateReg.UNIVERSITY_NAME
-                                                                   }, new { title = PrivateReg.UNIVERSITY_NAME })
+                                                                       UNIVERSITY_ID = PrivateReg.STAT_UNIVERSITY_ID,
+                                                                       UNIVERSITY_NAME = PrivateReg.UNIVERSITY_CHT_NAME
+                                                                   }, new { title = PrivateReg.UNIVERSITY_CHT_NAME })
                                                                 </li>
                                                             }
                                                         }
@@ -379,19 +379,19 @@
                                                 <div class="cnt">
                                                     <section id="pBQbox">
                                                         <ul>
-                                                            @foreach (var PrivateTech in Model.UNIVERSITY_LIST)
+                                                            @foreach (var PrivateTech in Model.UniversityList)
                                                             {
-                                                                if (PrivateTech.UNIVERSITY_KIND == "Private" && PrivateTech.UNIVERSITY_TYPE == "Tech")
+                                                                if (PrivateTech.BUILD_TYPE == "Private" && PrivateTech.UNIVERSITY_TYPE == "Tech")
                                                                 {
                                                                     <li>
-                                                                        @Html.ActionLink(PrivateTech.UNIVERSITY_NAME, "StatCardList", "OpenData", new {
+                                                                        @Html.ActionLink(PrivateTech.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new {
                                                                        CardType = "University",
                                                                        UNIVERSITY_KEY = PrivateTech.UNIVERSITY_KEY,
-                                                                       UNIVERSITY_KIND = PrivateTech.UNIVERSITY_KIND,
+                                                                       UNIVERSITY_KIND = PrivateTech.BUILD_TYPE,
                                                                        UNIVERSITY_TYPE = PrivateTech.UNIVERSITY_TYPE,
-                                                                       UNIVERSITY_ID = PrivateTech.UNIVERSITY_ID,
-                                                                       UNIVERSITY_NAME = PrivateTech.UNIVERSITY_NAME
-                                                                   }, new { title = PrivateTech.UNIVERSITY_NAME })
+                                                                       UNIVERSITY_ID = PrivateTech.STAT_UNIVERSITY_ID,
+                                                                       UNIVERSITY_NAME = PrivateTech.UNIVERSITY_CHT_NAME
+                                                                   }, new { title = PrivateTech.UNIVERSITY_CHT_NAME })
                                                                     </li>
                                                                 }
                                                             }
@@ -415,19 +415,19 @@
                                                 <div class="cnt">
                                                     <section id="pBQbox">
                                                         <ul>
-                                                            @foreach (var PrivateRel in Model.UNIVERSITY_LIST)
+                                                            @foreach (var PrivateRel in Model.UniversityList)
                                                             {
-                                                                if (PrivateRel.UNIVERSITY_TYPE == "Rel" /*&& PrivateTech.UNIVERSITY_TYPE == "Tech"*/)
+                                                                if (PrivateRel.BUILD_TYPE == "Rel" /*&& PrivateTech.UNIVERSITY_TYPE == "Tech"*/)
                                                                 {
                                                                     <li>
-                                                                        @Html.ActionLink(PrivateRel.UNIVERSITY_NAME, "StatCardList", "OpenData", new {
+                                                                        @Html.ActionLink(PrivateRel.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new {
                                                                        CardType = "University",
                                                                        UNIVERSITY_KEY = PrivateRel.UNIVERSITY_KEY,
-                                                                       UNIVERSITY_KIND = PrivateRel.UNIVERSITY_KIND,
+                                                                       UNIVERSITY_KIND = PrivateRel.BUILD_TYPE,
                                                                        UNIVERSITY_TYPE = PrivateRel.UNIVERSITY_TYPE,
-                                                                       UNIVERSITY_ID = PrivateRel.UNIVERSITY_ID,
-                                                                       UNIVERSITY_NAME = PrivateRel.UNIVERSITY_NAME
-                                                                   }, new { title = PrivateRel.UNIVERSITY_NAME })
+                                                                       UNIVERSITY_ID = PrivateRel.STAT_UNIVERSITY_ID,
+                                                                       UNIVERSITY_NAME = PrivateRel.UNIVERSITY_CHT_NAME
+                                                                   }, new { title = PrivateRel.UNIVERSITY_CHT_NAME })
                                                                     </li>
                                                                 }
                                                             }

@@ -2318,7 +2318,7 @@
     <Content Include="Areas\Backend\Views\Verification\QaOpenDataStatAuditResult\_QaOpenDataStatAuditResultEdit.cshtml" />
     <Content Include="Areas\Backend\Views\Verification\QaOpenDataStatAuditResult\_QaOpenDataStatAuditResultDelete.cshtml" />
     <Content Include="Areas\Backend\Views\Shared\_MessageBox.cshtml" />
-    <Content Include="Views\OpenData\_StatIscedArea.cshtml" />
+    <Content Include="Views\OpenData\_StatISCEDList.cshtml" />
     <Content Include="Views\Report\Finance\_PartialAccountingPrivateCashFlowsStatementFilter.cshtml" />
     <Content Include="Views\Report\Finance\_PartialAccountingPrivateCashFlowsStatementList.cshtml" />
     <Content Include="Scripts\jquery-3.3.1.slim.min.map" />

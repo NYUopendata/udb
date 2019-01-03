@@ -38,14 +38,7 @@ namespace OpenData.Controllers
             BrowseView.StatISCEDLevel2 = StatIsced.GetISCEDbyLevel(2);
 
             //學校清單
-            BrowseView.UNIVERSITY_LIST = UniversityMtl.GetUniversityList().Select(x => new UniversityListViewModel
-            {
-                UNIVERSITY_KEY = (x.UNIVERSITY_GROUP_KEY != "N" ? x.UNIVERSITY_GROUP_KEY : x.UNIVERSITY_KEY),
-                UNIVERSITY_ID = x.STAT_UNIVERSITY_ID,
-                UNIVERSITY_KIND = x.BUILD_TYPE,
-                UNIVERSITY_TYPE = x.UNIVERSITY_TYPE,
-                UNIVERSITY_NAME = x.UNIVERSITY_CHT_NAME
-            }).AsQueryable();
+            BrowseView.UniversityList = UniversityMtl.GetUniversityList();
 
             //地區&縣市
             BrowseView.City_LIST = (from stat in HeipDb.OPENDATA_AREA_SCHOOL_REPORT_VIEW
