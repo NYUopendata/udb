@@ -1,28 +1,20 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Student.OpenData;
 using IP_Web.Service.Base.BaseModel;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Student.OpenData.Interface;
 using IP_Web.Service.Student.OpenData.ViewModel;
-using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
-using Newtonsoft.Json;
-using IP_Web.ReportBase.MemoryCache;
 using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.ReportBase.PageParameter;
 using IP_Web.Service.Student.OpenData.ToruCard;
 using System.Web;
+using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class SirdStudySituationMinorService : FilterService<SirdStudySituationMinorViewModel, OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW, SirdStudySituationMinor>, ISirdStudySituationMinorService
+    public class SirdStudySituationMinorService : FilterService<SirdStudySituationMinorViewModel, OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW, SirdStudySituationMinor>, ISirdStudySituationMinorService, IReportBaseSetting, IReportTourCard
     {
         public SirdStudySituationMinorService()
             : this(new SirdStudySituationMinor())
@@ -33,7 +25,7 @@ namespace IP_Web.Service.Student.OpenData
             : base(obj)
         { }
 
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items ={" "
                                                       , "統計說明"
@@ -50,7 +42,7 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public string[] ExportSheetHeader(bool IsAuthenticated)
         {
             string[] sheet_header =  {ExportSheetFormName(IsAuthenticated)
                         ,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別"
@@ -58,14 +50,14 @@ namespace IP_Web.Service.Student.OpenData
             return sheet_header;
         }
 
-        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        public string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME"
                         , "D_6_COUNT", "D_7_COUNT", "D_8_COUNT" };
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
+        public string ExportSheetFormName(bool IsAuthenticated)
         {
             return "學7.修讀輔系人次-以「系(所)」統計";
         }
@@ -133,7 +125,7 @@ namespace IP_Web.Service.Student.OpenData
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.SORTING_CODE);
         }
 
-        public override CardModel GetTourCard(string Card, string Parameter)
+        public CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<SirdStudySituationMinorViewModel> FilterCard = FilterExecuting(Parameter);
             SirdStudySituationMinorCardModel card = new SirdStudySituationMinorCardModel();

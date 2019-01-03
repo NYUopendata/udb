@@ -1,25 +1,21 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.School.OpenData;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.ReportBase.PageParameter;
 using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.School.OpenData.Interface;
 using IP_Web.Service.School.OpenData.ViewModel;
 using IP_Web.Service.School.OpenDataPageParameter;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class SirdGraduateEarnService : FilterService<SirdGraduateEarnViewModel, OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW, SirdGraduateEarn>, ISirdGraduateEarnService
+    public class SirdGraduateEarnService : FilterService<SirdGraduateEarnViewModel, OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW, SirdGraduateEarn>
+        , ISirdGraduateEarnService, IReportBaseSetting
     {
         public SirdGraduateEarnService()
             : this(new SirdGraduateEarn())
@@ -30,7 +26,7 @@ namespace IP_Web.Service.School.OpenData
             : base(obj)
         { }
 
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items =  {" "
                                                     , "統計說明"
@@ -53,7 +49,7 @@ namespace IP_Web.Service.School.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public string[] ExportSheetHeader(bool IsAuthenticated)
         {
             string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼","系所名稱","學制班別(日間)"
                         ,"畢業專業學分數","畢業通識/共同學分數","畢業實習學分數","畢業其他畢業學分數","畢業總學分數"
@@ -61,7 +57,7 @@ namespace IP_Web.Service.School.OpenData
             return sheet_header;
         }
 
-        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        public string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID","ISCED_NAME","HEIP_SYSTEM_NAME"
                         , "D_5_COUNT", "D_6_COUNT","D_7_COUNT","D_8_COUNT","D_9_COUNT"
@@ -69,7 +65,7 @@ namespace IP_Web.Service.School.OpenData
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
+        public string ExportSheetFormName(bool IsAuthenticated)
         {
             return "校3.日間學士班以下畢業學分結構-以「系(所)」統計";
         }
@@ -115,11 +111,6 @@ namespace IP_Web.Service.School.OpenData
                 base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID).ThenBy(x => x.ISCED_ID).ThenBy(x => x.SORTING_CODE);
-        }
-
-        public override CardModel GetTourCard(string Card, string Parameter)
-        {
-            throw new NotImplementedException();
         }
     }
 }

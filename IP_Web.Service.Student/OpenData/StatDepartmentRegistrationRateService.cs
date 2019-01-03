@@ -1,26 +1,20 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Student.OpenData;
 using IP_Web.Service.Base.BaseModel;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Student.OpenData.Interface;
 using IP_Web.Service.Student.OpenData.ViewModel;
-using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.ReportBase.PageParameter;
 using IP_Web.Service.Student.OpenData.ToruCard;
 using System.Web;
+using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatDepartmentRegistrationRateService : FilterService<StatDepartmentRegistrationRateViewModel, OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW, StatDepartmentRegistrationRate>, IStatDepartmentRegistrationRateService
+    public class StatDepartmentRegistrationRateService : FilterService<StatDepartmentRegistrationRateViewModel, OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW, StatDepartmentRegistrationRate>, IStatDepartmentRegistrationRateService, IReportBaseSetting, IReportTourCard
     {
         public StatDepartmentRegistrationRateService()
             : this(new StatDepartmentRegistrationRate())
@@ -31,13 +25,7 @@ namespace IP_Web.Service.Student.OpenData
             : base(obj)
         { }
 
-        //public override StatDepartmentRegistrationRateViewModel GetSingle(string pk)
-        //{
-        //    StatDepartmentRegistrationRateViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-        //    return model;
-        //}
-
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items = {" "
                                                       , "統計說明"
@@ -65,20 +53,20 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public string[] ExportSheetHeader(bool IsAuthenticated)
         {
             string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "日間/進修", "學制班別"
                     , "當學年度總量內核定新生招生名額(A)", "當學年度新生保留入學資格人數(B)","當學年度總量內新生招生核定名額之實際註冊人數(C)","當學年度新生註冊率(%)D=〔C/(A-B)〕＊100％","系所招生特色說明","招生特色說明資訊網" };
             return sheet_header;
         }
 
-        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        public string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "ISCED_ID", "ISCED_NAME", "DNS_NAME", "HEIP_SYSTEM_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT" };
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
+        public string ExportSheetFormName(bool IsAuthenticated)
         {
             return "學12-1.新生註冊率-以「系(所)」統計";
         }
@@ -146,7 +134,7 @@ namespace IP_Web.Service.Student.OpenData
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.SORTING_CODE);
         }
 
-        public override CardModel GetTourCard(string Card, string Parameter)
+        public CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<StatDepartmentRegistrationRateViewModel> FilterCard = FilterExecuting(Parameter);
             StatDepartmentRegistrationRateCardModel card = new StatDepartmentRegistrationRateCardModel();

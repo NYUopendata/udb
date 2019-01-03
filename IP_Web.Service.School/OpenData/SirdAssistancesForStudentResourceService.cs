@@ -1,27 +1,20 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.School.OpenData;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.ReportBase.PageParameter;
 using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.School.OpenData.Interface;
 using IP_Web.Service.School.OpenData.ToruCard;
 using IP_Web.Service.School.OpenData.ViewModel;
 using IP_Web.Service.School.OpenDataPageParameter;
-using Newtonsoft.Json;
-using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class SirdAssistancesForStudentResourceService : FilterService<SirdAssistancesForStudentResourceViewModel, OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW, SirdAssistancesForStudentResource>, ISirdAssistancesForStudentResourceService
+    public class SirdAssistancesForStudentResourceService : FilterService<SirdAssistancesForStudentResourceViewModel, OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW, SirdAssistancesForStudentResource>, ISirdAssistancesForStudentResourceService, IReportBaseSetting, IReportTourCard
     {
         public SirdAssistancesForStudentResourceService()
             : this(new SirdAssistancesForStudentResource())
@@ -32,7 +25,7 @@ namespace IP_Web.Service.School.OpenData
             : base(obj)
         { }
 
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items =   {" "
                                                       , "統計說明"
@@ -51,20 +44,20 @@ namespace IP_Web.Service.School.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public string[] ExportSheetHeader(bool IsAuthenticated)
         {
             string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "生活助學金", "緊急紓困助學金", "住宿優惠"
                     , "工讀助學金", "研究生獎助學金" };
             return sheet_header;
         }
 
-        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        public string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT" };
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
+        public string ExportSheetFormName(bool IsAuthenticated)
         {
             return "校11.學校以「自籌經費」提供學生之助學金額-以「校」統計";
         }
@@ -104,7 +97,7 @@ namespace IP_Web.Service.School.OpenData
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
         }
 
-        public override CardModel GetTourCard(string Card, string Parameter)
+        public CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<SirdAssistancesForStudentResourceViewModel> FilterCard = FilterExecuting(Parameter);
             SirdAssistancesForStudentResourceCardModel card = new SirdAssistancesForStudentResourceCardModel();

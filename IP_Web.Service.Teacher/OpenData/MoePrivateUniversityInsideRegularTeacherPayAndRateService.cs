@@ -1,25 +1,20 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Teacher.OpenData;
 using IP_Web.Service.Base.BaseModel;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Teacher.OpenData.Interface;
 using IP_Web.Service.Teacher.OpenData.ViewModel;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Teacher.PageParameter;
 using IP_Web.ReportBase.PageParameter;
 using System.Web;
+using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class MoePrivateUniversityInsideRegularTeacherPayAndRateService : FilterService<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, MoePrivateUniversityInsideRegularTeacherPayAndRate>, IMoePrivateUniversityInsideRegularTeacherPayAndRateService
+    public class MoePrivateUniversityInsideRegularTeacherPayAndRateService : FilterService<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, MoePrivateUniversityInsideRegularTeacherPayAndRate>, IMoePrivateUniversityInsideRegularTeacherPayAndRateService, IReportBaseSetting
     {
         public MoePrivateUniversityInsideRegularTeacherPayAndRateService()
             : this(new MoePrivateUniversityInsideRegularTeacherPayAndRate())
@@ -30,13 +25,7 @@ namespace IP_Web.Service.Teacher.OpenData
             : base(obj)
         { }
 
-        //     public override SirdUniversityOutsideTeacherAndRateViewModel GetSingle(string pk)
-        //     {
-        //SirdUniversityOutsideTeacherAndRateViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-        //         return model;
-        //     }
-
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items = {" "
                                                       , "統計說明"
@@ -55,19 +44,19 @@ namespace IP_Web.Service.Teacher.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public string[] ExportSheetHeader(bool IsAuthenticated)
         {
             string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱"
                         , "編制內專任教師支給數額情形-教授-平均支給數額", "編制內專任教師支給數額情形-教授-與公立學校支給數額相較之比率(%)"
-						, "編制內專任教師支給數額情形-副教授-平均支給數額", "編制內專任教師支給數額情形-副教授-與公立學校支給數額相較之比率(%)"
-						, "編制內專任教師支給數額情形-助理教授-平均支給數額", "編制內專任教師支給數額情形-助理教授-與公立學校支給數額相較之比率(%)"
-						, "編制內專任教師支給數額情形-講師-平均支給數額", "編制內專任教師支給數額情形-講師-與公立學校支給數額相較之比率(%)"
-				};
+                        , "編制內專任教師支給數額情形-副教授-平均支給數額", "編制內專任教師支給數額情形-副教授-與公立學校支給數額相較之比率(%)"
+                        , "編制內專任教師支給數額情形-助理教授-平均支給數額", "編制內專任教師支給數額情形-助理教授-與公立學校支給數額相較之比率(%)"
+                        , "編制內專任教師支給數額情形-講師-平均支給數額", "編制內專任教師支給數額情形-講師-與公立學校支給數額相較之比率(%)"
+                };
 
             return sheet_header;
         }
 
-        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        public string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
                         ,  "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT"
@@ -76,7 +65,7 @@ namespace IP_Web.Service.Teacher.OpenData
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
+        public string ExportSheetFormName(bool IsAuthenticated)
         {
             return "教9. 私立學校編制內專任教師平均支給數額與公立學校支給數額比較表-以「校」統計";
         }
@@ -116,11 +105,6 @@ namespace IP_Web.Service.Teacher.OpenData
                 base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
-        }
-
-        public override CardModel GetTourCard(string Card, string Parameter)
-        {
-            throw new NotImplementedException();
         }
     }
 }

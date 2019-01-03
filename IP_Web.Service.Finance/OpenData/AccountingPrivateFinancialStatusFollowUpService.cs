@@ -1,8 +1,7 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Finance.OpenData;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.Finance.OpenData.Interface;
 using IP_Web.Service.Finance.OpenData.PageParameter;
@@ -10,16 +9,13 @@ using IP_Web.Service.Finance.OpenData.ViewModel;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 using System.Web;
 
 namespace IP_Web.Service.Finance.OpenData
 {
-    public class AccountingPrivateFinancialStatusFollowUpService : FilterService<AccountingPrivateFinancialStatusFollowUpViewModel, OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW, AccountingPrivateFinancialStatusFollowUp>, IAccountingPrivateFinancialStatusFollowUpService
+    public class AccountingPrivateFinancialStatusFollowUpService : FilterService<AccountingPrivateFinancialStatusFollowUpViewModel, OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW, AccountingPrivateFinancialStatusFollowUp>
+        , IAccountingPrivateFinancialStatusFollowUpService, IReportBaseSetting
     {
         public AccountingPrivateFinancialStatusFollowUpService()
             : this(new AccountingPrivateFinancialStatusFollowUp())
@@ -30,7 +26,7 @@ namespace IP_Web.Service.Finance.OpenData
             : base(obj)
         { }
 
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items =  {" "
                                                     , "統計說明"
@@ -55,7 +51,7 @@ namespace IP_Web.Service.Finance.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public string[] ExportSheetHeader(bool IsAuthenticated)
         {
             string[] sheet_header =  {ExportSheetFormName(IsAuthenticated), "查核年度","設立別","學校類別" , "學校統計處代碼","學校名稱"
                         , "受查範圍(學年度)" , "未發現重大異常情形"
@@ -66,7 +62,7 @@ namespace IP_Web.Service.Finance.OpenData
             return sheet_header;
         }
 
-        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        public string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","AUDIT_RANGE", "D_5_COUNT", "D_6_COUNT"
                         , "D_7_COUNT", "D_8_COUNT"
@@ -74,7 +70,7 @@ namespace IP_Web.Service.Finance.OpenData
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
+        public string ExportSheetFormName(bool IsAuthenticated)
         {
             return "財2-9.查核私立各校財務狀況結果及追蹤辦理情形-以「校」統計";
         }
@@ -110,11 +106,6 @@ namespace IP_Web.Service.Finance.OpenData
                 base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
-        }
-
-        public override CardModel GetTourCard(string Card, string Parameter)
-        {
-            throw new NotImplementedException();
         }
     }
 }

@@ -1,26 +1,19 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Student.OpenData;
-using IP_Web.Extension.Pagination;
 using IP_Web.Service.Base.BaseModel;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Student.OpenData.Interface;
 using IP_Web.Service.Student.OpenData.ViewModel;
-using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
-using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.ReportBase.PageParameter;
 using System.Web;
+using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class SirdFreshmanSourceService : FilterService<SirdFreshmanSourceViewModel, OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW, SirdFreshmanSource>, ISirdFreshmanSourceService
+    public class SirdFreshmanSourceService : FilterService<SirdFreshmanSourceViewModel, OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW, SirdFreshmanSource>
+        , ISirdFreshmanSourceService, IReportBaseSetting
     {
         public SirdFreshmanSourceService()
             : this(new SirdFreshmanSource())
@@ -31,13 +24,7 @@ namespace IP_Web.Service.Student.OpenData
             : base(obj)
         { }
 
-        //public override SirdFreshmanSourceViewModel GetSingle(string pk)
-        //      {
-        //          SirdFreshmanSourceViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-        //          return model;
-        //      }
-
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items =  {" "
                                                       , "統計說明"
@@ -54,21 +41,21 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public string[] ExportSheetHeader(bool IsAuthenticated)
         {
             string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","學制班別", "縣市別", "區/鄉/鎮/市", "日間學制學士班(含副學士)一年級入學新生人數小計"
                     , "日間學制學士班(含副學士)一年級入學新生人數男", "日間學制學士班(含副學士)一年級入學新生人數女" };
             return sheet_header;
         }
 
-        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        public string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","HEIP_SYSTEM_NAME", "CITY", "TOWN"
                         , "D_6_COUNT", "D_7_COUNT", "D_8_COUNT" };
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
+        public string ExportSheetFormName(bool IsAuthenticated)
         {
             return "學15.日間學制學士班(含副學士)一年級入學新生來源表-以「校(含學制班別)」統計";
         }
@@ -133,11 +120,6 @@ namespace IP_Web.Service.Student.OpenData
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.CITY).ThenBy(x => x.TOWN).ThenBy(x => x.SORTING_CODE);
-        }
-
-        public override CardModel GetTourCard(string Card, string Parameter)
-        {
-            throw new NotImplementedException();
         }
     }
 }

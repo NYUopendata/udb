@@ -1,27 +1,20 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Finance.OpenData;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.ReportBase.PageParameter;
 using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.Finance.OpenData.Interface;
 using IP_Web.Service.Finance.OpenData.PageParameter;
 using IP_Web.Service.Finance.OpenData.ToruCard;
 using IP_Web.Service.Finance.OpenData.ViewModel;
 using Newtonsoft.Json;
-using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 using System.Web;
 
 namespace IP_Web.Service.Finance.OpenData
 {
-    public class AccountingPrivateTuitionsFeesIncomeService : FilterService<AccountingTuitionsFeesIncomeViewModel, OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW, AccountingTuitionsFeesIncome>, IAccountingTuitionsFeesIncomeService
+    public class AccountingPrivateTuitionsFeesIncomeService : FilterService<AccountingTuitionsFeesIncomeViewModel, OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW, AccountingTuitionsFeesIncome>, IAccountingTuitionsFeesIncomeService, IReportBaseSetting, IReportTourCard
     {
         public AccountingPrivateTuitionsFeesIncomeService()
             : this(new AccountingTuitionsFeesIncome())
@@ -32,7 +25,7 @@ namespace IP_Web.Service.Finance.OpenData
     : base(obj)
         { }
 
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items =   {" "
                                                       , "統計說明"
@@ -49,19 +42,19 @@ namespace IP_Web.Service.Finance.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public string[] ExportSheetHeader(bool IsAuthenticated)
         {
             string[] sheet_header = { ExportSheetFormName(IsAuthenticated), "年度別", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "學雜費收入(單位：千元)", "業務總收入(總收入)(單位：千元)", "學雜費收入占總收入之比率(%)" };
             return sheet_header;
         }
 
-        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        public string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT" };
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
+        public string ExportSheetFormName(bool IsAuthenticated)
         {
             return "財2-2.私立學校學雜費收入占總收入比率-以「校」統計";
         }
@@ -105,7 +98,7 @@ namespace IP_Web.Service.Finance.OpenData
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
         }
 
-        public override CardModel GetTourCard(string Card, string Parameter)
+        public CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterCard = FilterExecuting(Parameter);
 

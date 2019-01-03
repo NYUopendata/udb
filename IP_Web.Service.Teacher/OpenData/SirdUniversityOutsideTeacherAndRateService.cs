@@ -1,25 +1,21 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Teacher.OpenData;
 using IP_Web.Service.Base.BaseModel;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Teacher.OpenData.Interface;
 using IP_Web.Service.Teacher.OpenData.ViewModel;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Teacher.PageParameter;
 using IP_Web.ReportBase.PageParameter;
 using System.Web;
+using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class SirdUniversityOutsideTeacherAndRateService : FilterService<SirdUniversityOutsideTeacherAndRateViewModel, OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW, SirdUniversityOutsideTeacherAndRate>, ISirdUniversityOutsideTeacherAndRateService
+    public class SirdUniversityOutsideTeacherAndRateService : FilterService<SirdUniversityOutsideTeacherAndRateViewModel, OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW, SirdUniversityOutsideTeacherAndRate>
+        , ISirdUniversityOutsideTeacherAndRateService, IReportBaseSetting
     {
         public SirdUniversityOutsideTeacherAndRateService()
             : this(new SirdUniversityOutsideTeacherAndRate())
@@ -30,13 +26,7 @@ namespace IP_Web.Service.Teacher.OpenData
             : base(obj)
         { }
 
-        //     public override SirdUniversityOutsideTeacherAndRateViewModel GetSingle(string pk)
-        //     {
-        //SirdUniversityOutsideTeacherAndRateViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-        //         return model;
-        //     }
-
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items = {" "
                                                       , "統計說明"
@@ -52,7 +42,7 @@ namespace IP_Web.Service.Teacher.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public string[] ExportSheetHeader(bool IsAuthenticated)
         {
             string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱"
                         , "專任教師數(不含其他教師)"
@@ -62,12 +52,12 @@ namespace IP_Web.Service.Teacher.OpenData
                         , "編制外(專案教師、專業技術人員、專業技術教師)專任教師數(不包括其他教師)-助理教授"
                         , "編制外(專案教師、專業技術人員、專業技術教師)專任教師數(不包括其他教師)-講師"
                         , "編制外專任教師比率(%)"
-				};
+                };
 
             return sheet_header;
         }
 
-        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        public string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
                         ,  "D_5_COUNT"
@@ -77,7 +67,7 @@ namespace IP_Web.Service.Teacher.OpenData
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
+        public string ExportSheetFormName(bool IsAuthenticated)
         {
             return "教11. 編制外專任教師數及其比率-以「校」統計";
         }
@@ -115,11 +105,6 @@ namespace IP_Web.Service.Teacher.OpenData
                 base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
-        }
-
-        public override CardModel GetTourCard(string Card, string Parameter)
-        {
-            throw new NotImplementedException();
         }
     }
 }

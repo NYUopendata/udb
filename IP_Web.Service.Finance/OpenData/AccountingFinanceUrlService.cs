@@ -1,8 +1,8 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Finance.OpenData;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.Finance.OpenData.Interface;
 using IP_Web.Service.Finance.OpenData.PageParameter;
@@ -13,14 +13,12 @@ using System.Collections.Generic;
 using System.Data.Entity;
 using System.Globalization;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 using System.Web;
 
 namespace IP_Web.Service.Finance.OpenData
 {
-    public class AccountingFinanceUrlService : FilterService<AccountingFinanceUrlViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW, AccountingFinanceUrl>, IAccountingFinanceUrlService
+    public class AccountingFinanceUrlService : FilterService<AccountingFinanceUrlViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW, AccountingFinanceUrl>
+        , IAccountingFinanceUrlService, IReportBaseSetting
     {
         public AccountingFinanceUrlService()
             : this(new AccountingFinanceUrl())
@@ -31,7 +29,7 @@ namespace IP_Web.Service.Finance.OpenData
             : base(obj)
         { }
 
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             var webTable = ContextManager.GetObjectSet(new ACCOUNTING_WEB_ADDRESS(), ContextManager.DataAccessHeip).Where(x => x.ACTIVE.Equals("Y")).AsNoTracking().ToList();
             string sUpdateTime = (from A in webTable
@@ -44,33 +42,31 @@ namespace IP_Web.Service.Finance.OpenData
 
             sUpdateTime = (String.Format(" {0}年{1}月{2}日", cal.GetYear(datetime), datetime.Month, datetime.Day));
 
-			string[] arStats_Items =   {" "
-													, "統計說明"
-													, "一、設立別：係指【國立】大學校院等分類。"
-													, "二、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
-													, "三、學校名稱：係指【學校校名】。"
-													,"四、財務報表公告網址：係指學校財務報表公告網址。"
-													, "五、資料來源：資料由【教育部會計處】提供，並以學校決算數為主。"
-													, "六、備註：本表不包括臺北市立大學資訊。"
-						};
-			return arStats_Items;
+            string[] arStats_Items =   {" "
+                                                    , "統計說明"
+                                                    , "一、設立別：係指【國立】大學校院等分類。"
+                                                    , "二、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
+                                                    , "三、學校名稱：係指【學校校名】。"
+                                                    ,"四、財務報表公告網址：係指學校財務報表公告網址。"
+                                                    , "五、資料來源：資料由【教育部會計處】提供，並以學校決算數為主。"
+                                                    , "六、備註：本表不包括臺北市立大學資訊。"
+                        };
+            return arStats_Items;
+        }
 
-
-		}
-
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public string[] ExportSheetHeader(bool IsAuthenticated)
         {
             string[] sheet_header = { ExportSheetFormName(IsAuthenticated), "設立別", "學校類別", "學校統計處代碼", "學校名稱", "財務報告公告網址" };
             return sheet_header;
         }
 
-        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        public string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "URL" };
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
+        public string ExportSheetFormName(bool IsAuthenticated)
         {
             return "財1-4.國立學校財務報表公告網址";
         }
@@ -109,11 +105,6 @@ namespace IP_Web.Service.Finance.OpenData
             else
                 FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Public"));
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
-        }
-
-        public override CardModel GetTourCard(string Card, string Parameter)
-        {
-            throw new NotImplementedException();
         }
     }
 }

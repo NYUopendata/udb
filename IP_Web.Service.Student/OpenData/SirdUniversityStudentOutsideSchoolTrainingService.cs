@@ -1,26 +1,20 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Student.OpenData;
-using IP_Web.Extension.Pagination;
 using IP_Web.Service.Base.BaseModel;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Student.OpenData.Interface;
 using IP_Web.Service.Student.OpenData.ViewModel;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
-using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.ReportBase.PageParameter;
 using System.Web;
+using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class SirdUniversityStudentOutsideSchoolTrainingService : FilterService<SirdUniversityStudentOutsideSchoolTrainingViewModel, OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW, SirdUniversityStudentOutsideSchoolTraining>, ISirdUniversityStudentOutsideSchoolTrainingService
+    public class SirdUniversityStudentOutsideSchoolTrainingService : FilterService<SirdUniversityStudentOutsideSchoolTrainingViewModel, OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW, SirdUniversityStudentOutsideSchoolTraining>
+        , ISirdUniversityStudentOutsideSchoolTrainingService, IReportBaseSetting
     {
         public SirdUniversityStudentOutsideSchoolTrainingService()
             : this(new SirdUniversityStudentOutsideSchoolTraining())
@@ -31,13 +25,7 @@ namespace IP_Web.Service.Student.OpenData
             : base(obj)
         { }
 
-        //public override SirdUniversityStudentOutsideSchoolTrainingViewModel GetSingle(string pk)
-        //{
-        //    SirdUniversityStudentOutsideSchoolTrainingViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-        //    return model;
-        //}
-
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items =  {" "
                                                       , "統計說明"
@@ -65,21 +53,21 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public string[] ExportSheetHeader(bool IsAuthenticated)
         {
             string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "系所代碼", "系所名稱","學制班別", "實習屬性", "實習場所國家(地區)區域別", "實習場所"
                     , "實習時間", "實習人數(次)", "實習總時數" };
             return sheet_header;
         }
 
-        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        public string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "ISCED_ID", "ISCED_NAME","HEIP_SYSTEM_NAME","TRAINING_CREDIT","AREA"
                         ,"TRAINING_AREA", "TRAINING_PERIOD", "D_6_COUNT", "D_7_COUNT" };
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
+        public string ExportSheetFormName(bool IsAuthenticated)
         {
             return "學17-2.日間學士班以下學生校外實習情形-以「校(含學制班別)」統計";
         }
@@ -144,11 +132,6 @@ namespace IP_Web.Service.Student.OpenData
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.AREA_ID).ThenBy(x => x.SORTING_CODE);
-        }
-
-        public override CardModel GetTourCard(string Card, string Parameter)
-        {
-            throw new NotImplementedException();
         }
     }
 }

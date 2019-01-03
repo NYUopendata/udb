@@ -38,11 +38,11 @@ namespace OpenData.Controllers.Report.Research
 
         public override string RptType => "研究類";
 
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+
+
+
 
         public override string CardForm => "_PartialSirdIndustryCooperativeResearchProjectCard";
 

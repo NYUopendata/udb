@@ -1,28 +1,21 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Student.OpenData;
-using IP_Web.Extension.Pagination;
 using IP_Web.Service.Base.BaseModel;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Student.OpenData.Interface;
 using IP_Web.Service.Student.OpenData.ViewModel;
-using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.ReportBase.PageParameter;
 using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Student.OpenData.ToruCard;
-using Newtonsoft.Json;
 using System.Web;
+using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatStudentService : FilterService<StatStudentViewModel, OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW, StatStudent>, IStatStudentService
+    public class StatStudentService : FilterService<StatStudentViewModel, OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW, StatStudent>
+        , IStatStudentService, IReportBaseSetting, IReportTourCard
     {
         public StatStudentService()
             : this(new StatStudent())
@@ -34,7 +27,7 @@ namespace IP_Web.Service.Student.OpenData
         {
         }
 
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items =  {" "
                                                       , "統計說明"
@@ -56,21 +49,21 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public string[] ExportSheetHeader(bool IsAuthenticated)
         {
             string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別", "在學學生數小計"
                     , "在學學生數男", "在學學生數女" };
             return sheet_header;
         }
 
-        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        public string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME"
                         , "D_6_COUNT", "D_7_COUNT", "D_8_COUNT" };
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
+        public string ExportSheetFormName(bool IsAuthenticated)
         {
             return "學1-1.正式學籍在學學生人數-以「系(所)」統計";
         }
@@ -122,13 +115,7 @@ namespace IP_Web.Service.Student.OpenData
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.SORTING_CODE);
         }
 
-        /// <summary>
-        /// GetTourCard新增高雄科技大學三校判斷，若為三校，則再次篩選統計處學校代碼
-        /// </summary>
-        /// <param name="Card"></param>
-        /// <param name="Parameter"></param>
-        /// <returns></returns>
-        public override CardModel GetTourCard(string Card, string Parameter)
+        public CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<StatStudentViewModel> FilterCard = FilterExecuting(Parameter);
             StatStudentCardModel card = new StatStudentCardModel();

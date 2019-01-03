@@ -16,29 +16,19 @@ namespace IP_Web.Service.Base.BaseModel
       where TRepository : RepositoryBase<TEntity>
     where TEntity : class
     {
-
-
-        public abstract string[] ExportStatisticalDefinition(bool IsAuthenticated);
-
-        public abstract string[] ExportSheetHeader(bool IsAuthenticated);
-
-        public abstract string[] ExportSheetColumn(bool IsAuthenticated);
-
-        public abstract string ExportSheetFormName(bool IsAuthenticated);
-
         public TRepository Entity;
 
-        public int CurrentPageNumber { get ; set ; }
-        public int CurrentPageSize { get ; set ; }
+        public int CurrentPageNumber { get; set; }
+        public int CurrentPageSize { get; set; }
 
-        private  IEnumerable<TViewModel> _FilterResult { get; set; }
+        private IEnumerable<TViewModel> _FilterResult { get; set; }
 
         public IEnumerable<TViewModel> FilterResult => _FilterResult;
 
         public void AddCondition(Expression<Func<TViewModel, bool>> Column)
         {
             if (_FilterResult is null)
-                _FilterResult = GetAllbyMemory(ExportSheetFormName(true), null);
+                _FilterResult = GetAllbyMemory(Entity.GetType().ToString(), null);
             _FilterResult = _FilterResult.AsQueryable().Where(Column).ToList();
         }
 
@@ -89,7 +79,5 @@ namespace IP_Web.Service.Base.BaseModel
                 obj = MemoryCache.Cache.Get(itemName, () => this.GetAll());
             return obj;
         }
-
-        public abstract CardModel GetTourCard(string Card, string Parameter);
     }
 }

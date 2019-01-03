@@ -1,25 +1,20 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Student.OpenData;
 using IP_Web.Service.Base.BaseModel;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Student.OpenData.Interface;
 using IP_Web.Service.Student.OpenData.ViewModel;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.ReportBase.PageParameter;
 using System.Web;
+using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatStudentForeignService : FilterService<StatStudentForeignViewModel, OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW, StatStudentForeign>, IStatStudentForeignService
+    public class StatStudentForeignService : FilterService<StatStudentForeignViewModel, OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW, StatStudentForeign>, IStatStudentForeignService, IReportBaseSetting
     {
         public StatStudentForeignService()
             : this(new StatStudentForeign())
@@ -30,48 +25,41 @@ namespace IP_Web.Service.Student.OpenData
             : base(obj)
         { }
 
-        //public override StatStudentForeignViewModel GetSingle(string pk)
-        //{
-        //    StatStudentForeignViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-        //    return model;
-        //}
-
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
-			string[] arStats_Items =  {" "
-													, "統計說明"
-													, "一、學年度：係指【學年度】為篩選條件。"
-													, "二、設立別：係指【公立、私立】大學校院等分類。"
-													, "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
-													, "四、學校名稱：係指【學校校名】。"
-													, "五、系所名稱：係指【學校系、所、學位學程】之名稱。"
-													, "六、學制班別(日間)：係指日間【二專(日間)、五專、學士班(日間)、碩士班(日間)、博士班】等學制班別；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
-													, "七、外國學生人數：本表外國學生數包含外籍生及雙聯學制之外國學生【男、女】數(不含境外專班之外國學生)："
-													,"1.	外國學生：係指未具僑生身分，依「外國學生來臺就學辦法」或依國內一般升學管道入學，並具正式學籍之外國學生。"
-													,"2.	雙聯學制：係指國內各大學校院透過與國外大學建立學術合作關係簽訂合作合約，並符合「大學辦理國外學歷採認辦法」之相關規定者，且於二校當地修習學分數，累計須各達獲頒學位所需總學分數之1/3以上，同時符合「大學辦理國外學歷採認辦法」第6條修讀期間之規定，並由二校各頒或共頒合乎各校所遵行之教育法令之學位。"
+            string[] arStats_Items =  {" "
+                                                    , "統計說明"
+                                                    , "一、學年度：係指【學年度】為篩選條件。"
+                                                    , "二、設立別：係指【公立、私立】大學校院等分類。"
+                                                    , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
+                                                    , "四、學校名稱：係指【學校校名】。"
+                                                    , "五、系所名稱：係指【學校系、所、學位學程】之名稱。"
+                                                    , "六、學制班別(日間)：係指日間【二專(日間)、五專、學士班(日間)、碩士班(日間)、博士班】等學制班別；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
+                                                    , "七、外國學生人數：本表外國學生數包含外籍生及雙聯學制之外國學生【男、女】數(不含境外專班之外國學生)："
+                                                    ,"1.	外國學生：係指未具僑生身分，依「外國學生來臺就學辦法」或依國內一般升學管道入學，並具正式學籍之外國學生。"
+                                                    ,"2.	雙聯學制：係指國內各大學校院透過與國外大學建立學術合作關係簽訂合作合約，並符合「大學辦理國外學歷採認辦法」之相關規定者，且於二校當地修習學分數，累計須各達獲頒學位所需總學分數之1/3以上，同時符合「大學辦理國外學歷採認辦法」第6條修讀期間之規定，並由二校各頒或共頒合乎各校所遵行之教育法令之學位。"
 
-													, "八、外國學生人數之在學比率(%)：係指學校【日間學制外國學生人數】占【日間學制在學學生數】之比率。"
-													,"九、資料來源：資料由【教育部統計處】提供，以每年10月15日為統計基準日，外國學生（含雙聯學制生）由「全國大專校院境外生資料管理資訊系統」產出。"
-						};
-			return arStats_Items;
+                                                    , "八、外國學生人數之在學比率(%)：係指學校【日間學制外國學生人數】占【日間學制在學學生數】之比率。"
+                                                    ,"九、資料來源：資料由【教育部統計處】提供，以每年10月15日為統計基準日，外國學生（含雙聯學制生）由「全國大專校院境外生資料管理資訊系統」產出。"
+                        };
+            return arStats_Items;
+        }
 
-		}
-
-		public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public string[] ExportSheetHeader(bool IsAuthenticated)
         {
             string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別(日間)", "外國學生人數小計"
                     , "外國學生人數男", "外國學生人數女","外國學生人數之在學比率(%)" };
             return sheet_header;
         }
 
-        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        public string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME"
                         , "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT"};
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
+        public string ExportSheetFormName(bool IsAuthenticated)
         {
             return "學3-2.外國學生數及其在學比率-以「系(所)」統計";
         }
@@ -133,11 +121,6 @@ namespace IP_Web.Service.Student.OpenData
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.SORTING_CODE);
-        }
-
-        public override CardModel GetTourCard(string Card, string Parameter)
-        {
-            throw new NotImplementedException();
         }
     }
 }

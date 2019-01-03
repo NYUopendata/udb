@@ -37,11 +37,11 @@ namespace OpenData.Controllers.Report.Teahcer
 
         public override string RptType => "教職類";
 
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
 
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
+
+
+
 
         public override string CardForm => "_PartialStatPartTimeTeacherCard";
 

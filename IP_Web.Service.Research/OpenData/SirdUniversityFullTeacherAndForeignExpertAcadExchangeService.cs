@@ -1,25 +1,20 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Research.OpenData;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.ReportBase.PageParameter;
 using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.Research.OpenData.Interface;
 using IP_Web.Service.Research.OpenData.PageParameter;
 using IP_Web.Service.Research.OpenData.ViewModel;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 using System.Web;
 
 namespace IP_Web.Service.Research.OpenData
 {
-    public class SirdUniversityFullTeacherAndForeignExpertAcadExchangeService : FilterService<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel, OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW, SirdUniversityFullTeacherAndForeignExpertAcadExchange>, ISirdUniversityFullTeacherAndForeignExpertAcadExchangeService
+    public class SirdUniversityFullTeacherAndForeignExpertAcadExchangeService : FilterService<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel, OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW, SirdUniversityFullTeacherAndForeignExpertAcadExchange>, ISirdUniversityFullTeacherAndForeignExpertAcadExchangeService, IReportBaseSetting
     {
         public SirdUniversityFullTeacherAndForeignExpertAcadExchangeService()
             : this(new SirdUniversityFullTeacherAndForeignExpertAcadExchange())
@@ -30,7 +25,7 @@ namespace IP_Web.Service.Research.OpenData
             : base(obj)
         { }
 
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items =
                         {
@@ -52,7 +47,7 @@ namespace IP_Web.Service.Research.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public string[] ExportSheetHeader(bool IsAuthenticated)
         {
             string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
                         ,"國家/地區別"
@@ -61,7 +56,7 @@ namespace IP_Web.Service.Research.OpenData
             return sheet_header;
         }
 
-        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        public string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
             ,"AREA"
@@ -70,7 +65,7 @@ namespace IP_Web.Service.Research.OpenData
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
+        public string ExportSheetFormName(bool IsAuthenticated)
         {
             return "研6-2. 學校及專任教師學術交流活動情形表-以「校」統計";
         }
@@ -107,11 +102,6 @@ namespace IP_Web.Service.Research.OpenData
                 base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
-        }
-
-        public override CardModel GetTourCard(string Card, string Parameter)
-        {
-            throw new NotImplementedException();
         }
     }
 }

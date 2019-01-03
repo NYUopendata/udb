@@ -52,17 +52,17 @@ namespace OpenData.Controllers.ReportBase
         /// <summary>
         /// 功能名稱
         /// </summary>
-        public abstract string FormName { get; }
+        public string FormName => ReportBaseSetting.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
 
         /// <summary>
         /// 匯出檔案表頭
         /// </summary>
-        public abstract string[] SheetHeader { get; }
+        public string[] SheetHeader => ReportBaseSetting.ExportSheetHeader(User.Identity.IsAuthenticated);
 
         /// <summary>
         /// 匯出檔案欄位
         /// </summary>
-        public abstract string[] SheetColumn { get; }
+        public string[] SheetColumn => ReportBaseSetting.ExportSheetColumn(User.Identity.IsAuthenticated);
 
         /// <summary>
         /// 頁面Model
@@ -70,6 +70,8 @@ namespace OpenData.Controllers.ReportBase
         public FormModel<TViewModel> FormModel { get; set; }
 
         protected IReportService<TViewModel> Service;
+        protected IReportBaseSetting ReportBaseSetting;
+        protected IReportTourCard ReportTourCard;
 
         /// <summary>
         /// 執行結果
@@ -87,6 +89,8 @@ namespace OpenData.Controllers.ReportBase
         public ReportBaseController(IFilterBaseService<TViewModel, TEntity, TRepository> objService)
         {
             Service = objService;
+            ReportBaseSetting = objService as IReportBaseSetting;
+            ReportTourCard = objService as IReportTourCard;
             FormModel = new FormModel<TViewModel>();
             result = new Result(true);
             FormModel.ControllerName = ControllerName;
@@ -147,7 +151,7 @@ namespace OpenData.Controllers.ReportBase
                 Param.PageNumber = 1;
             if (Param.PageSize.Equals(0))
                 Param.PageSize = 10;
-            CardModel card = Service.GetTourCard(Card, Parameter);
+            CardModel card = ReportTourCard.GetTourCard(Card, Parameter);
             List<string> Period = new List<string> { card.CurrentPeriod };
             Param.Year = Period.ToArray();
             string jsonParameter = JsonConvert.SerializeObject(Param);
@@ -229,7 +233,7 @@ namespace OpenData.Controllers.ReportBase
             TempData["Guid"] = handle;
             using (var memoryStream = new MemoryStream())
             {
-                ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", Service.ExportStatisticalDefinition(User.Identity.IsAuthenticated));
+                ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", ReportBaseSetting.ExportStatisticalDefinition(User.Identity.IsAuthenticated));
                 ExportFile.Save(memoryStream, fileType);
                 TempData[handle] = memoryStream.ToArray();
                 memoryStream.Close();

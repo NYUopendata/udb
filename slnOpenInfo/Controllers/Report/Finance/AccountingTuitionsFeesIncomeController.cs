@@ -38,12 +38,6 @@ namespace OpenData.Controllers.Report.Finance
 
         public override string RptType => "財務類";
 
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
-
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-
         public override string CardForm => "_PartialAccountingTuitionsFeesIncomeCard";
 
         public override Result Initial(FormDataRequest Parameter)

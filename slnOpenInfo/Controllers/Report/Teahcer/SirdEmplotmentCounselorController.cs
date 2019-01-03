@@ -38,26 +38,6 @@ namespace OpenData.Controllers.Report.Teahcer
 
         public override string RptType => "教職類";
 
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
-
-        public override string[] SheetHeader
-        {
-            get
-            {
-                string[] sheet_header = { this.FormName, "學年度", "學期", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "專任輔導人員數", "兼任輔導人員數", "專任就業輔導人員數", "兼任就業輔導人員數" };
-                return sheet_header;
-            }
-        }
-
-        public override string[] SheetColumn
-        {
-            get
-            {
-                string[] columnList = { "YEAR", "SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT" };
-                return columnList;
-            }
-        }
-
         public override string CardForm => "_PartialSirdEmplotmentCounselorCard";
 
         public override Result Initial(FormDataRequest Parameter)

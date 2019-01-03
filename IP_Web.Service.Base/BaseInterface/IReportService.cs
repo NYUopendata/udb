@@ -12,6 +12,11 @@ namespace IP_Web.Service.Base.BaseInterface
         int CurrentPageNumber { get; set; }
         int CurrentPageSize { get; set; }
 
+        IEnumerable<TViewModel> FilterExecuting(string Parameter);
+    }
+
+    public interface IReportBaseSetting
+    {
         string[] ExportStatisticalDefinition(bool IsAuthenticated);
 
         string[] ExportSheetHeader(bool IsAuthenticated);
@@ -19,9 +24,10 @@ namespace IP_Web.Service.Base.BaseInterface
         string[] ExportSheetColumn(bool IsAuthenticated);
 
         string ExportSheetFormName(bool IsAuthenticated);
+    }
 
-        IEnumerable<TViewModel> FilterExecuting(string Parameter);
-
+    public interface IReportTourCard
+    {
         CardModel GetTourCard(string Card, string Parameter);
     }
 }
