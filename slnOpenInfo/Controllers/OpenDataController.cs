@@ -79,11 +79,6 @@ namespace OpenData.Controllers
         /// 校務資料介紹
         /// </summary>
         /// <returns></returns>
-        [HttpGet]
-        public ActionResult Introduction()
-        {
-            return View();
-        }
 
         public ActionResult ISCEDDetailedList(string ISCEDId)
         {

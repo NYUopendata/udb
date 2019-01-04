@@ -23,14 +23,14 @@ namespace OpenData
             routes.MapRoute(
                 name: "OpenData",
                 url: "{action}",
-                defaults: new { controller = "OpenData", action = "Index", id = UrlParameter.Optional }, constraints: new { action = "(Index|Introduction)" },
+                defaults: new { controller = "OpenData", action = "Index", id = UrlParameter.Optional }, constraints: new { action = "(Index)" },
                 namespaces: new[] { "OpenData.Controllers" });
 
             ///相關連結、計畫緣起、網站導覽、聯絡我們、公告
             routes.MapRoute(
                 name: "Home",
                 url: "{action}",
-                defaults: new { controller = "Home", action = "Index", id = UrlParameter.Optional }, constraints: new { action = "(RelationLink|AboutProject|Sitemap|Contact|Notice|DataDownload)" }, namespaces: new[] { "OpenData.Controllers" });
+                defaults: new { controller = "Home", action = "Index", id = UrlParameter.Optional }, constraints: new { action = "(RelationLink|AboutProject|Sitemap|Contact|Notice|DataDownload|Introduction)" }, namespaces: new[] { "OpenData.Controllers" });
 
             ///快速查詢
             routes.MapRoute(

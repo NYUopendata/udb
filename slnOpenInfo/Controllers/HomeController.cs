@@ -24,13 +24,6 @@ namespace OpenData.Controllers
 {
     public class HomeController : Controller
     {
-        //private HeipEntities HeipDb = new HeipEntities();
-        private IPEntities IpDb = new IPEntities();
-
-        private HEIPEntities HeipDb = new HEIPEntities();
-
-        private ProjectEntities db = new ProjectEntities();
-
         private BrowseViewModels BrowseView = new BrowseViewModels();
 
         [CreateMenu]
@@ -91,8 +84,6 @@ namespace OpenData.Controllers
             return View();
         }
 
-        //資料下載
-
         //網站導覽
         public ActionResult Sitemap()
         {
@@ -107,11 +98,10 @@ namespace OpenData.Controllers
             return View();
         }
 
-        //public ActionResult MyView() //測試 使用get方式取值
-        //{
-        //    SelectModel m = new SelectModel();
-        //    m.Get_Area_test = "Female";
-        //    return View(m);
-        //}
+        [HttpGet]
+        public ActionResult Introduction()
+        {
+            return View();
+        }
     }
 }

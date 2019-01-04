@@ -2515,7 +2515,7 @@
     <Content Include="Views\Historical\DataDownload_From_105.cshtml" />
     <Content Include="Views\Home\MyView.cshtml" />
     <Content Include="Views\OpenData\Index.cshtml" />
-    <Content Include="Views\OpenData\Introduction.cshtml" />
+    <Content Include="Views\Home\Introduction.cshtml" />
     <Content Include="Views\Report\ReportCategories.cshtml" />
     <Content Include="Views\Report\DetailReportList.cshtml" />
     <Content Include="Views\Report\Student\_PartialStudentReportList.cshtml" />
