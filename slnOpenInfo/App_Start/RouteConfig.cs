@@ -40,15 +40,15 @@ namespace OpenData
 
             ///以地區查詢
             routes.MapRoute(
-                name: "SearchSchoolByArea",
+                name: "FindUniversityByArea",
                 url: "Area/{City_name}/{City_id}",
-                defaults: new { controller = "OpenData", action = "SearchSchoolByArea", id = UrlParameter.Optional }, constraints: new { }, namespaces: new[] { "OpenData.Controllers" });
+                defaults: new { controller = "OpenData", action = "FindUniversityByArea", id = UrlParameter.Optional }, constraints: new { }, namespaces: new[] { "OpenData.Controllers" });
 
             ///以學制查詢
             routes.MapRoute(
-                name: "SearchSchoolByEduSystem",
+                name: "FindUniversityByEduSystem",
                 url: "EduSystem/{HEIP_SYSTEM_NAME}/{HEIP_SYSTEM_ID}",
-                defaults: new { controller = "OpenData", action = "SearchSchoolByEduSystem", id = UrlParameter.Optional }, constraints: new { }, namespaces: new[] { "OpenData.Controllers" });
+                defaults: new { controller = "OpenData", action = "FindUniversityByEduSystem", id = UrlParameter.Optional }, constraints: new { }, namespaces: new[] { "OpenData.Controllers" });
 
             ///以領域查詢
             routes.MapRoute(
@@ -57,7 +57,8 @@ namespace OpenData
                 defaults: new { controller = "OpenData", action = "ISCEDDetailedList", id = UrlParameter.Optional }
                 , constraints: new
                 {
-                    ISCEDId = new ISCEDConstraint()
+                    ISCEDId = new ISCEDConstraint(),
+                    action = "(ISCEDDetailedList)"
                 }
                 , namespaces: new[] { "OpenData.Controllers" });
 

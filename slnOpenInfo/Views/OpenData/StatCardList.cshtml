@@ -36,21 +36,21 @@
             {
                 <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Degree" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("SearchSchoolByEduSystem","OpenData",new { HEIP_SYSTEM_ID=Model.EduSystemId, HEIP_SYSTEM_NAME=Model.EduSystemName})">@Model.EduSystemName</a>
+                <a href="@Url.Action("FindUniversityByEduSystem","OpenData",new { HEIP_SYSTEM_ID=Model.EduSystemId, HEIP_SYSTEM_NAME=Model.EduSystemName})">@Model.EduSystemName</a>
             }
             else if (!string.IsNullOrEmpty(Model.IscedName))
             {
                 <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("Discpline_List","Query",new { sDep_ID=Model.IscedId.Substring(0, 3) })">@(Model.IscedName)學門</a>
+                <a href="@Url.Action("ISCEDDetailedList","OpenData",new { ISCEDId=Model.IscedId.Substring(0, 3) })">@(Model.IscedName)學門</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("Discpline_To_Sch","Query",new { Dis_ID= Model.IscedId.Substring(0, 3),Dis_Name="N",sClass_ID=Model.IscedId,sClass_Name=Model.IscedName })">@(Model.IscedName)細學類</a>
+                <a href="@Url.Action("FindUniversityByISCED","OpenData",new { ISCED="ISCED",DiscplineId= Model.IscedId.Substring(0, 3),DiscplineName=Model.IscedName,ClassId=Model.IscedId,ClassName=Model.IscedName })">@(Model.IscedName)細學類</a>
             }
             else if (!string.IsNullOrEmpty(Model.AreaId))
             {
                 <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Area" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以地區查詢)</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("SearchSchoolByArea","OpenData",new { City_id= Model.AreaId,City_name=Model.AreaName})">@(Model.AreaName)</a>
+                <a href="@Url.Action("FindUniversityByArea","OpenData",new { City_id= Model.AreaId,City_name=Model.AreaName})">@(Model.AreaName)</a>
             }
             else
             {

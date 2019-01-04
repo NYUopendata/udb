@@ -2529,8 +2529,8 @@
     <Content Include="Views\Shared\_ResultBaseGrid.cshtml" />
     <Content Include="Views\Report\Student\_PartialStatStudentFilter.cshtml" />
     <Content Include="Views\Shared\_LayoutFormFilter.cshtml" />
-    <Content Include="Views\OpenData\SearchSchoolByArea.cshtml" />
-    <Content Include="Views\OpenData\SearchSchoolByEduSystem.cshtml" />
+    <Content Include="Views\OpenData\FindUniversityByArea.cshtml" />
+    <Content Include="Views\OpenData\FindUniversityByEduSystem.cshtml" />
     <Content Include="Views\OpenData\UniversityList.cshtml" />
     <Content Include="Views\OpenData\StatCardList.cshtml" />
     <Content Include="Views\OpenData\ISCEDDetailedList.cshtml" />

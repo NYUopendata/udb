@@ -31,7 +31,7 @@
             網站尋覽列：
             <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
             <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="@Url.Action("Discpline_List","Query",new { sDep_ID=ViewBag.Dis_ID })">@(ViewBag.Dis_Name)學門</a>
+            <a href="@Url.Action("ISCEDDetailedList","OpenData",new { ISCEDId=ViewBag.Dis_ID })">@(ViewBag.Dis_Name)學門</a>
         </div>
     </div>
 

@@ -113,7 +113,7 @@ namespace OpenData.Controllers
         /// 使用者從首頁，點擊地區類別下的縣市連結
         /// </summary>
         /// <returns></returns>
-        public ActionResult SearchSchoolByArea(string City_id, string City_name)
+        public ActionResult FindUniversityByArea(string City_id, string City_name)
         {
             AreaSchoolViewModel AreaSchoolList = new AreaSchoolViewModel();
             AreaSchoolList.CITY_ID = City_id;
@@ -140,7 +140,7 @@ namespace OpenData.Controllers
         /// 使用者從首頁，點擊學位類別下的學位連結
         /// </summary>
         /// <returns></returns>
-        public ActionResult SearchSchoolByEduSystem(string HEIP_SYSTEM_ID, string HEIP_SYSTEM_NAME)
+        public ActionResult FindUniversityByEduSystem(string HEIP_SYSTEM_ID, string HEIP_SYSTEM_NAME)
         {
             EduSystemViewModel EduSystemViewModel = new EduSystemViewModel();
 
