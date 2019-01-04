@@ -1,5 +1,4 @@
-﻿
-@using OpenData.Helpers
+﻿@using OpenData.Helpers
 @using OpenData.Models
 @using OpenData.Models.ViewModel
 @model IEnumerable<StatSch_ViewModel>
@@ -29,7 +28,7 @@
             <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
                 :::
             </a>
-            網站尋覽列：            
+            網站尋覽列：
             <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
             <i class="fa fa-angle-double-right" aria-hidden="true"></i>
             <a href="@Url.Action("Discpline_List","Query",new { sDep_ID=ViewBag.Dis_ID })">@(ViewBag.Dis_Name)學門</a>
@@ -72,7 +71,7 @@
                                 <td style="text-align:left">
 
                                     @*學類*@
-                                    @Html.ActionLink(@item.University_Name, "ISCEDStatCardList", "OpenData", new {
+                                    @Html.ActionLink(@item.University_Name, "StatCardList", "OpenData", new {
                                    CardType = "ISCED",
                                    UNIVERSITY_KEY = item.UniversityKey,
                                    UNIVERSITY_ID = item.University_ID,
@@ -85,11 +84,8 @@
 
                         }
                     }
-
-
                 </tbody>
             </table>
-
         </div>
     </div>
 }
@@ -121,8 +117,7 @@
 
             //alert(id);
 
-            if (id >= 14)
-            {
+            if (id >= 14) {
                 $body.animate({
                     scrollTop: $('#' + id).offset().top - 250
                 }, 600);
@@ -130,10 +125,6 @@
 
             return false;
         }
-
     </script>
 
 }
-
-
-

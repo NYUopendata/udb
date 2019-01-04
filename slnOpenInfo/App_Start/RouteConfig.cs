@@ -81,31 +81,29 @@ namespace OpenData
             ///地區=>統計卡片
             routes.MapRoute(
                 name: "AreaStatCardList",
-                url: "StatCardList/{CardType}/{AREA_ID}/{AREA_NAME}/{UNIVERSITY_KEY}/{UNIVERSITY_ID}/{UNIVERSITY_NAME}",
-                defaults: new { controller = "OpenData", action = "AreaStatCardList", id = UrlParameter.Optional }, constraints: new
+                url: "StatCardList/{CardType}/{UNIVERSITY_KEY}/{UNIVERSITY_ID}/{UNIVERSITY_NAME}/{AREA_ID}/{AREA_NAME}",
+                defaults: new { controller = "OpenData", action = "StatCardList", id = UrlParameter.Optional }, constraints: new
                 {
-                    CardType = "Area"
-                    //AREA_ID = "(N|M|S|E|O)"
-                    ,
-                    action = "AreaStatCardList"
+                    CardType = "Area",
+                    action = "StatCardList"
                 }, namespaces: new[] { "OpenData.Controllers" });
 
             ///學制=>統計卡片
             routes.MapRoute(
                 name: "EduSystemStatCardList",
-                url: "StatCardList/{CardType}/{UNIVERSITY_KEY}/{UNIVERSITY_NAME}/{UNIVERSITY_ID}/{HEIP_SYSTEM_NAME}/{HEIP_SYSTEM_ID}",
-                defaults: new { controller = "OpenData", action = "EduSystemStatCardList", id = UrlParameter.Optional }, constraints: new
+                url: "StatCardList/{CardType}/{UNIVERSITY_KEY}/{UNIVERSITY_ID}/{UNIVERSITY_NAME}/{HEIP_SYSTEM_ID}/{HEIP_SYSTEM_NAME}",
+                defaults: new { controller = "OpenData", action = "StatCardList", id = UrlParameter.Optional }, constraints: new
                 {
                     CardType = "EduSystem",
                     HEIP_SYSTEM_ID = "(2R|2T|5|4R|4T|MR|MT|D)"
                     ,
-                    action = "EduSystemStatCardList"
+                    action = "StatCardList"
                 }, namespaces: new[] { "OpenData.Controllers" });
             ///學門、學類=>統計卡片
             routes.MapRoute(
                 name: "ISCEDStatCardList",
-                url: "StatCardList/{CardType}/{UNIVERSITY_KEY}/{UNIVERSITY_NAME}/{UNIVERSITY_ID}/{ISCED_NAME}/{ISCED_ID}",
-                defaults: new { controller = "OpenData", action = "ISCEDStatCardList", id = UrlParameter.Optional }, constraints: new
+                url: "StatCardList/{CardType}/{UNIVERSITY_KEY}/{UNIVERSITY_ID}/{UNIVERSITY_NAME}/{ISCED_ID}/{ISCED_NAME}",
+                defaults: new { controller = "OpenData", action = "StatCardList", id = UrlParameter.Optional }, constraints: new
                 {
                     CardType = "ISCED",
                     ISCED_ID = new ISCEDConstraint()

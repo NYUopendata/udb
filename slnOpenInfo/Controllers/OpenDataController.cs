@@ -75,6 +75,16 @@ namespace OpenData.Controllers
             return View(BrowseView);
         }
 
+        /// <summary>
+        /// 校務資料介紹
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult Introduction()
+        {
+            return View();
+        }
+
         public ActionResult ISCEDDetailedList(string ISCEDId)
         {
             StatIscedViewModel TotaISCEDlList = StatIsced.GetISCEDLevelList().Where(x => x.ISCED_ID.Equals(ISCEDId)).FirstOrDefault();
@@ -101,16 +111,6 @@ namespace OpenData.Controllers
                 }).Distinct().OrderBy(x => x.University_ID);
 
             return View(SchoolList);
-        }
-
-        /// <summary>
-        /// 校務資料介紹
-        /// </summary>
-        /// <returns></returns>
-        [HttpGet]
-        public ActionResult Introduction()
-        {
-            return View();
         }
 
         /// <summary>
@@ -184,76 +184,21 @@ namespace OpenData.Controllers
         /// 顯示各學校加總型資料
         /// </summary>
         /// <returns></returns>
-        public ActionResult StatCardList(string CardType, string UNIVERSITY_KEY, string UNIVERSITY_ID, string UNIVERSITY_NAME)
+        public ActionResult StatCardList(string CardType, string UNIVERSITY_KEY, string UNIVERSITY_ID, string UNIVERSITY_NAME
+            , string AREA_ID, string AREA_NAME, string ISCED_NAME, string ISCED_ID, string HEIP_SYSTEM_NAME, string HEIP_SYSTEM_ID)
         {
-            OpenData_School_Sum School_Sum = new OpenData_School_Sum();
-            School_Sum.UNIVERSITY_KEY = UNIVERSITY_KEY;
-            School_Sum.UNIVERSITY_ID = UNIVERSITY_ID;
-            School_Sum.UNIVERSITY_NAME = UNIVERSITY_NAME;
-            TourParameterRequest Parameter = new TourParameterRequest();
-            Parameter.UniversityKey = UNIVERSITY_KEY;
-            Parameter.UniversityId = UNIVERSITY_ID;
-            Parameter.UniversityName = UNIVERSITY_NAME;
-            School_Sum.Parameter = ParameterTranslate.Serialize(Parameter);
-
-            return View(School_Sum);
-        }
-
-        public ActionResult AreaStatCardList(string CardType, string UNIVERSITY_KEY, string UNIVERSITY_ID, string UNIVERSITY_NAME, string AREA_ID, string AREA_NAME)
-        {
-            OpenData_School_Sum School_Sum = new OpenData_School_Sum();
-            School_Sum.AREA_ID = AREA_ID;
-            School_Sum.AREA_NAME = AREA_NAME;
-            School_Sum.UNIVERSITY_KEY = UNIVERSITY_KEY;
-            School_Sum.UNIVERSITY_ID = UNIVERSITY_ID;
-            School_Sum.UNIVERSITY_NAME = UNIVERSITY_NAME;
-
             TourParameterRequest Parameter = new TourParameterRequest();
             Parameter.AreaId = AREA_ID;
             Parameter.AreaName = AREA_NAME;
             Parameter.UniversityKey = UNIVERSITY_KEY;
             Parameter.UniversityId = UNIVERSITY_ID;
             Parameter.UniversityName = UNIVERSITY_NAME;
-            School_Sum.Parameter = ParameterTranslate.Serialize(Parameter);
-            return View("StatCardList", School_Sum);
-        }
-
-        public ActionResult ISCEDStatCardList(string CardType, string UNIVERSITY_KEY, string UNIVERSITY_ID, string UNIVERSITY_NAME, string ISCED_NAME, string ISCED_ID)
-        {
-            OpenData_School_Sum School_Sum = new OpenData_School_Sum();
-            School_Sum.UNIVERSITY_KEY = UNIVERSITY_KEY;
-            School_Sum.UNIVERSITY_ID = UNIVERSITY_ID;
-            School_Sum.UNIVERSITY_NAME = UNIVERSITY_NAME;
-            School_Sum.ISCED_ID = ISCED_ID;
-            School_Sum.ISCED_NAME = ISCED_NAME;
-            TourParameterRequest Parameter = new TourParameterRequest();
-            Parameter.UniversityKey = UNIVERSITY_KEY;
-            Parameter.UniversityId = UNIVERSITY_ID;
-            Parameter.UniversityName = UNIVERSITY_NAME;
             Parameter.IscedId = ISCED_ID;
             Parameter.IscedName = ISCED_NAME;
-            School_Sum.Parameter = ParameterTranslate.Serialize(Parameter);
-
-            return View("StatCardList", School_Sum);
-        }
-
-        public ActionResult EduSystemStatCardList(string CardType, string UNIVERSITY_KEY, string UNIVERSITY_ID, string UNIVERSITY_NAME, string HEIP_SYSTEM_NAME, string HEIP_SYSTEM_ID)
-        {
-            OpenData_School_Sum School_Sum = new OpenData_School_Sum();
-            School_Sum.UNIVERSITY_KEY = UNIVERSITY_KEY;
-            School_Sum.UNIVERSITY_ID = UNIVERSITY_ID;
-            School_Sum.UNIVERSITY_NAME = UNIVERSITY_NAME;
-            School_Sum.EDU_SYSTEM = HEIP_SYSTEM_ID;
-            School_Sum.EDU_SYSTEM_NAME = HEIP_SYSTEM_NAME;
-            TourParameterRequest Parameter = new TourParameterRequest();
-            Parameter.UniversityKey = UNIVERSITY_KEY;
-            Parameter.UniversityId = UNIVERSITY_ID;
-            Parameter.UniversityName = UNIVERSITY_NAME;
             Parameter.EduSystemId = HEIP_SYSTEM_ID;
             Parameter.EduSystemName = HEIP_SYSTEM_NAME;
-            School_Sum.Parameter = ParameterTranslate.Serialize(Parameter);
 
-            return View("StatCardList", School_Sum);
+            return View(Parameter);
         }
 
         /// <summary>

@@ -16,8 +16,8 @@
             <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
                 :::
             </a>
-            網站尋覽列：            
-            @*<a href="/OpenData/Index"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>*@            
+            網站尋覽列：
+            @*<a href="/OpenData/Index"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>*@
             <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Degree" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
             <i class="fa fa-angle-double-right" aria-hidden="true"></i>
             <a href="@Url.Action("SearchSchoolByEduSystem","OpenData",new { HEIP_SYSTEM_ID=Model.EDU_SYSTEM, HEIP_SYSTEM_NAME=Model.EDU_SYSTEM_NAME})">@Model.EDU_SYSTEM_NAME</a>
@@ -36,7 +36,7 @@
 
                             <table class="table table-striped">
                                 <thead>
-                                    <tr>                                        
+                                    <tr>
                                         <th class="kiketable-th">設立別</th>
                                         <th class="kiketable-th">學校類別</th>
                                         <th class="kiketable-th">學校名稱</th>
@@ -49,7 +49,7 @@
                                     {
                                         foreach (var item in Model.EduSystem_School_List)
                                         {
-                                            <tr>                                                
+                                            <tr>
                                                 <td style="text-align:left">
                                                     @item.UNIVERSITY_KIND
                                                 </td>
@@ -57,7 +57,7 @@
                                                     @item.UNIVERSITY_TYPE
                                                 </td>
                                                 <td style="text-align:left">
-                                                    @Html.ActionLink(@item.UNIVERSITY_NAME, "EduSystemStatCardList", "OpenData", new {
+                                                    @Html.ActionLink(@item.UNIVERSITY_NAME, "StatCardList", "OpenData", new {
                                                    CardType = "EduSystem",
                                                    UNIVERSITY_KEY = item.UNIVERSITY_KEY
                                                    , UNIVERSITY_ID = item.UNIVERSITY_ID
@@ -72,11 +72,9 @@
                                     }
                                 </tbody>
                             </table>
-
                         </div>
                         <div class="bot"></div>
                     </div>
-
                 </section>
             </div>
         </div>
