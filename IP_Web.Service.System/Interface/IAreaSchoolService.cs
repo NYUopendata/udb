@@ -11,11 +11,11 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.System.Interface
 {
-    public interface IAreaSchoolService : IService<AreaSchoolViewModel, OPENDATA_B_AREA_SCHOOL, IAreaSchool>
+    public interface IAreaSchoolService : IService<UniversityByAreaViewModel, OPENDATA_B_AREA_SCHOOL, IAreaSchool>
     {      
-        List<AreaSchoolViewModel> GetAreaList();
+        List<UniversityByAreaViewModel> GetAreaList();
 
-		List<AreaSchoolViewModel> GetUniversityList(string CityId);
+		List<UniversityByAreaViewModel> GetUniversityListByCityId(string CityId);
 
 	}
 }

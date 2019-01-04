@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.System
 {
-    public class AreaSchoolService : ServiceBase<AreaSchoolViewModel, OPENDATA_B_AREA_SCHOOL, AreaSchool>, IAreaSchoolService
+    public class AreaSchoolService : ServiceBase<UniversityByAreaViewModel, OPENDATA_B_AREA_SCHOOL, AreaSchool>, IAreaSchoolService
 	{
         public AreaSchoolService()
             : this(new AreaSchool())
@@ -24,21 +24,30 @@ namespace IP_Web.Service.System
             : base(areaschool)
         { }
 
-		public List<AreaSchoolViewModel> GetAreaList()
+		public List<UniversityByAreaViewModel> GetAreaList()
 		{
-			return GetAll().Distinct().ToList(); ;			
+			 var Area= GetAll().Select(x => new
+			{
+				CITY_ID = x.CITY_ID,
+				CITY_NAME=x.CITY_NAME
+			}).Distinct().ToList();
+			List<UniversityByAreaViewModel> AreaList = Area.Select(x=>new UniversityByAreaViewModel {
+				CITY_ID = x.CITY_ID,
+				CITY_NAME = x.CITY_NAME
+			}).ToList();
+			return AreaList;	
+			
 		}
 	
 
-        public List<AreaSchoolViewModel> GetUniversityList(string CityId)
+        public List<UniversityByAreaViewModel> GetUniversityListByCityId(string CityId)
         {
-            var allowedUniversityType = new[] { "Reg", "Rel", "Tech" };
-			var query = GetAll(x => x.ACTIVE.Equals("Y") && x.UNIVERSITY_STATE.Equals("Current") && allowedUniversityType.Contains(x.UNIVERSITY_TYPE))
-				.Where(x => x.CITY_ID.Equals(CityId)).ToList();				
+			List<UniversityByAreaViewModel> query = GetAll(x => x.ACTIVE.Equals("Y") && x.UNIVERSITY_STATE.Equals("Current"))
+				.Where(x => x.CITY_ID.Equals(CityId)).OrderBy(x=>x.UNIVERSITY_ID).ToList();				
             return query;
         }
 
-        public override IResult Validation(AreaSchoolViewModel entity)
+        public override IResult Validation(UniversityByAreaViewModel entity)
         {
             Result result = new Result();
             result.Success = true;

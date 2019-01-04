@@ -1,9 +1,9 @@
-﻿@{
+﻿@using IP_Web.Service.System.ViewModel
+@model UniversityByAreaViewModel
+@{
     ViewBag.Title = "以地區查詢-" + Model.CITY_NAME;
     Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
 }
-
-@model OpenData.Models.ViewModel.AreaSchoolViewModel
 @section css
 {
 
@@ -45,9 +45,9 @@
 
                                 <tbody>
 
-                                    @if (Model.School_List.Count() > 0)
+                                    @if (Model.UniversityList.Count() > 0)
                                     {
-                                        foreach (var item in Model.School_List)
+                                        foreach (var item in Model.UniversityList)
                                         {
                                             <tr>
                                                 <td style="text-align:left">
@@ -72,14 +72,15 @@
                                                         }}
                                                 </td>
                                                 <td style="text-align:left">
-                                                    @Html.ActionLink(item.UNIVERSITY_NAME, "StatCardList", "OpenData", new {
+                                                    @Html.ActionLink(item.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new {
                                                    CardType = "Area",
                                                    UNIVERSITY_KEY = item.UNIVERSITY_KEY
                                                    ,UNIVERSITY_ID = item.UNIVERSITY_ID
-                                                   , UNIVERSITY_NAME = item.UNIVERSITY_NAME
-                                                    ,AREA_ID = Model.CITY_ID
+                                                   , UNIVERSITY_NAME = item.UNIVERSITY_CHT_NAME
+                                                    ,
+                                                   AREA_ID = Model.CITY_ID
                                                     ,AREA_NAME = Model.CITY_NAME
-                                               }, new { title = item.UNIVERSITY_NAME })
+                                               }, new { title = item.UNIVERSITY_CHT_NAME })
                                                 </td>
                                             </tr>
                                         }

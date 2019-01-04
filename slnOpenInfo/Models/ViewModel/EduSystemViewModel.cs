@@ -15,7 +15,7 @@ namespace OpenData.Models.ViewModel
     }
 
     //專門用來顯示頁面 Area_School_List.cshtml
-    public class AreaSchoololdViewModel
+    public class AreaSchoolViewModel
     {
         public string CITY_ID { get; set; }
         public string CITY_NAME { get; set; }

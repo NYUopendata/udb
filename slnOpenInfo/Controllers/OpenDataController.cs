@@ -42,7 +42,7 @@ namespace OpenData.Controllers
             BrowseView.UniversityList = UniversityMtl.GetUniversityList();
 
 			//地區&縣市
-			BrowseView.City_LIST = area.GetAreaList();
+			BrowseView.AreaList = area.GetAreaList();
 
             //學制
             var vHeipDb_EDU_SYSTEM = HeipDb.SYS_HEIP_EDU_SYSTEM.OrderBy(x => x.SORTING_CODE);
@@ -111,24 +111,10 @@ namespace OpenData.Controllers
         /// <returns></returns>
         public ActionResult FindUniversityByArea(string City_id, string City_name)
         {
-            AreaSchoolViewModel AreaSchoolList = new AreaSchoolViewModel();
-            AreaSchoolList.CITY_ID = City_id;
-            AreaSchoolList.CITY_NAME = City_name;
+			UniversityByAreaViewModel UniversityByAreaList = new UniversityByAreaViewModel();
+			UniversityByAreaList.UniversityList = area.GetUniversityListByCityId(City_id);
 
-            AreaSchoolList.School_List = (from stat in HeipDb.OPENDATA_B_AREA_SCHOOL
-                                          where stat.CITY_ID.Equals(City_id)
-                                          select new UniversityListViewModel
-                                          {
-                                              YEAR = "",
-                                              SEMESTER = "",
-                                              UNIVERSITY_KEY = stat.UNIVERSITY_KEY,
-                                              UNIVERSITY_ID = stat.UNIVERSITY_ID,
-                                              UNIVERSITY_KIND = stat.UNIVERSITY_KIND,
-                                              UNIVERSITY_TYPE = stat.UNIVERSITY_TYPE == "Rel" ? "Reg" : stat.UNIVERSITY_TYPE,
-                                              UNIVERSITY_NAME = stat.UNIVERSITY_CHT_NAME
-                                          }).Distinct().OrderBy(x => x.UNIVERSITY_ID).Where(x => x.UNIVERSITY_TYPE != "Air").AsNoTracking();
-
-            return View(AreaSchoolList);
+            return View(UniversityByAreaList);
         }
 
         /// <summary>

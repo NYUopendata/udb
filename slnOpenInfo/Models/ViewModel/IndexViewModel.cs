@@ -9,8 +9,8 @@ namespace OpenData.Models.ViewModel
 {
     public class IndexViewModel
     {
-        public IEnumerable<AreaSchoolViewModel> AreaList { get; set; }
-		public IEnumerable<AreaSchoolViewModel> AreaUniversityList { get; set; }
+        public IEnumerable<UniversityByAreaViewModel> AreaList { get; set; }
+		public IEnumerable<UniversityByAreaViewModel> AreaUniversityList { get; set; }
 		public IQueryable<HeipEduSystemViewModel> EDU_SYSTEM_NAME { get; set; }
         public IEnumerable<UniversityMtlViewModel> UniversityList { get; set; }
         public IQueryable<SYS_DEP_CODE> SYS_DEP_CODE { get; set; }
