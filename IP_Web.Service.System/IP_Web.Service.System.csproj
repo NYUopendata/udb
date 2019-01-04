@@ -50,6 +50,7 @@
   <ItemGroup>
     <Compile Include="Interface\ISqcmUniversityService.cs" />
     <Compile Include="Interface\IAreaSchoolService.cs" />
+    <Compile Include="Interface\IEduSystemService.cs" />
     <Compile Include="Interface\IStatIscedService.cs" />
     <Compile Include="Interface\ISwipEntityService.cs" />
     <Compile Include="Interface\ISysComboBoxListService.cs" />
@@ -69,6 +70,7 @@
     <Compile Include="Interface\IAccountingWebService.cs" />
     <Compile Include="Interface\IUniversityMtlService.cs" />
     <Compile Include="SqcmUniversityService.cs" />
+    <Compile Include="EduSystemService.cs" />
     <Compile Include="StatIscedService.cs" />
     <Compile Include="SwipEntityService.cs" />
     <Compile Include="SysComboBoxListService.cs" />
@@ -90,6 +92,7 @@
     <Compile Include="AreaSchoolService.cs" />
     <Compile Include="UniversityMtlService.cs" />
     <Compile Include="ViewModel\AreaSchoolViewModel.cs" />
+    <Compile Include="ViewModel\EduSystemViewModel.cs" />
     <Compile Include="ViewModel\StatIscedViewModel.cs" />
     <Compile Include="ViewModel\SysFileViewModel.cs" />
     <Compile Include="ViewModel\SqcmUniversityViewModel.cs" />

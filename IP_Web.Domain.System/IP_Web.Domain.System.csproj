@@ -47,6 +47,7 @@
   <ItemGroup>
     <Compile Include="Interface\ISqcmUniversity.cs" />
     <Compile Include="Interface\IAreaSchool.cs" />
+    <Compile Include="Interface\IEduSystem.cs" />
     <Compile Include="Interface\IStatIsced.cs" />
     <Compile Include="Interface\ISwipEntity.cs" />
     <Compile Include="Interface\ISysComboBoxType.cs" />
@@ -68,6 +69,7 @@
     <Compile Include="Interface\SysStepUser.cs" />
     <Compile Include="SqcmUniversity.cs" />
     <Compile Include="AreaSchool.cs" />
+    <Compile Include="EduSystem.cs" />
     <Compile Include="StatIsced.cs" />
     <Compile Include="SwipEntity.cs" />
     <Compile Include="SysComboBoxType.cs" />
