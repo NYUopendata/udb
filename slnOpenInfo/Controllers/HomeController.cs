@@ -1,37 +1,17 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.IP;
-using IP_Web.DataAccess.Repository.DbContextFactory;
-using IP_Web.Service.System;
+﻿using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
 using OpenData.ActionFilter;
-using OpenData.Helpers;
 using OpenData.Models;
-using OpenData.Models.ViewModel;
-using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Data.Entity;
-using System.Data.Entity.Infrastructure;
-using System.IO;
 using System.Linq;
 using System.Net;
-using System.Threading.Tasks;
-using System.Web;
 using System.Web.Mvc;
-using BrowseViewModels = OpenData.Models.BrowseViewModels;
 
 namespace OpenData.Controllers
 {
     public class HomeController : Controller
     {
-        private BrowseViewModels BrowseView = new BrowseViewModels();
-
-        [CreateMenu]
-        public ActionResult Index()
-        {
-            return View();
-        }
-
         public ActionResult Notice()
         {
             //公告,日期最大放上面
@@ -58,14 +38,6 @@ namespace OpenData.Controllers
             IEnumerable<SysNoticeViewModel> sysNoticeList = sysNotice.GetAll()
                 .Where(x => x.NOTICE_KEY == sNotice_Key).AsQueryable();
             return View(sysNoticeList);
-        }
-
-        //學校異動說明
-        public ActionResult Explain_University()
-        {
-            ViewBag.Message = "學校異動說明";
-
-            return View();
         }
 
         //計畫緣起
