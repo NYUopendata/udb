@@ -26,16 +26,16 @@ namespace IP_Web.Service.System
 
 		public List<AreaSchoolViewModel> GetAreaList()
 		{
-			return GetUniversityList().Distinct().OrderBy(x => x.CITY_ID).ToList();
+			return GetAll().Distinct().ToList(); ;			
 		}
 	
 
-        public List<AreaSchoolViewModel> GetUniversityList()
+        public List<AreaSchoolViewModel> GetUniversityList(string CityId)
         {
             var allowedUniversityType = new[] { "Reg", "Rel", "Tech" };
-            var query = GetAll(x => x.ACTIVE.Equals("Y") && x.UNIVERSITY_STATE.Equals("Current") && allowedUniversityType.Contains(x.UNIVERSITY_TYPE))
-                .OrderBy(x => x.UNIVERSITY_ID);
-            return query.ToList();
+			var query = GetAll(x => x.ACTIVE.Equals("Y") && x.UNIVERSITY_STATE.Equals("Current") && allowedUniversityType.Contains(x.UNIVERSITY_TYPE))
+				.Where(x => x.CITY_ID.Equals(CityId)).ToList();				
+            return query;
         }
 
         public override IResult Validation(AreaSchoolViewModel entity)

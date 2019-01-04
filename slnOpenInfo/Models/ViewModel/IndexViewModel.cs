@@ -9,15 +9,17 @@ namespace OpenData.Models.ViewModel
 {
     public class IndexViewModel
     {
-        public IEnumerable<AreaSchoolViewModel> City_LIST { get; set; }
-        public IQueryable<HeipEduSystemViewModel> EDU_SYSTEM_NAME { get; set; }
+        public IEnumerable<AreaSchoolViewModel> AreaList { get; set; }
+		public IEnumerable<AreaSchoolViewModel> AreaUniversityList { get; set; }
+		public IQueryable<HeipEduSystemViewModel> EDU_SYSTEM_NAME { get; set; }
         public IEnumerable<UniversityMtlViewModel> UniversityList { get; set; }
         public IQueryable<SYS_DEP_CODE> SYS_DEP_CODE { get; set; }
         public IEnumerable<StatIscedViewModel> StatISCEDLevel1 { get; set; }
         public IEnumerable<StatIscedViewModel> StatISCEDLevel2 { get; set; }
         public IEnumerable<StatUniversityRegistrationRateViewModel> UNIVERSITY_REGISTRATION_RATE { get; set; }
 
-        //public string xxx { get; set; }
+        public string CityName { get; set; }
+		public string CityID { get; set; }
 
         public IndexViewModel()
         {

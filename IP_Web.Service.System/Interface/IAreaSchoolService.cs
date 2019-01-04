@@ -15,7 +15,7 @@ namespace IP_Web.Service.System.Interface
     {      
         List<AreaSchoolViewModel> GetAreaList();
 
-		List<AreaSchoolViewModel> GetUniversityList();
+		List<AreaSchoolViewModel> GetUniversityList(string CityId);
 
 	}
 }
