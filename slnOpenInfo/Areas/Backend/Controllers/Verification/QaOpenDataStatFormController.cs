@@ -137,7 +137,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             if (User.IsUniversity())
             {
                 string UniversityKey = User.GetUserGroupUniversity();
-                FormModel.DataList = Service.GetAll(x => x.SECTION.Equals("First")).Where(x => x.OPENDATA_UNIVERSITY_KEY.Equals(UniversityKey)).AsPagination(base.PageIndex, base.PageSize);
+                FormModel.DataList = Service.GetAll(x => x.CHECK_STATUS.Equals("Processing")).Where(x => x.OPENDATA_UNIVERSITY_KEY.Equals(UniversityKey)).AsPagination(base.PageIndex, base.PageSize);
             }
             else
             {
@@ -157,7 +157,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             if (User.IsUniversity())
             {
                 string UniversityKey = User.GetUserGroupUniversity();
-                previewList = Service.GetAll(x => x.SECTION.Equals("First")).Where(x => x.OPENDATA_UNIVERSITY_KEY.Equals(UniversityKey)).ToList();
+                previewList = Service.GetAll(x => x.CHECK_STATUS.Equals("Processing")).Where(x => x.OPENDATA_UNIVERSITY_KEY.Equals(UniversityKey)).ToList();
                 QaOpenDataStatFormCurrentStatusViewModel CurrentStatus =
                     QaOpenDataStatFormAuditStaticService.QaOpenDataStatFormCurrentStatusByUniversity(x => x.UNIVERSITY_KEY.Equals(UniversityKey));
                 if (CurrentStatus.Status.Equals("N"))
