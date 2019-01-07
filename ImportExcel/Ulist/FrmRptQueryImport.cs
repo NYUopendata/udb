@@ -589,7 +589,17 @@ namespace ImportExcel
             Area = GetCellValue(datarow, headerRow, "系統定義校區PK");
             objedu.CUSTOMIEZ_COLLEGE_ID = GetCellValue(datarow, headerRow, "系統定義學院PK");
             objedu.CUSTOMIEZ_DEPARTMENT_ID = GetCellValue(datarow, headerRow, "系統定義學系PK");
-            objedu.System_id = Public.GetSchoolSystembyDataBaseCode(GetCellValue(datarow, headerRow, "學制代碼"));
+            switch (DATA_SOURCE)
+            {
+                case "HEDB":
+                    objedu.System_id = Public.GetSchoolSystembyID(GetCellValue(datarow, headerRow, "學制代碼"));
+                    break;
+
+                case "TVEDB":
+                    objedu.System_id = Public.GetSchoolSystembyDataBaseCode(GetCellValue(datarow, headerRow, "學制代碼"));
+                    break;
+            }
+
             objedu.Class_Name = GetCellValue(datarow, headerRow, "班別名稱");
             objedu.System_Name = GetCellValue(datarow, headerRow, "學制名稱");
             try
