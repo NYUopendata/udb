@@ -61,6 +61,10 @@ namespace IP_Web.Service.ReportVerification.ViewModel
         [Display(Name = "簽名檔案")]
         [Required]
         public HttpPostedFileBase FILE { get; set; }
+
+        [Display(Name = "作業階段")]
+        public string SECTION { get; set; }
+
         [Display(Name = "是否已上傳")]
         public string HAVE_FILE { get; set; }
 
