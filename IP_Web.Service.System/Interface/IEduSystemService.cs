@@ -15,6 +15,5 @@ namespace IP_Web.Service.System.Interface
     {
         List<EduSystemViewModel> GetEduSystemList();
 
-        List<EduSystemViewModel> GetUniversitybyEduSystemList(string HEIP_SYSTEM_ID);
     }
 }

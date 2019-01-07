@@ -4,12 +4,12 @@ using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Web.Mvc;
+using OpenData.Models.ViewModel;
 using IP_Web.Service.Student.OpenData;
 using OpenData.Models.PageParameter;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
-using OpenData.Models.ViewModel;
 
 namespace OpenData.Controllers
 {
@@ -20,7 +20,9 @@ namespace OpenData.Controllers
 
         private readonly IUniversityMtlService UniversityMtl = new UniversityMtlService();
         private readonly IStatIscedService StatIsced = new StatIscedService();
-        private readonly IAreaSchoolService area = new AreaSchoolService();
+		private readonly IAreaSchoolService Area = new AreaSchoolService();
+		private readonly IEduSystemService EduSystem = new EduSystemService();
+		private readonly IUniversitybyEduSystemService UniversitybyEduSystem=new UniversitybyEduSystemService();
         private readonly IndexViewModel BrowseView = new IndexViewModel();
 
         /// <summary>
@@ -41,22 +43,14 @@ namespace OpenData.Controllers
             //學校清單
             BrowseView.UniversityList = UniversityMtl.GetUniversityList();
 
-            //地區&縣市
-            BrowseView.AreaList = area.GetAreaList();
+			//地區&縣市
+			BrowseView.AreaList = Area.GetAreaList();
 
-            //學制
-            var vHeipDb_EDU_SYSTEM = HeipDb.SYS_HEIP_EDU_SYSTEM.OrderBy(x => x.SORTING_CODE);
-            var EDU_SYSTEM = (from q in vHeipDb_EDU_SYSTEM
-                              select new HeipEduSystemViewModel
-                              {
-                                  HEIP_EDU_SYSTEM = q.HEIP_EDU_SYSTEM,
-                                  HEIP_EDU_SYSTEM_NAME = q.HEIP_EDU_SYSTEM_NAME,
-                                  LEVEL = q.LEVEL
-                              }).Distinct();
-            BrowseView.EDU_SYSTEM_NAME = EDU_SYSTEM.AsNoTracking();
+            //學制         
+			BrowseView.EduSystem = EduSystem.GetEduSystemList();
 
-            //全校註冊率
-            StatUniversityRegistrationRateService UNIVERSITY_REGISTRATION_RATE = new StatUniversityRegistrationRateService();
+			//全校註冊率
+			StatUniversityRegistrationRateService UNIVERSITY_REGISTRATION_RATE = new StatUniversityRegistrationRateService();
             //var REGISTRATION_RATE = UNIVERSITY_REGISTRATION_RATE.FilterExecuting(null).OrderBy(x => x.UNIVERSITY_ID).ToList();
 
             //	int CurrentYear = REGISTRATION_RATE.Max(x => x.YEAR);
@@ -111,8 +105,8 @@ namespace OpenData.Controllers
         /// <returns></returns>
         public ActionResult FindUniversityByArea(string City_id, string City_name)
         {
-            UniversityByAreaViewModel UniversityByAreaList = new UniversityByAreaViewModel();
-            UniversityByAreaList.UniversityList = area.GetUniversityListByCityId(City_id);
+			UniversityByAreaViewModel UniversityByAreaList = new UniversityByAreaViewModel();
+			UniversityByAreaList.UniversityList = Area.GetUniversityListByCityId(City_id);
 
             return View(UniversityByAreaList);
         }
@@ -124,37 +118,47 @@ namespace OpenData.Controllers
         /// <returns></returns>
         public ActionResult FindUniversityByEduSystem(string HEIP_SYSTEM_ID, string HEIP_SYSTEM_NAME)
         {
-            Models.ViewModel.EduSystemViewModel EduSystemViewModel = new Models.ViewModel.EduSystemViewModel();
+   //         Edu_SystemViewModel EduSystemViewModel = new Edu_SystemViewModel();
 
-            EduSystemViewModel.EDU_SYSTEM = HEIP_SYSTEM_ID;
-            EduSystemViewModel.EDU_SYSTEM_NAME = HEIP_SYSTEM_NAME;
-            // StatStudentService StatStudent = new StatStudentService();
+   //         EduSystemViewModel.EDU_SYSTEM = HEIP_SYSTEM_ID;
+   //         EduSystemViewModel.EDU_SYSTEM_NAME = HEIP_SYSTEM_NAME;
+			//// StatStudentService StatStudent = new StatStudentService();
 
-            var FliterData = HeipDb.OPENDATA_B_EDU_SCHOOL
-                .Where(x => x.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID) && x.UNIVERSITY_TYPE_ID != "Air" && x.ACTIVE.Equals("Y"));
 
-            var SchoolList = FliterData.Where(y => y.YEAR.Equals(FliterData.Max(x => x.YEAR)))
-                //StatStudent.FilterExecuting(string.Empty)
+			//var FliterData = HeipDb.OPENDATA_B_EDU_SCHOOL
+			//	.Where(x => x.HEIP_SYSTEM_ID.Equals(HEIP_SYSTEM_ID) && x.UNIVERSITY_TYPE_ID != "Air" && x.ACTIVE.Equals("Y"));
 
-                .Select(stat => new
-                {
-                    SEMESTER = stat.SEMESTER.ToString(),
-                    UNIVERSITY_KEY = stat.UNIVERSITY_KEY,
-                    UNIVERSITY_ID = stat.UNIVERSITY_ID,
-                    UNIVERSITY_KIND = stat.BUILD_TYPE_NAME,
-                    UNIVERSITY_TYPE = stat.UNIVERSITY_TYPE_NAME,
-                    UNIVERSITY_NAME = stat.UNIVERSITY_NAME
-                }).Distinct().OrderBy(x => x.UNIVERSITY_ID);
-            EduSystemViewModel.EduSystem_School_List = SchoolList.Select(x => new UniversityListViewModel
-            {
-                SEMESTER = x.SEMESTER.ToString(),
-                UNIVERSITY_KEY = x.UNIVERSITY_KEY,
-                UNIVERSITY_ID = x.UNIVERSITY_ID,
-                UNIVERSITY_KIND = x.UNIVERSITY_KIND,
-                UNIVERSITY_TYPE = x.UNIVERSITY_TYPE,
-                UNIVERSITY_NAME = x.UNIVERSITY_NAME
-            }).ToList();
-            return View(EduSystemViewModel);
+			
+
+			//var SchoolList = FliterData.Where(y => y.YEAR.Equals(FliterData.Max(x => x.YEAR)))
+			//	//StatStudent.FilterExecuting(string.Empty)
+
+			//	.Select(stat => new
+			//	{
+			//		SEMESTER = stat.SEMESTER.ToString(),
+			//		UNIVERSITY_KEY = stat.UNIVERSITY_KEY,
+			//		UNIVERSITY_ID = stat.UNIVERSITY_ID,
+			//		UNIVERSITY_KIND = stat.BUILD_TYPE_NAME,
+			//		UNIVERSITY_TYPE = stat.UNIVERSITY_TYPE_NAME,
+			//		UNIVERSITY_NAME = stat.UNIVERSITY_NAME
+			//	}).Distinct().OrderBy(x => x.UNIVERSITY_ID);
+			//EduSystemViewModel.EduSystem_School_List = SchoolList.Select(x => new UniversityListViewModel
+			//{
+			//	SEMESTER = x.SEMESTER.ToString(),
+			//	UNIVERSITY_KEY = x.UNIVERSITY_KEY,
+			//	UNIVERSITY_ID = x.UNIVERSITY_ID,
+			//	UNIVERSITY_KIND = x.UNIVERSITY_KIND,
+			//	UNIVERSITY_TYPE = x.UNIVERSITY_TYPE,
+			//	UNIVERSITY_NAME = x.UNIVERSITY_NAME
+			//}).ToList();
+			////return View(EduSystemViewModel);
+
+
+			UniversitybyEduSystemViewModel UniversityByEduSystemViewModel = new UniversitybyEduSystemViewModel();
+
+			UniversityByEduSystemViewModel.GetUniversitybyEduSystemList= UniversitybyEduSystem.GetUniversitybyEduSystemList(HEIP_SYSTEM_ID);
+
+			return View(UniversityByEduSystemViewModel);
         }
 
         /// <summary>

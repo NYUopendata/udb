@@ -11,6 +11,8 @@ namespace OpenData.Models.ViewModel
     {
         public IEnumerable<UniversityByAreaViewModel> AreaList { get; set; }
 		public IEnumerable<UniversityByAreaViewModel> AreaUniversityList { get; set; }
+
+		public IEnumerable<EduSystemViewModel> EduSystem { get; set; }
 		public IQueryable<HeipEduSystemViewModel> EDU_SYSTEM_NAME { get; set; }
         public IEnumerable<UniversityMtlViewModel> UniversityList { get; set; }
         public IQueryable<SYS_DEP_CODE> SYS_DEP_CODE { get; set; }

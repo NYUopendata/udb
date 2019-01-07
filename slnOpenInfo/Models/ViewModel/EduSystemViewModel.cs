@@ -30,7 +30,7 @@ namespace OpenData.Models.ViewModel
     }
 
     //專門用來顯示頁面 EDU_SYSTEM.cshtml
-    public class EduSystemViewModel
+    public class Edu_SystemViewModel
     {
         public string EDU_SYSTEM { get; set; }
         public string EDU_SYSTEM_NAME { get; set; }

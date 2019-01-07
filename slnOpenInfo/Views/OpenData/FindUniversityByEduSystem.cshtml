@@ -1,9 +1,11 @@
-﻿@{
-    ViewBag.Title = "以學位查詢-" + Model.EDU_SYSTEM_NAME;
+﻿
+@model IP_Web.Service.System.ViewModel.UniversitybyEduSystemViewModel
+
+@{
+    ViewBag.Title = "以學位查詢-" + Model.HEIP_SYSTEM_NAME;
     Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
 }
 
-@model OpenData.Models.ViewModel.EduSystemViewModel
 
 @*@model IEnumerable<OpenData.Models.Tbl_Student_01_View>
     @using OpenData.Helpers
@@ -20,7 +22,7 @@
             @*<a href="/OpenData/Index"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>*@
             <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Degree" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
             <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="@Url.Action("FindUniversityByEduSystem","OpenData",new { HEIP_SYSTEM_ID=Model.EDU_SYSTEM, HEIP_SYSTEM_NAME=Model.EDU_SYSTEM_NAME})">@Model.EDU_SYSTEM_NAME</a>
+            <a href="@Url.Action("FindUniversityByEduSystem","OpenData",new { HEIP_SYSTEM_ID=Model.HEIP_SYSTEM_ID, HEIP_SYSTEM_NAME=Model.HEIP_SYSTEM_NAME})">@Model.HEIP_SYSTEM_NAME</a>
         </div>
     </div>
     <article>
@@ -32,7 +34,7 @@
                     <div class="cataArea qBox">
                         <div class="top"></div>
                         <div class="cnt">
-                            <h3>@Model.EDU_SYSTEM_NAME</h3>
+                            <h3>@Model.HEIP_SYSTEM_NAME</h3>
 
                             <table class="table table-striped">
                                 <thead>
@@ -45,16 +47,16 @@
 
                                 <tbody>
 
-                                    @if (Model.EduSystem_School_List.Count() > 0)
+                                    @if (Model.GetUniversitybyEduSystemList.Count() > 0)
                                     {
-                                        foreach (var item in Model.EduSystem_School_List)
+                                        foreach (var item in Model.GetUniversitybyEduSystemList)
                                         {
                                             <tr>
                                                 <td style="text-align:left">
-                                                    @item.UNIVERSITY_KIND
+                                                    @item.BUILD_TYPE_NAME
                                                 </td>
                                                 <td style="text-align:left">
-                                                    @item.UNIVERSITY_TYPE
+                                                    @item.UNIVERSITY_TYPE_NAME
                                                 </td>
                                                 <td style="text-align:left">
                                                     @Html.ActionLink(@item.UNIVERSITY_NAME, "StatCardList", "OpenData", new {
@@ -62,8 +64,8 @@
                                                    UNIVERSITY_KEY = item.UNIVERSITY_KEY
                                                    , UNIVERSITY_ID = item.UNIVERSITY_ID
                                                    , UNIVERSITY_NAME= item.UNIVERSITY_NAME
-                                                   , HEIP_SYSTEM_ID = Model.EDU_SYSTEM
-                                                   , HEIP_SYSTEM_NAME = Model.EDU_SYSTEM_NAME
+                                                   , HEIP_SYSTEM_ID = Model.HEIP_SYSTEM_ID
+                                                   , HEIP_SYSTEM_NAME = Model.HEIP_SYSTEM_NAME
                                                }, new { title = @item.UNIVERSITY_NAME })
                                                 </td>
                                             </tr>

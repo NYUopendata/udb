@@ -33,11 +33,11 @@ namespace IP_Web.Service.System
 
 		public List<EduSystemViewModel> GetEduSystemList()
 		{	
-			var EDU_SYSTEM = GetAll().Select(x => new EduSystemViewModel
+			var EDU_SYSTEM = GetAll().Select(x => new 
 			{
-				HEIP_EDU_SYSTEM = x.HEIP_EDU_SYSTEM,
-				HEIP_EDU_SYSTEM_NAME = x.HEIP_EDU_SYSTEM_NAME,
-				LEVEL = x.LEVEL
+				x.HEIP_EDU_SYSTEM,
+				x.HEIP_EDU_SYSTEM_NAME,
+				x.LEVEL
 			}).Distinct().ToList();
 			List<EduSystemViewModel> EDU_SYSTEMList = EDU_SYSTEM.Select(x => new EduSystemViewModel
 			{
@@ -51,6 +51,7 @@ namespace IP_Web.Service.System
 
 		public List<EduSystemViewModel> GetUniversitybyEduSystemList(string HEIP_SYSTEM_ID)
 		{
+			
 			List<EduSystemViewModel> query = GetAll(x => x.ACTIVE.Equals("Y"))
 				.Where(x => x.HEIP_EDU_SYSTEM.Equals(HEIP_SYSTEM_ID)).ToList();
 			return query;
