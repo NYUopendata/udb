@@ -123,7 +123,7 @@ namespace ImportExcel.Ulist
         public void CreateUniversityTtile(ref Section TargetSection, DataRow University)
         {
             //ListStyle numberList = new ListStyle(ListTemplateType.NumberWithDot);
-            Paragraph UniversityTitle = new Paragraph(DocumentDmodel, string.Format("{0}.{1}", ItemCount, University["UNIVERSITY_NAME"].ToString()))
+            Paragraph UniversityTitle = new Paragraph(DocumentDmodel, string.Format("{0}.{1}", University["ROWID"].ToString(), University["UNIVERSITY_NAME"].ToString()))
             {
                 ParagraphFormat = new ParagraphFormat()
                 {
@@ -404,7 +404,9 @@ namespace ImportExcel.Ulist
         public DataTable GetUniversityList()
         {
             DataTable dt = new DataTable();
-            string sql = @"SELECT * FROM ULISTBOOK_UNIVERSITY_LIST WHERE UNIVERSITY_ID='1043' ORDER BY UNIVERSITY_TYPE_SEQ,BUILD_TYPE_SEQ";
+            string sql = @"SELECT * FROM ULISTBOOK_UNIVERSITY_LIST
+WHERE ROWID BETWEEN 141 AND 165
+ORDER BY UNIVERSITY_TYPE_SEQ,BUILD_TYPE_SEQ";
             dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "SYS_B_UNIVERSITY");
             return dt;
         }
