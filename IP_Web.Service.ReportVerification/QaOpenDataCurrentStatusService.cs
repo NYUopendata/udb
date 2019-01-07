@@ -100,5 +100,32 @@ namespace IP_Web.Service.ReportVerification
             QaOpenDataCurrentStatusViewModel model = this.GetAll(x => x.STAT_UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
             return model;
         }
+
+        public Result GetUniversityAuditCurrentStatus(string UniversityKey)
+        {
+            Result result = new Result();
+            QaOpenDataCurrentStatusViewModel CurrentStatus = GetAll(x => x.UNIVERSITY_KEY.Equals(UniversityKey)).FirstOrDefault();
+            switch (CurrentStatus.STATUS)
+            {
+                case "Y":
+                    result.Title = "系統訊息";
+                    result.Level = ResultLevel.Success;
+                    result.InnerResults.Add(new Result { Level = ResultLevel.Success, Messages = "資訊公開數據檢核作業完成。" });
+                    result.InnerResults.Add(new Result { Level = ResultLevel.Info, Messages = "請完成後再點選檢核表預覽。" });
+                    result.InnerResults.Add(new Result { Level = ResultLevel.Info, Messages = "列印檔案且核章後上傳系統。" });
+                    break;
+
+                case "N":
+                    result.Success = false;
+                    result.Title = "系統訊息";
+                    result.Level = ResultLevel.Warning;
+                    result.InnerResults.Add(new Result { Level = ResultLevel.Warning, Messages = "資訊公開數據檢核作業尚未完成。" });
+                    result.InnerResults.Add(new Result { Level = ResultLevel.Warning, Messages = string.Format("已完成{0}張，{1}張尚未完成。", CurrentStatus.FINISH_COUNT, CurrentStatus.UNDONE_COUNT) });
+                    result.InnerResults.Add(new Result { Level = ResultLevel.Info, Messages = "請完成後再點選檢核表預覽。" });
+                    result.InnerResults.Add(new Result { Level = ResultLevel.Info, Messages = "列印檔案且核章後上傳系統。" });
+                    break;
+            }
+            return result;
+        }
     }
 }

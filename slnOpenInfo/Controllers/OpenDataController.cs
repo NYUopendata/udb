@@ -4,12 +4,12 @@ using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Web.Mvc;
-using OpenData.Models.ViewModel;
 using IP_Web.Service.Student.OpenData;
 using OpenData.Models.PageParameter;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
+using OpenData.Models.ViewModel;
 
 namespace OpenData.Controllers
 {
@@ -20,7 +20,7 @@ namespace OpenData.Controllers
 
         private readonly IUniversityMtlService UniversityMtl = new UniversityMtlService();
         private readonly IStatIscedService StatIsced = new StatIscedService();
-		private readonly IAreaSchoolService area = new AreaSchoolService();
+        private readonly IAreaSchoolService area = new AreaSchoolService();
         private readonly IndexViewModel BrowseView = new IndexViewModel();
 
         /// <summary>
@@ -41,8 +41,8 @@ namespace OpenData.Controllers
             //學校清單
             BrowseView.UniversityList = UniversityMtl.GetUniversityList();
 
-			//地區&縣市
-			BrowseView.AreaList = area.GetAreaList();
+            //地區&縣市
+            BrowseView.AreaList = area.GetAreaList();
 
             //學制
             var vHeipDb_EDU_SYSTEM = HeipDb.SYS_HEIP_EDU_SYSTEM.OrderBy(x => x.SORTING_CODE);
@@ -111,8 +111,8 @@ namespace OpenData.Controllers
         /// <returns></returns>
         public ActionResult FindUniversityByArea(string City_id, string City_name)
         {
-			UniversityByAreaViewModel UniversityByAreaList = new UniversityByAreaViewModel();
-			UniversityByAreaList.UniversityList = area.GetUniversityListByCityId(City_id);
+            UniversityByAreaViewModel UniversityByAreaList = new UniversityByAreaViewModel();
+            UniversityByAreaList.UniversityList = area.GetUniversityListByCityId(City_id);
 
             return View(UniversityByAreaList);
         }
@@ -124,7 +124,7 @@ namespace OpenData.Controllers
         /// <returns></returns>
         public ActionResult FindUniversityByEduSystem(string HEIP_SYSTEM_ID, string HEIP_SYSTEM_NAME)
         {
-            EduSystemViewModel EduSystemViewModel = new EduSystemViewModel();
+            Models.ViewModel.EduSystemViewModel EduSystemViewModel = new Models.ViewModel.EduSystemViewModel();
 
             EduSystemViewModel.EDU_SYSTEM = HEIP_SYSTEM_ID;
             EduSystemViewModel.EDU_SYSTEM_NAME = HEIP_SYSTEM_NAME;

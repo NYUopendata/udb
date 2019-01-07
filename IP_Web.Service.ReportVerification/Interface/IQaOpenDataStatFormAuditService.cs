@@ -13,14 +13,10 @@ namespace IP_Web.Service.ReportVerification.Interface
 {
     public interface IQaOpenDataStatFormAuditService : IService<QaOpenDataStatFormAuditViewModel, QA_OPENDATA_STAT_AUDIT_FORM, IQaOpenDataStatAuditForm>
     {
-        List<QaOpenDataStatFormAuditViewModel> GetMangerData(Expression<Func<QA_OPENDATA_STAT_AUDIT_FORM, bool>> whereCondition);
+        List<QaOpenDataStatFormAuditViewModel> GetProcessingAuditForm(string UserKey);
 
         string CreateUndoReportContent(string UnitId);
 
         int UndoReportListCount { get; }
-
-        //bool UniversityOpenDataQaCurrentStatus(string universityKey);
-        //List<QaOpenDataStatFormCurrentStatusViewModel> QaOpenDataStatFormCurrentStatusDataList(Expression<Func<QA_OPENDATA_STAT_FORM_CURRENT_STATUS, bool>> whereCondition);
-        //QaOpenDataStatFormCurrentStatusViewModel QaOpenDataStatFormCurrentStatusByUniversity(Expression<Func<QA_OPENDATA_STAT_FORM_CURRENT_STATUS, bool>> whereCondition);
     }
 }

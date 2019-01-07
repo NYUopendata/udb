@@ -16,5 +16,7 @@ namespace IP_Web.Service.ReportVerification.Interface
     public interface IQaOpenDataCurrentStatusService : IService<QaOpenDataCurrentStatusViewModel, QA_OPENDATA_STAT_FORM_CURRENT_STATUS, IQaOpenDataCurrentStatus>
     {
         Result SendUndoReportNotify(string UniversityId);
+
+        Result GetUniversityAuditCurrentStatus(string UniversityKey);
     }
 }
