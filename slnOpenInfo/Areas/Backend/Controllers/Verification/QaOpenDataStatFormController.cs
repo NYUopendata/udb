@@ -27,16 +27,11 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         private IQaOpenDataStatFormAuditService QaAuditService;
         private IQaOpenDataCurrentStatusService QaCurrentStatus => new QaOpenDataCurrentStatusService();
 
-        public QaOpenDataStatFormController()
-     : this(new QaOpenDataStatFormAuditService())
+        public QaOpenDataStatFormController() : this(new QaOpenDataStatFormAuditService())
         {
         }
 
-        public QaOpenDataStatFormController(QaOpenDataStatFormAuditService service)
-            : base(service)
-        {
-            QaAuditService = service;
-        }
+        public QaOpenDataStatFormController(QaOpenDataStatFormAuditService service) : base(service) => QaAuditService = service;
 
         public override string AddNewForm => "QaOpenDataStatFormAddNew";
 
@@ -101,7 +96,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         {
             Result InitialResult = new Result();
             string UniversityKey = User.GetUserGroupUniversity();
-            FormModel.DataList = QaAuditService.GetProcessingAuditForm(User.GetUserKey()).AsPagination(base.PageIndex, base.PageSize);
+            FormModel.DataList = QaAuditService.GetProcessingAuditForm(User.GetUserKey()).AsPagination(PageIndex, PageSize);
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             ViewData["FinishStatus"] = InitialResult.Success;
