@@ -27,20 +27,13 @@ namespace IP_Web.Service.System
 		public List<UniversityByAreaViewModel> GetAreaList()
 		{
 			ISysComboBoxListService AreaComboBox = new SysComboBoxListService();
-			//IUniversityMtlService UniversityMtl = new UniversityMtlService();
-			//var Area = AreaComboBox.GetDataTypeList("CITY");
 
-			//Area.Where(x=>x.)			
-
-			var Area = GetAll().Select(x => new
-			{
-				CITY_ID = x.CITY_ID,
-				CITY_NAME = x.CITY_NAME
-			}).Distinct().ToList();
+			var Area = AreaComboBox.GetDataTypeList("CITY");		
+		
 			List<UniversityByAreaViewModel> AreaList = Area.Select(x => new UniversityByAreaViewModel
 			{
-				CITY_ID = x.CITY_ID,
-				CITY_NAME = x.CITY_NAME
+				CITY_ID = x.DATA_ID,
+				CITY_NAME = x.DATA_NAME
 			}).ToList();
 			return AreaList;	
 			
