@@ -2724,7 +2724,6 @@
     <Folder Include="App_Data\" />
     <Folder Include="Areas\Backend\Controllers\Import\" />
     <Folder Include="Areas\Backend\Views\Default\" />
-    <Folder Include="Areas\Backend\Views\QaOpenDataCurrentStatus\" />
     <Folder Include="bower_components\datatables.net-bs\css\" />
     <Folder Include="Content\adminBootstrap\Images\" />
     <Folder Include="Uploads\" />
