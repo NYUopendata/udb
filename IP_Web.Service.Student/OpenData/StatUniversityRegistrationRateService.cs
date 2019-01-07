@@ -134,5 +134,12 @@ namespace IP_Web.Service.Student.OpenData
             }
             return card;
         }
-    }
+
+		public List<StatUniversityRegistrationRateViewModel> GetRegistationRate()
+		{
+			var RegistationRateList = GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+			var CurrentRegistationRate = RegistationRateList.Where(x => x.YEAR.Equals(RegistationRateList.Max(y => y.YEAR))).OrderBy(x => x.UNIVERSITY_ID).ToList();
+			return CurrentRegistationRate;
+		}
+	}
 }

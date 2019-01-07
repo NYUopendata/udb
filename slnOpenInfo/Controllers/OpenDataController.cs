@@ -10,6 +10,7 @@ using OpenData.Models.PageParameter;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
+using IP_Web.Service.Student.OpenData.Interface;
 
 namespace OpenData.Controllers
 {
@@ -22,8 +23,9 @@ namespace OpenData.Controllers
         private readonly IStatIscedService StatIsced = new StatIscedService();
 		private readonly IAreaSchoolService Area = new AreaSchoolService();
 		private readonly IEduSystemService EduSystem = new EduSystemService();
-		private readonly IUniversitybyEduSystemService UniversitybyEduSystem=new UniversitybyEduSystemService();
-        private readonly IndexViewModel BrowseView = new IndexViewModel();
+		private readonly IUniversitybyEduSystemService UniversitybyEduSystem = new UniversitybyEduSystemService();
+		private readonly IStatUniversityRegistrationRateService UniversityRegistrationRate = new StatUniversityRegistrationRateService();
+		private readonly IndexViewModel BrowseView = new IndexViewModel();
 
         /// <summary>
         /// 資訊公開新版首頁
@@ -39,28 +41,14 @@ namespace OpenData.Controllers
             BrowseView.StatISCEDLevel1 = StatIsced.GetISCEDbyLevel(1);
             //學類
             BrowseView.StatISCEDLevel2 = StatIsced.GetISCEDbyLevel(2);
-
             //學校清單
             BrowseView.UniversityList = UniversityMtl.GetUniversityList();
-
 			//地區&縣市
 			BrowseView.AreaList = Area.GetAreaList();
-
             //學制         
 			BrowseView.EduSystem = EduSystem.GetEduSystemList();
-
-			//全校註冊率
-			StatUniversityRegistrationRateService UNIVERSITY_REGISTRATION_RATE = new StatUniversityRegistrationRateService();
-            //var REGISTRATION_RATE = UNIVERSITY_REGISTRATION_RATE.FilterExecuting(null).OrderBy(x => x.UNIVERSITY_ID).ToList();
-
-            //	int CurrentYear = REGISTRATION_RATE.Max(x => x.YEAR);
-
-            //全校註冊率取最新年度
-            var REGISTRATION_RATE = (from filterdata in UNIVERSITY_REGISTRATION_RATE.FilterExecuting(null)
-                                     where filterdata.YEAR.Equals(UNIVERSITY_REGISTRATION_RATE.FilterExecuting(null).Max(x => x.YEAR)) //&& filterdata.SEMESTER.Equals(2)
-                                     select filterdata).OrderBy(x => x.UNIVERSITY_ID).ToList();
-
-            BrowseView.UNIVERSITY_REGISTRATION_RATE = REGISTRATION_RATE;
+			//當年度全校註冊率	
+			BrowseView.UNIVERSITY_REGISTRATION_RATE = UniversityRegistrationRate.GetRegistationRate();
 
             return View(BrowseView);
         }

@@ -12,5 +12,7 @@ namespace IP_Web.Service.Student.OpenData.Interface
 {
     public interface IStatUniversityRegistrationRateService : IFilterBaseService<StatUniversityRegistrationRateViewModel, OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW, IStatUniversityRegistrationRate>
     {
-    }
+		List<StatUniversityRegistrationRateViewModel> GetRegistationRate();
+
+	}
 }
