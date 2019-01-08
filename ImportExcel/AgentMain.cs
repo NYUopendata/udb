@@ -869,7 +869,7 @@ namespace ImportExcel
 
         private void button107_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.OpenData.School.Moe.MOE_TUITION_REMISSION);
+            ProcRptImportTime(Procedure.OpenData.School.Moe.TuitionAndMiscellaneousFeesExemption);
         }
 
         private void button108_Click(object sender, EventArgs e)

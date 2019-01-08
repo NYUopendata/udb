@@ -258,6 +258,7 @@
     <Compile Include="OpenDataInputModel\School\SirdOpenDataWebSiteList.cs" />
     <Compile Include="OpenDataInputModel\School\SirdSchoolFeesChargesStandards.cs" />
     <Compile Include="OpenDataInputModel\School\SIRD_COMPULSORY_COURSE_CREDITS.cs" />
+    <Compile Include="OpenDataInputModel\School\TuitionAndMiscellaneousFeesExemption.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdFreshmanSourceStatistics.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdParticipationStatisticscs.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentOutSideSchoolTraining.cs" />
@@ -415,6 +416,12 @@
     </Compile>
     <Compile Include="OpenData\School\FrmSirdSchoolFeesChargesStandards.Designer.cs">
       <DependentUpon>FrmSirdSchoolFeesChargesStandards.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\School\FrmTuitionAndMiscellaneousFeesExemption.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\School\FrmTuitionAndMiscellaneousFeesExemption.Designer.cs">
+      <DependentUpon>FrmTuitionAndMiscellaneousFeesExemption.cs</DependentUpon>
     </Compile>
     <Compile Include="OpenData\Student\FrmSirdDelayGraduation.cs">
       <SubType>Form</SubType>

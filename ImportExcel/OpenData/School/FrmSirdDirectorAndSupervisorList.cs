@@ -142,6 +142,10 @@ namespace ImportExcel.OpenData.School
 
                         switch (cellValue)
                         {
+                            case "董事長":
+                                objRequirement.Status = "Director";
+                                break;
+
                             case "董事":
                                 objRequirement.Status = "Director";
                                 break;
