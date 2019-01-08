@@ -17,5 +17,7 @@ namespace IP_Web.Service.System.Interface
         List<UniversityMtlViewModel> GetPublicUniversityList();
 
         List<UniversityMtlViewModel> GetPrivateUniversityList();
+
+		List<UniversityMtlViewModel> GetUniversityList(string KeyWord);
     }
 }

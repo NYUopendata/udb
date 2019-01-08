@@ -3,7 +3,7 @@
     Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
 }
 
-@model OpenData.Models.ViewModel.OpenData_School_List_ViewModel
+@model IP_Web.Service.System.ViewModel.UniversityMtlViewModel
 
 @*@model IEnumerable<OpenData.Models.Tbl_Student_01_View>
     @using OpenData.Helpers
@@ -32,7 +32,7 @@
                     <div class="cataArea qBox">
                         <div class="top"></div>
                         <div class="cnt">
-                            <h3>@Model.UNIVERSITY_KIND  @Model.UNIVERSITY_TYPE</h3>
+                            <h3>@Model.BUILD_TYPE  @Model.UNIVERSITY_TYPE</h3>
 
                             <table class="table table-striped">
                                 <thead>
@@ -47,9 +47,9 @@
 
                                 <tbody>
 
-                                    @if (Model.School_List.Count() > 0)
+                                    @if (Model.GetUniversityMtlList.Count() > 0)
                                     {
-                                        foreach (var item in Model.School_List)
+                                        foreach (var item in Model.GetUniversityMtlList)
                                         {
                                             <tr>
                                                 @*<td style="text-align:left">
@@ -59,7 +59,7 @@
                                                         @item.SEMESTER
                                                     </td>*@
                                                 <td style="text-align:left">
-                                                    @{if (item.UNIVERSITY_KIND == "Public")
+                                                    @{if (item.BUILD_TYPE == "Public")
                                                         { <p>公立</p>}
                                                         else
                                                         { <p>私立</p>}
@@ -80,12 +80,12 @@
                                                         }}
                                                 </td>
                                                 <td style="text-align:left">
-                                                    @Html.ActionLink(@item.UNIVERSITY_NAME, "StatCardList", "OpenData", new {
+                                                    @Html.ActionLink(@item.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new {
                                                    CardType = "University",
                                                    UNIVERSITY_KEY = item.UNIVERSITY_KEY,
-                                                   UNIVERSITY_ID = item.UNIVERSITY_ID,
-                                                   UNIVERSITY_NAME = item.UNIVERSITY_NAME,
-                                               }, new { title = @item.UNIVERSITY_NAME })
+                                                   UNIVERSITY_ID = item.STAT_UNIVERSITY_ID,
+                                                   UNIVERSITY_NAME = item.UNIVERSITY_CHT_NAME,
+                                               }, new { title = @item.UNIVERSITY_CHT_NAME })
                                                 </td>
                                             </tr>
 

@@ -68,7 +68,6 @@
     <Compile Include="Interface\IUniversitybyISCED.cs" />
     <Compile Include="Interface\IUniversitybyEduSystem.cs" />
     <Compile Include="Interface\IUniversityMtl.cs" />
-    <Compile Include="Interface\SysStepUser.cs" />
     <Compile Include="SqcmUniversity.cs" />
     <Compile Include="AreaSchool.cs" />
     <Compile Include="EduSystem.cs" />

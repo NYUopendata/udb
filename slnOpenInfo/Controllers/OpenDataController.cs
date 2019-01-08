@@ -135,37 +135,11 @@ namespace OpenData.Controllers
         //[AjaxValidateAntiForgeryTokenAttribute]
         //[Throttle(TimeUnit = TimeUnit.Minute, Count = 60)]
         public ActionResult QuickSearch(string KeyWord)
-        {
-            OpenData_School_List_ViewModel UniversityList = new OpenData_School_List_ViewModel();
-            UniversityList.School_List = UniversityMtl.GetUniversityList().Select(x => new UniversityListViewModel
-            {
-                UNIVERSITY_KEY = x.UNIVERSITY_KEY,
-                UNIVERSITY_ID = x.STAT_UNIVERSITY_ID,
-                UNIVERSITY_KIND = x.BUILD_TYPE,
-                UNIVERSITY_TYPE = x.UNIVERSITY_TYPE,
-                UNIVERSITY_NAME = x.UNIVERSITY_CHT_NAME
-            }).AsQueryable();
-
-            //依[學校名稱]取得[學校清單]
-            List<string> keywordlist = new List<string>();
-            if (!string.IsNullOrEmpty(KeyWord))
-            {
-                KeyWord = KeyWord.Trim();
-                for (int i = 0; i < KeyWord.Length; i++)
-                {
-                    char[] chs = KeyWord.ToCharArray();
-                    keywordlist.Add(chs[i].ToString());
-                }
-            }
-            if (keywordlist.Count() != 0)
-            {
-                foreach (var obj in keywordlist)
-                {
-                    UniversityList.School_List = UniversityList.School_List.Where(u => u.UNIVERSITY_NAME.Contains(obj));
-                }
-            }
-
-            return View("~/Views/OpenData/UniversityList.cshtml", UniversityList);
+        {    
+			UniversityMtlViewModel UniversityViewModel = new UniversityMtlViewModel();
+			UniversityViewModel.GetUniversityMtlList = UniversityMtl.GetUniversityList(KeyWord);
+			
+            return View("~/Views/OpenData/UniversityList.cshtml", UniversityViewModel);
         }
 
         protected override void OnException(ExceptionContext filterContext)
