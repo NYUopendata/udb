@@ -1,0 +1,178 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4746898B-E2AA-4486-906E-239C4017E4C0}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>IP_Web.Service.System</RootNamespace>
+    <AssemblyName>IP_Web.Service.System</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+    <Reference Include="MoreLinq.Portable, Version=1.4.18916.0, Culture=neutral, PublicKeyToken=384d532d7e88985d, processorArchitecture=MSIL">
+      <HintPath>..\packages\MoreLinq.Portable.1.4.0\lib\portable-net4+sl5+netcore45+wpa81+wp8+MonoAndroid1+MonoTouch1\MoreLinq.Portable.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Interface\IUniversitybyISCEDService.cs" />
+    <Compile Include="UniversitybyISCEDService.cs" />
+    <Compile Include="UniversitybyEduSystemService.cs" />
+    <Compile Include="Interface\IUniversitybyEduSystemService.cs" />
+    <Compile Include="Interface\ISqcmUniversityService.cs" />
+    <Compile Include="Interface\IAreaSchoolService.cs" />
+    <Compile Include="Interface\IEduSystemService.cs" />
+    <Compile Include="Interface\IStatIscedService.cs" />
+    <Compile Include="Interface\ISwipEntityService.cs" />
+    <Compile Include="Interface\ISysComboBoxListService.cs" />
+    <Compile Include="Interface\ISysComboBoxTypeService.cs" />
+    <Compile Include="Interface\ISysFileService.cs" />
+    <Compile Include="Interface\ISysFunctionService.cs" />
+    <Compile Include="Interface\ISysNoticeService.cs" />
+    <Compile Include="Interface\ISysPeriodService.cs" />
+    <Compile Include="Interface\ISysSequenceService.cs" />
+    <Compile Include="Interface\ISysStepService.cs" />
+    <Compile Include="Interface\ISysStepUserService.cs" />
+    <Compile Include="Interface\ISysSystemDetailServicecs.cs" />
+    <Compile Include="Interface\ISysUserFunctionGroupService.cs" />
+    <Compile Include="Interface\ISysUserGroupMatchService.cs" />
+    <Compile Include="Interface\ISysUserGroupService.cs" />
+    <Compile Include="Interface\ISysUserService.cs" />
+    <Compile Include="Interface\IAccountingWebService.cs" />
+    <Compile Include="Interface\IUniversityMtlService.cs" />
+    <Compile Include="SqcmUniversityService.cs" />
+    <Compile Include="EduSystemService.cs" />
+    <Compile Include="StatIscedService.cs" />
+    <Compile Include="SwipEntityService.cs" />
+    <Compile Include="SysComboBoxListService.cs" />
+    <Compile Include="SysComboBoxTypeService.cs" />
+    <Compile Include="SysFileService.cs" />
+    <Compile Include="SysFunctionService.cs" />
+    <Compile Include="SysNoticeService.cs" />
+    <Compile Include="SysPeriodService.cs" />
+    <Compile Include="SysSequenceService.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SysStepService.cs" />
+    <Compile Include="SysStepUserService.cs" />
+    <Compile Include="SysSystemDetailService.cs" />
+    <Compile Include="AccountingWebService.cs" />
+    <Compile Include="SysUserGroupFunctionService.cs" />
+    <Compile Include="SysUserGroupMatchService.cs" />
+    <Compile Include="SysUserGroupService.cs" />
+    <Compile Include="SysUserService.cs" />
+    <Compile Include="AreaSchoolService.cs" />
+    <Compile Include="UniversityMtlService.cs" />
+    <Compile Include="ViewModel\AreaSchoolViewModel.cs" />
+    <Compile Include="ViewModel\UniversitybyISCEDViewModel.cs" />
+    <Compile Include="ViewModel\UniversitybyEduSystemViewModel.cs" />
+    <Compile Include="ViewModel\EduSystemViewModel.cs" />
+    <Compile Include="ViewModel\StatIscedViewModel.cs" />
+    <Compile Include="ViewModel\SysFileViewModel.cs" />
+    <Compile Include="ViewModel\SqcmUniversityViewModel.cs" />
+    <Compile Include="ViewModel\SwipEntityViewModel.cs" />
+    <Compile Include="ViewModel\SysComboBoxListViewModel.cs" />
+    <Compile Include="ViewModel\SysComboBoxTypeViewModel.cs" />
+    <Compile Include="ViewModel\SysFunctionViewModel.cs" />
+    <Compile Include="ViewModel\SysNoticeViewModel.cs" />
+    <Compile Include="ViewModel\SysPeriodViewModel.cs" />
+    <Compile Include="ViewModel\SysSequenceModel.cs" />
+    <Compile Include="ViewModel\SysStepUserViewModel.cs" />
+    <Compile Include="ViewModel\SysStepViewModel.cs" />
+    <Compile Include="ViewModel\SysSystemDetailViewModel.cs" />
+    <Compile Include="ViewModel\SysUserAuthorizedFunctionViewModel.cs" />
+    <Compile Include="ViewModel\SysUserFunctionGroupViewModel.cs" />
+    <Compile Include="ViewModel\SysUserGroupMatchViewModel.cs" />
+    <Compile Include="ViewModel\SysUserGroupViewModel.cs" />
+    <Compile Include="ViewModel\SysUserViewModel.cs" />
+    <Compile Include="ViewModel\AccountingWebViewModel.cs" />
+    <Compile Include="ViewModel\UniversityMtlViewModel.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">
+      <Project>{98C4BAC8-A4CF-4CFB-8641-CC021FB997B4}</Project>
+      <Name>IP_Web.DataAccess.Heip</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.DataAccess.IP\IP_Web.DataAccess.IP.csproj">
+      <Project>{053b2458-becf-45d1-91b1-09e28b183a70}</Project>
+      <Name>IP_Web.DataAccess.IP</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
+      <Project>{a32342b1-dff9-4467-a2ef-f9801ea84f86}</Project>
+      <Name>IP_Web.DataAccess.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain.Common\IP_Web.Domain.Common.csproj">
+      <Project>{69E26F9F-FA45-4B9E-BBB6-E0FD55989496}</Project>
+      <Name>IP_Web.Domain.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain.System\IP_Web.Domain.System.csproj">
+      <Project>{be47fb33-f35c-47fd-81b4-c0771b100d53}</Project>
+      <Name>IP_Web.Domain.System</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Extension\IP_Web.Extension.csproj">
+      <Project>{2E87062F-F039-4FD2-BD84-257EB8BFBCB8}</Project>
+      <Name>IP_Web.Extension</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.ReportBase\IP_Web.ReportBase.csproj">
+      <Project>{d5257dae-6d14-465d-9da3-0433e0530ec5}</Project>
+      <Name>IP_Web.ReportBase</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Service.Base\IP_Web.Service.Base.csproj">
+      <Project>{BCA79990-3E39-447D-823E-1A3EBD04ED45}</Project>
+      <Name>IP_Web.Service.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Service.Common\IP_Web.Service.Common.csproj">
+      <Project>{B753336B-F526-4DDD-B494-4E38F317D736}</Project>
+      <Name>IP_Web.Service.Common</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
