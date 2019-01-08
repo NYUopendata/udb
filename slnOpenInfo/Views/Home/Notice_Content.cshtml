@@ -4,8 +4,8 @@
 @{
     Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
 }
-@using IP_Web.Service.System.ViewModel
-@model IEnumerable<SysNoticeViewModel>
+
+@model IP_Web.Service.System.ViewModel.SysNoticeViewModel
 
 @section MainContent
 {
@@ -33,7 +33,7 @@
                             </thead>
                            
                             <tbody>
-                                @foreach (var item in Model)
+                                @foreach (var item in Model.SysNoticeKeyList)
                                 {
 
                                     @*開頭敬語:敬啟者，您好：*@

@@ -1,4 +1,5 @@
 ﻿using IP_Web.Service.System;
+using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
 using OpenData.ActionFilter;
 using OpenData.Models;
@@ -12,14 +13,15 @@ namespace OpenData.Controllers
 {
     public class HomeController : Controller
     {
-        public ActionResult Notice()
+		private readonly ISysNoticeService SysNotic = new SysNoticeService();
+
+		public ActionResult Notice()
         {
-            //公告,日期最大放上面
-            SysNoticeService sysNotice = new SysNoticeService();
+            //公告,日期最大放上面			
+			SysNoticeViewModel SysNoticeViewModel = new SysNoticeViewModel();
+			SysNoticeViewModel.SysNoticeList= SysNotic.GetSysNoticeList();
 
-            IQueryable<SysNoticeViewModel> sysNoticeList = sysNotice.GetAll().Where(x => x.WEB_SITE.ToUpper().Contains("OPENDATA")).OrderByDescending(x => x.RPT_SEQ).AsQueryable();
-
-            return View(sysNoticeList);
+			return View(SysNoticeViewModel);
         }
 
         //取得公告內容
@@ -34,10 +36,10 @@ namespace OpenData.Controllers
                 //HTTP 400.0 Bad Request
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
-            SysNoticeService sysNotice = new SysNoticeService();
-            IEnumerable<SysNoticeViewModel> sysNoticeList = sysNotice.GetAll()
-                .Where(x => x.NOTICE_KEY == sNotice_Key).AsQueryable();
-            return View(sysNoticeList);
+			SysNoticeViewModel sysNoticeViewModel = new SysNoticeViewModel();
+			sysNoticeViewModel.SysNoticeKeyList = SysNotic.GetSysNoticeList(sNotice_Key);
+			
+            return View(sysNoticeViewModel);
         }
 
         //計畫緣起

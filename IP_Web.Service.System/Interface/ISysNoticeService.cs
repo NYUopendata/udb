@@ -12,5 +12,7 @@ namespace IP_Web.Service.System.Interface
 {
     public interface ISysNoticeService : IService<SysNoticeViewModel, SYS_B_NOTICE, ISysNotice>
     {
-    }
+		List<SysNoticeViewModel> GetSysNoticeList();
+		List<SysNoticeViewModel> GetSysNoticeList(string NoticeKey);
+	}
 }

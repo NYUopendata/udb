@@ -23,11 +23,23 @@ namespace IP_Web.Service.System
             : base(obj, log)
         { }
 
+		public List<SysNoticeViewModel> GetSysNoticeList()
+		{
+			var query = GetAll().Where(x => x.WEB_SITE.ToUpper().Contains("OPENDATA")).OrderByDescending(x => x.RPT_SEQ).AsQueryable().ToList();
+			return query;
+		}
+
 		public override IResult Validation(SysNoticeViewModel entity)
         {
             Result result = new Result();
             result.Success = true;
             return result;
         }
-    }
+
+		public List<SysNoticeViewModel> GetSysNoticeList(string NoticeKey)
+		{
+			var sysNoticeList = GetAll().Where(x => x.NOTICE_KEY == NoticeKey).ToList();
+			return sysNoticeList;
+		}
+	}
 }
