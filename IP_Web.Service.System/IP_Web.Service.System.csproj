@@ -36,6 +36,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+    <Reference Include="MoreLinq.Portable, Version=1.4.18916.0, Culture=neutral, PublicKeyToken=384d532d7e88985d, processorArchitecture=MSIL">
+      <HintPath>..\packages\MoreLinq.Portable.1.4.0\lib\portable-net4+sl5+netcore45+wpa81+wp8+MonoAndroid1+MonoTouch1\MoreLinq.Portable.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
@@ -48,6 +51,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Interface\IUniversitybyISCEDService.cs" />
+    <Compile Include="UniversitybyISCEDService.cs" />
     <Compile Include="UniversitybyEduSystemService.cs" />
     <Compile Include="Interface\IUniversitybyEduSystemService.cs" />
     <Compile Include="Interface\ISqcmUniversityService.cs" />
@@ -94,6 +99,7 @@
     <Compile Include="AreaSchoolService.cs" />
     <Compile Include="UniversityMtlService.cs" />
     <Compile Include="ViewModel\AreaSchoolViewModel.cs" />
+    <Compile Include="ViewModel\UniversitybyISCEDViewModel.cs" />
     <Compile Include="ViewModel\UniversitybyEduSystemViewModel.cs" />
     <Compile Include="ViewModel\EduSystemViewModel.cs" />
     <Compile Include="ViewModel\StatIscedViewModel.cs" />
@@ -157,6 +163,9 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

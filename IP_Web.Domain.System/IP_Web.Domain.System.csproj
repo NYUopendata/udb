@@ -65,6 +65,7 @@
     <Compile Include="Interface\ISysUserGroupFuction.cs" />
     <Compile Include="Interface\ISysUserGroup.cs" />
     <Compile Include="Interface\ISysUserGroupMatch.cs" />
+    <Compile Include="Interface\IUniversitybyISCED.cs" />
     <Compile Include="Interface\IUniversitybyEduSystem.cs" />
     <Compile Include="Interface\IUniversityMtl.cs" />
     <Compile Include="Interface\SysStepUser.cs" />
@@ -89,6 +90,7 @@
     <Compile Include="SysUserFunctionGroup.cs" />
     <Compile Include="SysUserGroup.cs" />
     <Compile Include="SysUserGroupMatch.cs" />
+    <Compile Include="UniversitybyISCED.cs" />
     <Compile Include="UniversitybyEduSystem.cs" />
     <Compile Include="UniversityMtl.cs" />
   </ItemGroup>

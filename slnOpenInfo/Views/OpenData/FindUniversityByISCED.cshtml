@@ -1,7 +1,9 @@
 ﻿@using OpenData.Helpers
 @using OpenData.Models
 @using OpenData.Models.ViewModel
-@model IEnumerable<StatSch_ViewModel>
+
+@model IP_Web.Service.System.ViewModel.UniversitybyISCEDViewModel
+
 @*@model LayoutModel*@
 
 @{
@@ -55,30 +57,30 @@
 
                 <tbody>
 
-                    @if (Model.Count() > 0)
+                    @if (Model.GetFinUniversitybyISCEDList.Count() > 0)
                     {
-                        foreach (var item in Model)
+                        foreach (var item in Model.GetFinUniversitybyISCEDList)
                         {
                             <tr>
                                 <td style="text-align:left">
-                                    @item.University_Kind
+                                    @item.BUILD_TYPE_NAME
                                 </td>
 
                                 <td style="text-align:left">
-                                    @item.University_Type
+                                    @item.UNIVERSITY_TYPE_NAME
                                 </td>
 
                                 <td style="text-align:left">
 
                                     @*學類*@
-                                    @Html.ActionLink(@item.University_Name, "StatCardList", "OpenData", new {
+                                    @Html.ActionLink(@item.UNIVERSITY_NAME, "StatCardList", "OpenData", new {
                                    CardType = "ISCED",
-                                   UNIVERSITY_KEY = item.UniversityKey,
-                                   UNIVERSITY_ID = item.University_ID,
-                                   UNIVERSITY_NAME = item.University_Name,
+                                   UNIVERSITY_KEY = item.UNIVERSITY_KEY,
+                                   UNIVERSITY_ID = item.UNIVERSITY_ID,
+                                   UNIVERSITY_NAME = item.UNIVERSITY_NAME,
                                    ISCED_ID = ViewBag.Class_ID,
                                    ISCED_NAME = ViewBag.Class_Name
-                               }, new { title = @item.University_Name })
+                               }, new { title = @item.UNIVERSITY_NAME })
                                 </td>
                             </tr>
 

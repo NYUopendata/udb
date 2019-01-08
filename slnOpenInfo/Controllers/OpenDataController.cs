@@ -25,6 +25,7 @@ namespace OpenData.Controllers
 		private readonly IEduSystemService EduSystem = new EduSystemService();
 		private readonly IUniversitybyEduSystemService UniversitybyEduSystem = new UniversitybyEduSystemService();
 		private readonly IStatUniversityRegistrationRateService UniversityRegistrationRate = new StatUniversityRegistrationRateService();
+		private readonly IUniversitybyISCEDService UniversitybyISCED = new UniversitybyISCEDService();
 		private readonly IndexViewModel BrowseView = new IndexViewModel();
 
         /// <summary>
@@ -71,19 +72,11 @@ namespace OpenData.Controllers
             ViewBag.Dis_Name = DiscplineName;
             ViewBag.Class_Name = ClassName;
             ViewBag.Class_ID = ClassId;
-            var FliterData = HeipDb.OPENDATA_B_CLASS_SCHOOL
-                .Where(x => x.ISCED_ID.Contains(ClassId) && x.UNIVERSITY_TYPE_ID != "Air" && x.ACTIVE.Equals("Y"));
-            IQueryable<StatSch_ViewModel> SchoolList = FliterData.Where(y => y.YEAR.Equals(FliterData.Max(x => x.YEAR)))
-                .Select(stat => new StatSch_ViewModel
-                {
-                    UniversityKey = stat.UNIVERSITY_KEY,
-                    University_ID = stat.UNIVERSITY_ID,
-                    University_Kind = stat.BUILD_TYPE_NAME,
-                    University_Type = stat.UNIVERSITY_TYPE_NAME,
-                    University_Name = stat.UNIVERSITY_NAME
-                }).Distinct().OrderBy(x => x.University_ID);
 
-            return View(SchoolList);
+			UniversitybyISCEDViewModel UniversitybyISCEDViewModel=new UniversitybyISCEDViewModel();
+			UniversitybyISCEDViewModel.GetFinUniversitybyISCEDList = UniversitybyISCED.GetUniversitybyISCEDList(ClassId);
+		
+            return View(UniversitybyISCEDViewModel);
         }
 
         /// <summary>
