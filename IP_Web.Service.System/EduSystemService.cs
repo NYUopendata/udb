@@ -5,6 +5,7 @@ using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
+using MoreLinq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,19 +33,8 @@ namespace IP_Web.Service.System
         }
 
 		public List<EduSystemViewModel> GetEduSystemList()
-		{	
-			var EDU_SYSTEM = GetAll().Select(x => new 
-			{
-				x.HEIP_EDU_SYSTEM,
-				x.HEIP_EDU_SYSTEM_NAME,
-				x.LEVEL
-			}).Distinct().ToList();
-			List<EduSystemViewModel> EDU_SYSTEMList = EDU_SYSTEM.Select(x => new EduSystemViewModel
-			{
-				HEIP_EDU_SYSTEM = x.HEIP_EDU_SYSTEM,
-				HEIP_EDU_SYSTEM_NAME = x.HEIP_EDU_SYSTEM_NAME,
-				LEVEL = x.LEVEL
-			}).ToList();
+		{
+			List<EduSystemViewModel> EDU_SYSTEMList = GetAll().DistinctBy(y => new { y.HEIP_EDU_SYSTEM, y.HEIP_EDU_SYSTEM_NAME, y.LEVEL }).ToList();
 			return EDU_SYSTEMList;			 
 
 		}
