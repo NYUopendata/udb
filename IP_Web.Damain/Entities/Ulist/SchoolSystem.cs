@@ -8,7 +8,7 @@ namespace IP_Web.Damain.Entities.Ulist
 {
     public class SchoolSystem : BaseEntity
     {
-        public string DepartmentKey { get; set; }
+        public string OrganizeKey { get; set; }
 
         /// <summary>
         /// 外部資料庫學制代碼

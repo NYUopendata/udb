@@ -16,7 +16,7 @@ namespace IP_Web.Damain.Entities.Ulist
         /// <summary>
         /// 統計處學校代碼
         /// </summary>
-        public string StatUniverstityID { get; set; }
+        public string UniversityKey { get; set; }
 
         /// <summary>
         /// 沿革類型

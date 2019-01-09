@@ -8,10 +8,12 @@ namespace IP_Web.Damain.Entities.Ulist
 {
     public class ServicePosition : BaseEntity
     {
+        public string OrganKey { get; set; }
+
         /// <summary>
         /// 單位代碼
         /// </summary>
-        public string OrganID { get; set; }
+        public string OrganId { get; set; }
 
         /// <summary>
         /// 員工代碼

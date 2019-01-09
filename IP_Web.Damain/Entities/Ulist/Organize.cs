@@ -8,6 +8,8 @@ namespace IP_Web.Damain.Entities.Ulist
 {
     public abstract class Organize : BaseEntity
     {
+        public string OrganizeKey { get; set; }
+
         /// <summary>
         /// 父階單位代碼
         /// </summary>
@@ -27,10 +29,11 @@ namespace IP_Web.Damain.Entities.Ulist
         /// 單位名稱
         /// </summary>
         public string OrganName { get; set; }
+
         /// <summary>
         /// 單位種類
         /// </summary>
-        public string Category { get; set; }
+        public string OrganCategory { get; set; }
 
         /// <summary>
         /// 單位型態
@@ -42,39 +45,21 @@ namespace IP_Web.Damain.Entities.Ulist
         /// </summary>
         public string OrganLevel { get; set; }
 
-        /// <summary>
-        /// 電話區碼
-        /// </summary>
-        public string AreaPhoneNumber { get; set; }
+        private readonly List<SchoolSystem> _SchoolSystem = new List<SchoolSystem>();
 
         /// <summary>
-        /// 電話號碼
+        /// 學制清單
         /// </summary>
-        public string Phone { get; set; }
+        public List<SchoolSystem> SchoolSystemList => _SchoolSystem;
+    }
 
-        /// <summary>
-        /// 分機
-        /// </summary>
-        public string PhoneExtension { get; set; }
+    public enum OrganizeCategory
+    {
+        Administrations, Centres, Colleges, Departments
+    }
 
-        /// <summary>
-        /// 傳真區碼
-        /// </summary>
-        public string AreaFaxNumber { get; set; }
-
-        /// <summary>
-        /// 傳真
-        /// </summary>
-        public string Fax { get; set; }
-
-        /// <summary>
-        /// 電子郵件
-        /// </summary>
-        public string Email { get; set; }
-
-        /// <summary>
-        /// 網址
-        /// </summary>
-        public string WebAddress { get; set; }
+    public enum OrganType
+    {
+        Admin, Science, Other
     }
 }

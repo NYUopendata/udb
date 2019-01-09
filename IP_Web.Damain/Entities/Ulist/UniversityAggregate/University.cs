@@ -1,4 +1,5 @@
-﻿using IP_Web.Damain.Helper.Domain.Interface;
+﻿using IP_Web.Damain.Entities.Ulist;
+using IP_Web.Damain.Helper.Domain.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,21 +8,24 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Damain.Entities.Ulist
 {
-    public class UniversityProfile : IAggregateRoot
+    public class University : IAggregateRoot
     {
-        public string RootId => Guid.NewGuid().ToString();
-
-        /// <summary>
-        /// 期數
-        /// </summary>
-        public string Period { get; set; }
+        public string RootId => throw new NotImplementedException();
 
         /// <summary>
         /// 學校識別碼
         /// </summary>
         public string UniversityKey { get; set; }
 
-        public string StatUniverstityID { get; set; }
+        public int UniversitySerialKey { get; set; }
+
+        public string BuildType { get; set; }
+
+        public string UniversityType { get; set; }
+
+        public string UniversityGroupKey { get; set; }
+
+        public string StatUniverstityId { get; set; }
 
         /// <summary>
         /// 外部資料庫學校代碼
@@ -38,29 +42,23 @@ namespace IP_Web.Damain.Entities.Ulist
         /// </summary>
         public string EngUniversityName { get; set; }
 
-        /// <summary>
-        /// 學校網址
-        /// </summary>
-        public string WebAddress { get; set; }
+        public string UniversityState { get; set; }
 
-        /// <summary>
-        /// 學校簡史
-        /// </summary>
-        public string Introduction { get; set; }
+        public string UniversityVersion { get; set; }
 
-        private readonly List<UniversityArea> _Areas = new List<UniversityArea>();
+        private readonly List<UniversityAddress> _Areas = new List<UniversityAddress>();
 
-        public IReadOnlyCollection<UniversityArea> Area => _Areas.AsReadOnly();
+        public IReadOnlyCollection<UniversityAddress> Area => _Areas.AsReadOnly();
 
         private readonly List<UniversityHistory> _Histories = new List<UniversityHistory>();
 
         public IReadOnlyCollection<UniversityHistory> Histories => _Histories.AsReadOnly();
 
-        private List<Organize> _Unit = new List<Organize>();
+        private readonly List<Organize> _Unit = new List<Organize>();
 
         public List<Organize> Unit => _Unit;
 
-        public void AddArea(UniversityArea area)
+        public void AddArea(UniversityAddress area)
         {
             if (!_Areas.Any(i => i.AreaName.Equals(area.AreaName)))
             {

@@ -8,11 +8,11 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Damain.Entities.Ulist.UniversityAggregate.Validations
 {
-    public class UniversityAreaValidValidation : Validation<UniversityArea>
+    public class UniversityAreaValidValidation : Validation<UniversityAddress>
     {
         public UniversityAreaValidValidation()
         {
-            base.AddRule(new ValidationRule<UniversityArea>(new UniversityAreaAreaNameMustBeLowerThan80Spec(), "123"));
+            base.AddRule(new ValidationRule<UniversityAddress>(new UniversityAreaAreaNameMustBeLowerThan80Spec(), "123"));
         }
     }
 }

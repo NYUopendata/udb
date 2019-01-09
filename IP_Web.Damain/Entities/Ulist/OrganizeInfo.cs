@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Damain.Entities.Ulist
 {
-    public class Centre : Organize
+    public class OrganizeInfo
     {
         /// <summary>
         /// 獨立聘任教師

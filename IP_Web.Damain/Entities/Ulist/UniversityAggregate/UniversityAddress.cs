@@ -12,12 +12,12 @@ namespace IP_Web.Damain.Entities.Ulist
     /// <summary>
     /// ValueObject
     /// </summary>
-    public class UniversityArea : ISelfValidation
+    public class UniversityAddress : ISelfValidation
     {
         /// <summary>
         /// 統計處學校代碼
         /// </summary>
-        public string StatUniverstityID { get; set; }
+        public string UniversityKey { get; set; }
 
         /// <summary>
         /// 校區名稱

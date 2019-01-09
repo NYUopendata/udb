@@ -80,7 +80,7 @@ namespace IP_Web.Damain.Entities.Ulist
 
         public void AddServicePosition(ServicePosition position)
         {
-            if (!_ServicePosition.Any(i => i.OrganID.Equals(position.OrganID)))
+            if (!_ServicePosition.Any(i => i.OrganId.Equals(position.OrganId)))
             {
                 _ServicePosition.Add(position);
                 return;
