@@ -62,9 +62,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IP_Web.Service.Common", "IP_Web.Service.Common\IP_Web.Service.Common.csproj", "{B753336B-F526-4DDD-B494-4E38F317D736}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IP_Web.Service.Ulist", "IP_Web.Service.Ulist\IP_Web.Service.Ulist.csproj", "{120CAA5D-52DC-4DF7-B024-1F0B37A30B0E}"
-	ProjectSection(ProjectDependencies) = postProject
-		{D3E38E5E-A0C0-42E3-BF7A-FF283E5652D8} = {D3E38E5E-A0C0-42E3-BF7A-FF283E5652D8}
-	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IP_Web.Validation", "IP_Web.Validation\IP_Web.Validation.csproj", "{8E4EFAB9-A74C-41A6-B493-DA3AED85B8DB}"
 EndProject
@@ -77,9 +74,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IP_Web.DataContext", "IP_We
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IP_Web.Damain", "IP_Web.Damain\IP_Web.Damain.csproj", "{EE515AE5-D5ED-4D31-851F-6AD7291D625D}"
-	ProjectSection(ProjectDependencies) = postProject
-		{D3E38E5E-A0C0-42E3-BF7A-FF283E5652D8} = {D3E38E5E-A0C0-42E3-BF7A-FF283E5652D8}
-	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IP_Web.Service.Api", "HEIP.Web.Api\IP_Web.Service.Api.csproj", "{EB469F45-6A6E-46D4-A554-1A7F23F54DD2}"
 EndProject
