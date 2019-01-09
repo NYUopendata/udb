@@ -202,9 +202,7 @@ namespace OpenData.Controllers
 			//================================================
 			//傳表冊名給logactionfilterattribute
 			ViewData["fileName"] = sFileName;
-
-
-			FileExport clsExport = new FileExport();
+					   			
 
 			//取得Excel = 應用程式路徑 + \03_Excel_Template_File
 			string sExcel_Path = Server.MapPath("~") + @"03_Excel_Template_File";

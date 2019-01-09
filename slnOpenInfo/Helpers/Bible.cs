@@ -15,17 +15,26 @@ using System.Web.Mvc;
 namespace OpenData.Helpers
 {
     public class Bible
-    {
-       /// <summary>
-       /// List 設定項
-       /// </summary>
-       /// <param name="obj_List_Data"></param>
-       /// <param name="strValue"></param>
-       /// <param name="strText"></param>
-       /// <param name="blSelected"></param>
-       /// 
-           //[List清單設定選取]
-        public void fun_List_Selected(ref List<SelectListItem> obj_List_Data, string strValue, string strText
+    {		
+		private SqlConnection objConn;
+		private SqlCommand objCmd;          //SqlCommand:對資料來源執行命令
+		private SqlDataAdapter objDa;
+		private DataTable dtTemp = new DataTable();
+		private HEIPEntities HeipDb = new HEIPEntities();
+		//private ProjectEntities db = new ProjectEntities();
+		private DbProviderFactory dbProviderFactory = null;
+		private DbConnection dbConnection = null;
+
+		/// <summary>
+		/// List 設定項
+		/// </summary>
+		/// <param name="obj_List_Data"></param>
+		/// <param name="strValue"></param>
+		/// <param name="strText"></param>
+		/// <param name="blSelected"></param>
+		/// 
+		//[List清單設定選取]
+		public void fun_List_Selected(ref List<SelectListItem> obj_List_Data, string strValue, string strText
                            , bool blSelected)
         {
             obj_List_Data.Add(new SelectListItem
@@ -35,16 +44,8 @@ namespace OpenData.Helpers
                 Selected = true
             }
             );
-        }
+        }	
 
-		
-		/// <summary>
-		/// DB
-		/// </summary>
-		private SqlConnection objConn;
-		private SqlCommand objCmd;          //SqlCommand:對資料來源執行命令
-		private SqlDataAdapter objDa;
-		private DataTable dtTemp = new DataTable();
 		//private string strConnectionString;
 		private string strConnectionString { get; set; }
 
@@ -264,10 +265,7 @@ namespace OpenData.Helpers
 				string strerror = (ex.Message);
 			}
 			return ds;
-		}
-
-		private DbProviderFactory dbProviderFactory = null;
-		private DbConnection dbConnection = null;
+		}		
 
 		public void UpdateAdapter(string SqlTxt, DataTable dt)
 		{
@@ -384,39 +382,14 @@ WHERE ID = '{0}'
 			}
 		}
 
-		public void WriteLogFile(string message,string path)
-		{
-			//static object lockLog = new object();
-			var lockLog = "";
-
-			DateTime date = DateTime.Now;
-
-			string todaytime = date.ToString("yyyy/MM/dd HH:mm:ss");
-			string today = date.ToString("yyy-MM-dd");
-
-			if (!Directory.Exists(path))
-			{
-				Directory.CreateDirectory(path);
-			}
-
-
-			//DownloadCout();
-
-			lock (lockLog)
-			{
-				//File.AppendAllText(@"H:\Log\" + "1" + ".txt", "\r\n" + todaytime + ":" + " " + " 下載:" + downloadcount);
-				File.AppendAllText(path + @"\" + today + ".txt", "\r\n" + todaytime + ":" + message);
-			}
-		}
+	
 
 		public int downloadcount { get; set; }
+
 		public void DownloadCout()
 		{
 			downloadcount += 1;
-		}
-
-		private HEIPEntities HeipDb = new HEIPEntities();
-		private ProjectEntities db = new ProjectEntities();
+		}		
 
 		public string GetFinUrlUpdateTime()
 		{
