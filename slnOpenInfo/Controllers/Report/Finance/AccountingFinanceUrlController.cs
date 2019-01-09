@@ -3,6 +3,7 @@ using IP_Web.Domain.Finance.OpenData.Interface;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Finance.OpenData;
+using IP_Web.Service.Finance.OpenData.Interface;
 using IP_Web.Service.Finance.OpenData.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Helpers;
@@ -14,6 +15,9 @@ namespace OpenData.Controllers.Report.Finance
     public class AccountingFinanceUrlController : ReportBaseController<AccountingFinanceUrlViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>
     {
         // GET: StatUniversityRegistrationRateStatistics
+
+        private IAccountingFinanceUrlService FinanceUrl;
+
         public AccountingFinanceUrlController()
             : this(new AccountingFinanceUrlService())
         {
@@ -22,6 +26,7 @@ namespace OpenData.Controllers.Report.Finance
         public AccountingFinanceUrlController(AccountingFinanceUrlService service)
             : base(service)
         {
+            FinanceUrl = service;
         }
 
         // GET: StatStudentStatistics
