@@ -5,10 +5,12 @@ using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Finance.OpenData;
 using IP_Web.Service.Finance.OpenData.Interface;
 using IP_Web.Service.Finance.OpenData.ViewModel;
+using IP_Web.Service.System;
 using OpenData.Controllers.ReportBase;
 using OpenData.Helpers;
 using OpenData.Models.ComBoBoxList;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -17,8 +19,9 @@ namespace OpenData.Controllers.Report.Finance
         // GET: StatUniversityRegistrationRateStatistics
 
         private IAccountingFinanceUrlService FinanceUrl;
+		
 
-        public AccountingFinanceUrlController()
+		public AccountingFinanceUrlController()
             : this(new AccountingFinanceUrlService())
         {
         }
@@ -42,9 +45,8 @@ namespace OpenData.Controllers.Report.Finance
 
         public override IEnumerable<AccountingFinanceUrlViewModel> FilterExecuting(string Parameter)
         {
-            //取得財4更新時間
-            Bible b = new Bible();
-            ViewBag.UpdateTime = b.GetFinUrlUpdateTime();
+            //取得財4更新時間        
+            ViewBag.UpdateTime = FinanceUrl.GetFinUrlUpdateTime();
             return base.FilterExecuting(Parameter);
         }
 
@@ -56,14 +58,17 @@ namespace OpenData.Controllers.Report.Finance
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetPublicUniversityList();
-
-            Bible b = new Bible();
-            ViewBag.UpdateTime = b.GetFinUrlUpdateTime();//"107.4.12"
+			           
+            ViewBag.UpdateTime = FinanceUrl.GetFinUrlUpdateTime();//"107.4.12"
 
             FormModel.Entity = new AccountingFinanceUrlViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;
         }
-    }
+
+
+	
+
+	}
 }

@@ -12,5 +12,6 @@ namespace IP_Web.Service.Finance.OpenData.Interface
 {
     public interface IAccountingFinanceUrlService : IFilterBaseService<AccountingFinanceUrlViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>
     {
-    }
+		string GetFinUrlUpdateTime();
+	}
 }

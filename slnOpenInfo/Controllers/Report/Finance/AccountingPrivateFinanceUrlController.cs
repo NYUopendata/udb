@@ -3,6 +3,7 @@ using IP_Web.Domain.Finance.OpenData.Interface;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Finance.OpenData;
+using IP_Web.Service.Finance.OpenData.Interface;
 using IP_Web.Service.Finance.OpenData.ViewModel;
 using IP_Web.Service.System;
 using OpenData.Controllers.ReportBase;
@@ -17,8 +18,9 @@ namespace OpenData.Controllers.Report.Finance
 {
     public class AccountingPrivateFinanceUrlController : ReportBaseController<AccountingFinanceUrlViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>
     {
-        // GET: StatUniversityRegistrationRateStatistics
-        public AccountingPrivateFinanceUrlController()
+		// GET: StatUniversityRegistrationRateStatistics
+		private IAccountingFinanceUrlService FinanceUrl;
+		public AccountingPrivateFinanceUrlController()
             : this(new AccountingPrivateFinanceUrlService())
         {
         }
@@ -40,9 +42,8 @@ namespace OpenData.Controllers.Report.Finance
 
         public override IEnumerable<AccountingFinanceUrlViewModel> FilterExecuting(string Parameter)
         {
-            //取得財4更新時間
-            Bible b = new Bible();
-            ViewBag.UpdateTime = b.GetFinUrlUpdateTime();
+            //取得財4更新時間           
+            ViewBag.UpdateTime = FinanceUrl.GetFinUrlUpdateTime();
             return base.FilterExecuting(Parameter);
         }
 
@@ -73,5 +74,6 @@ namespace OpenData.Controllers.Report.Finance
                 InitialResult.Success = true;
             return InitialResult;
         }
-    }
+
+	}
 }

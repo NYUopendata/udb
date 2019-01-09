@@ -7,6 +7,7 @@ using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.Finance.OpenData.Interface;
 using IP_Web.Service.Finance.OpenData.PageParameter;
 using IP_Web.Service.Finance.OpenData.ViewModel;
+using IP_Web.Service.System;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -106,5 +107,14 @@ namespace IP_Web.Service.Finance.OpenData
                 FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Public"));
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
         }
-    }
+
+		public string GetFinUrlUpdateTime()
+		{
+			AccountingWebService accountingWebService = new AccountingWebService();
+
+			string sUpdateTime = accountingWebService.GetAll().Max(x => x.TRX_DATE);
+
+			return sUpdateTime;
+		}
+	}
 }

@@ -14,6 +14,7 @@ using System.Data.Entity;
 using System.Globalization;
 using System.Linq;
 using System.Web;
+using IP_Web.Service.System;
 
 namespace IP_Web.Service.Finance.OpenData
 {
@@ -41,16 +42,16 @@ namespace IP_Web.Service.Finance.OpenData
 
             sUpdateTime = (String.Format(" {0}年{1}月{2}日", cal.GetYear(datetime), datetime.Month, datetime.Day));
 
-            string[] arStats_Items =   {" "
-                                                    , "統計說明"
-                                                    , "一、設立別：係指【私立】大學校院等分類。"
-                                                    , "二、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
-                                                    , "三、學校名稱：係指【學校校名】。"
-                                                    ,"四、財務報表公告網址：係指學校財務報表公告網址。"
-                                                    , "五、資料來源：資料由【教育部會計處】提供，並以學校決算數為主。"
-                                                    , "六、備註："
-                                                    ,"資料更新時間 : "+sUpdateTime
-                        };
+			string[] arStats_Items =   {" "
+													, "統計說明"
+													, "一、設立別：係指【私立】大學校院等分類。"
+													, "二、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
+													, "三、學校名稱：係指【學校校名】。"
+													,"四、財務報表公告網址：係指學校財務報表公告網址。"
+													, "五、資料來源：資料由【教育部會計處】提供，並以學校決算數為主。"
+													, "六、備註："
+													,"資料更新時間 : "+ GetFinUrlUpdateTime()
+						};
             return arStats_Items;
         }
 
@@ -106,5 +107,14 @@ namespace IP_Web.Service.Finance.OpenData
                 FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Private"));
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
         }
-    }
+
+		public string GetFinUrlUpdateTime()
+		{
+			AccountingWebService accountingWebService = new AccountingWebService();
+
+			string sUpdateTime = accountingWebService.GetAll().Max(x => x.TRX_DATE);
+
+			return sUpdateTime;
+		}
+	}
 }
