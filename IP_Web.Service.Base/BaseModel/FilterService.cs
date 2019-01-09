@@ -13,8 +13,7 @@ namespace IP_Web.Service.Base.BaseModel
     public abstract class FilterService<TViewModel, TEntity> : IFilterBaseService<TViewModel, TEntity>
     where TEntity : class
     {
-        private readonly IRepository<TEntity> _Repository;
-        public IRepository<TEntity> Repository => _Repository;
+        public IRepository<TEntity> Repository { get; }
 
         public int CurrentPageNumber { get; set; }
         public int CurrentPageSize { get; set; }
@@ -38,7 +37,7 @@ namespace IP_Web.Service.Base.BaseModel
                 cfg.CreateMap<TEntity, TViewModel>();
                 cfg.CreateMap<TViewModel, TEntity>();
             });
-            _Repository = repository;
+            Repository = repository;
         }
 
         public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter);
