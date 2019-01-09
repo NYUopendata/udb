@@ -43,7 +43,7 @@ namespace OpenData.Controllers
             //學制
             BrowseView.EduSystem = EduSystem.GetEduSystemList();
             //當年度全校註冊率
-            BrowseView.UNIVERSITY_REGISTRATION_RATE = UniversityRegistrationRate.GetRegistationRate();
+            BrowseView.UniversityRegistrationRateList = UniversityRegistrationRate.GetRegistationRate();
 
             return View(BrowseView);
         }
