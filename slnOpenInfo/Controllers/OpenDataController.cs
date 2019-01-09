@@ -17,16 +17,14 @@ namespace OpenData.Controllers
     [HandleError]
     public class OpenDataController : Controller
     {
-        private HEIPEntities HeipDb = new HEIPEntities();
-
         private readonly IUniversityMtlService UniversityMtl = new UniversityMtlService();
         private readonly IStatIscedService StatIsced = new StatIscedService();
-		private readonly IAreaSchoolService Area = new AreaSchoolService();
-		private readonly IEduSystemService EduSystem = new EduSystemService();
-		private readonly IUniversitybyEduSystemService UniversitybyEduSystem = new UniversitybyEduSystemService();
-		private readonly IStatUniversityRegistrationRateService UniversityRegistrationRate = new StatUniversityRegistrationRateService();
-		private readonly IUniversitybyISCEDService UniversitybyISCED = new UniversitybyISCEDService();
-		private readonly IndexViewModel BrowseView = new IndexViewModel();
+        private readonly IAreaSchoolService Area = new AreaSchoolService();
+        private readonly IEduSystemService EduSystem = new EduSystemService();
+        private readonly IUniversitybyEduSystemService UniversitybyEduSystem = new UniversitybyEduSystemService();
+        private readonly IStatUniversityRegistrationRateService UniversityRegistrationRate = new StatUniversityRegistrationRateService();
+        private readonly IUniversitybyISCEDService UniversitybyISCED = new UniversitybyISCEDService();
+        private readonly IndexViewModel BrowseView = new IndexViewModel();
 
         /// <summary>
         /// 資訊公開新版首頁
@@ -44,12 +42,12 @@ namespace OpenData.Controllers
             BrowseView.StatISCEDLevel2 = StatIsced.GetISCEDbyLevel(2);
             //學校清單
             BrowseView.UniversityList = UniversityMtl.GetUniversityList();
-			//地區&縣市
-			BrowseView.AreaList = Area.GetAreaList();
-            //學制         
-			BrowseView.EduSystem = EduSystem.GetEduSystemList();
-			//當年度全校註冊率	
-			BrowseView.UNIVERSITY_REGISTRATION_RATE = UniversityRegistrationRate.GetRegistationRate();
+            //地區&縣市
+            BrowseView.AreaList = Area.GetAreaList();
+            //學制
+            BrowseView.EduSystem = EduSystem.GetEduSystemList();
+            //當年度全校註冊率
+            BrowseView.UNIVERSITY_REGISTRATION_RATE = UniversityRegistrationRate.GetRegistationRate();
 
             return View(BrowseView);
         }
@@ -73,9 +71,11 @@ namespace OpenData.Controllers
             ViewBag.Class_Name = ClassName;
             ViewBag.Class_ID = ClassId;
 
-			UniversitybyISCEDViewModel UniversitybyISCEDViewModel=new UniversitybyISCEDViewModel();
-			UniversitybyISCEDViewModel.GetFinUniversitybyISCEDList = UniversitybyISCED.GetUniversitybyISCEDList(ClassId);
-		
+            UniversitybyISCEDViewModel UniversitybyISCEDViewModel = new UniversitybyISCEDViewModel
+            {
+                GetFinUniversitybyISCEDList = UniversitybyISCED.GetUniversitybyISCEDList(ClassId)
+            };
+
             return View(UniversitybyISCEDViewModel);
         }
 
@@ -86,8 +86,10 @@ namespace OpenData.Controllers
         /// <returns></returns>
         public ActionResult FindUniversityByArea(string City_id, string City_name)
         {
-			UniversityByAreaViewModel UniversityByAreaList = new UniversityByAreaViewModel();
-			UniversityByAreaList.UniversityList = Area.GetUniversityListByCityId(City_id);
+            UniversityByAreaViewModel UniversityByAreaList = new UniversityByAreaViewModel
+            {
+                UniversityList = Area.GetUniversityListByCityId(City_id)
+            };
 
             return View(UniversityByAreaList);
         }
@@ -99,11 +101,12 @@ namespace OpenData.Controllers
         /// <returns></returns>
         public ActionResult FindUniversityByEduSystem(string HEIP_SYSTEM_ID, string HEIP_SYSTEM_NAME)
         {
-			UniversitybyEduSystemViewModel UniversityByEduSystemViewModel = new UniversitybyEduSystemViewModel();
+            UniversitybyEduSystemViewModel UniversityByEduSystemViewModel = new UniversitybyEduSystemViewModel
+            {
+                GetUniversitybyEduSystemList = UniversitybyEduSystem.GetUniversitybyEduSystemList(HEIP_SYSTEM_ID)
+            };
 
-			UniversityByEduSystemViewModel.GetUniversitybyEduSystemList= UniversitybyEduSystem.GetUniversitybyEduSystemList(HEIP_SYSTEM_ID);
-
-			return View(UniversityByEduSystemViewModel);
+            return View(UniversityByEduSystemViewModel);
         }
 
         /// <summary>
@@ -113,16 +116,18 @@ namespace OpenData.Controllers
         public ActionResult StatCardList(string CardType, string UNIVERSITY_KEY, string UNIVERSITY_ID, string UNIVERSITY_NAME
             , string AREA_ID, string AREA_NAME, string ISCED_NAME, string ISCED_ID, string HEIP_SYSTEM_NAME, string HEIP_SYSTEM_ID)
         {
-            TourParameterRequest Parameter = new TourParameterRequest();
-            Parameter.AreaId = AREA_ID;
-            Parameter.AreaName = AREA_NAME;
-            Parameter.UniversityKey = UNIVERSITY_KEY;
-            Parameter.UniversityId = UNIVERSITY_ID;
-            Parameter.UniversityName = UNIVERSITY_NAME;
-            Parameter.IscedId = ISCED_ID;
-            Parameter.IscedName = ISCED_NAME;
-            Parameter.EduSystemId = HEIP_SYSTEM_ID;
-            Parameter.EduSystemName = HEIP_SYSTEM_NAME;
+            TourParameterRequest Parameter = new TourParameterRequest
+            {
+                AreaId = AREA_ID,
+                AreaName = AREA_NAME,
+                UniversityKey = UNIVERSITY_KEY,
+                UniversityId = UNIVERSITY_ID,
+                UniversityName = UNIVERSITY_NAME,
+                IscedId = ISCED_ID,
+                IscedName = ISCED_NAME,
+                EduSystemId = HEIP_SYSTEM_ID,
+                EduSystemName = HEIP_SYSTEM_NAME
+            };
 
             return View(Parameter);
         }
@@ -135,10 +140,12 @@ namespace OpenData.Controllers
         //[AjaxValidateAntiForgeryTokenAttribute]
         //[Throttle(TimeUnit = TimeUnit.Minute, Count = 60)]
         public ActionResult QuickSearch(string KeyWord)
-        {    
-			UniversityMtlViewModel UniversityViewModel = new UniversityMtlViewModel();
-			UniversityViewModel.GetUniversityMtlList = UniversityMtl.GetUniversityList(KeyWord);
-			
+        {
+            UniversityMtlViewModel UniversityViewModel = new UniversityMtlViewModel
+            {
+                GetUniversityMtlList = UniversityMtl.GetUniversityList(KeyWord)
+            };
+
             return View("~/Views/OpenData/UniversityList.cshtml", UniversityViewModel);
         }
 
