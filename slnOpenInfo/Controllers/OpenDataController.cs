@@ -1,16 +1,12 @@
-﻿using IP_Web.DataAccess.Heip;
-using OpenData.Models;
-using System.Collections.Generic;
-using System.Data.Entity;
-using System.Linq;
+﻿using System.Linq;
 using System.Web.Mvc;
 using OpenData.Models.ViewModel;
 using IP_Web.Service.Student.OpenData;
-using OpenData.Models.PageParameter;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
 using IP_Web.Service.Student.OpenData.Interface;
+using IP_Web.ReportBase.PageParameter;
 
 namespace OpenData.Controllers
 {
