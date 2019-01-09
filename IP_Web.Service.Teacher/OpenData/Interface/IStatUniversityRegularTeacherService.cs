@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Teacher.OpenData.Interface
 {
-    public interface IStatUniversityRegularTeacherService : IFilterBaseService<StatUniversityRegularTeacherViewModel, OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW, IStatUniversityRegularTeacher>
+    public interface IStatUniversityRegularTeacherService : IFilterBaseService<StatUniversityRegularTeacherViewModel, OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW>
     {
     }
 }

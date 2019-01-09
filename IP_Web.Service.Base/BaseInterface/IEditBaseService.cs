@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Base.BaseInterface
 {
-    public interface IEditBaseService<TViewModel, TEntity, TRepository>
+    public interface IEditBaseService<TViewModel, TEntity>
     {
         TEntity Find(Expression<Func<TEntity, bool>> whereCondition);
 

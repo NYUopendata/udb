@@ -12,7 +12,7 @@ using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class StatLibaryBookInforMationFundingService : FilterService<StatLibaryBookInforMationFundingViewModel, OPENDATA_STAT_U_LIBARY_BOOK_INFORMATION_FUNDING_REPORT_VIEW, StatLibaryBookInforMationFunding>, IStatLibaryBookInforMationFundingService, IReportBaseSetting
+    public class StatLibaryBookInforMationFundingService : FilterService<StatLibaryBookInforMationFundingViewModel, OPENDATA_STAT_U_LIBARY_BOOK_INFORMATION_FUNDING_REPORT_VIEW>, IStatLibaryBookInforMationFundingService, IReportBaseSetting
     {
         public StatLibaryBookInforMationFundingService()
             : this(new StatLibaryBookInforMationFunding())

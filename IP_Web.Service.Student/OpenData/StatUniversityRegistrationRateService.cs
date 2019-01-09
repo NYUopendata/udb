@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatUniversityRegistrationRateService : FilterService<StatUniversityRegistrationRateViewModel, OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW, StatUniversityRegistrationRate>, IStatUniversityRegistrationRateService, IReportBaseSetting, IReportTourCard
+    public class StatUniversityRegistrationRateService : FilterService<StatUniversityRegistrationRateViewModel, OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW>, IStatUniversityRegistrationRateService, IReportBaseSetting, IReportTourCard
     {
         public StatUniversityRegistrationRateService()
             : this(new StatUniversityRegistrationRate())
@@ -135,11 +135,11 @@ namespace IP_Web.Service.Student.OpenData
             return card;
         }
 
-		public List<StatUniversityRegistrationRateViewModel> GetRegistationRate()
-		{
-			var RegistationRateList = GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
-			var CurrentRegistationRate = RegistationRateList.Where(x => x.YEAR.Equals(RegistationRateList.Max(y => y.YEAR))).OrderBy(x => x.UNIVERSITY_ID).ToList();
-			return CurrentRegistationRate;
-		}
-	}
+        public List<StatUniversityRegistrationRateViewModel> GetRegistationRate()
+        {
+            var RegistationRateList = GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+            var CurrentRegistationRate = RegistationRateList.Where(x => x.YEAR.Equals(RegistationRateList.Max(y => y.YEAR))).OrderBy(x => x.UNIVERSITY_ID).ToList();
+            return CurrentRegistationRate;
+        }
+    }
 }

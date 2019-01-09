@@ -9,7 +9,7 @@ using OpenData.Models.ComBoBoxList;
 
 namespace OpenData.Controllers.Report.School
 {
-    public class SirdSchoolFeesChargesStandardsController : ReportBaseController<SirdSchoolFeesChargesStandardsViewModel, OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW, ISirdSchoolFeesChargesStandards>
+    public class SirdSchoolFeesChargesStandardsController : ReportBaseController<SirdSchoolFeesChargesStandardsViewModel, OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdSchoolFeesChargesStandardsController()

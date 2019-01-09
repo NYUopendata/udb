@@ -11,7 +11,7 @@ using OpenData.Models.ComBoBoxList;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class MoeUniversityOutsideRegularTeacherPayAndRateController : ReportBaseController<MoeUniversityOutsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, IMoeUniversityOutsideRegularTeacherPayAndRate>
+    public class MoeUniversityOutsideRegularTeacherPayAndRateController : ReportBaseController<MoeUniversityOutsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public MoeUniversityOutsideRegularTeacherPayAndRateController()

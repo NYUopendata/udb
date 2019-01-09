@@ -11,7 +11,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Student
 {
-    public class StatUniversityGraduateStudentController : ReportBaseController<StatUniversityGraduateStudentViewModel, OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW, IStatUniversityGraduateStudent>
+    public class StatUniversityGraduateStudentController : ReportBaseController<StatUniversityGraduateStudentViewModel, OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW>
     {
         public StatUniversityGraduateStudentController()
             : this(new StatUniversityGraduateStudentService())

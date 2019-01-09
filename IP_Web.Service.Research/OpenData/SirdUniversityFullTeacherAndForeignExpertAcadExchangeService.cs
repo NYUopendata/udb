@@ -14,7 +14,7 @@ using System.Web;
 
 namespace IP_Web.Service.Research.OpenData
 {
-    public class SirdUniversityFullTeacherAndForeignExpertAcadExchangeService : FilterService<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel, OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW, SirdUniversityFullTeacherAndForeignExpertAcadExchange>, ISirdUniversityFullTeacherAndForeignExpertAcadExchangeService, IReportBaseSetting
+    public class SirdUniversityFullTeacherAndForeignExpertAcadExchangeService : FilterService<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel, OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW>, ISirdUniversityFullTeacherAndForeignExpertAcadExchangeService, IReportBaseSetting
     {
         public SirdUniversityFullTeacherAndForeignExpertAcadExchangeService()
             : this(new SirdUniversityFullTeacherAndForeignExpertAcadExchange())

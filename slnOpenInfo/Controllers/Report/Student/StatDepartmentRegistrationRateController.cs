@@ -11,7 +11,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Student
 {
-    public class StatDepartmentRegistrationRateController : ReportBaseController<StatDepartmentRegistrationRateViewModel, OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW, IStatDepartmentRegistrationRate>
+    public class StatDepartmentRegistrationRateController : ReportBaseController<StatDepartmentRegistrationRateViewModel, OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW>
     {
         // GET: StatDepartmentRegistrationRateStatistics
         public StatDepartmentRegistrationRateController()

@@ -10,8 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Teacher.OpenData.Interface
 {
-    public interface ISirdEmplotmentCounselorService : IFilterBaseService<SirdEmplotmentCounselorViewModel, OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW, ISirdEmplotmentCounselor>
+    public interface ISirdEmplotmentCounselorService : IFilterBaseService<SirdEmplotmentCounselorViewModel, OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW>
     {
-
     }
 }

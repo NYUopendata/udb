@@ -11,7 +11,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Student
 {
-    public class StatSystemRegistrationRateController : ReportBaseController<StatSystemRegistrationRateViewModel, OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW, IStatSystemRegistrationRate>
+    public class StatSystemRegistrationRateController : ReportBaseController<StatSystemRegistrationRateViewModel, OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW>
     {
         public StatSystemRegistrationRateController()
             : this(new StatSystemRegistrationRateService())

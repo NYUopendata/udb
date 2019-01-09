@@ -14,7 +14,7 @@ using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class MoeTuitionsFeesWavierService : FilterService<MoeTuitionsFeesWavierViewModel, OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW, MoeTuitionsFeesWavier>, IMoeTuitionsFeesWavierService, IReportBaseSetting
+    public class MoeTuitionsFeesWavierService : FilterService<MoeTuitionsFeesWavierViewModel, OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW>, IMoeTuitionsFeesWavierService, IReportBaseSetting
     {
         public MoeTuitionsFeesWavierService()
             : this(new MoeTuitionsFeesWavier())

@@ -11,7 +11,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Student
 {
-    public class SirdUniversityParticipationController : ReportBaseController<SirdUniversityParticipationViewModel, OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW, ISirdUniversityParticipation>
+    public class SirdUniversityParticipationController : ReportBaseController<SirdUniversityParticipationViewModel, OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW>
     {
         public SirdUniversityParticipationController()
             : this(new SirdUniversityParticipationService())

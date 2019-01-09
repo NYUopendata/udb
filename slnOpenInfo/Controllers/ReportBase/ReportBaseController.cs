@@ -21,7 +21,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.ReportBase
 {
-    public abstract class ReportBaseController<TViewModel, TEntity, TRepository> : Controller, IBaseController<TViewModel, TEntity, TRepository>, IReportFormAction<TViewModel>, IFilterFormInfo
+    public abstract class ReportBaseController<TViewModel, TEntity> : Controller, IBaseController<TViewModel, TEntity>, IReportFormAction<TViewModel>, IFilterFormInfo
             where TEntity : class
     {
         /// <summary>
@@ -86,7 +86,7 @@ namespace OpenData.Controllers.ReportBase
         /// 建構子
         /// </summary>
         /// <param name="service"></param>
-        public ReportBaseController(IFilterBaseService<TViewModel, TEntity, TRepository> objService)
+        public ReportBaseController(IFilterBaseService<TViewModel, TEntity> objService)
         {
             Service = objService;
             ReportBaseSetting = objService as IReportBaseSetting;

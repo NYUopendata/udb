@@ -11,7 +11,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Student
 {
-    public class StatStudentChinaController : ReportBaseController<StatStudentChinaViewModel, OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW, IStatStudentChina>
+    public class StatStudentChinaController : ReportBaseController<StatStudentChinaViewModel, OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW>
     {
         // GET: StatForeignStudentStatistics
         public StatStudentChinaController()

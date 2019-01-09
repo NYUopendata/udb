@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class SirdEmplotmentCounselorService : FilterService<SirdEmplotmentCounselorViewModel, OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW, SirdEmplotmentCounselor>, ISirdEmplotmentCounselorService, IReportBaseSetting, IReportTourCard
+    public class SirdEmplotmentCounselorService : FilterService<SirdEmplotmentCounselorViewModel, OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW>, ISirdEmplotmentCounselorService, IReportBaseSetting, IReportTourCard
     {
         public SirdEmplotmentCounselorService()
             : this(new SirdEmplotmentCounselor())

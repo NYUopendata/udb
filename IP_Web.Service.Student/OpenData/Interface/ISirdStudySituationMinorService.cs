@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Student.OpenData.Interface
 {
-    public interface ISirdStudySituationMinorService : IFilterBaseService<SirdStudySituationMinorViewModel, OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW, ISirdStudySituationMinor>
+    public interface ISirdStudySituationMinorService : IFilterBaseService<SirdStudySituationMinorViewModel, OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW>
     {
         //int GetTourCardTotal(string UniversityId, string IscedId, string EduSystemId);
     }

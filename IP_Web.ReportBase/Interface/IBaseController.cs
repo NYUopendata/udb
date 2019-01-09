@@ -6,10 +6,11 @@ using System.Threading.Tasks;
 
 namespace IP_Web.ReportBase.Interface
 {
-    public interface IBaseController<M, T, E>
+    public interface IBaseController<M, T>
     {
-
     }
 
-    
+    public interface IBaseController<M, T, E>
+    {
+    }
 }

@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Research.OpenData.Interface
 {
-    public interface ISirdRegularTeacherSurveyProjectFundsService : IFilterBaseService<SirdRegularTeacherSurveyProjectFundsViewModel, OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW, ISirdRegularTeacherSurveyProjectFunds>
+    public interface ISirdRegularTeacherSurveyProjectFundsService : IFilterBaseService<SirdRegularTeacherSurveyProjectFundsViewModel, OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW>
     {
     }
 }

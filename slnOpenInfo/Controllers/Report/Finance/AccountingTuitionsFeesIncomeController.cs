@@ -9,7 +9,7 @@ using OpenData.Models.ComBoBoxList;
 
 namespace OpenData.Controllers.Report.Finance
 {
-    public class AccountingTuitionsFeesIncomeController : ReportBaseController<AccountingTuitionsFeesIncomeViewModel, OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW, IAccountingTuitionsFeesIncome>
+    public class AccountingTuitionsFeesIncomeController : ReportBaseController<AccountingTuitionsFeesIncomeViewModel, OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public AccountingTuitionsFeesIncomeController()

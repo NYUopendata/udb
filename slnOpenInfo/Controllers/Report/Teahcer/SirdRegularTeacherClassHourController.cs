@@ -9,7 +9,7 @@ using OpenData.Models.ComBoBoxList;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class SirdRegularTeacherClassHourController : ReportBaseController<SirdRegularTeacherClassHourViewModel, OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW, ISirdRegularTeacherClassHour>
+    public class SirdRegularTeacherClassHourController : ReportBaseController<SirdRegularTeacherClassHourViewModel, OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW>
     {
         public SirdRegularTeacherClassHourController()
             : this(new SirdRegularTeacherClassHourService())

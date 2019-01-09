@@ -12,7 +12,7 @@ using System.Linq;
 
 namespace OpenData.Controllers.Report.Finance
 {
-    public class AccountingCashFlowsStatementController : ReportBaseController<AccountingCashFlowsStatementViewModel, OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW, IAccountingCashFlowsStatement>
+    public class AccountingCashFlowsStatementController : ReportBaseController<AccountingCashFlowsStatementViewModel, OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public AccountingCashFlowsStatementController()

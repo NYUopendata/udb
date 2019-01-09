@@ -11,7 +11,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Student
 {
-    public class SirdStudySituationInterscholasticController : ReportBaseController<SirdStudySituationInterscholasticViewModel, OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW, ISirdStudySituationInterscholastic>
+    public class SirdStudySituationInterscholasticController : ReportBaseController<SirdStudySituationInterscholasticViewModel, OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW>
     {
         // GET: StatForeignStudentStatistics
         public SirdStudySituationInterscholasticController()

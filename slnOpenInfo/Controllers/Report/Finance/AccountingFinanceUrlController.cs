@@ -11,7 +11,7 @@ using System.Collections.Generic;
 
 namespace OpenData.Controllers.Report.Finance
 {
-    public class AccountingFinanceUrlController : ReportBaseController<AccountingFinanceUrlViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW, IAccountingFinanceUrl>
+    public class AccountingFinanceUrlController : ReportBaseController<AccountingFinanceUrlViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public AccountingFinanceUrlController()

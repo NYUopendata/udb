@@ -14,7 +14,7 @@ using System.Web;
 
 namespace IP_Web.Service.Finance.OpenData
 {
-    public class AccountingPrivateFinancialStatusFollowUpService : FilterService<AccountingPrivateFinancialStatusFollowUpViewModel, OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW, AccountingPrivateFinancialStatusFollowUp>
+    public class AccountingPrivateFinancialStatusFollowUpService : FilterService<AccountingPrivateFinancialStatusFollowUpViewModel, OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW>
         , IAccountingPrivateFinancialStatusFollowUpService, IReportBaseSetting
     {
         public AccountingPrivateFinancialStatusFollowUpService()

@@ -9,7 +9,7 @@ using OpenData.Models.ComBoBoxList;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class StatRegularTeacherController : ReportBaseController<StatRegularTeacherViewModel, OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW, IStatRegularTeacher>
+    public class StatRegularTeacherController : ReportBaseController<StatRegularTeacherViewModel, OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW>
     {
         public StatRegularTeacherController()
             : this(new StatRegularTeacherService())

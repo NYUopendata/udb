@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatUniversityDropOutStudentService : FilterService<StatUniversityDropOutStudentViewModel, OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW, StatUniversityDropOutStudent>, IStatUniversityDropOutStudentService, IReportBaseSetting
+    public class StatUniversityDropOutStudentService : FilterService<StatUniversityDropOutStudentViewModel, OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW>, IStatUniversityDropOutStudentService, IReportBaseSetting
     {
         public StatUniversityDropOutStudentService()
             : this(new StatUniversityDropOutStudent())

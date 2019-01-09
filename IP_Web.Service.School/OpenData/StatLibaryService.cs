@@ -12,7 +12,7 @@ using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class StatLibaryService : FilterService<StatLibaryViewModel, OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW, StatLibary>
+    public class StatLibaryService : FilterService<StatLibaryViewModel, OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW>
         , IStatLibaryService, IReportBaseSetting
     {
         public StatLibaryService()

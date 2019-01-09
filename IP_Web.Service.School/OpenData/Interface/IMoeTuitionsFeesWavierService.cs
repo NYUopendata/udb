@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.School.OpenData.Interface
 {
-    public interface IMoeTuitionsFeesWavierService : IFilterBaseService<MoeTuitionsFeesWavierViewModel, OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW, IMoeTuitionsFeesWavier>
+    public interface IMoeTuitionsFeesWavierService : IFilterBaseService<MoeTuitionsFeesWavierViewModel, OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW>
     {
     }
 }

@@ -9,7 +9,7 @@ using OpenData.Models.ComBoBoxList;
 
 namespace OpenData.Controllers.Report.Research
 {
-    public class SirdIntellectualPropertyUseController : ReportBaseController<SirdIntellectualPropertyUseViewModel, OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW, ISirdIntellectualPropertyUse>
+    public class SirdIntellectualPropertyUseController : ReportBaseController<SirdIntellectualPropertyUseViewModel, OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdIntellectualPropertyUseController()

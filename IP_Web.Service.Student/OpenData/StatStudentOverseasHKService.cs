@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatStudentOverseasHKService : FilterService<StatStudentOverseasHKViewModel, OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW, StatStudentOverseasHK>, IStatStudentOverseasHKService, IReportBaseSetting
+    public class StatStudentOverseasHKService : FilterService<StatStudentOverseasHKViewModel, OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW>, IStatStudentOverseasHKService, IReportBaseSetting
     {
         public StatStudentOverseasHKService()
             : this(new StatStudentOverseasHK())

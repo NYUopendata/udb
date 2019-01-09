@@ -14,7 +14,7 @@ using System.Web;
 
 namespace IP_Web.Service.Research.OpenData
 {
-    public class SirdInternationalAndCorssStraitSeminarService : FilterService<SirdInternationalAndCorssStraitSeminarViewModel, OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW, SirdInternationalAndCorssStraitSeminar>
+    public class SirdInternationalAndCorssStraitSeminarService : FilterService<SirdInternationalAndCorssStraitSeminarViewModel, OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW>
         , ISirdInternationalAndCorssStraitSeminarService, IReportBaseSetting
     {
         public SirdInternationalAndCorssStraitSeminarService()

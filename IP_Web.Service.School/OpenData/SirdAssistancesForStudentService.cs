@@ -14,7 +14,7 @@ using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class SirdAssistancesForStudentService : FilterService<SirdAssistancesForStudentViewModel, OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW, SirdAssistancesForStudent>, ISirdAssistancesForStudentService, IReportBaseSetting
+    public class SirdAssistancesForStudentService : FilterService<SirdAssistancesForStudentViewModel, OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW>, ISirdAssistancesForStudentService, IReportBaseSetting
     {
         public SirdAssistancesForStudentService()
             : this(new SirdAssistancesForStudent())

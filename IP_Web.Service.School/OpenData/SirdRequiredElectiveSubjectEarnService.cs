@@ -14,7 +14,7 @@ using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class SirdRequiredElectiveSubjectEarnService : FilterService<SirdRequiredElectiveSubjectEarnViewModel, OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW, SirdRequiredElectiveSubjectEarn>, ISirdRequiredElectiveSubjectEarnService, IReportBaseSetting
+    public class SirdRequiredElectiveSubjectEarnService : FilterService<SirdRequiredElectiveSubjectEarnViewModel, OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW>, ISirdRequiredElectiveSubjectEarnService, IReportBaseSetting
     {
         public SirdRequiredElectiveSubjectEarnService()
             : this(new SirdRequiredElectiveSubjectEarn())

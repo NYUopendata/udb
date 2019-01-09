@@ -12,7 +12,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class SirdFreshmanSourceService : FilterService<SirdFreshmanSourceViewModel, OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW, SirdFreshmanSource>
+    public class SirdFreshmanSourceService : FilterService<SirdFreshmanSourceViewModel, OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW>
         , ISirdFreshmanSourceService, IReportBaseSetting
     {
         public SirdFreshmanSourceService()

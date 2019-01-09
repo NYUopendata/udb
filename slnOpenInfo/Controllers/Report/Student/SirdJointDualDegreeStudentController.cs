@@ -11,7 +11,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Student
 {
-    public class SirdJointDualDegreeStudentController : ReportBaseController<SirdJointDualDegreeStudentViewModel, OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW, ISirdJointDualDegreeStudent>
+    public class SirdJointDualDegreeStudentController : ReportBaseController<SirdJointDualDegreeStudentViewModel, OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW>
     {
         public SirdJointDualDegreeStudentController()
             : this(new SirdJointDualDegreeStudentService())

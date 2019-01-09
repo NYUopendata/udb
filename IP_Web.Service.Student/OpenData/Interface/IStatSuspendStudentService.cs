@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Student.OpenData.Interface
 {
-    public interface IStatSuspendStudentService : IFilterBaseService<StatSuspendStudentViewModel, OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW, IStatSuspendStudent>
+    public interface IStatSuspendStudentService : IFilterBaseService<StatSuspendStudentViewModel, OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW>
     {
     }
 }

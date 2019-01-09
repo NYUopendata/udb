@@ -12,7 +12,7 @@ using System.Web;
 
 namespace IP_Web.Service.Research.OpenData
 {
-    public class SirdRegularTeacherActivitiesService : FilterService<SirdRegularTeacherActivitiesViewModel, OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW, SirdRegularTeacherActivities>, ISirdRegularTeacherActivitiesService, IReportBaseSetting
+    public class SirdRegularTeacherActivitiesService : FilterService<SirdRegularTeacherActivitiesViewModel, OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW>, ISirdRegularTeacherActivitiesService, IReportBaseSetting
     {
         public SirdRegularTeacherActivitiesService()
             : this(new SirdRegularTeacherActivities())

@@ -11,7 +11,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Student
 {
-    public class SirdJointDualDegreeCaseController : ReportBaseController<SirdJointDualDegreeCaseViewModel, OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW, ISirdJointDualDegreeCase>
+    public class SirdJointDualDegreeCaseController : ReportBaseController<SirdJointDualDegreeCaseViewModel, OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW>
     {
         public SirdJointDualDegreeCaseController()
             : this(new SirdJointDualDegreeCaseService())

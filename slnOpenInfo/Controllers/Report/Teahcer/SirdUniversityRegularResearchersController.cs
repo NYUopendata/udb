@@ -11,7 +11,7 @@ using OpenData.Models.ComBoBoxList;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class SirdUniversityRegularResearchersController : ReportBaseController<SirdUniversityRegularResearchersViewModel, OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW, ISirdUniversityRegularResearchers>
+    public class SirdUniversityRegularResearchersController : ReportBaseController<SirdUniversityRegularResearchersViewModel, OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdUniversityRegularResearchersController()

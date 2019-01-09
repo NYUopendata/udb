@@ -10,9 +10,8 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Student.OpenData.Interface
 {
-    public interface IStatUniversityRegistrationRateService : IFilterBaseService<StatUniversityRegistrationRateViewModel, OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW, IStatUniversityRegistrationRate>
+    public interface IStatUniversityRegistrationRateService : IFilterBaseService<StatUniversityRegistrationRateViewModel, OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW>
     {
-		List<StatUniversityRegistrationRateViewModel> GetRegistationRate();
-
-	}
+        List<StatUniversityRegistrationRateViewModel> GetRegistationRate();
+    }
 }

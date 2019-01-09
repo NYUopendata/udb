@@ -14,7 +14,7 @@ using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class SirdDirectorAndSupervisorListService : FilterService<SirdDirectorAndSupervisorListViewModel, OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW, SirdDirectorAndSupervisorList>, ISirdDirectorAndSupervisorListService, IReportBaseSetting
+    public class SirdDirectorAndSupervisorListService : FilterService<SirdDirectorAndSupervisorListViewModel, OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW>, ISirdDirectorAndSupervisorListService, IReportBaseSetting
     {
         public SirdDirectorAndSupervisorListService()
             : this(new SirdDirectorAndSupervisorList())

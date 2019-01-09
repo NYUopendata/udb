@@ -14,7 +14,7 @@ using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class SirdIRWebsiteListService : FilterService<SirdIRWebsiteListViewModel, OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VIEW, SirdIRWebsiteList>
+    public class SirdIRWebsiteListService : FilterService<SirdIRWebsiteListViewModel, OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VIEW>
         , ISirdIRWebsiteListService, IReportBaseSetting
     {
         public SirdIRWebsiteListService()

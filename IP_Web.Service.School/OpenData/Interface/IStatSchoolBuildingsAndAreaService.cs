@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.School.OpenData.Interface
 {
-    public interface IStatSchoolBuildingsAndAreaService : IFilterBaseService<StatSchoolBuildingsAndAreaViewModel, OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW, IStatSchoolBuildingsAndArea>
+    public interface IStatSchoolBuildingsAndAreaService : IFilterBaseService<StatSchoolBuildingsAndAreaViewModel, OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW>
     {
     }
 }

@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class StatRegularTeacherService : FilterService<StatRegularTeacherViewModel, OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW, StatRegularTeacher>
+    public class StatRegularTeacherService : FilterService<StatRegularTeacherViewModel, OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW>
         , IStatRegularTeacherService, IReportBaseSetting, IReportTourCard
     {
         public StatRegularTeacherService()

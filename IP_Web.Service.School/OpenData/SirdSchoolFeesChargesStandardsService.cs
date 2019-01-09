@@ -14,7 +14,7 @@ using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class SirdSchoolFeesChargesStandardsService : FilterService<SirdSchoolFeesChargesStandardsViewModel, OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW, SirdSchoolFeesChargesStandards>, ISirdSchoolFeesChargesStandardsService, IReportBaseSetting
+    public class SirdSchoolFeesChargesStandardsService : FilterService<SirdSchoolFeesChargesStandardsViewModel, OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW>, ISirdSchoolFeesChargesStandardsService, IReportBaseSetting
     {
         public SirdSchoolFeesChargesStandardsService()
             : this(new SirdSchoolFeesChargesStandards())

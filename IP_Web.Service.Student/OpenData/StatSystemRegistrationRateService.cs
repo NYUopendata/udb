@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatSystemRegistrationRateService : FilterService<StatSystemRegistrationRateViewModel, OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW, StatSystemRegistrationRate>, IStatSystemRegistrationRateService, IReportBaseSetting, IReportTourCard
+    public class StatSystemRegistrationRateService : FilterService<StatSystemRegistrationRateViewModel, OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW>, IStatSystemRegistrationRateService, IReportBaseSetting, IReportTourCard
     {
         public StatSystemRegistrationRateService()
             : this(new StatSystemRegistrationRate())

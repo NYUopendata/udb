@@ -10,11 +10,6 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Base.BaseInterface
 {
-    public interface IService : IDisposable
-    {
-        Dictionary<string, IRepository> Parameters { get; }
-    }
-
     public interface IService<TEntity> : IDisposable where TEntity : class
     {
         TEntity Find(string key);

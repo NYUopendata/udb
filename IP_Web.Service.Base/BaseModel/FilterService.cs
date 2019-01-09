@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using IP_Web.DataAccess.Repository.Interface;
 using IP_Web.DataAccess.Repository.Repository;
 using IP_Web.ReportBase.MemoryCache;
 using IP_Web.Service.Base.BaseInterface;
@@ -9,11 +10,11 @@ using System.Linq.Expressions;
 
 namespace IP_Web.Service.Base.BaseModel
 {
-    public abstract class FilterService<TViewModel, TEntity, TRepository> : IFilterBaseService<TViewModel, TEntity, TRepository>
-      where TRepository : RepositoryBase<TEntity>
+    public abstract class FilterService<TViewModel, TEntity> : IFilterBaseService<TViewModel, TEntity>
     where TEntity : class
     {
-        public TRepository Entity;
+        private readonly IRepository<TEntity> _Repository;
+        public IRepository<TEntity> Repository => _Repository;
 
         public int CurrentPageNumber { get; set; }
         public int CurrentPageSize { get; set; }
@@ -25,11 +26,11 @@ namespace IP_Web.Service.Base.BaseModel
         public void AddCondition(Expression<Func<TViewModel, bool>> Column)
         {
             if (_FilterResult is null)
-                _FilterResult = GetAllbyMemory(Entity.GetType().ToString(), null);
+                _FilterResult = GetAllbyMemory(Repository.GetType().ToString(), null);
             _FilterResult = _FilterResult.AsQueryable().Where(Column).ToList();
         }
 
-        public FilterService(RepositoryBase<TEntity> obj)
+        public FilterService(IRepository<TEntity> repository)
         {
             Mapper.Initialize(cfg =>
             {
@@ -37,34 +38,34 @@ namespace IP_Web.Service.Base.BaseModel
                 cfg.CreateMap<TEntity, TViewModel>();
                 cfg.CreateMap<TViewModel, TEntity>();
             });
-            Entity = (TRepository)obj;
+            _Repository = repository;
         }
 
         public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter);
 
         public virtual List<TViewModel> GetAll(Expression<Func<TEntity, bool>> whereCondition)
         {
-            return Entity.GetQueryable().Where(whereCondition).Select(Mapper.Map<TEntity, TViewModel>).ToList();
+            return Repository.GetQueryable().Where(whereCondition).Select(Mapper.Map<TEntity, TViewModel>).ToList();
         }
 
         public virtual List<TViewModel> GetAll()
         {
-            return Entity.GetQueryable().Select(Mapper.Map<TEntity, TViewModel>).ToList();
+            return Repository.GetQueryable().Select(Mapper.Map<TEntity, TViewModel>).ToList();
         }
 
         public IQueryable<TEntity> Query(Expression<Func<TEntity, bool>> whereCondition)
         {
-            return Entity.GetQueryable().Where(whereCondition).AsQueryable();
+            return Repository.GetQueryable().Where(whereCondition).AsQueryable();
         }
 
         public long Count(Expression<Func<TEntity, bool>> whereCondition)
         {
-            return Entity.GetQueryable().Where(whereCondition).Count();
+            return Repository.GetQueryable().Where(whereCondition).Count();
         }
 
         public long Count()
         {
-            return Entity.GetQueryable().Count();
+            return Repository.GetQueryable().Count();
         }
 
         public List<TViewModel> GetAllbyMemory(string itemName, Expression<Func<TEntity, bool>> whereCondition)

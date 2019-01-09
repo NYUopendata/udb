@@ -14,7 +14,7 @@ using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class SirdGraduateEarnService : FilterService<SirdGraduateEarnViewModel, OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW, SirdGraduateEarn>
+    public class SirdGraduateEarnService : FilterService<SirdGraduateEarnViewModel, OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW>
         , ISirdGraduateEarnService, IReportBaseSetting
     {
         public SirdGraduateEarnService()

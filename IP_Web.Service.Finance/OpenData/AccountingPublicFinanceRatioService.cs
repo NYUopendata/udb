@@ -14,7 +14,7 @@ using System.Web;
 
 namespace IP_Web.Service.Finance.OpenData
 {
-    public class AccountingPublicFinanceRatioService : FilterService<AccountingPublicFinanceRatioViewModel, OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW, AccountingPublicFinanceRatio>, IAccountingPublicFinanceRatioService, IReportBaseSetting
+    public class AccountingPublicFinanceRatioService : FilterService<AccountingPublicFinanceRatioViewModel, OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW>, IAccountingPublicFinanceRatioService, IReportBaseSetting
     {
         public AccountingPublicFinanceRatioService()
             : this(new AccountingPublicFinanceRatio())

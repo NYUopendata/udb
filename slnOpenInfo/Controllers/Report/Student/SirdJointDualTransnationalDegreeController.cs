@@ -11,7 +11,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Student
 {
-    public class SirdJointDualTransnationalDegreeController : ReportBaseController<SirdJointDualTransnationalDegreeViewModel, OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW, ISirdJointDualTransnationalDegree>
+    public class SirdJointDualTransnationalDegreeController : ReportBaseController<SirdJointDualTransnationalDegreeViewModel, OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW>
     {
         public SirdJointDualTransnationalDegreeController()
             : this(new SirdJointDualTransnationalDegreeService())

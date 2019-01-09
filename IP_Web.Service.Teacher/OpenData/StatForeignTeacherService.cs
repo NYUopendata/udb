@@ -20,7 +20,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class StatForeignTeacherService : FilterService<StatForeignTeacherViewModel, OPENDATA_STAT_T_FOREIGN_TEACHER_STATISTICS_REPORT_VIEW, StatForeignTeacher>
+    public class StatForeignTeacherService : FilterService<StatForeignTeacherViewModel, OPENDATA_STAT_T_FOREIGN_TEACHER_STATISTICS_REPORT_VIEW>
         , IStatForeignTeacherService, IReportBaseSetting
     {
         public StatForeignTeacherService()

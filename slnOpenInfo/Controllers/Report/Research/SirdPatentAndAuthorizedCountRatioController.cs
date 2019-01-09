@@ -9,7 +9,7 @@ using OpenData.Models.ComBoBoxList;
 
 namespace OpenData.Controllers.Report.Research
 {
-    public class SirdPatentAndAuthorizedCountRatioController : ReportBaseController<SirdPatentAndAuthorizedCountRatioViewModel, OPENDATA_R_SIRD_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW, ISirdPatentAndAuthorizedCountRatio>
+    public class SirdPatentAndAuthorizedCountRatioController : ReportBaseController<SirdPatentAndAuthorizedCountRatioViewModel, OPENDATA_R_SIRD_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdPatentAndAuthorizedCountRatioController()

@@ -11,7 +11,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.School
 {
-    public class SirdGraduateEarnController : ReportBaseController<SirdGraduateEarnViewModel, OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW, ISirdGraduateEarn>
+    public class SirdGraduateEarnController : ReportBaseController<SirdGraduateEarnViewModel, OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdGraduateEarnController()

@@ -23,7 +23,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StudbUniversityStudentSchoolAttendanceRateService : FilterService<StudbUniversityStudentSchoolAttendanceRateViewModel, OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW, StudbUniversityStudentSchoolAttendanceRate>
+    public class StudbUniversityStudentSchoolAttendanceRateService : FilterService<StudbUniversityStudentSchoolAttendanceRateViewModel, OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW>
         , IStudbUniversityStudentSchoolAttendanceRateService, IReportBaseSetting
     {
         public StudbUniversityStudentSchoolAttendanceRateService()

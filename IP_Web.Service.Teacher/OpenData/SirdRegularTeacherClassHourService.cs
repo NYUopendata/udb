@@ -12,7 +12,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class SirdRegularTeacherClassHourService : FilterService<SirdRegularTeacherClassHourViewModel, OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW, SirdRegularTeacherClassHour>, ISirdRegularTeacherClassHourService, IReportBaseSetting
+    public class SirdRegularTeacherClassHourService : FilterService<SirdRegularTeacherClassHourViewModel, OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW>, ISirdRegularTeacherClassHourService, IReportBaseSetting
     {
         public SirdRegularTeacherClassHourService()
             : this(new SirdRegularTeacherClassHour())

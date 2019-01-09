@@ -11,7 +11,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Student
 {
-    public class StatDropOutStudentController : ReportBaseController<StatDropOutStudentViewModel, OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW, IStatDropOutStudent>
+    public class StatDropOutStudentController : ReportBaseController<StatDropOutStudentViewModel, OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW>
     {
         public StatDropOutStudentController()
             : this(new StatDropOutStudentService())

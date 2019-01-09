@@ -12,7 +12,7 @@ using System.Web;
 
 namespace IP_Web.Service.Research.OpenData
 {
-    public class SirdPatentAndAuthorizedCountRatioService : FilterService<SirdPatentAndAuthorizedCountRatioViewModel, OPENDATA_R_SIRD_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW, SirdPatentAndAuthorizedCountRatio>, ISirdPatentAndAuthorizedCountRatioService, IReportBaseSetting
+    public class SirdPatentAndAuthorizedCountRatioService : FilterService<SirdPatentAndAuthorizedCountRatioViewModel, OPENDATA_R_SIRD_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW>, ISirdPatentAndAuthorizedCountRatioService, IReportBaseSetting
     {
         public SirdPatentAndAuthorizedCountRatioService()
             : this(new SirdPatentAndAuthorizedCountRatio())

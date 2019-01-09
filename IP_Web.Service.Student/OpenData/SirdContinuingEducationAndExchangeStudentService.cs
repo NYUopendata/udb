@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class SirdContinuingEducationAndExchangeStudentService : FilterService<SirdContinuingEducationAndExchangeStudentViewModel, OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW, SirdContinuingEducationAndExchangeStudent>, ISirdContinuingEducationAndExchangeStudentService, IReportTourCard, IReportBaseSetting
+    public class SirdContinuingEducationAndExchangeStudentService : FilterService<SirdContinuingEducationAndExchangeStudentViewModel, OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW>, ISirdContinuingEducationAndExchangeStudentService, IReportTourCard, IReportBaseSetting
     {
         public SirdContinuingEducationAndExchangeStudentService()
             : this(new SirdContinuingEducationAndExchangeStudent())

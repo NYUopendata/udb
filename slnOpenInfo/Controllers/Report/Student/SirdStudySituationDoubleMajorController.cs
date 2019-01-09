@@ -11,7 +11,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Student
 {
-    public class SirdStudySituationDoubleMajorController : ReportBaseController<SirdStudySituationDoubleMajorViewModel, OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW, ISirdStudySituationDoubleMajor>
+    public class SirdStudySituationDoubleMajorController : ReportBaseController<SirdStudySituationDoubleMajorViewModel, OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW>
     {
         public SirdStudySituationDoubleMajorController()
             : this(new SirdStudySituationDoubleMajorService())

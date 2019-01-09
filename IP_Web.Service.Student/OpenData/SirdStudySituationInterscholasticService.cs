@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class SirdStudySituationInterscholasticService : FilterService<SirdStudySituationInterscholasticViewModel, OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW, SirdStudySituationInterscholastic>, ISirdStudySituationInterscholasticService, IReportBaseSetting, IReportTourCard
+    public class SirdStudySituationInterscholasticService : FilterService<SirdStudySituationInterscholasticViewModel, OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW>, ISirdStudySituationInterscholasticService, IReportBaseSetting, IReportTourCard
     {
         public SirdStudySituationInterscholasticService()
             : this(new SirdStudySituationInterscholastic())

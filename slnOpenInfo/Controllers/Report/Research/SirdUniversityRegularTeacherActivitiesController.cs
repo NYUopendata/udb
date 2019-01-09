@@ -9,7 +9,7 @@ using OpenData.Models.ComBoBoxList;
 
 namespace OpenData.Controllers.Report.Research
 {
-    public class SirdUniversityRegularTeacherActivitiesController : ReportBaseController<SirdUniversityRegularTeacherActivitiesViewModel, OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW, ISirdUniversityRegularTeacherActivities>
+    public class SirdUniversityRegularTeacherActivitiesController : ReportBaseController<SirdUniversityRegularTeacherActivitiesViewModel, OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdUniversityRegularTeacherActivitiesController()

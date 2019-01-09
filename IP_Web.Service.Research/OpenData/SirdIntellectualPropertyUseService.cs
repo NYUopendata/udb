@@ -14,7 +14,7 @@ using System.Web;
 
 namespace IP_Web.Service.Research.OpenData
 {
-    public class SirdIntellectualPropertyUseService : FilterService<SirdIntellectualPropertyUseViewModel, OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW, SirdIntellectualPropertyUse>, ISirdIntellectualPropertyUseService, IReportBaseSetting
+    public class SirdIntellectualPropertyUseService : FilterService<SirdIntellectualPropertyUseViewModel, OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW>, ISirdIntellectualPropertyUseService, IReportBaseSetting
     {
         public SirdIntellectualPropertyUseService()
             : this(new SirdIntellectualPropertyUse())

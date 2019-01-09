@@ -11,7 +11,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Student
 {
-    public class SirdFreshmanSourceController : ReportBaseController<SirdFreshmanSourceViewModel, OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW, ISirdFreshmanSource>
+    public class SirdFreshmanSourceController : ReportBaseController<SirdFreshmanSourceViewModel, OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW>
     {
         public SirdFreshmanSourceController()
             : this(new SirdFreshmanSourceService())

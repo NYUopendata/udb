@@ -12,7 +12,7 @@ using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class StatStudentDormitoryService : FilterService<StatStudentDormitoryViewModel, OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW, StatStudentDormitory>, IStatStudentDormitoryService, IReportBaseSetting
+    public class StatStudentDormitoryService : FilterService<StatStudentDormitoryViewModel, OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW>, IStatStudentDormitoryService, IReportBaseSetting
     {
         public StatStudentDormitoryService()
             : this(new StatStudentDormitory())

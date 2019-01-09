@@ -14,7 +14,7 @@ using System.Web;
 
 namespace IP_Web.Service.Finance.OpenData
 {
-    public class AccountingPrivateCurrentExpenditureService : FilterService<AccountingPrivateCurrentExpenditureViewModel, OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW, AccountingPrivateCurrentExpenditure>, IAccountingPrivateCurrentExpenditureService, IReportBaseSetting
+    public class AccountingPrivateCurrentExpenditureService : FilterService<AccountingPrivateCurrentExpenditureViewModel, OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW>, IAccountingPrivateCurrentExpenditureService, IReportBaseSetting
     {
         public AccountingPrivateCurrentExpenditureService()
             : this(new AccountingPrivateCurrentExpenditure())

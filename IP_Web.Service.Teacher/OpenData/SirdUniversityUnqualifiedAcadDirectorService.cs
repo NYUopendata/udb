@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class SirdUniversityUnqualifiedAcadDirectorService : FilterService<SirdUniversityUnqualifiedAcadDirectorViewModel, OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW, SirdUniversityUnqualifiedAcadDirector>
+    public class SirdUniversityUnqualifiedAcadDirectorService : FilterService<SirdUniversityUnqualifiedAcadDirectorViewModel, OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW>
         , ISirdUniversityUnqualifiedAcadDirectorService, IReportBaseSetting
     {
         public SirdUniversityUnqualifiedAcadDirectorService()

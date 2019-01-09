@@ -12,7 +12,7 @@ using System;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class SirdRegularResearchersController : ReportBaseController<SirdRegularResearchersViewModel, OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW, ISirdRegularResearchers>
+    public class SirdRegularResearchersController : ReportBaseController<SirdRegularResearchersViewModel, OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW>
     {
         // GET: SirdRegularResearchers
         public SirdRegularResearchersController()

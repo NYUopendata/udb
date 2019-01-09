@@ -20,7 +20,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatUniversityGraduateStudentService : FilterService<StatUniversityGraduateStudentViewModel, OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW, StatUniversityGraduateStudent>, IStatUniversityGraduateStudentService, IReportBaseSetting
+    public class StatUniversityGraduateStudentService : FilterService<StatUniversityGraduateStudentViewModel, OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW>, IStatUniversityGraduateStudentService, IReportBaseSetting
     {
         public StatUniversityGraduateStudentService()
             : this(new StatUniversityGraduateStudent())

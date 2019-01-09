@@ -14,7 +14,7 @@ using System.Web;
 
 namespace IP_Web.Service.Finance.OpenData
 {
-    public class AccountingPrivateTuitionsFeesIncomeService : FilterService<AccountingTuitionsFeesIncomeViewModel, OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW, AccountingTuitionsFeesIncome>, IAccountingTuitionsFeesIncomeService, IReportBaseSetting, IReportTourCard
+    public class AccountingPrivateTuitionsFeesIncomeService : FilterService<AccountingTuitionsFeesIncomeViewModel, OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW>, IAccountingTuitionsFeesIncomeService, IReportBaseSetting, IReportTourCard
     {
         public AccountingPrivateTuitionsFeesIncomeService()
             : this(new AccountingTuitionsFeesIncome())

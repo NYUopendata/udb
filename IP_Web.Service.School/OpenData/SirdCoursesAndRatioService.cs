@@ -14,7 +14,7 @@ using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class SirdCoursesAndRatioService : FilterService<SirdCoursesAndRatioViewModel, OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW, SirdCoursesAndRatio>
+    public class SirdCoursesAndRatioService : FilterService<SirdCoursesAndRatioViewModel, OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW>
         , ISirdCoursesAndRatioService, IReportBaseSetting
     {
         public SirdCoursesAndRatioService()

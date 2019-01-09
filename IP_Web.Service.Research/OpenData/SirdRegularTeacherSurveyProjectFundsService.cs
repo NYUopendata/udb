@@ -14,7 +14,7 @@ using System.Web;
 
 namespace IP_Web.Service.Research.OpenData
 {
-    public class SirdRegularTeacherSurveyProjectFundsService : FilterService<SirdRegularTeacherSurveyProjectFundsViewModel, OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW, SirdRegularTeacherSurveyProjectFunds>
+    public class SirdRegularTeacherSurveyProjectFundsService : FilterService<SirdRegularTeacherSurveyProjectFundsViewModel, OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW>
         , ISirdRegularTeacherSurveyProjectFundsService, IReportBaseSetting
     {
         public SirdRegularTeacherSurveyProjectFundsService()

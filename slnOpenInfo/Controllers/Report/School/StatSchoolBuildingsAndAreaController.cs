@@ -10,7 +10,7 @@ using System;
 
 namespace OpenData.Controllers.Report.School
 {
-    public class StatSchoolBuildingsAndAreaController : ReportBaseController<StatSchoolBuildingsAndAreaViewModel, OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW, IStatSchoolBuildingsAndArea>
+    public class StatSchoolBuildingsAndAreaController : ReportBaseController<StatSchoolBuildingsAndAreaViewModel, OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public StatSchoolBuildingsAndAreaController()
