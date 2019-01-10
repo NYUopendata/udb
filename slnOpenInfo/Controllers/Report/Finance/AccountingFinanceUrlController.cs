@@ -57,9 +57,8 @@ namespace OpenData.Controllers.Report.Finance
             //ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "DATA_ID", "DATA_NAME");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
-            ViewBag.universityList = DropDownList.GetPublicUniversityList();
-			           
-            ViewBag.UpdateTime = FinanceUrl.GetFinUrlUpdateTime();//"107.4.12"
+            ViewBag.universityList = DropDownList.GetPublicUniversityList();			           
+            ViewBag.UpdateTime = FinanceUrl.GetFinUrlUpdateTime();
 
             FormModel.Entity = new AccountingFinanceUrlViewModel();
             if (InitialResult.InnerResults.Count == 0)

@@ -55,19 +55,7 @@ namespace OpenData.Controllers.Report.Finance
             //ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "DATA_ID", "DATA_NAME");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
-            ViewBag.universityList = DropDownList.GetPrivateUniversityList();
-
-            AccountingWebService AccountingWeb = new AccountingWebService();
-
-            var query = (from a in AccountingWeb.GetAll()
-                         orderby a.TRX_DATE descending
-                         select a.TRX_DATE).First().ToString();
-
-            DateTime datetime = DateTime.Parse(query);
-            TaiwanCalendar cal = new TaiwanCalendar();
-
-            query = (String.Format(" {0}年{1}月{2}日", cal.GetYear(datetime), datetime.Month, datetime.Day));
-
+            ViewBag.universityList = DropDownList.GetPrivateUniversityList();		        
             ViewBag.UpdateTime = FinanceUrl.GetFinUrlUpdateTime(); 
 
             FormModel.Entity = new AccountingFinanceUrlViewModel();
