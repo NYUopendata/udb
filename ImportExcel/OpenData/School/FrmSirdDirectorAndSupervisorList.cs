@@ -201,7 +201,12 @@ namespace ImportExcel.OpenData.School
                             objRequirement.BeginDate = BeginDate.ToString("yyyy/MM/dd");
                         }
                         else
-                            objRequirement.BeginDate = DateTime.FromOADate(Convert.ToInt32(cellValue)).ToString("yyyy/MM/dd");
+                        {
+                            PeriodYear = (int.Parse(cellValue.Substring(0, 3)) + 1911).ToString();
+                            PeriodMonth = cellValue.Substring(3, 2);
+                            PeriodDay = cellValue.Substring(5, 2);
+                            objRequirement.BeginDate = $"{PeriodYear}/{PeriodMonth}/{PeriodDay}";
+                        }
                     }
                     if (HeaderValue.Trim() == "本屆任期迄日")
                     {
@@ -211,7 +216,12 @@ namespace ImportExcel.OpenData.School
                             objRequirement.EndDate = EndDate.ToString("yyyy/MM/dd");
                         }
                         else
-                            objRequirement.EndDate = DateTime.FromOADate(Convert.ToInt32(cellValue)).ToString("yyyy/MM/dd");
+                        {
+                            PeriodYear = (int.Parse(cellValue.Substring(0, 3)) + 1911).ToString();
+                            PeriodMonth = cellValue.Substring(3, 2);
+                            PeriodDay = cellValue.Substring(5, 2);
+                            objRequirement.EndDate = $"{PeriodYear}/{PeriodMonth}/{PeriodDay}";
+                        }
                     }
                 }
 
@@ -244,8 +254,8 @@ namespace ImportExcel.OpenData.School
                         Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起日{objRequirement.BeginDate}；" +
                             $"本屆任期迄日：{objRequirement.EndDate},本屆任期起迄日未包含現在日期");
                 }
-                if (objRequirement.Status.Equals("Controller") || objRequirement.Status.Equals("PublicController"))
-                    objRequirement.Period = "...";
+                //if (objRequirement.Status.Equals("Controller") || objRequirement.Status.Equals("PublicController"))
+                //    objRequirement.Period = "...";
 
                 if (requirementList.Any(x => x.UniversityId.Equals(objRequirement.UniversityId) && x.Name.Equals(objRequirement.Name)
                 && x.Status.Equals(objRequirement.Status) && x.Gender.Equals(objRequirement.Gender) && x.Period.Equals(objRequirement.Period)))
