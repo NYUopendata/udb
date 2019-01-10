@@ -37,11 +37,7 @@ namespace IP_Web.Service.Finance.OpenData
                                       // where A.CLASS_ID == sClass_ID
                                   orderby A.TRX_DATE descending
                                   select A.TRX_DATE).First().ToString();
-
-            DateTime datetime = DateTime.Parse(sUpdateTime);
-            TaiwanCalendar cal = new TaiwanCalendar();
-
-            sUpdateTime = (String.Format(" {0}年{1}月{2}日", cal.GetYear(datetime), datetime.Month, datetime.Day));
+			       
 
             string[] arStats_Items =   {" "
                                                     , "統計說明"
@@ -111,8 +107,11 @@ namespace IP_Web.Service.Finance.OpenData
 		public string GetFinUrlUpdateTime()
 		{
 			AccountingWebService accountingWebService = new AccountingWebService();
-
+			TaiwanCalendar cal = new TaiwanCalendar();
 			string sUpdateTime = accountingWebService.GetAll().Max(x => x.TRX_DATE);
+
+			DateTime datetime = DateTime.Parse(sUpdateTime);
+			sUpdateTime = (String.Format(" {0}年{1}月{2}日", cal.GetYear(datetime), datetime.Month, datetime.Day));
 
 			return sUpdateTime;
 		}

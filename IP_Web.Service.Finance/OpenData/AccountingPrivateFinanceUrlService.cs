@@ -111,8 +111,11 @@ namespace IP_Web.Service.Finance.OpenData
 		public string GetFinUrlUpdateTime()
 		{
 			AccountingWebService accountingWebService = new AccountingWebService();
-
+			TaiwanCalendar cal = new TaiwanCalendar();
 			string sUpdateTime = accountingWebService.GetAll().Max(x => x.TRX_DATE);
+
+			DateTime datetime = DateTime.Parse(sUpdateTime);
+			sUpdateTime = (String.Format(" {0}年{1}月{2}日", cal.GetYear(datetime), datetime.Month, datetime.Day));
 
 			return sUpdateTime;
 		}

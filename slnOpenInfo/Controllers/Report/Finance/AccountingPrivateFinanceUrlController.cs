@@ -28,7 +28,8 @@ namespace OpenData.Controllers.Report.Finance
         public AccountingPrivateFinanceUrlController(AccountingPrivateFinanceUrlService service)
             : base(service)
         {
-        }
+			FinanceUrl = service;
+		}
 
         // GET: StatStudentStatistics
         public override string ControllerName => "AccountingPrivateFinanceUrl";
@@ -67,7 +68,7 @@ namespace OpenData.Controllers.Report.Finance
 
             query = (String.Format(" {0}年{1}月{2}日", cal.GetYear(datetime), datetime.Month, datetime.Day));
 
-            ViewBag.UpdateTime = query;
+            ViewBag.UpdateTime = FinanceUrl.GetFinUrlUpdateTime(); 
 
             FormModel.Entity = new AccountingFinanceUrlViewModel();
             if (InitialResult.InnerResults.Count == 0)
