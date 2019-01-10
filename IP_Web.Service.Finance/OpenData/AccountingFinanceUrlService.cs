@@ -18,8 +18,8 @@ using System.Web;
 
 namespace IP_Web.Service.Finance.OpenData
 {
-    public class AccountingFinanceUrlService : FilterService<AccountingFinanceUrlViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>
-        , IAccountingFinanceUrlService, IReportBaseSetting
+    public class AccountingFinanceUrlService : ReadOnlyService<AccountingFinanceUrlViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>
+        , IAccountingFinanceUrlService
     {
         public AccountingFinanceUrlService()
             : this(new AccountingFinanceUrl())
@@ -37,7 +37,6 @@ namespace IP_Web.Service.Finance.OpenData
                                       // where A.CLASS_ID == sClass_ID
                                   orderby A.TRX_DATE descending
                                   select A.TRX_DATE).First().ToString();
-			       
 
             string[] arStats_Items =   {" "
                                                     , "統計說明"
@@ -95,25 +94,22 @@ namespace IP_Web.Service.Finance.OpenData
                     FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             else
                 FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Public"));
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
         }
 
-		public string GetFinUrlUpdateTime()
-		{
-			AccountingWebService accountingWebService = new AccountingWebService();
-			TaiwanCalendar cal = new TaiwanCalendar();
-			string sUpdateTime = accountingWebService.GetAll().Max(x => x.TRX_DATE);
+        public string GetFinUrlUpdateTime()
+        {
+            AccountingWebService accountingWebService = new AccountingWebService();
+            TaiwanCalendar cal = new TaiwanCalendar();
+            string sUpdateTime = accountingWebService.GetAll().Max(x => x.TRX_DATE);
 
-			DateTime datetime = DateTime.Parse(sUpdateTime);
-			sUpdateTime = (String.Format(" {0}年{1}月{2}日", cal.GetYear(datetime), datetime.Month, datetime.Day));
+            DateTime datetime = DateTime.Parse(sUpdateTime);
+            sUpdateTime = (String.Format(" {0}年{1}月{2}日", cal.GetYear(datetime), datetime.Month, datetime.Day));
 
-			return sUpdateTime;
-		}
-	}
+            return sUpdateTime;
+        }
+    }
 }

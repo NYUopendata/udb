@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Student.OpenData.Interface
 {
-    public interface IStatDropOutStudentService : IFilterBaseService<StatDropOutStudentViewModel, OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW>
+    public interface IStatDropOutStudentService : IReadOnlyService<StatDropOutStudentViewModel, OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW>, IReportBaseSetting, IReportTourCard
     {
     }
 }

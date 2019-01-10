@@ -14,8 +14,8 @@ using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class SirdGraduateEarnService : FilterService<SirdGraduateEarnViewModel, OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW>
-        , ISirdGraduateEarnService, IReportBaseSetting
+    public class SirdGraduateEarnService : ReadOnlyService<SirdGraduateEarnViewModel, OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW>
+        , ISirdGraduateEarnService
     {
         public SirdGraduateEarnService()
             : this(new SirdGraduateEarn())
@@ -107,8 +107,6 @@ namespace IP_Web.Service.School.OpenData
                     FilterData = FilterData.Where(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
                     FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID).ThenBy(x => x.ISCED_ID).ThenBy(x => x.SORTING_CODE);
         }

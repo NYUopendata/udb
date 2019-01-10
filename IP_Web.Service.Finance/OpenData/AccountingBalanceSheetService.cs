@@ -14,7 +14,7 @@ using System.Web;
 
 namespace IP_Web.Service.Finance.OpenData
 {
-    public class AccountingBalanceSheetService : FilterService<AccountingBalanceSheetViewModel, OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW>, IAccountingBalanceSheetService, IReportBaseSetting, IReportTourCard
+    public class AccountingBalanceSheetService : ReadOnlyService<AccountingBalanceSheetViewModel, OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW>, IAccountingBalanceSheetService
     {
         public AccountingBalanceSheetService()
             : this(new AccountingBalanceSheet())
@@ -99,8 +99,6 @@ namespace IP_Web.Service.Finance.OpenData
                     FilterData = FilterData.Where(x => parameters.ComputationYear.Contains(x.YEAR_TYPE));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             else
                 FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Public"));

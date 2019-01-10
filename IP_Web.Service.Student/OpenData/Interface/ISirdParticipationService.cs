@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Student.OpenData.Interface
 {
-    public interface ISirdParticipationService : IFilterBaseService<SirdParticipationViewModel, OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW>
+    public interface ISirdParticipationService : IReadOnlyService<SirdParticipationViewModel, OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW>, IReportBaseSetting
     {
     }
 }

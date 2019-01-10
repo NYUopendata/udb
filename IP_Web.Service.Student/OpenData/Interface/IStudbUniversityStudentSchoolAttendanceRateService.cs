@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Student.OpenData.Interface
 {
-    public interface IStudbUniversityStudentSchoolAttendanceRateService : IFilterBaseService<StudbUniversityStudentSchoolAttendanceRateViewModel, OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW>
+    public interface IStudbUniversityStudentSchoolAttendanceRateService : IReadOnlyService<StudbUniversityStudentSchoolAttendanceRateViewModel, OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW>, IReportBaseSetting
     {
     }
 }

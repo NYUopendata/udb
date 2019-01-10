@@ -14,8 +14,8 @@ using System.Web;
 
 namespace IP_Web.Service.Research.OpenData
 {
-    public class SirdIndustryCooperativeResearchProjectRatioService : FilterService<SirdIndustryCooperativeResearchProjectRatioViewModel, OPENDATA_SIRD_R_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW>
-        , ISirdIndustryCooperativeResearchProjectRatioService, IReportBaseSetting
+    public class SirdIndustryCooperativeResearchProjectRatioService : ReadOnlyService<SirdIndustryCooperativeResearchProjectRatioViewModel, OPENDATA_SIRD_R_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW>
+        , ISirdIndustryCooperativeResearchProjectRatioService
     {
         public SirdIndustryCooperativeResearchProjectRatioService()
             : this(new SirdIndustryCooperativeResearchProjectRatio())
@@ -103,8 +103,6 @@ namespace IP_Web.Service.Research.OpenData
                     FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
         }

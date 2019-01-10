@@ -10,7 +10,8 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Student.OpenData.Interface
 {
-    public interface ISirdProlongedStudyStudentService : IFilterBaseService<SirdProlongedStudyStudentViewModel, OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW>
+    public interface ISirdProlongedStudyStudentService : IReadOnlyService<SirdProlongedStudyStudentViewModel, OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW>
+        , IReportBaseSetting
     {
     }
 }

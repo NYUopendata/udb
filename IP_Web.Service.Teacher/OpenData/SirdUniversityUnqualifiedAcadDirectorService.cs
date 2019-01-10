@@ -14,8 +14,8 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class SirdUniversityUnqualifiedAcadDirectorService : FilterService<SirdUniversityUnqualifiedAcadDirectorViewModel, OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW>
-        , ISirdUniversityUnqualifiedAcadDirectorService, IReportBaseSetting
+    public class SirdUniversityUnqualifiedAcadDirectorService : ReadOnlyService<SirdUniversityUnqualifiedAcadDirectorViewModel, OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW>
+        , ISirdUniversityUnqualifiedAcadDirectorService
     {
         public SirdUniversityUnqualifiedAcadDirectorService()
             : this(new SirdUniversityUnqualifiedAcadDirector())
@@ -96,9 +96,6 @@ namespace IP_Web.Service.Teacher.OpenData
                     FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.D_5_COUNT).ThenBy(x => x.D_6_COUNT); ;

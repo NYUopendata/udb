@@ -13,8 +13,8 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class SirdUniversityStudentOutsideSchoolTrainingService : FilterService<SirdUniversityStudentOutsideSchoolTrainingViewModel, OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW>
-        , ISirdUniversityStudentOutsideSchoolTrainingService, IReportBaseSetting
+    public class SirdUniversityStudentOutsideSchoolTrainingService : ReadOnlyService<SirdUniversityStudentOutsideSchoolTrainingViewModel, OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW>
+        , ISirdUniversityStudentOutsideSchoolTrainingService
     {
         public SirdUniversityStudentOutsideSchoolTrainingService()
             : this(new SirdUniversityStudentOutsideSchoolTraining())
@@ -127,8 +127,6 @@ namespace IP_Web.Service.Student.OpenData
                 //}
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
                     FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.AREA_ID).ThenBy(x => x.SORTING_CODE);

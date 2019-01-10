@@ -3,10 +3,8 @@ using IP_Web.Domain.Student.OpenData;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.Student.OpenData.Interface;
 using IP_Web.Service.Student.OpenData.ViewModel;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.ReportBase.PageParameter;
 using System.Web;
@@ -14,7 +12,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatUniversitySuspendStudentService : FilterService<StatUniversitySuspendStudentViewModel, OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW>, IStatUniversitySuspendStudentService, IReportBaseSetting
+    public class StatUniversitySuspendStudentService : ReadOnlyService<StatUniversitySuspendStudentViewModel, OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW>, IStatUniversitySuspendStudentService
     {
         public StatUniversitySuspendStudentService()
             : this(new StatUniversitySuspendStudent())
@@ -139,8 +137,6 @@ namespace IP_Web.Service.Student.OpenData
                     FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
                 if (parameters.Gender != null && parameters.Gender.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Gender.Contains(x.GENDER_ID));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenByDescending(x => x.GENDER_ID).ThenBy(x => x.SORTING_CODE); ;

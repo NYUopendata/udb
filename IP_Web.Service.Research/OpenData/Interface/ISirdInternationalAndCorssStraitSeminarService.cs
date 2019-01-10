@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Research.OpenData.Interface
 {
-    public interface ISirdInternationalAndCorssStraitSeminarService : IFilterBaseService<SirdInternationalAndCorssStraitSeminarViewModel, OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW>
+    public interface ISirdInternationalAndCorssStraitSeminarService : IReadOnlyService<SirdInternationalAndCorssStraitSeminarViewModel, OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW>, IReportBaseSetting
     {
     }
 }

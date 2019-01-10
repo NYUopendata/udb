@@ -10,7 +10,8 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Finance.OpenData.Interface
 {
-    public interface IAccountingPrivateFinancialStatusService : IFilterBaseService<AccountingPrivateFinancialStatusViewModel, OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW>
+    public interface IAccountingPrivateFinancialStatusService : IReadOnlyService<AccountingPrivateFinancialStatusViewModel, OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW>
+        , IReportBaseSetting
     {
     }
 }

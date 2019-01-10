@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class SirdUniversityRegularResearchersService : FilterService<SirdUniversityRegularResearchersViewModel, OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW>, ISirdUniversityRegularResearchersService, IReportBaseSetting
+    public class SirdUniversityRegularResearchersService : ReadOnlyService<SirdUniversityRegularResearchersViewModel, OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW>, ISirdUniversityRegularResearchersService
     {
         public SirdUniversityRegularResearchersService()
             : this(new SirdUniversityRegularResearchers())
@@ -103,8 +103,6 @@ namespace IP_Web.Service.Teacher.OpenData
                     FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                                 .ThenBy(x => x.AREA);

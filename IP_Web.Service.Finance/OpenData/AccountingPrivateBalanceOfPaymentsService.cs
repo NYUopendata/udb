@@ -14,7 +14,7 @@ using System.Web;
 
 namespace IP_Web.Service.Finance.OpenData
 {
-    public class AccountingPrivateBalanceOfPaymentsService : FilterService<AccountingPrivateBalanceOfPaymentsViewModel, OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW>, IAccountingPrivateBalanceOfPaymentsService, IReportBaseSetting
+    public class AccountingPrivateBalanceOfPaymentsService : ReadOnlyService<AccountingPrivateBalanceOfPaymentsViewModel, OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW>, IAccountingPrivateBalanceOfPaymentsService
     {
         public AccountingPrivateBalanceOfPaymentsService()
             : this(new AccountingPrivateBalanceOfPayments())
@@ -92,8 +92,6 @@ namespace IP_Web.Service.Finance.OpenData
                     FilterData = FilterData.Where(x => parameters.ComputationYear.Contains(x.YEAR_TYPE));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             else
                 FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Private"));

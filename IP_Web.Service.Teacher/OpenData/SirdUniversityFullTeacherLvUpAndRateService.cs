@@ -15,7 +15,7 @@ using IP_Web.Service.Base.BaseInterface;
 namespace IP_Web.Service.Teacher.OpenData
 {
     public class
-        SirdUniversityFullTeacherLvUpAndRateService : FilterService<SirdUniversityFullTeacherLvUpAndRateViewModel, OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW>, ISirdUniversityFullTeacherLvUpAndRateService, IReportBaseSetting
+        SirdUniversityFullTeacherLvUpAndRateService : ReadOnlyService<SirdUniversityFullTeacherLvUpAndRateViewModel, OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW>, ISirdUniversityFullTeacherLvUpAndRateService
     {
         public SirdUniversityFullTeacherLvUpAndRateService()
             : this(new SirdUniversityFullTeacherLvUpAndRate())
@@ -131,8 +131,6 @@ namespace IP_Web.Service.Teacher.OpenData
                 //    //var matchingIds = deviceIds.Where(name => rx.IsMatch(name)).ToList();
                 //    //FilterDate = FilterDate.Where(x => matchingIds.Contains(x.D_4_COUNT));
                 //}
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
         }

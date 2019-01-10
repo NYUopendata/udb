@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatStudentOverseasHKService : FilterService<StatStudentOverseasHKViewModel, OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW>, IStatStudentOverseasHKService, IReportBaseSetting
+    public class StatStudentOverseasHKService : ReadOnlyService<StatStudentOverseasHKViewModel, OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW>, IStatStudentOverseasHKService
     {
         public StatStudentOverseasHKService()
             : this(new StatStudentOverseasHK())
@@ -129,8 +129,6 @@ namespace IP_Web.Service.Student.OpenData
                 }
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
                     FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.SORTING_CODE);

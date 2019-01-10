@@ -14,8 +14,8 @@ using System.Web;
 
 namespace IP_Web.Service.Research.OpenData
 {
-    public class SirdInternationalAndCorssStraitSeminarService : FilterService<SirdInternationalAndCorssStraitSeminarViewModel, OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW>
-        , ISirdInternationalAndCorssStraitSeminarService, IReportBaseSetting
+    public class SirdInternationalAndCorssStraitSeminarService : ReadOnlyService<SirdInternationalAndCorssStraitSeminarViewModel, OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW>
+        , ISirdInternationalAndCorssStraitSeminarService
     {
         public SirdInternationalAndCorssStraitSeminarService()
             : this(new SirdInternationalAndCorssStraitSeminar())
@@ -90,8 +90,6 @@ namespace IP_Web.Service.Research.OpenData
                     FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
         }

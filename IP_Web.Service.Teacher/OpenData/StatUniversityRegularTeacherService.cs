@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class StatUniversityRegularTeacherService : FilterService<StatUniversityRegularTeacherViewModel, OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW>, IStatUniversityRegularTeacherService, IReportBaseSetting
+    public class StatUniversityRegularTeacherService : ReadOnlyService<StatUniversityRegularTeacherViewModel, OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW>, IStatUniversityRegularTeacherService
     {
         public StatUniversityRegularTeacherService()
             : this(new StatUniversityRegularTeacher())
@@ -97,9 +97,6 @@ namespace IP_Web.Service.Teacher.OpenData
                     FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID);
         }

@@ -10,7 +10,8 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.School.OpenData.Interface
 {
-    public interface ISirdTuitionTollCollegeService : IFilterBaseService<SirdTuitionTollCollegeViewModel, OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW>
+    public interface ISirdTuitionTollCollegeService : IReadOnlyService<SirdTuitionTollCollegeViewModel, OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW>
+        , IReportBaseSetting
     {
     }
 }

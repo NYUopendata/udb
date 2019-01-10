@@ -12,7 +12,7 @@ using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class StatSchoolBuildingsAndAreaService : FilterService<StatSchoolBuildingsAndAreaViewModel, OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW>, IStatSchoolBuildingsAndAreaService, IReportBaseSetting
+    public class StatSchoolBuildingsAndAreaService : ReadOnlyService<StatSchoolBuildingsAndAreaViewModel, OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW>, IStatSchoolBuildingsAndAreaService
     {
         public StatSchoolBuildingsAndAreaService()
             : this(new StatSchoolBuildingsAndArea())
@@ -98,8 +98,6 @@ namespace IP_Web.Service.School.OpenData
                     FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
         }

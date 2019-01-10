@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Student.OpenData.Interface
 {
-    public interface IStatStudentForeignService : IFilterBaseService<StatStudentForeignViewModel, OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW>
+    public interface IStatStudentForeignService : IReadOnlyService<StatStudentForeignViewModel, OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW>, IReportBaseSetting
     {
     }
 }

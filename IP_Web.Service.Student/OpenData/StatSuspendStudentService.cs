@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatSuspendStudentService : FilterService<StatSuspendStudentViewModel, OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW>, IStatSuspendStudentService, IReportBaseSetting, IReportTourCard
+    public class StatSuspendStudentService : ReadOnlyService<StatSuspendStudentViewModel, OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW>, IStatSuspendStudentService
     {
         public StatSuspendStudentService()
             : this(new StatSuspendStudent())
@@ -163,8 +163,6 @@ namespace IP_Web.Service.Student.OpenData
                     FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
                 if (parameters.Gender != null && parameters.Gender.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Gender.Contains(x.GENDER_ID));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenByDescending(x => x.GENDER_ID).ThenBy(x => x.SORTING_CODE);

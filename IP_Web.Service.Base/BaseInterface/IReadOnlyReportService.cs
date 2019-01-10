@@ -7,11 +7,8 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Base.BaseInterface
 {
-    public interface IReportService<TViewModel>
+    public interface IReadOnlyReportService<TViewModel>
     {
-        int CurrentPageNumber { get; set; }
-        int CurrentPageSize { get; set; }
-
         IEnumerable<TViewModel> FilterExecuting(string Parameter);
     }
 

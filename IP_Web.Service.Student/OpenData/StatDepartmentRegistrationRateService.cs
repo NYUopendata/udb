@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatDepartmentRegistrationRateService : FilterService<StatDepartmentRegistrationRateViewModel, OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW>, IStatDepartmentRegistrationRateService, IReportBaseSetting, IReportTourCard
+    public class StatDepartmentRegistrationRateService : ReadOnlyService<StatDepartmentRegistrationRateViewModel, OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW>, IStatDepartmentRegistrationRateService
     {
         public StatDepartmentRegistrationRateService()
             : this(new StatDepartmentRegistrationRate())
@@ -125,9 +125,6 @@ namespace IP_Web.Service.Student.OpenData
                 }
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
                     FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
-
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
 
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)

@@ -12,7 +12,7 @@ using System.Web;
 
 namespace IP_Web.Service.Research.OpenData
 {
-    public class SirdRegularTeacherActivitiesService : FilterService<SirdRegularTeacherActivitiesViewModel, OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW>, ISirdRegularTeacherActivitiesService, IReportBaseSetting
+    public class SirdRegularTeacherActivitiesService : ReadOnlyService<SirdRegularTeacherActivitiesViewModel, OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW>, ISirdRegularTeacherActivitiesService
     {
         public SirdRegularTeacherActivitiesService()
             : this(new SirdRegularTeacherActivities())
@@ -89,8 +89,6 @@ namespace IP_Web.Service.Research.OpenData
                     FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
         }

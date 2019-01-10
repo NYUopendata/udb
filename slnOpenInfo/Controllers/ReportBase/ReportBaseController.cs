@@ -69,7 +69,7 @@ namespace OpenData.Controllers.ReportBase
         /// </summary>
         public FormModel<TViewModel> FormModel { get; set; }
 
-        protected IReportService<TViewModel> Service;
+        protected IReadOnlyReportService<TViewModel> Service;
         protected IReportBaseSetting ReportBaseSetting;
         protected IReportTourCard ReportTourCard;
 
@@ -86,7 +86,7 @@ namespace OpenData.Controllers.ReportBase
         /// 建構子
         /// </summary>
         /// <param name="service"></param>
-        public ReportBaseController(IFilterBaseService<TViewModel, TEntity> objService)
+        public ReportBaseController(IReadOnlyReportService<TViewModel> objService)
         {
             Service = objService;
             ReportBaseSetting = objService as IReportBaseSetting;
@@ -103,7 +103,13 @@ namespace OpenData.Controllers.ReportBase
         public virtual IPagination<TViewModel> FilterExecuted(string Parameter)
         {
             IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
-            return FilterDate.AsPagination(Service.CurrentPageNumber, Service.CurrentPageSize);
+            ParameterRequest Param = DeserializeParam(Parameter);
+            return FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
+        }
+
+        private ParameterRequest DeserializeParam(string Parameter)
+        {
+            return ParameterTranslate.Deserialize<ParameterRequest>(Parameter);
         }
 
         public virtual IEnumerable<TViewModel> FilterExecuting(string Parameter)
@@ -180,11 +186,10 @@ namespace OpenData.Controllers.ReportBase
         {
             try
             {
-                if (!string.IsNullOrEmpty(Parameter.FilterParameters))
-                    FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
-                if (Service.CurrentPageSize == 0)
-                    Service.CurrentPageSize = DefaultPageSize;
-                FormModel.DataList = FormModel.DataList ?? FilterExecuted(Parameter.FilterParameters);
+                FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
+                ParameterRequest Param = DeserializeParam(Parameter.FilterParameters);
+                if (Param.PageSize == 0)
+                    Param.PageSize = DefaultPageSize;
                 FormModel.PageNumber = Parameter.PageNumber;
                 FormModel.PageSize = Parameter.PageSize;
             }

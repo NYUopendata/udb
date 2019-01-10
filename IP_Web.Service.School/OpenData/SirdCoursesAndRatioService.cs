@@ -14,8 +14,8 @@ using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class SirdCoursesAndRatioService : FilterService<SirdCoursesAndRatioViewModel, OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW>
-        , ISirdCoursesAndRatioService, IReportBaseSetting
+    public class SirdCoursesAndRatioService : ReadOnlyService<SirdCoursesAndRatioViewModel, OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW>
+        , ISirdCoursesAndRatioService
     {
         public SirdCoursesAndRatioService()
             : this(new SirdCoursesAndRatio())
@@ -103,8 +103,6 @@ namespace IP_Web.Service.School.OpenData
                     FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID).ThenBy(x => x.ISCED_ID).ThenBy(x => x.SORTING_CODE);
         }

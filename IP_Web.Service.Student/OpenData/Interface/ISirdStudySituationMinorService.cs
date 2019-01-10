@@ -10,8 +10,8 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Student.OpenData.Interface
 {
-    public interface ISirdStudySituationMinorService : IFilterBaseService<SirdStudySituationMinorViewModel, OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW>
+    public interface ISirdStudySituationMinorService : IReadOnlyService<SirdStudySituationMinorViewModel, OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW>
+        , IReportBaseSetting, IReportTourCard
     {
-        //int GetTourCardTotal(string UniversityId, string IscedId, string EduSystemId);
     }
 }

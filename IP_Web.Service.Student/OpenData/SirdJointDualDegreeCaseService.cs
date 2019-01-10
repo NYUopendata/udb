@@ -12,7 +12,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class SirdJointDualDegreeCaseService : FilterService<SirdJointDualDegreeCaseViewModel, OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW>, ISirdJointDualDegreeCaseService, IReportBaseSetting
+    public class SirdJointDualDegreeCaseService : ReadOnlyService<SirdJointDualDegreeCaseViewModel, OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW>, ISirdJointDualDegreeCaseService
     {
         public SirdJointDualDegreeCaseService()
             : this(new SirdJointDualDegreeCase())
@@ -120,9 +120,6 @@ namespace IP_Web.Service.Student.OpenData
                 //    FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
                 //if (parameters.Gender != null && parameters.Gender.Length > 0)
                 //    FilterData = FilterData.Where(x => parameters.Gender.Contains(x.Gender_ID));
-
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.AREA_ID).ThenBy(x => x.SORTING_CODE);

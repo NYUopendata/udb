@@ -14,8 +14,8 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatStudentService : FilterService<StatStudentViewModel, OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW>
-        , IStatStudentService, IReportBaseSetting, IReportTourCard
+    public class StatStudentService : ReadOnlyService<StatStudentViewModel, OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW>
+        , IStatStudentService
     {
         public StatStudentService()
             : this(new StatStudent())
@@ -105,8 +105,6 @@ namespace IP_Web.Service.Student.OpenData
                     AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
                 if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
                     AddCondition(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             else
                 base.AddCondition(x => x.ACTIVE.Equals("Y"));

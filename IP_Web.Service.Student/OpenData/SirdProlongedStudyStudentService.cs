@@ -12,7 +12,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class SirdProlongedStudyStudentService : FilterService<SirdProlongedStudyStudentViewModel, OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW>, ISirdProlongedStudyStudentService, IReportBaseSetting
+    public class SirdProlongedStudyStudentService : ReadOnlyService<SirdProlongedStudyStudentViewModel, OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW>, ISirdProlongedStudyStudentService
     {
         public SirdProlongedStudyStudentService()
             : this(new SirdProlongedStudyStudent())
@@ -137,9 +137,6 @@ namespace IP_Web.Service.Student.OpenData
                 //    FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
                 if (parameters.Gender != null && parameters.Gender.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Gender.Contains(x.Gender_ID));
-
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.Year).ThenBy(x => x.University_ID)
                     .ThenBy(x => x.Department_ID).ThenBy(x => x.Department_Name).ThenByDescending(x => x.Gender_ID);

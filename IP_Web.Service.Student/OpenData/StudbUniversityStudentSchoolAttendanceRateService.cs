@@ -1,30 +1,19 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Student.OpenData;
-using IP_Web.Extension.Pagination;
 using IP_Web.Service.Base.BaseModel;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Student.OpenData.Interface;
 using IP_Web.Service.Student.OpenData.ViewModel;
-using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.ReportBase.PageParameter;
-using IP_Web.ReportBase.ToruCard;
-using IP_Web.Service.Student.OpenData.ToruCard;
-using Newtonsoft.Json;
 using System.Web;
 using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StudbUniversityStudentSchoolAttendanceRateService : FilterService<StudbUniversityStudentSchoolAttendanceRateViewModel, OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW>
-        , IStudbUniversityStudentSchoolAttendanceRateService, IReportBaseSetting
+    public class StudbUniversityStudentSchoolAttendanceRateService : ReadOnlyService<StudbUniversityStudentSchoolAttendanceRateViewModel, OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW>
+        , IStudbUniversityStudentSchoolAttendanceRateService
     {
         public StudbUniversityStudentSchoolAttendanceRateService()
             : this(new StudbUniversityStudentSchoolAttendanceRate())
@@ -111,8 +100,6 @@ namespace IP_Web.Service.Student.OpenData
                     AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
                 if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
                     AddCondition(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             else
                 base.AddCondition(x => x.ACTIVE.Equals("Y"));

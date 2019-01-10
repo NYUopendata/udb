@@ -12,7 +12,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class SirdRegularTeacherClassHourService : FilterService<SirdRegularTeacherClassHourViewModel, OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW>, ISirdRegularTeacherClassHourService, IReportBaseSetting
+    public class SirdRegularTeacherClassHourService : ReadOnlyService<SirdRegularTeacherClassHourViewModel, OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW>, ISirdRegularTeacherClassHourService
     {
         public SirdRegularTeacherClassHourService()
             : this(new SirdRegularTeacherClassHour())
@@ -109,8 +109,6 @@ namespace IP_Web.Service.Teacher.OpenData
                     //var matchingIds = deviceIds.Where(name => rx.IsMatch(name)).ToList();
                     //FilterDate = FilterDate.Where(x => matchingIds.Contains(x.D_4_COUNT));
                 }
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME);

@@ -11,13 +11,10 @@ using System.Linq.Expressions;
 
 namespace IP_Web.Service.Base.BaseModel
 {
-    public abstract class FilterService<TViewModel, TEntity> : IFilterBaseService<TViewModel, TEntity>
+    public abstract class ReadOnlyService<TViewModel, TEntity> : IReadOnlyService<TViewModel, TEntity>
     where TEntity : class
     {
         public IReadOnlyRepository<TEntity> Repository { get; }
-
-        public int CurrentPageNumber { get; set; }
-        public int CurrentPageSize { get; set; }
 
         private IEnumerable<TViewModel> _FilterResult { get; set; }
 
@@ -30,7 +27,7 @@ namespace IP_Web.Service.Base.BaseModel
             _FilterResult = _FilterResult.AsQueryable().Where(Column).ToList();
         }
 
-        public FilterService(IReadOnlyRepository<TEntity> repository)
+        public ReadOnlyService(IReadOnlyRepository<TEntity> repository)
         {
             Mapper.Initialize(cfg =>
             {
@@ -43,12 +40,12 @@ namespace IP_Web.Service.Base.BaseModel
 
         public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter);
 
-        public virtual List<TViewModel> GetAll(Expression<Func<TEntity, bool>> whereCondition)
+        public virtual IEnumerable<TViewModel> GetAll(Expression<Func<TEntity, bool>> whereCondition)
         {
             return Repository.GetQueryable().Where(whereCondition).Select(Mapper.Map<TEntity, TViewModel>).ToList();
         }
 
-        public virtual List<TViewModel> GetAll()
+        public virtual IEnumerable<TViewModel> GetAll()
         {
             return Repository.GetQueryable().Select(Mapper.Map<TEntity, TViewModel>).ToList();
         }
@@ -68,13 +65,13 @@ namespace IP_Web.Service.Base.BaseModel
             return Repository.GetQueryable().Count();
         }
 
-        public List<TViewModel> GetAllbyMemory(string itemName, Expression<Func<TEntity, bool>> whereCondition)
+        public IEnumerable<TViewModel> GetAllbyMemory(string itemName, Expression<Func<TEntity, bool>> whereCondition)
         {
             List<TViewModel> obj = new List<TViewModel>();
             if (whereCondition != null)
-                obj = MemoryCache.Cache.Get(itemName, () => this.GetAll(whereCondition));
+                obj = MemoryCache.Cache.Get(itemName, () => this.GetAll(whereCondition).ToList());
             else
-                obj = MemoryCache.Cache.Get(itemName, () => this.GetAll());
+                obj = MemoryCache.Cache.Get(itemName, () => this.GetAll().ToList());
             return obj;
         }
     }

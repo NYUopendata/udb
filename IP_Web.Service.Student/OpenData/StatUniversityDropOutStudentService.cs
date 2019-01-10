@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatUniversityDropOutStudentService : FilterService<StatUniversityDropOutStudentViewModel, OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW>, IStatUniversityDropOutStudentService, IReportBaseSetting
+    public class StatUniversityDropOutStudentService : ReadOnlyService<StatUniversityDropOutStudentViewModel, OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW>, IStatUniversityDropOutStudentService
     {
         public StatUniversityDropOutStudentService()
             : this(new StatUniversityDropOutStudent())
@@ -126,9 +126,6 @@ namespace IP_Web.Service.Student.OpenData
                     FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
                 if (parameters.Gender != null && parameters.Gender.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Gender.Contains(x.GENDER_ID));
-
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenByDescending(x => x.GENDER_ID).ThenBy(x => x.SORTING_CODE); ;

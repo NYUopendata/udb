@@ -12,8 +12,8 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class SirdFreshmanSourceService : FilterService<SirdFreshmanSourceViewModel, OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW>
-        , ISirdFreshmanSourceService, IReportBaseSetting
+    public class SirdFreshmanSourceService : ReadOnlyService<SirdFreshmanSourceViewModel, OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW>
+        , ISirdFreshmanSourceService
     {
         public SirdFreshmanSourceService()
             : this(new SirdFreshmanSource())
@@ -115,8 +115,6 @@ namespace IP_Web.Service.Student.OpenData
                 //}
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
                     FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.CITY).ThenBy(x => x.TOWN).ThenBy(x => x.SORTING_CODE);

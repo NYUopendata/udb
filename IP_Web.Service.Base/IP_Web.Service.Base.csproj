@@ -58,13 +58,13 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BaseInterface\IEditBaseService.cs" />
-    <Compile Include="BaseInterface\IFilterBaseService.cs" />
+    <Compile Include="BaseInterface\IReadOnlyService.cs" />
     <Compile Include="BaseInterface\IReportService.cs" />
     <Compile Include="BaseInterface\IService.cs" />
     <Compile Include="BaseInterface\IViewFactory.cs" />
     <Compile Include="BaseModel\BaseService.cs" />
     <Compile Include="BaseModel\EditService.cs" />
-    <Compile Include="BaseModel\FilterService.cs" />
+    <Compile Include="BaseModel\ReadOnlyService.cs" />
     <Compile Include="BaseModel\FormMode.cs" />
     <Compile Include="BaseInterface\IFormCommand.cs" />
     <Compile Include="BaseInterface\IFormValidation.cs" />

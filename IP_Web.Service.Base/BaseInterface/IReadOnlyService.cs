@@ -7,13 +7,13 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Base.BaseInterface
 {
-    public interface IFilterBaseService<TViewModel, TEntity> : IReportService<TViewModel>
+    public interface IReadOnlyService<TViewModel, TEntity> : IReadOnlyReportService<TViewModel>
     {
-        List<TViewModel> GetAll(Expression<Func<TEntity, bool>> whereCondition);
+        IEnumerable<TViewModel> GetAll(Expression<Func<TEntity, bool>> whereCondition);
 
-        List<TViewModel> GetAll();
+        IEnumerable<TViewModel> GetAll();
 
-        List<TViewModel> GetAllbyMemory(string itemName, Expression<Func<TEntity, bool>> whereCondition);
+        IEnumerable<TViewModel> GetAllbyMemory(string itemName, Expression<Func<TEntity, bool>> whereCondition);
 
         IQueryable<TEntity> Query(Expression<Func<TEntity, bool>> whereCondition);
 
