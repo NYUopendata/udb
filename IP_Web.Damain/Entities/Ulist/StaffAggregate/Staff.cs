@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Damain.Entities.Ulist
 {
-    public class Staff : IAggregateRoot
+    public class Staff
     {
-        public string RootId => throw new NotImplementedException();
+        public string ProfileKey { get; set; }
 
         /// <summary>
         /// 員工代碼
