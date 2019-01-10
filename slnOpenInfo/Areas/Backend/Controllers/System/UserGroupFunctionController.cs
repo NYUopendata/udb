@@ -9,7 +9,7 @@ using IP_Web.DataAccess.Repository.DbContextFactory;
 using System.Data.Entity;
 using IP_Web.ReportBase.DataRequest;
 using OpenData.Controllers.ReportBase;
-using IP_Web.Damain.Helper.Result;
+using IP_Web.Domain.Helper.Result;
 using IP_Web.ReportBase;
 
 namespace OpenData.Areas.Backend.Controllers.System

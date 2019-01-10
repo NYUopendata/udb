@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Damain.Helper.Domain
+namespace IP_Web.Domain.Helper.Domain
 {
     public abstract class DomainEvent
     {

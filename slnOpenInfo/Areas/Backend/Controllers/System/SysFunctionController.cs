@@ -7,7 +7,7 @@ using IP_Web.Service.System;
 using IP_Web.DataAccess.IP;
 using OpenData.Controllers.ReportBase;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.Damain.Helper.Result;
+using IP_Web.Domain.Helper.Result;
 using IP_Web.ReportBase;
 
 namespace OpenData.Areas.Backend.Controllers.System

@@ -1,4 +1,5 @@
-﻿using IP_Web.ReportBase.DataRequest;
+﻿using IP_Web.Domain.Helper.PageParameter;
+using IP_Web.ReportBase.DataRequest;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +9,7 @@ using static OpenInfoUnitTestProject.ClassForTesting;
 
 namespace OpenInfoUnitTestProject
 {
-    class ClassForTesting
+    internal class ClassForTesting
     {
         public class ParameterRequestForFiltering : ParameterRequest
         {
@@ -18,31 +19,33 @@ namespace OpenInfoUnitTestProject
             public string[] UniversityType { get; set; }
             public string[] UniversityList { get; set; }
             public string UniversityKey { get; set; }
+
             /// <summary>
             /// 國際標準學科分類
             /// </summary>
             public string IscedId { get; set; }
+
             public string EduSystemId { get; set; }
             public string DepartmentName { get; set; }
             public string[] EduSystem { get; set; }
         }
 
         public class OpenDataViewModelForTesting
-        {            
+        {
             public string YEAR { get; set; }
             public string SEMESTER { get; set; }
-            public string UNIVERSITY_ID { get; set; }            
-            public string UNIVERSITY_KEY { get; set; }            
+            public string UNIVERSITY_ID { get; set; }
+            public string UNIVERSITY_KEY { get; set; }
 
             public string BUILD_TYPE_ID { get; set; }
             public string BUILD_TYPE_NAME { get; set; }
 
-            public string UNIVERSITY_TYPE_ID { get; set; }            
-            public string UNIVERSITY_TYPE_NAME { get; set; }            
+            public string UNIVERSITY_TYPE_ID { get; set; }
+            public string UNIVERSITY_TYPE_NAME { get; set; }
 
             public string UNIVERSITY_NAME { get; set; }
 
-            public string ISCED_ID { get; set; }            
+            public string ISCED_ID { get; set; }
             public string ISCED_NAME { get; set; }
 
             public string HEIP_SYSTEM_ID { get; set; }
@@ -50,7 +53,7 @@ namespace OpenInfoUnitTestProject
 
             public string AREA_ID { get; set; }
             public string AREA_NAME { get; set; }
-             
+
             public string D_6_COUNT { get; set; }
             public string D_7_COUNT { get; set; }
             public string D_8_COUNT { get; set; }

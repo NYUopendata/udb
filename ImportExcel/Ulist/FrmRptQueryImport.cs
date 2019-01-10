@@ -1,4 +1,4 @@
-﻿using IP_Web.Damain.Helper.Extension;
+﻿using IP_Web.Domain.Helper.Extension;
 using IP_Web.DataAccess.IP;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.System;

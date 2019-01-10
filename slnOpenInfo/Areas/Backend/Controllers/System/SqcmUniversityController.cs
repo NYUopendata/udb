@@ -11,8 +11,8 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Web.Mvc;
 using IP_Web.ReportBase;
-using IP_Web.Damain.Helper.Result;
-using IP_Web.Damain.Helper.Result.Interface;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Helper.Result.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {

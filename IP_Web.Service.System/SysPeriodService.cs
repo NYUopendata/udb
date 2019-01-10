@@ -2,9 +2,9 @@
 using IP_Web.Domain.System;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
-using IP_Web.Damain.Service.Report;
-using IP_Web.Damain.Helper.Result;
-using IP_Web.Damain.Helper.Result.Interface;
+using IP_Web.Domain.Service.Report;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Helper.Result.Interface;
 
 namespace IP_Web.Service.System
 {

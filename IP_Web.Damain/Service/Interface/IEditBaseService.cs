@@ -1,8 +1,8 @@
-﻿using IP_Web.Damain.Helper.Result.Interface;
+﻿using IP_Web.Domain.Helper.Result.Interface;
 using System;
 using System.Linq.Expressions;
 
-namespace IP_Web.Damain.Service.Interface
+namespace IP_Web.Domain.Service.Interface
 {
     public interface IEditBaseService<TViewModel, TEntity>
     {

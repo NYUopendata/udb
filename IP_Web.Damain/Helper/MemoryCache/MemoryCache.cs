@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Web;
 
-namespace IP_Web.Damain.Helper.MemoryCache
+namespace IP_Web.Domain.Helper.MemoryCache
 {
     internal interface ICacheService
     {

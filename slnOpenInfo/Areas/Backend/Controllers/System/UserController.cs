@@ -7,7 +7,7 @@ using IP_Web.DataAccess.IP;
 using IP_Web.Extension;
 using OpenData.Controllers.ReportBase;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.Damain.Helper.Result;
+using IP_Web.Domain.Helper.Result;
 using IP_Web.ReportBase;
 using IP_Web.Service.System.Interface;
 using IP_Web.Extension.Password.Interface;

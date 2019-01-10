@@ -1,4 +1,4 @@
-﻿using IP_Web.Damain.Helper.PageParameter;
+﻿using IP_Web.Domain.Helper.PageParameter;
 using System;
 using System.Collections.Generic;
 using System.Linq;

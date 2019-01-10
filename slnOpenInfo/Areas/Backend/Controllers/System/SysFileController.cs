@@ -12,8 +12,8 @@ using IP_Web.Service.ReportVerification;
 using IP_Web.Service.ReportVerification.ViewModel;
 using OpenData.Models;
 using OpenData.Areas.Backend.Models;
-using IP_Web.Damain.Helper.Result;
-using IP_Web.Damain.Helper.Result.Interface;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Helper.Result.Interface;
 using IP_Web.ReportBase;
 
 namespace OpenData.Areas.Backend.Controllers.System

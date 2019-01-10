@@ -1,4 +1,4 @@
-﻿using IP_Web.Damain.Helper.PageParameter;
+﻿using IP_Web.Domain.Helper.PageParameter;
 
 namespace IP_Web.Service.Student.OpenData.PageParameter
 {

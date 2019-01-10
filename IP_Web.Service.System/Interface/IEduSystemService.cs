@@ -1,4 +1,4 @@
-﻿using IP_Web.Damain.Service.Interface;
+﻿using IP_Web.Domain.Service.Interface;
 using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.System.Interface;
 using IP_Web.Service.System.ViewModel;

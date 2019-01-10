@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Web;
 
-namespace IP_Web.Damain.Helper.Extension
+namespace IP_Web.Domain.Helper.Extension
 {
     public static class StringExtension
     {

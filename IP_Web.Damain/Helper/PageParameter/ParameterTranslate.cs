@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace IP_Web.Damain.Helper.PageParameter
+namespace IP_Web.Domain.Helper.PageParameter
 {
     public static class ParameterTranslate
     {

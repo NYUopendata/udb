@@ -1,9 +1,9 @@
 ﻿using AutoMapper;
-using IP_Web.Damain.Helper.Result.Interface;
-using IP_Web.Damain.Service.Interface;
+using IP_Web.Domain.Helper.Result.Interface;
+using IP_Web.Domain.Service.Interface;
 using IP_Web.DataAccess.Repository.Interface;
 using IP_Web.DataAccess.Repository.Repository;
-using IP_Web.Damain.Helper.Result;
+using IP_Web.Domain.Helper.Result;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -13,7 +13,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
 
-namespace IP_Web.Damain.Service.Report
+namespace IP_Web.Domain.Service.Report
 {
     public abstract class BaseService
     {

@@ -14,10 +14,10 @@ using System.Data;
 using OpenData.Models.ComBoBoxList;
 using System.IO;
 using OpenData.ActionFilter;
-using IP_Web.Damain.Helper.Result;
+using IP_Web.Domain.Helper.Result;
 using IP_Web.Service.System.ViewModel;
-using IP_Web.Damain.Service.Interface;
-using IP_Web.Damain.Helper.MemoryCache;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Domain.Helper.MemoryCache;
 
 namespace OpenData.Controllers.ReportBase
 {

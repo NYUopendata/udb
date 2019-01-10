@@ -6,9 +6,9 @@ using IP_Web.Service.System.ViewModel;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
-using IP_Web.Damain.Helper.Result.Interface;
-using IP_Web.Damain.Helper.Result;
-using IP_Web.Damain.Service.Report;
+using IP_Web.Domain.Helper.Result.Interface;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Service.Report;
 
 namespace IP_Web.Service.System
 {

@@ -1,13 +1,13 @@
-﻿using IP_Web.Damain.Entities.Ulist.UniversityAggregate.Validations;
-using IP_Web.Damain.Helper.Validation;
-using IP_Web.Damain.Helper.Validation.Interface;
+﻿using IP_Web.Domain.Entities.Ulist.UniversityAggregate.Validations;
+using IP_Web.Domain.Helper.Validation;
+using IP_Web.Domain.Helper.Validation.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Damain.Entities.Ulist
+namespace IP_Web.Domain.Entities.Ulist
 {
     /// <summary>
     /// ValueObject

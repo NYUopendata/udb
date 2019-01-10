@@ -1,13 +1,13 @@
 ﻿using AutoMapper;
-using IP_Web.Damain.Helper.MemoryCache;
-using IP_Web.Damain.Repository.Interface;
-using IP_Web.Damain.Service.Interface;
+using IP_Web.Domain.Helper.MemoryCache;
+using IP_Web.Domain.Repository.Interface;
+using IP_Web.Domain.Service.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 
-namespace IP_Web.Damain.Service.Report
+namespace IP_Web.Domain.Service.Report
 {
     public abstract class ReadOnlyReportService<TViewModel, TEntity> : IReadOnlyService<TViewModel, TEntity>, IReadOnlyReportService<TViewModel>
     where TEntity : class

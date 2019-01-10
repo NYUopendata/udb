@@ -12,8 +12,8 @@ using System.Data.Entity;
 using OpenData.Models;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase;
-using IP_Web.Damain.Helper.Result;
-using IP_Web.Damain.Helper.Result.Interface;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Helper.Result.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
 {

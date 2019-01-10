@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Damain.Entities.Report
+namespace IP_Web.Domain.Entities.Report
 {
     public abstract class StatDefinition : IStatDefinition
     {

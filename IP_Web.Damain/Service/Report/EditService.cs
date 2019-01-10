@@ -6,7 +6,7 @@ using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Damain.Service.Report
+namespace IP_Web.Domain.Service.Report
 {
     //public abstract class EditService<TViewModel, TEntity> : IEditBaseService<TViewModel, TEntity>
     //    where TEntity : class

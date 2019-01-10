@@ -64,9 +64,9 @@
     <Compile Include="ViewModel\ReportGroupViewModel.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Damain.csproj">
+    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
       <Project>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</Project>
-      <Name>IP_Web.Damain</Name>
+      <Name>IP_Web.Domain</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.DataAccess.IP\IP_Web.DataAccess.IP.csproj">
       <Project>{053b2458-becf-45d1-91b1-09e28b183a70}</Project>

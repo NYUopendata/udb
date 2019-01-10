@@ -2,12 +2,12 @@
 using IP_Web.Extension.Pagination;
 using IP_Web.ReportBase.ActionFilter;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.Damain.Helper.Result;
+using IP_Web.Domain.Helper.Result;
 using IP_Web.ReportBase.FormModel;
 using IP_Web.ReportBase.Interface;
-using IP_Web.Damain.Helper.PageParameter;
-using IP_Web.Damain.Helper.ToruCard;
-using IP_Web.Damain.Service.Interface;
+using IP_Web.Domain.Helper.PageParameter;
+using IP_Web.Domain.Helper.ToruCard;
+using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.System.ViewModel;
 using Newtonsoft.Json;
 using OpenData.ActionFilter;

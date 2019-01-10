@@ -1810,9 +1810,9 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Damain.csproj">
+    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
       <Project>{ee515ae5-d5ed-4d31-851f-6ad7291d625d}</Project>
-      <Name>IP_Web.Damain</Name>
+      <Name>IP_Web.Domain</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">
       <Project>{98c4bac8-a4cf-4cfb-8641-cc021fb997b4}</Project>

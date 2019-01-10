@@ -2,7 +2,7 @@
 using IP_Web.Domain.ReportBase;
 using IP_Web.ReportBase;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.Damain.Helper.Result;
+using IP_Web.Domain.Helper.Result;
 using IP_Web.Service.ReportBase;
 using IP_Web.Service.ReportBase.ViewModel;
 using OpenData.Controllers.ReportBase;

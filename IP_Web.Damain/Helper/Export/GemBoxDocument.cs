@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Damain.Helper.Export
+namespace IP_Web.Domain.Helper.Export
 {
     public class GemBoxDocument
     {

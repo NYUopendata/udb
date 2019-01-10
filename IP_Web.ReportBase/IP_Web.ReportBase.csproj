@@ -78,9 +78,9 @@
     <Compile Include="SelectModel\ISelectModel.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Damain.csproj">
+    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
       <Project>{ee515ae5-d5ed-4d31-851f-6ad7291d625d}</Project>
-      <Name>IP_Web.Damain</Name>
+      <Name>IP_Web.Domain</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Extension\IP_Web.Extension.csproj">
       <Project>{2e87062f-f039-4fd2-bd84-257eb8bfbcb8}</Project>

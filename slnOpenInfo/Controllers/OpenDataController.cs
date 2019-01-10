@@ -6,7 +6,7 @@ using IP_Web.Service.System.Interface;
 using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
 using IP_Web.Service.Student.OpenData.Interface;
-using IP_Web.Damain.Helper.PageParameter;
+using IP_Web.Domain.Helper.PageParameter;
 
 namespace OpenData.Controllers
 {

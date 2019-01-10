@@ -9,7 +9,7 @@ using IP_Web.Domain.System;
 using System.Linq.Expressions;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase;
-using IP_Web.Damain.Helper.Result;
+using IP_Web.Domain.Helper.Result;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {

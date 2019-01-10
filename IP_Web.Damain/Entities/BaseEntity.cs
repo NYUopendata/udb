@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Damain.Entities
+namespace IP_Web.Domain.Entities
 {
     public class BaseEntity
     {

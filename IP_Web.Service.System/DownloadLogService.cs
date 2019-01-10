@@ -1,6 +1,6 @@
-﻿using IP_Web.Damain.Helper.Result;
-using IP_Web.Damain.Helper.Result.Interface;
-using IP_Web.Damain.Service.Report;
+﻿using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Helper.Result.Interface;
+using IP_Web.Domain.Service.Report;
 using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.System;
 using IP_Web.Service.System.Interface;

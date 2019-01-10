@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using IP_Web.Damain.Helper.ToruCard;
+using IP_Web.Domain.Helper.ToruCard;
 namespace IP_Web.Service.Teacher.OpenData.ToruCard
 {
     public class UniversityRegularTeacherClassHourCardModel : CardModel

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Damain.Entities.Organ
+namespace IP_Web.Domain.Entities.Organ
 {
     public class Organ
     {

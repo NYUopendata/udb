@@ -1,5 +1,5 @@
-﻿using IP_Web.Damain.Helper.Result;
-using IP_Web.Damain.Helper.Result.Interface;
+﻿using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Helper.Result.Interface;
 using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
 using Microsoft.AspNet.Identity;

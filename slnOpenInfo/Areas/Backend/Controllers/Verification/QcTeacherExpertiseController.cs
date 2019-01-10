@@ -12,7 +12,7 @@ using System.Data.Entity;
 using IP_Web.ReportBase.DataRequest;
 using OpenData.Models;
 using IP_Web.ReportBase;
-using IP_Web.Damain.Helper.Result;
+using IP_Web.Domain.Helper.Result;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
 {

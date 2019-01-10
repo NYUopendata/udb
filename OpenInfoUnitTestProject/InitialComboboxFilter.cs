@@ -1,16 +1,9 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
-using IP_Web.ReportBase.PageParameter;
-using IP_Web.Service.Finance.OpenData.PageParameter;
+﻿using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Service.Student.OpenData.PageParameter;
 using Newtonsoft.Json;
 using OpenData.Models.ComBoBoxList;
-using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using static OpenInfoUnitTestProject.ClassForTesting;
 
 namespace OpenInfoUnitTestProject

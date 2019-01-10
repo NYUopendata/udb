@@ -1,4 +1,4 @@
-﻿using IP_Web.Damain.Helper.Result;
+﻿using IP_Web.Domain.Helper.Result;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.FormModel;
 using System;

@@ -1,6 +1,6 @@
-﻿using IP_Web.Damain.Helper.Result;
-using IP_Web.Damain.Helper.Result.Interface;
-using IP_Web.Damain.Service.Report;
+﻿using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Helper.Result.Interface;
+using IP_Web.Domain.Service.Report;
 using IP_Web.DataAccess.IP;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.ReportBase;

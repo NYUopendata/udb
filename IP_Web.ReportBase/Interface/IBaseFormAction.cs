@@ -1,6 +1,6 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using System.Web.Mvc;
-using IP_Web.Damain.Helper.Result;
+using IP_Web.Domain.Helper.Result;
 
 namespace IP_Web.ReportBase.Interface
 {

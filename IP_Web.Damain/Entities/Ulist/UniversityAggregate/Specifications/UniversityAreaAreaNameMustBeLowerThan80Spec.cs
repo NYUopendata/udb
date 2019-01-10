@@ -1,12 +1,12 @@
-﻿using IP_Web.Damain.Entities.Ulist;
-using IP_Web.Damain.Helper.Validation.Interface;
+﻿using IP_Web.Domain.Entities.Ulist;
+using IP_Web.Domain.Helper.Validation.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Damain.Entities.Ulist.UniversityAggregate.Specifications
+namespace IP_Web.Domain.Entities.Ulist.UniversityAggregate.Specifications
 {
     public class UniversityAreaAreaNameMustBeLowerThan80Spec : ISpecification<UniversityAddress>
     {

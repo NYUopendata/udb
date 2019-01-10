@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Web.Mvc;
 using IP_Web.ReportBase;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.Damain.Helper.Result;
+using IP_Web.Domain.Helper.Result;
 using IP_Web.ReportBase.FormModel;
 using IP_Web.ReportBase.Interface;
 using OpenData.ActionFilter;
-using IP_Web.Damain.Service.Interface;
+using IP_Web.Domain.Service.Interface;
 
 namespace OpenData.Controllers.ReportBase
 {

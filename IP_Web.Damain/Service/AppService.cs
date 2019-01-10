@@ -1,5 +1,5 @@
-﻿using IP_Web.Damain.Helper.Validation;
-using IP_Web.Damain.Service.Interface;
+﻿using IP_Web.Domain.Helper.Validation;
+using IP_Web.Domain.Service.Interface;
 using IP_Web.DataContext.Interface;
 using System;
 using System.Collections.Generic;
@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Damain.Service
+namespace IP_Web.Domain.Service
 {
     //public class AppService<TContext> : ITransactionAppService<TContext>
     //    where TContext : IDbContext, new()

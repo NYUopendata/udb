@@ -1,11 +1,11 @@
-﻿using IP_Web.Damain.Helper.Result.Interface;
+﻿using IP_Web.Domain.Helper.Result.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Damain.Service.Interface
+namespace IP_Web.Domain.Service.Interface
 {
     public interface IFormValidation
     {

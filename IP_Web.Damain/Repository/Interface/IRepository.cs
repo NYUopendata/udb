@@ -5,7 +5,7 @@ using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Damain.Repository.Interface
+namespace IP_Web.Domain.Repository.Interface
 {
     public interface IRepository<TEntity>
       where TEntity : class
