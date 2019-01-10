@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Helper.PageParameter
 {
-    public abstract class ParameterRequest
+    public class ParameterRequest : IParameterRequest
     {
         /// <summary>
         /// 頁數
@@ -27,5 +27,15 @@ namespace IP_Web.Domain.Helper.PageParameter
         /// 檢核狀態
         /// </summary>
         public string AuditStatus { get; set; }
+    }
+
+    public interface IParameterRequest
+    {
+        int PageSize { get; set; }
+        int PageNumber { get; set; }
+
+        string ExportType { get; set; }
+
+        string AuditStatus { get; set; }
     }
 }

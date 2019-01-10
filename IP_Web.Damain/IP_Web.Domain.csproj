@@ -7,8 +7,8 @@
     <ProjectGuid>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>IP_Web.Damain</RootNamespace>
-    <AssemblyName>IP_Web.Damain</AssemblyName>
+    <RootNamespace>IP_Web.Domain</RootNamespace>
+    <AssemblyName>IP_Web.Domain</AssemblyName>
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>

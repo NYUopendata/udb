@@ -103,11 +103,11 @@ namespace OpenData.Controllers.ReportBase
         public virtual IPagination<TViewModel> FilterExecuted(string Parameter)
         {
             IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
-            ParameterRequest Param = DeserializeParam(Parameter);
+            IParameterRequest Param = DeserializeParam(Parameter);
             return FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
         }
 
-        private ParameterRequest DeserializeParam(string Parameter)
+        private IParameterRequest DeserializeParam(string Parameter)
         {
             return ParameterTranslate.Deserialize<ParameterRequest>(Parameter);
         }
@@ -187,7 +187,7 @@ namespace OpenData.Controllers.ReportBase
             try
             {
                 FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
-                ParameterRequest Param = DeserializeParam(Parameter.FilterParameters);
+                IParameterRequest Param = DeserializeParam(Parameter.FilterParameters);
                 if (Param.PageSize == 0)
                     Param.PageSize = DefaultPageSize;
                 FormModel.PageNumber = Parameter.PageNumber;
