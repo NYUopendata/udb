@@ -13,9 +13,9 @@ namespace Database.OpenInfoUnitTestProject
 	{
 		public string checkdata()
 		{
-			Bible Helperb = new Bible();
+			//Bible Helperb = new Bible();
 
-			Helperb.funConnetDB("Check");
+			//Helperb.funConnetDB("Check");
 
 			var result="";
 			

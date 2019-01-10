@@ -45,6 +45,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DownloadLog.cs" />
+    <Compile Include="Interface\IDownloadLog.cs" />
     <Compile Include="Interface\ISqcmUniversity.cs" />
     <Compile Include="Interface\IAreaSchool.cs" />
     <Compile Include="Interface\IEduSystem.cs" />
