@@ -1,6 +1,4 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Research.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
+﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Research.OpenData;
 using IP_Web.Service.Research.OpenData.ViewModel;
@@ -9,7 +7,7 @@ using OpenData.Models.ComBoBoxList;
 
 namespace OpenData.Controllers.Report.Research
 {
-    public class SirdInternationalAndCorssStraitSeminarController : ReportBaseController<SirdInternationalAndCorssStraitSeminarViewModel, OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW>
+    public class SirdInternationalAndCorssStraitSeminarController : ReportBaseController<SirdInternationalAndCorssStraitSeminarViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdInternationalAndCorssStraitSeminarController()

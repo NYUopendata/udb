@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class StatUniversityRegularTeacherYearRatioService : ReadOnlyService<StatUniversityRegularTeacherYearRatioViewModel, OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW>
+    public class StatUniversityRegularTeacherYearRatioService : ReadOnlyReportService<StatUniversityRegularTeacherYearRatioViewModel, OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW>
         , IStatUniversityRegularTeacherYearRatioService
     {
         public StatUniversityRegularTeacherYearRatioService()

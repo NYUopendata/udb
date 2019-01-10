@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class SirdStudySituationDoubleMajorService : ReadOnlyService<SirdStudySituationDoubleMajorViewModel, OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW>, ISirdStudySituationDoubleMajorService
+    public class SirdStudySituationDoubleMajorService : ReadOnlyReportService<SirdStudySituationDoubleMajorViewModel, OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW>, ISirdStudySituationDoubleMajorService
     {
         public SirdStudySituationDoubleMajorService()
             : this(new SirdStudySituationDoubleMajor())

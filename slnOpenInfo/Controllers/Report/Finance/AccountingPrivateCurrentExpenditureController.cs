@@ -1,6 +1,4 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Finance.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
+﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Finance.OpenData;
 using IP_Web.Service.Finance.OpenData.ViewModel;
@@ -9,7 +7,7 @@ using OpenData.Models.ComBoBoxList;
 
 namespace OpenData.Controllers.Report.Finance
 {
-    public class AccountingPrivateCurrentExpenditureController : ReportBaseController<AccountingPrivateCurrentExpenditureViewModel, OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW>
+    public class AccountingPrivateCurrentExpenditureController : ReportBaseController<AccountingPrivateCurrentExpenditureViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public AccountingPrivateCurrentExpenditureController()

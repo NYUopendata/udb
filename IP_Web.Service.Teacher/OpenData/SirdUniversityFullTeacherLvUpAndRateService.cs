@@ -15,7 +15,7 @@ using IP_Web.Service.Base.BaseInterface;
 namespace IP_Web.Service.Teacher.OpenData
 {
     public class
-        SirdUniversityFullTeacherLvUpAndRateService : ReadOnlyService<SirdUniversityFullTeacherLvUpAndRateViewModel, OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW>, ISirdUniversityFullTeacherLvUpAndRateService
+        SirdUniversityFullTeacherLvUpAndRateService : ReadOnlyReportService<SirdUniversityFullTeacherLvUpAndRateViewModel, OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW>, ISirdUniversityFullTeacherLvUpAndRateService
     {
         public SirdUniversityFullTeacherLvUpAndRateService()
             : this(new SirdUniversityFullTeacherLvUpAndRate())

@@ -2,7 +2,6 @@
 using IP_Web.Domain.School.OpenData;
 using IP_Web.ReportBase.PageParameter;
 using IP_Web.ReportBase.ToruCard;
-using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.School.OpenData.Interface;
 using IP_Web.Service.School.OpenData.ToruCard;
@@ -14,7 +13,7 @@ using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class SirdAssistancesForStudentResourceService : ReadOnlyService<SirdAssistancesForStudentResourceViewModel, OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW>, ISirdAssistancesForStudentResourceService
+    public class SirdAssistancesForStudentResourceService : ReadOnlyReportService<SirdAssistancesForStudentResourceViewModel, OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW>, ISirdAssistancesForStudentResourceService
     {
         public SirdAssistancesForStudentResourceService()
             : this(new SirdAssistancesForStudentResource())

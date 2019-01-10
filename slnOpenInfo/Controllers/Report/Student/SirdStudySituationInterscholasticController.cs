@@ -1,6 +1,4 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Student.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
+﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Student.OpenData;
 using IP_Web.Service.Student.OpenData.ViewModel;
@@ -11,7 +9,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Student
 {
-    public class SirdStudySituationInterscholasticController : ReportBaseController<SirdStudySituationInterscholasticViewModel, OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW>
+    public class SirdStudySituationInterscholasticController : ReportBaseController<SirdStudySituationInterscholasticViewModel>
     {
         // GET: StatForeignStudentStatistics
         public SirdStudySituationInterscholasticController()
@@ -42,7 +40,7 @@ namespace OpenData.Controllers.Report.Student
             //var heipEduSystemList = ContextManager.GetObjectSet(new SYS_HEIP_EDU_SYSTEM(), "SYS_HEIP_EDU_SYSTEM")
             //   .Where(x => x.ACTIVE.Equals("Y") && x.HEIP_EDU_SYSTEM != "Other").OrderBy(x => x.SORTING_CODE).Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).Distinct().AsNoTracking().ToList();
 
-            var PeriodList = Service.FilterExecuting(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
+            var PeriodList = ReadOnlyReportService.FilterExecuting(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
             var heipEduSystemList = DropDownList.GetHeipEduSystemList().Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
 
             ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");

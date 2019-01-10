@@ -1,6 +1,4 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Research.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
+﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Research.OpenData;
 using IP_Web.Service.Research.OpenData.ViewModel;
@@ -9,7 +7,7 @@ using OpenData.Models.ComBoBoxList;
 
 namespace OpenData.Controllers.Report.Research
 {
-    public class SirdIndustryCooperativeResearchProjectCaseController : ReportBaseController<SirdIndustryCooperativeResearchProjectCaseViewModel, OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW>
+    public class SirdIndustryCooperativeResearchProjectCaseController : ReportBaseController<SirdIndustryCooperativeResearchProjectCaseViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdIndustryCooperativeResearchProjectCaseController()

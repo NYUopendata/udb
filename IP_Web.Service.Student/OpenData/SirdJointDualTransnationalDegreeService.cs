@@ -12,7 +12,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class SirdJointDualTransnationalDegreeService : ReadOnlyService<SirdJointDualTransnationalDegreeViewModel, OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW>, ISirdJointDualTransnationalDegreeService
+    public class SirdJointDualTransnationalDegreeService : ReadOnlyReportService<SirdJointDualTransnationalDegreeViewModel, OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW>, ISirdJointDualTransnationalDegreeService
     {
         public SirdJointDualTransnationalDegreeService()
             : this(new SirdJointDualTransnationalDegree())

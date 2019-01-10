@@ -1,20 +1,17 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.Finance.OpenData;
-using IP_Web.ReportBase.ToruCard;
-using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.Finance.OpenData.Interface;
 using IP_Web.Service.Finance.OpenData.PageParameter;
 using IP_Web.Service.Finance.OpenData.ViewModel;
 using Newtonsoft.Json;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
 namespace IP_Web.Service.Finance.OpenData
 {
-    public class AccountingPrivateFinancialStatusService : ReadOnlyService<AccountingPrivateFinancialStatusViewModel, OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW>, IAccountingPrivateFinancialStatusService
+    public class AccountingPrivateFinancialStatusService : ReadOnlyReportService<AccountingPrivateFinancialStatusViewModel, OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW>, IAccountingPrivateFinancialStatusService
     {
         public AccountingPrivateFinancialStatusService()
             : this(new AccountingPrivateFinancialStatus())

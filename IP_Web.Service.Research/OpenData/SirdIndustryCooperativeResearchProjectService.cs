@@ -2,7 +2,6 @@
 using IP_Web.Domain.Research.OpenData;
 using IP_Web.ReportBase.PageParameter;
 using IP_Web.ReportBase.ToruCard;
-using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.Research.OpenData.Interface;
 using IP_Web.Service.Research.OpenData.PageParameter;
@@ -14,7 +13,7 @@ using System.Web;
 
 namespace IP_Web.Service.Research.OpenData
 {
-    public class SirdIndustryCooperativeResearchProjectService : ReadOnlyService<SirdIndustryCooperativeResearchProjectViewModel, OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW>
+    public class SirdIndustryCooperativeResearchProjectService : ReadOnlyReportService<SirdIndustryCooperativeResearchProjectViewModel, OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW>
         , ISirdIndustryCooperativeResearchProjectReportViewService
     {
         public SirdIndustryCooperativeResearchProjectService()

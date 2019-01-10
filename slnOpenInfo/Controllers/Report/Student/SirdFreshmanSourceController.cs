@@ -1,6 +1,4 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Student.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
+﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Student.OpenData;
 using IP_Web.Service.Student.OpenData.ViewModel;
@@ -11,7 +9,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Student
 {
-    public class SirdFreshmanSourceController : ReportBaseController<SirdFreshmanSourceViewModel, OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW>
+    public class SirdFreshmanSourceController : ReportBaseController<SirdFreshmanSourceViewModel>
     {
         public SirdFreshmanSourceController()
             : this(new SirdFreshmanSourceService())
@@ -38,7 +36,7 @@ namespace OpenData.Controllers.Report.Student
         {
             Result InitialResult = new Result();
 
-            var PeriodList = Service.FilterExecuting(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
+            var PeriodList = ReadOnlyReportService.FilterExecuting(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
             var heipEduSystemList = DropDownList.GetHeipEduSystemList()
                 .Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList()
                 .Where(x => !x.HEIP_EDU_SYSTEM.Contains("T") && !x.HEIP_EDU_SYSTEM.Contains("M") && !x.HEIP_EDU_SYSTEM.Contains("D"));

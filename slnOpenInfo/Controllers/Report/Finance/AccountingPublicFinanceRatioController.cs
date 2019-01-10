@@ -1,6 +1,4 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Finance.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
+﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Finance.OpenData;
 using IP_Web.Service.Finance.OpenData.ViewModel;
@@ -9,7 +7,7 @@ using OpenData.Models.ComBoBoxList;
 
 namespace OpenData.Controllers.Report.Finance
 {
-    public class AccountingPublicFinanceRatioController : ReportBaseController<AccountingPublicFinanceRatioViewModel, OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW>
+    public class AccountingPublicFinanceRatioController : ReportBaseController<AccountingPublicFinanceRatioViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public AccountingPublicFinanceRatioController()

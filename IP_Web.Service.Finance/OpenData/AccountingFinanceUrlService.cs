@@ -1,8 +1,6 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Finance.OpenData;
-using IP_Web.ReportBase.ToruCard;
-using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.Finance.OpenData.Interface;
 using IP_Web.Service.Finance.OpenData.PageParameter;
@@ -18,7 +16,7 @@ using System.Web;
 
 namespace IP_Web.Service.Finance.OpenData
 {
-    public class AccountingFinanceUrlService : ReadOnlyService<AccountingFinanceUrlViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>
+    public class AccountingFinanceUrlService : ReadOnlyReportService<AccountingFinanceUrlViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>
         , IAccountingFinanceUrlService
     {
         public AccountingFinanceUrlService()

@@ -1,20 +1,17 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.School.OpenData;
 using IP_Web.ReportBase.PageParameter;
-using IP_Web.ReportBase.ToruCard;
-using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.School.OpenData.Interface;
 using IP_Web.Service.School.OpenData.ViewModel;
 using IP_Web.Service.School.OpenDataPageParameter;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class SirdSchoolFeesChargesStandardsService : ReadOnlyService<SirdSchoolFeesChargesStandardsViewModel, OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW>, ISirdSchoolFeesChargesStandardsService
+    public class SirdSchoolFeesChargesStandardsService : ReadOnlyReportService<SirdSchoolFeesChargesStandardsViewModel, OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW>, ISirdSchoolFeesChargesStandardsService
     {
         public SirdSchoolFeesChargesStandardsService()
             : this(new SirdSchoolFeesChargesStandards())

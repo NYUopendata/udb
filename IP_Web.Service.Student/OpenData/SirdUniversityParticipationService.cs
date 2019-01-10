@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class SirdUniversityParticipationService : ReadOnlyService<SirdUniversityParticipationViewModel, OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW>, ISirdUniversityParticipationService
+    public class SirdUniversityParticipationService : ReadOnlyReportService<SirdUniversityParticipationViewModel, OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW>, ISirdUniversityParticipationService
     {
         public SirdUniversityParticipationService()
             : this(new SirdUniversityParticipation())

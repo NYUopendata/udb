@@ -1,7 +1,6 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.School.OpenData;
 using IP_Web.ReportBase.ToruCard;
-using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.School.OpenData.Interface;
 using IP_Web.Service.School.OpenData.ToruCard;
@@ -14,7 +13,7 @@ using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class StatAccommodationStatusService : ReadOnlyService<StatAccommodationStatusViewModel, OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW>, IStatAccommodationStatusService
+    public class StatAccommodationStatusService : ReadOnlyReportService<StatAccommodationStatusViewModel, OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW>, IStatAccommodationStatusService
     {
         public StatAccommodationStatusService()
             : this(new StatAccommodationStatus())

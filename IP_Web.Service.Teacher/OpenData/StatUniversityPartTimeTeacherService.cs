@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class StatUniversityPartTimeTeacherService : ReadOnlyService<StatUniversityPartTimeTeacherViewModel, OPENDATA_STAT_T_UNIVERSITY_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW>, IStatUniversityPartTimeTeacherService
+    public class StatUniversityPartTimeTeacherService : ReadOnlyReportService<StatUniversityPartTimeTeacherViewModel, OPENDATA_STAT_T_UNIVERSITY_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW>, IStatUniversityPartTimeTeacherService
     {
         public StatUniversityPartTimeTeacherService()
             : this(new StatUniversityPartTimeTeacher())

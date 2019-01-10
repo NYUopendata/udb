@@ -1,27 +1,21 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Finance.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
+﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Finance.OpenData;
 using IP_Web.Service.Finance.OpenData.Interface;
 using IP_Web.Service.Finance.OpenData.ViewModel;
-using IP_Web.Service.System;
 using OpenData.Controllers.ReportBase;
-using OpenData.Helpers;
 using OpenData.Models.ComBoBoxList;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace OpenData.Controllers.Report.Finance
 {
-    public class AccountingFinanceUrlController : ReportBaseController<AccountingFinanceUrlViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>
+    public class AccountingFinanceUrlController : ReportBaseController<AccountingFinanceUrlViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
 
         private IAccountingFinanceUrlService FinanceUrl;
-		
 
-		public AccountingFinanceUrlController()
+        public AccountingFinanceUrlController()
             : this(new AccountingFinanceUrlService())
         {
         }
@@ -45,7 +39,7 @@ namespace OpenData.Controllers.Report.Finance
 
         public override IEnumerable<AccountingFinanceUrlViewModel> FilterExecuting(string Parameter)
         {
-            //取得財4更新時間        
+            //取得財4更新時間
             ViewBag.UpdateTime = FinanceUrl.GetFinUrlUpdateTime();
             return base.FilterExecuting(Parameter);
         }
@@ -57,7 +51,7 @@ namespace OpenData.Controllers.Report.Finance
             //ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "DATA_ID", "DATA_NAME");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
-            ViewBag.universityList = DropDownList.GetPublicUniversityList();			           
+            ViewBag.universityList = DropDownList.GetPublicUniversityList();
             ViewBag.UpdateTime = FinanceUrl.GetFinUrlUpdateTime();
 
             FormModel.Entity = new AccountingFinanceUrlViewModel();
@@ -65,9 +59,5 @@ namespace OpenData.Controllers.Report.Finance
                 InitialResult.Success = true;
             return InitialResult;
         }
-
-
-	
-
-	}
+    }
 }

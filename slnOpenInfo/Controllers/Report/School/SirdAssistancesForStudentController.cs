@@ -1,6 +1,4 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.School.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
+﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.School.OpenData;
 using IP_Web.Service.School.OpenData.ViewModel;
@@ -9,7 +7,7 @@ using OpenData.Models.ComBoBoxList;
 
 namespace OpenData.Controllers.Report.School
 {
-    public class SirdAssistancesForStudentController : ReportBaseController<SirdAssistancesForStudentViewModel, OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW>
+    public class SirdAssistancesForStudentController : ReportBaseController<SirdAssistancesForStudentViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdAssistancesForStudentController()

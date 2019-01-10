@@ -1,6 +1,4 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Student.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
+﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Student.OpenData;
 using IP_Web.Service.Student.OpenData.ViewModel;
@@ -11,7 +9,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Student
 {
-    public class StatUniversityRegistrationRateController : ReportBaseController<StatUniversityRegistrationRateViewModel, OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW>
+    public class StatUniversityRegistrationRateController : ReportBaseController<StatUniversityRegistrationRateViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public StatUniversityRegistrationRateController()
@@ -40,7 +38,7 @@ namespace OpenData.Controllers.Report.Student
             Result InitialResult = new Result();
             ///Check
             ///
-            var PeriodList = Service.FilterExecuting(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
+            var PeriodList = ReadOnlyReportService.FilterExecuting(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
 
             ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();

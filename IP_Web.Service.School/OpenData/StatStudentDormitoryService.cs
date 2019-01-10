@@ -1,7 +1,6 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.School.OpenData;
 using IP_Web.ReportBase.PageParameter;
-using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.School.OpenData.Interface;
 using IP_Web.Service.School.OpenData.ViewModel;
@@ -12,7 +11,7 @@ using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class StatStudentDormitoryService : ReadOnlyService<StatStudentDormitoryViewModel, OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW>, IStatStudentDormitoryService
+    public class StatStudentDormitoryService : ReadOnlyReportService<StatStudentDormitoryViewModel, OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW>, IStatStudentDormitoryService
     {
         public StatStudentDormitoryService()
             : this(new StatStudentDormitory())

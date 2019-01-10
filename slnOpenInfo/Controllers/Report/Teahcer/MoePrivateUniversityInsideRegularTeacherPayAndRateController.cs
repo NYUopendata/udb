@@ -1,6 +1,4 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Teacher.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
+﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Teacher.OpenData;
 using IP_Web.Service.Teacher.OpenData.ViewModel;
@@ -11,7 +9,7 @@ using OpenData.Models.ComBoBoxList;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class MoePrivateUniversityInsideRegularTeacherPayAndRateController : ReportBaseController<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW>
+    public class MoePrivateUniversityInsideRegularTeacherPayAndRateController : ReportBaseController<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public MoePrivateUniversityInsideRegularTeacherPayAndRateController()

@@ -1,7 +1,6 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.Research.OpenData;
 using IP_Web.ReportBase.PageParameter;
-using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.Research.OpenData.Interface;
 using IP_Web.Service.Research.OpenData.PageParameter;
@@ -12,7 +11,7 @@ using System.Web;
 
 namespace IP_Web.Service.Research.OpenData
 {
-    public class SirdRegularTeacherActivitiesService : ReadOnlyService<SirdRegularTeacherActivitiesViewModel, OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW>, ISirdRegularTeacherActivitiesService
+    public class SirdRegularTeacherActivitiesService : ReadOnlyReportService<SirdRegularTeacherActivitiesViewModel, OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW>, ISirdRegularTeacherActivitiesService
     {
         public SirdRegularTeacherActivitiesService()
             : this(new SirdRegularTeacherActivities())

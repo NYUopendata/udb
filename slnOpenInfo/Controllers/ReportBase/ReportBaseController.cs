@@ -21,8 +21,8 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.ReportBase
 {
-    public abstract class ReportBaseController<TViewModel, TEntity> : Controller, IBaseController<TViewModel, TEntity>, IReportFormAction<TViewModel>, IFilterFormInfo
-            where TEntity : class
+    public abstract class ReportBaseController<TViewModel> : Controller, IBaseController<TViewModel>, IReportFormAction<TViewModel>, IFilterFormInfo
+            where TViewModel : class
     {
         /// <summary>
         /// 控制器名稱
@@ -69,7 +69,7 @@ namespace OpenData.Controllers.ReportBase
         /// </summary>
         public FormModel<TViewModel> FormModel { get; set; }
 
-        protected IReadOnlyReportService<TViewModel> Service;
+        protected IReadOnlyReportService<TViewModel> ReadOnlyReportService;
         protected IReportBaseSetting ReportBaseSetting;
         protected IReportTourCard ReportTourCard;
 
@@ -86,11 +86,11 @@ namespace OpenData.Controllers.ReportBase
         /// 建構子
         /// </summary>
         /// <param name="service"></param>
-        public ReportBaseController(IReadOnlyReportService<TViewModel> objService)
+        public ReportBaseController(IReadOnlyReportService<TViewModel> _ReadOnlyReportService)
         {
-            Service = objService;
-            ReportBaseSetting = objService as IReportBaseSetting;
-            ReportTourCard = objService as IReportTourCard;
+            ReadOnlyReportService = _ReadOnlyReportService;
+            ReportBaseSetting = _ReadOnlyReportService as IReportBaseSetting;
+            ReportTourCard = _ReadOnlyReportService as IReportTourCard;
             FormModel = new FormModel<TViewModel>();
             result = new Result(true);
             FormModel.ControllerName = ControllerName;
@@ -114,7 +114,7 @@ namespace OpenData.Controllers.ReportBase
 
         public virtual IEnumerable<TViewModel> FilterExecuting(string Parameter)
         {
-            return Service.FilterExecuting(Parameter);
+            return ReadOnlyReportService.FilterExecuting(Parameter);
         }
 
         public abstract Result Initial(FormDataRequest Parameter);

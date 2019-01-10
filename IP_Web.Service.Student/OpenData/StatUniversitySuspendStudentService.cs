@@ -12,7 +12,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatUniversitySuspendStudentService : ReadOnlyService<StatUniversitySuspendStudentViewModel, OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW>, IStatUniversitySuspendStudentService
+    public class StatUniversitySuspendStudentService : ReadOnlyReportService<StatUniversitySuspendStudentViewModel, OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW>, IStatUniversitySuspendStudentService
     {
         public StatUniversitySuspendStudentService()
             : this(new StatUniversitySuspendStudent())

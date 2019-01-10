@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class MoePrivateUniversityInsideRegularTeacherPayAndRateService : ReadOnlyService<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW>, IMoePrivateUniversityInsideRegularTeacherPayAndRateService
+    public class MoePrivateUniversityInsideRegularTeacherPayAndRateService : ReadOnlyReportService<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW>, IMoePrivateUniversityInsideRegularTeacherPayAndRateService
     {
         public MoePrivateUniversityInsideRegularTeacherPayAndRateService()
             : this(new MoePrivateUniversityInsideRegularTeacherPayAndRate())

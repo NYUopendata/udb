@@ -1,6 +1,4 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Teacher.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
+﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Teacher.OpenData;
 using IP_Web.Service.Teacher.OpenData.ViewModel;
@@ -12,7 +10,7 @@ using System;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class SirdRegularResearchersController : ReportBaseController<SirdRegularResearchersViewModel, OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW>
+    public class SirdRegularResearchersController : ReportBaseController<SirdRegularResearchersViewModel>
     {
         // GET: SirdRegularResearchers
         public SirdRegularResearchersController()

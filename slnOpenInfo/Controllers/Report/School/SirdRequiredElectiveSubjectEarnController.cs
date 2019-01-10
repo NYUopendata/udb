@@ -1,6 +1,4 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.School.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
+﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.School.OpenData;
 using IP_Web.Service.School.OpenData.ViewModel;
@@ -11,7 +9,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.School
 {
-    public class SirdRequiredElectiveSubjectEarnController : ReportBaseController<SirdRequiredElectiveSubjectEarnViewModel, OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW>
+    public class SirdRequiredElectiveSubjectEarnController : ReportBaseController<SirdRequiredElectiveSubjectEarnViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdRequiredElectiveSubjectEarnController()

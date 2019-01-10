@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class SirdRegularResearchersService : ReadOnlyService<SirdRegularResearchersViewModel, OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW>, ISirdRegularResearchersService
+    public class SirdRegularResearchersService : ReadOnlyReportService<SirdRegularResearchersViewModel, OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW>, ISirdRegularResearchersService
     {
         public SirdRegularResearchersService()
             : this(new SirdRegularResearchers())

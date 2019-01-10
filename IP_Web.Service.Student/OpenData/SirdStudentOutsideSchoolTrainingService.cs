@@ -12,7 +12,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class SirdStudentOutsideSchoolTrainingService : ReadOnlyService<SirdStudentOutsideSchoolTrainingViewModel, OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW>, ISirdStudentOutsideSchoolTrainingService
+    public class SirdStudentOutsideSchoolTrainingService : ReadOnlyReportService<SirdStudentOutsideSchoolTrainingViewModel, OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW>, ISirdStudentOutsideSchoolTrainingService
     {
         public SirdStudentOutsideSchoolTrainingService()
             : this(new SirdStudentOutsideSchoolTraining())

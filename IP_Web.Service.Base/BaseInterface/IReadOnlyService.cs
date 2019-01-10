@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Base.BaseInterface
 {
-    public interface IReadOnlyService<TViewModel, TEntity> : IReadOnlyReportService<TViewModel>
+    public interface IReadOnlyService<TViewModel, TEntity>
     {
         IEnumerable<TViewModel> GetAll(Expression<Func<TEntity, bool>> whereCondition);
 

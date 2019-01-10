@@ -253,7 +253,6 @@
     <Compile Include="Areas\Backend\Controllers\ReportBaseSet\ReportOperatorController.cs" />
     <Compile Include="Areas\Backend\Models\DigitalSignature.cs" />
     <Compile Include="Areas\Backend\Models\FileOperation.cs" />
-    <Compile Include="Controllers\Audit\Class1.cs" />
     <Compile Include="Controllers\DownloadController.cs" />
     <Compile Include="Controllers\ErrorController.cs" />
     <Compile Include="Controllers\HistoricalController.cs" />

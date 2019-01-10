@@ -14,7 +14,7 @@ using IP_Web.Service.Base.BaseInterface;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatGraduateStudentService : ReadOnlyService<StatGraduateStudentViewModel, OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW>, IStatGraduateStudentService
+    public class StatGraduateStudentService : ReadOnlyReportService<StatGraduateStudentViewModel, OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW>, IStatGraduateStudentService
     {
         public StatGraduateStudentService()
             : this(new StatGraduateStudent())

@@ -11,7 +11,7 @@ using System.Linq.Expressions;
 
 namespace IP_Web.Service.Base.BaseModel
 {
-    public abstract class ReadOnlyService<TViewModel, TEntity> : IReadOnlyService<TViewModel, TEntity>
+    public abstract class ReadOnlyReportService<TViewModel, TEntity> : IReadOnlyService<TViewModel, TEntity>, IReadOnlyReportService<TViewModel>
     where TEntity : class
     {
         public IReadOnlyRepository<TEntity> Repository { get; }
@@ -20,14 +20,7 @@ namespace IP_Web.Service.Base.BaseModel
 
         public IEnumerable<TViewModel> FilterResult => _FilterResult;
 
-        public void AddCondition(Expression<Func<TViewModel, bool>> Column)
-        {
-            if (_FilterResult is null)
-                _FilterResult = GetAllbyMemory(Repository.GetType().ToString(), null);
-            _FilterResult = _FilterResult.AsQueryable().Where(Column).ToList();
-        }
-
-        public ReadOnlyService(IReadOnlyRepository<TEntity> repository)
+        public ReadOnlyReportService(IReadOnlyRepository<TEntity> repository)
         {
             Mapper.Initialize(cfg =>
             {
@@ -36,6 +29,13 @@ namespace IP_Web.Service.Base.BaseModel
                 cfg.CreateMap<TViewModel, TEntity>();
             });
             Repository = repository;
+        }
+
+        public void AddCondition(Expression<Func<TViewModel, bool>> Column)
+        {
+            if (_FilterResult is null)
+                _FilterResult = GetAllbyMemory(Repository.GetType().ToString(), null);
+            _FilterResult = _FilterResult.AsQueryable().Where(Column).ToList();
         }
 
         public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter);

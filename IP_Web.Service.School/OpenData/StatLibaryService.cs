@@ -1,6 +1,5 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.School.OpenData;
-using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.School.OpenData.Interface;
 using IP_Web.Service.School.OpenData.ViewModel;
@@ -12,7 +11,7 @@ using System.Web;
 
 namespace IP_Web.Service.School.OpenData
 {
-    public class StatLibaryService : ReadOnlyService<StatLibaryViewModel, OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW>
+    public class StatLibaryService : ReadOnlyReportService<StatLibaryViewModel, OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW>
         , IStatLibaryService
     {
         public StatLibaryService()
