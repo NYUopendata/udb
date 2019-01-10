@@ -102,19 +102,21 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 
         public override Result BeforeAddorUpdate(FormDataRequest Parameter)
         {
-            Result BeforeAddorUpdateResult = new Result();
-            ///Check
-            var ReportGroup = ContextManager.GetObjectSet(new SBR_REPORT_GROUP(), ContextManager.DataAccessIP)
-                .Where(x => x.ACTIVE.Equals("Y"))
-               .Select(x => new { RPT_SEQ = x.RPT_SEQ
-               , REPORT_GROUP_KEY = x.REPORT_GROUP_KEY
-               , GROUP_NAME = x.GROUP_TYPE+"-"+x.GROUP_NAME })
-               .OrderBy(x => x.RPT_SEQ).AsNoTracking().ToList();
-            ViewBag.ReportGroup = new SelectList(ReportGroup, "REPORT_GROUP_KEY", "GROUP_NAME");
-            if (BeforeAddorUpdateResult.InnerResults.Count == 0)
-                BeforeAddorUpdateResult.Success = true;
-            return BeforeAddorUpdateResult;
-        }
+			Result BeforeAddorUpdateResult = new Result();
+			///Check
+			var ReportGroup = ContextManager.GetObjectSet(new SBR_REPORT_GROUP(), ContextManager.DataAccessIP)
+				.Where(x => x.ACTIVE.Equals("Y"))
+			   .Select(x => new {
+				   x.RPT_SEQ,
+				   x.REPORT_GROUP_KEY,
+				   GROUP_NAME = x.GROUP_TYPE + "-" + x.GROUP_NAME
+			   })
+			   .OrderBy(x => x.RPT_SEQ).AsNoTracking().ToList();
+			ViewBag.ReportGroup = new SelectList(ReportGroup, "REPORT_GROUP_KEY", "GROUP_NAME");
+			if (BeforeAddorUpdateResult.InnerResults.Count == 0)
+				BeforeAddorUpdateResult.Success = true;
+			return BeforeAddorUpdateResult;
+		}
 
         public override Result Initial(FormDataRequest Parameter)
         {
