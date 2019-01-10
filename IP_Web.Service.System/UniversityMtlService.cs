@@ -1,7 +1,8 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using IP_Web.Damain.Helper.Result;
+using IP_Web.Damain.Helper.Result.Interface;
+using IP_Web.Damain.Service.Report;
+using IP_Web.DataAccess.IP;
 using IP_Web.Domain.System;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
 using System;
@@ -41,33 +42,32 @@ namespace IP_Web.Service.System
             return query.ToList();
         }
 
-		public List<UniversityMtlViewModel> GetUniversityList(string KeyWord)
-		{
-			UniversityMtlViewModel UniversityMtlViewModel =new UniversityMtlViewModel();
-			var query = GetUniversityList() ;
-			//依[學校名稱]取得[學校清單]
-			List<string> keywordlist = new List<string>();
-			if (!string.IsNullOrEmpty(KeyWord))
-			{
-				KeyWord = KeyWord.Trim();
-				for (int i = 0; i < KeyWord.Length; i++)
-				{
-					char[] chs = KeyWord.ToCharArray();
-					keywordlist.Add(chs[i].ToString());
-				}
-			}
-			if (keywordlist.Count() != 0)
-			{
-				foreach (var obj in keywordlist)
-				{
-					query = query.Where(u => u.UNIVERSITY_CHT_NAME.Contains(obj)).ToList();
-				}
-			}
-			return query;
+        public List<UniversityMtlViewModel> GetUniversityList(string KeyWord)
+        {
+            UniversityMtlViewModel UniversityMtlViewModel = new UniversityMtlViewModel();
+            var query = GetUniversityList();
+            //依[學校名稱]取得[學校清單]
+            List<string> keywordlist = new List<string>();
+            if (!string.IsNullOrEmpty(KeyWord))
+            {
+                KeyWord = KeyWord.Trim();
+                for (int i = 0; i < KeyWord.Length; i++)
+                {
+                    char[] chs = KeyWord.ToCharArray();
+                    keywordlist.Add(chs[i].ToString());
+                }
+            }
+            if (keywordlist.Count() != 0)
+            {
+                foreach (var obj in keywordlist)
+                {
+                    query = query.Where(u => u.UNIVERSITY_CHT_NAME.Contains(obj)).ToList();
+                }
+            }
+            return query;
+        }
 
-		}
-
-		public override IResult Validation(UniversityMtlViewModel entity)
+        public override IResult Validation(UniversityMtlViewModel entity)
         {
             Result result = new Result();
             result.Success = true;

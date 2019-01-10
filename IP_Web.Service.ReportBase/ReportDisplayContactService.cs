@@ -1,8 +1,9 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using IP_Web.Damain.Helper.Result;
+using IP_Web.Damain.Helper.Result.Interface;
+using IP_Web.Damain.Service.Report;
+using IP_Web.DataAccess.IP;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.ReportBase;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.ReportBase.Interface;
 using IP_Web.Service.ReportBase.ViewModel;
 using System;
@@ -20,8 +21,8 @@ namespace IP_Web.Service.ReportBase
         public ReportDisplayContactService()
             : this(new ReportDisplayContact(), new ReportDisplayContactLog())
         {
-
         }
+
         public ReportDisplayContactService(ReportDisplayContact rptgroup, ReportDisplayContactLog log)
             : base(rptgroup, log)
         { }
@@ -64,12 +65,12 @@ namespace IP_Web.Service.ReportBase
             return resultTable;
         }
 
-        public override List<ReportDisplayContactViewModel> GetAll()
+        public override IEnumerable<ReportDisplayContactViewModel> GetAll()
         {
             return ReadData(x => x.ACTIVE.Equals("Y"));
         }
 
-        public override List<ReportDisplayContactViewModel> GetAll(Expression<Func<SBR_REPORT_DISPLAY_CONTACT, bool>> whereCondition)
+        public override IEnumerable<ReportDisplayContactViewModel> GetAll(Expression<Func<SBR_REPORT_DISPLAY_CONTACT, bool>> whereCondition)
         {
             return ReadData(whereCondition);
         }
@@ -79,5 +80,5 @@ namespace IP_Web.Service.ReportBase
             ReportDisplayContactViewModel model = this.GetAll(x => x.DISPLAY_CONTACT_KEY.Equals(pk)).FirstOrDefault();
             return model;
         }
-	}
+    }
 }

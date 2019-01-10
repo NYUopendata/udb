@@ -1,6 +1,6 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.Finance.OpenData;
-using IP_Web.Service.Base.BaseModel;
+using IP_Web.Damain.Service.Report;
 using IP_Web.Service.Finance.OpenData.Interface;
 using IP_Web.Service.Finance.OpenData.PageParameter;
 using IP_Web.Service.Finance.OpenData.ViewModel;

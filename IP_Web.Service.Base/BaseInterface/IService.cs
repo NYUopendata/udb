@@ -1,6 +1,4 @@
-﻿using IP_Web.DataAccess.Repository.Interface;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.BaseInterface;
+﻿using IP_Web.Damain.Helper.Result.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;

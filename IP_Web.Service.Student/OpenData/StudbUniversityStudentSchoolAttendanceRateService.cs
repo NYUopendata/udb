@@ -1,14 +1,14 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.Student.OpenData;
-using IP_Web.Service.Base.BaseModel;
+using IP_Web.Damain.Service.Report;
 using IP_Web.Service.Student.OpenData.Interface;
 using IP_Web.Service.Student.OpenData.ViewModel;
 using System.Collections.Generic;
 using System.Linq;
 using IP_Web.Service.Student.OpenData.PageParameter;
-using IP_Web.ReportBase.PageParameter;
+using IP_Web.Damain.Helper.PageParameter;
 using System.Web;
-using IP_Web.Service.Base.BaseInterface;
+
 
 namespace IP_Web.Service.Student.OpenData
 {

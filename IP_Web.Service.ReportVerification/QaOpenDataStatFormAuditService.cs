@@ -1,8 +1,9 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using IP_Web.Damain.Helper.Result;
+using IP_Web.Damain.Helper.Result.Interface;
+using IP_Web.Damain.Service.Report;
+using IP_Web.DataAccess.IP;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.ReportVerification;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.ReportVerification.Interface;
 using IP_Web.Service.ReportVerification.ViewModel;
 using System;
@@ -88,12 +89,12 @@ namespace IP_Web.Service.ReportVerification
             return resultTable;
         }
 
-        public override List<QaOpenDataStatFormAuditViewModel> GetAll()
+        public override IEnumerable<QaOpenDataStatFormAuditViewModel> GetAll()
         {
             return ReadData(x => x.ACTIVE.Equals("Y"));
         }
 
-        public override List<QaOpenDataStatFormAuditViewModel> GetAll(Expression<Func<QA_OPENDATA_STAT_AUDIT_FORM, bool>> whereCondition)
+        public override IEnumerable<QaOpenDataStatFormAuditViewModel> GetAll(Expression<Func<QA_OPENDATA_STAT_AUDIT_FORM, bool>> whereCondition)
         {
             return ReadData(whereCondition);
         }
@@ -107,7 +108,7 @@ namespace IP_Web.Service.ReportVerification
         public string CreateUndoReportContent(string UnitId)
         {
             List<string> UndoReportList = new List<string>();
-            List<QaOpenDataStatFormAuditViewModel> ReportList = GetAll(x => x.CHECK_STATUS.Equals("Processing"));
+            IEnumerable<QaOpenDataStatFormAuditViewModel> ReportList = GetAll(x => x.CHECK_STATUS.Equals("Processing"));
             ReportList = ReportList.Where(x => x.UNIVERSITY_ID.Equals(UnitId)).Where(x => x.AuditResult.Count().Equals(0)).ToList();
             _UndoReportListCount = ReportList.Count();
             foreach (QaOpenDataStatFormAuditViewModel UndoReport in ReportList)

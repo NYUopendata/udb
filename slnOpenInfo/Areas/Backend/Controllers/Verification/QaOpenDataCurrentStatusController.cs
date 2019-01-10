@@ -2,21 +2,17 @@
 using IP_Web.Domain.ReportVerification.Interface;
 using IP_Web.ReportBase;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Common.Email;
-using IP_Web.Service.Common.Email.Template;
+using IP_Web.Damain.Helper.Result;
+using IP_Web.Damain.Helper.Result.Interface;
 using IP_Web.Service.ReportVerification;
 using IP_Web.Service.ReportVerification.Interface;
 using IP_Web.Service.ReportVerification.ViewModel;
 using IP_Web.Service.System;
 using IP_Web.Service.System.Interface;
-using IP_Web.Service.System.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 namespace OpenData.Areas.Backend.Controllers.Verification

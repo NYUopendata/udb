@@ -1,25 +1,24 @@
 ﻿using IP_Web.DataAccess.IP;
 using IP_Web.Domain.System;
-using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using IP_Web.ReportBase.ExecuteResult;
 using System.Linq.Expressions;
+using IP_Web.Damain.Service.Report;
+using IP_Web.Damain.Helper.Result.Interface;
+using IP_Web.Damain.Helper.Result;
 
 namespace IP_Web.Service.System
 {
     public class SysUserGroupMatchService : ServiceBase<SysUserGroupMatchViewModel, SYS_B_USER_GROUP_MATCH, SysUserGroupMatch, SYS_B_USER_GROUP_MATCH_LOG>, ISysUserGroupMatchService
     {
         public SysUserGroupMatchService()
-            : this(new SysUserGroupMatch(),new SysUserGroupMatchLog())
+            : this(new SysUserGroupMatch(), new SysUserGroupMatchLog())
         {
-
         }
+
         public SysUserGroupMatchService(SysUserGroupMatch usergroupmatch, SysUserGroupMatchLog usergroupmatchlog)
             : base(usergroupmatch, usergroupmatchlog)
         { }
@@ -31,7 +30,7 @@ namespace IP_Web.Service.System
             return result;
         }
 
-        public override List<SysUserGroupMatchViewModel> GetAll(Expression<Func<SYS_B_USER_GROUP_MATCH, bool>> whereCondition)
+        public override IEnumerable<SysUserGroupMatchViewModel> GetAll(Expression<Func<SYS_B_USER_GROUP_MATCH, bool>> whereCondition)
         {
             //         var Lambdajoin = Service.GetAll(MasterFieldExpression(key)).Join(user, //第一個參數為 要加入的資料來源
             //c => c.USER_KEY,//主表要join的值
@@ -53,8 +52,8 @@ namespace IP_Web.Service.System
                 USER_ID = s.USER_ID,
                 JOB_TITLE = s.JOB_TITLE
             });
-            
+
             return Lambdajoin.ToList();
         }
-	}
+    }
 }

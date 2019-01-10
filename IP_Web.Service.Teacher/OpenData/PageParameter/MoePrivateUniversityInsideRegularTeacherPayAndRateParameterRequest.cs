@@ -1,4 +1,4 @@
-﻿using IP_Web.ReportBase.DataRequest;
+﻿using IP_Web.Damain.Helper.PageParameter;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,8 +13,5 @@ namespace IP_Web.Service.Teacher.PageParameter
         public string[] UniversityType { get; set; }
         public string[] UniversityList { get; set; }
         public string UniversityKey { get; set; }
-        
-
-
     }
 }

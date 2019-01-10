@@ -1,7 +1,7 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.School.OpenData;
-using IP_Web.ReportBase.ToruCard;
-using IP_Web.Service.Base.BaseModel;
+using IP_Web.Damain.Helper.ToruCard;
+using IP_Web.Damain.Service.Report;
 using IP_Web.Service.School.OpenData.Interface;
 using IP_Web.Service.School.OpenData.ToruCard;
 using IP_Web.Service.School.OpenData.ViewModel;

@@ -1,11 +1,9 @@
 ﻿using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Damain.Helper.Result;
 using IP_Web.Service.Teacher.OpenData;
 using IP_Web.Service.Teacher.OpenData.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-
-//建構Test
 
 namespace OpenData.Controllers.Report.Teahcer
 {

@@ -1,18 +1,17 @@
 ﻿using IP_Web.DataAccess.IP;
 using IP_Web.Domain.System;
-using IP_Web.Service.Base.BaseModel;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Linq.Expressions;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using System.Data.Entity;
 using IP_Web.DataAccess.Repository;
+using IP_Web.Damain.Service.Report;
+using IP_Web.Damain.Helper.Result.Interface;
+using IP_Web.Damain.Helper.Result;
 
 namespace IP_Web.Service.System
 {
@@ -83,12 +82,12 @@ namespace IP_Web.Service.System
             return resultTable.ToList();
         }
 
-        public override List<SqcmUniversityViewModel> GetAll()
+        public override IEnumerable<SqcmUniversityViewModel> GetAll()
         {
             return ReadData(x => x.ACTIVE.Equals("Y"));
         }
 
-        public override List<SqcmUniversityViewModel> GetAll(Expression<Func<SQCM_UNIVERSITY, bool>> whereCondition)
+        public override IEnumerable<SqcmUniversityViewModel> GetAll(Expression<Func<SQCM_UNIVERSITY, bool>> whereCondition)
         {
             List<SqcmUniversityViewModel> resultTable;
             using (IPEntities db = (IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))
@@ -137,5 +136,5 @@ namespace IP_Web.Service.System
             SqcmUniversityViewModel model = this.GetAll(x => x.QC_ENTITY_KEY.Equals(pk)).FirstOrDefault();
             return model;
         }
-	}
+    }
 }

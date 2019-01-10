@@ -3,13 +3,10 @@ using IP_Web.Domain.System.Interface;
 using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using OpenData.Controllers.ReportBase;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Damain.Helper.Result;
 using IP_Web.ReportBase;
 
 namespace OpenData.Areas.Backend.Controllers.System
@@ -21,12 +18,11 @@ namespace OpenData.Areas.Backend.Controllers.System
         public UserGroupController()
             : this(new SysUserGroupService())
         {
-
         }
+
         public UserGroupController(SysUserGroupService service)
             : base(service)
         {
-
         }
 
         public override string AddNewForm
@@ -76,6 +72,7 @@ namespace OpenData.Areas.Backend.Controllers.System
                 return "使用者群組設定";
             }
         }
+
         public override bool IsDetialEditForm
         {
             get
@@ -88,7 +85,7 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public override string RptType => throw new NotImplementedException();
 
-        public override Result AfterConfirm( SysUserGroupViewModel obj, FormMode mode)
+        public override Result AfterConfirm(SysUserGroupViewModel obj, FormMode mode)
         {
             Result AfterConfirmResult = new Result();
             ///Check

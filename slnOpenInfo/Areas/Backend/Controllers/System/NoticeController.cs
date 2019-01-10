@@ -3,13 +3,10 @@ using IP_Web.Domain.System.Interface;
 using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using IP_Web.ReportBase.DataRequest;
 using OpenData.Controllers.ReportBase;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Damain.Helper.Result;
 using IP_Web.ReportBase;
 
 namespace OpenData.Areas.Backend.Controllers.System
@@ -21,12 +18,11 @@ namespace OpenData.Areas.Backend.Controllers.System
         public NoticeController()
             : this(new SysNoticeService())
         {
-
         }
+
         public NoticeController(SysNoticeService service)
             : base(service)
         {
-
         }
 
         public override string AddNewForm
@@ -63,7 +59,7 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public override string RptType => throw new NotImplementedException();
 
-        public override Result AfterConfirm( SysNoticeViewModel obj, FormMode mode)
+        public override Result AfterConfirm(SysNoticeViewModel obj, FormMode mode)
         {
             Result AfterConfirmResult = new Result();
             ///Check
@@ -72,6 +68,7 @@ namespace OpenData.Areas.Backend.Controllers.System
                 case FormMode.AddNew:
 
                     break;
+
                 case FormMode.Modify:
                     break;
             }

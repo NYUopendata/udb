@@ -1,8 +1,9 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using IP_Web.Damain.Helper.Result;
+using IP_Web.Damain.Helper.Result.Interface;
+using IP_Web.Damain.Service.Report;
+using IP_Web.DataAccess.IP;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.ReportBase;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.ReportBase.Interface;
 using IP_Web.Service.ReportBase.ViewModel;
 using System;
@@ -66,12 +67,12 @@ namespace IP_Web.Service.ReportBase
             return resultTable;
         }
 
-        public override List<ReportDisplayViewModel> GetAll()
+        public override IEnumerable<ReportDisplayViewModel> GetAll()
         {
             return ReadData(x => x.ACTIVE.Equals("Y"));
         }
 
-        public override List<ReportDisplayViewModel> GetAll(Expression<Func<SBR_REPORT_DISPLAY, bool>> whereCondition)
+        public override IEnumerable<ReportDisplayViewModel> GetAll(Expression<Func<SBR_REPORT_DISPLAY, bool>> whereCondition)
         {
             return ReadData(whereCondition);
         }

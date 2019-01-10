@@ -3,16 +3,13 @@ using IP_Web.Domain.System.Interface;
 using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using System.Data.Entity;
-using IP_Web.Extension.Pagination;
 using IP_Web.ReportBase.DataRequest;
 using OpenData.Controllers.ReportBase;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Damain.Helper.Result;
 using IP_Web.ReportBase;
 
 namespace OpenData.Areas.Backend.Controllers.System
@@ -23,17 +20,16 @@ namespace OpenData.Areas.Backend.Controllers.System
         public UserGroupFunctionController()
             : this(new SysUserGroupFunctionService())
         {
-
         }
+
         public UserGroupFunctionController(SysUserGroupFunctionService service)
             : base(service)
         {
-
         }
 
         public override string AddNewForm
         {
-            get{return "UserGroupFunctionAddNew"; }
+            get { return "UserGroupFunctionAddNew"; }
         }
 
         public override string ControllerName
@@ -65,7 +61,7 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public override string RptType => throw new NotImplementedException();
 
-        public override Result AfterConfirm( SysUserGroupFunctionViewModel obj, FormMode mode)
+        public override Result AfterConfirm(SysUserGroupFunctionViewModel obj, FormMode mode)
         {
             Result AfterConfirmResult = new Result();
             ///Check
@@ -94,7 +90,7 @@ namespace OpenData.Areas.Backend.Controllers.System
                 InitialResult.Success = true;
             return InitialResult;
         }
-        // GET: UserFunctionGroup
 
+        // GET: UserFunctionGroup
     }
 }

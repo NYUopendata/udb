@@ -1,16 +1,13 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.Teacher.OpenData;
-using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.Teacher.OpenData.Interface;
 using IP_Web.Service.Teacher.OpenData.ViewModel;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Teacher.PageParameter;
-using IP_Web.ReportBase.PageParameter;
+using IP_Web.Damain.Helper.PageParameter;
 using System.Web;
-using IP_Web.Service.Base.BaseInterface;
+using IP_Web.Damain.Service.Report;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
@@ -76,7 +73,7 @@ namespace IP_Web.Service.Teacher.OpenData
 
         public override IEnumerable<SirdUniversityRegularResearchersViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdUniversityRegularResearchersViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
+            IEnumerable<SirdUniversityRegularResearchersViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdUniversityRegularResearchersParameterRequest parameters = ParameterTranslate.Deserialize<SirdUniversityRegularResearchersParameterRequest>(Parameter);

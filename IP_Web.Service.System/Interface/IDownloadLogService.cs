@@ -1,8 +1,7 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.IP;
+﻿using IP_Web.Damain.Helper.Result.Interface;
+using IP_Web.Damain.Service.Interface;
+using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.System.Interface;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.System.ViewModel;
 using System;
 using System.Collections.Generic;
@@ -13,12 +12,11 @@ using System.Threading.Tasks;
 namespace IP_Web.Service.System.Interface
 {
     public interface IDownloadLogService : IService<DownloadLogViewModel, SYS_DOWNLOAD_LOG, IDownloadLog>
-    {      
+    {
         List<DownloadLogViewModel> GetDownloadList();
 
-		List<DownloadLogViewModel> GetDownloadCountList(string report);
+        List<DownloadLogViewModel> GetDownloadCountList(string report);
 
-
-		IResult AddtDownloadlog(string userid ,string userip,string RptName);
-	}
+        IResult AddtDownloadlog(string userid, string userip, string RptName);
+    }
 }

@@ -173,10 +173,6 @@
       <Project>{d5257dae-6d14-465d-9da3-0433e0530ec5}</Project>
       <Name>IP_Web.ReportBase</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Base\IP_Web.Service.Base.csproj">
-      <Project>{bca79990-3e39-447d-823e-1a3ebd04ed45}</Project>
-      <Name>IP_Web.Service.Base</Name>
-    </ProjectReference>
     <ProjectReference Include="..\IP_Web.Service.Finance\IP_Web.Service.Finance.csproj">
       <Project>{8e03d1c5-09cd-4754-ba24-c2640add1ace}</Project>
       <Name>IP_Web.Service.Finance</Name>

@@ -6,14 +6,13 @@ using IP_Web.Domain.System;
 using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
 using System;
-using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Web;
 using System.Web.Mvc;
 using IP_Web.ReportBase;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Damain.Helper.Result;
+using IP_Web.Damain.Helper.Result.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {

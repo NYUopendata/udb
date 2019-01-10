@@ -1,13 +1,7 @@
-﻿using IP_Web.DataAccess.IP;
-using IP_Web.DataAccess.Repository.Interface;
+﻿using IP_Web.DataAccess.Repository.Interface;
 using System;
-using System.Collections.Generic;
 using System.Data.Entity;
 using System.Data.Entity.Validation;
-using System.Linq;
-using System.Runtime.Remoting.Messaging;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace IP_Web.DataAccess.Repository.DbContextFactory
 {

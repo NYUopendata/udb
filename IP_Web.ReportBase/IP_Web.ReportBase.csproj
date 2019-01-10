@@ -54,10 +54,6 @@
     <Compile Include="ActionFilter\PagingAttribute.cs" />
     <Compile Include="ActionFilter\RequireRequestValueAttribute.cs" />
     <Compile Include="ActionFilter\ThrottleAttribute.cs" />
-    <Compile Include="StatDefinition\IStatDefinition.cs" />
-    <Compile Include="StatDefinition\ReportStatDefinition.cs" />
-    <Compile Include="StatDefinition\StatDefinition.cs" />
-    <Compile Include="ToruCard\CardModel.cs" />
     <Compile Include="FormMode.cs" />
     <Compile Include="DataRequest\FormDataRequest.cs" />
     <Compile Include="IAuthorzation\IIPPrincipal.cs" />
@@ -78,17 +74,12 @@
     <Compile Include="Interface\IFormMasterDetail.cs" />
     <Compile Include="Interface\IFormModel.cs" />
     <Compile Include="Interface\IReportFormAction.cs" />
-    <Compile Include="MemoryCache\MemoryCache.cs" />
-    <Compile Include="PageParameter\ParameterTranslate.cs" />
-    <Compile Include="PageParameter\TourParameterRequest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="ExecuteResult\IResult.cs" />
-    <Compile Include="ExecuteResult\Result.cs" />
     <Compile Include="SelectModel\ISelectModel.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\IP_Web.Damain\IP_Web.Damain.csproj">
-      <Project>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</Project>
+      <Project>{ee515ae5-d5ed-4d31-851f-6ad7291d625d}</Project>
       <Name>IP_Web.Damain</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Extension\IP_Web.Extension.csproj">

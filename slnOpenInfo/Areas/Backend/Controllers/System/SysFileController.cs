@@ -3,27 +3,23 @@ using IP_Web.Service.System.ViewModel;
 using IP_Web.Domain.System;
 using OpenData.Controllers.ReportBase;
 using System;
-using System.IO;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using IP_Web.Service.System;
 using IP_Web.ReportBase.DataRequest;
 using System.Linq.Expressions;
-using IP_Web.Domain.System.Interface;
-using IP_Web.Service.BaseInterface;
 using IP_Web.Service.ReportVerification;
 using IP_Web.Service.ReportVerification.ViewModel;
 using OpenData.Models;
 using OpenData.Areas.Backend.Models;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Damain.Helper.Result;
+using IP_Web.Damain.Helper.Result.Interface;
 using IP_Web.ReportBase;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
     [Authorize]
-    public class SysFileController : DetailBaseController<SysFileViewModel, SYS_B_FILE,SysFile>
+    public class SysFileController : DetailBaseController<SysFileViewModel, SYS_B_FILE, SysFile>
     {
         public override string AddNewForm
         {
@@ -98,12 +94,11 @@ namespace OpenData.Areas.Backend.Controllers.System
         public SysFileController()
             : this(new SysFileService(), new SysFile())
         {
-
         }
+
         public SysFileController(SysFileService service, SysFile entity)
             : base(service, entity)
         {
-
         }
 
         protected override IResult ServiceDeleteCommit(SysFileViewModel obj)
@@ -115,7 +110,7 @@ namespace OpenData.Areas.Backend.Controllers.System
             if (FileOperation.FileDelete(objFile.FILE_PATH))
             {
                 result.InnerResults.Add(Service.Delete(obj));
-                if (Service.GetAll(x => x.DATA_KEY.Equals(materDataKey)).Count == 0)
+                if (Service.GetAll(x => x.DATA_KEY.Equals(materDataKey)).Count() == 0)
                 {
                     QaOpendataStatAuditSignatureService QaOpendataStatAuditSignature = new QaOpendataStatAuditSignatureService();
                     QaOpendataStatAuditSignatureViewModel objQaOpendataStatAuditSignature = QaOpendataStatAuditSignature.GetSingle(x => x.AUDIT_SIGNATURE_KEY.Equals(obj.DATA_KEY));
@@ -165,8 +160,6 @@ namespace OpenData.Areas.Backend.Controllers.System
                 InitialResult.Success = true;
             return InitialResult;
         }
-
-
 
         public override string GetMasterKey(SysFileViewModel obj)
         {

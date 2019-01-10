@@ -1,14 +1,12 @@
 ﻿using IP_Web.DataAccess.IP;
 using IP_Web.Domain.System;
-using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Damain.Service.Report;
+using IP_Web.Damain.Helper.Result.Interface;
+using IP_Web.Damain.Helper.Result;
 
 namespace IP_Web.Service.System
 {
@@ -17,8 +15,8 @@ namespace IP_Web.Service.System
         public SysSequenceService()
             : this(new SysSequence())
         {
-
         }
+
         public SysSequenceService(SysSequence sysseq)
             : base(sysseq)
         { }
@@ -53,7 +51,6 @@ namespace IP_Web.Service.System
 
         public string[] GetsysKey(string SeqID, int Count)
         {
-
             List<string> Keys = new List<string>();
             SysSequenceModel seq = GetSingle(x => x.ID.Equals(SeqID));
             int int10 = Convert.ToInt32(seq.NOW_VALUE);
@@ -73,5 +70,5 @@ namespace IP_Web.Service.System
             result.Success = true;
             return result;
         }
-	}
+    }
 }

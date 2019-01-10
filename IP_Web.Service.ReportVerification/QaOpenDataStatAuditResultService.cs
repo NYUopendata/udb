@@ -1,8 +1,9 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using IP_Web.Damain.Helper.Result;
+using IP_Web.Damain.Helper.Result.Interface;
+using IP_Web.Damain.Service.Report;
+using IP_Web.DataAccess.IP;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.ReportVerification;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.ReportVerification.Interface;
 using IP_Web.Service.ReportVerification.ViewModel;
 using System;
@@ -74,12 +75,12 @@ namespace IP_Web.Service.ReportVerification
             return resultTable;
         }
 
-        public override List<QaOpenDataStatAuditResultViewModel> GetAll()
+        public override IEnumerable<QaOpenDataStatAuditResultViewModel> GetAll()
         {
             return ReadData(x => x.ACTIVE.Equals("Y"));
         }
 
-        public override List<QaOpenDataStatAuditResultViewModel> GetAll(Expression<Func<QA_OPENDATA_STAT_AUDIT_RESULT, bool>> whereCondition)
+        public override IEnumerable<QaOpenDataStatAuditResultViewModel> GetAll(Expression<Func<QA_OPENDATA_STAT_AUDIT_RESULT, bool>> whereCondition)
         {
             return ReadData(whereCondition);
         }
@@ -94,5 +95,5 @@ namespace IP_Web.Service.ReportVerification
         {
             return GetAll(x => x.UNIVERSITY_KEY.Equals(entity.UNIVERSITY_KEY) && x.QA_OPENDATA_STAT_KEY.Equals(entity.QA_OPENDATA_STAT_KEY)).Count() > 0 ? true : false;
         }
-	}
+    }
 }

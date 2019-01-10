@@ -1,11 +1,11 @@
-﻿using IP_Web.DataAccess.IP;
-using IP_Web.DataAccess.Repository.DbContextFactory;
+﻿using IP_Web.Damain.Helper.Result;
+using IP_Web.Damain.Helper.Result.Interface;
+using IP_Web.Damain.Service.Report;
+using IP_Web.DataAccess.IP;
 using IP_Web.Domain.ReportVerification;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Base.BaseModel;
-using IP_Web.Service.Common.Email;
-using IP_Web.Service.Common.Email.Interface;
-using IP_Web.Service.Common.Email.Template;
+using IP_Web.Domain.Common.Email;
+using IP_Web.Domain.Common.Email.Interface;
+using IP_Web.Domain.Common.Email.Template;
 using IP_Web.Service.ReportVerification.Interface;
 using IP_Web.Service.ReportVerification.ViewModel;
 using IP_Web.Service.System;
@@ -39,7 +39,7 @@ namespace IP_Web.Service.ReportVerification
             return result;
         }
 
-        public override List<QaOpenDataCurrentStatusViewModel> GetAll()
+        public override IEnumerable<QaOpenDataCurrentStatusViewModel> GetAll()
         {
             return base.GetAll().OrderBy(x => x.STAT_UNIVERSITY_ID).ToList();
         }

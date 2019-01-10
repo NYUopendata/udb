@@ -1,6 +1,6 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using IP_Web.Damain.Service.Interface;
+using IP_Web.DataAccess.IP;
 using IP_Web.Domain.ReportVerification.Interface;
-using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.ReportVerification.ViewModel;
 using System.Collections.Generic;
 

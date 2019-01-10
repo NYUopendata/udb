@@ -205,14 +205,6 @@
       <Project>{2E87062F-F039-4FD2-BD84-257EB8BFBCB8}</Project>
       <Name>IP_Web.Extension</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.ReportBase\IP_Web.ReportBase.csproj">
-      <Project>{d5257dae-6d14-465d-9da3-0433e0530ec5}</Project>
-      <Name>IP_Web.ReportBase</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Base\IP_Web.Service.Base.csproj">
-      <Project>{BCA79990-3E39-447D-823E-1A3EBD04ED45}</Project>
-      <Name>IP_Web.Service.Base</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

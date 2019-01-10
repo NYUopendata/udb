@@ -1,8 +1,8 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.Research.OpenData;
-using IP_Web.ReportBase.PageParameter;
-using IP_Web.ReportBase.ToruCard;
-using IP_Web.Service.Base.BaseModel;
+using IP_Web.Damain.Helper.PageParameter;
+using IP_Web.Damain.Helper.ToruCard;
+using IP_Web.Damain.Service.Report;
 using IP_Web.Service.Research.OpenData.Interface;
 using IP_Web.Service.Research.OpenData.PageParameter;
 using IP_Web.Service.Research.OpenData.ToruCard;

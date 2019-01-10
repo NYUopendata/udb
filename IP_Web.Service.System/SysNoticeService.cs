@@ -1,14 +1,13 @@
 ﻿using IP_Web.DataAccess.IP;
 using IP_Web.Domain.System;
-using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Damain.Service.Report;
+using IP_Web.Damain.Helper.Result.Interface;
+using IP_Web.Damain.Helper.Result;
 
 namespace IP_Web.Service.System
 {
@@ -17,29 +16,29 @@ namespace IP_Web.Service.System
         public SysNoticeService()
             : this(new SysNotice(), new SysNoticeLog())
         {
-
         }
+
         public SysNoticeService(SysNotice obj, SysNoticeLog log)
             : base(obj, log)
         { }
 
-		public List<SysNoticeViewModel> GetSysNoticeList()
-		{
-			var query = GetAll().Where(x => x.WEB_SITE.ToUpper().Contains("OPENDATA")).OrderByDescending(x => x.RPT_SEQ).AsQueryable().ToList();
-			return query;
-		}
+        public List<SysNoticeViewModel> GetSysNoticeList()
+        {
+            var query = GetAll().Where(x => x.WEB_SITE.ToUpper().Contains("OPENDATA")).OrderByDescending(x => x.RPT_SEQ).AsQueryable().ToList();
+            return query;
+        }
 
-		public override IResult Validation(SysNoticeViewModel entity)
+        public override IResult Validation(SysNoticeViewModel entity)
         {
             Result result = new Result();
             result.Success = true;
             return result;
         }
 
-		public List<SysNoticeViewModel> GetSysNoticeList(string NoticeKey)
-		{
-			var sysNoticeList = GetAll().Where(x => x.NOTICE_KEY == NoticeKey).ToList();
-			return sysNoticeList;
-		}
-	}
+        public List<SysNoticeViewModel> GetSysNoticeList(string NoticeKey)
+        {
+            var sysNoticeList = GetAll().Where(x => x.NOTICE_KEY == NoticeKey).ToList();
+            return sysNoticeList;
+        }
+    }
 }

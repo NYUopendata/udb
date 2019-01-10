@@ -4,10 +4,6 @@ using IP_Web.DataAccess.Repository.Interface;
 using IP_Web.DataAccess.Repository.Repository;
 using IP_Web.Domain.Interface;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Linq.Expressions;
 
 namespace IP_Web.Domain
@@ -18,6 +14,7 @@ namespace IP_Web.Domain
             : this(new IPContextFactory())
         {
         }
+
         public College(IDbContextFactory repositoryContext)
             : base(repositoryContext)
         {
@@ -50,6 +47,7 @@ namespace IP_Web.Domain
             : this(new IPContextFactory())
         {
         }
+
         public CollegeLog(IDbContextFactory repositoryContext)
             : base(repositoryContext)
         {

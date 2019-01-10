@@ -3,22 +3,16 @@ using IP_Web.DataAccess.IP;
 using IP_Web.Domain.ReportVerification.Interface;
 using IP_Web.Service.ReportVerification;
 using IP_Web.Service.ReportVerification.ViewModel;
-using IP_Web.Service.System;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
-using IP_Web.Service.Base.BaseModel;
 using IP_Web.Extension.Pagination;
-using IP_Web.Service.System.ViewModel;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using System.Data.Entity;
-using IP_Web.Service.BaseInterface;
 using IP_Web.ReportBase.DataRequest;
 using OpenData.Models;
 using IP_Web.ReportBase;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Damain.Helper.Result;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
 {

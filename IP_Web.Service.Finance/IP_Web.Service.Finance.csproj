@@ -143,14 +143,6 @@
       <Project>{2e87062f-f039-4fd2-bd84-257eb8bfbcb8}</Project>
       <Name>IP_Web.Extension</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.ReportBase\IP_Web.ReportBase.csproj">
-      <Project>{D5257DAE-6D14-465D-9DA3-0433E0530EC5}</Project>
-      <Name>IP_Web.ReportBase</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Base\IP_Web.Service.Base.csproj">
-      <Project>{bca79990-3e39-447d-823e-1a3ebd04ed45}</Project>
-      <Name>IP_Web.Service.Base</Name>
-    </ProjectReference>
     <ProjectReference Include="..\IP_Web.Service.System\IP_Web.Service.System.csproj">
       <Project>{4746898b-e2aa-4486-906e-239c4017e4c0}</Project>
       <Name>IP_Web.Service.System</Name>

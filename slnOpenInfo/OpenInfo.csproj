@@ -238,7 +238,6 @@
     <Compile Include="Areas\Backend\Controllers\ReportBaseSet\ReportDisplayController.cs" />
     <Compile Include="Areas\Backend\Controllers\ReportBaseSet\ReportGroupController.cs" />
     <Compile Include="Areas\Backend\Controllers\ReportBaseSet\ReportImportController.cs" />
-    <Compile Include="Areas\Backend\Controllers\System\DefaultController.cs" />
     <Compile Include="Areas\Backend\Controllers\Account\AccountController.cs" />
     <Compile Include="Areas\Backend\Controllers\System\AccountingWebController.cs" />
     <Compile Include="Areas\Backend\Controllers\Verification\QaOpenDataCurrentStatusController.cs" />
@@ -358,7 +357,6 @@
     <Compile Include="Controllers\Report\Teahcer\StatPartTimeTeacherController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatUniversityRegularTeacherController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatRegularTeacherController.cs" />
-    <Compile Include="Areas\Backend\Controllers\System\Class1.cs" />
     <Compile Include="Areas\Backend\Controllers\System\ComboBoxListController.cs" />
     <Compile Include="Areas\Backend\Controllers\System\ComboBoxTypeController.cs" />
     <Compile Include="Areas\Backend\Controllers\System\NoticeController.cs" />
@@ -2082,7 +2080,6 @@
     <Content Include="Areas\Backend\Views\Shared\Edit.cshtml" />
     <Content Include="Areas\Backend\Views\Shared\EditDetials.cshtml" />
     <Content Include="Areas\Backend\Views\Shared\Error.cshtml" />
-    <Content Include="Areas\Backend\Views\Shared\Grid.cshtml" />
     <Content Include="Areas\Backend\Views\Shared\Index.cshtml" />
     <Content Include="Areas\Backend\Views\Shared\_LayoutGrid.cshtml" />
     <Content Include="Areas\Backend\Views\System\Notice\NoticeAddNew.cshtml" />
@@ -2597,7 +2594,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Areas\Backend\Controllers\Import\" />
     <Folder Include="Areas\Backend\Views\Default\" />
     <Folder Include="bower_components\datatables.net-bs\css\" />
     <Folder Include="Content\adminBootstrap\Images\" />
@@ -2625,6 +2621,10 @@
     </COMReference>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Damain.csproj">
+      <Project>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</Project>
+      <Name>IP_Web.Damain</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">
       <Project>{98c4bac8-a4cf-4cfb-8641-cc021fb997b4}</Project>
       <Name>IP_Web.DataAccess.Heip</Name>
@@ -2676,14 +2676,6 @@
     <ProjectReference Include="..\IP_Web.ReportBase\IP_Web.ReportBase.csproj">
       <Project>{d5257dae-6d14-465d-9da3-0433e0530ec5}</Project>
       <Name>IP_Web.ReportBase</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Base\IP_Web.Service.Base.csproj">
-      <Project>{bca79990-3e39-447d-823e-1a3ebd04ed45}</Project>
-      <Name>IP_Web.Service.Base</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Common\IP_Web.Service.Common.csproj">
-      <Project>{B753336B-F526-4DDD-B494-4E38F317D736}</Project>
-      <Name>IP_Web.Service.Common</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Service.Finance\IP_Web.Service.Finance.csproj">
       <Project>{8e03d1c5-09cd-4754-ba24-c2640add1ace}</Project>

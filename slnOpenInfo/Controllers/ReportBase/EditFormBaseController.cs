@@ -1,22 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
-using IP_Web.DataAccess.Repository.Repository;
 using IP_Web.ReportBase;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Damain.Helper.Result;
 using IP_Web.ReportBase.FormModel;
 using IP_Web.ReportBase.Interface;
-using IP_Web.Service.Base.BaseInterface;
 using OpenData.ActionFilter;
+using IP_Web.Damain.Service.Interface;
 
 namespace OpenData.Controllers.ReportBase
 {
     [SessionExpireFilter]
     [CreateMenu]
-    public class EditFormBaseController<TViewModel,TEntity, TRepositoryBase> : FilterBaseController<TViewModel, TEntity, TRepositoryBase>
+    public class EditFormBaseController<TViewModel, TEntity, TRepositoryBase> : FilterBaseController<TViewModel, TEntity, TRepositoryBase>
         , IReportFormAction<TViewModel>, IEditFormAction<TViewModel>, IEditFormInfo
          where TEntity : class
     {
@@ -43,7 +40,6 @@ namespace OpenData.Controllers.ReportBase
         public EditFormBaseController(IService<TViewModel, TEntity, TRepositoryBase> service)
             : base(service)
         {
-
         }
 
         public override IEnumerable<TViewModel> FilterExecuting(string Parameter)

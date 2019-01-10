@@ -1,15 +1,8 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using IP_Web.Damain.Helper.Result;
+using IP_Web.Damain.Service.Interface;
+using IP_Web.DataAccess.IP;
 using IP_Web.Domain.ReportVerification.Interface;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Base.BaseInterface;
-using IP_Web.Service.Common.Email;
-using IP_Web.Service.Common.Email.Template;
 using IP_Web.Service.ReportVerification.ViewModel;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace IP_Web.Service.ReportVerification.Interface
 {

@@ -1,15 +1,13 @@
-﻿
-using IP_Web.Domain.System.Interface;
+﻿using IP_Web.Domain.System.Interface;
 using IP_Web.Service.System.ViewModel;
 using System;
 using IP_Web.Service.System;
 using IP_Web.DataAccess.IP;
 using IP_Web.ReportBase;
-using IP_Web.Service.Base.BaseModel;
 using System.Web.Mvc;
 using IP_Web.ReportBase.DataRequest;
 using OpenData.Controllers.ReportBase;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Damain.Helper.Result;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
@@ -20,12 +18,11 @@ namespace OpenData.Areas.Backend.Controllers.System
         public ComboBoxTypeController()
             : this(new SysComboBoxTypeService())
         {
-
         }
+
         public ComboBoxTypeController(SysComboBoxTypeService service)
             : base(service)
         {
-
         }
 
         public override string AddNewForm
@@ -88,7 +85,7 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public override string RptType => throw new NotImplementedException();
 
-        public override Result AfterConfirm( SysComboBoxTypeViewModel obj, FormMode mode)
+        public override Result AfterConfirm(SysComboBoxTypeViewModel obj, FormMode mode)
         {
             Result AfterConfirmResult = new Result();
             ///Check

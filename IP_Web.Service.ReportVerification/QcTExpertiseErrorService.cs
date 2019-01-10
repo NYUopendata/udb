@@ -1,6 +1,5 @@
 ﻿using IP_Web.DataAccess.IP;
 using IP_Web.Domain.ReportVerification;
-using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.ReportVerification.Interface;
 using IP_Web.Service.ReportVerification.ViewModel;
 using System;
@@ -10,7 +9,9 @@ using System.Text;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using System.Data.Entity;
 using System.Linq.Expressions;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Damain.Service.Report;
+using IP_Web.Damain.Helper.Result.Interface;
+using IP_Web.Damain.Helper.Result;
 
 namespace IP_Web.Service.ReportVerification
 {
@@ -32,7 +33,7 @@ namespace IP_Web.Service.ReportVerification
             return result;
         }
 
-        public override List<QcTExpertiseErrorViewModel> GetAll(Expression<Func<QCT_EXPERTISE_ERROR, bool>> whereCondition)
+        public override IEnumerable<QcTExpertiseErrorViewModel> GetAll(Expression<Func<QCT_EXPERTISE_ERROR, bool>> whereCondition)
         {
             List<QcTExpertiseErrorViewModel> resultTable;
             using (IPEntities db = (IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))
@@ -93,5 +94,5 @@ namespace IP_Web.Service.ReportVerification
                               };
             return resultTable.FirstOrDefault();
         }
-	}
+    }
 }

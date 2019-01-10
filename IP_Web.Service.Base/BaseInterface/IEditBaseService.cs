@@ -1,4 +1,4 @@
-﻿using IP_Web.ReportBase.ExecuteResult;
+﻿using IP_Web.Damain.Helper.Result.Interface;
 using IP_Web.Service.BaseInterface;
 using System;
 using System.Collections.Generic;

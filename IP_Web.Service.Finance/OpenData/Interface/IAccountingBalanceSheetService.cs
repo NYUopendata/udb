@@ -1,10 +1,9 @@
-﻿using IP_Web.Service.Base.BaseInterface;
+﻿using IP_Web.Damain.Service.Interface;
 using IP_Web.Service.Finance.OpenData.ViewModel;
 
 namespace IP_Web.Service.Finance.OpenData.Interface
 {
-    public interface IAccountingBalanceSheetService : IReadOnlyReportService<AccountingBalanceSheetViewModel>
-        , IReportBaseSetting, IReportTourCard
+    public interface IAccountingBalanceSheetService : IReadOnlyReportService<AccountingBalanceSheetViewModel>, IReportBaseSetting, IReportTourCard
     {
     }
 }

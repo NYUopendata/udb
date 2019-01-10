@@ -1,24 +1,18 @@
 ﻿using OpenData.Controllers.ReportBase;
 using IP_Web.DataAccess.IP;
-using IP_Web.Domain.System.Interface;
 using IP_Web.Service.System.ViewModel;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using IP_Web.Service.System;
-using IP_Web.Extension.Pagination;
-using IP_Web.DataAccess.Repository.Repository;
 using IP_Web.Domain.System;
 using System.Linq.Expressions;
-using IP_Web.Service.Base.BaseModel;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Damain.Helper.Result;
 
 namespace OpenData.Areas.Backend.Controllers.System
-{ 
+{
     [Authorize]
     public class ComboBoxListController : DetailBaseController<SysComboBoxListViewModel, SSYS_COMBOBOX_LIST, SysComboBoxList>
     {
@@ -93,17 +87,16 @@ namespace OpenData.Areas.Backend.Controllers.System
         public override string ReturnUrl => throw new NotImplementedException();
 
         public ComboBoxListController()
-            : this(new SysComboBoxListService(),new SysComboBoxList())
+            : this(new SysComboBoxListService(), new SysComboBoxList())
         {
-
         }
+
         public ComboBoxListController(SysComboBoxListService service, SysComboBoxList entity)
             : base(service, entity)
         {
-
         }
 
-        public override Result AfterConfirm( SysComboBoxListViewModel obj, FormMode mode)
+        public override Result AfterConfirm(SysComboBoxListViewModel obj, FormMode mode)
         {
             Result AfterConfirmResult = new Result();
             ///Check

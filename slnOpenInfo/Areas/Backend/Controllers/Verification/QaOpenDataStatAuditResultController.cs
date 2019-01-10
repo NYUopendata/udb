@@ -1,22 +1,18 @@
 ﻿using IP_Web.DataAccess.IP;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.ReportVerification;
 using IP_Web.Extension.Pagination;
 using IP_Web.ReportBase;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Damain.Helper.Result;
+using IP_Web.Damain.Helper.Result.Interface;
 using IP_Web.Service.ReportVerification;
 using IP_Web.Service.ReportVerification.Interface;
 using IP_Web.Service.ReportVerification.ViewModel;
-using IP_Web.Service.System.Interface;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models;
 using System;
-using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Web;
 using System.Web.Mvc;
 
 namespace OpenData.Areas.Backend.Controllers.Verification

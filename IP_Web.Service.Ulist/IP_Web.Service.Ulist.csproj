@@ -85,6 +85,10 @@
     <Compile Include="ViewModel\UniversityViewModel.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Damain.csproj">
+      <Project>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</Project>
+      <Name>IP_Web.Damain</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.DataAccess.IP\IP_Web.DataAccess.IP.csproj">
       <Project>{053B2458-BECF-45D1-91B1-09E28B183A70}</Project>
       <Name>IP_Web.DataAccess.IP</Name>
@@ -100,14 +104,6 @@
     <ProjectReference Include="..\IP_Web.Domain\IP_Web.Domain.Ulist.csproj">
       <Project>{d3e38e5e-a0c0-42e3-bf7a-ff283e5652d8}</Project>
       <Name>IP_Web.Domain.Ulist</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.ReportBase\IP_Web.ReportBase.csproj">
-      <Project>{D5257DAE-6D14-465D-9DA3-0433E0530EC5}</Project>
-      <Name>IP_Web.ReportBase</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Base\IP_Web.Service.Base.csproj">
-      <Project>{bca79990-3e39-447d-823e-1a3ebd04ed45}</Project>
-      <Name>IP_Web.Service.Base</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Validation\IP_Web.Validation.csproj">
       <Project>{8e4efab9-a74c-41a6-b493-da3aed85b8db}</Project>

@@ -37,6 +37,7 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -45,24 +46,30 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="EditFormLayoutModel.cs" />
-    <Compile Include="DisplayLayoutModel.cs" />
-    <Compile Include="FilterLayoutModel.cs" />
-    <Compile Include="Interface\IViewFactory.cs" />
-    <Compile Include="Interface\IMapFrom.cs" />
-    <Compile Include="LayoutModel.cs" />
-    <Compile Include="MasterDetailLayoutModel.cs" />
-    <Compile Include="ViewModel\AreaViewModel.cs" />
+    <Compile Include="Email\ContactInfo.cs" />
+    <Compile Include="Email\EmailService.cs" />
+    <Compile Include="Email\Interface\IEmailNotification.cs" />
+    <Compile Include="Email\Interface\INotificationService.cs" />
+    <Compile Include="Email\NotificationException.cs" />
+    <Compile Include="Email\Template\AccountNotify.cs" />
+    <Compile Include="Email\Template\OpenDataAlarmNotify.cs" />
+    <Compile Include="Email\Template\OpenDataVerifyUndoNotify.cs" />
+    <Compile Include="SysSeqService.cs" />
     <Compile Include="ViewModel\BaseViewModel.cs" />
-    <Compile Include="ViewModel\DepartmentCodeViewModel.cs" />
-    <Compile Include="ViewModel\NoticeViewModel.cs" />
-    <Compile Include="ViewModel\RptTblViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Damain.csproj">
+      <Project>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</Project>
+      <Name>IP_Web.Damain</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.DataAccess.IP\IP_Web.DataAccess.IP.csproj">
       <Project>{053b2458-becf-45d1-91b1-09e28b183a70}</Project>
       <Name>IP_Web.DataAccess.IP</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
+      <Project>{A32342B1-DFF9-4467-A2EF-F9801EA84F86}</Project>
+      <Name>IP_Web.DataAccess.Repository</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -2,16 +2,14 @@
 using IP_Web.Domain.ReportBase;
 using IP_Web.ReportBase;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Damain.Helper.Result;
 using IP_Web.Service.ReportBase;
 using IP_Web.Service.ReportBase.ViewModel;
 using IP_Web.Service.System;
 using OpenData.Controllers.ReportBase;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Web;
 using System.Web.Mvc;
 
 namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
@@ -92,12 +90,11 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
         public ReportOperatorController()
             : this(new ReportOperatorService(), new ReportOperator())
         {
-
         }
+
         public ReportOperatorController(ReportOperatorService service, ReportOperator entity)
             : base(service, entity)
         {
-
         }
 
         public override Result AfterConfirm(ReportOperatorViewModel obj, FormMode mode)
@@ -114,7 +111,7 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
             Result BeforeAddorUpdateResult = new Result();
             ///Check
             FormModel.Entity = new ReportOperatorViewModel();
-            if(!string.IsNullOrEmpty(Parameter.PrimaryKey))
+            if (!string.IsNullOrEmpty(Parameter.PrimaryKey))
                 FormModel.Entity.REPORT_DISPLAY_KEY = Parameter.PrimaryKey;
             else
                 FormModel.Entity.REPORT_DISPLAY_KEY = Parameter.MasterPrimaryKey;

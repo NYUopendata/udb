@@ -1846,10 +1846,6 @@
       <Project>{D5257DAE-6D14-465D-9DA3-0433E0530EC5}</Project>
       <Name>IP_Web.ReportBase</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Base\IP_Web.Service.Base.csproj">
-      <Project>{BCA79990-3E39-447D-823E-1A3EBD04ED45}</Project>
-      <Name>IP_Web.Service.Base</Name>
-    </ProjectReference>
     <ProjectReference Include="..\IP_Web.Service.ReportVerification\IP_Web.Service.ReportVerification.csproj">
       <Project>{d3e3edd7-43f6-4164-a647-c2d2226e3682}</Project>
       <Name>IP_Web.Service.ReportVerification</Name>

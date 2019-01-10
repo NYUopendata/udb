@@ -1,7 +1,5 @@
 ﻿using IP_Web.DataAccess.IP;
 using IP_Web.Domain.System;
-using IP_Web.Service.Base.BaseModel;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
 using System;
@@ -9,6 +7,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using IP_Web.Damain.Service.Report;
+using IP_Web.Damain.Helper.Result.Interface;
+using IP_Web.Damain.Helper.Result;
 
 namespace IP_Web.Service.System
 {
@@ -17,13 +18,13 @@ namespace IP_Web.Service.System
         public SysFileService()
             : this(new SysFile(), new SysFileLog())
         {
-
         }
+
         public SysFileService(SysFile obj, SysFileLog log)
             : base(obj, log)
         { }
 
-		public override IResult Validation(SysFileViewModel entity)
+        public override IResult Validation(SysFileViewModel entity)
         {
             Result result = new Result();
             result.Success = true;

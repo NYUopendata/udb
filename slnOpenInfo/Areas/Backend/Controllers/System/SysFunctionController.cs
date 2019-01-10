@@ -1,18 +1,13 @@
 ﻿using IP_Web.Domain.System.Interface;
 using IP_Web.Service.System.ViewModel;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
-using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.System;
 using IP_Web.DataAccess.IP;
-using IP_Web.Extension;
-using IP_Web.Service.Base.BaseModel;
 using OpenData.Controllers.ReportBase;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Damain.Helper.Result;
 using IP_Web.ReportBase;
 
 namespace OpenData.Areas.Backend.Controllers.System
@@ -23,12 +18,11 @@ namespace OpenData.Areas.Backend.Controllers.System
         public SysFunctionController()
             : this(new SysFunctionService())
         {
-
         }
+
         public SysFunctionController(SysFunctionService service)
             : base(service)
         {
-
         }
 
         public override string AddNewForm
@@ -73,6 +67,7 @@ namespace OpenData.Areas.Backend.Controllers.System
             {
                 case FormMode.AddNew:
                     break;
+
                 case FormMode.Modify:
                     break;
             }
@@ -95,7 +90,7 @@ namespace OpenData.Areas.Backend.Controllers.System
             //                     select groupuser.USER_KEY
             //                     ).Contains(user.USER_KEY)
             //                     select user;
-            
+
             ViewBag.ROOT_TYPE = new SelectList(comboBoxList.Query(x => x.DATA_TYPE == "ROOT_TYPE"), "DATA_ID", "DATA_NAME");
             ViewBag.FUNCTION_TYPE = new SelectList(comboBoxList.Query(x => x.DATA_TYPE == "FUNCTION_TYPE"), "DATA_ID", "DATA_NAME");
             ViewBag.FUNCTION = new SelectList(Service.Query(x => x.ROOT_TYPE == "Root").ToList(), "FUNCTION_KEY", "FUNCTION_NAME");
