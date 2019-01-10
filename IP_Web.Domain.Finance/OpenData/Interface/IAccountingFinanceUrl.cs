@@ -1,14 +1,9 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.Interface;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using IP_Web.Damain.Repository.Interface;
+using IP_Web.DataAccess.Heip;
 
 namespace IP_Web.Domain.Finance.OpenData.Interface
 {
-    public interface IAccountingFinanceUrl : IRepository<OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>
+    public interface IAccountingFinanceUrl : IReadOnlyRepository<OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>
     {
     }
 }

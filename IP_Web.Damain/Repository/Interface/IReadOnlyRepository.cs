@@ -5,15 +5,15 @@ using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Damain.Repository
+namespace IP_Web.Damain.Repository.Interface
 {
     public interface IReadOnlyRepository<TEntity>
         where TEntity : class
     {
-        TEntity Get(int id);
+        IEnumerable<TEntity> GetAll();
 
-        IEnumerable<TEntity> All();
+        IEnumerable<TEntity> GetAll(Expression<Func<TEntity, bool>> predicate);
 
-        IEnumerable<TEntity> Find(Expression<Func<TEntity, bool>> predicate);
+        IQueryable<TEntity> GetQueryable();
     }
 }

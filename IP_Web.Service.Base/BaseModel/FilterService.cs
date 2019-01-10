@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using IP_Web.Damain.Repository.Interface;
 using IP_Web.DataAccess.Repository.Interface;
 using IP_Web.DataAccess.Repository.Repository;
 using IP_Web.ReportBase.MemoryCache;
@@ -13,7 +14,7 @@ namespace IP_Web.Service.Base.BaseModel
     public abstract class FilterService<TViewModel, TEntity> : IFilterBaseService<TViewModel, TEntity>
     where TEntity : class
     {
-        public IRepository<TEntity> Repository { get; }
+        public IReadOnlyRepository<TEntity> Repository { get; }
 
         public int CurrentPageNumber { get; set; }
         public int CurrentPageSize { get; set; }
@@ -29,7 +30,7 @@ namespace IP_Web.Service.Base.BaseModel
             _FilterResult = _FilterResult.AsQueryable().Where(Column).ToList();
         }
 
-        public FilterService(IRepository<TEntity> repository)
+        public FilterService(IReadOnlyRepository<TEntity> repository)
         {
             Mapper.Initialize(cfg =>
             {

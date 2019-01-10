@@ -64,13 +64,13 @@ namespace IP_Web.DataAccess.Repository.Interface
         /// <typeparam name="E">the entity type to load</typeparam>
         /// <param name="where">where condition</param>
         /// <returns>the loaded entity</returns>
-        IList<TEntity> GetAll(Expression<Func<TEntity, bool>> whereCondition);
+        IEnumerable<TEntity> GetAll(Expression<Func<TEntity, bool>> whereCondition);
 
         /// <summary>
         /// Get all the element of this repository
         /// </summary>
         /// <returns></returns>
-        IList<TEntity> GetAll();
+        IEnumerable<TEntity> GetAll();
 
         /// <summary>
         /// Query entities from the repository that match the linq expression selection criteria

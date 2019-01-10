@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Damain.Repository
+namespace IP_Web.Damain.Repository.Interface
 {
     public interface IAsyncRepository<TEntity> where TEntity : BaseEntity
     {
