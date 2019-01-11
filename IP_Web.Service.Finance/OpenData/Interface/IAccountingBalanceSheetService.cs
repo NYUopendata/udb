@@ -3,7 +3,7 @@ using IP_Web.Service.Finance.OpenData.ViewModel;
 
 namespace IP_Web.Service.Finance.OpenData.Interface
 {
-    public interface IAccountingBalanceSheetService : IReadOnlyReportService<AccountingBalanceSheetViewModel>, IReportBaseSetting, IReportTourCard
+    public interface IAccountingBalanceSheetService : IReadOnlyReportService<AccountingBalanceSheetViewModel>,  IReportTourCard
     {
     }
 }

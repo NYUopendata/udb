@@ -3,7 +3,7 @@ using IP_Web.Service.Finance.OpenData.ViewModel;
 
 namespace IP_Web.Service.Finance.OpenData.Interface
 {
-    public interface IAccountingPrivateFinanceRatioService : IReadOnlyReportService<AccountingPrivateFinanceRatioViewModel>, IReportBaseSetting
+    public interface IAccountingPrivateFinanceRatioService : IReadOnlyReportService<AccountingPrivateFinanceRatioViewModel>
     {
     }
 }

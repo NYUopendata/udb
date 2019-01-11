@@ -4,6 +4,8 @@ using IP_Web.Domain.Service.Report;
 using IP_Web.Service.Finance.OpenData.Interface;
 using IP_Web.Service.Finance.OpenData.PageParameter;
 using IP_Web.Service.Finance.OpenData.ViewModel;
+using IP_Web.Service.ReportBase;
+using IP_Web.Service.ReportBase.Interface;
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,11 +15,14 @@ namespace IP_Web.Service.Finance.OpenData
 {
     public class AccountingPublicFinanceRatioService : ReadOnlyReportService<AccountingPublicFinanceRatioViewModel, OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW>, IAccountingPublicFinanceRatioService
     {
-        public AccountingPublicFinanceRatioService() : base(new AccountingPublicFinanceRatio())
+		private IReportOperatorService ReportOperator => new ReportOperatorService();
+		private IReportDisplayService ReportDisplay => new ReportDisplayService();
+
+		public AccountingPublicFinanceRatioService() : base(new AccountingPublicFinanceRatio())
         {
         }
 
-        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
+		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items =  {" "
                                                     , "統計說明"
@@ -45,42 +50,29 @@ namespace IP_Web.Service.Finance.OpenData
             return arStats_Items;
         }
 
-        public string[] ExportSheetHeader(bool IsAuthenticated)
-        {
-            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated), "年度", "學校類別", "學校統計處代碼", "基金名稱", "學雜費收入占總收入比率(%)(財務結構，註1)","負債占總資產比率(%)(財務結構允當性)","速動比率(%)(短期償債能力)","營運活動淨現金流量占流動負債比率(%)(指學校營運產生的主要收支現金賸餘，用以償還流動負債之能力)"
+		public override string[] ExportSheetHeader => new string[] { ExportSheetFormName, "年度", "學校類別", "學校統計處代碼", "基金名稱", "學雜費收入占總收入比率(%)(財務結構，註1)","負債占總資產比率(%)(財務結構允當性)","速動比率(%)(短期償債能力)","營運活動淨現金流量占流動負債比率(%)(指學校營運產生的主要收支現金賸餘，用以償還流動負債之能力)"
                 };
-            return sheet_header;
-        }
 
-        public string[] ExportSheetColumn(bool IsAuthenticated)
+
+		public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR",/* "BUILD_TYPE_NAME",*/ "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT" };
             return columnList;
         }
+		public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
 
-        public string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "財1-5.國立學校財務相關比率-以「校」統計";
-        }
+		public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
-        public override IEnumerable<AccountingPublicFinanceRatioViewModel> FilterExecuting(string Parameter)
+
+		public override IEnumerable<AccountingPublicFinanceRatioViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<AccountingPublicFinanceRatioViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+            IEnumerable<AccountingPublicFinanceRatioViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 AccountingPublicFinanceRatioParameterRequest parameters = JsonConvert.DeserializeObject<AccountingPublicFinanceRatioParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
-                if (parameters.Year != null && parameters.Year.Length > 0)
+				if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+					FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
+				if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
                     FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));

@@ -4,6 +4,8 @@ using IP_Web.Domain.Service.Report;
 using IP_Web.Service.Finance.OpenData.Interface;
 using IP_Web.Service.Finance.OpenData.PageParameter;
 using IP_Web.Service.Finance.OpenData.ViewModel;
+using IP_Web.Service.ReportBase;
+using IP_Web.Service.ReportBase.Interface;
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,11 +15,14 @@ namespace IP_Web.Service.Finance.OpenData
 {
     public class AccountingPrivateCurrentExpenditureService : ReadOnlyReportService<AccountingPrivateCurrentExpenditureViewModel, OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW>, IAccountingPrivateCurrentExpenditureService
     {
-        public AccountingPrivateCurrentExpenditureService() : base(new AccountingPrivateCurrentExpenditure())
+		private IReportOperatorService ReportOperator => new ReportOperatorService();
+		private IReportDisplayService ReportDisplay => new ReportDisplayService();
+
+		public AccountingPrivateCurrentExpenditureService() : base(new AccountingPrivateCurrentExpenditure())
         {
         }
 
-        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
+		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items =  {" "
                                                     , "統計說明"
@@ -34,9 +39,7 @@ namespace IP_Web.Service.Finance.OpenData
             return arStats_Items;
         }
 
-        public string[] ExportSheetHeader(bool IsAuthenticated)
-        {
-            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated), "學年度","學校類別", "學校統計處代碼", "學校"
+		public override string[] ExportSheetHeader => new string[] { ExportSheetFormName, "學年度","學校類別", "學校統計處代碼", "學校"
                         , "人事費支出(含退休撫卹+超額年金)金額(單位：千元)" , "人事費支出(含退休撫卹+超額年金)(%)"
                         , "業務費(不含折舊及攤銷)金額(單位：千元)", "業務費(不含折舊及攤銷)(%)"
                         ,"折舊及攤銷金額(單位：千元)","折舊及攤銷(%)"
@@ -48,10 +51,9 @@ namespace IP_Web.Service.Finance.OpenData
                         ,"其他校務支出金額(單位：千元)","其他校務支出(%)"
                         ,"合計金額(單位：千元)","合計(%)"
                 };
-            return sheet_header;
-        }
 
-        public string[] ExportSheetColumn(bool IsAuthenticated)
+
+		public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR"/*, "BUILD_TYPE_NAME"*/, "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
                         , "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT"
@@ -61,29 +63,20 @@ namespace IP_Web.Service.Finance.OpenData
             return columnList;
         }
 
-        public string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "財2-7.私立學校各項經常支出情形-以「校」統計";
-        }
+		public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
 
-        public override IEnumerable<AccountingPrivateCurrentExpenditureViewModel> FilterExecuting(string Parameter)
+		public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
+
+
+		public override IEnumerable<AccountingPrivateCurrentExpenditureViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<AccountingPrivateCurrentExpenditureViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+            IEnumerable<AccountingPrivateCurrentExpenditureViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 AccountingPrivateCurrentExpenditureParameterRequest parameters = JsonConvert.DeserializeObject<AccountingPrivateCurrentExpenditureParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
-                if (parameters.Year != null && parameters.Year.Length > 0)
+				if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+					FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
+				if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
                     FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
