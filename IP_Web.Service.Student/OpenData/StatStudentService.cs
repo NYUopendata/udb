@@ -63,32 +63,32 @@ namespace IP_Web.Service.Student.OpenData
 
         public override IEnumerable<StatStudentViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<StatStudentViewModel> FilterResult;
-            StudentParameterRequest parameters = ParameterTranslate.Deserialize<StudentParameterRequest>(Parameter);
-            if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
-                FilterResult = AddCondition(x => x.ACTIVE.Equals("N"));
-            else
-                FilterResult = AddCondition(x => x.ACTIVE.Equals("Y"));
-            if (parameters.Year != null && parameters.Year.Length > 0)
-                FilterResult = AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
-            if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                FilterResult = AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
-            if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-                FilterResult = AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
-            if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-                FilterResult = AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
-            if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                FilterResult = AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-            if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
-                FilterResult = AddCondition(x => x.ISCED_ID.StartsWith(parameters.IscedId));
-            if (!string.IsNullOrEmpty(parameters.DepartmentName))
-                FilterResult = AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
-            if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
-                FilterResult = AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
-            if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
-                FilterResult = AddCondition(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
-
-            return FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
+            IEnumerable<StatStudentViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y")));
+            if (!string.IsNullOrEmpty(Parameter))
+            {
+                StudentParameterRequest parameters = ParameterTranslate.Deserialize<StudentParameterRequest>(Parameter);
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    FilterData = AddCondition(x => x.ACTIVE.Equals("N"));
+                if (parameters.Year != null && parameters.Year.Length > 0)
+                    FilterData = AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
+                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+                    FilterData = AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+                    FilterData = AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+                    FilterData = AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+                    FilterData = AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
+                    FilterData = AddCondition(x => x.ISCED_ID.StartsWith(parameters.IscedId));
+                if (!string.IsNullOrEmpty(parameters.DepartmentName))
+                    FilterData = AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
+                if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
+                    FilterData = AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+                if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
+                    FilterData = AddCondition(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
+            }
+            return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.SORTING_CODE);
         }
 
