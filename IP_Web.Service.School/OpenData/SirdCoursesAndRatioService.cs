@@ -14,14 +14,9 @@ namespace IP_Web.Service.School.OpenData
     public class SirdCoursesAndRatioService : ReadOnlyReportService<SirdCoursesAndRatioViewModel, OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW>
         , ISirdCoursesAndRatioService
     {
-        public SirdCoursesAndRatioService()
-            : this(new SirdCoursesAndRatio())
+        public SirdCoursesAndRatioService() : base(new SirdCoursesAndRatio())
         {
         }
-
-        public SirdCoursesAndRatioService(SirdCoursesAndRatio obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

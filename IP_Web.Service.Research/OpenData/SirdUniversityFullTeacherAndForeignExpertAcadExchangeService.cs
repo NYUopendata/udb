@@ -13,14 +13,9 @@ namespace IP_Web.Service.Research.OpenData
 {
     public class SirdUniversityFullTeacherAndForeignExpertAcadExchangeService : ReadOnlyReportService<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel, OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW>, ISirdUniversityFullTeacherAndForeignExpertAcadExchangeService
     {
-        public SirdUniversityFullTeacherAndForeignExpertAcadExchangeService()
-            : this(new SirdUniversityFullTeacherAndForeignExpertAcadExchange())
+        public SirdUniversityFullTeacherAndForeignExpertAcadExchangeService() : base(new SirdUniversityFullTeacherAndForeignExpertAcadExchange())
         {
         }
-
-        public SirdUniversityFullTeacherAndForeignExpertAcadExchangeService(SirdUniversityFullTeacherAndForeignExpertAcadExchange obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

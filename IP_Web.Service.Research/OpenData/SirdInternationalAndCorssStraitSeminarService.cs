@@ -14,14 +14,9 @@ namespace IP_Web.Service.Research.OpenData
     public class SirdInternationalAndCorssStraitSeminarService : ReadOnlyReportService<SirdInternationalAndCorssStraitSeminarViewModel, OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW>
         , ISirdInternationalAndCorssStraitSeminarService
     {
-        public SirdInternationalAndCorssStraitSeminarService()
-            : this(new SirdInternationalAndCorssStraitSeminar())
+        public SirdInternationalAndCorssStraitSeminarService() : base(new SirdInternationalAndCorssStraitSeminar())
         {
         }
-
-        public SirdInternationalAndCorssStraitSeminarService(SirdInternationalAndCorssStraitSeminar obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

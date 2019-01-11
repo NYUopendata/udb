@@ -13,14 +13,9 @@ namespace IP_Web.Service.Teacher.OpenData
 {
     public class SirdUniversityRegularResearchersService : ReadOnlyReportService<SirdUniversityRegularResearchersViewModel, OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW>, ISirdUniversityRegularResearchersService
     {
-        public SirdUniversityRegularResearchersService()
-            : this(new SirdUniversityRegularResearchers())
+        public SirdUniversityRegularResearchersService() : base(new SirdUniversityRegularResearchers())
         {
         }
-
-        public SirdUniversityRegularResearchersService(SirdUniversityRegularResearchers obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

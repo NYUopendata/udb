@@ -13,14 +13,9 @@ namespace IP_Web.Service.School.OpenData
 {
     public class SirdDirectorAndSupervisorListService : ReadOnlyReportService<SirdDirectorAndSupervisorListViewModel, OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW>, ISirdDirectorAndSupervisorListService
     {
-        public SirdDirectorAndSupervisorListService()
-            : this(new SirdDirectorAndSupervisorList())
+        public SirdDirectorAndSupervisorListService() : base(new SirdDirectorAndSupervisorList())
         {
         }
-
-        public SirdDirectorAndSupervisorListService(SirdDirectorAndSupervisorList obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

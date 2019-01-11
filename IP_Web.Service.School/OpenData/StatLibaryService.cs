@@ -1,10 +1,10 @@
 ﻿using IP_Web.DataAccess.Heip;
+using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.School.OpenData;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Service.School.OpenData.Interface;
 using IP_Web.Service.School.OpenData.ViewModel;
 using IP_Web.Service.School.OpenDataPageParameter;
-using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -14,14 +14,9 @@ namespace IP_Web.Service.School.OpenData
     public class StatLibaryService : ReadOnlyReportService<StatLibaryViewModel, OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW>
         , IStatLibaryService
     {
-        public StatLibaryService()
-            : this(new StatLibary())
+        public StatLibaryService() : base(new StatLibary())
         {
         }
-
-        public StatLibaryService(StatLibary obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
@@ -99,7 +94,7 @@ namespace IP_Web.Service.School.OpenData
             IEnumerable<StatLibaryViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                StatLibaryParameterRequest parameters = JsonConvert.DeserializeObject<StatLibaryParameterRequest>(Parameter);
+                StatLibaryParameterRequest parameters = ParameterTranslate.Deserialize<StatLibaryParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
                 {
                     try

@@ -15,14 +15,9 @@ namespace IP_Web.Service.Finance.OpenData
 {
     public class AccountingCashFlowsStatementService : ReadOnlyReportService<AccountingCashFlowsStatementViewModel, OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW>, IAccountingCashFlowsStatementService
     {
-        public AccountingCashFlowsStatementService()
-            : this(new AccountingCashFlowsStatement())
+        public AccountingCashFlowsStatementService() : base(new AccountingCashFlowsStatement())
         {
         }
-
-        public AccountingCashFlowsStatementService(AccountingCashFlowsStatement obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

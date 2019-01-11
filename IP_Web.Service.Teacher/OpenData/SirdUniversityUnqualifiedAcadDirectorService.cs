@@ -14,14 +14,9 @@ namespace IP_Web.Service.Teacher.OpenData
     public class SirdUniversityUnqualifiedAcadDirectorService : ReadOnlyReportService<SirdUniversityUnqualifiedAcadDirectorViewModel, OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW>
         , ISirdUniversityUnqualifiedAcadDirectorService
     {
-        public SirdUniversityUnqualifiedAcadDirectorService()
-            : this(new SirdUniversityUnqualifiedAcadDirector())
+        public SirdUniversityUnqualifiedAcadDirectorService() : base(new SirdUniversityUnqualifiedAcadDirector())
         {
         }
-
-        public SirdUniversityUnqualifiedAcadDirectorService(SirdUniversityUnqualifiedAcadDirector obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

@@ -13,14 +13,9 @@ namespace IP_Web.Service.Teacher.OpenData
 {
     public class SirdRegularTeacherClassHourService : ReadOnlyReportService<SirdRegularTeacherClassHourViewModel, OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW>, ISirdRegularTeacherClassHourService
     {
-        public SirdRegularTeacherClassHourService()
-            : this(new SirdRegularTeacherClassHour())
+        public SirdRegularTeacherClassHourService() : base(new SirdRegularTeacherClassHour())
         {
         }
-
-        public SirdRegularTeacherClassHourService(SirdRegularTeacherClassHour obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

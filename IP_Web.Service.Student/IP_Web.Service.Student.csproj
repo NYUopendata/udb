@@ -201,10 +201,6 @@
       <Project>{0bc450fa-76f7-4206-8a9a-cd5fcaf55689}</Project>
       <Name>IP_Web.Domain.Student</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Extension\IP_Web.Extension.csproj">
-      <Project>{2E87062F-F039-4FD2-BD84-257EB8BFBCB8}</Project>
-      <Name>IP_Web.Extension</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

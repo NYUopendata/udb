@@ -13,14 +13,9 @@ namespace IP_Web.Service.Finance.OpenData
 {
     public class AccountingPrivateIncomeService : ReadOnlyReportService<AccountingPrivateIncomeViewModel, OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW>, IAccountingPrivateIncomeService
     {
-        public AccountingPrivateIncomeService()
-            : this(new AccountingPrivateIncome())
+        public AccountingPrivateIncomeService() : base(new AccountingPrivateIncome())
         {
         }
-
-        public AccountingPrivateIncomeService(AccountingPrivateIncome obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

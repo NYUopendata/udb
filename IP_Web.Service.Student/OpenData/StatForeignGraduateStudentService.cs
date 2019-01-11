@@ -11,19 +11,13 @@ using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 
-
 namespace IP_Web.Service.Student.OpenData
 {
     public class StatForeignGraduateStudentService : ReadOnlyReportService<StatForeignGraduateStudentViewModel, OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW>, IStatForeignGraduateStudentService
     {
-        public StatForeignGraduateStudentService()
-            : this(new StatForeignGraduateStudent())
+        public StatForeignGraduateStudentService() : base(new StatForeignGraduateStudent())
         {
         }
-
-        public StatForeignGraduateStudentService(StatForeignGraduateStudent obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

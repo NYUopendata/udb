@@ -15,14 +15,9 @@ namespace IP_Web.Service.Student.OpenData
 {
     public class StatDropOutStudentService : ReadOnlyReportService<StatDropOutStudentViewModel, OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW>, IStatDropOutStudentService
     {
-        public StatDropOutStudentService()
-            : this(new StatDropOutStudent())
+        public StatDropOutStudentService() : base(new StatDropOutStudent())
         {
         }
-
-        public StatDropOutStudentService(StatDropOutStudent obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

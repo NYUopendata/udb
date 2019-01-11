@@ -13,14 +13,9 @@ namespace IP_Web.Service.School.OpenData
 {
     public class MoeTuitionsFeesWavierService : ReadOnlyReportService<MoeTuitionsFeesWavierViewModel, OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW>, IMoeTuitionsFeesWavierService
     {
-        public MoeTuitionsFeesWavierService()
-            : this(new MoeTuitionsFeesWavier())
+        public MoeTuitionsFeesWavierService() : base(new MoeTuitionsFeesWavier())
         {
         }
-
-        public MoeTuitionsFeesWavierService(MoeTuitionsFeesWavier obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

@@ -139,10 +139,6 @@
       <Project>{be47fb33-f35c-47fd-81b4-c0771b100d53}</Project>
       <Name>IP_Web.Domain.System</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Extension\IP_Web.Extension.csproj">
-      <Project>{2e87062f-f039-4fd2-bd84-257eb8bfbcb8}</Project>
-      <Name>IP_Web.Extension</Name>
-    </ProjectReference>
     <ProjectReference Include="..\IP_Web.Service.System\IP_Web.Service.System.csproj">
       <Project>{4746898b-e2aa-4486-906e-239c4017e4c0}</Project>
       <Name>IP_Web.Service.System</Name>

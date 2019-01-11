@@ -13,14 +13,9 @@ namespace IP_Web.Service.Student.OpenData
 {
     public class StatUniversityGraduateStudentService : ReadOnlyReportService<StatUniversityGraduateStudentViewModel, OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW>, IStatUniversityGraduateStudentService
     {
-        public StatUniversityGraduateStudentService()
-            : this(new StatUniversityGraduateStudent())
+        public StatUniversityGraduateStudentService() : base(new StatUniversityGraduateStudent())
         {
         }
-
-        public StatUniversityGraduateStudentService(StatUniversityGraduateStudent obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

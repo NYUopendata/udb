@@ -13,14 +13,9 @@ namespace IP_Web.Service.School.OpenData
 {
     public class SirdTuitionTollCollegeService : ReadOnlyReportService<SirdTuitionTollCollegeViewModel, OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW>, ISirdTuitionTollCollegeService
     {
-        public SirdTuitionTollCollegeService()
-            : this(new SirdTuitionTollCollege())
+        public SirdTuitionTollCollegeService() : base(new SirdTuitionTollCollege())
         {
         }
-
-        public SirdTuitionTollCollegeService(SirdTuitionTollCollege obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

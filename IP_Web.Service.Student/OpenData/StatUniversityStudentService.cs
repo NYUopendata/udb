@@ -11,19 +11,13 @@ using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 
-
 namespace IP_Web.Service.Student.OpenData
 {
     public class StatUniversityStudentService : ReadOnlyReportService<StatUniversityStudentViewModel, OPENDATA_STAT_S_UNIVERSITY_STUDENT_STATISTICS_REPORT_VIEW>, IStatUniversityStudentService
     {
-        public StatUniversityStudentService()
-            : this(new StatUniversityStudent())
+        public StatUniversityStudentService() : base(new StatUniversityStudent())
         {
         }
-
-        public StatUniversityStudentService(StatUniversityStudent obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

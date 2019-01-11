@@ -13,14 +13,9 @@ namespace IP_Web.Service.Teacher.OpenData
 {
     public class StatForeignTeacherUniversityService : ReadOnlyReportService<StatForeignTeacherUniversityViewModel, OPENDATA_STAT_T_FOREIGN_TEACHER_UNIVERSITY_STATISTICS_REPORT_VIEW>, IStatForeignTeacherUniversityService
     {
-        public StatForeignTeacherUniversityService()
-            : this(new StatForeignTeacherUniversity())
+        public StatForeignTeacherUniversityService() : base(new StatForeignTeacherUniversity())
         {
         }
-
-        public StatForeignTeacherUniversityService(StatForeignTeacherUniversity obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

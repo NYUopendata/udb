@@ -9,19 +9,13 @@ using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 
-
 namespace IP_Web.Service.Student.OpenData
 {
     public class SirdProlongedStudyStudentService : ReadOnlyReportService<SirdProlongedStudyStudentViewModel, OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW>, ISirdProlongedStudyStudentService
     {
-        public SirdProlongedStudyStudentService()
-            : this(new SirdProlongedStudyStudent())
+        public SirdProlongedStudyStudentService() : base(new SirdProlongedStudyStudent())
         {
         }
-
-        public SirdProlongedStudyStudentService(SirdProlongedStudyStudent obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

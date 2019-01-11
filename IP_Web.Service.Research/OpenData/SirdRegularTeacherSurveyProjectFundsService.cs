@@ -14,14 +14,9 @@ namespace IP_Web.Service.Research.OpenData
     public class SirdRegularTeacherSurveyProjectFundsService : ReadOnlyReportService<SirdRegularTeacherSurveyProjectFundsViewModel, OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW>
         , ISirdRegularTeacherSurveyProjectFundsService
     {
-        public SirdRegularTeacherSurveyProjectFundsService()
-            : this(new SirdRegularTeacherSurveyProjectFunds())
+        public SirdRegularTeacherSurveyProjectFundsService() : base(new SirdRegularTeacherSurveyProjectFunds())
         {
         }
-
-        public SirdRegularTeacherSurveyProjectFundsService(SirdRegularTeacherSurveyProjectFunds obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

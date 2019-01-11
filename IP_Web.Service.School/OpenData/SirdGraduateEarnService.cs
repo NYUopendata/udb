@@ -14,14 +14,9 @@ namespace IP_Web.Service.School.OpenData
     public class SirdGraduateEarnService : ReadOnlyReportService<SirdGraduateEarnViewModel, OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW>
         , ISirdGraduateEarnService
     {
-        public SirdGraduateEarnService()
-            : this(new SirdGraduateEarn())
+        public SirdGraduateEarnService() : base(new SirdGraduateEarn())
         {
         }
-
-        public SirdGraduateEarnService(SirdGraduateEarn obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

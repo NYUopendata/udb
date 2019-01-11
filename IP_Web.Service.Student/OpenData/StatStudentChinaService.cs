@@ -11,26 +11,14 @@ using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 
-
 namespace IP_Web.Service.Student.OpenData
 {
     public class StatStudentChinaService : ReadOnlyReportService<StatStudentChinaViewModel, OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW>
         , IStatStudentChinaService
     {
-        public StatStudentChinaService()
-            : this(new StatStudentChina())
+        public StatStudentChinaService() : base(new StatStudentChina())
         {
         }
-
-        public StatStudentChinaService(StatStudentChina obj)
-            : base(obj)
-        { }
-
-        //public override StatStudentChinaViewModel GetSingle(string pk)
-        //{
-        //    StatStudentChinaViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-        //    return model;
-        //}
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

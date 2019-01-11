@@ -75,7 +75,6 @@
     <Compile Include="Interface\IFormModel.cs" />
     <Compile Include="Interface\IReportFormAction.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="SelectModel\ISelectModel.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">

@@ -9,19 +9,12 @@ using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 
-
 namespace IP_Web.Service.Student.OpenData
 {
     public class StudbUniversityStudentSchoolAttendanceRateService : ReadOnlyReportService<StudbUniversityStudentSchoolAttendanceRateViewModel, OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW>
         , IStudbUniversityStudentSchoolAttendanceRateService
     {
-        public StudbUniversityStudentSchoolAttendanceRateService()
-            : this(new StudbUniversityStudentSchoolAttendanceRate())
-        {
-        }
-
-        public StudbUniversityStudentSchoolAttendanceRateService(StudbUniversityStudentSchoolAttendanceRate obj)
-            : base(obj)
+        public StudbUniversityStudentSchoolAttendanceRateService() : base(new StudbUniversityStudentSchoolAttendanceRate())
         {
         }
 

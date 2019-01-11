@@ -13,14 +13,9 @@ namespace IP_Web.Service.School.OpenData
 {
     public class StatLibaryBookInforMationFundingService : ReadOnlyReportService<StatLibaryBookInforMationFundingViewModel, OPENDATA_STAT_U_LIBARY_BOOK_INFORMATION_FUNDING_REPORT_VIEW>, IStatLibaryBookInforMationFundingService
     {
-        public StatLibaryBookInforMationFundingService()
-            : this(new StatLibaryBookInforMationFunding())
+        public StatLibaryBookInforMationFundingService() : base(new StatLibaryBookInforMationFunding())
         {
         }
-
-        public StatLibaryBookInforMationFundingService(StatLibaryBookInforMationFunding obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

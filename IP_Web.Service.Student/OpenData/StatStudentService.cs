@@ -11,19 +11,12 @@ using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Service.Student.OpenData.ToruCard;
 using System.Web;
 
-
 namespace IP_Web.Service.Student.OpenData
 {
     public class StatStudentService : ReadOnlyReportService<StatStudentViewModel, OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW>
         , IStatStudentService
     {
-        public StatStudentService()
-            : this(new StatStudent())
-        {
-        }
-
-        public StatStudentService(StatStudent obj)
-            : base(obj)
+        public StatStudentService() : base(new StatStudent())
         {
         }
 

@@ -1,26 +1,21 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.Teacher.OpenData;
+using IP_Web.Domain.Helper.PageParameter;
+using IP_Web.Domain.Service.Report;
+using IP_Web.Service.Teacher.PageParameter;
 using IP_Web.Service.Teacher.OpenData.Interface;
 using IP_Web.Service.Teacher.OpenData.ViewModel;
+using System.Web;
 using System.Collections.Generic;
 using System.Linq;
-using IP_Web.Service.Teacher.PageParameter;
-using IP_Web.Domain.Helper.PageParameter;
-using System.Web;
-using IP_Web.Domain.Service.Report;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
     public class MoeUniversityOutsideRegularTeacherPayAndRateService : ReadOnlyReportService<MoeUniversityOutsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW>, IMoeUniversityOutsideRegularTeacherPayAndRateService
     {
-        public MoeUniversityOutsideRegularTeacherPayAndRateService()
-            : this(new MoeUniversityOutsideRegularTeacherPayAndRate())
+        public MoeUniversityOutsideRegularTeacherPayAndRateService() : base(new MoeUniversityOutsideRegularTeacherPayAndRate())
         {
         }
-
-        public MoeUniversityOutsideRegularTeacherPayAndRateService(MoeUniversityOutsideRegularTeacherPayAndRate obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

@@ -9,25 +9,13 @@ using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 
-
 namespace IP_Web.Service.Student.OpenData
 {
     public class SirdStudentOutsideSchoolTrainingService : ReadOnlyReportService<SirdStudentOutsideSchoolTrainingViewModel, OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW>, ISirdStudentOutsideSchoolTrainingService
     {
-        public SirdStudentOutsideSchoolTrainingService()
-            : this(new SirdStudentOutsideSchoolTraining())
+        public SirdStudentOutsideSchoolTrainingService() : base(new SirdStudentOutsideSchoolTraining())
         {
         }
-
-        public SirdStudentOutsideSchoolTrainingService(SirdStudentOutsideSchoolTraining obj)
-            : base(obj)
-        { }
-
-        //public override SirdStudentOutsideSchoolTrainingViewModel GetSingle(string pk)
-        //      {
-        //          SirdStudentOutsideSchoolTrainingViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-        //          return model;
-        //      }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

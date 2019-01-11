@@ -13,14 +13,9 @@ namespace IP_Web.Service.Finance.OpenData
 {
     public class AccountingPrivateBalanceOfPaymentsService : ReadOnlyReportService<AccountingPrivateBalanceOfPaymentsViewModel, OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW>, IAccountingPrivateBalanceOfPaymentsService
     {
-        public AccountingPrivateBalanceOfPaymentsService()
-            : this(new AccountingPrivateBalanceOfPayments())
+        public AccountingPrivateBalanceOfPaymentsService() : base(new AccountingPrivateBalanceOfPayments())
         {
         }
-
-        public AccountingPrivateBalanceOfPaymentsService(AccountingPrivateBalanceOfPayments obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

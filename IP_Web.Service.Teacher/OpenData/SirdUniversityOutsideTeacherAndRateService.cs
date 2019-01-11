@@ -14,14 +14,9 @@ namespace IP_Web.Service.Teacher.OpenData
     public class SirdUniversityOutsideTeacherAndRateService : ReadOnlyReportService<SirdUniversityOutsideTeacherAndRateViewModel, OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW>
         , ISirdUniversityOutsideTeacherAndRateService
     {
-        public SirdUniversityOutsideTeacherAndRateService()
-            : this(new SirdUniversityOutsideTeacherAndRate())
+        public SirdUniversityOutsideTeacherAndRateService() : base(new SirdUniversityOutsideTeacherAndRate())
         {
         }
-
-        public SirdUniversityOutsideTeacherAndRateService(SirdUniversityOutsideTeacherAndRate obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

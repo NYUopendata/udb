@@ -13,14 +13,9 @@ namespace IP_Web.Service.School.OpenData
 {
     public class SirdSchoolFeesChargesStandardsService : ReadOnlyReportService<SirdSchoolFeesChargesStandardsViewModel, OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW>, ISirdSchoolFeesChargesStandardsService
     {
-        public SirdSchoolFeesChargesStandardsService()
-            : this(new SirdSchoolFeesChargesStandards())
+        public SirdSchoolFeesChargesStandardsService() : base(new SirdSchoolFeesChargesStandards())
         {
         }
-
-        public SirdSchoolFeesChargesStandardsService(SirdSchoolFeesChargesStandards obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

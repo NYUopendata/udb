@@ -11,19 +11,13 @@ using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Service.Student.OpenData.ToruCard;
 using System.Web;
 
-
 namespace IP_Web.Service.Student.OpenData
 {
     public class SirdStudySituationMinorService : ReadOnlyReportService<SirdStudySituationMinorViewModel, OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW>, ISirdStudySituationMinorService
     {
-        public SirdStudySituationMinorService()
-            : this(new SirdStudySituationMinor())
+        public SirdStudySituationMinorService() : base(new SirdStudySituationMinor())
         {
         }
-
-        public SirdStudySituationMinorService(SirdStudySituationMinor obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

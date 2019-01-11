@@ -15,14 +15,13 @@ namespace IP_Web.Service.Student.OpenData
 {
     public class SirdContinuingEducationAndExchangeStudentService : ReadOnlyReportService<SirdContinuingEducationAndExchangeStudentViewModel, OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW>, ISirdContinuingEducationAndExchangeStudentService
     {
-        public SirdContinuingEducationAndExchangeStudentService()
-            : this(new SirdContinuingEducationAndExchangeStudent())
+        public SirdContinuingEducationAndExchangeStudentService() : base(new SirdContinuingEducationAndExchangeStudent())
         {
         }
 
-        public SirdContinuingEducationAndExchangeStudentService(SirdContinuingEducationAndExchangeStudent obj)
-            : base(obj)
-        { }
+        //public SirdContinuingEducationAndExchangeStudentService(SirdContinuingEducationAndExchangeStudent obj)
+        //    : base(obj)
+        //{ }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

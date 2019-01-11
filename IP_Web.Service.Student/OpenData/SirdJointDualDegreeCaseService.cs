@@ -9,19 +9,13 @@ using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 
-
 namespace IP_Web.Service.Student.OpenData
 {
     public class SirdJointDualDegreeCaseService : ReadOnlyReportService<SirdJointDualDegreeCaseViewModel, OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW>, ISirdJointDualDegreeCaseService
     {
-        public SirdJointDualDegreeCaseService()
-            : this(new SirdJointDualDegreeCase())
+        public SirdJointDualDegreeCaseService() : base(new SirdJointDualDegreeCase())
         {
         }
-
-        public SirdJointDualDegreeCaseService(SirdJointDualDegreeCase obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

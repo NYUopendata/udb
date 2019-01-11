@@ -14,14 +14,9 @@ namespace IP_Web.Service.Finance.OpenData
     public class AccountingPrivateFinancialStatusFollowUpService : ReadOnlyReportService<AccountingPrivateFinancialStatusFollowUpViewModel, OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW>
         , IAccountingPrivateFinancialStatusFollowUpService
     {
-        public AccountingPrivateFinancialStatusFollowUpService()
-            : this(new AccountingPrivateFinancialStatusFollowUp())
+        public AccountingPrivateFinancialStatusFollowUpService() : base(new AccountingPrivateFinancialStatusFollowUp())
         {
         }
-
-        public AccountingPrivateFinancialStatusFollowUpService(AccountingPrivateFinancialStatusFollowUp obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

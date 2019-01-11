@@ -13,14 +13,9 @@ namespace IP_Web.Service.Research.OpenData
 {
     public class SirdIntellectualPropertyUseService : ReadOnlyReportService<SirdIntellectualPropertyUseViewModel, OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW>, ISirdIntellectualPropertyUseService
     {
-        public SirdIntellectualPropertyUseService()
-            : this(new SirdIntellectualPropertyUse())
+        public SirdIntellectualPropertyUseService() : base(new SirdIntellectualPropertyUse())
         {
         }
-
-        public SirdIntellectualPropertyUseService(SirdIntellectualPropertyUse obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

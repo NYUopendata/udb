@@ -13,14 +13,9 @@ namespace IP_Web.Service.Finance.OpenData
 {
     public class AccountingPublicFinanceRatioService : ReadOnlyReportService<AccountingPublicFinanceRatioViewModel, OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW>, IAccountingPublicFinanceRatioService
     {
-        public AccountingPublicFinanceRatioService()
-            : this(new AccountingPublicFinanceRatio())
+        public AccountingPublicFinanceRatioService() : base(new AccountingPublicFinanceRatio())
         {
         }
-
-        public AccountingPublicFinanceRatioService(AccountingPublicFinanceRatio obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

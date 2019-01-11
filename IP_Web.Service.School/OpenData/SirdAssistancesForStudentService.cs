@@ -13,14 +13,9 @@ namespace IP_Web.Service.School.OpenData
 {
     public class SirdAssistancesForStudentService : ReadOnlyReportService<SirdAssistancesForStudentViewModel, OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW>, ISirdAssistancesForStudentService
     {
-        public SirdAssistancesForStudentService()
-            : this(new SirdAssistancesForStudent())
+        public SirdAssistancesForStudentService() : base(new SirdAssistancesForStudent())
         {
         }
-
-        public SirdAssistancesForStudentService(SirdAssistancesForStudent obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

@@ -13,14 +13,9 @@ namespace IP_Web.Service.Finance.OpenData
 {
     public class AccountingPrivateCurrentExpenditureService : ReadOnlyReportService<AccountingPrivateCurrentExpenditureViewModel, OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW>, IAccountingPrivateCurrentExpenditureService
     {
-        public AccountingPrivateCurrentExpenditureService()
-            : this(new AccountingPrivateCurrentExpenditure())
+        public AccountingPrivateCurrentExpenditureService() : base(new AccountingPrivateCurrentExpenditure())
         {
         }
-
-        public AccountingPrivateCurrentExpenditureService(AccountingPrivateCurrentExpenditure obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

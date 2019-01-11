@@ -22,7 +22,7 @@ namespace OpenInfoUnitTestProject.ServiceLayer.Student
             //Arrang
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("Test");
-            SirdStudySituationMinorService student = new SirdStudySituationMinorService(new SirdStudySituationMinor());
+            SirdStudySituationMinorService student = new SirdStudySituationMinorService();
             UniversityMtlService University = new UniversityMtlService(new UniversityMtl(), new UniversityMtlLog());
             SirdStudySituationMinorParameterRequest Param = new SirdStudySituationMinorParameterRequest();
             //Act

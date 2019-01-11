@@ -14,14 +14,9 @@ namespace IP_Web.Service.School.OpenData
     public class SirdIRWebsiteListService : ReadOnlyReportService<SirdIRWebsiteListViewModel, OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VIEW>
         , ISirdIRWebsiteListService
     {
-        public SirdIRWebsiteListService()
-            : this(new SirdIRWebsiteList())
+        public SirdIRWebsiteListService() : base(new SirdIRWebsiteList())
         {
         }
-
-        public SirdIRWebsiteListService(SirdIRWebsiteList obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

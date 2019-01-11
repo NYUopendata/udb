@@ -11,19 +11,13 @@ using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Service.Student.OpenData.ToruCard;
 using System.Web;
 
-
 namespace IP_Web.Service.Student.OpenData
 {
     public class StatSuspendStudentService : ReadOnlyReportService<StatSuspendStudentViewModel, OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW>, IStatSuspendStudentService
     {
-        public StatSuspendStudentService()
-            : this(new StatSuspendStudent())
+        public StatSuspendStudentService() : base(new StatSuspendStudent())
         {
         }
-
-        public StatSuspendStudentService(StatSuspendStudent obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

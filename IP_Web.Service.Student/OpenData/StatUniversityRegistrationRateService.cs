@@ -11,19 +11,13 @@ using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.Service.Student.OpenData.ToruCard;
 using System.Web;
 
-
 namespace IP_Web.Service.Student.OpenData
 {
     public class StatUniversityRegistrationRateService : ReadOnlyReportService<StatUniversityRegistrationRateViewModel, OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW>, IStatUniversityRegistrationRateService
     {
-        public StatUniversityRegistrationRateService()
-            : this(new StatUniversityRegistrationRate())
+        public StatUniversityRegistrationRateService() : base(new StatUniversityRegistrationRate())
         {
         }
-
-        public StatUniversityRegistrationRateService(StatUniversityRegistrationRate obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

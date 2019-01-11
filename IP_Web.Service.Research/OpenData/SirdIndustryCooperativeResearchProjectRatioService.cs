@@ -14,14 +14,9 @@ namespace IP_Web.Service.Research.OpenData
     public class SirdIndustryCooperativeResearchProjectRatioService : ReadOnlyReportService<SirdIndustryCooperativeResearchProjectRatioViewModel, OPENDATA_SIRD_R_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW>
         , ISirdIndustryCooperativeResearchProjectRatioService
     {
-        public SirdIndustryCooperativeResearchProjectRatioService()
-            : this(new SirdIndustryCooperativeResearchProjectRatio())
+        public SirdIndustryCooperativeResearchProjectRatioService() : base(new SirdIndustryCooperativeResearchProjectRatio())
         {
         }
-
-        public SirdIndustryCooperativeResearchProjectRatioService(SirdIndustryCooperativeResearchProjectRatio obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

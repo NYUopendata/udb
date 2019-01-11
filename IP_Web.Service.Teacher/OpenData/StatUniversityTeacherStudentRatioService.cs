@@ -13,14 +13,9 @@ namespace IP_Web.Service.Teacher.OpenData
 {
     public class StatUniversityTeacherStudentRatioService : ReadOnlyReportService<StatUniversityTeacherStudentRatioViewModel, OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDENT_RATIO_REPORT_VIEW>, IStatUniversityTeacherStudentRatioService
     {
-        public StatUniversityTeacherStudentRatioService()
-            : this(new StatUniversityTeacherStudentRatio())
+        public StatUniversityTeacherStudentRatioService() : base(new StatUniversityTeacherStudentRatio())
         {
         }
-
-        public StatUniversityTeacherStudentRatioService(StatUniversityTeacherStudentRatio obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

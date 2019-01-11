@@ -13,14 +13,9 @@ namespace IP_Web.Service.School.OpenData
 {
     public class StatStudentDormitoryService : ReadOnlyReportService<StatStudentDormitoryViewModel, OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW>, IStatStudentDormitoryService
     {
-        public StatStudentDormitoryService()
-            : this(new StatStudentDormitory())
+        public StatStudentDormitoryService() : base(new StatStudentDormitory())
         {
         }
-
-        public StatStudentDormitoryService(StatStudentDormitory obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

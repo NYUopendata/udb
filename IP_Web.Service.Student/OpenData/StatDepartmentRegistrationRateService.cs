@@ -15,14 +15,9 @@ namespace IP_Web.Service.Student.OpenData
 {
     public class StatDepartmentRegistrationRateService : ReadOnlyReportService<StatDepartmentRegistrationRateViewModel, OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW>, IStatDepartmentRegistrationRateService
     {
-        public StatDepartmentRegistrationRateService()
-            : this(new StatDepartmentRegistrationRate())
+        public StatDepartmentRegistrationRateService() : base(new StatDepartmentRegistrationRate())
         {
         }
-
-        public StatDepartmentRegistrationRateService(StatDepartmentRegistrationRate obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

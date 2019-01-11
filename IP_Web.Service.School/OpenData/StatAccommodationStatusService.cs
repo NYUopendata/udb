@@ -6,23 +6,18 @@ using IP_Web.Service.School.OpenData.Interface;
 using IP_Web.Service.School.OpenData.ToruCard;
 using IP_Web.Service.School.OpenData.ViewModel;
 using IP_Web.Service.School.OpenDataPageParameter;
-using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using IP_Web.Domain.Helper.PageParameter;
 
 namespace IP_Web.Service.School.OpenData
 {
     public class StatAccommodationStatusService : ReadOnlyReportService<StatAccommodationStatusViewModel, OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW>, IStatAccommodationStatusService
     {
-        public StatAccommodationStatusService()
-            : this(new StatAccommodationStatus())
+        public StatAccommodationStatusService() : base(new StatAccommodationStatus())
         {
         }
-
-        public StatAccommodationStatusService(StatAccommodationStatus obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
@@ -70,7 +65,7 @@ namespace IP_Web.Service.School.OpenData
             IEnumerable<StatAccommodationStatusViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                parameters = JsonConvert.DeserializeObject<StatAccommodationStatusParameterRequest>(Parameter);
+                parameters = ParameterTranslate.Deserialize<StatAccommodationStatusParameterRequest>(Parameter);
                 if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
                 {
                     try

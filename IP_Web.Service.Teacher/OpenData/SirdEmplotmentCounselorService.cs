@@ -15,14 +15,9 @@ namespace IP_Web.Service.Teacher.OpenData
 {
     public class SirdEmplotmentCounselorService : ReadOnlyReportService<SirdEmplotmentCounselorViewModel, OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW>, ISirdEmplotmentCounselorService
     {
-        public SirdEmplotmentCounselorService()
-            : this(new SirdEmplotmentCounselor())
+        public SirdEmplotmentCounselorService() : base(new SirdEmplotmentCounselor())
         {
         }
-
-        public SirdEmplotmentCounselorService(SirdEmplotmentCounselor obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

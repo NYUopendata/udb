@@ -13,14 +13,9 @@ namespace IP_Web.Service.Finance.OpenData
 {
     public class AccountingPublicFinancialStatusService : ReadOnlyReportService<AccountingPublicFinancialStatusViewModel, OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW>, IAccountingPublicFinancialStatusService
     {
-        public AccountingPublicFinancialStatusService()
-            : this(new AccountingPublicFinancialStatus())
+        public AccountingPublicFinancialStatusService() : base(new AccountingPublicFinancialStatus())
         {
         }
-
-        public AccountingPublicFinancialStatusService(AccountingPublicFinancialStatus obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

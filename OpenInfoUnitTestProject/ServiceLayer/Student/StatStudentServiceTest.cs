@@ -25,7 +25,7 @@ namespace OpenInfoUnitTestProject.ServiceLayer.Student
             //Arrang
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("Test");
-            StatStudentService student = new StatStudentService(new StatStudent());
+            StatStudentService student = new StatStudentService();
             //string[] YearList = { "106", "105" };
 
             //Act
@@ -48,7 +48,7 @@ namespace OpenInfoUnitTestProject.ServiceLayer.Student
             //Arrang
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("Test");
-            StatStudentService student = new StatStudentService(new StatStudent());
+            StatStudentService student = new StatStudentService();
             string[] UniversityIdList = { "0001", "0002" };
 
             //Act
@@ -70,7 +70,7 @@ namespace OpenInfoUnitTestProject.ServiceLayer.Student
             //Arrang
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("Test");
-            StatStudentService student = new StatStudentService(new StatStudent());
+            StatStudentService student = new StatStudentService();
             UniversityMtlService University = new UniversityMtlService(new UniversityMtl(), new UniversityMtlLog());
             StudentParameterRequest Param = new StudentParameterRequest();
 

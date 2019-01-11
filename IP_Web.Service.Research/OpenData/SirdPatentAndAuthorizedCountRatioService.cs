@@ -13,14 +13,9 @@ namespace IP_Web.Service.Research.OpenData
 {
     public class SirdPatentAndAuthorizedCountRatioService : ReadOnlyReportService<SirdPatentAndAuthorizedCountRatioViewModel, OPENDATA_R_SIRD_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW>, ISirdPatentAndAuthorizedCountRatioService
     {
-        public SirdPatentAndAuthorizedCountRatioService()
-            : this(new SirdPatentAndAuthorizedCountRatio())
+        public SirdPatentAndAuthorizedCountRatioService() : base(new SirdPatentAndAuthorizedCountRatio())
         {
         }
-
-        public SirdPatentAndAuthorizedCountRatioService(SirdPatentAndAuthorizedCountRatio obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

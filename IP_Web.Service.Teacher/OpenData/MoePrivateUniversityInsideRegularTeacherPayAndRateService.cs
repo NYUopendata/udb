@@ -13,14 +13,9 @@ namespace IP_Web.Service.Teacher.OpenData
 {
     public class MoePrivateUniversityInsideRegularTeacherPayAndRateService : ReadOnlyReportService<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW>, IMoePrivateUniversityInsideRegularTeacherPayAndRateService
     {
-        public MoePrivateUniversityInsideRegularTeacherPayAndRateService()
-            : this(new MoePrivateUniversityInsideRegularTeacherPayAndRate())
+        public MoePrivateUniversityInsideRegularTeacherPayAndRateService() : base(new MoePrivateUniversityInsideRegularTeacherPayAndRate())
         {
         }
-
-        public MoePrivateUniversityInsideRegularTeacherPayAndRateService(MoePrivateUniversityInsideRegularTeacherPayAndRate obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

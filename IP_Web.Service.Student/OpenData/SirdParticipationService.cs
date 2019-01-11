@@ -9,20 +9,14 @@ using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 
-
 namespace IP_Web.Service.Student.OpenData
 {
     public class SirdParticipationService : ReadOnlyReportService<SirdParticipationViewModel, OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW>
         , ISirdParticipationService
     {
-        public SirdParticipationService()
-            : this(new SirdParticipation())
+        public SirdParticipationService() : base(new SirdParticipation())
         {
         }
-
-        public SirdParticipationService(SirdParticipation obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

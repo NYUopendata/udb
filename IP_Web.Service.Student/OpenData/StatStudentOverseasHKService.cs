@@ -11,25 +11,13 @@ using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 
-
 namespace IP_Web.Service.Student.OpenData
 {
     public class StatStudentOverseasHKService : ReadOnlyReportService<StatStudentOverseasHKViewModel, OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW>, IStatStudentOverseasHKService
     {
-        public StatStudentOverseasHKService()
-            : this(new StatStudentOverseasHK())
+        public StatStudentOverseasHKService() : base(new StatStudentOverseasHK())
         {
         }
-
-        public StatStudentOverseasHKService(StatStudentOverseasHK obj)
-            : base(obj)
-        { }
-
-        //public override StatStudentOverseasHKViewModel GetSingle(string pk)
-        //{
-        //    StatStudentOverseasHKViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-        //    return model;
-        //}
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

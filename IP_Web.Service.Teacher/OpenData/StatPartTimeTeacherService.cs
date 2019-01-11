@@ -15,14 +15,9 @@ namespace IP_Web.Service.Teacher.OpenData
 {
     public class StatPartTimeTeacherService : ReadOnlyReportService<StatPartTimeTeacherViewModel, OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW>, IStatPartTimeTeacherService
     {
-        public StatPartTimeTeacherService()
-            : this(new StatPartTimeTeacher())
+        public StatPartTimeTeacherService() : base(new StatPartTimeTeacher())
         {
         }
-
-        public StatPartTimeTeacherService(StatPartTimeTeacher obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

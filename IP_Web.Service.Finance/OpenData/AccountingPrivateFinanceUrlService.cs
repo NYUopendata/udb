@@ -18,14 +18,9 @@ namespace IP_Web.Service.Finance.OpenData
 {
     public class AccountingPrivateFinanceUrlService : ReadOnlyReportService<AccountingFinanceUrlViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>, IAccountingFinanceUrlService
     {
-        public AccountingPrivateFinanceUrlService()
-            : this(new AccountingFinanceUrl())
+        public AccountingPrivateFinanceUrlService() : base(new AccountingFinanceUrl())
         {
         }
-
-        public AccountingPrivateFinanceUrlService(AccountingFinanceUrl obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

@@ -9,20 +9,14 @@ using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 
-
 namespace IP_Web.Service.Student.OpenData
 {
     public class SirdFreshmanSourceService : ReadOnlyReportService<SirdFreshmanSourceViewModel, OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW>
         , ISirdFreshmanSourceService
     {
-        public SirdFreshmanSourceService()
-            : this(new SirdFreshmanSource())
+        public SirdFreshmanSourceService() : base(new SirdFreshmanSource())
         {
         }
-
-        public SirdFreshmanSourceService(SirdFreshmanSource obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

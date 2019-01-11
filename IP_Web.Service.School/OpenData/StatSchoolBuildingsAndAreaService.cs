@@ -13,14 +13,9 @@ namespace IP_Web.Service.School.OpenData
 {
     public class StatSchoolBuildingsAndAreaService : ReadOnlyReportService<StatSchoolBuildingsAndAreaViewModel, OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW>, IStatSchoolBuildingsAndAreaService
     {
-        public StatSchoolBuildingsAndAreaService()
-            : this(new StatSchoolBuildingsAndArea())
+        public StatSchoolBuildingsAndAreaService() : base(new StatSchoolBuildingsAndArea())
         {
         }
-
-        public StatSchoolBuildingsAndAreaService(StatSchoolBuildingsAndArea obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

@@ -15,14 +15,9 @@ namespace IP_Web.Service.Finance.OpenData
 {
     public class AccountingPrivateTuitionsFeesIncomeService : ReadOnlyReportService<AccountingTuitionsFeesIncomeViewModel, OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW>, IAccountingTuitionsFeesIncomeService
     {
-        public AccountingPrivateTuitionsFeesIncomeService()
-            : this(new AccountingTuitionsFeesIncome())
+        public AccountingPrivateTuitionsFeesIncomeService() : base(new AccountingTuitionsFeesIncome())
         {
         }
-
-        public AccountingPrivateTuitionsFeesIncomeService(AccountingTuitionsFeesIncome obj)
-    : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

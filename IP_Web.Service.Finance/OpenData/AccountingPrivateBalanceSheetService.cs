@@ -15,14 +15,9 @@ namespace IP_Web.Service.Finance.OpenData
 {
     public class AccountingPrivateBalanceSheetService : ReadOnlyReportService<AccountingBalanceSheetViewModel, OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW>, IAccountingBalanceSheetService
     {
-        public AccountingPrivateBalanceSheetService()
-            : this(new AccountingBalanceSheet())
+        public AccountingPrivateBalanceSheetService() : base(new AccountingBalanceSheet())
         {
         }
-
-        public AccountingPrivateBalanceSheetService(AccountingBalanceSheet obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

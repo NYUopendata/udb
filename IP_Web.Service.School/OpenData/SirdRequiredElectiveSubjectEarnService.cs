@@ -13,14 +13,9 @@ namespace IP_Web.Service.School.OpenData
 {
     public class SirdRequiredElectiveSubjectEarnService : ReadOnlyReportService<SirdRequiredElectiveSubjectEarnViewModel, OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW>, ISirdRequiredElectiveSubjectEarnService
     {
-        public SirdRequiredElectiveSubjectEarnService()
-            : this(new SirdRequiredElectiveSubjectEarn())
+        public SirdRequiredElectiveSubjectEarnService() : base(new SirdRequiredElectiveSubjectEarn())
         {
         }
-
-        public SirdRequiredElectiveSubjectEarnService(SirdRequiredElectiveSubjectEarn obj)
-            : base(obj)
-        { }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
