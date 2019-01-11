@@ -10,11 +10,16 @@ using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Service.Student.OpenData.ToruCard;
 using System.Web;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Service.Student.OpenData
 {
     public class SirdStudySituationInterscholasticService : ReadOnlyReportService<SirdStudySituationInterscholasticViewModel, OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW>, ISirdStudySituationInterscholasticService
     {
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
+
         public SirdStudySituationInterscholasticService() : base(new SirdStudySituationInterscholastic())
         {
         }
@@ -63,17 +68,9 @@ namespace IP_Web.Service.Student.OpenData
             if (!string.IsNullOrEmpty(Parameter))
             {
                 parameters = ParameterTranslate.Deserialize<SirdStudySituationInterscholasticParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
+                parameters.AuditStatus = parameters.AuditStatus ?? "N";
+                if (ReportOperator.IsReportAuditOperator(ExportSheetFormName(true), HttpContext.Current.User.Identity.Name) && parameters.AuditStatus.Equals("Y"))
+                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.Semester != null && parameters.Semester.Length > 0)

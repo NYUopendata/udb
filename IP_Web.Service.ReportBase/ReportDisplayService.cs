@@ -18,14 +18,9 @@ namespace IP_Web.Service.ReportBase
 {
     public class ReportDisplayService : ServiceBase<ReportDisplayViewModel, SBR_REPORT_DISPLAY, ReportDisplay, SBR_REPORT_DISPLAY_LOG>, IReportDisplayService
     {
-        public ReportDisplayService()
-            : this(new ReportDisplay(), new ReportDisplayLog())
+        public ReportDisplayService() : base(new ReportDisplay(), new ReportDisplayLog())
         {
         }
-
-        public ReportDisplayService(ReportDisplay rptgroup, ReportDisplayLog log)
-            : base(rptgroup, log)
-        { }
 
         public override IResult Validation(ReportDisplayViewModel entity)
         {

@@ -78,7 +78,7 @@ namespace IP_Web.Service.ReportBase
             return model;
         }
 
-        public bool IsReportAuditOperator(string ControllerName, string UserName)
+        public bool IsReportAuditOperator(string ReportName, string UserName)
         {
             List<ReportOperatorViewModel> resultTable;
             using (IPEntities db = (IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))
@@ -86,7 +86,8 @@ namespace IP_Web.Service.ReportBase
                 var query = (from tblReportOperator in db.SBR_REPORT_OPERATOR
                              join tblReportDisplay in db.SBR_REPORT_DISPLAY on tblReportOperator.REPORT_DISPLAY_KEY equals tblReportDisplay.REPORT_DISPLAY_KEY
                              join tblUserGroup in db.SYS_B_USER_GROUP on tblReportOperator.OPERATOR_KEY equals tblUserGroup.USER_GROUP_KEY
-                             join tblUser in db.SYS_B_USER on tblUserGroup.USER_GROUP_KEY equals tblUser.USER_KEY
+                             join tblUserGroupMatch in db.SYS_B_USER_GROUP_MATCH on tblUserGroup.USER_GROUP_KEY equals tblUserGroupMatch.USER_GROUP_KEY
+                             join tblUser in db.SYS_B_USER on tblUserGroupMatch.USER_KEY equals tblUser.USER_KEY
                              where tblReportOperator.ACTIVE.Equals("Y") && tblReportOperator.OPERATOR_TYPE.Equals("Group")
                              select new ReportOperatorViewModel()
                              {
@@ -108,7 +109,7 @@ namespace IP_Web.Service.ReportBase
                 resultTable = query.ToList();
                 db.Dispose();
             }
-            return resultTable.Any(x => x.REPORT_ID.Equals(ControllerName) && x.USER_NAME.Equals(UserName));
+            return resultTable.Any(x => x.REPORT_NAME.Equals(ReportName) && x.USER_NAME.Equals(UserName));
         }
     }
 }

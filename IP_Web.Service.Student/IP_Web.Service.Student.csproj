@@ -201,6 +201,10 @@
       <Project>{0bc450fa-76f7-4206-8a9a-cd5fcaf55689}</Project>
       <Name>IP_Web.Domain.Student</Name>
     </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Service.ReportBase\IP_Web.Service.ReportBase.csproj">
+      <Project>{87E5C060-8968-44E1-8117-40F646558157}</Project>
+      <Name>IP_Web.Service.ReportBase</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
