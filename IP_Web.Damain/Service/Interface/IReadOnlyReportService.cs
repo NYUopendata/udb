@@ -16,11 +16,11 @@ namespace IP_Web.Domain.Service.Interface
     {
         string[] ExportStatisticalDefinition(bool IsAuthenticated);
 
-        string[] ExportSheetHeader(bool IsAuthenticated);
+        string[] ExportSheetHeader(string ReportId);
 
         string[] ExportSheetColumn(bool IsAuthenticated);
 
-        string ExportSheetFormName(bool IsAuthenticated);
+        string ExportSheetFormName(string ReportId);
     }
 
     public interface IReportTourCard

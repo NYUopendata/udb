@@ -7,6 +7,6 @@ namespace IP_Web.Service.ReportBase.Interface
 {
     public interface IReportDisplayService : IService<ReportDisplayViewModel, SBR_REPORT_DISPLAY, IReportDisplay>, IServiceLog<ReportDisplayViewModel, SBR_REPORT_DISPLAY_LOG>
     {
-        string ReportName(string ControllerName);
+        string GetReportName(string ControllerName);
     }
 }

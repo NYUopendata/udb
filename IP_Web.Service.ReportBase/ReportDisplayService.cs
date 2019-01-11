@@ -78,7 +78,7 @@ namespace IP_Web.Service.ReportBase
             return model;
         }
 
-        public string ReportName(string ControllerName)
+        public string GetReportName(string ControllerName)
         {
             return GetAll().Where(x => x.REPORT_ID.Equals(ControllerName)).SingleOrDefault().REPORT_NAME;
         }
