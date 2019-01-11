@@ -3,7 +3,7 @@ using IP_Web.Service.Research.OpenData.ViewModel;
 
 namespace IP_Web.Service.Research.OpenData.Interface
 {
-    public interface ISirdRegularTeacherSurveyProjectFundsService : IReadOnlyReportService<SirdRegularTeacherSurveyProjectFundsViewModel>, IReportBaseSetting
+    public interface ISirdRegularTeacherSurveyProjectFundsService : IReadOnlyReportService<SirdRegularTeacherSurveyProjectFundsViewModel>
     {
     }
 }

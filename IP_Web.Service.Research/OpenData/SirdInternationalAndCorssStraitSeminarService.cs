@@ -8,17 +8,22 @@ using IP_Web.Service.Research.OpenData.ViewModel;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Service.Research.OpenData
 {
     public class SirdInternationalAndCorssStraitSeminarService : ReadOnlyReportService<SirdInternationalAndCorssStraitSeminarViewModel, OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW>
         , ISirdInternationalAndCorssStraitSeminarService
     {
-        public SirdInternationalAndCorssStraitSeminarService() : base(new SirdInternationalAndCorssStraitSeminar())
+		private IReportOperatorService ReportOperator => new ReportOperatorService();
+		private IReportDisplayService ReportDisplay => new ReportDisplayService();
+
+		public SirdInternationalAndCorssStraitSeminarService() : base(new SirdInternationalAndCorssStraitSeminar())
         {
         }
 
-        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
+		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items =  { " "
                                                       , "統計說明"
@@ -34,45 +39,33 @@ namespace IP_Web.Service.Research.OpenData
             return arStats_Items;
         }
 
-        public string[] ExportSheetHeader(bool IsAuthenticated)
-        {
-            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "合作學校國別(地區)區域別"
+		public override string[] ExportSheetHeader => new string[]  { ExportSheetFormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "合作學校國別(地區)區域別"
                         , "與國外及兩岸大學建立姊妹校數"/*, "建立跨國學位合作(雙聯學制)學校數"*/
 					, "與國外及兩岸學校進行學術合作交流計畫件數", "與國外及兩岸學校進行學術合作交流計畫金額" };
-            return sheet_header;
-        }
+         
 
-        public string[] ExportSheetColumn(bool IsAuthenticated)
+		public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","AREA", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT"
                         };
             return columnList;
         }
 
-        public string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "研7. 學校辦理國際及兩岸學術交流活動統計-以「校」統計";
-        }
+		public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
 
-        public override IEnumerable<SirdInternationalAndCorssStraitSeminarViewModel> FilterExecuting(string Parameter)
+		public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
+
+
+		public override IEnumerable<SirdInternationalAndCorssStraitSeminarViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdInternationalAndCorssStraitSeminarViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+            IEnumerable<SirdInternationalAndCorssStraitSeminarViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdInternationalAndCorssStraitSeminarParameterRequest parameters =
               ParameterTranslate.Deserialize<SirdInternationalAndCorssStraitSeminarParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
-                if (parameters.Year != null && parameters.Year.Length > 0)
+				if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+					FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
+				if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
                     FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));

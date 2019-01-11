@@ -8,17 +8,22 @@ using IP_Web.Service.Research.OpenData.ViewModel;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Service.Research.OpenData
 {
     public class SirdIndustryCooperativeResearchProjectRatioService : ReadOnlyReportService<SirdIndustryCooperativeResearchProjectRatioViewModel, OPENDATA_SIRD_R_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW>
         , ISirdIndustryCooperativeResearchProjectRatioService
     {
-        public SirdIndustryCooperativeResearchProjectRatioService() : base(new SirdIndustryCooperativeResearchProjectRatio())
+		private IReportOperatorService ReportOperator => new ReportOperatorService();
+		private IReportDisplayService ReportDisplay => new ReportDisplayService();
+
+		public SirdIndustryCooperativeResearchProjectRatioService() : base(new SirdIndustryCooperativeResearchProjectRatio())
         {
         }
 
-        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
+		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items = {" "
                                                     , "統計說明"
@@ -49,43 +54,31 @@ namespace IP_Web.Service.Research.OpenData
             return arStats_Items;
         }
 
-        public string[] ExportSheetHeader(bool IsAuthenticated)
-        {
-            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "專任教師數","全校總經費(單位：元)", "學校承接計畫經費(單位：元)-小計", "學校承接計畫經費(單位：元)-政府部門資助"
+		public override string[] ExportSheetHeader => new string[]  { ExportSheetFormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "專任教師數","全校總經費(單位：元)", "學校承接計畫經費(單位：元)-小計", "學校承接計畫經費(單位：元)-政府部門資助"
                     , "學校承接計畫經費(單位：元)-企業部門資助", "學校承接計畫經費(單位：元)-其他單位資助","承接計畫總經費佔全校總經費比率(%)","專任教師每師平均承接計畫總經費(單位：元)" };
-            return sheet_header;
-        }
+          
 
-        public string[] ExportSheetColumn(bool IsAuthenticated)
+		public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "TOTAL_FUNDS", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "FUNDS_RATIO", "D_10_COUNT" };
             return columnList;
         }
 
-        public string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "研1.學校承接各單位資助「各類計畫經費」及其每師平均承接金額-以「校」統計";
-        }
+		public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
 
-        public override IEnumerable<SirdIndustryCooperativeResearchProjectRatioViewModel> FilterExecuting(string Parameter)
+		public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
+
+
+		public override IEnumerable<SirdIndustryCooperativeResearchProjectRatioViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdIndustryCooperativeResearchProjectRatioViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+            IEnumerable<SirdIndustryCooperativeResearchProjectRatioViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdIndustryCooperativeResearchProjectRatioParameterRequest parameters =
               ParameterTranslate.Deserialize<SirdIndustryCooperativeResearchProjectRatioParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
-                if (parameters.Year != null && parameters.Year.Length > 0)
+				if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+					FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
+				if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
                     FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));

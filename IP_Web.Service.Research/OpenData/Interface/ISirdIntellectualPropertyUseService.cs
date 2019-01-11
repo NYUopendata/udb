@@ -3,7 +3,7 @@ using IP_Web.Service.Research.OpenData.ViewModel;
 
 namespace IP_Web.Service.Research.OpenData.Interface
 {
-    public interface ISirdIntellectualPropertyUseService : IReadOnlyReportService<SirdIntellectualPropertyUseViewModel>, IReportBaseSetting
+    public interface ISirdIntellectualPropertyUseService : IReadOnlyReportService<SirdIntellectualPropertyUseViewModel>
     {
     }
 }

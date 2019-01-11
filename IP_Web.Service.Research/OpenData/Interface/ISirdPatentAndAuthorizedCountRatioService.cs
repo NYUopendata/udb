@@ -3,7 +3,7 @@ using IP_Web.Service.Research.OpenData.ViewModel;
 
 namespace IP_Web.Service.Research.OpenData.Interface
 {
-    public interface ISirdPatentAndAuthorizedCountRatioService : IReadOnlyReportService<SirdPatentAndAuthorizedCountRatioViewModel>, IReportBaseSetting
+    public interface ISirdPatentAndAuthorizedCountRatioService : IReadOnlyReportService<SirdPatentAndAuthorizedCountRatioViewModel>
     {
     }
 }
