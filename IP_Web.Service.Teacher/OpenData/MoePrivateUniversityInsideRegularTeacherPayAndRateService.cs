@@ -1,18 +1,22 @@
 ﻿using IP_Web.DataAccess.Heip;
+using IP_Web.Domain.Helper.PageParameter;
+using IP_Web.Domain.Service.Report;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 using IP_Web.Domain.Teacher.OpenData;
 using IP_Web.Service.Teacher.OpenData.Interface;
 using IP_Web.Service.Teacher.OpenData.ViewModel;
+using IP_Web.Service.Teacher.PageParameter;
 using System.Collections.Generic;
 using System.Linq;
-using IP_Web.Service.Teacher.PageParameter;
-using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
-using IP_Web.Domain.Service.Report;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
     public class MoePrivateUniversityInsideRegularTeacherPayAndRateService : ReadOnlyReportService<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW>, IMoePrivateUniversityInsideRegularTeacherPayAndRateService
     {
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+
         public MoePrivateUniversityInsideRegularTeacherPayAndRateService() : base(new MoePrivateUniversityInsideRegularTeacherPayAndRate())
         {
         }
@@ -70,17 +74,8 @@ namespace IP_Web.Service.Teacher.OpenData
             if (!string.IsNullOrEmpty(Parameter))
             {
                 parameters = ParameterTranslate.Deserialize<MoePrivateUniversityInsideRegularTeacherPayAndRateParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
+                if (ReportOperator.IsReportAuditOperator(ExportSheetFormName(true), HttpContext.Current.User.Identity.Name))
+                    FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 //if (parameters.Semester != null && parameters.Semester.Length > 0)

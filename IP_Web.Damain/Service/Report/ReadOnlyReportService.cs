@@ -9,6 +9,11 @@ using System.Linq.Expressions;
 
 namespace IP_Web.Domain.Service.Report
 {
+    public abstract class ReadOnlyReportService<TViewModel> : IReadOnlyReportService<TViewModel>
+    {
+        public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter);
+    }
+
     public abstract class ReadOnlyReportService<TViewModel, TEntity> : IReadOnlyService<TViewModel, TEntity>, IReadOnlyReportService<TViewModel>
     where TEntity : class
     {

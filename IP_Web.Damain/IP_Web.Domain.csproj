@@ -128,6 +128,7 @@
     <Compile Include="Service\Interface\IEditBaseService.cs" />
     <Compile Include="Service\Interface\IFormCommand.cs" />
     <Compile Include="Service\Interface\IFormValidation.cs" />
+    <Compile Include="Service\Interface\IMemoryReadOnlyService.cs" />
     <Compile Include="Service\Interface\IReadOnlyAppService.cs" />
     <Compile Include="Service\Interface\IReadOnlyReportService.cs" />
     <Compile Include="Service\Interface\IReadOnlyService.cs" />
