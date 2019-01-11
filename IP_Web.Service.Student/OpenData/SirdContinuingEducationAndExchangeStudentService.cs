@@ -10,18 +10,19 @@ using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Service.Student.OpenData.ToruCard;
 using System.Web;
 using IP_Web.Domain.Service.Report;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Service.Student.OpenData
 {
     public class SirdContinuingEducationAndExchangeStudentService : ReadOnlyReportService<SirdContinuingEducationAndExchangeStudentViewModel, OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW>, ISirdContinuingEducationAndExchangeStudentService
     {
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
+
         public SirdContinuingEducationAndExchangeStudentService() : base(new SirdContinuingEducationAndExchangeStudent())
         {
         }
-
-        //public SirdContinuingEducationAndExchangeStudentService(SirdContinuingEducationAndExchangeStudent obj)
-        //    : base(obj)
-        //{ }
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
@@ -47,9 +48,7 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public string[] ExportSheetHeader(bool IsAuthenticated)
-        {
-            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated)
+        public string[] ExportSheetHeader => new string[]  {ExportSheetFormName
                     ,"學年度","學期"
                     , "設立別", "學校類別"
                     ,"學校統計處代碼",  "學校名稱","系所代碼", "系所名稱", "學制班別(日間)"
@@ -62,8 +61,6 @@ namespace IP_Web.Service.Student.OpenData
                     ,"本國學生出國進修交流未滿1學期(修讀學分)人數男"
                     ,"本國學生出國進修交流未滿1學期(修讀學分)人數女"
                 };
-            return sheet_header;
-        }
 
         public string[] ExportSheetColumn(bool IsAuthenticated)
         {
@@ -77,30 +74,19 @@ namespace IP_Web.Service.Student.OpenData
             return columnList;
         }
 
-        public string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "學5.日間學制本國學生出國進修交流人數-以「系(所)」統計";
-        }
+        public string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
 
         private SirdContinuingEducationAndExchangeStudentParameterRequest parameters;
 
         public override IEnumerable<SirdContinuingEducationAndExchangeStudentViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdContinuingEducationAndExchangeStudentViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+            IEnumerable<SirdContinuingEducationAndExchangeStudentViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 parameters = ParameterTranslate.Deserialize<SirdContinuingEducationAndExchangeStudentParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
+                parameters.AuditStatus = parameters.AuditStatus ?? "N";
+                if (ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name) && parameters.AuditStatus.Equals("Y"))
+                    FilterData = base.GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.Semester != null && parameters.Semester.Length > 0)

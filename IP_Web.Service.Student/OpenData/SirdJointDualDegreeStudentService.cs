@@ -8,11 +8,16 @@ using System.Linq;
 using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Service.Student.OpenData
 {
     public class SirdJointDualDegreeStudentService : ReadOnlyReportService<SirdJointDualDegreeStudentViewModel, OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW>, ISirdJointDualDegreeStudentService
     {
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
+
         public SirdJointDualDegreeStudentService() : base(new SirdJointDualDegreeStudent())
         {
         }
@@ -40,17 +45,11 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public string[] ExportSheetHeader(bool IsAuthenticated)
-        {
-            string[] sheet_header =  {
-                    ExportSheetFormName(IsAuthenticated),"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別(日間)"
+        public string[] ExportSheetHeader => new string[] {ExportSheetFormName,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別(日間)"
                     //,"在學學生數"
 					, "合作學校國家(地區)區域別"
                     , "修讀雙聯學制學生人數本國學生小計","修讀雙聯學制學生人數本國學生男","修讀雙聯學制學生人數本國學生女"
-                    , "修讀雙聯學制學生人數外國學生小計","修讀雙聯學制學生人數外國學生男","修讀雙聯學制學生人數外國學生女"
-                };
-            return sheet_header;
-        }
+                    , "修讀雙聯學制學生人數外國學生小計","修讀雙聯學制學生人數外國學生男","修讀雙聯學制學生人數外國學生女"};
 
         public string[] ExportSheetColumn(bool IsAuthenticated)
         {
@@ -63,28 +62,17 @@ namespace IP_Web.Service.Student.OpenData
             return columnList;
         }
 
-        public string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "學10.日間學制修讀雙聯學制學生數-以「系(所)」統計";
-        }
+        public string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
 
         public override IEnumerable<SirdJointDualDegreeStudentViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdJointDualDegreeStudentViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
+            IEnumerable<SirdJointDualDegreeStudentViewModel> FilterData = GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdJointDualDegreeStudentParameterRequest parameters = ParameterTranslate.Deserialize<SirdJointDualDegreeStudentParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
+                parameters.AuditStatus = parameters.AuditStatus ?? "N";
+                if (ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name) && parameters.AuditStatus.Equals("Y"))
+                    FilterData = base.GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.Semester != null && parameters.Semester.Length > 0)

@@ -52,12 +52,12 @@ namespace OpenData.Controllers.ReportBase
         /// <summary>
         /// 功能名稱
         /// </summary>
-        public string FormName => ReportBaseSetting.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
+        public string FormName => ReportBaseSetting.ExportSheetFormName;
 
         /// <summary>
         /// 匯出檔案表頭
         /// </summary>
-        public string[] SheetHeader => ReportBaseSetting.ExportSheetHeader(User.Identity.IsAuthenticated);
+        public string[] SheetHeader => ReportBaseSetting.ExportSheetHeader;
 
         /// <summary>
         /// 匯出檔案欄位

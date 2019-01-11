@@ -8,11 +8,16 @@ using System.Linq;
 using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Service.Student.OpenData
 {
     public class SirdJointDualDegreeCaseService : ReadOnlyReportService<SirdJointDualDegreeCaseViewModel, OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW>, ISirdJointDualDegreeCaseService
     {
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
+
         public SirdJointDualDegreeCaseService() : base(new SirdJointDualDegreeCase())
         {
         }
@@ -35,14 +40,9 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public string[] ExportSheetHeader(bool IsAuthenticated)
-        {
-            string[] sheet_header =  {
-                    ExportSheetFormName(IsAuthenticated),"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別"
-                    , "合作學校國家(地區)區域別", "雙聯合作案件數"
-                   };
-            return sheet_header;
-        }
+        public string[] ExportSheetHeader => new string[]  {
+                    ExportSheetFormName,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別"
+                    , "合作學校國家(地區)區域別", "雙聯合作案件數"};
 
         public string[] ExportSheetColumn(bool IsAuthenticated)
         {
@@ -52,28 +52,17 @@ namespace IP_Web.Service.Student.OpenData
             return columnList;
         }
 
-        public string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "學9.學校雙聯合作案件數-以「系(所)」統計";
-        }
+        public string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
 
         public override IEnumerable<SirdJointDualDegreeCaseViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdJointDualDegreeCaseViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
+            IEnumerable<SirdJointDualDegreeCaseViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdJointDualDegreeCaseParameterRequest parameters = ParameterTranslate.Deserialize<SirdJointDualDegreeCaseParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
+                parameters.AuditStatus = parameters.AuditStatus ?? "N";
+                if (ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name) && parameters.AuditStatus.Equals("Y"))
+                    FilterData = base.GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.Semester != null && parameters.Semester.Length > 0)

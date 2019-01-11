@@ -41,12 +41,9 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public string[] ExportSheetHeader(string ReportId)
-        {
-            string[] sheet_header =  {ExportSheetFormName(ReportId),"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別(日間)"
-                        , "修讀校際選課人次小計", "修讀校際選課人次男", "修讀校際選課人次女" };
-            return sheet_header;
-        }
+        public string[] ExportSheetHeader => new string[] {ExportSheetFormName
+            ,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱"
+            , "學制班別(日間)", "修讀校際選課人次小計", "修讀校際選課人次男", "修讀校際選課人次女" };
 
         public string[] ExportSheetColumn(bool IsAuthenticated)
         {
@@ -55,22 +52,19 @@ namespace IP_Web.Service.Student.OpenData
             return columnList;
         }
 
-        public string ExportSheetFormName(string ReportId)
-        {
-            return ReportDisplay.GetReportName(ReportId);
-        }
+        public string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
 
         private SirdStudySituationInterscholasticParameterRequest parameters;
 
         public override IEnumerable<SirdStudySituationInterscholasticViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdStudySituationInterscholasticViewModel> FilterData = GetAllbyMemory(GetType().ToString(), x => x.ACTIVE.Equals("Y"));
+            IEnumerable<SirdStudySituationInterscholasticViewModel> FilterData = GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 parameters = ParameterTranslate.Deserialize<SirdStudySituationInterscholasticParameterRequest>(Parameter);
                 parameters.AuditStatus = parameters.AuditStatus ?? "N";
-                if (ReportOperator.IsReportAuditOperator(GetType().ToString(), HttpContext.Current.User.Identity.Name) && parameters.AuditStatus.Equals("Y"))
-                    FilterData = base.GetAllbyMemory($"{GetType().ToString()}-{"Audit"}", x => x.ACTIVE.Equals("N"));
+                if (ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name) && parameters.AuditStatus.Equals("Y"))
+                    FilterData = base.GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.Semester != null && parameters.Semester.Length > 0)

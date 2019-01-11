@@ -11,6 +11,8 @@ namespace IP_Web.Domain.Service.Report
 {
     public abstract class ReadOnlyReportService<TViewModel> : IReadOnlyReportService<TViewModel>
     {
+        public string ServiceName => GetType().Name.Replace("Service", "").Trim();
+
         public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter);
     }
 
@@ -22,6 +24,8 @@ namespace IP_Web.Domain.Service.Report
         private IEnumerable<TViewModel> _FilterResult { get; set; }
 
         public IEnumerable<TViewModel> FilterResult => _FilterResult;
+
+        public string ServiceName => GetType().Name.Replace("Service", "").Trim();
 
         public ReadOnlyReportService(IReadOnlyRepository<TEntity> repository)
         {

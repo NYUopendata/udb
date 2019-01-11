@@ -10,11 +10,17 @@ using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Service.Student.OpenData.ToruCard;
 using System.Web;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Service.Student.OpenData
 {
     public class SirdStudySituationDoubleMajorService : ReadOnlyReportService<SirdStudySituationDoubleMajorViewModel, OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW>, ISirdStudySituationDoubleMajorService
     {
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
+
         public SirdStudySituationDoubleMajorService() : base(new SirdStudySituationDoubleMajor())
         {
         }
@@ -36,13 +42,9 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public string[] ExportSheetHeader(bool IsAuthenticated)
-        {
-            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度","學期", "設立別"
+        public string[] ExportSheetHeader => new string[] {ExportSheetFormName,"學年度","學期", "設立別"
                         , "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別", "修讀雙主修人次小計"
                     , "修讀雙主修人次男", "修讀雙主修人次女" };
-            return sheet_header;
-        }
 
         public string[] ExportSheetColumn(bool IsAuthenticated)
         {
@@ -50,30 +52,19 @@ namespace IP_Web.Service.Student.OpenData
             return columnList;
         }
 
-        public string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "學8.修讀雙主修人次-以「系(所)」統計";
-        }
+        public string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
 
         private SirdStudySituationDoubleMajorParameterRequest parameters;
 
         public override IEnumerable<SirdStudySituationDoubleMajorViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdStudySituationDoubleMajorViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+            IEnumerable<SirdStudySituationDoubleMajorViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 parameters = ParameterTranslate.Deserialize<SirdStudySituationDoubleMajorParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
+                parameters.AuditStatus = parameters.AuditStatus ?? "N";
+                if (ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name) && parameters.AuditStatus.Equals("Y"))
+                    FilterData = base.GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.Semester != null && parameters.Semester.Length > 0)
