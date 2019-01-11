@@ -61,9 +61,8 @@ namespace IP_Web.Service.Student.OpenData
             if (!string.IsNullOrEmpty(Parameter))
             {
                 parameters = ParameterTranslate.Deserialize<SirdFreshmanSourceParameterRequest>(Parameter);
-                parameters.AuditStatus = parameters.AuditStatus ?? "N";
-                if (IsReportAuditOperator && parameters.AuditStatus.Equals("Y"))
-                    FilterData = base.GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)

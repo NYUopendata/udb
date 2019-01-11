@@ -8,6 +8,8 @@ using IP_Web.Service.Teacher.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 using IP_Web.Domain.Service.Report;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
@@ -17,7 +19,10 @@ namespace IP_Web.Service.Teacher.OpenData
         {
         }
 
-        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
+
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items = new string[] {" "
                                                     , "統計說明"
@@ -36,16 +41,14 @@ namespace IP_Web.Service.Teacher.OpenData
             return arStats_Items;
         }
 
-        public string[] ExportSheetHeader(bool IsAuthenticated)
-        {
-            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "外籍專任教師-教師總數", "外籍專任教師-教師總數男"
-                    , "外籍專任教師-教師總數女", "外籍專任教師-教授男","外籍專任教師-教授女","外籍專任教師-副教授男","外籍專任教師-副教授女","外籍專任教師-助理教授男","外籍專任教師-助理教授女","外籍專任教師-講師男","外籍專任教師-講師女"
+        public override string[] ExportSheetHeader => new string[] {ExportSheetFormName
+            ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "外籍專任教師-教師總數", "外籍專任教師-教師總數男"
+                    , "外籍專任教師-教師總數女", "外籍專任教師-教授男","外籍專任教師-教授女","外籍專任教師-副教授男","外籍專任教師-副教授女"
+            ,"外籍專任教師-助理教授男","外籍專任教師-助理教授女","外籍專任教師-講師男","外籍專任教師-講師女"
                     ,"外籍專任教師-其他教師男","外籍專任教師-其他教師女"
                 };
-            return sheet_header;
-        }
 
-        public string[] ExportSheetColumn(bool IsAuthenticated)
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR","BUILD_TYPE_NAME","UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID","UNIVERSITY_NAME"
                                           ,"D_5_COUNT","D_6_COUNT","D_7_COUNT","D_8_COUNT","D_9_COUNT","D_10_COUNT","D_11_COUNT","D_12_COUNT","D_13_COUNT"
@@ -54,28 +57,18 @@ namespace IP_Web.Service.Teacher.OpenData
             return columnList;
         }
 
-        public string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "教3-2.外籍專任教師數-以「校」統計";
-        }
+        public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
+
+        public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
         public override IEnumerable<StatForeignTeacherUniversityViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<StatForeignTeacherUniversityViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
+            IEnumerable<StatForeignTeacherUniversityViewModel> FilterData = GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StatForeignTeacherUniversityParameterRequest parameters = ParameterTranslate.Deserialize<StatForeignTeacherUniversityParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)

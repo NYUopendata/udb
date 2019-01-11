@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace IP_Web.Service.Student.OpenData.Interface
 {
-    public interface IStatUniversityRegistrationRateService : IReadOnlyReportService<StatUniversityRegistrationRateViewModel>, IReportBaseSetting, IReportTourCard
+    public interface IStatUniversityRegistrationRateService : IReadOnlyReportService<StatUniversityRegistrationRateViewModel>, IReportTourCard
     {
         List<StatUniversityRegistrationRateViewModel> GetRegistationRate();
     }

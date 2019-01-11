@@ -10,6 +10,8 @@ using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Service.Student.OpenData.ToruCard;
 using System.Web;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Service.Student.OpenData
 {
@@ -19,7 +21,10 @@ namespace IP_Web.Service.Student.OpenData
         {
         }
 
-        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
+
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items = {" "
                                                       , "統計說明"
@@ -47,43 +52,30 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public string[] ExportSheetHeader(bool IsAuthenticated)
-        {
-            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "日間/進修", "學制班別"
-                    , "當學年度總量內核定新生招生名額(A)", "當學年度新生保留入學資格人數(B)","當學年度總量內新生招生核定名額之實際註冊人數(C)","當學年度新生註冊率(%)D=〔C/(A-B)〕＊100％","系所招生特色說明","招生特色說明資訊網" };
-            return sheet_header;
-        }
+        public override string[] ExportSheetHeader =>
+            new string[]  {ExportSheetFormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "日間/進修", "學制班別"
+                    , "當學年度總量內核定新生招生名額(A)", "當學年度新生保留入學資格人數(B)","當學年度總量內新生招生核定名額之實際註冊人數(C)"
+                ,"當學年度新生註冊率(%)D=〔C/(A-B)〕＊100％","系所招生特色說明","招生特色說明資訊網" };
 
-        public string[] ExportSheetColumn(bool IsAuthenticated)
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "ISCED_ID", "ISCED_NAME", "DNS_NAME", "HEIP_SYSTEM_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT" };
             return columnList;
         }
 
-        public string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "學12-1.新生註冊率-以「系(所)」統計";
-        }
+        public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
 
-        private StatDepartmentRegistrationRatParameterRequest parameters;
+        public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
         public override IEnumerable<StatDepartmentRegistrationRateViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<StatDepartmentRegistrationRateViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
+            IEnumerable<StatDepartmentRegistrationRateViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                parameters = ParameterTranslate.Deserialize<StatDepartmentRegistrationRatParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
+                StatDepartmentRegistrationRatParameterRequest parameters
+                    = ParameterTranslate.Deserialize<StatDepartmentRegistrationRatParameterRequest>(Parameter);
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)

@@ -52,17 +52,17 @@ namespace OpenData.Controllers.ReportBase
         /// <summary>
         /// 功能名稱
         /// </summary>
-        public string FormName => ReportBaseSetting.ExportSheetFormName;
+        public string FormName => ReadOnlyReportService.ExportSheetFormName;
 
         /// <summary>
         /// 匯出檔案表頭
         /// </summary>
-        public string[] SheetHeader => ReportBaseSetting.ExportSheetHeader;
+        public string[] SheetHeader => ReadOnlyReportService.ExportSheetHeader;
 
         /// <summary>
         /// 匯出檔案欄位
         /// </summary>
-        public string[] SheetColumn => ReportBaseSetting.ExportSheetColumn(User.Identity.IsAuthenticated);
+        public string[] SheetColumn => ReadOnlyReportService.ExportSheetColumn(User.Identity.IsAuthenticated);
 
         /// <summary>
         /// 頁面Model
@@ -70,7 +70,6 @@ namespace OpenData.Controllers.ReportBase
         public FormModel<TViewModel> FormModel { get; set; }
 
         protected IReadOnlyReportService<TViewModel> ReadOnlyReportService;
-        protected IReportBaseSetting ReportBaseSetting;
         protected IReportTourCard ReportTourCard;
 
         /// <summary>
@@ -89,7 +88,6 @@ namespace OpenData.Controllers.ReportBase
         public ReportBaseController(IReadOnlyReportService<TViewModel> _ReadOnlyReportService)
         {
             ReadOnlyReportService = _ReadOnlyReportService;
-            ReportBaseSetting = _ReadOnlyReportService as IReportBaseSetting;
             ReportTourCard = _ReadOnlyReportService as IReportTourCard;
             FormModel = new FormModel<TViewModel>();
             result = new Result(true);
@@ -238,7 +236,7 @@ namespace OpenData.Controllers.ReportBase
             TempData["Guid"] = handle;
             using (var memoryStream = new MemoryStream())
             {
-                ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", ReportBaseSetting.ExportStatisticalDefinition(User.Identity.IsAuthenticated));
+                ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", ReadOnlyReportService.ExportStatisticalDefinition(User.Identity.IsAuthenticated));
                 ExportFile.Save(memoryStream, fileType);
                 TempData[handle] = memoryStream.ToArray();
                 memoryStream.Close();

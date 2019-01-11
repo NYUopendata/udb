@@ -3,7 +3,7 @@ using IP_Web.Service.Teacher.OpenData.ViewModel;
 
 namespace IP_Web.Service.Teacher.OpenData.Interface
 {
-    public interface IStatUniversityRegularTeacherYearRatioService : IReadOnlyReportService<StatUniversityRegularTeacherYearRatioViewModel>, IReportBaseSetting
+    public interface IStatUniversityRegularTeacherYearRatioService : IReadOnlyReportService<StatUniversityRegularTeacherYearRatioViewModel>
     {
     }
 }

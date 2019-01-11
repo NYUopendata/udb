@@ -8,6 +8,8 @@ using IP_Web.Service.Teacher.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 using IP_Web.Domain.Service.Report;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
@@ -18,7 +20,10 @@ namespace IP_Web.Service.Teacher.OpenData
         {
         }
 
-        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
+
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items =  {" "
                                                     , "統計說明"
@@ -37,21 +42,17 @@ namespace IP_Web.Service.Teacher.OpenData
             return arStats_Items;
         }
 
-        public string[] ExportSheetHeader(bool IsAuthenticated)
+        public override string[] ExportSheetHeader
         {
-            int Year = 0;
-            if (IsAuthenticated)
+            get
             {
-                //GetAllbyMemory 異常 會抓到106年度
-                //Year = FilterExecuting(null).FirstOrDefault().YEAR;
-                Year = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N")).FirstOrDefault().YEAR;
-            }
-            else
-            {
-                Year = GetAllbyMemory(ExportSheetFormName(IsAuthenticated), (x => x.ACTIVE.Equals("Y"))).FirstOrDefault().YEAR;
-            }
+                int Year = 0;
+                if (IsReportAuditOperator)
+                    Year = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName), x => x.ACTIVE.Equals("N")).FirstOrDefault().YEAR;
+                else
+                    Year = GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y"))).FirstOrDefault().YEAR;
 
-            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+                string[] sheet_header =  {ExportSheetFormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
                         ,string.Format("專任教師數{0}學年度",Year)
                         ,string.Format("專任教師數{0}學年度",Year-1)
                         ,string.Format("專任教師數{0}學年度",Year-2)
@@ -60,10 +61,11 @@ namespace IP_Web.Service.Teacher.OpenData
                         ,string.Format("專任教師增減比率(%) {0}學年度",Year-1)
                         ,string.Format("專任教師增減比率(%) {0}學年度",Year-2)
                 };
-            return sheet_header;
+                return sheet_header;
+            }
         }
 
-        public string[] ExportSheetColumn(bool IsAuthenticated)
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR","BUILD_TYPE_NAME","UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID","UNIVERSITY_NAME"
                                           ,"CURRENT_TEACHER_COUNT","NEARLY_1_TEACHER_COUNT","NEARLY_2_TEACHER_COUNT","NEARLY_3_TEACHER_COUNT"
@@ -72,28 +74,18 @@ namespace IP_Web.Service.Teacher.OpenData
             return columnList;
         }
 
-        public string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "教6.近3學年度專任教師數增減比率-以「校」統計";
-        }
+        public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
+
+        public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
         public override IEnumerable<StatUniversityRegularTeacherYearRatioViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<StatUniversityRegularTeacherYearRatioViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
+            IEnumerable<StatUniversityRegularTeacherYearRatioViewModel> FilterData = GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StatUniversityRegularTeacherYearRatioParameterRequest parameters = ParameterTranslate.Deserialize<StatUniversityRegularTeacherYearRatioParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)

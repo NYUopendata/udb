@@ -3,7 +3,7 @@ using IP_Web.Service.Student.OpenData.ViewModel;
 
 namespace IP_Web.Service.Student.OpenData.Interface
 {
-    public interface IStatUniversityDropOutStudentService : IReadOnlyReportService<StatUniversityDropOutStudentViewModel>, IReportBaseSetting
+    public interface IStatUniversityDropOutStudentService : IReadOnlyReportService<StatUniversityDropOutStudentViewModel>
     {
     }
 }

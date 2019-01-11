@@ -23,7 +23,7 @@ namespace IP_Web.Service.Student.OpenData
         {
         }
 
-        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items =  {" "
                                                       , "統計說明"
@@ -41,18 +41,19 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public string[] ExportSheetHeader => new string[]  {ExportSheetFormName
+        public override string[] ExportSheetHeader => new string[]  {ExportSheetFormName
             ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "系所代碼", "系所名稱"
             ,"學制班別", "參與競獲獎人次", "學生論文出版及展演活動篇數(場數)", "學生論文出版及展演活動人次", "在學學生出席國際會議人次" };
 
-        public string[] ExportSheetColumn(bool IsAuthenticated)
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "ISCED_ID", "ISCED_NAME","HEIP_SYSTEM_NAME"
                         , "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT" };
             return columnList;
         }
 
-        public string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
+        public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
+        public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
         public override IEnumerable<SirdParticipationViewModel> FilterExecuting(string Parameter)
         {
@@ -61,9 +62,8 @@ namespace IP_Web.Service.Student.OpenData
             if (!string.IsNullOrEmpty(Parameter))
             {
                 parameters = ParameterTranslate.Deserialize<SirdParticipationParameterRequest>(Parameter);
-                parameters.AuditStatus = parameters.AuditStatus ?? "N";
-                if (ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name) && parameters.AuditStatus.Equals("Y"))
-                    FilterData = base.GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)

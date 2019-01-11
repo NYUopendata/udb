@@ -8,6 +8,8 @@ using System.Linq;
 using IP_Web.Service.Student.OpenData.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Service.Student.OpenData
 {
@@ -18,7 +20,10 @@ namespace IP_Web.Service.Student.OpenData
         {
         }
 
-        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
+
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items =  {" "
                                                       , "統計說明"
@@ -42,60 +47,47 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public string[] ExportSheetHeader(bool IsAuthenticated)
-        {
-            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "學制班別"
+        public override string[] ExportSheetHeader => new string[]{ExportSheetFormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "學制班別"
                     , "前一學年度錄取1年級在學學生人數(A)"  , "當學年度2年級在學學生數(B)", "前一學年度學生就學穩定率(%)(C)(C=B/A)" };
-            return sheet_header;
-        }
 
-        public string[] ExportSheetColumn(bool IsAuthenticated)
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "HEIP_SYSTEM_NAME"
                        ,"D_5_COUNT" , "D_6_COUNT", "D_7_COUNT" };
             return columnList;
         }
 
-        public string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "學16.學士班以下就學穩定率-以「校(含學制班別)」統計";
-        }
+        public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
+
+        public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
         public override IEnumerable<StudbUniversityStudentSchoolAttendanceRateViewModel> FilterExecuting(string Parameter)
         {
+            IEnumerable<StudbUniversityStudentSchoolAttendanceRateViewModel> FilterResult;
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StudbUniversityStudentSchoolAttendanceRateParameterRequest parameters = ParameterTranslate.Deserialize<StudbUniversityStudentSchoolAttendanceRateParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            AddCondition(x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    FilterResult = AddCondition(x => x.ACTIVE.Equals("N"));
                 else
-                    AddCondition(x => x.ACTIVE.Equals("Y"));
+                    FilterResult = AddCondition(x => x.ACTIVE.Equals("Y"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
-                    AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
+                    FilterResult = AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                    AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                    FilterResult = AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
                 if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-                    AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                    FilterResult = AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
                 if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-                    AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                    FilterResult = AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                    FilterResult = AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
-                    AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+                    FilterResult = AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
                 if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
-                    AddCondition(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
+                    FilterResult = AddCondition(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
             }
             else
-                base.AddCondition(x => x.ACTIVE.Equals("Y"));
+                FilterResult = AddCondition(x => x.ACTIVE.Equals("Y"));
 
             return FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                    .ThenBy(x => x.SORTING_CODE);

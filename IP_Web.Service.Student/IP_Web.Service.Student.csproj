@@ -198,7 +198,7 @@
       <Name>IP_Web.DataAccess.Repository</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Domain.Student\IP_Web.Domain.Student.csproj">
-      <Project>{0bc450fa-76f7-4206-8a9a-cd5fcaf55689}</Project>
+      <Project>{0BC450FA-76F7-4206-8A9A-CD5FCAF55689}</Project>
       <Name>IP_Web.Domain.Student</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Service.ReportBase\IP_Web.Service.ReportBase.csproj">

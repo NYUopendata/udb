@@ -22,7 +22,7 @@ namespace IP_Web.Service.Teacher.OpenData
         {
         }
 
-        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items = {" "
                                                       , "統計說明"
@@ -41,13 +41,13 @@ namespace IP_Web.Service.Teacher.OpenData
             return arStats_Items;
         }
 
-        public string[] ExportSheetHeader => new string[] {ExportSheetFormName,"學年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱"
+        public override string[] ExportSheetHeader => new string[] {ExportSheetFormName,"學年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱"
                         , "編制內專任教師支給數額情形-教授-平均支給數額", "編制內專任教師支給數額情形-教授-與公立學校支給數額相較之比率(%)"
                         , "編制內專任教師支給數額情形-副教授-平均支給數額", "編制內專任教師支給數額情形-副教授-與公立學校支給數額相較之比率(%)"
                         , "編制內專任教師支給數額情形-助理教授-平均支給數額", "編制內專任教師支給數額情形-助理教授-與公立學校支給數額相較之比率(%)"
                         , "編制內專任教師支給數額情形-講師-平均支給數額", "編制內專任教師支給數額情形-講師-與公立學校支給數額相較之比率(%)"};
 
-        public string[] ExportSheetColumn(bool IsAuthenticated)
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
                         ,  "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT"
@@ -56,7 +56,9 @@ namespace IP_Web.Service.Teacher.OpenData
             return columnList;
         }
 
-        public string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
+        public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
+
+        public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
         private MoePrivateUniversityInsideRegularTeacherPayAndRateParameterRequest parameters;
 
@@ -66,9 +68,8 @@ namespace IP_Web.Service.Teacher.OpenData
             if (!string.IsNullOrEmpty(Parameter))
             {
                 parameters = ParameterTranslate.Deserialize<MoePrivateUniversityInsideRegularTeacherPayAndRateParameterRequest>(Parameter);
-                parameters.AuditStatus = parameters.AuditStatus ?? "N";
-                if (ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name) && parameters.AuditStatus.Equals("Y"))
-                    FilterData = base.GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 //if (parameters.Semester != null && parameters.Semester.Length > 0)

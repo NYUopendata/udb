@@ -3,7 +3,7 @@ using IP_Web.Service.Student.OpenData.ViewModel;
 
 namespace IP_Web.Service.Student.OpenData.Interface
 {
-    public interface ISirdStudySituationMinorService : IReadOnlyReportService<SirdStudySituationMinorViewModel>, IReportBaseSetting, IReportTourCard
+    public interface ISirdStudySituationMinorService : IReadOnlyReportService<SirdStudySituationMinorViewModel>, IReportTourCard
     {
     }
 }

@@ -3,7 +3,7 @@ using IP_Web.Service.Student.OpenData.ViewModel;
 
 namespace IP_Web.Service.Student.OpenData.Interface
 {
-    public interface ISirdJointDualDegreeCaseService : IReadOnlyReportService<SirdJointDualDegreeCaseViewModel>, IReportBaseSetting
+    public interface ISirdJointDualDegreeCaseService : IReadOnlyReportService<SirdJointDualDegreeCaseViewModel>
     {
     }
 }
