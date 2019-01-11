@@ -16,14 +16,14 @@ namespace IP_Web.Service.Student.OpenData
     public class SirdFreshmanSourceService : ReadOnlyReportService<SirdFreshmanSourceViewModel, OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW>
         , ISirdFreshmanSourceService
     {
-        private IReportOperatorService ReportOperator => new ReportOperatorService();
-        private IReportDisplayService ReportDisplay => new ReportDisplayService();
-
         public SirdFreshmanSourceService() : base(new SirdFreshmanSource())
         {
         }
 
-        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
+
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items =  {" "
                                                       , "統計說明"
@@ -40,17 +40,19 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public string[] ExportSheetHeader => new string[]  {ExportSheetFormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","學制班別", "縣市別", "區/鄉/鎮/市", "日間學制學士班(含副學士)一年級入學新生人數小計"
+        public override string[] ExportSheetHeader => new string[]  {ExportSheetFormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","學制班別", "縣市別", "區/鄉/鎮/市", "日間學制學士班(含副學士)一年級入學新生人數小計"
                     , "日間學制學士班(含副學士)一年級入學新生人數男", "日間學制學士班(含副學士)一年級入學新生人數女" };
 
-        public string[] ExportSheetColumn(bool IsAuthenticated)
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","HEIP_SYSTEM_NAME", "CITY", "TOWN"
                         , "D_6_COUNT", "D_7_COUNT", "D_8_COUNT" };
             return columnList;
         }
 
-        public string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
+        public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
+
+        public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
         public override IEnumerable<SirdFreshmanSourceViewModel> FilterExecuting(string Parameter)
         {
@@ -60,7 +62,7 @@ namespace IP_Web.Service.Student.OpenData
             {
                 parameters = ParameterTranslate.Deserialize<SirdFreshmanSourceParameterRequest>(Parameter);
                 parameters.AuditStatus = parameters.AuditStatus ?? "N";
-                if (ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name) && parameters.AuditStatus.Equals("Y"))
+                if (IsReportAuditOperator && parameters.AuditStatus.Equals("Y"))
                     FilterData = base.GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));

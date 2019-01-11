@@ -7,15 +7,15 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Service.Interface
 {
-    public interface IReadOnlyReportService<TViewModel>
+    public interface IReadOnlyReportService<TViewModel> : IReportBaseSetting
     {
-        string ServiceName { get; }
-
         IEnumerable<TViewModel> FilterExecuting(string Parameter);
     }
 
     public interface IReportBaseSetting
     {
+        string ServiceName { get; }
+
         string[] ExportStatisticalDefinition(bool IsAuthenticated);
 
         string[] ExportSheetHeader { get; }
@@ -28,5 +28,10 @@ namespace IP_Web.Domain.Service.Interface
     public interface IReportTourCard
     {
         CardModel GetTourCard(string Card, string Parameter);
+    }
+
+    public interface IReportAuditInfo
+    {
+        bool IsReportAuditOperator { get; }
     }
 }

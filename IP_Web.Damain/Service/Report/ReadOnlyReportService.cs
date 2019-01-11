@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using IP_Web.Domain.Helper.MemoryCache;
+using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Repository.Interface;
 using IP_Web.Domain.Service.Interface;
 using System;
@@ -9,23 +10,46 @@ using System.Linq.Expressions;
 
 namespace IP_Web.Domain.Service.Report
 {
-    public abstract class ReadOnlyReportService<TViewModel> : IReadOnlyReportService<TViewModel>
+    public abstract class ReadOnlyReportService<TViewModel> : IReadOnlyReportService<TViewModel>, IReportAuditInfo
     {
+        private IEnumerable<TViewModel> _FilterResult { get; set; }
+
         public string ServiceName => GetType().Name.Replace("Service", "").Trim();
 
+        public abstract string[] ExportSheetHeader { get; }
+        public abstract string ExportSheetFormName { get; }
+        public abstract bool IsReportAuditOperator { get; }
+
+        public abstract string[] ExportStatisticalDefinition(bool IsAuthenticated);
+
+        public abstract string[] ExportSheetColumn(bool IsAuthenticated);
+
         public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter);
+
+        public abstract IEnumerable<TViewModel> GetAll();
+
+        public IEnumerable<TViewModel> GetAllbyMemory(string itemName)
+        {
+            return MemoryCache.Cache.Get(itemName, () => GetAll());
+        }
     }
 
-    public abstract class ReadOnlyReportService<TViewModel, TEntity> : IReadOnlyService<TViewModel, TEntity>, IReadOnlyReportService<TViewModel>
+    public abstract class ReadOnlyReportService<TViewModel, TEntity> : IReadOnlyService<TViewModel, TEntity>, IReadOnlyReportService<TViewModel>, IReportAuditInfo
     where TEntity : class
     {
         public IReadOnlyRepository<TEntity> Repository { get; }
 
         private IEnumerable<TViewModel> _FilterResult { get; set; }
 
-        public IEnumerable<TViewModel> FilterResult => _FilterResult;
-
         public string ServiceName => GetType().Name.Replace("Service", "").Trim();
+
+        public abstract bool IsReportAuditOperator { get; }
+        public abstract string[] ExportSheetHeader { get; }
+        public abstract string ExportSheetFormName { get; }
+
+        public abstract string[] ExportStatisticalDefinition(bool IsAuthenticated);
+
+        public abstract string[] ExportSheetColumn(bool IsAuthenticated);
 
         public ReadOnlyReportService(IReadOnlyRepository<TEntity> repository)
         {
@@ -38,11 +62,12 @@ namespace IP_Web.Domain.Service.Report
             Repository = repository;
         }
 
-        public void AddCondition(Expression<Func<TViewModel, bool>> Column)
+        public IEnumerable<TViewModel> AddCondition(Expression<Func<TViewModel, bool>> Column)
         {
             if (_FilterResult is null)
                 _FilterResult = GetAllbyMemory(Repository.GetType().ToString(), null);
             _FilterResult = _FilterResult.AsQueryable().Where(Column).ToList();
+            return _FilterResult;
         }
 
         public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter);

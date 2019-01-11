@@ -10,17 +10,22 @@ using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Service.Student.OpenData.ToruCard;
 using System.Web;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Service.Student.OpenData
 {
     public class StatStudentService : ReadOnlyReportService<StatStudentViewModel, OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW>
         , IStatStudentService
     {
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
+
         public StatStudentService() : base(new StatStudent())
         {
         }
 
-        public string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items =  {" "
                                                       , "統計說明"
@@ -42,65 +47,46 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public string[] ExportSheetHeader(bool IsAuthenticated)
-        {
-            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別", "在學學生數小計"
-                    , "在學學生數男", "在學學生數女" };
-            return sheet_header;
-        }
+        public override string[] ExportSheetHeader => new string[] {ExportSheetFormName
+            ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別", "在學學生數小計", "在學學生數男", "在學學生數女" };
 
-        public string[] ExportSheetColumn(bool IsAuthenticated)
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME"
                         , "D_6_COUNT", "D_7_COUNT", "D_8_COUNT" };
             return columnList;
         }
 
-        public string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "學1-1.正式學籍在學學生人數-以「系(所)」統計";
-        }
+        public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
+
+        public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
         public override IEnumerable<StatStudentViewModel> FilterExecuting(string Parameter)
         {
-            if (!string.IsNullOrEmpty(Parameter))
-            {
-                StudentParameterRequest parameters = ParameterTranslate.Deserialize<StudentParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            AddCondition(x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                        AddCondition(x => x.ACTIVE.Equals("Y"));
-                    }
-                }
-                else
-                    AddCondition(x => x.ACTIVE.Equals("Y"));
-                if (parameters.Year != null && parameters.Year.Length > 0)
-                    AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
-                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                    AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
-                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-                    AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
-                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-                    AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
-                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
-                    AddCondition(x => x.ISCED_ID.StartsWith(parameters.IscedId));
-                if (!string.IsNullOrEmpty(parameters.DepartmentName))
-                    AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
-                if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
-                    AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
-                if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
-                    AddCondition(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
-            }
+            IEnumerable<StatStudentViewModel> FilterResult;
+            StudentParameterRequest parameters = ParameterTranslate.Deserialize<StudentParameterRequest>(Parameter);
+            if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                FilterResult = AddCondition(x => x.ACTIVE.Equals("N"));
             else
-                base.AddCondition(x => x.ACTIVE.Equals("Y"));
+                FilterResult = AddCondition(x => x.ACTIVE.Equals("Y"));
+            if (parameters.Year != null && parameters.Year.Length > 0)
+                FilterResult = AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
+            if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+                FilterResult = AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+            if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+                FilterResult = AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+            if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+                FilterResult = AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+            if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+                FilterResult = AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+            if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
+                FilterResult = AddCondition(x => x.ISCED_ID.StartsWith(parameters.IscedId));
+            if (!string.IsNullOrEmpty(parameters.DepartmentName))
+                FilterResult = AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
+            if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
+                FilterResult = AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+            if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
+                FilterResult = AddCondition(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
 
             return FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.SORTING_CODE);

@@ -26,19 +26,20 @@ namespace OpenInfoUnitTestProject.ServiceLayer.Student
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("Test");
             StatStudentService student = new StatStudentService();
+            IEnumerable<StatStudentViewModel> FilterResult;
             //string[] YearList = { "106", "105" };
 
             //Act
-            student.AddCondition(x => x.ACTIVE.Equals("Y"));
-            student.AddCondition(x => YearList.Contains(x.YEAR.ToString()));
-            var Except = student.FilterResult.Select(x => new { x.YEAR }).Distinct();
+            FilterResult = student.AddCondition(x => x.ACTIVE.Equals("Y"));
+            FilterResult = student.AddCondition(x => YearList.Contains(x.YEAR.ToString()));
+            var Except = FilterResult.Select(x => new { x.YEAR }).Distinct();
             var YearIsExist = false;
             if (Except.Any(x => YearList.Contains(x.YEAR.ToString())))
                 YearIsExist = true;
 
             //Assert
-            Assert.AreNotEqual(0, student.FilterResult.Count());
-            Assert.IsFalse(student.FilterResult.Any(x => x.ACTIVE.Equals("N")));
+            Assert.AreNotEqual(0, FilterResult.Count());
+            Assert.IsFalse(FilterResult.Any(x => x.ACTIVE.Equals("N")));
             Assert.IsTrue(YearIsExist);
         }
 
@@ -49,16 +50,17 @@ namespace OpenInfoUnitTestProject.ServiceLayer.Student
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("Test");
             StatStudentService student = new StatStudentService();
+            IEnumerable<StatStudentViewModel> FilterResult;
             string[] UniversityIdList = { "0001", "0002" };
 
             //Act
-            student.AddCondition(x => x.ACTIVE.Equals("Y"));
-            student.AddCondition(x => UniversityIdList.Contains(x.UNIVERSITY_ID));
-            var Except = student.FilterResult.Select(x => new { x.UNIVERSITY_ID }).Distinct();
+            FilterResult = student.AddCondition(x => x.ACTIVE.Equals("Y"));
+            FilterResult = student.AddCondition(x => UniversityIdList.Contains(x.UNIVERSITY_ID));
+            var Except = FilterResult.Select(x => new { x.UNIVERSITY_ID }).Distinct();
 
             //Assert
-            Assert.AreNotEqual(0, student.FilterResult.Count());
-            Assert.IsFalse(student.FilterResult.Any(x => x.ACTIVE.Equals("N")));
+            Assert.AreNotEqual(0, FilterResult.Count());
+            Assert.IsFalse(FilterResult.Any(x => x.ACTIVE.Equals("N")));
             Assert.AreEqual(UniversityIdList.Length, Except.Count());
         }
 
