@@ -379,6 +379,7 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
     <Compile Include="Helpers\Config\Log.cs" />
+    <Compile Include="Helpers\ListHelper.cs" />
     <Compile Include="Helpers\UI\Editor\HtmlHelperExtensions.cs" />
     <Compile Include="Helpers\UI\Menu\MvcMenuExtension.cs" />
     <Compile Include="Helpers\UI\Pagination\Pager.cs" />
