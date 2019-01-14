@@ -8,7 +8,6 @@ using IP_Web.Domain.Student.ServiceLayer.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 
-
 using IP_Web.Domain.Student.OpenData;
 
 namespace IP_Web.Domain.Student.ServiceLayer
@@ -18,9 +17,6 @@ namespace IP_Web.Domain.Student.ServiceLayer
         public StatUniversitySuspendStudentService() : base(new StatUniversitySuspendStudent())
         {
         }
-
-
-
 
         public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
@@ -98,35 +94,37 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public override string ExportSheetFormName => string.Empty;
 
-        public override bool IsReportAuditOperator =>true;
+        public override bool IsReportAuditOperator => true;
 
         public override IEnumerable<StatUniversitySuspendStudentViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
-            IEnumerable<StatUniversitySuspendStudentViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y")));
+            if (IsAudit)
+                AddCondition(x => x.ACTIVE.Equals("N"));
+            else
+                AddCondition(x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StatUniversitySuspendStudentParameterRequest parameters = ParameterTranslate.Deserialize<StatUniversitySuspendStudentParameterRequest>(Parameter);
-                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
-                    FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+                    AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.Semester != null && parameters.Semester.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.Semester.Contains(x.SEMESTER.ToString()));
+                    AddCondition(x => parameters.Semester.Contains(x.SEMESTER.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                    AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
                 if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                    AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
                 if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                    AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                    AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+                    AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
                 if (parameters.Gender != null && parameters.Gender.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.Gender.Contains(x.GENDER_ID));
+                    AddCondition(x => parameters.Gender.Contains(x.GENDER_ID));
             }
-            return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
-                    .ThenByDescending(x => x.GENDER_ID).ThenBy(x => x.SORTING_CODE); ;
+            _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
+                    .ThenByDescending(x => x.GENDER_ID).ThenBy(x => x.SORTING_CODE);
+            return _FilterResult;
         }
     }
 }
