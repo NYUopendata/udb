@@ -1,5 +1,6 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.DataAccess.Repository.DbContextFactory;
+using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Finance.OpenData;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
@@ -12,7 +13,6 @@ using System.Globalization;
 using System.Linq;
 using System.Web;
 using IP_Web.Service.System;
-using IP_Web.Domain.Helper.PageParameter;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
@@ -65,26 +65,26 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public override IEnumerable<AccountingFinanceUrlViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
-            IEnumerable<AccountingFinanceUrlViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
-
+            if (IsAudit)
+                AddCondition(x => x.ACTIVE.Equals("N"));
+            else
+                AddCondition(x => x.ACTIVE.Equals("Y"));
+            AddCondition(x => x.BUILD_TYPE_ID.Equals("Private"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 AccountingFinanceUrlParameterRequest parameters = ParameterTranslate.Deserialize<AccountingFinanceUrlParameterRequest>(Parameter);
-                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
-                    FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
-                FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Private"));
+
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                    AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
                 if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                    AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
                 if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                    AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                    AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
             }
-            else
-                FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Private"));
-            return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
+            _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
+            return _FilterResult;
         }
 
         public string GetFinUrlUpdateTime()

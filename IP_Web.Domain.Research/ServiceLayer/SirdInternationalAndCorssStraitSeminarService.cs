@@ -9,16 +9,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-
-
 namespace IP_Web.Domain.Research.ServiceLayer
 {
     public class SirdInternationalAndCorssStraitSeminarService : ReadOnlyReportService<SirdInternationalAndCorssStraitSeminarViewModel, OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW>
         , ISirdInternationalAndCorssStraitSeminarService
     {
-
-
-
         public SirdInternationalAndCorssStraitSeminarService() : base(new SirdInternationalAndCorssStraitSeminar())
         {
         }
@@ -59,25 +54,27 @@ namespace IP_Web.Domain.Research.ServiceLayer
 
         public override IEnumerable<SirdInternationalAndCorssStraitSeminarViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
-            IEnumerable<SirdInternationalAndCorssStraitSeminarViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
+            if (IsAudit)
+                AddCondition(x => x.ACTIVE.Equals("N"));
+            else
+                AddCondition(x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdInternationalAndCorssStraitSeminarParameterRequest parameters =
               ParameterTranslate.Deserialize<SirdInternationalAndCorssStraitSeminarParameterRequest>(Parameter);
-                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
-                    FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+                    AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                    AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
                 if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                    AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
                 if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                    AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                    AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
             }
-            return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
+            _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
+            return _FilterResult;
         }
     }
 }
