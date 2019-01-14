@@ -44,13 +44,16 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader => new string[]{ExportSheetFormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別"
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[]{FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別"
                         , "境外畢業生總人數小計", "境外畢業生總人數男", "境外畢業生總人數女"
                         , "畢業外國學生小計", "畢業外國學生男", "畢業外國學生女"
                         , "畢業生僑生小計", "畢業生僑生男", "畢業生僑生女"
                         , "畢業港澳地區學生小計", "畢業港澳地區學生男", "畢業港澳地區學生女"
                         , "畢業大陸地區學生小計", "畢業大陸地區學生男", "畢業大陸地區學生女"
                 };
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

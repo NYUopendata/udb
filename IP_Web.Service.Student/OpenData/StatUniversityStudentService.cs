@@ -45,9 +45,12 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader => new string[] {ExportSheetFormName
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[] {FormName
             ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "學制班別"
             , "在學學生數小計", "在學學生數男", "在學學生數女" };
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

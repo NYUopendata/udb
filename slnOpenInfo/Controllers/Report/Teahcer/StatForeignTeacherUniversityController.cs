@@ -4,18 +4,14 @@ using IP_Web.Service.Teacher.OpenData;
 using IP_Web.Service.Teacher.OpenData.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
     public class StatForeignTeacherUniversityController : ReportBaseController<StatForeignTeacherUniversityViewModel>
     {
         public StatForeignTeacherUniversityController()
-            : this(new StatForeignTeacherUniversityService())
-        {
-        }
-
-        public StatForeignTeacherUniversityController(StatForeignTeacherUniversityService service)
-            : base(service)
+           : base(new ReadOnlyAppReportService<StatForeignTeacherUniversityViewModel>(new StatForeignTeacherUniversityService()))
         {
         }
 

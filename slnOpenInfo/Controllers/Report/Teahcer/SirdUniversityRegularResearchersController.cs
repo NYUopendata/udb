@@ -4,6 +4,7 @@ using IP_Web.Service.Teacher.OpenData;
 using IP_Web.Service.Teacher.OpenData.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
+using IP_Web.Service.Report;
 
 //建構Test
 
@@ -13,12 +14,7 @@ namespace OpenData.Controllers.Report.Teahcer
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdUniversityRegularResearchersController()
-            : this(new SirdUniversityRegularResearchersService())
-        {
-        }
-
-        public SirdUniversityRegularResearchersController(SirdUniversityRegularResearchersService service)
-            : base(service)
+             : base(new ReadOnlyAppReportService<SirdUniversityRegularResearchersViewModel>(new SirdUniversityRegularResearchersService()))
         {
         }
 

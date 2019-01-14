@@ -37,9 +37,12 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader => new string[]  {ExportSheetFormName
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[]  {FormName
                     ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
                     , "合作學校國家(地區)區域別", "建立跨國(境)學位合作(雙聯學制)學校數"};
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

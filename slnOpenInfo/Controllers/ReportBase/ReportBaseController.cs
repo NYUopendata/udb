@@ -52,24 +52,25 @@ namespace OpenData.Controllers.ReportBase
         /// <summary>
         /// 功能名稱
         /// </summary>
-        public string FormName => ReadOnlyReportService.ExportSheetFormName;
+        public string FormName => ReportBaseSetting.ExportSheetFormName;
 
         /// <summary>
         /// 匯出檔案表頭
         /// </summary>
-        public string[] SheetHeader => ReadOnlyReportService.ExportSheetHeader;
+        public string[] SheetHeader => ReportBaseSetting.ExportSheetHeader(FormName);
 
         /// <summary>
         /// 匯出檔案欄位
         /// </summary>
-        public string[] SheetColumn => ReadOnlyReportService.ExportSheetColumn(User.Identity.IsAuthenticated);
+        public string[] SheetColumn => ReportBaseSetting.ExportSheetColumn(User.Identity.IsAuthenticated);
 
         /// <summary>
         /// 頁面Model
         /// </summary>
         public FormModel<TViewModel> FormModel { get; set; }
 
-        protected IReadOnlyReportService<TViewModel> ReadOnlyReportService;
+        protected IReadOnlyAppService<TViewModel> ReadOnlyAppReportService;
+        protected IReportBaseSetting ReportBaseSetting;
         protected IReportTourCard ReportTourCard;
 
         /// <summary>
@@ -85,10 +86,11 @@ namespace OpenData.Controllers.ReportBase
         /// 建構子
         /// </summary>
         /// <param name="service"></param>
-        public ReportBaseController(IReadOnlyReportService<TViewModel> _ReadOnlyReportService)
+        public ReportBaseController(IReadOnlyAppService<TViewModel> _ReadOnlyAppReportService)
         {
-            ReadOnlyReportService = _ReadOnlyReportService;
-            ReportTourCard = _ReadOnlyReportService as IReportTourCard;
+            ReadOnlyAppReportService = _ReadOnlyAppReportService;
+            ReportBaseSetting = _ReadOnlyAppReportService as IReportBaseSetting;
+            ReportTourCard = _ReadOnlyAppReportService as IReportTourCard;
             FormModel = new FormModel<TViewModel>();
             result = new Result(true);
             FormModel.ControllerName = ControllerName;
@@ -112,7 +114,7 @@ namespace OpenData.Controllers.ReportBase
 
         public virtual IEnumerable<TViewModel> FilterExecuting(string Parameter)
         {
-            return ReadOnlyReportService.FilterExecuting(Parameter);
+            return ReadOnlyAppReportService.GetAll(Parameter);
         }
 
         public abstract Result Initial(FormDataRequest Parameter);
@@ -236,7 +238,7 @@ namespace OpenData.Controllers.ReportBase
             TempData["Guid"] = handle;
             using (var memoryStream = new MemoryStream())
             {
-                ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", ReadOnlyReportService.ExportStatisticalDefinition(User.Identity.IsAuthenticated));
+                ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", ReportBaseSetting.ExportStatisticalDefinition(User.Identity.IsAuthenticated));
                 ExportFile.Save(memoryStream, fileType);
                 TempData[handle] = memoryStream.ToArray();
                 memoryStream.Close();

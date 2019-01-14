@@ -63,7 +63,9 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader => new string[] {ExportSheetFormName
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[] {FormName
                     ,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱", "學制班別", "性別", "在學學生數"
                   , "退學人數小計"
                     ,"因學業成績退學人數","因操行成績退學人數","因志趣不合退學人數"
@@ -71,6 +73,7 @@ namespace IP_Web.Service.Student.OpenData
                     ,"因育嬰退學人數","因病退學人數","因工作需求退學人數"
                     ,"因經濟困難退學人數","因生涯規劃退學人數"
                     ,"其他(不含死亡)退學人數" };
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

@@ -38,7 +38,9 @@ namespace IP_Web.Service.School.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader => new string[] {ExportSheetFormName
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[] {FormName
                         ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
                         , "在學學生數-小計"
                         , "在學學生數-男"
@@ -48,6 +50,7 @@ namespace IP_Web.Service.School.OpenData
                         , "獲弱勢學生助學計畫補助之受惠學生人數-女"
                         , "每千名學生獲弱勢學生助學計畫補助之受惠學生人數比率(%)"
                      };
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

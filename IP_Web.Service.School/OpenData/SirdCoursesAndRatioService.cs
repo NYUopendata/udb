@@ -47,7 +47,9 @@ namespace IP_Web.Service.School.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader => new string[]   {ExportSheetFormName
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[]   {FormName
             ,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱"
                         ,"學制班別(日間)"
                         ,"科目類別"
@@ -56,6 +58,7 @@ namespace IP_Web.Service.School.OpenData
                         ,"課程數-上課人數達100至199人"
                         ,"課程數-上課人數達200人以上"
                         };
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

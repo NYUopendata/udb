@@ -42,7 +42,9 @@ namespace IP_Web.Service.School.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader => new string[] {ExportSheetFormName
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[] {FormName
             ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
                         ,"日間學制學士班學雜費收費基準(單位：元)-醫學系"
                         ,"日間學制學士班學雜費收費基準(單位：元)-牙醫學系"
@@ -57,6 +59,7 @@ namespace IP_Web.Service.School.OpenData
                         ,"日間學制副學士學雜費收費基準(五專後2年、二專)(單位：元)-醫護類"
                         ,"日間學制副學士學雜費收費基準(五專後2年、二專)(單位：元)-其他"
                 };
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

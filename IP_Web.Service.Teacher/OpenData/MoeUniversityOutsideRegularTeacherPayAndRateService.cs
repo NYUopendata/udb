@@ -44,12 +44,15 @@ namespace IP_Web.Service.Teacher.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader => new string[] {ExportSheetFormName,"學年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱"
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[] {FormName,"學年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱"
                         , "教師類別"
                         , "編制外專任教師支給數額情形-教授-平均支給數額", "編制外專任教師支給數額情形-教授-與公立學校支給數額相較之比率(%)"
                         , "編制外專任教師支給數額情形-副教授-平均支給數額", "編制外專任教師支給數額情形-副教授-與公立學校支給數額相較之比率(%)"
                         , "編制外專任教師支給數額情形-助理教授-平均支給數額", "編制外專任教師支給數額情形-助理教授-與公立學校支給數額相較之比率(%)"
                         , "編制外專任教師支給數額情形-講師-平均支給數額", "編制外專任教師支給數額情形-講師-與公立學校支給數額相較之比率(%)"};
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

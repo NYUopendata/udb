@@ -16,14 +16,14 @@ namespace IP_Web.Service.Research.OpenData
     public class SirdFullTeacherAndForeignExpertAcadExchangeService : ReadOnlyReportService<SirdFullTeacherAndForeignExpertAcadExchangeViewModel, OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW>
         , ISirdFullTeacherAndForeignExpertAcadExchangeService
     {
-		private IReportOperatorService ReportOperator => new ReportOperatorService();
-		private IReportDisplayService ReportDisplay => new ReportDisplayService();
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
 
-		public SirdFullTeacherAndForeignExpertAcadExchangeService() : base(new SirdFullTeacherAndForeignExpertAcadExchange())
+        public SirdFullTeacherAndForeignExpertAcadExchangeService() : base(new SirdFullTeacherAndForeignExpertAcadExchange())
         {
         }
 
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items =
                         {
@@ -58,15 +58,17 @@ namespace IP_Web.Service.Research.OpenData
             return arStats_Items;
         }
 
-		public override string[] ExportSheetHeader => new string[]  { ExportSheetFormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所名稱"
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[]  { FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所名稱"
                         ,"國家/地區別"
                         ,"境外學者來訪人次","專任教師參與人次"
 					//, "境外學者來訪人次-國際學術研討會發表論文", "境外學者來訪人次-國際學術合作", "境外學者來訪人次-演講","境外學者來訪人次-研習活動","境外學者來訪人次-講學"
 					//, "專任教師參與人次-國際學術研討會發表論文", "專任教師參與人次-國際學術合作", "專任教師參與人次-演講","專任教師參與人次-研習活動","專任教師參與人次-講學"
 				};
-          
+        }
 
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_NAME"
                         ,"AREA"
@@ -77,21 +79,20 @@ namespace IP_Web.Service.Research.OpenData
             return columnList;
         }
 
-		public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
+        public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
 
-		public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
+        public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
-
-		public override IEnumerable<SirdFullTeacherAndForeignExpertAcadExchangeViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<SirdFullTeacherAndForeignExpertAcadExchangeViewModel> FilterExecuting(string Parameter)
         {
             IEnumerable<SirdFullTeacherAndForeignExpertAcadExchangeViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdFullTeacherAndForeignExpertAcadExchangeParameterRequest parameters =
               ParameterTranslate.Deserialize<SirdFullTeacherAndForeignExpertAcadExchangeParameterRequest>(Parameter);
-				if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
-					FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
-				if (parameters.Year != null && parameters.Year.Length > 0)
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
+                if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
                     FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));

@@ -45,9 +45,12 @@ namespace IP_Web.Service.School.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader => new string[]  {ExportSheetFormName
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[]  {FormName
             ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "縣市別", "一年級學生申請學校宿舍人數(A)", "自有宿舍住宿人數小計(B)"
             , "自有宿舍住宿人數男", "自有宿舍住宿人數女","學校租賃宿舍住宿人數小計(C)","學校租賃宿舍住宿人數男","學校租賃宿舍住宿人數女","學校提供一年級學生住宿之比率(%)(D=(B+C)/A)" };
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

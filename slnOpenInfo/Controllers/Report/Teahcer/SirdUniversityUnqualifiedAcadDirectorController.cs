@@ -4,18 +4,14 @@ using IP_Web.Service.Teacher.OpenData;
 using IP_Web.Service.Teacher.OpenData.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
     public class SirdUniversityUnqualifiedAcadDirectorController : ReportBaseController<SirdUniversityUnqualifiedAcadDirectorViewModel>
     {
         public SirdUniversityUnqualifiedAcadDirectorController()
-            : this(new SirdUniversityUnqualifiedAcadDirectorService())
-        {
-        }
-
-        public SirdUniversityUnqualifiedAcadDirectorController(SirdUniversityUnqualifiedAcadDirectorService service)
-            : base(service)
+            : base(new ReadOnlyAppReportService<SirdUniversityUnqualifiedAcadDirectorViewModel>(new SirdUniversityUnqualifiedAcadDirectorService()))
         {
         }
 

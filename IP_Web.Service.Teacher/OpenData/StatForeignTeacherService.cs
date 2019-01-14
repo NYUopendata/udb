@@ -43,7 +43,9 @@ namespace IP_Web.Service.Teacher.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader => new string[] {ExportSheetFormName
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[] {FormName
             ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","單位代碼", "單位名稱", "外籍專任教師-教師總數", "外籍專任教師-教師總數男"
                     , "外籍專任教師-教師總數女", "外籍專任教師-教授男","外籍專任教師-教授女","外籍專任教師-副教授男","外籍專任教師-副教授女"
             ,"外籍專任教師-助理教授男","外籍專任教師-助理教授女","外籍專任教師-講師男","外籍專任教師-講師女"
@@ -51,6 +53,7 @@ namespace IP_Web.Service.Teacher.OpenData
                     //,"專任助理教授以上總人數","專任助理教授以上總人數男","專任助理教授以上總人數女"
                     //,"專任講師以上總人數","專任講師以上總人數男","專任講師以上總人數女"
                 };
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

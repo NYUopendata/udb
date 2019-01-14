@@ -52,7 +52,9 @@ namespace IP_Web.Service.School.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader => new string[] {ExportSheetFormName
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[] {FormName
             ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
                     , "紙本圖書收藏冊數(冊)-中文紙本圖書-總類"
                     , "紙本圖書收藏冊數(冊)-中文紙本圖書-哲學類"
@@ -76,6 +78,7 @@ namespace IP_Web.Service.School.OpenData
                     ,"圖書館服務(人次)-借閱冊次(僅含紙本圖書及非書資料)"
                     ,"圖書館服務(人次)-線上及光碟資料庫(含電子書及電子期刊)檢索人次"
                 };
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

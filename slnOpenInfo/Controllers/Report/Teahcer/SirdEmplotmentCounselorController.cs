@@ -4,19 +4,14 @@ using IP_Web.Service.Teacher.OpenData;
 using IP_Web.Service.Teacher.OpenData.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
     public class SirdEmplotmentCounselorController : ReportBaseController<SirdEmplotmentCounselorViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdEmplotmentCounselorController()
-            : this(new SirdEmplotmentCounselorService())
-        {
-        }
-
-        public SirdEmplotmentCounselorController(SirdEmplotmentCounselorService service)
-            : base(service)
+        public SirdEmplotmentCounselorController() : base(new ReadOnlyAppReportService<SirdEmplotmentCounselorViewModel>(new SirdEmplotmentCounselorService()))
         {
         }
 

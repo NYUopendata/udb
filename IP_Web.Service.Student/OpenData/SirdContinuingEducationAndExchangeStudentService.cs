@@ -48,7 +48,9 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader => new string[]  {ExportSheetFormName
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[]  {FormName
                     ,"學年度","學期"
                     , "設立別", "學校類別"
                     ,"學校統計處代碼",  "學校名稱","系所代碼", "系所名稱", "學制班別(日間)"
@@ -61,6 +63,7 @@ namespace IP_Web.Service.Student.OpenData
                     ,"本國學生出國進修交流未滿1學期(修讀學分)人數男"
                     ,"本國學生出國進修交流未滿1學期(修讀學分)人數女"
                 };
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

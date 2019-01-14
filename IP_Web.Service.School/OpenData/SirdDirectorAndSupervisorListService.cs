@@ -42,7 +42,9 @@ namespace IP_Web.Service.School.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader => new string[] {ExportSheetFormName
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[] {FormName
             ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
                         ,"學校財團法人名稱"
                         ,"類別"
@@ -53,6 +55,7 @@ namespace IP_Web.Service.School.OpenData
 						//,"任期起年月日"
 						//,"任期迄年月日"
 						};
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

@@ -60,10 +60,13 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader => new string[]{ExportSheetFormName
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[]{FormName
             ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "日間/進修", "學制班別", "當學年度各學制總量內核定新生招生名額(A)"
                     , "當學年度各學制新生保留入學資格人數(B)", "當學年度各學制總量內新生招生核定名額之實際註冊人數(C)","當學年度各學制境外(新生)學生實際註冊人數（D）"
             ,"當學年度各學制新生註冊率(%)E=〔(C+D)/(A-B+D)〕*100％","各學制招生特色說明"};
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

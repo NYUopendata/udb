@@ -1,9 +1,5 @@
 ﻿using IP_Web.Domain.Helper.Extension;
 using IP_Web.DataAccess.IP;
-using IP_Web.DataAccess.Repository.DbContextFactory;
-using IP_Web.Domain.System;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.BaseInterface;
 using IP_Web.Service.ReportVerification;
 using IP_Web.Service.ReportVerification.ViewModel;
 using IP_Web.Service.System;
@@ -27,6 +23,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Web;
 using System.Windows.Forms;
+using IP_Web.Domain.Helper.Result.Interface;
 
 namespace ImportExcel
 {

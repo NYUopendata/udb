@@ -4,6 +4,7 @@ using IP_Web.Service.Research.OpenData;
 using IP_Web.Service.Research.OpenData.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Research
 {
@@ -11,12 +12,7 @@ namespace OpenData.Controllers.Report.Research
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdUniversityFullTeacherAndForeignExpertAcadExchangeController()
-            : this(new SirdUniversityFullTeacherAndForeignExpertAcadExchangeService())
-        {
-        }
-
-        public SirdUniversityFullTeacherAndForeignExpertAcadExchangeController(SirdUniversityFullTeacherAndForeignExpertAcadExchangeService service)
-            : base(service)
+             : base(new ReadOnlyAppReportService<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel>(new SirdUniversityFullTeacherAndForeignExpertAcadExchangeService()))
         {
         }
 

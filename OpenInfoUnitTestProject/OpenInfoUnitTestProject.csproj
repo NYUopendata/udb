@@ -173,10 +173,6 @@
       <Project>{d5257dae-6d14-465d-9da3-0433e0530ec5}</Project>
       <Name>IP_Web.ReportBase</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Finance\IP_Web.Service.Finance.csproj">
-      <Project>{8e03d1c5-09cd-4754-ba24-c2640add1ace}</Project>
-      <Name>IP_Web.Service.Finance</Name>
-    </ProjectReference>
     <ProjectReference Include="..\IP_Web.Service.ReportBase\IP_Web.Service.ReportBase.csproj">
       <Project>{87e5c060-8968-44e1-8117-40f646558157}</Project>
       <Name>IP_Web.Service.ReportBase</Name>
@@ -185,25 +181,9 @@
       <Project>{d3e3edd7-43f6-4164-a647-c2d2226e3682}</Project>
       <Name>IP_Web.Service.ReportVerification</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Research\IP_Web.Service.Research.csproj">
-      <Project>{c7e261ac-7d43-48ae-bd13-c0766318a2f2}</Project>
-      <Name>IP_Web.Service.Research</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.School\IP_Web.Service.School.csproj">
-      <Project>{7f0c1ac6-617d-45b3-81c4-2505e8cc1b7a}</Project>
-      <Name>IP_Web.Service.School</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Student\IP_Web.Service.Student.csproj">
-      <Project>{0fbb0e87-940f-4ebd-a6cd-bb4d2efc9e40}</Project>
-      <Name>IP_Web.Service.Student</Name>
-    </ProjectReference>
     <ProjectReference Include="..\IP_Web.Service.System\IP_Web.Service.System.csproj">
       <Project>{4746898b-e2aa-4486-906e-239c4017e4c0}</Project>
       <Name>IP_Web.Service.System</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Teacher\IP_Web.Service.Teacher.csproj">
-      <Project>{3bd9fa92-7b62-4ef5-b598-559904e704df}</Project>
-      <Name>IP_Web.Service.Teacher</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

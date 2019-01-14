@@ -4,18 +4,13 @@ using IP_Web.Service.Teacher.OpenData;
 using IP_Web.Service.Teacher.OpenData.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
     public class SirdRegularTeacherClassHourController : ReportBaseController<SirdRegularTeacherClassHourViewModel>
     {
-        public SirdRegularTeacherClassHourController()
-            : this(new SirdRegularTeacherClassHourService())
-        {
-        }
-
-        public SirdRegularTeacherClassHourController(SirdRegularTeacherClassHourService service)
-            : base(service)
+        public SirdRegularTeacherClassHourController() : base(new ReadOnlyAppReportService<SirdRegularTeacherClassHourViewModel>(new SirdRegularTeacherClassHourService()))
         {
         }
 

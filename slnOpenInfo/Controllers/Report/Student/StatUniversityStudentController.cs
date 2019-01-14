@@ -6,18 +6,14 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class StatUniversityStudentController : ReportBaseController<StatUniversityStudentViewModel>
     {
         public StatUniversityStudentController()
-            : this(new StatUniversityStudentService())
-        {
-        }
-
-        public StatUniversityStudentController(StatUniversityStudentService service)
-            : base(service)
+              : base(new ReadOnlyAppReportService<StatUniversityStudentViewModel>(new StatUniversityStudentService()))
         {
         }
 
@@ -36,7 +32,7 @@ namespace OpenData.Controllers.Report.Student
         {
             Result InitialResult = new Result();
 
-            var PeriodList = ReadOnlyReportService.FilterExecuting(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
+            var PeriodList = ReadOnlyAppReportService.GetAll(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
 
             var heipEduSystemList = DropDownList.GetHeipEduSystemAllList().Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
 

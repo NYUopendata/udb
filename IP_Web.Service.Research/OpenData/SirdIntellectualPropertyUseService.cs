@@ -15,14 +15,14 @@ namespace IP_Web.Service.Research.OpenData
 {
     public class SirdIntellectualPropertyUseService : ReadOnlyReportService<SirdIntellectualPropertyUseViewModel, OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW>, ISirdIntellectualPropertyUseService
     {
-		private IReportOperatorService ReportOperator => new ReportOperatorService();
-		private IReportDisplayService ReportDisplay => new ReportDisplayService();
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
 
-		public SirdIntellectualPropertyUseService() : base(new SirdIntellectualPropertyUse())
+        public SirdIntellectualPropertyUseService() : base(new SirdIntellectualPropertyUse())
         {
         }
 
-		public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
             string[] arStats_Items =   {" "
                                                     , "統計說明"
@@ -50,31 +50,32 @@ namespace IP_Web.Service.Research.OpenData
             return arStats_Items;
         }
 
-		public override string[] ExportSheetHeader => new string[]  { ExportSheetFormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "須繳交科發基金之金額(單位：元)-科技部", "須繳交科發基金之金額(單位：元)-經濟部", "須繳交科發基金之金額(單位：元)-中研院","須繳交科發基金之金額(單位：元)-其他部會"
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[]  { FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "須繳交科發基金之金額(單位：元)-科技部", "須繳交科發基金之金額(單位：元)-經濟部", "須繳交科發基金之金額(單位：元)-中研院","須繳交科發基金之金額(單位：元)-其他部會"
                     , "不須繳交科發基金之金額(單位：元)" };
-       
+        }
 
-		public override string[] ExportSheetColumn(bool IsAuthenticated)
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE", "UNIVERSITY_ID", "UNIVERSITY_NAME", "Tech_Dollar", "Economic_Dollar", "Research_Total", "Other_Total", "Non_Total" };
             return columnList;
         }
 
-		public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
+        public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
 
-		public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
+        public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
-
-		public override IEnumerable<SirdIntellectualPropertyUseViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<SirdIntellectualPropertyUseViewModel> FilterExecuting(string Parameter)
         {
             IEnumerable<SirdIntellectualPropertyUseViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdIntellectualPropertyUseParameterRequest parameters =
               ParameterTranslate.Deserialize<SirdIntellectualPropertyUseParameterRequest>(Parameter);
-				if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
-					FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
-				if (parameters.Year != null && parameters.Year.Length > 0)
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
+                if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
                     FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));

@@ -41,16 +41,14 @@ namespace IP_Web.Service.School.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader
+        public override string[] ExportSheetHeader(string FormName)
         {
-            get
-            {
-                int Year = 0;
-                if (IsReportAuditOperator)
-                    Year = GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("N"))).FirstOrDefault().YEAR;
-                else
-                    Year = GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y"))).FirstOrDefault().YEAR;
-                string[] sheet_header =  {ExportSheetFormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+            int Year = 0;
+            if (IsReportAuditOperator)
+                Year = GetAllbyMemory(FormName, (x => x.ACTIVE.Equals("N"))).FirstOrDefault().YEAR;
+            else
+                Year = GetAllbyMemory(FormName, (x => x.ACTIVE.Equals("Y"))).FirstOrDefault().YEAR;
+            string[] sheet_header =  {FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
                         ,string.Format("{0}學年度購買圖書經費",Year-2)
                         ,string.Format("{0}學年度學生數",Year-2)
                         ,string.Format("{0}學年度每生平均圖書經費",Year-2)
@@ -60,10 +58,8 @@ namespace IP_Web.Service.School.OpenData
                         ,string.Format("{0}學年度購買圖書經費",Year-4)
                         ,string.Format("{0}學年度學生數",Year-4)
                         ,string.Format("{0}學年度每生平均圖書經費",Year-4)
-                        ,"近3學年度購買圖書經費之平均"
-                };
-                return sheet_header;
-            }
+                        ,"近3學年度購買圖書經費之平均"};
+            return sheet_header;
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)

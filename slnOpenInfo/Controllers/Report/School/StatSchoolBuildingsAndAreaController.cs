@@ -5,6 +5,7 @@ using IP_Web.Service.School.OpenData.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -12,12 +13,7 @@ namespace OpenData.Controllers.Report.School
     {
         // GET: StatUniversityRegistrationRateStatistics
         public StatSchoolBuildingsAndAreaController()
-            : this(new StatSchoolBuildingsAndAreaService())
-        {
-        }
-
-        public StatSchoolBuildingsAndAreaController(StatSchoolBuildingsAndAreaService service)
-            : base(service)
+           : base(new ReadOnlyAppReportService<StatSchoolBuildingsAndAreaViewModel>(new StatSchoolBuildingsAndAreaService()))
         {
         }
 

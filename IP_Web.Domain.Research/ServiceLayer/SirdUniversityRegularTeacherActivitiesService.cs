@@ -1,0 +1,81 @@
+﻿using IP_Web.DataAccess.Heip;
+using IP_Web.Domain.Research.OpenData;
+using IP_Web.Domain.Helper.PageParameter;
+using IP_Web.Domain.Service.Report;
+using IP_Web.Domain.Research.ServiceLayer.Interface;
+using IP_Web.Domain.Research.ServiceLayer.PageParameter;
+using IP_Web.Domain.Research.ServiceLayer.ViewModel;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+
+
+namespace IP_Web.Domain.Research.ServiceLayer
+{
+    public class SirdUniversityRegularTeacherActivitiesService : ReadOnlyReportService<SirdUniversityRegularTeacherActivitiesViewModel, OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW>
+        , ISirdUniversityRegularTeacherActivitiesService
+    {
+
+
+
+        public SirdUniversityRegularTeacherActivitiesService() : base(new SirdUniversityRegularTeacherActivities())
+        {
+        }
+
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        {
+            string[] arStats_Items =  {  " "
+                                                      , "統計說明"
+                                                      , "一、年度[歷史資料]：係指【年度】為篩選條件。"
+                                                      , "二、設立別：係指【公立、私立】大學校院等分類。"
+                                                      , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
+                                                      , "四、學校名稱：係指【學校校名】。"
+                                                      , "五、展演活動辦理國家(地區)區域別：係指展演活動舉行地區之國家(地區)區域別，包括【中華民國；東協地區；南亞地區；大陸地區；港澳地區；其他亞洲地區；北美洲地區；中南美洲地區；歐洲地區；非洲地區】之國家，詳細國家之區域別，請參閱後附表。"
+                                                      , "六、展演活動數：係指學校專任教師於對外公開場合將「著作」以展演方式辦理，且其展演內容應包括創作或展演理念、學理基礎、內容形式及方法技巧(包括創作過程)等。"
+                                                      , "七、資料來源：資料由【教育部高教司大學校院校務資料庫】之「研19.專任教師展演活動資料表明細表」、【教育部技職司技專校院校務資料庫】之「研19.專任教師展演活動資料表明細表」提供，並以每年3月統計前一年度資料為主。"
+                        };
+            return arStats_Items;
+        }
+
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[]  { FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+					/*, "展演活動辦理洲別"*/, "展演活動辦理國家(地區)區域別","展演活動數" };
+        }
+
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        {
+            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
+						/*, "D_5_COUNT"*/, "D_6_COUNT", "D_7_COUNT" };
+            return columnList;
+        }
+
+        public override string ExportSheetFormName => string.Empty;
+
+        public override bool IsReportAuditOperator => true;
+
+        public override IEnumerable<SirdUniversityRegularTeacherActivitiesViewModel> FilterExecuting(string Parameter)
+        {
+            IEnumerable<SirdUniversityRegularTeacherActivitiesViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
+            if (!string.IsNullOrEmpty(Parameter))
+            {
+                SirdUniversityRegularTeacherActivitiesParameterRequest parameters =
+              ParameterTranslate.Deserialize<SirdUniversityRegularTeacherActivitiesParameterRequest>(Parameter);
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
+                if (parameters.Year != null && parameters.Year.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
+                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+                    FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+            }
+            return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
+        }
+    }
+}

@@ -43,13 +43,16 @@ namespace IP_Web.Service.School.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader => new string[]  {ExportSheetFormName
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[]  {FormName
             ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
                         ,"縣市別"
                         ,"校舍總樓地板面積","校地面積總計"
                         ,"可使用校地小計","可使用校地校舍基地","可使用校地露天運動場地","可使用校地其他校地"
                         ,"無法使用校地"
                 };
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

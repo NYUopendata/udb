@@ -4,6 +4,7 @@ using IP_Web.Service.Finance.OpenData;
 using IP_Web.Service.Finance.OpenData.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -11,12 +12,7 @@ namespace OpenData.Controllers.Report.Finance
     {
         // GET: StatUniversityRegistrationRateStatistics
         public AccountingPrivateBalanceSheetController()
-            : this(new AccountingPrivateBalanceSheetService())
-        {
-        }
-
-        public AccountingPrivateBalanceSheetController(AccountingPrivateBalanceSheetService service)
-            : base(service)
+            : base(new ReadOnlyAppReportService<AccountingBalanceSheetViewModel>(new AccountingPrivateBalanceSheetService()))
         {
         }
 

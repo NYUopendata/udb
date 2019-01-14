@@ -6,18 +6,14 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class StudbUniversityStudentSchoolAttendanceRateController : ReportBaseController<StudbUniversityStudentSchoolAttendanceRateViewModel>
     {
         public StudbUniversityStudentSchoolAttendanceRateController()
-            : this(new StudbUniversityStudentSchoolAttendanceRateService())
-        {
-        }
-
-        public StudbUniversityStudentSchoolAttendanceRateController(StudbUniversityStudentSchoolAttendanceRateService service)
-            : base(service)
+              : base(new ReadOnlyAppReportService<StudbUniversityStudentSchoolAttendanceRateViewModel>(new StudbUniversityStudentSchoolAttendanceRateService()))
         {
         }
 
@@ -40,7 +36,7 @@ namespace OpenData.Controllers.Report.Student
             //var PeriodList = ContextManager.GetObjectSet(new SYS_RPT_MST(), "RPT_MST")
             //    .Where(x => x.ACTIVE.Equals("Y") && x.YEAR.Equals("106")).Select(c => new { c.YEAR }).Distinct().AsNoTracking().ToList();
 
-            var PeriodList = ReadOnlyReportService.FilterExecuting(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
+            var PeriodList = ReadOnlyAppReportService.GetAll(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
             var heipEduSystemList = DropDownList.GetHeipEduSystemUnderBachelorOfDayList().Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
 
             ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");

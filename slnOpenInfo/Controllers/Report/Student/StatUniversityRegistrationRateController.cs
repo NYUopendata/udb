@@ -6,6 +6,7 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -13,12 +14,7 @@ namespace OpenData.Controllers.Report.Student
     {
         // GET: StatUniversityRegistrationRateStatistics
         public StatUniversityRegistrationRateController()
-            : this(new StatUniversityRegistrationRateService())
-        {
-        }
-
-        public StatUniversityRegistrationRateController(StatUniversityRegistrationRateService service)
-            : base(service)
+            : base(new ReadOnlyAppReportService<StatUniversityRegistrationRateViewModel>(new StatUniversityRegistrationRateService()))
         {
         }
 
@@ -38,7 +34,7 @@ namespace OpenData.Controllers.Report.Student
             Result InitialResult = new Result();
             ///Check
             ///
-            var PeriodList = ReadOnlyReportService.FilterExecuting(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
+            var PeriodList = ReadOnlyAppReportService.GetAll(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
 
             ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();

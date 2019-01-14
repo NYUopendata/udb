@@ -67,7 +67,9 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader => new string[]{ExportSheetFormName,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱", "學制班別", "性別"
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[]{FormName,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱", "學制班別", "性別"
                     , "在學學生數","學期內新辦理休學人數小計","因病學期內新辦理休學人數","因經濟困難學期內新辦理休學人數"
                     ,"因學業成績學期內新辦理休學人數" ,"因志趣不合學期內新辦理休學人數","因工作需求學期內新辦理休學人數"
                     ,"因懷孕學期內新辦理休學人數","因育嬰學期內新辦理休學人數"
@@ -78,6 +80,7 @@ namespace IP_Web.Service.Student.OpenData
                 ,"因懷孕至學期底總休學人數","因育嬰至學期底總休學人數"
                 ,"因兵役至學期底總休學人數","因出國至學期底總休學人數","因論文至學期底總休學人數","因適應不良至學期底總休學人數","因家人傷病至學期底總休學人數","因考試訓練至學期底總休學人數"
                 ,"其他至學期底總休學人數"};
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

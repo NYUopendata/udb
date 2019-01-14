@@ -4,6 +4,7 @@ using IP_Web.Service.Teacher.OpenData;
 using IP_Web.Service.Teacher.OpenData.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
@@ -11,12 +12,7 @@ namespace OpenData.Controllers.Report.Teahcer
     {
         // GET: StatUniversityRegistrationRateStatistics
         public MoeUniversityOutsideRegularTeacherPayAndRateController()
-            : this(new MoeUniversityOutsideRegularTeacherPayAndRateService())
-        {
-        }
-
-        public MoeUniversityOutsideRegularTeacherPayAndRateController(MoeUniversityOutsideRegularTeacherPayAndRateService service)
-            : base(service)
+            : base(new ReadOnlyAppReportService<MoeUniversityOutsideRegularTeacherPayAndRateViewModel>(new MoeUniversityOutsideRegularTeacherPayAndRateService()))
         {
         }
 

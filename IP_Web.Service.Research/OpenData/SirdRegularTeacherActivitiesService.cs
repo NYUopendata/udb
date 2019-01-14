@@ -15,10 +15,10 @@ namespace IP_Web.Service.Research.OpenData
 {
     public class SirdRegularTeacherActivitiesService : ReadOnlyReportService<SirdRegularTeacherActivitiesViewModel, OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW>, ISirdRegularTeacherActivitiesService
     {
-		private IReportOperatorService ReportOperator => new ReportOperatorService();
-		private IReportDisplayService ReportDisplay => new ReportDisplayService();
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
 
-		public SirdRegularTeacherActivitiesService() : base(new SirdRegularTeacherActivities())
+        public SirdRegularTeacherActivitiesService() : base(new SirdRegularTeacherActivities())
         {
         }
 
@@ -40,10 +40,12 @@ namespace IP_Web.Service.Research.OpenData
             return arStats_Items;
         }
 
-		public override string[] ExportSheetHeader => new string[]  { ExportSheetFormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱"
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[]  { FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱"
                     , "展演活動名稱", "展演主辦單位","展演活動辦理國家(地區)區域別"
                     , "展演活動起迄日-開始日期", "展演活動起迄日-結束日期" };
-     
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
@@ -52,21 +54,20 @@ namespace IP_Web.Service.Research.OpenData
             return columnList;
         }
 
-		public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
+        public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
 
-		public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
+        public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
-
-		public override IEnumerable<SirdRegularTeacherActivitiesViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<SirdRegularTeacherActivitiesViewModel> FilterExecuting(string Parameter)
         {
             IEnumerable<SirdRegularTeacherActivitiesViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdRegularTeacherActivitiesParameterRequest parameters =
               ParameterTranslate.Deserialize<SirdRegularTeacherActivitiesParameterRequest>(Parameter);
-				if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
-					FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
-				if (parameters.Year != null && parameters.Year.Length > 0)
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
+                if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
                     FilterData = FilterData.Where(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));

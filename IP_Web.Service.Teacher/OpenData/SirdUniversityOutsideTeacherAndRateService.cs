@@ -39,7 +39,9 @@ namespace IP_Web.Service.Teacher.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader => new string[] {ExportSheetFormName,"學年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱"
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[] {FormName,"學年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱"
                         , "專任教師數(不含其他教師)"
                         , "編制外(專案教師、專業技術人員、專業技術教師)專任教師數(不包括其他教師)-總數"
                         , "編制外(專案教師、專業技術人員、專業技術教師)專任教師數(不包括其他教師)-教授"
@@ -48,6 +50,7 @@ namespace IP_Web.Service.Teacher.OpenData
                         , "編制外(專案教師、專業技術人員、專業技術教師)專任教師數(不包括其他教師)-講師"
                         , "編制外專任教師比率(%)"
                 };
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

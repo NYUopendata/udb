@@ -6,18 +6,14 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class StatSuspendStudentController : ReportBaseController<StatSuspendStudentViewModel>
     {
         public StatSuspendStudentController()
-            : this(new StatSuspendStudentService())
-        {
-        }
-
-        public StatSuspendStudentController(StatSuspendStudentService service)
-            : base(service)
+           : base(new ReadOnlyAppReportService<StatSuspendStudentViewModel>(new StatSuspendStudentService()))
         {
         }
 
@@ -36,7 +32,7 @@ namespace OpenData.Controllers.Report.Student
         {
             Result InitialResult = new Result();
 
-            var PeriodList = ReadOnlyReportService.FilterExecuting(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
+            var PeriodList = ReadOnlyAppReportService.GetAll(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
             var heipEduSystemList = DropDownList.GetHeipEduSystemList().Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
 
             //var heipEduSystemList = ContextManager.GetObjectSet(new SYS_HEIP_EDU_SYSTEM(), "SYS_HEIP_EDU_SYSTEM")

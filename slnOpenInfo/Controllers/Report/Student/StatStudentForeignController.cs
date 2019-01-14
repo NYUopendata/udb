@@ -6,6 +6,7 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -13,12 +14,7 @@ namespace OpenData.Controllers.Report.Student
     {
         // GET: StatForeignStudentStatistics
         public StatStudentForeignController()
-            : this(new StatStudentForeignService())
-        {
-        }
-
-        public StatStudentForeignController(StatStudentForeignService service)
-            : base(service)
+            : base(new ReadOnlyAppReportService<StatStudentForeignViewModel>(new StatStudentForeignService()))
         {
         }
 
@@ -40,7 +36,7 @@ namespace OpenData.Controllers.Report.Student
             //var heipEduSystemList = ContextManager.GetObjectSet(new SYS_HEIP_EDU_SYSTEM(), "SYS_HEIP_EDU_SYSTEM")
             //   .Where(x => x.ACTIVE.Equals("Y") && x.HEIP_EDU_SYSTEM != "Other" && !x.HEIP_EDU_SYSTEM.Contains("T")).OrderBy(x => x.SORTING_CODE).Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).Distinct().AsNoTracking().ToList();
 
-            var PeriodList = ReadOnlyReportService.FilterExecuting(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
+            var PeriodList = ReadOnlyAppReportService.GetAll(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
             var heipEduSystemList = DropDownList.GetHeipEduSystemList()
               .Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList()
               .Where(x => !x.HEIP_EDU_SYSTEM.Contains("T"));

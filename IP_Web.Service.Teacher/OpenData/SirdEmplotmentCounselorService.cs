@@ -50,8 +50,11 @@ namespace IP_Web.Service.Teacher.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader => new string[]  { ExportSheetFormName
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[]  { FormName
             , "學年度", "學期", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "專任輔導人員數", "兼任輔導人員數", "專任就業輔導人員數", "兼任就業輔導人員數" };
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

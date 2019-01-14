@@ -50,9 +50,12 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader => new string[] {ExportSheetFormName
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[] {FormName
             ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "系所代碼", "系所名稱","學制班別", "實習屬性", "實習場所國家(地區)區域別", "實習場所"
                     , "實習時間", "實習人數(次)", "實習總時數" };
+        }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {

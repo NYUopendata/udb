@@ -42,17 +42,15 @@ namespace IP_Web.Service.Teacher.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader
+        public override string[] ExportSheetHeader(string FormName)
         {
-            get
-            {
-                int Year = 0;
-                if (IsReportAuditOperator)
-                    Year = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName), x => x.ACTIVE.Equals("N")).FirstOrDefault().YEAR;
-                else
-                    Year = GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y"))).FirstOrDefault().YEAR;
+            int Year = 0;
+            if (IsReportAuditOperator)
+                Year = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", FormName), x => x.ACTIVE.Equals("N")).FirstOrDefault().YEAR;
+            else
+                Year = GetAllbyMemory(FormName, (x => x.ACTIVE.Equals("Y"))).FirstOrDefault().YEAR;
 
-                string[] sheet_header =  {ExportSheetFormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+            string[] sheet_header =  {FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
                         ,string.Format("專任教師數{0}學年度",Year)
                         ,string.Format("專任教師數{0}學年度",Year-1)
                         ,string.Format("專任教師數{0}學年度",Year-2)
@@ -61,8 +59,7 @@ namespace IP_Web.Service.Teacher.OpenData
                         ,string.Format("專任教師增減比率(%) {0}學年度",Year-1)
                         ,string.Format("專任教師增減比率(%) {0}學年度",Year-2)
                 };
-                return sheet_header;
-            }
+            return sheet_header;
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)

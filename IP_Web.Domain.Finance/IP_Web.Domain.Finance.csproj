@@ -75,6 +75,71 @@
     <Compile Include="OpenData\Interface\IAccountingPrivateCurrentExpenditure.cs" />
     <Compile Include="OpenData\Interface\IAccountingTuitionsFeesIncome.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ServiceLayer\AccountingBalanceSheetService.cs" />
+    <Compile Include="ServiceLayer\AccountingCashFlowsStatementService.cs" />
+    <Compile Include="ServiceLayer\AccountingFinanceUrlService.cs" />
+    <Compile Include="ServiceLayer\AccountingPrivateBalanceOfPaymentsService.cs" />
+    <Compile Include="ServiceLayer\AccountingPrivateBalanceSheetService.cs" />
+    <Compile Include="ServiceLayer\AccountingPrivateCapitalExpendituresService.cs" />
+    <Compile Include="ServiceLayer\AccountingPrivateCashFlowsStatementService.cs" />
+    <Compile Include="ServiceLayer\AccountingPrivateCurrentExpenditureService.cs" />
+    <Compile Include="ServiceLayer\AccountingPrivateFinanceRatioService.cs" />
+    <Compile Include="ServiceLayer\AccountingPrivateFinanceUrlService.cs" />
+    <Compile Include="ServiceLayer\AccountingPrivateFinancialStatusFollowUpService.cs" />
+    <Compile Include="ServiceLayer\AccountingPrivateFinancialStatusService.cs" />
+    <Compile Include="ServiceLayer\AccountingPrivateIncomeService.cs" />
+    <Compile Include="ServiceLayer\AccountingPrivateTuitionsFeesIncomeService.cs" />
+    <Compile Include="ServiceLayer\AccountingPublicFinanceRatioService.cs" />
+    <Compile Include="ServiceLayer\AccountingPublicFinancialStatusFollowUpService.cs" />
+    <Compile Include="ServiceLayer\AccountingPublicFinancialStatusService.cs" />
+    <Compile Include="ServiceLayer\AccountingTuitionsFeesIncomeService.cs" />
+    <Compile Include="ServiceLayer\Interface\IAccountingBalanceSheetService.cs" />
+    <Compile Include="ServiceLayer\Interface\IAccountingCashFlowsStatementService.cs" />
+    <Compile Include="ServiceLayer\Interface\IAccountingFinanceUrlService.cs" />
+    <Compile Include="ServiceLayer\Interface\IAccountingPrivateBalanceOfPaymentsService.cs" />
+    <Compile Include="ServiceLayer\Interface\IAccountingPrivateCapitalExpendituresService.cs" />
+    <Compile Include="ServiceLayer\Interface\IAccountingPrivateCurrentExpenditureService.cs" />
+    <Compile Include="ServiceLayer\Interface\IAccountingPrivateFinanceRatioService.cs" />
+    <Compile Include="ServiceLayer\Interface\IAccountingPrivateFinancialStatusFollowUpService.cs" />
+    <Compile Include="ServiceLayer\Interface\IAccountingPrivateFinancialStatusService.cs" />
+    <Compile Include="ServiceLayer\Interface\IAccountingPrivateIncomeService.cs" />
+    <Compile Include="ServiceLayer\Interface\IAccountingPublicFinanceRatioService.cs" />
+    <Compile Include="ServiceLayer\Interface\IAccountingPublicFinancialStatusFollowUpService.cs" />
+    <Compile Include="ServiceLayer\Interface\IAccountingPublicFinancialStatusService.cs" />
+    <Compile Include="ServiceLayer\Interface\IAccountingTuitionsFeesIncomeService.cs" />
+    <Compile Include="ServiceLayer\PageParameter\AccountingBalanceSheetParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\AccountingCashFlowsStatementParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\AccountingFinanceUrlParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\AccountingPrivateBalanceOfPaymentsParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\AccountingPrivateCapitalExpendituresParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\AccountingPrivateCurrentExpenditureParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\AccountingPrivateFinanceRatioParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\AccountingPrivateFinancialStatusFollowUpParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\AccountingPrivateFinancialStatusParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\AccountingPrivateIncomeParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\AccountingPublicFinanceRatioParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\AccountingPublicFinancialStatusFollowUpParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\AccountingPublicFinancialStatusParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\AccountingTuitionsFeesIncomeParameterRequest.cs" />
+    <Compile Include="ServiceLayer\ToruCard\AccountingBalanceSheetCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\AccountingCashFlowsStatementCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\AccountingFinanceUrlCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\AccountingTuitionsFeesIncomeCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\PrivateAccountingCashFlowsStatementCardModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\AccountingBalanceSheetViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\AccountingCashFlowsStatementViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\AccountingFinanceUrlViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\AccountingPrivateBalanceOfPaymentsViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\AccountingPrivateCapitalExpendituresViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\AccountingPrivateCurrentExpenditureViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\AccountingPrivateFinanceRatioViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\AccountingPrivateFinancialStatusFollowUpViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\AccountingPrivateFinancialStatusViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\AccountingPrivateIncomeViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\AccountingPublicFinanceRatioViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\AccountingPublicFinancialStatusFollowUpViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\AccountingPublicFinancialStatusViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\AccountingTuitionsFeesIncomeViewModel.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
@@ -88,6 +153,18 @@
     <ProjectReference Include="..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
       <Project>{a32342b1-dff9-4467-a2ef-f9801ea84f86}</Project>
       <Name>IP_Web.DataAccess.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain.Common\IP_Web.Domain.Common.csproj">
+      <Project>{69E26F9F-FA45-4B9E-BBB6-E0FD55989496}</Project>
+      <Name>IP_Web.Domain.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain.System\IP_Web.Domain.System.csproj">
+      <Project>{BE47FB33-F35C-47FD-81B4-C0771B100D53}</Project>
+      <Name>IP_Web.Domain.System</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Service.System\IP_Web.Service.System.csproj">
+      <Project>{4746898B-E2AA-4486-906E-239C4017E4C0}</Project>
+      <Name>IP_Web.Service.System</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

@@ -1,6 +1,5 @@
 ﻿using AutoMapper;
 using IP_Web.Domain.Helper.MemoryCache;
-using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Repository.Interface;
 using IP_Web.Domain.Service.Interface;
 using System;
@@ -16,7 +15,8 @@ namespace IP_Web.Domain.Service.Report
 
         public string ServiceName => GetType().Name.Replace("Service", "").Trim();
 
-        public abstract string[] ExportSheetHeader { get; }
+        public abstract string[] ExportSheetHeader(string FormName);
+
         public abstract string ExportSheetFormName { get; }
         public abstract bool IsReportAuditOperator { get; }
 
@@ -44,7 +44,9 @@ namespace IP_Web.Domain.Service.Report
         public string ServiceName => GetType().Name.Replace("Service", "").Trim();
 
         public abstract bool IsReportAuditOperator { get; }
-        public abstract string[] ExportSheetHeader { get; }
+
+        public abstract string[] ExportSheetHeader(string FormName);
+
         public abstract string ExportSheetFormName { get; }
 
         public abstract string[] ExportStatisticalDefinition(bool IsAuthenticated);

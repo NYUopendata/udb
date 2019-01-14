@@ -6,6 +6,7 @@ using IP_Web.Service.Finance.OpenData.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Collections.Generic;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -16,14 +17,8 @@ namespace OpenData.Controllers.Report.Finance
         private IAccountingFinanceUrlService FinanceUrl;
 
         public AccountingFinanceUrlController()
-            : this(new AccountingFinanceUrlService())
+             : base(new ReadOnlyAppReportService<AccountingFinanceUrlViewModel>(new AccountingFinanceUrlService()))
         {
-        }
-
-        public AccountingFinanceUrlController(AccountingFinanceUrlService service)
-            : base(service)
-        {
-            FinanceUrl = service;
         }
 
         // GET: StatStudentStatistics
