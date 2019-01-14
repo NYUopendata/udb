@@ -11,7 +11,7 @@ using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using System.Web;
 using IP_Web.Domain.Service.Report;
 
-namespace IP_Web.Service.Student.OpenData
+namespace IP_Web.Domain.Student.ServiceLayer
 {
     public class SirdContinuingEducationAndExchangeStudentService : ReadOnlyReportService<SirdContinuingEducationAndExchangeStudentViewModel, OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW>, ISirdContinuingEducationAndExchangeStudentService
     {

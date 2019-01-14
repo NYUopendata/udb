@@ -1,8 +1,8 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Service.Finance.OpenData;
-using IP_Web.Service.Finance.OpenData.Interface;
-using IP_Web.Service.Finance.OpenData.ViewModel;
+using IP_Web.Domain.Finance.ServiceLayer;
+using IP_Web.Domain.Finance.ServiceLayer.Interface;
+using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Collections.Generic;

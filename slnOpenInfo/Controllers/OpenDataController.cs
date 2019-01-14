@@ -1,11 +1,11 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
 using OpenData.Models.ViewModel;
-using IP_Web.Service.Student.OpenData;
+using IP_Web.Domain.Student.ServiceLayer;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
-using IP_Web.Service.Student.OpenData.Interface;
+using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Helper.PageParameter;
 
 namespace OpenData.Controllers

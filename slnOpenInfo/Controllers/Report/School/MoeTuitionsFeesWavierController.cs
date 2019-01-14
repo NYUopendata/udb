@@ -1,7 +1,7 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Service.School.OpenData;
-using IP_Web.Service.School.OpenData.ViewModel;
+using IP_Web.Domain.School.ServiceLayer;
+using IP_Web.Domain.School.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
