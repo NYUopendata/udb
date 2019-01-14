@@ -13,10 +13,10 @@ using IP_Web.Domain.Service.Report;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
-    public class SirdUniversiytRegularTeacherClassHourService : ReadOnlyReportService<SirdUniversiytRegularTeacherClassHourViewModel, OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW>
-        , ISirdUniversiytRegularTeacherClassHourService
+    public class SirdUniversityRegularTeacherClassHourService : ReadOnlyReportService<SirdUniversityRegularTeacherClassHourViewModel, OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW>
+        , ISirdUniversityRegularTeacherClassHourService
     {
-        public SirdUniversiytRegularTeacherClassHourService() : base(new SirdUniversiytRegularTeacherClassHour())
+        public SirdUniversityRegularTeacherClassHourService() : base(new SirdUniversityRegularTeacherClassHour())
         {
         }
 
@@ -58,9 +58,9 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         private SirdRegularTeacherClassHourParameterRequest parameters;
 
-        public override IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterExecuting(string Parameter, bool IsAudit)
+        public override IEnumerable<SirdUniversityRegularTeacherClassHourViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
-            IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
+            IEnumerable<SirdUniversityRegularTeacherClassHourViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 parameters = ParameterTranslate.Deserialize<SirdRegularTeacherClassHourParameterRequest>(Parameter);
@@ -82,7 +82,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public CardModel GetTourCard(string Card, string Parameter)
         {
-            IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterCard = FilterExecuting(Parameter, false);
+            IEnumerable<SirdUniversityRegularTeacherClassHourViewModel> FilterCard = FilterExecuting(Parameter, false);
             UniversityRegularTeacherClassHourCardModel card = new UniversityRegularTeacherClassHourCardModel();
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;

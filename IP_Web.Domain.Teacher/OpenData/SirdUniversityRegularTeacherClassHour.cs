@@ -12,14 +12,14 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Teacher.OpenData
 {
-    public class SirdUniversiytRegularTeacherClassHour : RepositoryBase<OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW>, ISirdUniversiytRegularTeacherClassHour
+    public class SirdUniversityRegularTeacherClassHour : RepositoryBase<OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW>, ISirdUniversityRegularTeacherClassHour
     {
-        public SirdUniversiytRegularTeacherClassHour()
+        public SirdUniversityRegularTeacherClassHour()
             : this(new HeipContextFactory())
         {
         }
 
-        public SirdUniversiytRegularTeacherClassHour(IDbContextFactory repositoryContext)
+        public SirdUniversityRegularTeacherClassHour(IDbContextFactory repositoryContext)
             : base(repositoryContext)
         {
         }

@@ -103,7 +103,7 @@ namespace OpenData.App_Start
 
                 SirdRegularTeacherClassHourService RegularTeacherClassHour = new SirdRegularTeacherClassHourService();
                 RegularTeacherClassHour.FilterExecuting(string.Empty, false);
-                SirdUniversiytRegularTeacherClassHourService UniversiytRegularTeacherClassHour = new SirdUniversiytRegularTeacherClassHourService();
+                SirdUniversityRegularTeacherClassHourService UniversiytRegularTeacherClassHour = new SirdUniversityRegularTeacherClassHourService();
                 UniversiytRegularTeacherClassHour.FilterExecuting(string.Empty, false);
 
                 StatUniversityTeacherStudentRatioService UniversityTeacherStudentRatio = new StatUniversityTeacherStudentRatioService();

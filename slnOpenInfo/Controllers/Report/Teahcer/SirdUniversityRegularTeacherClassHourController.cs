@@ -8,10 +8,10 @@ using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class SirdUniversityRegularTeacherClassHourController : ReportBaseController<SirdUniversiytRegularTeacherClassHourViewModel>
+    public class SirdUniversityRegularTeacherClassHourController : ReportBaseController<SirdUniversityRegularTeacherClassHourViewModel>
     {
         public SirdUniversityRegularTeacherClassHourController()
-             : base(new ReadOnlyAppReportService<SirdUniversiytRegularTeacherClassHourViewModel>(new SirdUniversiytRegularTeacherClassHourService()))
+             : base(new ReadOnlyAppReportService<SirdUniversityRegularTeacherClassHourViewModel>(new SirdUniversityRegularTeacherClassHourService()))
         {
         }
 
@@ -39,7 +39,7 @@ namespace OpenData.Controllers.Report.Teahcer
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetUniversityList();
 
-            FormModel.Entity = new SirdUniversiytRegularTeacherClassHourViewModel();
+            FormModel.Entity = new SirdUniversityRegularTeacherClassHourViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;

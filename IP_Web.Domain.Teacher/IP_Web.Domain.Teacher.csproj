@@ -53,7 +53,7 @@
     <Compile Include="OpenData\Interface\ISirdUniversityOutsideTeacherAndRate.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityRegularResearchers.cs" />
     <Compile Include="OpenData\Interface\ISirdRegularTeacherClassHour.cs" />
-    <Compile Include="OpenData\Interface\ISirdUniversiytRegularTeacherClassHour.cs" />
+    <Compile Include="OpenData\Interface\ISirdUniversityRegularTeacherClassHour.cs" />
     <Compile Include="OpenData\Interface\ISirdRegularResearchers.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityUnqualifiedAcadDirector.cs" />
     <Compile Include="OpenData\Interface\IStatUniversityRegularTeacherYearRatio.cs" />
@@ -71,7 +71,7 @@
     <Compile Include="OpenData\SirdUniversityOutsideTeacherAndRate.cs" />
     <Compile Include="OpenData\SirdUniversityRegularResearchers.cs" />
     <Compile Include="OpenData\SirdRegularTeacherClassHour.cs" />
-    <Compile Include="OpenData\SirdUniversiytRegularTeacherClassHour.cs" />
+    <Compile Include="OpenData\SirdUniversityRegularTeacherClassHour.cs" />
     <Compile Include="OpenData\SirdRegularResearchers.cs" />
     <Compile Include="OpenData\StatUniversityRegularTeacherYearRatio.cs" />
     <Compile Include="OpenData\SirdUniversityUnqualifiedAcadDirector.cs" />
@@ -92,7 +92,7 @@
     <Compile Include="ServiceLayer\Interface\ISirdUniversityOutsideTeacherAndRateService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdUniversityRegularResearchersService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdUniversityUnqualifiedAcadDirectorService.cs" />
-    <Compile Include="ServiceLayer\Interface\ISirdUniversiytRegularTeacherClassHourService.cs" />
+    <Compile Include="ServiceLayer\Interface\ISirdUniversityRegularTeacherClassHourService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatForeignTeacherService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatForeignTeacherUniversityService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatPartTimeTeacherService.cs" />
@@ -127,7 +127,7 @@
     <Compile Include="ServiceLayer\SirdUniversityOutsideTeacherAndRateService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityRegularResearchersService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityUnqualifiedAcadDirectorService.cs" />
-    <Compile Include="ServiceLayer\SirdUniversiytRegularTeacherClassHourService.cs" />
+    <Compile Include="ServiceLayer\SirdUniversityRegularTeacherClassHourService.cs" />
     <Compile Include="ServiceLayer\StatForeignTeacherService.cs" />
     <Compile Include="ServiceLayer\StatForeignTeacherUniversityService.cs" />
     <Compile Include="ServiceLayer\StatPartTimeTeacherService.cs" />
@@ -151,7 +151,7 @@
     <Compile Include="ServiceLayer\ViewModel\SirdUniversityOutsideTeacherAndRateViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdUniversityRegularResearchersViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdUniversityUnqualifiedAcadDirectorViewModel.cs" />
-    <Compile Include="ServiceLayer\ViewModel\SirdUniversiytRegularTeacherClassHourViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\SirdUniversityRegularTeacherClassHourViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatForeignTeacherUniversityViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatForeignTeacherViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatPartTimeTeacherViewModel.cs" />

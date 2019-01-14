@@ -3,7 +3,7 @@ using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer.Interface
 {
-    public interface ISirdUniversiytRegularTeacherClassHourService : IReadOnlyReportService<SirdUniversiytRegularTeacherClassHourViewModel>, IReportTourCard
+    public interface ISirdUniversityRegularTeacherClassHourService : IReadOnlyReportService<SirdUniversityRegularTeacherClassHourViewModel>, IReportTourCard
     {
     }
 }
