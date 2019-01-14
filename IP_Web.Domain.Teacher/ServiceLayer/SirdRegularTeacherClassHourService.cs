@@ -52,7 +52,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        public override IEnumerable<SirdRegularTeacherClassHourViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<SirdRegularTeacherClassHourViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<SirdRegularTeacherClassHourViewModel> FilterData = GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))

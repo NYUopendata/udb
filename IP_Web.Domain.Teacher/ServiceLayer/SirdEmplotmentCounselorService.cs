@@ -59,9 +59,9 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public override string ExportSheetFormName => string.Empty;
 
-        public override bool IsReportAuditOperator =>true;
+        public override bool IsReportAuditOperator => true;
 
-        public override IEnumerable<SirdEmplotmentCounselorViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<SirdEmplotmentCounselorViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<SirdEmplotmentCounselorViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
@@ -87,7 +87,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public CardModel GetTourCard(string Card, string Parameter)
         {
-            IEnumerable<SirdEmplotmentCounselorViewModel> FilterCard = FilterExecuting(Parameter);
+            IEnumerable<SirdEmplotmentCounselorViewModel> FilterCard = FilterExecuting(Parameter, false);
 
             SirdEmplotmentCounselorCardModel card = new SirdEmplotmentCounselorCardModel();
             if (FilterCard.Count().Equals(0))

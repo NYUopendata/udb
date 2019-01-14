@@ -68,7 +68,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         private StatPartTimeTeacherParameterRequest parameters;
 
-        public override IEnumerable<StatPartTimeTeacherViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<StatPartTimeTeacherViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<StatPartTimeTeacherViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
@@ -114,7 +114,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public CardModel GetTourCard(string Card, string Parameter)
         {
-            IEnumerable<StatPartTimeTeacherViewModel> FilterCard = FilterExecuting(Parameter);
+            IEnumerable<StatPartTimeTeacherViewModel> FilterCard = FilterExecuting(Parameter, false);
             StatPartTimeTeacherCardModel card = new StatPartTimeTeacherCardModel();
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;

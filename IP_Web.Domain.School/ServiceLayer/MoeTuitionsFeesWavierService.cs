@@ -51,7 +51,7 @@ namespace IP_Web.Domain.School.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        public override IEnumerable<MoeTuitionsFeesWavierViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<MoeTuitionsFeesWavierViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<MoeTuitionsFeesWavierViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))

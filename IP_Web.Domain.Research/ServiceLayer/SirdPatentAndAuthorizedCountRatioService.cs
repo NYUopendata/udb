@@ -72,7 +72,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        public override IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))

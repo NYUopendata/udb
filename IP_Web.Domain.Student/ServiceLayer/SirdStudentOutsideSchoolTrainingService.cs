@@ -68,7 +68,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public override bool IsReportAuditOperator =>true;
 
-        public override IEnumerable<SirdStudentOutsideSchoolTrainingViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<SirdStudentOutsideSchoolTrainingViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             SirdStudentOutsideSchoolTrainingParameterRequest parameters = null;
             IEnumerable<SirdStudentOutsideSchoolTrainingViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y")));

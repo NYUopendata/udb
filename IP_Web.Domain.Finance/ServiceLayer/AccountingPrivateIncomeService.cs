@@ -61,7 +61,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        public override IEnumerable<AccountingPrivateIncomeViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<AccountingPrivateIncomeViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<AccountingPrivateIncomeViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))

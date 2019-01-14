@@ -71,7 +71,7 @@ namespace IP_Web.Domain.School.ServiceLayer
 
         public override bool IsReportAuditOperator=> true;
 
-        public override IEnumerable<SirdDirectorAndSupervisorListViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<SirdDirectorAndSupervisorListViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<SirdDirectorAndSupervisorListViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))

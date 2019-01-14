@@ -90,7 +90,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public override bool IsReportAuditOperator =>true;
 
-        public override IEnumerable<StatUniversityDropOutStudentViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<StatUniversityDropOutStudentViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<StatUniversityDropOutStudentViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))

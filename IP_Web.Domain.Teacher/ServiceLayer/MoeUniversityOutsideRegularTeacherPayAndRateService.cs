@@ -62,7 +62,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        public override IEnumerable<MoeUniversityOutsideRegularTeacherPayAndRateViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<MoeUniversityOutsideRegularTeacherPayAndRateViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<MoeUniversityOutsideRegularTeacherPayAndRateViewModel> FilterData = GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))

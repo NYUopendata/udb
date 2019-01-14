@@ -58,7 +58,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         private SirdRegularTeacherClassHourParameterRequest parameters;
 
-        public override IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
@@ -82,7 +82,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public CardModel GetTourCard(string Card, string Parameter)
         {
-            IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterCard = FilterExecuting(Parameter);
+            IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterCard = FilterExecuting(Parameter, false);
             UniversityRegularTeacherClassHourCardModel card = new UniversityRegularTeacherClassHourCardModel();
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;

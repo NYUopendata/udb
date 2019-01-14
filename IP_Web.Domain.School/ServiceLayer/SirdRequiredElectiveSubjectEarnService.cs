@@ -65,7 +65,7 @@ namespace IP_Web.Domain.School.ServiceLayer
 
         public override bool IsReportAuditOperator=> true;
 
-        public override IEnumerable<SirdRequiredElectiveSubjectEarnViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<SirdRequiredElectiveSubjectEarnViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<SirdRequiredElectiveSubjectEarnViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))

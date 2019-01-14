@@ -66,7 +66,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        public override IEnumerable<SirdIntellectualPropertyUseViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<SirdIntellectualPropertyUseViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<SirdIntellectualPropertyUseViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))

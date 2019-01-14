@@ -58,7 +58,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         public override string ExportSheetFormName => string.Empty;
         public override bool IsReportAuditOperator =>true;
 
-        public override IEnumerable<SirdParticipationViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<SirdParticipationViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             SirdParticipationParameterRequest parameters = null;
             IEnumerable<SirdParticipationViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y")));

@@ -59,7 +59,7 @@ namespace IP_Web.Domain.School.ServiceLayer
 
         private StatAccommodationStatusParameterRequest parameters;
 
-        public override IEnumerable<StatAccommodationStatusViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<StatAccommodationStatusViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<StatAccommodationStatusViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
@@ -83,7 +83,7 @@ namespace IP_Web.Domain.School.ServiceLayer
 
         public CardModel GetTourCard(string Card, string Parameter)
         {
-            IEnumerable<StatAccommodationStatusViewModel> FilterCard = FilterExecuting(Parameter);
+            IEnumerable<StatAccommodationStatusViewModel>FilterCard = FilterExecuting(Parameter, false);
             StatAccommodationStatusCardModel card = new StatAccommodationStatusCardModel();
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;

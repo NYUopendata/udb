@@ -11,8 +11,6 @@ namespace IP_Web.Domain.Service.Report
 {
     public abstract class ReadOnlyReportService<TViewModel> : IReadOnlyReportService<TViewModel>, IReportAuditInfo
     {
-        private IEnumerable<TViewModel> _FilterResult { get; set; }
-
         public string ServiceName => GetType().Name.Replace("Service", "").Trim();
 
         public abstract string[] ExportSheetHeader(string FormName);
@@ -20,15 +18,26 @@ namespace IP_Web.Domain.Service.Report
         public abstract string ExportSheetFormName { get; }
         public abstract bool IsReportAuditOperator { get; }
 
+        protected IEnumerable<TViewModel> _FilterResult { get; set; }
+        public IEnumerable<TViewModel> FilterResult => _FilterResult;
+
         public abstract string[] ExportStatisticalDefinition(bool IsAuthenticated);
 
         public abstract string[] ExportSheetColumn(bool IsAuthenticated);
 
-        public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter);
+        public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter, bool IsAudit);
 
         public abstract IEnumerable<TViewModel> GetAll();
 
-        public IEnumerable<TViewModel> GetAllbyMemory(string itemName)
+        public IEnumerable<TViewModel> AddCondition(Expression<Func<TViewModel, bool>> Column)
+        {
+            if (_FilterResult is null)
+                _FilterResult = GetAllbyMemory(ServiceName, null);
+            _FilterResult = _FilterResult.AsQueryable().Where(Column).ToList();
+            return _FilterResult;
+        }
+
+        public IEnumerable<TViewModel> GetAllbyMemory(string itemName, Expression<Func<TViewModel, bool>> Column)
         {
             return MemoryCache.Cache.Get(itemName, () => GetAll());
         }
@@ -39,7 +48,8 @@ namespace IP_Web.Domain.Service.Report
     {
         public IReadOnlyRepository<TEntity> Repository { get; }
 
-        private IEnumerable<TViewModel> _FilterResult { get; set; }
+        protected IEnumerable<TViewModel> _FilterResult { get; set; }
+        public IEnumerable<TViewModel> FilterResult => _FilterResult;
 
         public string ServiceName => GetType().Name.Replace("Service", "").Trim();
 
@@ -72,7 +82,7 @@ namespace IP_Web.Domain.Service.Report
             return _FilterResult;
         }
 
-        public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter);
+        public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter, bool IsAudit);
 
         public virtual IEnumerable<TViewModel> GetAll(Expression<Func<TEntity, bool>> whereCondition)
         {

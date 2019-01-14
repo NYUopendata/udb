@@ -75,7 +75,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        public override IEnumerable<AccountingCashFlowsStatementViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<AccountingCashFlowsStatementViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<AccountingCashFlowsStatementViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
 
@@ -101,7 +101,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public CardModel GetTourCard(string Card, string Parameter)
         {
-            IEnumerable<AccountingCashFlowsStatementViewModel> FilterCard = FilterExecuting(Parameter);
+            IEnumerable<AccountingCashFlowsStatementViewModel> FilterCard = FilterExecuting(Parameter, false);
             PrivateAccountingCashFlowsStatementCardModel card = new PrivateAccountingCashFlowsStatementCardModel();
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;

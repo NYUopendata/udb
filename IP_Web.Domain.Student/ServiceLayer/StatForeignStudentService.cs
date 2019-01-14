@@ -69,7 +69,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         private ForeignStudentParameterRequest parameters;
 
-        public override IEnumerable<StatForeignStudentViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<StatForeignStudentViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<StatForeignStudentViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
@@ -119,7 +119,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public CardModel GetTourCard(string Card, string Parameter)
         {
-            IEnumerable<StatForeignStudentViewModel> FilterCard = FilterExecuting(Parameter);
+            IEnumerable<StatForeignStudentViewModel> FilterCard = FilterExecuting(Parameter,false);
             StatForeignStudentCardModel card = new StatForeignStudentCardModel();
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;

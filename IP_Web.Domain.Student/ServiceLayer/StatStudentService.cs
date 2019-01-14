@@ -11,16 +11,11 @@ using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using System.Web;
 
-
-
 namespace IP_Web.Domain.Student.ServiceLayer
 {
     public class StatStudentService : ReadOnlyReportService<StatStudentViewModel, OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW>
         , IStatStudentService
     {
-
-
-
         public StatStudentService() : base(new StatStudent())
         {
         }
@@ -62,42 +57,44 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public override string ExportSheetFormName => string.Empty;
 
-        public override bool IsReportAuditOperator =>true;
+        public override bool IsReportAuditOperator => true;
 
-        public override IEnumerable<StatStudentViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<StatStudentViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
-            IEnumerable<StatStudentViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y")));
+            if (IsAudit)
+                AddCondition(x => x.ACTIVE.Equals("N"));
+            else
+                AddCondition(x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StudentParameterRequest parameters = ParameterTranslate.Deserialize<StudentParameterRequest>(Parameter);
-                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
-                    FilterData = AddCondition(x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
-                    FilterData = AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
+                    AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                    FilterData = AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                    AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
                 if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-                    FilterData = AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                    AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
                 if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-                    FilterData = AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                    AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    FilterData = AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                    AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
                 if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
-                    FilterData = AddCondition(x => x.ISCED_ID.StartsWith(parameters.IscedId));
+                    AddCondition(x => x.ISCED_ID.StartsWith(parameters.IscedId));
                 if (!string.IsNullOrEmpty(parameters.DepartmentName))
-                    FilterData = AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
+                    AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
-                    FilterData = AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+                    AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
                 if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
-                    FilterData = AddCondition(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
+                    AddCondition(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
             }
-            return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
+            _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.SORTING_CODE);
+            return _FilterResult;
         }
 
         public CardModel GetTourCard(string Card, string Parameter)
         {
-            IEnumerable<StatStudentViewModel> FilterCard = FilterExecuting(Parameter);
+            IEnumerable<StatStudentViewModel> FilterCard = FilterExecuting(Parameter, false);
             StatStudentCardModel card = new StatStudentCardModel();
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;

@@ -1,4 +1,5 @@
-﻿using IP_Web.Domain.Helper.ToruCard;
+﻿using IP_Web.Domain.Helper.PageParameter;
+using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.ReportBase;
 using IP_Web.Service.ReportBase.Interface;
@@ -8,10 +9,11 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web;
 
 namespace IP_Web.Service.Report
 {
-    public class ReadOnlyAppReportService<TViewModel> : IReadOnlyAppService<TViewModel>, IReportBaseSetting, IReportTourCard
+    public class ReadOnlyAppReportService<TViewModel> : IReadOnlyAppService<TViewModel>, IReportBaseSetting, IReportTourCard, IReportAuditInfo
                 where TViewModel : class
     {
         private IReadOnlyReportService<TViewModel> _ReportService;
@@ -28,6 +30,8 @@ namespace IP_Web.Service.Report
 
         public string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
 
+        public bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
+
         public ReadOnlyAppReportService(IReadOnlyReportService<TViewModel> ReportService)
         {
             _ReportService = ReportService;
@@ -35,7 +39,15 @@ namespace IP_Web.Service.Report
 
         public IEnumerable<TViewModel> GetAll(string Parameter)
         {
-            return _ReportService.FilterExecuting(Parameter);
+            bool IsAudit = false;
+            if (!string.IsNullOrEmpty(Parameter))
+            {
+                ParameterRequest parameters = ParameterTranslate.Deserialize<ParameterRequest>(Parameter);
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    IsAudit = true;
+            }
+            _ReportService.FilterExecuting(Parameter, IsAudit);
+            return _ReportService.FilterResult;
         }
 
         public CardModel GetTourCard(string Card, string Parameter)

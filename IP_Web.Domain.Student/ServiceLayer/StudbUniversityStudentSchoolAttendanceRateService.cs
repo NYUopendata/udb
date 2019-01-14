@@ -64,7 +64,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public override bool IsReportAuditOperator =>true;
 
-        public override IEnumerable<StudbUniversityStudentSchoolAttendanceRateViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<StudbUniversityStudentSchoolAttendanceRateViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<StudbUniversityStudentSchoolAttendanceRateViewModel> FilterResult;
             if (!string.IsNullOrEmpty(Parameter))

@@ -93,7 +93,7 @@ namespace IP_Web.Domain.School.ServiceLayer
 
         public override bool IsReportAuditOperator=> true;
 
-        public override IEnumerable<StatLibaryViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<StatLibaryViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<StatLibaryViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))

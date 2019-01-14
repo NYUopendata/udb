@@ -80,7 +80,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         private AccountingCashFlowsStatementParameterRequest parameters;
 
-        public override IEnumerable<AccountingCashFlowsStatementViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<AccountingCashFlowsStatementViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<AccountingCashFlowsStatementViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
@@ -105,7 +105,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public CardModel GetTourCard(string Card, string Parameter)
         {
-            IEnumerable<AccountingCashFlowsStatementViewModel> FilterCard = FilterExecuting(Parameter);
+            IEnumerable<AccountingCashFlowsStatementViewModel> FilterCard = FilterExecuting(Parameter, false);
             AccountingCashFlowsStatementCardModel card = new AccountingCashFlowsStatementCardModel();
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;

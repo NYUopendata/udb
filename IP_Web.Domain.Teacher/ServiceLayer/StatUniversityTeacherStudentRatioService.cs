@@ -59,7 +59,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        public override IEnumerable<StatUniversityTeacherStudentRatioViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<StatUniversityTeacherStudentRatioViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<StatUniversityTeacherStudentRatioViewModel> FilterData = GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))

@@ -52,7 +52,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        public override IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             FilterData = FilterData.Where(x => x.BUILD_TYPE_ID.Equals("Private"));
@@ -80,7 +80,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public CardModel GetTourCard(string Card, string Parameter)
         {
-            IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterCard = FilterExecuting(Parameter);
+            IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterCard = FilterExecuting(Parameter, false);
 
             AccountingTuitionsFeesIncomeCardModel card = new AccountingTuitionsFeesIncomeCardModel();
             if (FilterCard.Count().Equals(0))

@@ -69,7 +69,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public override bool IsReportAuditOperator =>true;
 
-        public override IEnumerable<StatGraduateStudentViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<StatGraduateStudentViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<StatGraduateStudentViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
@@ -119,7 +119,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public CardModel GetTourCard(string Card, string Parameter)
         {
-            IEnumerable<StatGraduateStudentViewModel> FilterCard = FilterExecuting(Parameter);
+            IEnumerable<StatGraduateStudentViewModel> FilterCard = FilterExecuting(Parameter,false);
             StatGraduateStudentCardModel card = new StatGraduateStudentCardModel();
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;

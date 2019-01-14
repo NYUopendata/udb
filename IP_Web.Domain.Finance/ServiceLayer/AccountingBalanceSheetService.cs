@@ -58,7 +58,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         private AccountingBalanceSheetParameterRequest parameters;
 
-        public override IEnumerable<AccountingBalanceSheetViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<AccountingBalanceSheetViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<AccountingBalanceSheetViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
 
@@ -89,7 +89,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public CardModel GetTourCard(string Card, string Parameter)
         {
-            IEnumerable<AccountingBalanceSheetViewModel> FilterCard = FilterExecuting(Parameter);
+            IEnumerable<AccountingBalanceSheetViewModel> FilterCard = FilterExecuting(Parameter, false);
             AccountingBalanceSheetCardModel card = new AccountingBalanceSheetCardModel();
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;

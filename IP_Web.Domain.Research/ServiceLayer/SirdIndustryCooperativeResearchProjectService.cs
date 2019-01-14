@@ -69,7 +69,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
 
         private SirdIndustryCooperativeResearchProjectParameterRequest parameters;
 
-        public override IEnumerable<SirdIndustryCooperativeResearchProjectViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<SirdIndustryCooperativeResearchProjectViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<SirdIndustryCooperativeResearchProjectViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
@@ -93,7 +93,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
 
         public CardModel GetTourCard(string Card, string Parameter)
         {
-            IEnumerable<SirdIndustryCooperativeResearchProjectViewModel> FilterCard = FilterExecuting(Parameter);
+            IEnumerable<SirdIndustryCooperativeResearchProjectViewModel> FilterCard = FilterExecuting(Parameter, false);
 
             SirdIndustryCooperativeResearchProjectCardModel card = new SirdIndustryCooperativeResearchProjectCardModel();
             if (FilterCard.Count().Equals(0))

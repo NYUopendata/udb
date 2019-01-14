@@ -100,7 +100,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public override bool IsReportAuditOperator =>true;
 
-        public override IEnumerable<StatUniversitySuspendStudentViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<StatUniversitySuspendStudentViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<StatUniversitySuspendStudentViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))

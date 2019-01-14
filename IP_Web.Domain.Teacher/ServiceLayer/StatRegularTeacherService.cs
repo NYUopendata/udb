@@ -65,7 +65,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        public override IEnumerable<StatRegularTeacherViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<StatRegularTeacherViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<StatRegularTeacherViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
@@ -111,7 +111,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public CardModel GetTourCard(string Card, string Parameter)
         {
-            IEnumerable<StatRegularTeacherViewModel> FilterCard = FilterExecuting(Parameter);
+            IEnumerable<StatRegularTeacherViewModel> FilterCard = FilterExecuting(Parameter, false);
             StatRegularTeacherCardModel card = new StatRegularTeacherCardModel();
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;

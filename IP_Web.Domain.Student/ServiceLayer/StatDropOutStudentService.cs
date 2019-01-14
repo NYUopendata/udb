@@ -95,7 +95,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         private StatDropOutStudentParameterRequest parameters;
 
-        public override IEnumerable<StatDropOutStudentViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<StatDropOutStudentViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             IEnumerable<StatDropOutStudentViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
@@ -149,7 +149,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public CardModel GetTourCard(string Card, string Parameter)
         {
-            IEnumerable<StatDropOutStudentViewModel> FilterCard = FilterExecuting(Parameter);
+            IEnumerable<StatDropOutStudentViewModel> FilterCard = FilterExecuting(Parameter,false);
             StatDropOutStudentCardModel card = new StatDropOutStudentCardModel();
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;

@@ -57,7 +57,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public override bool IsReportAuditOperator =>true;
 
-        public override IEnumerable<SirdFreshmanSourceViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<SirdFreshmanSourceViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             SirdFreshmanSourceParameterRequest parameters = null;
             IEnumerable<SirdFreshmanSourceViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y")));
