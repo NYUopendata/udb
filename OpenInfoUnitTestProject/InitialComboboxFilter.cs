@@ -1,5 +1,5 @@
 ﻿using IP_Web.Domain.Helper.PageParameter;
-using IP_Web.Service.Student.OpenData.PageParameter;
+using IP_Web.Domain.Student.ServiceLayer.PageParameter;
 using Newtonsoft.Json;
 using OpenData.Models.ComBoBoxList;
 using System.Collections.Generic;

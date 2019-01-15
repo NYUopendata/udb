@@ -4,15 +4,15 @@ using System.Linq;
 using System.Web;
 using IP_Web.Domain.Student.OpenData;
 using IP_Web.Domain.System;
-using IP_Web.Service.Student.OpenData;
-using IP_Web.Service.Student.OpenData.PageParameter;
-using IP_Web.Service.Student.OpenData.ViewModel;
+using IP_Web.Domain.Student.ServiceLayer;
+using IP_Web.Domain.Student.ServiceLayer.PageParameter;
+using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using IP_Web.Service.System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Newtonsoft.Json;
 using OpenData.Models.ComBoBoxList;
 
-namespace OpenInfoUnitTestProject.ServiceLayer.Student
+namespace OpenInfoUnitTestProject.DomainLayer.Report.Student.StatStudent
 {
     [TestClass]
     public class StatStudentServiceTest

@@ -1,12 +1,23 @@
-﻿using System;
+﻿using IP_Web.Domain.Entities;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Domain.Entities.Ulist
+namespace IP_Web.Domain.UniversityMaterial
 {
-    public abstract class Organize : BaseEntity
+    public enum OrganizeCategory
+    {
+        Administrations, Centres, Colleges, Departments
+    }
+
+    public enum OrganType
+    {
+        Admin, Science, Other
+    }
+
+    public class Organize : BaseEntity
     {
         public string OrganizeKey { get; set; }
 
@@ -45,21 +56,19 @@ namespace IP_Web.Domain.Entities.Ulist
         /// </summary>
         public string OrganLevel { get; set; }
 
-        private readonly List<SchoolSystem> _SchoolSystem = new List<SchoolSystem>();
+        private List<SchoolSystem> _SchoolSystem { get; set; }
 
         /// <summary>
         /// 學制清單
         /// </summary>
         public List<SchoolSystem> SchoolSystemList => _SchoolSystem;
-    }
 
-    public enum OrganizeCategory
-    {
-        Administrations, Centres, Colleges, Departments
-    }
+        private OrganizeContact _Contact { get; set; }
 
-    public enum OrganType
-    {
-        Admin, Science, Other
+        public OrganizeContact Contact => _Contact;
+
+        private OrganizeInfo _Info { get; set; }
+
+        public OrganizeInfo Info => _Info;
     }
 }

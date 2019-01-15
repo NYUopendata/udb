@@ -1,10 +1,11 @@
-﻿using System;
+﻿using IP_Web.Domain.Entities;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Domain.Entities.Ulist
+namespace IP_Web.Domain.UniversityMaterial
 {
     public class SchoolSystem : BaseEntity
     {

@@ -71,18 +71,6 @@
     <Compile Include="Entities\ReportDefinition\StatDefinition.cs" />
     <Compile Include="Entities\Report\ReportColumnSetting.cs" />
     <Compile Include="Entities\Report\ReportData.cs" />
-    <Compile Include="Entities\Ulist\Organize.cs" />
-    <Compile Include="Entities\Ulist\OrganizeContact.cs" />
-    <Compile Include="Entities\Ulist\OrganizeInfo.cs" />
-    <Compile Include="Entities\Ulist\StaffAggregate\ServicePosition.cs" />
-    <Compile Include="Entities\Ulist\SchoolSystem.cs" />
-    <Compile Include="Entities\Ulist\StaffAggregate\Staff.cs" />
-    <Compile Include="Entities\Ulist\UniversityAggregate\Specifications\UniversityAreaAreaNameMustBeLowerThan80Spec.cs" />
-    <Compile Include="Entities\Ulist\UniversityAggregate\UniversityProfile.cs" />
-    <Compile Include="Entities\Ulist\UniversityAggregate\UniversityAddress.cs" />
-    <Compile Include="Entities\Ulist\UniversityAggregate\UniversityHistory.cs" />
-    <Compile Include="Entities\Ulist\UniversityAggregate\Validations\UniversityAreaValidValidation.cs" />
-    <Compile Include="Entities\Ulist\UniversityAggregate\University.cs" />
     <Compile Include="Entities\Users\AuthorizedFunction.cs" />
     <Compile Include="Entities\Users\Organ.cs" />
     <Compile Include="Entities\Report\Contact.cs" />
@@ -157,7 +145,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Entities\Notice\" />
-    <Folder Include="Entities\Ulist\UniversityAggregate\Event\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

@@ -3,16 +3,16 @@ using System.Linq;
 using System.Web;
 using IP_Web.Domain.Student.OpenData;
 using IP_Web.Domain.System;
-using IP_Web.Service.Student.OpenData;
-using IP_Web.Service.Student.OpenData.PageParameter;
+using IP_Web.Domain.Student.ServiceLayer;
+using IP_Web.Domain.Student.ServiceLayer.PageParameter;
 using IP_Web.Service.System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Newtonsoft.Json;
 
-namespace OpenInfoUnitTestProject.ServiceLayer.Student
+namespace OpenInfoUnitTestProject.DomainLayer.Report.Student.SirdStudySituationMinor
 {
     [TestClass]
-    public class SirdStudySituationDoubleMajorTest
+    public class SirdStudySituationMinorServiceTest
     {
         [DataTestMethod]
         [DataRow("00001476A5D4")]
@@ -22,9 +22,9 @@ namespace OpenInfoUnitTestProject.ServiceLayer.Student
             //Arrang
             //製作假的HttpContext
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("Test");
-            SirdStudySituationDoubleMajorService student = new SirdStudySituationDoubleMajorService();
+            SirdStudySituationMinorService student = new SirdStudySituationMinorService();
             UniversityMtlService University = new UniversityMtlService(new UniversityMtl(), new UniversityMtlLog());
-            SirdStudySituationDoubleMajorParameterRequest Param = new SirdStudySituationDoubleMajorParameterRequest();
+            SirdStudySituationMinorParameterRequest Param = new SirdStudySituationMinorParameterRequest();
             //Act
             bool MergeredUniversity = University.GetAll(x => x.UNIVERSITY_STATE.Equals("Mergered")).Any(x => x.UNIVERSITY_GROUP_KEY.Equals(UniversityKey));
             Param.UniversityKey = UniversityKey;

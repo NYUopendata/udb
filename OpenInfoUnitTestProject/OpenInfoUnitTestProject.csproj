@@ -80,9 +80,9 @@
     </Compile>
     <Compile Include="ResearchUnitTest.cs" />
     <Compile Include="ServiceLayer\Email\EmailNotificationTest.cs" />
-    <Compile Include="ServiceLayer\Student\StatStudentServiceTest.cs" />
-    <Compile Include="ServiceLayer\Student\SirdStudySituationDoubleMajorTest.cs" />
-    <Compile Include="ServiceLayer\Student\SirdStudySituationMinorServiceTest.cs" />
+    <Compile Include="DomainLayer\Report\Student\StatStudent\StatStudentServiceTest.cs" />
+    <Compile Include="DomainLayer\Report\Student\SirdStudySituationDoubleMajor\SirdStudySituationDoubleMajorTest.cs" />
+    <Compile Include="DomainLayer\Report\Student\SirdStudySituationMinor\SirdStudySituationMinorServiceTest.cs" />
     <Compile Include="ServiceLayer\System\User\UserServiceTest.cs" />
     <Compile Include="TeacherUnitTest.cs" />
     <Compile Include="SchoolUnitTest.cs" />
@@ -220,7 +220,10 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="DomainLayer\" />
+    <Folder Include="DomainLayer\Report\Finance\" />
+    <Folder Include="DomainLayer\Report\Research\" />
+    <Folder Include="DomainLayer\Report\School\" />
+    <Folder Include="DomainLayer\Report\Teacher\" />
   </ItemGroup>
   <Import Project="$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets" Condition="Exists('$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets')" />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

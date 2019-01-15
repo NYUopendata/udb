@@ -1,7 +1,7 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.DataAccess.Heip_Test;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.Service.Student.OpenData.ViewModel;
+using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Newtonsoft.Json;
 using OpenData;
