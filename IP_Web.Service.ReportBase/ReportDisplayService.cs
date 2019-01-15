@@ -80,7 +80,17 @@ namespace IP_Web.Service.ReportBase
 
         public string GetReportName(string ControllerName)
         {
-            return GetAll().Where(x => x.REPORT_ID.Equals(ControllerName)&&x.DISPLAY_ON_OPENDATA.Equals("Current")).SingleOrDefault().REPORT_NAME;
+			bool result =GetAll().Any(x => x.REPORT_ID.Equals(ControllerName) && x.DISPLAY_ON_OPENDATA.Equals("Current"));
+			if (result)
+			{
+				return GetAll().Where(x => x.REPORT_ID.Equals(ControllerName) && x.DISPLAY_ON_OPENDATA.Equals("Current")).SingleOrDefault().REPORT_NAME;
+			}
+			else
+			{
+				return GetAll().Where(x => x.REPORT_ID.Equals(ControllerName)).SingleOrDefault().REPORT_NAME;
+			}
+
+            
         }
     }
 }
