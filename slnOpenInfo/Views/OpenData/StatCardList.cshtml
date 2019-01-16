@@ -32,13 +32,13 @@
             </a>
             網站尋覽列：
             @*<a href="@Url.Action("Index", "OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>*@
-            @if (!string.IsNullOrEmpty(Model.EduSystemName))
+            @if (!string.IsNullOrEmpty(Model.EduSystemName)&& !Model.EduSystemName.Equals("N"))
             {
                 <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Degree" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
                 <a href="@Url.Action("FindUniversityByEduSystem","OpenData",new { HEIP_SYSTEM_ID=Model.EduSystemId, HEIP_SYSTEM_NAME=Model.EduSystemName})">@Model.EduSystemName</a>
             }
-            else if (!string.IsNullOrEmpty(Model.IscedName))
+            else if (!string.IsNullOrEmpty(Model.IscedName) && !Model.IscedName.Equals("N"))
             {
                 <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
@@ -46,7 +46,7 @@
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
                 <a href="@Url.Action("FindUniversityByISCED","OpenData",new { ISCED="ISCED",DiscplineId= Model.IscedId.Substring(0, 3),DiscplineName=Model.IscedName,ClassId=Model.IscedId,ClassName=Model.IscedName })">@(Model.IscedName)細學類</a>
             }
-            else if (!string.IsNullOrEmpty(Model.AreaId))
+            else if (!string.IsNullOrEmpty(Model.AreaId) && !Model.AreaId.Equals("N"))
             {
                 <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Area" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以地區查詢)</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>

@@ -71,8 +71,10 @@ namespace OpenData.Controllers
             {
                 GetFinUniversitybyISCEDList = UniversitybyISCED.GetUniversitybyISCEDList(ClassId)
             };
+			
 
-            return View(UniversitybyISCEDViewModel);
+
+			return View(UniversitybyISCEDViewModel);
         }
 
         /// <summary>
@@ -83,11 +85,14 @@ namespace OpenData.Controllers
         public ActionResult FindUniversityByArea(string City_id, string City_name)
         {
             UniversityByAreaViewModel UniversityByAreaList = new UniversityByAreaViewModel
-            {
+            {				
                 UniversityList = Area.GetUniversityListByCityId(City_id)
             };
+			UniversityByAreaList.CITY_ID = City_id;
+			UniversityByAreaList.CITY_NAME = City_name;
 
-            return View(UniversityByAreaList);
+
+			return View(UniversityByAreaList);
         }
 
         /// <summary>
@@ -97,12 +102,16 @@ namespace OpenData.Controllers
         /// <returns></returns>
         public ActionResult FindUniversityByEduSystem(string HEIP_SYSTEM_ID, string HEIP_SYSTEM_NAME)
         {
+
             UniversitybyEduSystemViewModel UniversityByEduSystemViewModel = new UniversitybyEduSystemViewModel
             {
                 GetUniversitybyEduSystemList = UniversitybyEduSystem.GetUniversitybyEduSystemList(HEIP_SYSTEM_ID)
             };
+			UniversityByEduSystemViewModel.HEIP_SYSTEM_ID = HEIP_SYSTEM_ID;
+			UniversityByEduSystemViewModel.HEIP_SYSTEM_NAME = HEIP_SYSTEM_NAME;
 
-            return View(UniversityByEduSystemViewModel);
+
+			return View(UniversityByEduSystemViewModel);
         }
 
         /// <summary>
