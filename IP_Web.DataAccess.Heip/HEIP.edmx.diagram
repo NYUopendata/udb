@@ -279,7 +279,6 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_T_UNIVERSITY_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW" Width="1.5" PointX="13.375" PointY="63.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW" Width="1.5" PointX="24.375" PointY="63.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW" Width="1.5" PointX="63.375" PointY="29.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDENT_RATIO_REPORT_VIEW" Width="1.5" PointX="64.375" PointY="0.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_U_LIBARY_BOOK_INFORMATION_FUNDING_REPORT_VIEW" Width="1.5" PointX="64.375" PointY="11.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW" Width="1.5" PointX="15.375" PointY="64.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW" Width="1.5" PointX="64.375" PointY="17.75" />
@@ -351,6 +350,7 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_AREA_SCHOOL" Width="1.5" PointX="16.375" PointY="59.75" />
         <EntityTypeShape EntityType="HEIPModel.SYS_DOWNLOAD_LOG" Width="1.5" PointX="36.375" PointY="59.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW" Width="1.5" PointX="55.375" PointY="19.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDENT_RATIO_REPORT_VIEW" Width="1.5" PointX="60.375" PointY="66.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
