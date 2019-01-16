@@ -181,6 +181,8 @@ namespace ImportExcel
                     /// 專、兼任教師類別統計表
                     /// </summary>
                     public const string StatUniversityTeacherType = "StatUniversityTeacherType";
+
+                    public const string StatUniversityTeacherStudentRatio = "StatUniversityTeacherStudentRatio";
                 }
 
                 public struct Moe

@@ -400,6 +400,11 @@ namespace ImportExcel
                     StatStudentRetentionRate.ProcessSummary();
                     break;
 
+                case "StatUniversityTeacherStudentRatio":
+                    FrmStatUniversityTeacherStudentRatio StatUniversityTeacherStudentRatio = new FrmStatUniversityTeacherStudentRatio();
+                    StatUniversityTeacherStudentRatio.ProcessSummary();
+                    break;
+
                 case "STAT_STUDENT_STATISTICS":
                     FrmStatStudentStatistics STAT_STUDENT_STATISTICS = new FrmStatStudentStatistics
                     {

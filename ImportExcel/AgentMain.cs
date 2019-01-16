@@ -1010,5 +1010,10 @@ namespace ImportExcel
         {
             ProcRptImportTime(Procedure.OpenData.Student.StuDB.StatStudentRetentionRate);
         }
+
+        private void button115_Click_1(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.Stat.StatUniversityTeacherStudentRatio);
+        }
     }
 }

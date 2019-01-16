@@ -241,6 +241,7 @@
             this.button80 = new System.Windows.Forms.Button();
             this.tabPage16 = new System.Windows.Forms.TabPage();
             this.button131 = new System.Windows.Forms.Button();
+            this.button115 = new System.Windows.Forms.Button();
             this.tabPage9.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.tabPage7.SuspendLayout();
@@ -2197,6 +2198,7 @@
             // 
             // tabPage14
             // 
+            this.tabPage14.Controls.Add(this.button115);
             this.tabPage14.Controls.Add(this.button118);
             this.tabPage14.Controls.Add(this.button116);
             this.tabPage14.Controls.Add(this.button114);
@@ -2614,6 +2616,16 @@
             this.button131.UseVisualStyleBackColor = true;
             this.button131.Click += new System.EventHandler(this.button131_Click_1);
             // 
+            // button115
+            // 
+            this.button115.Location = new System.Drawing.Point(236, 451);
+            this.button115.Name = "button115";
+            this.button115.Size = new System.Drawing.Size(227, 50);
+            this.button115.TabIndex = 84;
+            this.button115.Text = "日間學制生師比-以「校」統計";
+            this.button115.UseVisualStyleBackColor = true;
+            this.button115.Click += new System.EventHandler(this.button115_Click_1);
+            // 
             // AgentMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -2859,5 +2871,6 @@
         private System.Windows.Forms.Button button114;
         private System.Windows.Forms.TabPage tabPage16;
         private System.Windows.Forms.Button button131;
+        private System.Windows.Forms.Button button115;
     }
 }

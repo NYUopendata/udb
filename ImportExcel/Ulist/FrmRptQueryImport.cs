@@ -3,8 +3,6 @@ using IP_Web.DataAccess.IP;
 using IP_Web.Service.ReportVerification;
 using IP_Web.Service.ReportVerification.ViewModel;
 using IP_Web.Service.System;
-using IP_Web.Service.Ulist;
-using IP_Web.Service.Ulist.ViewModel;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
@@ -238,48 +236,48 @@ namespace ImportExcel
         /// <param name="headerRow"></param>
         private void AddUniversity(IRow datarow, IRow headerRow)
         {
-            Univerty un = new Univerty();
-            UniversityViewModel uni = new UniversityViewModel();
+            //Univerty un = new Univerty();
+            //UniversityViewModel uni = new UniversityViewModel();
 
-            un.Year = GetCellValue(datarow, headerRow, "學年度");
-            un.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "系統定義學校PK");
-            un.Univerty_ID = GetCellValue(datarow, headerRow, "學校代碼");
-            un.Univerty_Name = GetCellValue(datarow, headerRow, "學校中文名稱");
-            un.Eng_Univerty_Name = GetCellValue(datarow, headerRow, "學校英文名稱");
+            //un.Year = GetCellValue(datarow, headerRow, "學年度");
+            //un.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "系統定義學校PK");
+            //un.Univerty_ID = GetCellValue(datarow, headerRow, "學校代碼");
+            //un.Univerty_Name = GetCellValue(datarow, headerRow, "學校中文名稱");
+            //un.Eng_Univerty_Name = GetCellValue(datarow, headerRow, "學校英文名稱");
 
-            string strBuildType = GetCellValue(datarow, headerRow, "國私立");
-            switch (strBuildType)
-            {
-                case "Public":
-                    un.BuildType = BuildType.Public;
-                    break;
+            //string strBuildType = GetCellValue(datarow, headerRow, "國私立");
+            //switch (strBuildType)
+            //{
+            //    case "Public":
+            //        un.BuildType = BuildType.Public;
+            //        break;
 
-                case "Private":
-                    un.BuildType = BuildType.Private;
-                    break;
+            //    case "Private":
+            //        un.BuildType = BuildType.Private;
+            //        break;
 
-                case "國立":
-                    un.BuildType = BuildType.Public;
-                    break;
+            //    case "國立":
+            //        un.BuildType = BuildType.Public;
+            //        break;
 
-                case "私立":
-                    un.BuildType = BuildType.Private;
-                    break;
-            }
-            un.Uuniverty_Type = GetCellValue(datarow, headerRow, "學校類別");
-            string strWebAddress = GetCellValue(datarow, headerRow, "學校網址");
-            if (strWebAddress.Contains("http://") || strWebAddress.Contains("https://"))
-                un.WebAddress = strWebAddress;
-            else
-                un.WebAddress = string.Format(@"http://{0}", strWebAddress);
+            //    case "私立":
+            //        un.BuildType = BuildType.Private;
+            //        break;
+            //}
+            //un.Uuniverty_Type = GetCellValue(datarow, headerRow, "學校類別");
+            //string strWebAddress = GetCellValue(datarow, headerRow, "學校網址");
+            //if (strWebAddress.Contains("http://") || strWebAddress.Contains("https://"))
+            //    un.WebAddress = strWebAddress;
+            //else
+            //    un.WebAddress = string.Format(@"http://{0}", strWebAddress);
 
-            un.Comment = GetCellValue(datarow, headerRow, "學校簡史");
+            //un.Comment = GetCellValue(datarow, headerRow, "學校簡史");
 
-            if (un.Univerty_ID != string.Empty)
-            {
-                if (!UniversityList.Any(x => x.Key.Equals(un.CUSTOMIEZ_UNIVERSITY_ID)))
-                    UniversityList.Add(un.CUSTOMIEZ_UNIVERSITY_ID, un);
-            }
+            //if (un.Univerty_ID != string.Empty)
+            //{
+            //    if (!UniversityList.Any(x => x.Key.Equals(un.CUSTOMIEZ_UNIVERSITY_ID)))
+            //        UniversityList.Add(un.CUSTOMIEZ_UNIVERSITY_ID, un);
+            //}
         }
 
         /// <summary>
@@ -2639,48 +2637,6 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
             return Agent_Conn.ActiveucClient.GetDataReader(string.Format(@"    SELECT PERIOD_KEY FROM SYS_B_PERIOD WHERE YEAR='{0}' AND SEMESTER=2", Year), "").Rows[0]["PERIOD_KEY"].ToString();
         }
 
-        private IResult InsertUniversity(Univerty objuni, string DataKey, string Period)
-        {
-            UniversityViewModel university = new UniversityViewModel();
-            UniversityService universityService = new UniversityService();
-            university.RPT_MST_KEY = Period;
-            university.UNIVERSITY_KEY = DataKey;
-            university.UNIVERSITY_SERIAL_KEY = 1;
-            university.CUSTOMIEZ_UNIVERSITY_ID = objuni.CUSTOMIEZ_UNIVERSITY_ID;
-            university.UNIVERSITY_ID = objuni.Univerty_ID;
-            university.UNIVERSITY_NAME = objuni.Univerty_Name;
-            university.ENGLISH_NAME = objuni.Eng_Univerty_Name;
-            if (objuni.Uuniverty_Type.Contains("大學"))
-                objuni.Uuniverty_Type = "Reg";
-            if (objuni.Uuniverty_Type.Contains("技職"))
-                objuni.Uuniverty_Type = "Tech";
-            if (objuni.Univerty_ID.Contains("R"))
-                objuni.Uuniverty_Type = "Rel";
-            if (objuni.Univerty_Name.Contains("空中"))
-                objuni.Uuniverty_Type = "Air";
-            university.UNIVERSITY_TYPE = objuni.Uuniverty_Type;
-            university.UNIVERSITY_KIND = objuni.BuildType.ToString();
-            string Sort = string.Empty;
-            if (university.UNIVERSITY_NAME.Contains("大學"))
-                Sort = "Uni";
-            if (university.UNIVERSITY_NAME.Contains("學院"))
-                Sort = "Col";
-            if (university.UNIVERSITY_NAME.Contains("專科"))
-                Sort = "Tra";
-            university.UNIVERSITY_SORT = Sort;
-            university.WEB_ADDRESS = objuni.WebAddress;
-            university.COMMENT = objuni.Comment;
-            university.IMPORT_TYPE = IMPORT_TYPE;
-            university.ACTIVE = "N";
-            university.TRX_MODE = "AddNew";
-            university.TRX_DATE = Seq.GetSysDateTime();
-            university.TRX_USER_KEY = "Robot";
-            university.TRX_USER_SERIAL_KEY = 1;
-            university.LOCAL_HOST_IP = GetLocalIPAddress();
-            university.LOCAL_HOST_NAME = Dns.GetHostName();
-            return universityService.Add(university);
-        }
-
         #region 驗證---未完成
 
         private string CheckUniversity(Univerty Uni)
@@ -2894,49 +2850,6 @@ UPDATE SET U.DETAIL_SERIAL_KEY=U.DETAIL_SERIAL_KEY+1,U.DATE='{1}'", Dt.Rows[0]["
   VALUES
   ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}')"
                 , DataKey, 1, unikey, objcol.CUSTOMIEZ_COLLEGE_ID, objcol.Name, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
-            return Sql;
-        }
-
-        private string InsertUnit(Unit objunit, string DataKey, string unikey, out string UnitKey)
-        {
-            UnitService Unitservice = new UnitService();
-            UnitViewModel unit = new UnitViewModel();
-            //UnitKey = Seq.GetsysKey("SEQ_RPT");
-            UnitKey = DataKey;
-            unit.UNIT_KEY = DataKey;
-            unit.UNIT_SERIAL_KEY = 1;
-            unit.UNIVERSITY_KEY = unikey;
-            unit.CUSTOMIEZ_UNIT_ID = objunit.CUSTOMIEZ_UNIT_ID;
-            unit.UNIT_NAME = objunit.Name;
-            unit.UNIT_TYPE = objunit.TYPE;
-            unit.E_MAIL = objunit.E_MAIL;
-            unit.AREA_FAX_NUMBER = objunit.AREA_FAX;
-            unit.FAX = objunit.FAX;
-            unit.AREA_PHONE_NUMBER = objunit.AREA_PHONE;
-            unit.PHONE = objunit.PHONE;
-            unit.EXTENSION = objunit.EXTENSION;
-            unit.WEB_ADDRESS = objunit.WEB_ADDRESS;
-            unit.INDEPENDENT_ENGAGE = objunit.INDEPENDENT_ENGAGE;
-            unit.INDEPENDENT_RESEARCH = objunit.INDEPENDENT_RESEARCH;
-            unit.ACTIVE = "N";
-            unit.TRX_MODE = "AddNew";
-            unit.TRX_DATE = Seq.GetSysDateTime();
-            unit.TRX_USER_KEY = "Robot";
-            unit.TRX_USER_SERIAL_KEY = 1;
-            unit.LOCAL_HOST_IP = GetLocalIPAddress();
-            unit.LOCAL_HOST_NAME = Dns.GetHostName();
-            Unitservice.Add(unit);
-            string Key = Seq.GetsysKey("SEQ_RPT");
-            string Sql = string.Format(@"
-  INSERT INTO SYS_B_UNI_UNIT
-  (UNI_UNIT_KEY,UNI_UNIT_SERIAL_KEY
-  ,UNIVERSITY_KEY,CUSTOMIEZ_UNIT_ID
-  ,UNIT_NAME,UNIT_TYPE,INDEPENDENT_ENGAGE,INDEPENDENT_RESEARCH
-  ,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
-  VALUES
-  ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}')"
-                , Key, 1, unikey, objunit.CUSTOMIEZ_UNIT_ID, objunit.Name, objunit.TYPE
-                , objunit.INDEPENDENT_ENGAGE, objunit.INDEPENDENT_RESEARCH, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return Sql;
         }
 

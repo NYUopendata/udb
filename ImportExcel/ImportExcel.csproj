@@ -280,6 +280,7 @@
     <Compile Include="OpenDataInputModel\Teacher\SirdUniversityOutsideTechnicianPayAndRate.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdUniversityRegularResearchers.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdUniversityUnqualifiedAcadDirector.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\StatUniversityTeacherStudentRatio.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatUniversityTeacherType.cs" />
     <Compile Include="OpenDataInputModel\Teacher\STAT_FOREIGN_TEACHER_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\Teacher\STAT_REGULAR_TEACHER_GROWTH_RATE.cs" />
@@ -756,6 +757,12 @@
     </Compile>
     <Compile Include="OpenData\Teacher\FrmStatUniversityTeacherStatistics.Designer.cs">
       <DependentUpon>FrmStatUniversityTeacherStatistics.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmStatUniversityTeacherStudentRatio.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmStatUniversityTeacherStudentRatio.Designer.cs">
+      <DependentUpon>FrmStatUniversityTeacherStudentRatio.cs</DependentUpon>
     </Compile>
     <Compile Include="OpenData\Teacher\FrmStatUniversityTeacherType.cs">
       <SubType>Form</SubType>
@@ -1853,10 +1860,6 @@
     <ProjectReference Include="..\IP_Web.Service.System\IP_Web.Service.System.csproj">
       <Project>{4746898b-e2aa-4486-906e-239c4017e4c0}</Project>
       <Name>IP_Web.Service.System</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Ulist\IP_Web.Service.Ulist.csproj">
-      <Project>{120caa5d-52dc-4df7-b024-1f0b37a30b0e}</Project>
-      <Name>IP_Web.Service.Ulist</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup />
