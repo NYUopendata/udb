@@ -64,6 +64,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
 
 	
 		[Display(Name = "專任教師通過升等比率(%)(F)=(E/A)X100%")]
+		[DisplayFormat(DataFormatString = "{0.##}", ApplyFormatInEditMode = true)]
 		public decimal D_12_COUNT { get; set; }
 
 
