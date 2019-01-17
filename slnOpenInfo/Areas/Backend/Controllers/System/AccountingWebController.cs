@@ -13,9 +13,9 @@ namespace OpenData.Areas.Backend.Controllers.System
 {
     [Authorize]
     public class AccountingWebController : EditBaseController<AccountingWebViewModel, ACCOUNTING_WEB_ADDRESS, IAccountingWeb>
-    {
-        // GET: Notice
-        public AccountingWebController()
+    {		
+		// GET: Notice
+		public AccountingWebController()
             : this(new AccountingWebService())
         {
         }
@@ -61,13 +61,19 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public override Result AfterConfirm(AccountingWebViewModel obj, FormMode mode)
         {
+			AccountingWebService accountingWebService = new AccountingWebService();
             Result AfterConfirmResult = new Result();
             ///Check
             switch (mode)
             {
-                case FormMode.AddNew:
-
-                    break;
+                case FormMode.AddNew:						
+					foreach (var item in accountingWebService.AddAccountingWebUniversity(obj))
+					{
+						obj.UNIVERSITY_KEY = item.UNIVERSITY_KEY;
+						obj.HAVE_DATA = item.HAVE_DATA;
+						obj.DATA_SOURCE = item.DATA_SOURCE;
+					}
+					break;
 
                 case FormMode.Modify:
                     break;
