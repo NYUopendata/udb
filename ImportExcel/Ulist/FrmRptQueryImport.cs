@@ -386,6 +386,7 @@ namespace ImportExcel
             Area.THIRD_DISTRICT = GetCellValue(datarow, headerRow, "第三級行政區");
             Area.Area_id = GetCellValue(datarow, headerRow, "郵遞區號");
             Area.County = GetCellValue(datarow, headerRow, "縣市別代碼");
+            Area.County = Public.GetCountID(GetCellValue(datarow, headerRow, "縣市別名稱"));
             Area.Address = GetCellValue(datarow, headerRow, "地址");
             Area.WebAddress = GetCellValue(datarow, headerRow, "網址");
             Area.Area_Phone = GetCellValue(datarow, headerRow, "電話區碼").GetNumber().Trim().Replace("'", "''");
@@ -718,7 +719,22 @@ namespace ImportExcel
             objTeacher.Employedstate = GetCellValue(datarow, headerRow, "任職狀態");
             objTeacher.Organ = GetCellValue(datarow, headerRow, "單位名稱");
             objTeacher.Job_Title = GetCellValue(datarow, headerRow, "職稱");
-            objTeacher.IS_REGULAR = GetCellValue(datarow, headerRow, "專兼任");
+            string Regular = GetCellValue(datarow, headerRow, "專兼任");
+            switch (Regular)
+            {
+                case "專任":
+                    objTeacher.IS_REGULAR = "Full";
+                    break;
+
+                case "兼任":
+                    objTeacher.IS_REGULAR = "Part";
+                    break;
+
+                default:
+                    objTeacher.IS_REGULAR = Regular;
+                    break;
+            }
+
             string strExpertise = GetCellValue(datarow, headerRow, "學術專長及研究");
             char[] TrimChar = { '；', '、', ',', '.' };
             string Expertise = string.Empty;
