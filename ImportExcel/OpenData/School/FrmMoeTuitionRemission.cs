@@ -30,8 +30,8 @@ namespace ImportExcel.OpenData
         public string FileName = string.Empty;
         public string YearType = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmMoeTuitionRemission()
         {
@@ -125,7 +125,7 @@ namespace ImportExcel.OpenData
                         objRequirement.SEMESTER = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學校代碼"))
                     {
-                        objRequirement.UNIVERSITY_ID = cellValue;
+                        objRequirement.UNIVERSITY_ID = cellValue.PadLeft(4, '0');
                         objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID);
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("性別"))
@@ -148,12 +148,12 @@ namespace ImportExcel.OpenData
                     //軍公教遺族子女卹內人數 軍公教遺族子女卹內金額
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("軍公教遺族子女卹內人數"))
                     {
-                        objRequirement.TuitionRemissionTypeList.Add(new TuitionRemissionType { KIND = "A", TYPE= "IN", COUNT = int.Parse(cellValue) });
+                        objRequirement.TuitionRemissionTypeList.Add(new TuitionRemissionType { KIND = "A", TYPE = "IN", COUNT = int.Parse(cellValue) });
                         continue;
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("軍公教遺族子女卹內金額"))
                     {
-                        objRequirement.TuitionRemissionTypeList.Where(x => x.KIND.Equals("A")&& x.TYPE.Equals("IN")).FirstOrDefault().DOLLAR = int.Parse(cellValue);
+                        objRequirement.TuitionRemissionTypeList.Where(x => x.KIND.Equals("A") && x.TYPE.Equals("IN")).FirstOrDefault().DOLLAR = int.Parse(cellValue);
                         continue;
                     }
                     //軍公教遺族子女卹滿人數 軍公教遺族子女卹滿金額
@@ -167,7 +167,7 @@ namespace ImportExcel.OpenData
                         objRequirement.TuitionRemissionTypeList.Where(x => x.KIND.Equals("A") && x.TYPE.Equals("FULL")).FirstOrDefault().DOLLAR = int.Parse(cellValue);
                         continue;
                     }
-                    //現役軍人子女人數 現役軍人子女金額    
+                    //現役軍人子女人數 現役軍人子女金額
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("現役軍人子女人數"))
                     {
                         objRequirement.TuitionRemissionTypeList.Add(new TuitionRemissionType { KIND = "B", TYPE = "-", COUNT = int.Parse(cellValue) });
@@ -178,7 +178,7 @@ namespace ImportExcel.OpenData
                         objRequirement.TuitionRemissionTypeList.Where(x => x.KIND.Equals("B")).FirstOrDefault().DOLLAR = int.Parse(cellValue);
                         continue;
                     }
-                    //身心障礙學生重度人數 身心障礙學生重度金額      
+                    //身心障礙學生重度人數 身心障礙學生重度金額
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("身心障礙學生重度人數"))
                     {
                         objRequirement.TuitionRemissionTypeList.Add(new TuitionRemissionType { KIND = "C", TYPE = "HEAVY", COUNT = int.Parse(cellValue) });
@@ -189,7 +189,7 @@ namespace ImportExcel.OpenData
                         objRequirement.TuitionRemissionTypeList.Where(x => x.KIND.Equals("C") && x.TYPE.Equals("HEAVY")).FirstOrDefault().DOLLAR = int.Parse(cellValue);
                         continue;
                     }
-                    //身心障礙學生中度人數 身心障礙學生中度金額     
+                    //身心障礙學生中度人數 身心障礙學生中度金額
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("身心障礙學生中度人數"))
                     {
                         objRequirement.TuitionRemissionTypeList.Add(new TuitionRemissionType { KIND = "C", TYPE = "MIDDLE", COUNT = int.Parse(cellValue) });
@@ -200,7 +200,7 @@ namespace ImportExcel.OpenData
                         objRequirement.TuitionRemissionTypeList.Where(x => x.KIND.Equals("C") && x.TYPE.Equals("MIDDLE")).FirstOrDefault().DOLLAR = int.Parse(cellValue);
                         continue;
                     }
-                    //身心障礙學生輕度人數 身心障礙學生輕度金額  
+                    //身心障礙學生輕度人數 身心障礙學生輕度金額
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("身心障礙學生輕度人數"))
                     {
                         objRequirement.TuitionRemissionTypeList.Add(new TuitionRemissionType { KIND = "C", TYPE = "LIGHT", COUNT = int.Parse(cellValue) });
@@ -211,40 +211,40 @@ namespace ImportExcel.OpenData
                         objRequirement.TuitionRemissionTypeList.Where(x => x.KIND.Equals("C") && x.TYPE.Equals("LIGHT")).FirstOrDefault().DOLLAR = int.Parse(cellValue);
                         continue;
                     }
-                    //身心障礙人士子女重度人數 身心障礙人士子女重度金額    
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("身心障礙學生重度人數"))
+                    //身心障礙人士子女重度人數 身心障礙人士子女重度金額
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("身心障礙人士子女重度人數"))
                     {
                         objRequirement.TuitionRemissionTypeList.Add(new TuitionRemissionType { KIND = "D", TYPE = "HEAVY", COUNT = int.Parse(cellValue) });
                         continue;
                     }
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("身心障礙學生重度金額"))
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("身心障礙人士子女重度金額"))
                     {
                         objRequirement.TuitionRemissionTypeList.Where(x => x.KIND.Equals("D") && x.TYPE.Equals("HEAVY")).FirstOrDefault().DOLLAR = int.Parse(cellValue);
                         continue;
                     }
-                    //身心障礙人士子女中度人數 身心障礙人士子女中度金額    
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("身心障礙學生中度人數"))
+                    //身心障礙人士子女中度人數 身心障礙人士子女中度金額
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("身心障礙人士子女中度人數"))
                     {
                         objRequirement.TuitionRemissionTypeList.Add(new TuitionRemissionType { KIND = "D", TYPE = "MIDDLE", COUNT = int.Parse(cellValue) });
                         continue;
                     }
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("身心障礙學生中度金額"))
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("身心障礙人士子女中度金額"))
                     {
                         objRequirement.TuitionRemissionTypeList.Where(x => x.KIND.Equals("D") && x.TYPE.Equals("MIDDLE")).FirstOrDefault().DOLLAR = int.Parse(cellValue);
                         continue;
                     }
-                    //身心障礙人士子女輕度人數 身心障礙人士子女輕度金額    
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("身心障礙人士子女重度人數"))
+                    //身心障礙人士子女輕度人數 身心障礙人士子女輕度金額
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("身心障礙人士子女輕度人數"))
                     {
                         objRequirement.TuitionRemissionTypeList.Add(new TuitionRemissionType { KIND = "D", TYPE = "LIGHT", COUNT = int.Parse(cellValue) });
                         continue;
                     }
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("身心障礙人士子女重度金額"))
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("身心障礙人士子女輕度金額"))
                     {
                         objRequirement.TuitionRemissionTypeList.Where(x => x.KIND.Equals("D") && x.TYPE.Equals("LIGHT")).FirstOrDefault().DOLLAR = int.Parse(cellValue);
                         continue;
                     }
-                    //低收入戶學生人數 低收入戶學生金額    
+                    //低收入戶學生人數 低收入戶學生金額
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("低收入戶學生人數"))
                     {
                         objRequirement.TuitionRemissionTypeList.Add(new TuitionRemissionType { KIND = "E", TYPE = "-", COUNT = int.Parse(cellValue) });
@@ -255,7 +255,7 @@ namespace ImportExcel.OpenData
                         objRequirement.TuitionRemissionTypeList.Where(x => x.KIND.Equals("E")).FirstOrDefault().DOLLAR = int.Parse(cellValue);
                         continue;
                     }
-                    //中低收入戶學生人數 中低收入戶學生金額   
+                    //中低收入戶學生人數 中低收入戶學生金額
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("中低收入戶學生人數"))
                     {
                         objRequirement.TuitionRemissionTypeList.Add(new TuitionRemissionType { KIND = "F", TYPE = "-", COUNT = int.Parse(cellValue) });
@@ -266,7 +266,7 @@ namespace ImportExcel.OpenData
                         objRequirement.TuitionRemissionTypeList.Where(x => x.KIND.Equals("F")).FirstOrDefault().DOLLAR = int.Parse(cellValue);
                         continue;
                     }
-                    //原住民學生人數 原住民學生金額 
+                    //原住民學生人數 原住民學生金額
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("原住民學生人數"))
                     {
                         objRequirement.TuitionRemissionTypeList.Add(new TuitionRemissionType { KIND = "G", TYPE = "-", COUNT = int.Parse(cellValue) });
@@ -300,6 +300,7 @@ namespace ImportExcel.OpenData
                         continue;
                     }
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
