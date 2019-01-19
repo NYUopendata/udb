@@ -33,9 +33,10 @@ namespace IP_Web.Domain.Helper.Extension
             return bresult;
         }
 
-        public static string HtmlDecodeGenerateCorrectChineseWord(this string param)
+        public static string HtmlDecodeGenerateCorrectWord(this string param)
         {
-            return HtmlDecodeString.GenerateCorrect(param);
+            HtmlDecoder Decoder = new HtmlDecoder();
+            return Decoder.HtmlDecodeCorrectString(param);
         }
 
         public static string TransferPhoneAddDash(this string Number)
@@ -230,81 +231,27 @@ namespace IP_Web.Domain.Helper.Extension
         }
     }
 
-    internal class HtmlDecodeString
+    public class HtmlDecoder
     {
-        private bool _EncodeErrorStringSuccess { get; set; }
+        private string PrepareGenerateString { get; set; }
 
-        private string _CorrectString { get; set; }
+        private string AlreadyGeneratedString { get; set; }
 
-        internal string HtmlDecodeError(string param)
+        public string HtmlDecodeCorrectString(string Param)
         {
-            if (string.IsNullOrEmpty(param))
-                return param;
-            Regex regex = new Regex(@"[,'.‧，。？~！：‘“”’【】（）]");
-            IEnumerator paramchar = param.GetEnumerator();
-            string tempString = string.Empty;
             string DecodeString = string.Empty;
-            string newErrorparam = string.Empty;
-
-            while (paramchar.MoveNext())
+            if (string.IsNullOrEmpty(Param))
+                return Param;
+            PrepareGenerateString = Param;
+            string DecodeSignaturePatten = @"(&#)(\w)+(;)";
+            MatchCollection HtmlSignatureList = Regex.Matches(Param, DecodeSignaturePatten);
+            foreach (Match match in HtmlSignatureList)
             {
-                if (paramchar.Current == null)
-                    break;
-                if (_EncodeErrorStringSuccess)
-                    break;
-                if (regex.IsMatch(paramchar.Current.ToString()))
-                {
-                    _CorrectString += paramchar.Current.ToString();
-                    int startIndex = param.IndexOf(paramchar.Current.ToString());
-                    newErrorparam = param.Remove(startIndex, paramchar.Current.ToString().Length);
-                    if (newErrorparam.Length > 0)
-                        HtmlDecodeError(newErrorparam);
-                    else
-                    {
-                        _EncodeErrorStringSuccess = true;
-                        continue;
-                    }
-                }
-                if (StringExtension.IsChinese(paramchar.Current.ToString()))
-                {
-                    DecodeString = paramchar.Current.ToString();
-                    _CorrectString += DecodeString;
-                    int startIndex = param.IndexOf(paramchar.Current.ToString());
-                    newErrorparam = param.Remove(startIndex, DecodeString.Length);
-                    if (newErrorparam.Length > 0)
-                        HtmlDecodeError(newErrorparam);
-                    else
-                    {
-                        _EncodeErrorStringSuccess = true;
-                        continue;
-                    }
-                }
-                else
-                {
-                    int StartError = param.IndexOf(paramchar.Current.ToString());
-                    int EndError = param.IndexOf(";");
-                    DecodeString = HttpUtility.HtmlDecode(string.Join("", param.Skip(StartError).Take(EndError - StartError + 1).ToArray()));
-                    _CorrectString += DecodeString;
-                    newErrorparam = param.Remove(StartError, EndError - StartError + 1);
-                    if (newErrorparam.Length > 0)
-                        HtmlDecodeError(newErrorparam);
-                    else
-                    {
-                        _EncodeErrorStringSuccess = true;
-                        continue;
-                    }
-                }
+                DecodeString = HttpUtility.HtmlDecode(match.Value);
+                AlreadyGeneratedString = PrepareGenerateString.Replace(match.Value, DecodeString);
+                PrepareGenerateString = AlreadyGeneratedString;
             }
-            return _CorrectString;
-        }
-
-        public static string GenerateCorrect(string param)
-        {
-            HtmlDecodeString decode = new HtmlDecodeString
-            {
-                _EncodeErrorStringSuccess = false
-            };
-            return decode.HtmlDecodeError(param);
+            return AlreadyGeneratedString;
         }
     }
 }

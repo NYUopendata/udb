@@ -159,7 +159,7 @@ namespace ImportExcel.OpenData
                         try
                         {
                             if (cellValue.ToString().ContainNumber() && cellValue.ToString().IsChinese())
-                                objRequirement.NAME = cellValue.ToString().HtmlDecodeGenerateCorrectChineseWord().Replace("'", "''");
+                                objRequirement.NAME = cellValue.ToString().HtmlDecodeGenerateCorrectWord().Replace("'", "''");
                             else
                                 objRequirement.NAME = cellValue.ToString().Replace("'", "''");
                         }
