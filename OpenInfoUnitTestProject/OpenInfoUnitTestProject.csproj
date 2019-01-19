@@ -72,6 +72,7 @@
     <Compile Include="ClassForTesting.cs" />
     <Compile Include="FakeHttpContextManager.cs" />
     <Compile Include="FinanceUnitTest.cs" />
+    <Compile Include="Infrastructure\Helper\Extension\StringExtensionTest.cs" />
     <Compile Include="InitialComboboxFilter.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
