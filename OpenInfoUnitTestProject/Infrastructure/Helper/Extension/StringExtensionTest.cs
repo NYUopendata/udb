@@ -14,9 +14,8 @@ namespace OpenInfoUnitTestProject.Infrastructure.Helper.Extension
             //Arrang
             string ExceptValue = "日本語学力テスト(日本語能力試驗)";
             string ActualValue = string.Empty;
-            HtmlDecoder deocde = new HtmlDecoder();
             //Act
-            ActualValue = deocde.HtmlDecodeCorrectString(Param);
+            ActualValue = StringExtension.HtmlDecodeGenerateCorrectWord(Param);
             //Assert
             Assert.AreEqual(ExceptValue, ActualValue);
         }

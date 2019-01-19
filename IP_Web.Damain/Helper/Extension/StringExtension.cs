@@ -231,7 +231,7 @@ namespace IP_Web.Domain.Helper.Extension
         }
     }
 
-    public class HtmlDecoder
+    internal class HtmlDecoder
     {
         private string PrepareGenerateString { get; set; }
 
