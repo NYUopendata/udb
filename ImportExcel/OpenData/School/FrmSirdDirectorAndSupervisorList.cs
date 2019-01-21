@@ -191,16 +191,20 @@ namespace ImportExcel.OpenData.School
                         else
                             objRequirement.Period = cellValue;
                     }
-                    Regex DateTimeNumberFormat = new Regex("^[0-9]*$");
+                    Regex DateTimeNumberFormat = new Regex(@"^\d{5}$");
+                    Regex AdDateFormat = new Regex(@"^((19|20)?[0-9]{2}[- \/.](0?[1-9]|1[012])[- \/.](0?[1-9]|[12][0-9]|3[01]))*$");
+                    Regex ROCDateFormat = new Regex(@"(^ 1[0 - 9]{ 2 } |^ 9[0 - 9])[.|\/ |-]? ([1 - 12]{1,2})[.|\/ |-]? ([0 - 31]{1,2})");
                     string PeriodYear, PeriodMonth, PeriodDay = string.Empty;
                     if (HeaderValue.Trim() == "本屆任期起日")
                     {
-                        if (!string.IsNullOrEmpty(cellValue.ToString()) && DataSource.Equals("TVEDB") && DateTimeNumberFormat.IsMatch(cellValue))
+                        if (!string.IsNullOrEmpty(cellValue.ToString()) && DateTimeNumberFormat.IsMatch(cellValue))
                         {
                             DateTime BeginDate = DateTime.FromOADate(double.Parse(cellValue.ToString()));
                             objRequirement.BeginDate = BeginDate.ToString("yyyy/MM/dd");
                         }
-                        else
+                        if (AdDateFormat.IsMatch(cellValue))
+                            objRequirement.BeginDate = cellValue;
+                        if (ROCDateFormat.IsMatch(cellValue))
                         {
                             PeriodYear = (int.Parse(cellValue.Substring(0, 3)) + 1911).ToString();
                             PeriodMonth = cellValue.Substring(3, 2);
@@ -210,12 +214,14 @@ namespace ImportExcel.OpenData.School
                     }
                     if (HeaderValue.Trim() == "本屆任期迄日")
                     {
-                        if (!string.IsNullOrEmpty(cellValue.ToString()) && DataSource.Equals("TVEDB") && DateTimeNumberFormat.IsMatch(cellValue))
+                        if (!string.IsNullOrEmpty(cellValue.ToString()) && DateTimeNumberFormat.IsMatch(cellValue))
                         {
                             DateTime EndDate = DateTime.FromOADate(double.Parse(cellValue.ToString()));
                             objRequirement.EndDate = EndDate.ToString("yyyy/MM/dd");
                         }
-                        else
+                        if (AdDateFormat.IsMatch(cellValue))
+                            objRequirement.EndDate = cellValue;
+                        if (ROCDateFormat.IsMatch(cellValue))
                         {
                             PeriodYear = (int.Parse(cellValue.Substring(0, 3)) + 1911).ToString();
                             PeriodMonth = cellValue.Substring(3, 2);
