@@ -62,8 +62,20 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
         [Display(Name = "女")]
         public int RENT_RESIDENCE_FEMALE { get; set; }
 
-        [DisplayFormat(DataFormatString = "	{0}")]
-        [Display(Name = "學校提供住宿之比率(%)D = (B + C) / A")]
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
+		[Display(Name = "小計(D)")]
+		public int OUTSIDE_RENT_RESIDENCE_TOTAL { get; set; }
+
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
+		[Display(Name = "男")]
+		public int OUTSIDE_RENT_RESIDENCE_MALE { get; set; }
+
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
+		[Display(Name = "女")]
+		public int OUTSIDE_RENT_RESIDENCE_FEMALE { get; set; }
+
+		[DisplayFormat(DataFormatString = "	{0}")]
+        [Display(Name = "學校提供學生實際住宿之比率(%)E=(B+C)/（B+C+D）")]
         public decimal RESIDENCE_PERCENT { get; set; }        
 
         [Display(Name = "有效資料")]
