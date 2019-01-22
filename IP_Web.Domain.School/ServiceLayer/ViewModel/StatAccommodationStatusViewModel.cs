@@ -64,15 +64,15 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
 
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
 		[Display(Name = "一年級學生校外租屋人數(107學年度新增)小計")]
-		public int D_13_COUNT { get; set; }
+		public string D_13_COUNT { get; set; }
 
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
 		[Display(Name = "一年級學生校外租屋人數(107學年度新增)男")]
-		public int D_14_COUNT { get; set; }
+		public string D_14_COUNT { get; set; }
 
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
 		[Display(Name = "一年級學生校外租屋人數(107學年度新增)女")]
-		public int D_15_COUNT { get; set; }
+		public string D_15_COUNT { get; set; }
 
 		[DisplayFormat(DataFormatString = "	{0}")]
         [Display(Name = "學校提供一年級學生實際住宿之比率(%)E=(B+C)/（B+C+D）")]
