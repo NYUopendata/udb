@@ -62,9 +62,23 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
         [Display(Name = "學校租賃宿舍住宿人數女")]
         public int D_11_COUNT { get; set; }
 
-        [DisplayFormat(DataFormatString = "	{0}")]
-        [Display(Name = "學校提供一年級學生住宿之比率D = (B + C) / A")]
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
+		[Display(Name = "一年級學生校外租屋人數(107學年度新增)小計")]
+		public int D_13_COUNT { get; set; }
+
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
+		[Display(Name = "一年級學生校外租屋人數(107學年度新增)男")]
+		public int D_14_COUNT { get; set; }
+
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
+		[Display(Name = "一年級學生校外租屋人數(107學年度新增)女")]
+		public int D_15_COUNT { get; set; }
+
+		[DisplayFormat(DataFormatString = "	{0}")]
+        [Display(Name = "學校提供一年級學生實際住宿之比率(%)E=(B+C)/（B+C+D）")]
         public decimal D_12_COUNT { get; set; }
+
+
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
