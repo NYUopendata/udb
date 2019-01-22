@@ -26,5 +26,6 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_KEY { get; set; }
         public Nullable<int> STUDENT_COUNT { get; set; }
         public Nullable<decimal> RATIO { get; set; }
+        public int SEMESTER { get; set; }
     }
 }

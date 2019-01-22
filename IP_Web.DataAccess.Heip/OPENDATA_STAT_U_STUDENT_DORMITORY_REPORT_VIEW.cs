@@ -30,6 +30,9 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<int> RENT_RESIDENCE_TOTAL { get; set; }
         public Nullable<int> RENT_RESIDENCE_MALE { get; set; }
         public Nullable<int> RENT_RESIDENCE_FEMALE { get; set; }
+        public string OUTSIDE_RENT_RESIDENCE_TOTAL { get; set; }
+        public string OUTSIDE_RENT_RESIDENCE_MALE { get; set; }
+        public string OUTSIDE_RENT_RESIDENCE_FEMALE { get; set; }
         public Nullable<decimal> RESIDENCE_PERCENT { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
