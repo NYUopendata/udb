@@ -95,6 +95,7 @@
     <Compile Include="Helper\PageParameter\ParameterRequest.cs" />
     <Compile Include="Helper\PageParameter\ParameterTranslate.cs" />
     <Compile Include="Helper\PageParameter\TourParameterRequest.cs" />
+    <Compile Include="Helper\Validation\RegularExpressPattern.cs" />
     <Compile Include="Helper\Result\Interface\IResult.cs" />
     <Compile Include="Helper\Result\FormResult.cs" />
     <Compile Include="Helper\Result\Result.cs" />
