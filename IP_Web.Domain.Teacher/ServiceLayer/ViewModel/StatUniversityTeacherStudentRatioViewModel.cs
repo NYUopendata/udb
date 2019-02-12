@@ -31,7 +31,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
         [Display(Name = "學校名稱")]
         public string UNIVERSITY_NAME { get; set; }
 
-        [Display(Name = "日間學生數")]
+        [Display(Name = "日間學制學生數")]
         public int STUDENT_COUNT { get; set; }
         [Display(Name = "日間專任教師(含助教)")]
         public int TEACHER_COUNT { get; set; }     

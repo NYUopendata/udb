@@ -44,7 +44,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         {
             return new string[]  {FormName
             ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-                    ,"日間學生數","日間專任教師(含助教)", "日間生師比(%)"};
+                    ,"日間學制學生數","日間專任教師(含助教)", "日間生師比(%)"};
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
