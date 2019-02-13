@@ -32,7 +32,8 @@ namespace IP_Web.Domain.School.ServiceLayer
                                                       ,"2.	係指學校向日間學士班以下之「新生」收取【學費】收費基準；「學費」係指與教學活動直接相關，用以支付學校教學、訓輔、研究、人事所需之費用，不包括境外學生之學費收費基準。"
                                                       ,"八、雜費收費基準：係指學校向日間學士班以下之「新生」收取【雜費】之收費基準；「雜費」指與教學活動間接相關，用以支付學校行政、業務、實驗、基本設備使用所需之費用，不包括境外學生之雜費收費基準。"
                                                       ,"九、資料來源：資料由【教育部高教司大學校院校務資料庫】之「校24.日間學制學士班以下學費、雜費收費基準-以「系(所)」統計」、【教育部技職司技專校院校務資料庫】之「表13-8.學校學制資料表」提供，以每年10月15日為統計基準日。"
-                        };
+													  ,"十、備註：各校詳細收費標準，依各校通知單資訊辦理。"
+						};
             return arStats_Items;
         }
 
@@ -40,13 +41,13 @@ namespace IP_Web.Domain.School.ServiceLayer
         {
             return new string[]  {FormName
             ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-                        ,"系所名稱","學制班別(日間)","學費收費基準","雜費收費基準"};
+                        ,"系所名稱","學制班別(日間)","學費收費基準","雜費收費基準","備註"};
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_NAME","HEIP_SYSTEM_NAME"
-                        , "D_5_COUNT", "D_6_COUNT"
+                        , "D_5_COUNT", "D_6_COUNT", "D_7_COUNT"
 						//, "D_9_COUNT"
                         //, "D_10_COUNT"
                 };

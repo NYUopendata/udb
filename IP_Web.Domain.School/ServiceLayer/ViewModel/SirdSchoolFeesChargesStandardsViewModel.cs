@@ -47,9 +47,12 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "雜費收費基準")]
         public string D_6_COUNT { get; set; }
-		        
 
-        [Display(Name = "有效資料")]
+		[Display(Name = "備註")]
+		public string D_7_COUNT { get; set; }
+
+
+		[Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
     }
 }

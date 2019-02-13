@@ -309,7 +309,6 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="0.75" PointY="59.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="65.75" PointY="29.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="64.75" PointY="65.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW" Width="1.5" PointX="5.375" PointY="54.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW" Width="1.5" PointX="58.375" PointY="27.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW" Width="1.5" PointX="60.375" PointY="27.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" Width="1.5" PointX="66.375" PointY="15.75" />
@@ -351,6 +350,7 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW" Width="1.5" PointX="68.375" PointY="30.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW" Width="1.5" PointX="18.375" PointY="61.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW" Width="1.5" PointX="55.375" PointY="7.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW" Width="1.5" PointX="5.375" PointY="54.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
