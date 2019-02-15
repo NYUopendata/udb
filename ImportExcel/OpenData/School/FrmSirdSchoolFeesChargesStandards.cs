@@ -118,7 +118,6 @@ namespace ImportExcel.OpenData.School
                         break;
                     string cellValue = dataFormatter.FormatCellValue(cell).Trim();
                     string HeaderValue = iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim();
-                    //學年度 學校代碼   學校名稱 學校財團法人名稱    類別 性別  姓名 本屆屆數    本屆任期起日 本屆任期迄日
 
                     if (HeaderValue == "學年度")
                     {

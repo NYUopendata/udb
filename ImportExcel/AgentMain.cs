@@ -1020,5 +1020,10 @@ namespace ImportExcel
         {
             ProcRptImportTime(Procedure.OpenData.School.Moe.MOE_TUITION_REMISSION);
         }
+
+        private void button133_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.School.Moe.MoeLectureInfo);
+        }
     }
 }

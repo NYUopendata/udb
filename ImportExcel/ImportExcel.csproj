@@ -248,6 +248,7 @@
     <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_WEB_ADDRESS.cs" />
     <Compile Include="OpenDataInputModel\BaseInputModel.cs" />
     <Compile Include="OpenDataInputModel\Financial\MOE_TUITION_FEE_STANDARD.cs" />
+    <Compile Include="OpenDataInputModel\School\MoeLectureInfo.cs" />
     <Compile Include="OpenDataInputModel\School\MOE_TUITION_REMISSION.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdInternationalUniversityCollaboration.cs" />
     <Compile Include="OpenDataInputModel\School\SirdDirectorAndSupervisorList.cs" />
@@ -363,6 +364,12 @@
     </Compile>
     <Compile Include="OpenData\Research\FrmSirdInternationalUniversityCollaboration.Designer.cs">
       <DependentUpon>FrmSirdInternationalUniversityCollaboration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\School\FrmMoeLectureInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\School\FrmMoeLectureInfo.Designer.cs">
+      <DependentUpon>FrmMoeLectureInfo.cs</DependentUpon>
     </Compile>
     <Compile Include="OpenData\School\FrmSirdDirectorAndSupervisorList.cs">
       <SubType>Form</SubType>

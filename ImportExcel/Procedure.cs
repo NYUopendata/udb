@@ -264,6 +264,8 @@ namespace ImportExcel
                     public const string MOE_TUITION_REMISSION = "MOE_TUITION_REMISSION";
 
                     public const string TuitionAndMiscellaneousFeesExemption = "TuitionAndMiscellaneousFeesExemption";
+
+                    public const string MoeLectureInfo = "MoeLectureInfo";
                 }
             }
 

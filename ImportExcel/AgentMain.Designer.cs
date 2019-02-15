@@ -176,6 +176,7 @@
             this.button63 = new System.Windows.Forms.Button();
             this.button62 = new System.Windows.Forms.Button();
             this.tabPage13 = new System.Windows.Forms.TabPage();
+            this.button132 = new System.Windows.Forms.Button();
             this.button130 = new System.Windows.Forms.Button();
             this.button129 = new System.Windows.Forms.Button();
             this.button128 = new System.Windows.Forms.Button();
@@ -204,6 +205,7 @@
             this.button65 = new System.Windows.Forms.Button();
             this.button64 = new System.Windows.Forms.Button();
             this.tabPage14 = new System.Windows.Forms.TabPage();
+            this.button133 = new System.Windows.Forms.Button();
             this.button115 = new System.Windows.Forms.Button();
             this.button118 = new System.Windows.Forms.Button();
             this.button116 = new System.Windows.Forms.Button();
@@ -242,7 +244,6 @@
             this.button80 = new System.Windows.Forms.Button();
             this.tabPage16 = new System.Windows.Forms.TabPage();
             this.button131 = new System.Windows.Forms.Button();
-            this.button132 = new System.Windows.Forms.Button();
             this.tabPage9.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.tabPage7.SuspendLayout();
@@ -1903,6 +1904,16 @@
             this.tabPage13.Text = "資訊公開高教技專";
             this.tabPage13.UseVisualStyleBackColor = true;
             // 
+            // button132
+            // 
+            this.button132.Location = new System.Drawing.Point(469, 59);
+            this.button132.Name = "button132";
+            this.button132.Size = new System.Drawing.Size(224, 50);
+            this.button132.TabIndex = 92;
+            this.button132.Text = "就學優待減免學雜費補助統計表(明細)";
+            this.button132.UseVisualStyleBackColor = true;
+            this.button132.Click += new System.EventHandler(this.button132_Click);
+            // 
             // button130
             // 
             this.button130.BackColor = System.Drawing.Color.Coral;
@@ -2200,6 +2211,7 @@
             // 
             // tabPage14
             // 
+            this.tabPage14.Controls.Add(this.button133);
             this.tabPage14.Controls.Add(this.button115);
             this.tabPage14.Controls.Add(this.button118);
             this.tabPage14.Controls.Add(this.button116);
@@ -2230,6 +2242,16 @@
             this.tabPage14.TabIndex = 13;
             this.tabPage14.Text = "資訊公開統計處資料";
             this.tabPage14.UseVisualStyleBackColor = true;
+            // 
+            // button133
+            // 
+            this.button133.Location = new System.Drawing.Point(723, 3);
+            this.button133.Name = "button133";
+            this.button133.Size = new System.Drawing.Size(227, 50);
+            this.button133.TabIndex = 85;
+            this.button133.Text = "日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計";
+            this.button133.UseVisualStyleBackColor = true;
+            this.button133.Click += new System.EventHandler(this.button133_Click);
             // 
             // button115
             // 
@@ -2628,16 +2650,6 @@
             this.button131.UseVisualStyleBackColor = true;
             this.button131.Click += new System.EventHandler(this.button131_Click_1);
             // 
-            // button132
-            // 
-            this.button132.Location = new System.Drawing.Point(469, 59);
-            this.button132.Name = "button132";
-            this.button132.Size = new System.Drawing.Size(224, 50);
-            this.button132.TabIndex = 92;
-            this.button132.Text = "就學優待減免學雜費補助統計表(明細)";
-            this.button132.UseVisualStyleBackColor = true;
-            this.button132.Click += new System.EventHandler(this.button132_Click);
-            // 
             // AgentMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -2885,5 +2897,6 @@
         private System.Windows.Forms.Button button131;
         private System.Windows.Forms.Button button115;
         private System.Windows.Forms.Button button132;
+        private System.Windows.Forms.Button button133;
     }
 }

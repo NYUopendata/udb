@@ -405,6 +405,11 @@ namespace ImportExcel
                     StatUniversityTeacherStudentRatio.ProcessSummary();
                     break;
 
+                case "MoeLectureInfo":
+                    FrmMoeLectureInfo MoeLectureInfo = new FrmMoeLectureInfo();
+                    MoeLectureInfo.ProcessSummary();
+                    break;
+
                 case "MOE_TUITION_REMISSION":
                     FrmMoeTuitionRemission MoeTuitionRemission = new FrmMoeTuitionRemission();
                     MoeTuitionRemission.ProcessSummary();
