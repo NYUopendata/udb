@@ -100,12 +100,12 @@ namespace IP_Web.DataAccess.Repository.Repository
             _Context.SaveChanges();
         }
 
-        public virtual IList<TEntity> GetAll()
+        public virtual IEnumerable<TEntity> GetAll()
         {
             return this.ObjectSet.AsNoTracking().ToList<TEntity>();
         }
 
-        public virtual IList<TEntity> GetAll(Expression<Func<TEntity, bool>> whereCondition)
+        public virtual IEnumerable<TEntity> GetAll(Expression<Func<TEntity, bool>> whereCondition)
         {
             return this.ObjectSet.Where(whereCondition).AsNoTracking().ToList<TEntity>();
         }

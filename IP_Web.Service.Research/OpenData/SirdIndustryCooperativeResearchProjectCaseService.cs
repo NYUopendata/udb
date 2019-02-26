@@ -1,38 +1,27 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Research.OpenData;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.ReportBase.PageParameter;
-using IP_Web.ReportBase.ToruCard;
-using IP_Web.Service.Base.BaseModel;
-using IP_Web.Service.BaseInterface;
-
-//using IP_Web.Service.BaseModel;
-using IP_Web.Service.Research.OpenData;
+using IP_Web.Domain.Helper.PageParameter;
+using IP_Web.Domain.Service.Report;
 using IP_Web.Service.Research.OpenData.Interface;
 using IP_Web.Service.Research.OpenData.PageParameter;
 using IP_Web.Service.Research.OpenData.ViewModel;
-using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 using System.Web;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Service.Research.OpenData
 {
-    public class SirdIndustryCooperativeResearchProjectCaseService : FilterService<SirdIndustryCooperativeResearchProjectCaseViewModel, OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW, SirdIndustryCooperativeResearchProjectCase>, ISirdIndustryCooperativeResearchProjectCaseService
+    public class SirdIndustryCooperativeResearchProjectCaseService : ReadOnlyReportService<SirdIndustryCooperativeResearchProjectCaseViewModel, OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW>
+        , ISirdIndustryCooperativeResearchProjectCaseService
     {
-        public SirdIndustryCooperativeResearchProjectCaseService()
-            : this(new SirdIndustryCooperativeResearchProjectCase())
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
+
+        public SirdIndustryCooperativeResearchProjectCaseService() : base(new SirdIndustryCooperativeResearchProjectCase())
         {
         }
-
-        public SirdIndustryCooperativeResearchProjectCaseService(SirdIndustryCooperativeResearchProjectCase obj)
-            : base(obj)
-        { }
 
         public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
@@ -57,14 +46,13 @@ namespace IP_Web.Service.Research.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public override string[] ExportSheetHeader(string FormName)
         {
-            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+            return new string[]  { FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
                         , "政府部門-產學合作計畫", "政府部門-委訓計畫"
                         , "企業部門-產學合作計畫", "企業部門-委訓計畫"
                         , "其他單位-產學合作計畫", "其他單位-委訓計畫"
                 };
-            return sheet_header;
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
@@ -73,29 +61,19 @@ namespace IP_Web.Service.Research.OpenData
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "研8.學校承接產學計畫案件數表-以「校」統計";
-        }
+        public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
+
+        public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
         public override IEnumerable<SirdIndustryCooperativeResearchProjectCaseViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdIndustryCooperativeResearchProjectCaseViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+            IEnumerable<SirdIndustryCooperativeResearchProjectCaseViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdIndustryCooperativeResearchProjectCaseParameterRequest parameters =
               ParameterTranslate.Deserialize<SirdIndustryCooperativeResearchProjectCaseParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
@@ -106,15 +84,8 @@ namespace IP_Web.Service.Research.OpenData
                     FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
-        }
-
-        public override CardModel GetTourCard(string Card, string Parameter)
-        {
-            throw new NotImplementedException();
         }
     }
 }

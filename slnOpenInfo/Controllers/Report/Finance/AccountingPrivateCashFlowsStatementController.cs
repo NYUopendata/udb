@@ -1,31 +1,18 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Finance.OpenData.Interface;
-using IP_Web.Extension.Pagination;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Finance.OpenData;
-using IP_Web.Service.Finance.OpenData.ViewModel;
-using Newtonsoft.Json;
+﻿using IP_Web.ReportBase.DataRequest;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Finance.ServiceLayer;
+using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using OpenData.Models.PageParameter;
-using System;
-using System.Collections.Generic;
-using System.Web.Mvc;
-using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Finance
 {
-    public class AccountingPrivateCashFlowsStatementController : ReportBaseController<AccountingCashFlowsStatementViewModel, OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW, IAccountingCashFlowsStatement>
+    public class AccountingPrivateCashFlowsStatementController : ReportBaseController<AccountingCashFlowsStatementViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public AccountingPrivateCashFlowsStatementController()
-            : this(new AccountingPrivateCashFlowsStatementService())
-        {
-        }
-
-        public AccountingPrivateCashFlowsStatementController(AccountingPrivateCashFlowsStatementService service)
-            : base(service)
+             : base(new ReadOnlyAppReportService<AccountingCashFlowsStatementViewModel>(new AccountingPrivateCashFlowsStatementService()))
         {
         }
 
@@ -37,13 +24,6 @@ namespace OpenData.Controllers.Report.Finance
         public override string FilterForm => "_PartialAccountingPrivateCashFlowsStatementFilter";
 
         public override string RptType => "財務類";
-
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
-
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-
         public override string CardForm => "_PartialPrivateAccountingCashFlowsStatementCard";
 
         public override Result Initial(FormDataRequest Parameter)

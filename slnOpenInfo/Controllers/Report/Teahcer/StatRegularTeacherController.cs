@@ -1,30 +1,17 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Teacher.OpenData.Interface;
-using IP_Web.Extension.Pagination;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Teacher.OpenData;
-using IP_Web.Service.Teacher.OpenData.ViewModel;
-using Newtonsoft.Json;
+﻿using IP_Web.ReportBase.DataRequest;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Teacher.ServiceLayer;
+using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using OpenData.Models.PageParameter;
-using System;
-using System.Collections.Generic;
-using System.Web.Mvc;
-using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class StatRegularTeacherController : ReportBaseController<StatRegularTeacherViewModel, OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW, IStatRegularTeacher>
+    public class StatRegularTeacherController : ReportBaseController<StatRegularTeacherViewModel>
     {
         public StatRegularTeacherController()
-            : this(new StatRegularTeacherService())
-        {
-        }
-
-        public StatRegularTeacherController(StatRegularTeacherService service)
-            : base(service)
+             : base(new ReadOnlyAppReportService<StatRegularTeacherViewModel>(new StatRegularTeacherService()))
         {
         }
 
@@ -36,12 +23,6 @@ namespace OpenData.Controllers.Report.Teahcer
         public override string FilterForm => "_PartialStatRegularTeacherFilter";
 
         public override string RptType => "教職類";
-
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
-
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
         public override string CardForm => "_PartialStatRegularTeacherCard";
 

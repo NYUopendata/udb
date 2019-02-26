@@ -1,8 +1,9 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Helper.Result.Interface;
+using IP_Web.Domain.Service.Report;
+using IP_Web.DataAccess.IP;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.ReportBase;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.ReportBase.Interface;
 using IP_Web.Service.ReportBase.ViewModel;
 using System;
@@ -17,14 +18,9 @@ namespace IP_Web.Service.ReportBase
 {
     public class ReportDisplayService : ServiceBase<ReportDisplayViewModel, SBR_REPORT_DISPLAY, ReportDisplay, SBR_REPORT_DISPLAY_LOG>, IReportDisplayService
     {
-        public ReportDisplayService()
-            : this(new ReportDisplay(), new ReportDisplayLog())
+        public ReportDisplayService() : base(new ReportDisplay(), new ReportDisplayLog())
         {
-
         }
-        public ReportDisplayService(ReportDisplay rptgroup, ReportDisplayLog log)
-            : base(rptgroup, log)
-        { }
 
         public override IResult Validation(ReportDisplayViewModel entity)
         {
@@ -55,7 +51,7 @@ namespace IP_Web.Service.ReportBase
                                  REPORT_NAME = ReportDisplay.REPORT_NAME,
                                  REPORT_DESC = ReportDisplay.REPORT_DESC,
                                  REPORT_SEQ = ReportDisplay.REPORT_SEQ,
-								 COLLECTION_TIME=ReportDisplay.COLLECTION_TIME,
+                                 COLLECTION_TIME = ReportDisplay.COLLECTION_TIME,
                                  DISPLAY_ON_OPENDATA = ReportDisplay.DISPLAY_ON_OPENDATA,
 
                                  ACTIVE = ReportDisplay.ACTIVE,
@@ -66,12 +62,12 @@ namespace IP_Web.Service.ReportBase
             return resultTable;
         }
 
-        public override List<ReportDisplayViewModel> GetAll()
+        public override IEnumerable<ReportDisplayViewModel> GetAll()
         {
             return ReadData(x => x.ACTIVE.Equals("Y"));
         }
 
-        public override List<ReportDisplayViewModel> GetAll(Expression<Func<SBR_REPORT_DISPLAY, bool>> whereCondition)
+        public override IEnumerable<ReportDisplayViewModel> GetAll(Expression<Func<SBR_REPORT_DISPLAY, bool>> whereCondition)
         {
             return ReadData(whereCondition);
         }
@@ -81,5 +77,20 @@ namespace IP_Web.Service.ReportBase
             ReportDisplayViewModel model = this.GetAll(x => x.REPORT_DISPLAY_KEY.Equals(pk)).FirstOrDefault();
             return model;
         }
-	}
+
+        public string GetReportName(string ControllerName)
+        {
+			bool result =GetAll().Any(x => x.REPORT_ID.Equals(ControllerName) && x.DISPLAY_ON_OPENDATA.Equals("Current"));
+			if (result)
+			{
+				return GetAll().Where(x => x.REPORT_ID.Equals(ControllerName) && x.DISPLAY_ON_OPENDATA.Equals("Current")).SingleOrDefault().REPORT_NAME;
+			}
+			else
+			{
+				return GetAll().Where(x => x.REPORT_ID.Equals(ControllerName)).SingleOrDefault().REPORT_NAME;
+			}
+
+            
+        }
+    }
 }

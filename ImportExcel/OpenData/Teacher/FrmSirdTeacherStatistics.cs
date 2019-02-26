@@ -1,6 +1,6 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
-using IP_Web.Damain.Helper.Extension;
+using IP_Web.Domain.Helper.Extension;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -159,7 +159,7 @@ namespace ImportExcel.OpenData
                         try
                         {
                             if (cellValue.ToString().ContainNumber() && cellValue.ToString().IsChinese())
-                                objRequirement.NAME = cellValue.ToString().HtmlDecodeGenerateCorrectChineseWord().Replace("'", "''");
+                                objRequirement.NAME = cellValue.ToString().HtmlDecodeGenerateCorrectWord().Replace("'", "''");
                             else
                                 objRequirement.NAME = cellValue.ToString().Replace("'", "''");
                         }

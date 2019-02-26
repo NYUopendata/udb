@@ -176,6 +176,7 @@
             this.button63 = new System.Windows.Forms.Button();
             this.button62 = new System.Windows.Forms.Button();
             this.tabPage13 = new System.Windows.Forms.TabPage();
+            this.button132 = new System.Windows.Forms.Button();
             this.button130 = new System.Windows.Forms.Button();
             this.button129 = new System.Windows.Forms.Button();
             this.button128 = new System.Windows.Forms.Button();
@@ -204,6 +205,8 @@
             this.button65 = new System.Windows.Forms.Button();
             this.button64 = new System.Windows.Forms.Button();
             this.tabPage14 = new System.Windows.Forms.TabPage();
+            this.button133 = new System.Windows.Forms.Button();
+            this.button115 = new System.Windows.Forms.Button();
             this.button118 = new System.Windows.Forms.Button();
             this.button116 = new System.Windows.Forms.Button();
             this.button114 = new System.Windows.Forms.Button();
@@ -1866,6 +1869,7 @@
             // 
             // tabPage13
             // 
+            this.tabPage13.Controls.Add(this.button132);
             this.tabPage13.Controls.Add(this.button130);
             this.tabPage13.Controls.Add(this.button129);
             this.tabPage13.Controls.Add(this.button128);
@@ -1900,6 +1904,16 @@
             this.tabPage13.Text = "資訊公開高教技專";
             this.tabPage13.UseVisualStyleBackColor = true;
             // 
+            // button132
+            // 
+            this.button132.Location = new System.Drawing.Point(469, 59);
+            this.button132.Name = "button132";
+            this.button132.Size = new System.Drawing.Size(224, 50);
+            this.button132.TabIndex = 92;
+            this.button132.Text = "就學優待減免學雜費補助統計表(明細)";
+            this.button132.UseVisualStyleBackColor = true;
+            this.button132.Click += new System.EventHandler(this.button132_Click);
+            // 
             // button130
             // 
             this.button130.BackColor = System.Drawing.Color.Coral;
@@ -1928,7 +1942,7 @@
             // 
             this.button128.BackColor = System.Drawing.Color.MediumTurquoise;
             this.button128.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.button128.Location = new System.Drawing.Point(469, 227);
+            this.button128.Location = new System.Drawing.Point(469, 283);
             this.button128.Name = "button128";
             this.button128.Size = new System.Drawing.Size(227, 50);
             this.button128.TabIndex = 89;
@@ -1940,7 +1954,7 @@
             // 
             this.button127.BackColor = System.Drawing.Color.MediumTurquoise;
             this.button127.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.button127.Location = new System.Drawing.Point(469, 339);
+            this.button127.Location = new System.Drawing.Point(469, 395);
             this.button127.Name = "button127";
             this.button127.Size = new System.Drawing.Size(227, 50);
             this.button127.TabIndex = 88;
@@ -1952,7 +1966,7 @@
             // 
             this.button126.BackColor = System.Drawing.Color.MediumTurquoise;
             this.button126.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.button126.Location = new System.Drawing.Point(469, 283);
+            this.button126.Location = new System.Drawing.Point(469, 339);
             this.button126.Name = "button126";
             this.button126.Size = new System.Drawing.Size(227, 50);
             this.button126.TabIndex = 87;
@@ -2050,7 +2064,7 @@
             this.button107.Name = "button107";
             this.button107.Size = new System.Drawing.Size(224, 50);
             this.button107.TabIndex = 72;
-            this.button107.Text = "就學優待減免學雜費補助統計表";
+            this.button107.Text = "就學優待減免學雜費補助統計表(彙總)";
             this.button107.UseVisualStyleBackColor = true;
             this.button107.Click += new System.EventHandler(this.button107_Click);
             // 
@@ -2076,7 +2090,7 @@
             // 
             // button97
             // 
-            this.button97.Location = new System.Drawing.Point(466, 171);
+            this.button97.Location = new System.Drawing.Point(466, 227);
             this.button97.Name = "button97";
             this.button97.Size = new System.Drawing.Size(227, 50);
             this.button97.TabIndex = 62;
@@ -2086,7 +2100,7 @@
             // 
             // button96
             // 
-            this.button96.Location = new System.Drawing.Point(466, 115);
+            this.button96.Location = new System.Drawing.Point(466, 171);
             this.button96.Name = "button96";
             this.button96.Size = new System.Drawing.Size(227, 50);
             this.button96.TabIndex = 61;
@@ -2166,7 +2180,7 @@
             // 
             // button67
             // 
-            this.button67.Location = new System.Drawing.Point(466, 59);
+            this.button67.Location = new System.Drawing.Point(466, 115);
             this.button67.Name = "button67";
             this.button67.Size = new System.Drawing.Size(227, 50);
             this.button67.TabIndex = 33;
@@ -2197,6 +2211,8 @@
             // 
             // tabPage14
             // 
+            this.tabPage14.Controls.Add(this.button133);
+            this.tabPage14.Controls.Add(this.button115);
             this.tabPage14.Controls.Add(this.button118);
             this.tabPage14.Controls.Add(this.button116);
             this.tabPage14.Controls.Add(this.button114);
@@ -2226,6 +2242,26 @@
             this.tabPage14.TabIndex = 13;
             this.tabPage14.Text = "資訊公開統計處資料";
             this.tabPage14.UseVisualStyleBackColor = true;
+            // 
+            // button133
+            // 
+            this.button133.Location = new System.Drawing.Point(723, 3);
+            this.button133.Name = "button133";
+            this.button133.Size = new System.Drawing.Size(227, 50);
+            this.button133.TabIndex = 85;
+            this.button133.Text = "日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計";
+            this.button133.UseVisualStyleBackColor = true;
+            this.button133.Click += new System.EventHandler(this.button133_Click);
+            // 
+            // button115
+            // 
+            this.button115.Location = new System.Drawing.Point(236, 451);
+            this.button115.Name = "button115";
+            this.button115.Size = new System.Drawing.Size(227, 50);
+            this.button115.TabIndex = 84;
+            this.button115.Text = "日間學制生師比-以「校」統計";
+            this.button115.UseVisualStyleBackColor = true;
+            this.button115.Click += new System.EventHandler(this.button115_Click_1);
             // 
             // button118
             // 
@@ -2859,5 +2895,8 @@
         private System.Windows.Forms.Button button114;
         private System.Windows.Forms.TabPage tabPage16;
         private System.Windows.Forms.Button button131;
+        private System.Windows.Forms.Button button115;
+        private System.Windows.Forms.Button button132;
+        private System.Windows.Forms.Button button133;
     }
 }

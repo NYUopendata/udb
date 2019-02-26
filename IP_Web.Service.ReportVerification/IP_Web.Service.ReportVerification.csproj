@@ -76,6 +76,10 @@
     <Compile Include="ViewModel\ReportImportErrorViewModel.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
+      <Project>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</Project>
+      <Name>IP_Web.Domain</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.DataAccess.IP\IP_Web.DataAccess.IP.csproj">
       <Project>{053b2458-becf-45d1-91b1-09e28b183a70}</Project>
       <Name>IP_Web.DataAccess.IP</Name>
@@ -103,18 +107,6 @@
     <ProjectReference Include="..\IP_Web.Extension\IP_Web.Extension.csproj">
       <Project>{2e87062f-f039-4fd2-bd84-257eb8bfbcb8}</Project>
       <Name>IP_Web.Extension</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.ReportBase\IP_Web.ReportBase.csproj">
-      <Project>{D5257DAE-6D14-465D-9DA3-0433E0530EC5}</Project>
-      <Name>IP_Web.ReportBase</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Base\IP_Web.Service.Base.csproj">
-      <Project>{bca79990-3e39-447d-823e-1a3ebd04ed45}</Project>
-      <Name>IP_Web.Service.Base</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Common\IP_Web.Service.Common.csproj">
-      <Project>{B753336B-F526-4DDD-B494-4E38F317D736}</Project>
-      <Name>IP_Web.Service.Common</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Service.ReportBase\IP_Web.Service.ReportBase.csproj">
       <Project>{87E5C060-8968-44E1-8117-40F646558157}</Project>

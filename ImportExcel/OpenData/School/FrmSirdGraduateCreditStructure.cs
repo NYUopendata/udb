@@ -230,6 +230,12 @@ namespace ImportExcel.OpenData
 
                 if (string.IsNullOrEmpty(objRequirement.DEPARTMENT_ID))
                     objRequirement.DEPARTMENT_ID = "-";
+                if (objRequirement.SubjectTypeList.Where(x => x.CLASS.Equals("Total")).FirstOrDefault().CREDITS.Equals(0))
+                {
+                    Console.WriteLine($"學年度：{objRequirement.YEAR}；學校代碼：{objRequirement.UNIVERSITY_ID}；學院名稱：{objRequirement.COLLAGE_NAME}" +
+                        $"；學系代碼(新制統計處代碼)：{ objRequirement.DEPARTMENT_ID}；學系名稱：{objRequirement.DEPARTMENT_NAME}；學制代碼：{objRequirement.SYSTEM_ID}");
+                }
+
                 requirementList.Add(objRequirement);
             }
             Execute(requirementList);

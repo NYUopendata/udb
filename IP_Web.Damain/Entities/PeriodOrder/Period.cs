@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Damain.Entities.PeriodOrder
+namespace IP_Web.Domain.Entities.PeriodOrder
 {
     class Period
     {

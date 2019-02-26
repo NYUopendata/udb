@@ -1,8 +1,6 @@
 ﻿using IP_Web.DataAccess.IP;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.System;
-using IP_Web.Service.Base.BaseModel;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
 using System;
@@ -10,8 +8,9 @@ using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
+using IP_Web.Domain.Service.Report;
+using IP_Web.Domain.Helper.Result.Interface;
+using IP_Web.Domain.Helper.Result;
 
 namespace IP_Web.Service.System
 {
@@ -84,12 +83,12 @@ namespace IP_Web.Service.System
             return resultTable;
         }
 
-        public override List<SwipEntityViewModel> GetAll()
+        public override IEnumerable<SwipEntityViewModel> GetAll()
         {
             return ReadData(x => x.ACTIVE.Equals("Y"));
         }
 
-        public override List<SwipEntityViewModel> GetAll(Expression<Func<SWIP_ENTITY, bool>> whereCondition)
+        public override IEnumerable<SwipEntityViewModel> GetAll(Expression<Func<SWIP_ENTITY, bool>> whereCondition)
         {
             return ReadData(whereCondition);
         }
@@ -129,5 +128,5 @@ namespace IP_Web.Service.System
 
             return model;
         }
-	}
+    }
 }

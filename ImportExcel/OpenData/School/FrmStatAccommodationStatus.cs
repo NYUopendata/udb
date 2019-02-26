@@ -146,6 +146,7 @@ namespace ImportExcel.OpenData
                         objRequirement.COUNTY_ID = Public.GetCountID(Regex.Replace(cellValue, @"[\d-]", string.Empty).ToString().Trim());
                     }
                     ///一年級學生申請學校宿舍人數	自有宿舍住宿人數男	自有宿舍住宿人數女	學校租賃宿舍住宿人數男	學校租賃宿舍住宿人數女	學校提供一年級學生住宿之比例
+
                     if (HeaderValue.Trim() == "一年級學生申請學校宿舍人數")
                     {
                         int.TryParse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign, null, out int count);
@@ -176,6 +177,16 @@ namespace ImportExcel.OpenData
                         int.TryParse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign, null, out int count);
                         objRequirement.RENT_RESIDENCE_FEMALE = count;
                     }
+                    if (HeaderValue.Trim() == "學生校外租屋人數男")
+                    {
+                        int.TryParse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign, null, out int count);
+                        objRequirement.OUTSIDE_RESIDENCE_MALE = count;
+                    }
+                    if (HeaderValue.Trim() == "學生校外租屋人數女")
+                    {
+                        int.TryParse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign, null, out int count);
+                        objRequirement.OUTSIDE_RESIDENCE_FEMALE = count;
+                    }
                     if (HeaderValue.Trim() == "學校提供住宿之比例")
                     {
                         decimal.TryParse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign, null, out decimal percent);
@@ -199,7 +210,7 @@ namespace ImportExcel.OpenData
 
         public string CreateSql(STAT_ACCOMMODATION_STATUS obj, string key)
         {
-            string ExecuteSql = string.Format(@"INSERT INTO STAT_ACCOMMODATION_STATUS
+            string ExecuteSql = $@"INSERT INTO STAT_ACCOMMODATION_STATUS
             (
             ACCOMMODATION_KEY
             ,ACCOMMODATION_SERIAL_KEY
@@ -213,32 +224,28 @@ namespace ImportExcel.OpenData
  ,OWNERS_RESIDENCE_FEMALE
 ,RENT_RESIDENCE_MALE
  ,RENT_RESIDENCE_FEMALE
+,OUTSIDE_RESIDENCE_MALE
+,OUTSIDE_RESIDENCE_FEMALE
  ,RESIDENCE_PERCENT
             ,HAVE_DATA
             ,ACTIVE
             ,TRX_DATE
             ,TRX_USER_KEY
             ,TRX_USER_SERIAL_KEY)
-            VALUES
-            ('{0}','{1}','{2}','{3}'
-            ,'{4}',N'{5}','{6}','{7}','{8}'
-            ,'{9}','{10}','{11}','{12}','{13}','{14}'
-            ,'{15}','{16}','{17}')",
-key
-, 1
-, obj.RPT_MST_KEY
-, obj.DATA_SOURCE
-, obj.UNIVERSITY_KEY
-, obj.COUNTY_ID
-, obj.GRADE
-, obj.NUMBER_OF_APPLICANTS
-, obj.OWNERS_RESIDENCE_MALE
-, obj.OWNERS_RESIDENCE_FEMALE
-, obj.RENT_RESIDENCE_MALE
-, obj.RENT_RESIDENCE_FEMALE
-, obj.RESIDENCE_PERCENT
-, 'Y'
-, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
+            VALUES(
+'{key}','{1}','{obj.RPT_MST_KEY}','{obj.DATA_SOURCE}'
+,'{obj.UNIVERSITY_KEY}'
+,N'{obj.COUNTY_ID}'
+,'{obj.GRADE}'
+,'{ obj.NUMBER_OF_APPLICANTS}'
+,'{obj.OWNERS_RESIDENCE_MALE}'
+,'{obj.OWNERS_RESIDENCE_FEMALE}'
+,'{obj.RENT_RESIDENCE_MALE}'
+,'{obj.RENT_RESIDENCE_FEMALE}'
+,'{obj.OUTSIDE_RESIDENCE_MALE}'
+,'{obj.OUTSIDE_RESIDENCE_FEMALE}'
+,'{obj.RESIDENCE_PERCENT}'
+,'{ 'Y'}','{'N'}','{DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")}','{"Robot"}','{1}')";
             return ExecuteSql;
         }
 

@@ -1,25 +1,18 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Finance.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Finance.OpenData;
-using IP_Web.Service.Finance.OpenData.ViewModel;
+﻿using IP_Web.ReportBase.DataRequest;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Finance.ServiceLayer;
+using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using System;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Finance
 {
-    public class AccountingPrivateCurrentExpenditureController : ReportBaseController<AccountingPrivateCurrentExpenditureViewModel, OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW, IAccountingPrivateCurrentExpenditure>
+    public class AccountingPrivateCurrentExpenditureController : ReportBaseController<AccountingPrivateCurrentExpenditureViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public AccountingPrivateCurrentExpenditureController()
-            : this(new AccountingPrivateCurrentExpenditureService())
-        {
-        }
-
-        public AccountingPrivateCurrentExpenditureController(AccountingPrivateCurrentExpenditureService service)
-            : base(service)
+            : base(new ReadOnlyAppReportService<AccountingPrivateCurrentExpenditureViewModel>(new AccountingPrivateCurrentExpenditureService()))
         {
         }
 
@@ -31,13 +24,6 @@ namespace OpenData.Controllers.Report.Finance
         public override string FilterForm => "_PartialAccountingPrivateCurrentExpenditureFilter";
 
         public override string RptType => "財務類";
-
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
-
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-
         public override string CardForm => string.Empty;
 
         public override Result Initial(FormDataRequest Parameter)

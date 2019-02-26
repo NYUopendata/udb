@@ -2,12 +2,12 @@
 using IP_Web.Extension.Pagination;
 using IP_Web.ReportBase.ActionFilter;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Domain.Helper.Result;
 using IP_Web.ReportBase.FormModel;
 using IP_Web.ReportBase.Interface;
-using IP_Web.ReportBase.PageParameter;
-using IP_Web.ReportBase.ToruCard;
-using IP_Web.Service.Base.BaseInterface;
+using IP_Web.Domain.Helper.PageParameter;
+using IP_Web.Domain.Helper.ToruCard;
+using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.System.ViewModel;
 using Newtonsoft.Json;
 using OpenData.ActionFilter;
@@ -21,8 +21,8 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.ReportBase
 {
-    public abstract class ReportBaseController<TViewModel, TEntity, TRepository> : Controller, IBaseController<TViewModel, TEntity, TRepository>, IReportFormAction<TViewModel>, IFilterFormInfo
-            where TEntity : class
+    public abstract class ReportBaseController<TViewModel> : Controller, IBaseController<TViewModel>, IReportFormAction<TViewModel>, IFilterFormInfo
+            where TViewModel : class
     {
         /// <summary>
         /// 控制器名稱
@@ -52,24 +52,26 @@ namespace OpenData.Controllers.ReportBase
         /// <summary>
         /// 功能名稱
         /// </summary>
-        public abstract string FormName { get; }
+        public string FormName => ReportBaseSetting.ExportSheetFormName;
 
         /// <summary>
         /// 匯出檔案表頭
         /// </summary>
-        public abstract string[] SheetHeader { get; }
+        public string[] SheetHeader => ReportBaseSetting.ExportSheetHeader(FormName);
 
         /// <summary>
         /// 匯出檔案欄位
         /// </summary>
-        public abstract string[] SheetColumn { get; }
+        public string[] SheetColumn => ReportBaseSetting.ExportSheetColumn(User.Identity.IsAuthenticated);
 
         /// <summary>
         /// 頁面Model
         /// </summary>
         public FormModel<TViewModel> FormModel { get; set; }
 
-        protected IReportService<TViewModel> Service;
+        protected IReadOnlyAppService<TViewModel> ReadOnlyAppReportService;
+        protected IReportBaseSetting ReportBaseSetting;
+        protected IReportTourCard ReportTourCard;
 
         /// <summary>
         /// 執行結果
@@ -84,9 +86,11 @@ namespace OpenData.Controllers.ReportBase
         /// 建構子
         /// </summary>
         /// <param name="service"></param>
-        public ReportBaseController(IFilterBaseService<TViewModel, TEntity, TRepository> objService)
+        public ReportBaseController(IReadOnlyAppService<TViewModel> _ReadOnlyAppReportService)
         {
-            Service = objService;
+            ReadOnlyAppReportService = _ReadOnlyAppReportService;
+            ReportBaseSetting = _ReadOnlyAppReportService as IReportBaseSetting;
+            ReportTourCard = _ReadOnlyAppReportService as IReportTourCard;
             FormModel = new FormModel<TViewModel>();
             result = new Result(true);
             FormModel.ControllerName = ControllerName;
@@ -99,12 +103,18 @@ namespace OpenData.Controllers.ReportBase
         public virtual IPagination<TViewModel> FilterExecuted(string Parameter)
         {
             IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
-            return FilterDate.AsPagination(Service.CurrentPageNumber, Service.CurrentPageSize);
+            IParameterRequest Param = DeserializeParam(Parameter);
+            return FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
+        }
+
+        private IParameterRequest DeserializeParam(string Parameter)
+        {
+            return ParameterTranslate.Deserialize<ParameterRequest>(Parameter);
         }
 
         public virtual IEnumerable<TViewModel> FilterExecuting(string Parameter)
         {
-            return Service.FilterExecuting(Parameter);
+            return ReadOnlyAppReportService.GetAll(Parameter);
         }
 
         public abstract Result Initial(FormDataRequest Parameter);
@@ -147,7 +157,7 @@ namespace OpenData.Controllers.ReportBase
                 Param.PageNumber = 1;
             if (Param.PageSize.Equals(0))
                 Param.PageSize = 10;
-            CardModel card = Service.GetTourCard(Card, Parameter);
+            CardModel card = ReportTourCard.GetTourCard(Card, Parameter);
             List<string> Period = new List<string> { card.CurrentPeriod };
             Param.Year = Period.ToArray();
             string jsonParameter = JsonConvert.SerializeObject(Param);
@@ -176,11 +186,10 @@ namespace OpenData.Controllers.ReportBase
         {
             try
             {
-                if (!string.IsNullOrEmpty(Parameter.FilterParameters))
-                    FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
-                if (Service.CurrentPageSize == 0)
-                    Service.CurrentPageSize = DefaultPageSize;
-                FormModel.DataList = FormModel.DataList ?? FilterExecuted(Parameter.FilterParameters);
+                FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
+                IParameterRequest Param = DeserializeParam(Parameter.FilterParameters);
+                if (Param.PageSize == 0)
+                    Param.PageSize = DefaultPageSize;
                 FormModel.PageNumber = Parameter.PageNumber;
                 FormModel.PageSize = Parameter.PageSize;
             }
@@ -229,7 +238,7 @@ namespace OpenData.Controllers.ReportBase
             TempData["Guid"] = handle;
             using (var memoryStream = new MemoryStream())
             {
-                ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", Service.ExportStatisticalDefinition(User.Identity.IsAuthenticated));
+                ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", ReportBaseSetting.ExportStatisticalDefinition(User.Identity.IsAuthenticated));
                 ExportFile.Save(memoryStream, fileType);
                 TempData[handle] = memoryStream.ToArray();
                 memoryStream.Close();

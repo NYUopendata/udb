@@ -39,5 +39,7 @@ namespace IP_Web.Service.System.ViewModel
         [Display(Name = "變更次數")]
         public int UNIVERSITY_VERSION { get; set; }
 
+		public IEnumerable<UniversityMtlViewModel> GetUniversityMtlList { get; set; }
+
     }
 }

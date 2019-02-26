@@ -1,24 +1,16 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Teacher.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Teacher.OpenData;
-using IP_Web.Service.Teacher.OpenData.ViewModel;
+﻿using IP_Web.ReportBase.DataRequest;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Teacher.ServiceLayer;
+using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using System;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class SirdRegularTeacherClassHourController : ReportBaseController<SirdRegularTeacherClassHourViewModel, OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW, ISirdRegularTeacherClassHour>
+    public class SirdRegularTeacherClassHourController : ReportBaseController<SirdRegularTeacherClassHourViewModel>
     {
-        public SirdRegularTeacherClassHourController()
-            : this(new SirdRegularTeacherClassHourService())
-        {
-        }
-
-        public SirdRegularTeacherClassHourController(SirdRegularTeacherClassHourService service)
-            : base(service)
+        public SirdRegularTeacherClassHourController() : base(new ReadOnlyAppReportService<SirdRegularTeacherClassHourViewModel>(new SirdRegularTeacherClassHourService()))
         {
         }
 
@@ -30,12 +22,6 @@ namespace OpenData.Controllers.Report.Teahcer
         public override string FilterForm => "_PartialSirdRegularTeacherClassHourFilter";
 
         public override string RptType => "教職類";
-
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
-
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
         public override string CardForm => string.Empty;
 

@@ -46,7 +46,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Class1.cs" />
     <Compile Include="OpenData\Interface\ISirdEmplotmentCounselorService.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityFullTeacherLvUpAndRateService.cs" />
     <Compile Include="OpenData\Interface\IMoePrivateUniversityInsideRegularTeacherPayAndRateService.cs" />
@@ -127,29 +126,25 @@
     <Compile Include="OpenData\PageParameter\StatUniversityTeacherStudentRatioParameterRequest.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
+      <Project>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</Project>
+      <Name>IP_Web.Domain</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">
       <Project>{98c4bac8-a4cf-4cfb-8641-cc021fb997b4}</Project>
       <Name>IP_Web.DataAccess.Heip</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
-      <Project>{a32342b1-dff9-4467-a2ef-f9801ea84f86}</Project>
+      <Project>{A32342B1-DFF9-4467-A2EF-F9801EA84F86}</Project>
       <Name>IP_Web.DataAccess.Repository</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Domain.Teacher\IP_Web.Domain.Teacher.csproj">
-      <Project>{03e62058-9db5-4fc5-ab98-aa1973a8308a}</Project>
+      <Project>{03E62058-9DB5-4FC5-AB98-AA1973A8308A}</Project>
       <Name>IP_Web.Domain.Teacher</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Extension\IP_Web.Extension.csproj">
-      <Project>{2e87062f-f039-4fd2-bd84-257eb8bfbcb8}</Project>
-      <Name>IP_Web.Extension</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.ReportBase\IP_Web.ReportBase.csproj">
-      <Project>{d5257dae-6d14-465d-9da3-0433e0530ec5}</Project>
-      <Name>IP_Web.ReportBase</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Base\IP_Web.Service.Base.csproj">
-      <Project>{bca79990-3e39-447d-823e-1a3ebd04ed45}</Project>
-      <Name>IP_Web.Service.Base</Name>
+    <ProjectReference Include="..\IP_Web.Service.ReportBase\IP_Web.Service.ReportBase.csproj">
+      <Project>{87E5C060-8968-44E1-8117-40F646558157}</Project>
+      <Name>IP_Web.Service.ReportBase</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

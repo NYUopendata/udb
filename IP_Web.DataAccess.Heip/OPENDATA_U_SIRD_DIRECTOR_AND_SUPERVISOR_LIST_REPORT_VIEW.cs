@@ -27,7 +27,6 @@ namespace IP_Web.DataAccess.Heip
         public string D_8_COUNT { get; set; }
         public string D_9_COUNT { get; set; }
         public string D_10_COUNT { get; set; }
-        public string D_11_COUNT { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }

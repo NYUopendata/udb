@@ -1,27 +1,20 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Teacher.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Teacher.OpenData;
-using IP_Web.Service.Teacher.OpenData.ViewModel;
+﻿using IP_Web.ReportBase.DataRequest;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Teacher.ServiceLayer;
+using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using System;
+using IP_Web.Service.Report;
 
 //建構Test
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class SirdUniversityOutsideTeacherAndRateController : ReportBaseController<SirdUniversityOutsideTeacherAndRateViewModel, OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW, ISirdUniversityOutsideTeacherAndRate>
+    public class SirdUniversityOutsideTeacherAndRateController : ReportBaseController<SirdUniversityOutsideTeacherAndRateViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdUniversityOutsideTeacherAndRateController()
-            : this(new SirdUniversityOutsideTeacherAndRateService())
-        {
-        }
-
-        public SirdUniversityOutsideTeacherAndRateController(SirdUniversityOutsideTeacherAndRateService service)
-            : base(service)
+           : base(new ReadOnlyAppReportService<SirdUniversityOutsideTeacherAndRateViewModel>(new SirdUniversityOutsideTeacherAndRateService()))
         {
         }
 
@@ -33,12 +26,6 @@ namespace OpenData.Controllers.Report.Teahcer
         public override string FilterForm => "_PartialSirdUniversityOutsideTeacherAndRateFilter";
 
         public override string RptType => "教職類";
-
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
-
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
         public override string CardForm => string.Empty;
 

@@ -1,34 +1,27 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Research.OpenData;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.ReportBase.PageParameter;
-using IP_Web.ReportBase.ToruCard;
-using IP_Web.Service.Base.BaseModel;
+using IP_Web.Domain.Helper.PageParameter;
+using IP_Web.Domain.Service.Report;
 using IP_Web.Service.Research.OpenData.Interface;
 using IP_Web.Service.Research.OpenData.PageParameter;
 using IP_Web.Service.Research.OpenData.ViewModel;
-using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 using System.Web;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Service.Research.OpenData
 {
-    public class SirdInternationalAndCorssStraitSeminarService : FilterService<SirdInternationalAndCorssStraitSeminarViewModel, OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW, SirdInternationalAndCorssStraitSeminar>, ISirdInternationalAndCorssStraitSeminarService
+    public class SirdInternationalAndCorssStraitSeminarService : ReadOnlyReportService<SirdInternationalAndCorssStraitSeminarViewModel, OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW>
+        , ISirdInternationalAndCorssStraitSeminarService
     {
-        public SirdInternationalAndCorssStraitSeminarService()
-            : this(new SirdInternationalAndCorssStraitSeminar())
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
+
+        public SirdInternationalAndCorssStraitSeminarService() : base(new SirdInternationalAndCorssStraitSeminar())
         {
         }
-
-        public SirdInternationalAndCorssStraitSeminarService(SirdInternationalAndCorssStraitSeminar obj)
-            : base(obj)
-        { }
 
         public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
@@ -46,12 +39,11 @@ namespace IP_Web.Service.Research.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public override string[] ExportSheetHeader(string FormName)
         {
-            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "合作學校國別(地區)區域別"
+            return new string[]  { FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "合作學校國別(地區)區域別"
                         , "與國外及兩岸大學建立姊妹校數"/*, "建立跨國學位合作(雙聯學制)學校數"*/
 					, "與國外及兩岸學校進行學術合作交流計畫件數", "與國外及兩岸學校進行學術合作交流計畫金額" };
-            return sheet_header;
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
@@ -61,29 +53,19 @@ namespace IP_Web.Service.Research.OpenData
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "研7. 學校辦理國際及兩岸學術交流活動統計-以「校」統計";
-        }
+        public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
+
+        public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
         public override IEnumerable<SirdInternationalAndCorssStraitSeminarViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdInternationalAndCorssStraitSeminarViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+            IEnumerable<SirdInternationalAndCorssStraitSeminarViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdInternationalAndCorssStraitSeminarParameterRequest parameters =
               ParameterTranslate.Deserialize<SirdInternationalAndCorssStraitSeminarParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
@@ -94,15 +76,8 @@ namespace IP_Web.Service.Research.OpenData
                     FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
-        }
-
-        public override CardModel GetTourCard(string Card, string Parameter)
-        {
-            throw new NotImplementedException();
         }
     }
 }

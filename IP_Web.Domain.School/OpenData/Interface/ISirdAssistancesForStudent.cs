@@ -1,14 +1,9 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.Interface;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using IP_Web.Domain.Repository.Interface;
+using IP_Web.DataAccess.Heip;
 
 namespace IP_Web.Domain.School.OpenData.Interface
 {
-    public interface ISirdAssistancesForStudent : IRepository<OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW>
+    public interface ISirdAssistancesForStudent : IReadOnlyRepository<OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW>
     {
     }
 }

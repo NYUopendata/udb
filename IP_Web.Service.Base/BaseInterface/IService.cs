@@ -1,6 +1,4 @@
-﻿using IP_Web.DataAccess.Repository.Interface;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.BaseInterface;
+﻿using IP_Web.Damain.Helper.Result.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,11 +8,6 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.Base.BaseInterface
 {
-    public interface IService : IDisposable
-    {
-        Dictionary<string, IRepository> Parameters { get; }
-    }
-
     public interface IService<TEntity> : IDisposable where TEntity : class
     {
         TEntity Find(string key);
@@ -110,30 +103,5 @@ namespace IP_Web.Service.Base.BaseInterface
         T GenerateCurrentData();
 
         IList<T> GenerateDataList();
-
-        //Dictionary<string, IRepository<T>> OtherData { get; set; }
     }
-
-    //public interface IFormAction<T2> : IDisposable where T2 : class
-    //{
-    //    //T2 GetByClient(string id);
-
-    //    //IQueryable<T2> GetAll();
-
-    //    IResult Create(string Json);
-
-    //    IResult Update(string Json);
-
-    //    IResult Delete(string Key);
-
-    //    bool IsExists(string SeqID);
-
-    //    IEnumerable<T2> Pagination(int pageindex, int pagesize);
-
-    //    IEnumerable<T2> Filter(string json);
-
-    //    IEnumerable<T2> Sorting(string json);
-
-    //    Dictionary<string, object> GenerateCollection();
-    //}
 }

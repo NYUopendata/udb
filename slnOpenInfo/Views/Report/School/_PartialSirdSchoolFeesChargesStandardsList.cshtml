@@ -3,7 +3,7 @@
 }
 @using OpenData.Helpers.UI.Pagination
 @using IP_Web.ReportBase.FormModel
-@using IP_Web.Service.School.OpenData.ViewModel
+@using IP_Web.Domain.School.ServiceLayer.ViewModel;
 @model FormModel<SirdSchoolFeesChargesStandardsViewModel>
 
 @*@section FormheadingContent
@@ -36,7 +36,7 @@
     <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
         <thead>
             <tr role="row">
-                <th class="text-center"  style="vertical-align:middle">
+                <th class="text-center" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.YEAR)
                 </th>
                 <th class="text-center" style="vertical-align:middle">
@@ -45,22 +45,25 @@
                 <th class="text-center" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                 </th>
-                <th class="text-center"  style="vertical-align:middle">
+                <th class="text-center" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                 </th>
-                <th class="text-center"  style="vertical-align:middle">
+                <th class="text-center" style="vertical-align:middle">
                     系所名稱
                 </th>
-                <th class="text-center"  style="vertical-align:middle">
+                <th class="text-center" style="vertical-align:middle">
                     學制班別(日間)
 
                 </th>
-                <th class="text-center col-sm-1"  style="vertical-align:middle">
+                <th class="text-center col-sm-1" style="vertical-align:middle">
                     學費收費基準
                 </th>
-                <th class="text-center col-sm-1"  style="vertical-align:middle">
+                <th class="text-center col-sm-1" style="vertical-align:middle">
                     雜費收費基準
-                </th>               
+                </th>
+                <th class="text-center col-sm-1" style="vertical-align:middle">
+                    備註
+                </th>
             </tr>            
         </thead>
         <tbody>
@@ -69,7 +72,7 @@
     if (Model.DataList.Count() == 0)
     {
             <tr role="row">
-                <td class="text-center" colspan="8">查無相關統計資料</td>
+                <td class="text-center" colspan="9">查無相關統計資料</td>
             </tr>
     }
     else
@@ -101,7 +104,11 @@
                 </td>
                 <td class="text-right">
                     @string.Format("{0:#,##0.#####}", item.D_6_COUNT)
-                </td>        
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.D_7_COUNT)
+                </td>
+
 
             </tr>
         }
@@ -179,7 +186,13 @@
                 <td>
                     <p>資料由【教育部高教司大學校院校務資料庫】之「校24.日間學制學士班以下學費、雜費收費基準-以「系(所)」統計」、【教育部技職司技專校院校務資料庫】之「表13-8.學校學制資料表」提供，以每年10月15日為統計基準日。</p>
                 </td>
-            </tr>            
+            </tr>   
+            <tr>
+                <td><p>備註</p></td>
+                <td>
+                    <p>各校詳細收費標準，依各校通知單資訊辦理。</p>
+                </td>
+            </tr>
         </tbody>
     </table>
 }

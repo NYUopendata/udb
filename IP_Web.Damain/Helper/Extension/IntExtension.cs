@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace IP_Web.Damain.Helper.Extension
+namespace IP_Web.Domain.Helper.Extension
 {
     public static class IntExtension
     {

@@ -2,14 +2,9 @@
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Service.ReportBase;
 using IP_Web.Service.ReportBase.Interface;
-using IP_Web.Service.ReportBase.ViewModel;
 using OpenData.Models.ViewModel;
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report

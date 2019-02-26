@@ -18,6 +18,7 @@ namespace IP_Web.DataAccess.Heip
         public int DOWNLOAD_LOG_SERIAL_KEY { get; set; }
         public string USER_ID { get; set; }
         public string IP_ADR { get; set; }
+        public string ACTION { get; set; }
         public string RPT_NAME { get; set; }
         public string ACTIVE { get; set; }
         public string TRX_DATE { get; set; }

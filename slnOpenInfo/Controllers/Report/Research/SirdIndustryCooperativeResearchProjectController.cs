@@ -1,31 +1,18 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Research.OpenData.Interface;
-using IP_Web.Extension.Pagination;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Research.OpenData;
-using IP_Web.Service.Research.OpenData.ViewModel;
-using Newtonsoft.Json;
+﻿using IP_Web.ReportBase.DataRequest;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Research.ServiceLayer;
+using IP_Web.Domain.Research.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using OpenData.Models.PageParameter;
-using System;
-using System.Collections.Generic;
-using System.Web.Mvc;
-using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Research
 {
-    public class SirdIndustryCooperativeResearchProjectController : ReportBaseController<SirdIndustryCooperativeResearchProjectViewModel, OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW, ISirdIndustryCooperativeResearchProject>
+    public class SirdIndustryCooperativeResearchProjectController : ReportBaseController<SirdIndustryCooperativeResearchProjectViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdIndustryCooperativeResearchProjectController()
-            : this(new SirdIndustryCooperativeResearchProjectService())
-        {
-        }
-
-        public SirdIndustryCooperativeResearchProjectController(SirdIndustryCooperativeResearchProjectService service)
-            : base(service)
+           : base(new ReadOnlyAppReportService<SirdIndustryCooperativeResearchProjectViewModel>(new SirdIndustryCooperativeResearchProjectService()))
         {
         }
 
@@ -37,12 +24,6 @@ namespace OpenData.Controllers.Report.Research
         public override string FilterForm => "_PartialSirdIndustryCooperativeResearchProjectFilter";
 
         public override string RptType => "研究類";
-
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
-
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
         public override string CardForm => "_PartialSirdIndustryCooperativeResearchProjectCard";
 

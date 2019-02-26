@@ -1,25 +1,18 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.School.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.School.OpenData;
-using IP_Web.Service.School.OpenData.ViewModel;
+﻿using IP_Web.ReportBase.DataRequest;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.School.ServiceLayer;
+using IP_Web.Domain.School.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using System;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.School
 {
-    public class SirdCoursesAndRatioController : ReportBaseController<SirdCoursesAndRatioViewModel, OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW, ISirdCoursesAndRatio>
+    public class SirdCoursesAndRatioController : ReportBaseController<SirdCoursesAndRatioViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdCoursesAndRatioController()
-            : this(new SirdCoursesAndRatioService())
-        {
-        }
-
-        public SirdCoursesAndRatioController(SirdCoursesAndRatioService service)
-            : base(service)
+            : base(new ReadOnlyAppReportService<SirdCoursesAndRatioViewModel>(new SirdCoursesAndRatioService()))
         {
         }
 
@@ -31,12 +24,6 @@ namespace OpenData.Controllers.Report.School
         public override string FilterForm => "_PartialSirdCoursesAndRatioFilter";
 
         public override string RptType => "校務類";
-
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
-
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
         public override string CardForm => string.Empty;
 

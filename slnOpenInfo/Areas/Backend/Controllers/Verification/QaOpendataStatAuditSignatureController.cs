@@ -4,11 +4,12 @@ using IP_Web.Domain.ReportVerification.Interface;
 using IP_Web.Extension.Pagination;
 using IP_Web.ReportBase;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Domain.Helper.Result;
 using IP_Web.Service.ReportVerification;
 using IP_Web.Service.ReportVerification.Interface;
 using IP_Web.Service.ReportVerification.ViewModel;
 using IP_Web.Service.System;
+using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models;
@@ -25,6 +26,9 @@ namespace OpenData.Areas.Backend.Controllers.Verification
     [Authorize]
     public class QaOpendataStatAuditSignatureController : MasterBaseController<QaOpendataStatAuditSignatureViewModel, QA_OPENDATA_STAT_AUDIT_SIGNATURE, IQaOpendataStatAuditSignature>
     {
+        private IQaOpenDataCurrentStatusService QaCurrentStatus => new QaOpenDataCurrentStatusService();
+        private IUniversityMtlService UniversityMtl => new UniversityMtlService();
+
         public QaOpendataStatAuditSignatureController()
             : this(new QaOpendataStatAuditSignatureService())
         {
@@ -35,43 +39,19 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         {
         }
 
-        public override string AddNewForm
-        {
-            get { return "QaOpendataStatAuditSignatureAddNew"; }
-        }
+        public override string AddNewForm => "QaOpendataStatAuditSignatureAddNew";
 
-        public override string ControllerName
-        {
-            get { return "QaOpendataStatAuditSignature"; }
-        }
+        public override string ControllerName => "QaOpendataStatAuditSignature";
 
-        public override string DeleteForm
-        {
-            get { return "QaOpendataStatAuditSignatureDelete"; }
-        }
+        public override string DeleteForm => "QaOpendataStatAuditSignatureDelete";
 
-        public override string DisplayForm
-        {
-            get { return "_QaOpendataStatAuditSignatureList"; }
-        }
+        public override string DisplayForm => "_QaOpendataStatAuditSignatureList";
 
-        public override string EditForm
-        {
-            get { return "QaOpendataStatAuditSignatureEdit"; }
-        }
+        public override string EditForm => "QaOpendataStatAuditSignatureEdit";
 
-        public override bool IsDetialEditForm
-        {
-            get
-            {
-                return true;
-            }
-        }
+        public override bool IsDetialEditForm => true;
 
-        public override string FormName
-        {
-            get { return "資訊公開數據核章簽名檔上傳"; }
-        }
+        public override string FormName => "資訊公開數據核章簽名檔上傳";
 
         public override string FilterForm => throw new NotImplementedException();
 
@@ -212,31 +192,15 @@ namespace OpenData.Areas.Backend.Controllers.Verification
 
             var comboPeriod = ContextManager.GetObjectSet(new SYS_B_PERIOD(), ContextManager.DataAccessIP)
            .Where(x => x.ACTIVE.Equals("Y"))
-          .Select(x => new
-          {
-              RPT_SEQ = x.RPT_SEQ
-          ,
-              PERIOD_KEY = x.PERIOD_KEY
-          ,
-              PERIOD_NAME = x.YEAR + "-" + x.SEMESTER
-          })
+          .Select(x => new { x.RPT_SEQ, x.PERIOD_KEY, PERIOD_NAME = x.YEAR + "-" + x.SEMESTER })
           .OrderBy(x => x.RPT_SEQ).AsNoTracking().ToList();
             ViewBag.ComboPeriod = new SelectList(comboPeriod, "PERIOD_KEY", "PERIOD_NAME");
 
-            List<string> selectedUniversity = ContextManager.GetObjectSet(new QA_OPENDATA_STAT_AUDIT_SIGNATURE(), ContextManager.DataAccessIP)
+            List<string> SelectedUniversityList = ContextManager.GetObjectSet(new QA_OPENDATA_STAT_AUDIT_SIGNATURE(), ContextManager.DataAccessIP)
                 .Where(x => x.ACTIVE.Equals("Y"))
                 .Select(x => x.UNIVERSITY_KEY).ToList();
-            //List<string> a = selectedUniversity;
-            var comboUniversity = ContextManager.GetObjectSet(new IP_Web.DataAccess.IP.SBRD_UNIVERSITY_MTL(), ContextManager.DataAccessIP)
-            .Where(x => x.ACTIVE.Equals("Y") && x.UNIVERSITY_STATE.Equals("Current") && !selectedUniversity.Contains(x.UNIVERSITY_KEY))
-           .Select(x => new
-           {
-               STAT_UNIVERSITY_ID = x.STAT_UNIVERSITY_ID,
-               UNIVERSITY_KEY = x.UNIVERSITY_KEY,
-               UNIVERSITY_NAME = x.UNIVERSITY_CHT_NAME
-           })
-           .OrderBy(x => x.STAT_UNIVERSITY_ID).AsNoTracking().ToList();
-            ViewBag.comboUniversity = new SelectList(comboUniversity, "UNIVERSITY_KEY", "UNIVERSITY_NAME");
+            var UnSelectedUniversityList = UniversityMtl.GetUniversityList().Where(x => !SelectedUniversityList.Contains(x.UNIVERSITY_KEY));
+            ViewBag.comboUniversity = new SelectList(UnSelectedUniversityList, "UNIVERSITY_KEY", "UNIVERSITY_CHT_NAME");
 
             return BeforeAddorUpdateResult;
         }
@@ -266,17 +230,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             if (User.IsUniversity())
             {
                 string UniversityKey = User.GetUserGroupUniversity();
-                QaOpenDataStatFormCurrentStatusViewModel CurrentStatus = QaOpenDataStatFormAuditStaticService.QaOpenDataStatFormCurrentStatusByUniversity(x => x.UNIVERSITY_KEY.Equals(UniversityKey));
-                if (!CurrentStatus.Status.Equals("Y"))
-                {
-                    result.Success = false;
-                    result.Title = "系統訊息";
-                    result.Level = ResultLevel.Warning;
-                    result.InnerResults.Add(new Result { Level = ResultLevel.Warning, Messages = "資訊公開數據檢核作業尚未完成。" });
-                    result.InnerResults.Add(new Result { Level = ResultLevel.Warning, Messages = string.Format("已完成{0}張，{1}張尚未完成。", CurrentStatus.FinishCount, CurrentStatus.UndoneCount) });
-                    result.InnerResults.Add(new Result { Level = ResultLevel.Info, Messages = "請完成後再點選檢核表預覽。" });
-                    result.InnerResults.Add(new Result { Level = ResultLevel.Info, Messages = "列印檔案且核章後上傳系統。" });
-                }
+                result = QaCurrentStatus.GetUniversityAuditCurrentStatus(UniversityKey);
             }
             return result;
         }

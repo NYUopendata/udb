@@ -185,6 +185,10 @@
     <Compile Include="OpenData\PageParameter\StudentParameterRequest.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
+      <Project>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</Project>
+      <Name>IP_Web.Domain</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">
       <Project>{98c4bac8-a4cf-4cfb-8641-cc021fb997b4}</Project>
       <Name>IP_Web.DataAccess.Heip</Name>
@@ -194,20 +198,12 @@
       <Name>IP_Web.DataAccess.Repository</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Domain.Student\IP_Web.Domain.Student.csproj">
-      <Project>{0bc450fa-76f7-4206-8a9a-cd5fcaf55689}</Project>
+      <Project>{0BC450FA-76F7-4206-8A9A-CD5FCAF55689}</Project>
       <Name>IP_Web.Domain.Student</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Extension\IP_Web.Extension.csproj">
-      <Project>{2E87062F-F039-4FD2-BD84-257EB8BFBCB8}</Project>
-      <Name>IP_Web.Extension</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.ReportBase\IP_Web.ReportBase.csproj">
-      <Project>{d5257dae-6d14-465d-9da3-0433e0530ec5}</Project>
-      <Name>IP_Web.ReportBase</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Base\IP_Web.Service.Base.csproj">
-      <Project>{BCA79990-3E39-447D-823E-1A3EBD04ED45}</Project>
-      <Name>IP_Web.Service.Base</Name>
+    <ProjectReference Include="..\IP_Web.Service.ReportBase\IP_Web.Service.ReportBase.csproj">
+      <Project>{87E5C060-8968-44E1-8117-40F646558157}</Project>
+      <Name>IP_Web.Service.ReportBase</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

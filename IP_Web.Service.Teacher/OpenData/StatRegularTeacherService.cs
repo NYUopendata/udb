@@ -1,36 +1,29 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Teacher.OpenData;
-using IP_Web.Service.Base.BaseModel;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Teacher.OpenData.Interface;
 using IP_Web.Service.Teacher.OpenData.ViewModel;
-using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
-using IP_Web.ReportBase.ToruCard;
+using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Service.Teacher.PageParameter;
-using IP_Web.ReportBase.PageParameter;
-using Newtonsoft.Json;
+using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Service.Teacher.OpenData.ToruCard;
 using System.Web;
+using IP_Web.Domain.Service.Report;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class StatRegularTeacherService : FilterService<StatRegularTeacherViewModel, OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW, StatRegularTeacher>, IStatRegularTeacherService
+    public class StatRegularTeacherService : ReadOnlyReportService<StatRegularTeacherViewModel, OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW>
+        , IStatRegularTeacherService
     {
-        public StatRegularTeacherService()
-            : this(new StatRegularTeacher())
+        public StatRegularTeacherService() : base(new StatRegularTeacher())
         {
         }
 
-        public StatRegularTeacherService(StatRegularTeacher obj)
-            : base(obj)
-        { }
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
 
         public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
@@ -53,14 +46,14 @@ namespace IP_Web.Service.Teacher.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public override string[] ExportSheetHeader(string FormName)
         {
-            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","單位代碼", "單位名稱", "教師總數", "教師總數男"
+            return new
+            string[] {FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","單位代碼", "單位名稱", "教師總數", "教師總數男"
                     , "教師總數女", "教授男","教授女","副教授男","副教授女","助理教授男","助理教授女","講師男","講師女"
                     ,"其他教師男","其他教師女","專任助理教授以上總人數","專任助理教授以上總人數男","專任助理教授以上總人數女"
                     ,"專任講師以上總人數","專任講師以上總人數男","專任講師以上總人數女"
                 };
-            return sheet_header;
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
@@ -73,30 +66,18 @@ namespace IP_Web.Service.Teacher.OpenData
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "教1-1.專任教師數-以「系(所)」統計";
-        }
+        public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
 
-        private StatRegularTeacherParameterRequest parameters;
+        public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
         public override IEnumerable<StatRegularTeacherViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<StatRegularTeacherViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+            IEnumerable<StatRegularTeacherViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                parameters = ParameterTranslate.Deserialize<StatRegularTeacherParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
+                StatRegularTeacherParameterRequest parameters = ParameterTranslate.Deserialize<StatRegularTeacherParameterRequest>(Parameter);
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
@@ -128,14 +109,12 @@ namespace IP_Web.Service.Teacher.OpenData
                     //var matchingIds = deviceIds.Where(name => rx.IsMatch(name)).ToList();
                     //FilterDate = FilterDate.Where(x => matchingIds.Contains(x.D_4_COUNT));
                 }
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME);
         }
 
-        public override CardModel GetTourCard(string Card, string Parameter)
+        public CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<StatRegularTeacherViewModel> FilterCard = FilterExecuting(Parameter);
             StatRegularTeacherCardModel card = new StatRegularTeacherCardModel();

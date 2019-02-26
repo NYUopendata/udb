@@ -1,0 +1,87 @@
+﻿using IP_Web.Domain.Common.Email.Interface;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace IP_Web.Domain.Common.Email.Template
+{
+    public class OpenDataAlarmNotify : IEmailNotification
+    {
+        private string _To { get; set; }
+
+        public string To
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(_To))
+                    return ConfigurationManager.AppSettings["ContactFormTo"];
+                else
+                    return _To;
+            }
+            set { _To = value; }
+        }
+
+        public string Subject => _view.Subject;
+
+        public string Body => $@"
+<html>
+<head>
+    <title> 大專校院校務資訊公開 </title >
+</head>
+<body>
+<p> 敬啟者 您好：</p>
+<p style = {'"'}margin-left:40px{'"'} >經教育部技術及職業教育司107年12月18日通知，關於大專校院校務資訊公開之「教11.編制外專任教師數及其比率-以「校」統計數據」</p>
+<p>，因故需進行重新調整公布數值，爰此，該表冊毋須於資訊公開平台進行數據檢核。</p>
+<br />
+<p>有關貴校前揭「教11」數據，將由教育部技術及職業教育司或技專校院校務資料庫另案與學校進行確認。</p>
+<br />
+<P>以上說明，造成不便請多多包涵</P>
+<br/>
+<p style ={'"'}margin-left:0px{'"'}>大專校院校務資訊公開作業小組 敬上</p>
+<table style ={'"'}float:left{'"'}>
+        <tr>
+            <td>------------------------------------------------------------------</td>
+        </tr>
+        <tr>
+            <td>大專校院校務資訊公開作業小組</td>
+        </tr>
+        <tr>
+            <td>Tel：05-5342601#5370</td>
+        </tr>
+        <tr>
+            <td>E-Mail：opendata@yuntech.edu.tw</td>
+        </tr>
+        <tr>
+            <td>Add：64002  雲林縣斗六市鎮南里16鄰大學路3段123號</td>
+        </tr>
+        <tr>
+            <td>------------------------------------------------------------------</td>
+        </tr>
+    </table>
+</body>
+</html>";
+
+        public string DownloadFile { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
+        public string Email => _view.Email;
+
+        public string UnitKey { get; set; }
+
+        public string UndoReportList { get; set; }
+
+        public string UndoReportListContent { get; set; }
+
+        public string UndoUploadSignatureFileContent { get; set; }
+
+        public ContactInfo _view { get; set; }
+        public string CC { get; set; }
+
+        public OpenDataAlarmNotify(ContactInfo view)
+        {
+            _view = view;
+        }
+    }
+}

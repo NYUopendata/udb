@@ -1,36 +1,29 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Teacher.OpenData;
-using IP_Web.Service.Base.BaseModel;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Teacher.OpenData.Interface;
 using IP_Web.Service.Teacher.OpenData.ViewModel;
-using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
-using IP_Web.ReportBase.ToruCard;
+using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Service.Teacher.PageParameter;
-using IP_Web.ReportBase.PageParameter;
-using Newtonsoft.Json;
+using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Service.Teacher.OpenData.ToruCard;
 using System.Web;
+using IP_Web.Domain.Service.Report;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class SirdUniversiytRegularTeacherClassHourService : FilterService<SirdUniversiytRegularTeacherClassHourViewModel, OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW, SirdUniversiytRegularTeacherClassHour>, ISirdUniversiytRegularTeacherClassHourService
+    public class SirdUniversiytRegularTeacherClassHourService : ReadOnlyReportService<SirdUniversiytRegularTeacherClassHourViewModel, OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW>
+        , ISirdUniversiytRegularTeacherClassHourService
     {
-        public SirdUniversiytRegularTeacherClassHourService()
-            : this(new SirdUniversiytRegularTeacherClassHour())
+        public SirdUniversiytRegularTeacherClassHourService() : base(new SirdUniversiytRegularTeacherClassHour())
         {
         }
 
-        public SirdUniversiytRegularTeacherClassHourService(SirdUniversiytRegularTeacherClassHour obj)
-            : base(obj)
-        { }
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
 
         public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
@@ -52,11 +45,10 @@ namespace IP_Web.Service.Teacher.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public override string[] ExportSheetHeader(string FormName)
         {
-            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "專任教授平均每週授課時數"
+            return new string[]{FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "專任教授平均每週授課時數"
                     , "專任副教授平均每週授課時數", "專任助理教授平均每週授課時數","專任講師平均每週授課時數", "專任其他教師平均每週授課時數" };
-            return sheet_header;
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
@@ -65,30 +57,20 @@ namespace IP_Web.Service.Teacher.OpenData
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "教4-2.專任教師每週授課時數-以「校」統計";
-        }
+        public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
+
+        public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
         private SirdRegularTeacherClassHourParameterRequest parameters;
 
         public override IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), x => x.ACTIVE.Equals("Y"));
+            IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 parameters = ParameterTranslate.Deserialize<SirdRegularTeacherClassHourParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
@@ -99,13 +81,11 @@ namespace IP_Web.Service.Teacher.OpenData
                     FilterData = FilterData.Where(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID);
         }
 
-        public override CardModel GetTourCard(string Card, string Parameter)
+        public CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<SirdUniversiytRegularTeacherClassHourViewModel> FilterCard = FilterExecuting(Parameter);
             UniversityRegularTeacherClassHourCardModel card = new UniversityRegularTeacherClassHourCardModel();

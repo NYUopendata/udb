@@ -1,21 +1,14 @@
 ﻿using IP_Web.Domain.System.Interface;
 using IP_Web.Service.System.ViewModel;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
-using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.System;
 using IP_Web.DataAccess.IP;
 using IP_Web.Extension;
-using IP_Web.Service.Base.BaseModel;
 using OpenData.Controllers.ReportBase;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Domain.Helper.Result;
 using IP_Web.ReportBase;
-using System.Security.Cryptography;
-using System.Text;
 using IP_Web.Service.System.Interface;
 using IP_Web.Extension.Password.Interface;
 

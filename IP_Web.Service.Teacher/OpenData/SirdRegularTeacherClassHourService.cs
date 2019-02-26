@@ -1,68 +1,51 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Teacher.OpenData;
-using IP_Web.Service.Base.BaseModel;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.Teacher.OpenData.Interface;
 using IP_Web.Service.Teacher.OpenData.ViewModel;
-using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
-using IP_Web.ReportBase.ToruCard;
 using IP_Web.Service.Teacher.PageParameter;
-using IP_Web.ReportBase.PageParameter;
+using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
+using IP_Web.Domain.Service.Report;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Service.Teacher.OpenData
 {
-    public class SirdRegularTeacherClassHourService : FilterService<SirdRegularTeacherClassHourViewModel, OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW, SirdRegularTeacherClassHour>, ISirdRegularTeacherClassHourService
+    public class SirdRegularTeacherClassHourService : ReadOnlyReportService<SirdRegularTeacherClassHourViewModel, OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW>, ISirdRegularTeacherClassHourService
     {
-        public SirdRegularTeacherClassHourService()
-            : this(new SirdRegularTeacherClassHour())
+        public SirdRegularTeacherClassHourService() : base(new SirdRegularTeacherClassHour())
         {
         }
 
-        public SirdRegularTeacherClassHourService(SirdRegularTeacherClassHour obj)
-            : base(obj)
-        { }
-
-        //public override SirdRegularTeacherClassHourViewModel GetSingle(string pk)
-        //{
-        //    SirdRegularTeacherClassHourViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-        //    return model;
-        //}
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
 
         public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
-			string[] arStats_Items =  {" "
-													  , "一、統計說明"
-													  , "二、學年度：係指【學年度】為篩選條件。"
-													  , "三、設立別：係指【公立、私立】大學校院等分類。"
-													  , "四、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
-													  , "五、學校名稱：係指【學校校名】。"
-													  , "六、單位名稱：係指【學校院、系、所、學位學程、行政單位部門、處、室、各中心】之名稱。"
-													  , "七、專任教師平均每週授課時數："
-													  , "1.	專任教師每週授課時數：係指學校專任教師實際授課時數，且其授課時數大於0小時者。"
-													  , "2.	專任教師：係指學校依據「教師法」、「教育人員任用條例」、「大學聘任專業技術人員擔任教學辦法」、「國立大學校務基金進用教學人員研究人員及工作人員實施原則」、「專科學校專業及技術教師遴聘辦法」、「學校教職員退休條例」、「學校法人及其所屬私立學校教職員退休撫卹離職資遣條例」、「公立專科以上學校辦理教授副教授延長服務案件處理要點」、學校制定「專任教師基本授課時數」等相關規定聘任之專任教師人數，包括任教中、帶職帶薪、留職停薪及借調到政府單位之專任教師，但不包括借調至他校或民間以及僅授課於「附設進修學院及附設進修專校」之專任教師。"
-													  , "3.	各職級專任教師數：係指學校依相關規定「聘任」之專任【教授、副教授、助理教授、講師、其他教師】等職級之人數，包括學校聘任之境內、外專任教師數。"
-													  , "4.  其他教師：係指學校專任軍訓教官、護理教師、運動教練、86年3月21日前之助教、護理臨床指導教師及其他不具有教授、副教授、助理教授、講師等名義之教師。另資料自106學年起包括運動教練。"
-													  , "5.  專任教師平均每週授課時數：係指學校各系(所)教師【各該職級每週授課時數加總】除以【各該職級之教師總人數】之平均。"
-													  , "八、資料來源 ： 資料由【教育部統計處】、【教育部高教司大學校院校務資料庫】之「教1.專兼任教師明細表」、【教育部技職司技專校院校務資料庫】之「表1-1.教師基本資料表、表3-5.實際開課結構統計表」提供，以每年10月15日為統計基準日。"
-						};
-			return arStats_Items;
+            string[] arStats_Items =  {" "
+                                                      , "一、統計說明"
+                                                      , "二、學年度：係指【學年度】為篩選條件。"
+                                                      , "三、設立別：係指【公立、私立】大學校院等分類。"
+                                                      , "四、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
+                                                      , "五、學校名稱：係指【學校校名】。"
+                                                      , "六、單位名稱：係指【學校院、系、所、學位學程、行政單位部門、處、室、各中心】之名稱。"
+                                                      , "七、專任教師平均每週授課時數："
+                                                      , "1.	專任教師每週授課時數：係指學校專任教師實際授課時數，且其授課時數大於0小時者。"
+                                                      , "2.	專任教師：係指學校依據「教師法」、「教育人員任用條例」、「大學聘任專業技術人員擔任教學辦法」、「國立大學校務基金進用教學人員研究人員及工作人員實施原則」、「專科學校專業及技術教師遴聘辦法」、「學校教職員退休條例」、「學校法人及其所屬私立學校教職員退休撫卹離職資遣條例」、「公立專科以上學校辦理教授副教授延長服務案件處理要點」、學校制定「專任教師基本授課時數」等相關規定聘任之專任教師人數，包括任教中、帶職帶薪、留職停薪及借調到政府單位之專任教師，但不包括借調至他校或民間以及僅授課於「附設進修學院及附設進修專校」之專任教師。"
+                                                      , "3.	各職級專任教師數：係指學校依相關規定「聘任」之專任【教授、副教授、助理教授、講師、其他教師】等職級之人數，包括學校聘任之境內、外專任教師數。"
+                                                      , "4.  其他教師：係指學校專任軍訓教官、護理教師、運動教練、86年3月21日前之助教、護理臨床指導教師及其他不具有教授、副教授、助理教授、講師等名義之教師。另資料自106學年起包括運動教練。"
+                                                      , "5.  專任教師平均每週授課時數：係指學校各系(所)教師【各該職級每週授課時數加總】除以【各該職級之教師總人數】之平均。"
+                                                      , "八、資料來源 ： 資料由【教育部統計處】、【教育部高教司大學校院校務資料庫】之「教1.專兼任教師明細表」、【教育部技職司技專校院校務資料庫】之「表1-1.教師基本資料表、表3-5.實際開課結構統計表」提供，以每年10月15日為統計基準日。"
+                        };
+            return arStats_Items;
+        }
 
-
-		}
-
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public override string[] ExportSheetHeader(string FormName)
         {
-            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","單位代碼", "單位名稱", "專任教授平均每週授課時數"
+            return new string[]{FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","單位代碼", "單位名稱", "專任教授平均每週授課時數"
                     , "專任副教授平均每週授課時數", "專任助理教授平均每週授課時數","專任講師平均每週授課時數", "專任其他教師平均每週授課時數" };
-            return sheet_header;
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
@@ -71,28 +54,18 @@ namespace IP_Web.Service.Teacher.OpenData
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "教4-1.專任教師每週授課時數-以「系(所)」統計";
-        }
+        public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
+
+        public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
         public override IEnumerable<SirdRegularTeacherClassHourViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<SirdRegularTeacherClassHourViewModel> FilterData = GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
+            IEnumerable<SirdRegularTeacherClassHourViewModel> FilterData = GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 SirdRegularTeacherClassHourParameterRequest parameters = ParameterTranslate.Deserialize<SirdRegularTeacherClassHourParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
@@ -124,16 +97,9 @@ namespace IP_Web.Service.Teacher.OpenData
                     //var matchingIds = deviceIds.Where(name => rx.IsMatch(name)).ToList();
                     //FilterDate = FilterDate.Where(x => matchingIds.Contains(x.D_4_COUNT));
                 }
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME);
-        }
-
-        public override CardModel GetTourCard(string Card, string Parameter)
-        {
-            throw new NotImplementedException();
         }
     }
 }

@@ -1,12 +1,12 @@
-﻿using IP_Web.Damain.Helper.Domain.Interface;
-using IP_Web.Damain.Helper.Logging.Interface;
+﻿using IP_Web.Domain.Helper.Domain.Interface;
+using IP_Web.Domain.Helper.Logging.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Damain.Helper.Domain
+namespace IP_Web.Domain.Helper.Domain
 {
     public class DomainEventHandle<TDomainEvent> : Handles<TDomainEvent>
            where TDomainEvent : DomainEvent

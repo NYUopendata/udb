@@ -5,15 +5,17 @@ using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Damain.Service.Interface
+namespace IP_Web.Domain.Service.Interface
 {
-    public interface IReadOnlyAppService<TEntity>
-        where TEntity : class
+    public interface IReadOnlyAppService<TViewModel>
+        where TViewModel : class
     {
-        TEntity Get(int id);
-        IEnumerable<TEntity> GetAll();
+        //TViewModel Get(int id);
 
-        IEnumerable<TEntity> GetAll(Expression<Func<TEntity, bool>> whereCondition);
-        IEnumerable<TEntity> Find(Expression<Func<TEntity, bool>> predicate);
+        IEnumerable<TViewModel> GetAll(string Parameter);
+
+        //IEnumerable<TViewModel> GetAll(Expression<Func<TViewModel, bool>> whereCondition);
+
+        //IEnumerable<TViewModel> Find(Expression<Func<TViewModel, bool>> predicate);
     }
 }

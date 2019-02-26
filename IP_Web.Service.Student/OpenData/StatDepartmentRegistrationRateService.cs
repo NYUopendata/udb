@@ -1,41 +1,28 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Student.OpenData;
-using IP_Web.Service.Base.BaseModel;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Domain.Service.Report;
 using IP_Web.Service.Student.OpenData.Interface;
 using IP_Web.Service.Student.OpenData.ViewModel;
-using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
-using IP_Web.ReportBase.ToruCard;
+using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Service.Student.OpenData.PageParameter;
-using IP_Web.ReportBase.PageParameter;
+using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Service.Student.OpenData.ToruCard;
 using System.Web;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatDepartmentRegistrationRateService : FilterService<StatDepartmentRegistrationRateViewModel, OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW, StatDepartmentRegistrationRate>, IStatDepartmentRegistrationRateService
+    public class StatDepartmentRegistrationRateService : ReadOnlyReportService<StatDepartmentRegistrationRateViewModel, OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW>, IStatDepartmentRegistrationRateService
     {
-        public StatDepartmentRegistrationRateService()
-            : this(new StatDepartmentRegistrationRate())
+        public StatDepartmentRegistrationRateService() : base(new StatDepartmentRegistrationRate())
         {
         }
 
-        public StatDepartmentRegistrationRateService(StatDepartmentRegistrationRate obj)
-            : base(obj)
-        { }
-
-        //public override StatDepartmentRegistrationRateViewModel GetSingle(string pk)
-        //{
-        //    StatDepartmentRegistrationRateViewModel model = this.GetAll(x => x.UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
-        //    return model;
-        //}
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
 
         public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
@@ -65,11 +52,12 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public override string[] ExportSheetHeader(string FormName)
         {
-            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "日間/進修", "學制班別"
-                    , "當學年度總量內核定新生招生名額(A)", "當學年度新生保留入學資格人數(B)","當學年度總量內新生招生核定名額之實際註冊人數(C)","當學年度新生註冊率(%)D=〔C/(A-B)〕＊100％","系所招生特色說明","招生特色說明資訊網" };
-            return sheet_header;
+            return
+            new string[]  {FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "日間/進修", "學制班別"
+                    , "當學年度總量內核定新生招生名額(A)", "當學年度新生保留入學資格人數(B)","當學年度總量內新生招生核定名額之實際註冊人數(C)"
+                ,"當學年度新生註冊率(%)D=〔C/(A-B)〕＊100％","系所招生特色說明","招生特色說明資訊網" };
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
@@ -78,30 +66,19 @@ namespace IP_Web.Service.Student.OpenData
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "學12-1.新生註冊率-以「系(所)」統計";
-        }
+        public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
 
-        private StatDepartmentRegistrationRatParameterRequest parameters;
+        public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
         public override IEnumerable<StatDepartmentRegistrationRateViewModel> FilterExecuting(string Parameter)
         {
-            IEnumerable<StatDepartmentRegistrationRateViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName(true), (x => x.ACTIVE.Equals("Y")));
+            IEnumerable<StatDepartmentRegistrationRateViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                parameters = ParameterTranslate.Deserialize<StatDepartmentRegistrationRatParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            FilterData = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", ExportSheetFormName(true)), x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                    }
-                }
+                StatDepartmentRegistrationRatParameterRequest parameters
+                    = ParameterTranslate.Deserialize<StatDepartmentRegistrationRatParameterRequest>(Parameter);
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    FilterData = GetAllbyMemory($"{ExportSheetFormName}-{"Audit"}", x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     FilterData = FilterData.Where(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
@@ -137,16 +114,13 @@ namespace IP_Web.Service.Student.OpenData
                 }
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
                     FilterData = FilterData.Where(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
-
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
             }
 
             return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.SORTING_CODE);
         }
 
-        public override CardModel GetTourCard(string Card, string Parameter)
+        public CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<StatDepartmentRegistrationRateViewModel> FilterCard = FilterExecuting(Parameter);
             StatDepartmentRegistrationRateCardModel card = new StatDepartmentRegistrationRateCardModel();

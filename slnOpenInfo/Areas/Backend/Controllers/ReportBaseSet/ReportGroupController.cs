@@ -2,25 +2,12 @@
 using IP_Web.Domain.ReportBase.Interface;
 using IP_Web.Service.ReportBase;
 using IP_Web.Service.ReportBase.ViewModel;
-using IP_Web.Service.System;
-using IP_Web.Service.System.Interface;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Reflection;
-using System.Web;
 using System.Web.Mvc;
-using IP_Web.Service.Base.BaseInterface;
-using IP_Web.Domain.ReportBase;
-using System.Net;
-using IP_Web.Service.Base.BaseModel;
-using IP_Web.Service.BaseInterface;
-using IP_Web.Extension.Pagination;
 using OpenData.Controllers.ReportBase;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Domain.Helper.Result;
 
 namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 {
@@ -34,6 +21,7 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
                 return "ReportGroup";
             }
         }
+
         public override string FormName
         {
             get
@@ -41,6 +29,7 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
                 return "表冊群組設定";
             }
         }
+
         public override string DisplayForm
         {
             get
@@ -48,6 +37,7 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
                 return "_ReportGroupList";
             }
         }
+
         public override string AddNewForm
         {
             get
@@ -55,6 +45,7 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
                 return "ReportGroupAddNew";
             }
         }
+
         public override string EditForm
         {
             get
@@ -62,6 +53,7 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
                 return "_ReportGroupEdit";
             }
         }
+
         public override string DeleteForm
         {
             get
@@ -77,12 +69,11 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
         public ReportGroupController()
             : this(new RptGeoupService())
         {
-
         }
+
         public ReportGroupController(RptGeoupService service)
             : base(service)
         {
-
         }
 
         public override Result Initial(FormDataRequest Parameter)
@@ -90,7 +81,7 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
             Result InitialResult = new Result();
             ///Check
             ///
-            if(InitialResult.InnerResults.Count==0)
+            if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;
         }
@@ -105,7 +96,7 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
             return BeforeAddorUpdateResult;
         }
 
-        public override Result AfterConfirm( ReportGroupViewModel obj, FormMode mode)
+        public override Result AfterConfirm(ReportGroupViewModel obj, FormMode mode)
         {
             Result AfterConfirmResult = new Result();
             ///Check

@@ -1,17 +1,11 @@
 ﻿using IP_Web.DataAccess.IP;
-using System;
 using System.Collections;
-using System.Collections.Generic;
 using System.Data.Entity;
-using System.Linq;
-using System.Text;
 using System.Threading;
-using System.Threading.Tasks;
 using System.Web;
 
 namespace IP_Web.DataAccess.Repository
 {
-
     public static class IPContextManager
     {
         #region Private Members
@@ -19,7 +13,7 @@ namespace IP_Web.DataAccess.Repository
         // accessed via lock(_threadObjectContexts), only required for multi threaded non web applications
         private static readonly Hashtable _threadObjectContexts = new Hashtable();
 
-        #endregion
+        #endregion Private Members
 
         public static IDbSet<T> GetObjectSet<T>(T entity, string contextKey)
             where T : class
@@ -69,7 +63,7 @@ namespace IP_Web.DataAccess.Repository
         #region Object Context Lifecycle Management
 
         /// <summary>
-        /// gets the current object context 		
+        /// gets the current object context
         /// </summary>
         private static DbContext GetCurrentObjectContext(string contextKey)
         {
@@ -82,7 +76,7 @@ namespace IP_Web.DataAccess.Repository
         }
 
         /// <summary>
-        /// sets the current session 		
+        /// sets the current session
         /// </summary>
         private static void StoreCurrentObjectContext(DbContext objectContext, string contextKey)
         {
@@ -93,7 +87,7 @@ namespace IP_Web.DataAccess.Repository
         }
 
         /// <summary>
-        /// remove current object context 		
+        /// remove current object context
         /// </summary>
         private static void RemoveCurrentObjectContext(string contextKey)
         {
@@ -137,7 +131,7 @@ namespace IP_Web.DataAccess.Repository
             }
         }
 
-        #endregion
+        #endregion private methods - HttpContext related
 
         #region private methods - ThreadContext related
 
@@ -162,8 +156,6 @@ namespace IP_Web.DataAccess.Repository
             }
             return objectContext;
         }
-
-
 
         private static void StoreCurrentThreadObjectContext(DbContext objectContext, string contextKey)
         {
@@ -203,10 +195,8 @@ namespace IP_Web.DataAccess.Repository
             return OBJECT_CONTEXT_KEY;
         }*/
 
-        #endregion
+        #endregion private methods - ThreadContext related
 
-        #endregion
-
-
+        #endregion Object Context Lifecycle Management
     }
 }

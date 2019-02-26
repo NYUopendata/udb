@@ -7,17 +7,17 @@ using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ActionFilter;
 using IP_Web.ReportBase.FormModel;
 using IP_Web.DataAccess.Repository.Repository;
-using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Extension.Pagination;
-using IP_Web.ReportBase.MemoryCache;
 using GemBox.Spreadsheet;
 using OpenData.Models.CustomResult;
 using System.Data;
 using OpenData.Models.ComBoBoxList;
 using System.IO;
 using OpenData.ActionFilter;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Domain.Helper.Result;
 using IP_Web.Service.System.ViewModel;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Domain.Helper.MemoryCache;
 
 namespace OpenData.Controllers.ReportBase
 {

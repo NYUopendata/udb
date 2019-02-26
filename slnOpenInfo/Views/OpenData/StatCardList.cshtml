@@ -3,14 +3,9 @@
     Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
 }
 @using Newtonsoft.Json;
-@using OpenData.Models.PageParameter
+@using IP_Web.Domain.Helper.PageParameter
 @using OpenData.Models.ComBoBoxList
-@model OpenData.Models.ViewModel.OpenData_School_Sum
-
-@*@model IEnumerable<OpenData.Models.Tbl_Student_01_View>
-    @using OpenData.Helpers
-    @using OpenData.Models*@
-
+@model TourParameterRequest
 @section css
 {
     <link href="~/Content/BootstrapCrad.css" rel="stylesheet">
@@ -19,14 +14,14 @@
 @section MainContent
 {
     @{
-        string Header = Model.UNIVERSITY_NAME;
-        if (!string.IsNullOrEmpty(Model.EDU_SYSTEM_NAME))
+        string Header = Model.UniversityName;
+        if (!string.IsNullOrEmpty(Model.EduSystemName) && !Model.EduSystemName.Equals("N"))
         {
-            Header = string.Format("{0}-{1}", Model.UNIVERSITY_NAME, Model.EDU_SYSTEM_NAME);
+            Header = string.Format("{0}-{1}", Model.UniversityName, Model.EduSystemName);
         }
-        if (!string.IsNullOrEmpty(Model.ISCED_NAME))
+        if (!string.IsNullOrEmpty(Model.IscedName) && !Model.IscedName.Equals("N"))
         {
-            Header = string.Format("{0}-{1}細學類", Model.UNIVERSITY_NAME, Model.ISCED_NAME);
+            Header = string.Format("{0}-{1}細學類", Model.UniversityName, Model.IscedName);
         }
     }
 
@@ -37,25 +32,25 @@
             </a>
             網站尋覽列：
             @*<a href="@Url.Action("Index", "OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>*@
-            @if (!string.IsNullOrEmpty(Model.EDU_SYSTEM_NAME))
+            @if (!string.IsNullOrEmpty(Model.EduSystemName)&& !Model.EduSystemName.Equals("N"))
             {
                 <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Degree" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("SearchSchoolByEduSystem","OpenData",new { HEIP_SYSTEM_ID=Model.EDU_SYSTEM, HEIP_SYSTEM_NAME=Model.EDU_SYSTEM_NAME})">@Model.EDU_SYSTEM_NAME</a>
+                <a href="@Url.Action("FindUniversityByEduSystem","OpenData",new { HEIP_SYSTEM_ID=Model.EduSystemId, HEIP_SYSTEM_NAME=Model.EduSystemName})">@Model.EduSystemName</a>
             }
-            else if (!string.IsNullOrEmpty(Model.ISCED_NAME))
+            else if (!string.IsNullOrEmpty(Model.IscedName) && !Model.IscedName.Equals("N"))
             {
                 <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("Discpline_List","Query",new { sDep_ID=Model.ISCED_ID.Substring(0, 3) })">@(Model.ISCED_NAME)學門</a>
+                <a href="@Url.Action("ISCEDDetailedList","OpenData",new { ISCEDId=Model.IscedId.Substring(0, 3) })">@(Model.IscedName)學門</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("Discpline_To_Sch","Query",new { Dis_ID= Model.ISCED_ID.Substring(0, 3),Dis_Name="N",sClass_ID=Model.ISCED_ID,sClass_Name=Model.ISCED_NAME })">@(Model.ISCED_NAME)細學類</a>
+                <a href="@Url.Action("FindUniversityByISCED","OpenData",new { ISCED="ISCED",DiscplineId= Model.IscedId.Substring(0, 3),DiscplineName=Model.IscedName,ClassId=Model.IscedId,ClassName=Model.IscedName })">@(Model.IscedName)細學類</a>
             }
-            else if (!string.IsNullOrEmpty(Model.AREA_ID))
+            else if (!string.IsNullOrEmpty(Model.AreaId) && !Model.AreaId.Equals("N"))
             {
                 <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Area" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以地區查詢)</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("SearchSchoolByArea","OpenData",new { City_id= Model.AREA_ID,City_name=Model.AREA_NAME})">@(Model.AREA_NAME)</a>
+                <a href="@Url.Action("FindUniversityByArea","OpenData",new { City_id= Model.AreaId,City_name=Model.AreaName})">@(Model.AreaName)</a>
             }
             else
             {
@@ -75,7 +70,6 @@
                     <div class="panel-heading">
                         <h2>
                             <string>@Header</string>
-
                         </h2>
                     </div>
                     <div class="panel-body">
@@ -86,13 +80,13 @@
                                 <li id="StudentClass" class="active">
                                     <a data-toggle="pill" href="#Student_List">學生類</a>
                                 </li>
-                                @if (string.IsNullOrEmpty(Model.EDU_SYSTEM))
+                                @if (string.IsNullOrEmpty(Model.EduSystemId))
                                 {
                                     <li id="TeacherClass">
                                         <a data-toggle="pill" href="#Teacher_List">教職類</a>
                                     </li>
                                 }
-                                @if (string.IsNullOrEmpty(Model.ISCED_ID) && string.IsNullOrEmpty(Model.EDU_SYSTEM))
+                                @if (string.IsNullOrEmpty(Model.IscedId) && string.IsNullOrEmpty(Model.EduSystemId))
                                 {
                                     <li id="ResearchClass">
                                         <a data-toggle="pill" href="#Research_List">研究類</a>
@@ -106,77 +100,76 @@
                                         <a data-toggle="pill" href="#Finance_List">財務類</a>
                                     </li>
                                 }
-
                             </ul>
 
                             <div class="tab-content">
                                 <div id="Student_List" class="tab-pane fade in active">
 
                                     <div class="row">
-                                        @*@Ajax.BeginForm("TourCard", "StatStudent",new { Card = "Parameter", Parameter = Model.Parameter },new AjaxOptions { })*@
+                                        @*@Ajax.BeginForm("TourCard", "StatStudent",new { Card = "Parameter", Parameter = Parameter },new AjaxOptions { })*@
                                         <div class="col-md-4 mb-4 " id="replaceCardtarget">
                                             <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                            @*@Html.Action("TourCard", "StatStudent", new { Parameter = Model.Parameter })*@
-                                            @*@{Html.RenderAction("TourCard", "StatStudent", new{Parameter =Model.Parameter });}*@
+                                            @*@Html.Action("TourCard", "StatStudent", new { Parameter = Parameter })*@
+                                            @*@{Html.RenderAction("TourCard", "StatStudent", new{Parameter =Parameter });}*@
                                         </div>
                                         <div class="col-md-4 mb-4" id="StatGraduateStudentCard">
                                             <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                            @*@{Html.RenderAction("TourCard", "StatGraduateStudent", new { Parameter = Model.Parameter });}*@
+                                            @*@{Html.RenderAction("TourCard", "StatGraduateStudent", new { Parameter = Parameter });}*@
                                         </div>
                                         <div class="col-md-4 mb-4" id="StatForeignStudentCard">
                                             <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                            @*@{Html.RenderAction("TourCard", "StatForeignStudent", new { Parameter = Model.Parameter });}*@
+                                            @*@{Html.RenderAction("TourCard", "StatForeignStudent", new { Parameter = Parameter });}*@
                                         </div>
                                     </div>
                                     <hr />
                                     <div class="row">
                                         <div class="col-md-4 mb-4" id="SirdContinuingEducationAndExchangeStudentCard">
                                             <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                            @*@{Html.RenderAction("TourCard", "SirdStudySituationMinor", new { Parameter = Model.Parameter });}*@
+                                            @*@{Html.RenderAction("TourCard", "SirdStudySituationMinor", new { Parameter = Parameter });}*@
                                         </div>
                                         <div class="col-md-4 mb-4" id="SirdStudySituationMinorCard">
                                             <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                            @*@{Html.RenderAction("TourCard", "SirdStudySituationMinor", new { Parameter = Model.Parameter });}*@
+                                            @*@{Html.RenderAction("TourCard", "SirdStudySituationMinor", new { Parameter = Parameter });}*@
                                         </div>
                                         <div class="col-md-4 mb-4" id="SirdStudySituationDoubleMajorCard">
                                             <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                            @*@{Html.RenderAction("TourCard", "SirdStudySituationDoubleMajor", new { Parameter = Model.Parameter });}*@
+                                            @*@{Html.RenderAction("TourCard", "SirdStudySituationDoubleMajor", new { Parameter = Parameter });}*@
                                         </div>
                                     </div>
                                     <hr />
                                     <div class="row ">
                                         <div class="col-md-4 mb-4" id="StatSuspendStudentCard">
                                             <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                            @*@{Html.RenderAction("TourCard", "StatSuspendStudent", new { Parameter = Model.Parameter });}*@
+                                            @*@{Html.RenderAction("TourCard", "StatSuspendStudent", new { Parameter = Parameter });}*@
                                         </div>
                                         <div class="col-md-4 mb-4" id="StatDropOutStudentCard">
                                             <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                            @*@{Html.RenderAction("TourCard", "StatDropOutStudent", new { Parameter = Model.Parameter });}*@
+                                            @*@{Html.RenderAction("TourCard", "StatDropOutStudent", new { Parameter = Parameter });}*@
                                         </div>
-                                        @if (string.IsNullOrEmpty(Model.ISCED_ID) && string.IsNullOrEmpty(Model.EDU_SYSTEM))
+                                        @if (string.IsNullOrEmpty(Model.IscedId) && string.IsNullOrEmpty(Model.EduSystemId))
                                         {
                                             <div class="col-md-4 mb-4" id="StatUniversityRegistrationRateCard">
                                                 <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                                @*@{Html.RenderAction("TourCard", "StatUniversityRegistrationRate", new { Parameter = Model.Parameter });}*@
+                                                @*@{Html.RenderAction("TourCard", "StatUniversityRegistrationRate", new { Parameter = Parameter });}*@
                                             </div>
                                         }
-                                        else if (!string.IsNullOrEmpty(Model.ISCED_ID))
+                                        else if (!string.IsNullOrEmpty(Model.IscedId))
                                         {
                                             <div class="col-md-4 mb-4" id="StatDepartmentRegistrationRateCard">
                                                 <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                                @*@{Html.RenderAction("TourCard", "StatDepartmentRegistrationRate", new { Parameter = Model.Parameter });}*@
+                                                @*@{Html.RenderAction("TourCard", "StatDepartmentRegistrationRate", new { Parameter = Parameter });}*@
                                             </div>
                                         }
-                                        else if (!string.IsNullOrEmpty(Model.EDU_SYSTEM))
+                                        else if (!string.IsNullOrEmpty(Model.EduSystemId))
                                         {
                                             <div class="col-md-4 mb-4" id="StatSystemRegistrationRateCard">
                                                 <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                                @*@{Html.RenderAction("TourCard", "StatSystemRegistrationRate", new { Parameter = Model.Parameter });}*@
+                                                @*@{Html.RenderAction("TourCard", "StatSystemRegistrationRate", new { Parameter = Parameter });}*@
                                             </div>
                                         }
                                     </div>
                                 </div>
-                                @if (string.IsNullOrEmpty(Model.EDU_SYSTEM))
+                                @if (string.IsNullOrEmpty(Model.EduSystemId))
                                 {
                                     <div id="Teacher_List" class="tab-pane fade">
 
@@ -184,59 +177,55 @@
                                             <!-- 專任教師 -->
                                             <div class="col-md-4 mb-4" id="StatRegularTeacherCard">
                                                 <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                                @*@{Html.RenderAction("TourCard", "StatRegularTeacher", new { Parameter = Model.Parameter });}*@
+                                                @*@{Html.RenderAction("TourCard", "StatRegularTeacher", new { Parameter = Parameter });}*@
                                             </div>
                                             <!-- 兼任教師 -->
                                             <div class="col-md-4 mb-4" id="StatPartTimeTeacherCard">
                                                 <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                                @*@{Html.RenderAction("TourCard", "StatPartTimeTeacher", new { Parameter = Model.Parameter });}*@
+                                                @*@{Html.RenderAction("TourCard", "StatPartTimeTeacher", new { Parameter = Parameter });}*@
                                             </div>
 
-
-                                            @if (string.IsNullOrEmpty(Model.ISCED_ID) && string.IsNullOrEmpty(Model.EDU_SYSTEM))
+                                            @if (string.IsNullOrEmpty(Model.IscedId) && string.IsNullOrEmpty(Model.EduSystemId))
                                             {
                                                 <!-- 具專業證照輔導人員 -->
                                                 <div class="col-md-4 mb-4" id="SirdEmplotmentCounselorCard">
                                                     <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                                    @*@{Html.RenderAction("TourCard", "SirdEmplotmentCounselor", new { Parameter = Model.Parameter });}*@
+                                                    @*@{Html.RenderAction("TourCard", "SirdEmplotmentCounselor", new { Parameter = Parameter });}*@
                                                 </div>
                                             }
                                         </div>
                                         <hr />
-                                        @if (!string.IsNullOrEmpty(Model.ISCED_ID))
+                                        @if (!string.IsNullOrEmpty(Model.IscedId))
                                         {
                                             <!-- 每週授課時數以系統計 -->
                                             @*<div class="row row-eq-height">
 
                                                     <div class="col-md-12 mb-12" id="SirdRegularTeacherClassHourCard">
                                                         <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-
                                                     </div>
                                                 </div>*@
-                                            @*@{Html.RenderAction("TourCard", "SirdRegularTeacherClassHour", new { Parameter = Model.Parameter });}*@
+                                            @*@{Html.RenderAction("TourCard", "SirdRegularTeacherClassHour", new { Parameter = Parameter });}*@
                                         }
-                                        @if (string.IsNullOrEmpty(Model.ISCED_ID) && string.IsNullOrEmpty(Model.EDU_SYSTEM))
+                                        @if (string.IsNullOrEmpty(Model.IscedId) && string.IsNullOrEmpty(Model.EduSystemId))
                                         {
                                             <div class="row ">
                                                 <!-- 每週授課時數 -->
                                                 <div class="col-md-12 mb-12" id="SirdUniversityRegularTeacherClassHourCard">
                                                     <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                                    @*@{Html.RenderAction("TourCard", "SirdUniversityRegularTeacherClassHour", new { Parameter = Model.Parameter });}*@
+                                                    @*@{Html.RenderAction("TourCard", "SirdUniversityRegularTeacherClassHour", new { Parameter = Parameter });}*@
                                                 </div>
                                             </div>
                                         }
                                     </div>
                                 }
 
-
-
-                                @if (string.IsNullOrEmpty(Model.ISCED_ID) && string.IsNullOrEmpty(Model.EDU_SYSTEM))
+                                @if (string.IsNullOrEmpty(Model.IscedId) && string.IsNullOrEmpty(Model.EduSystemId))
                                 {
                                     <div id="Research_List" class="tab-pane fade">
                                         <div class="row">
                                             <div class="col-md-12 mb-12" id="SirdIndustryCooperativeResearchProjectCard">
                                                 <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                                @*@{Html.RenderAction("TourCard", "SirdIndustryCooperativeResearchProject", new { Parameter = Model.Parameter });}*@
+                                                @*@{Html.RenderAction("TourCard", "SirdIndustryCooperativeResearchProject", new { Parameter = Parameter });}*@
                                             </div>
                                         </div>
                                     </div>
@@ -247,14 +236,13 @@
 
                                             <div class="col-md-4 mb-4" id="StatAccommodationStatusCard">
                                                 <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                                @*@{Html.RenderAction("TourCard", "StatAccommodationStatus", new { Parameter = Model.Parameter });}*@
+                                                @*@{Html.RenderAction("TourCard", "StatAccommodationStatus", new { Parameter = Parameter });}*@
                                             </div>
                                             <div class="col-md-8 mb-8" id="SirdAssistancesForStudentResourceCard">
                                                 <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                                @*@{Html.RenderAction("TourCard", "SirdAssistancesForStudentResource", new { Parameter = Model.Parameter });}*@
+                                                @*@{Html.RenderAction("TourCard", "SirdAssistancesForStudentResource", new { Parameter = Parameter });}*@
                                             </div>
                                         </div>
-
                                     </div>
 
                                     <div id="Finance_List" class="tab-pane fade">
@@ -262,45 +250,41 @@
 
                                             @*臨時用,因高雄三校合一會帶不出來*@
                                             @*@if (DropDownList.TempGetUniversityList().Where(x => x.UNIVERSITY_ID.Equals(Model.UNIVERSITY_ID)).Select(x => new { x.UNIVERSITY_KIND }).SingleOrDefault().UNIVERSITY_KIND.Equals("Public"))*@
-                                            @if (DropDownList.GetUniversityMtlList().Where(x => x.STAT_UNIVERSITY_ID.Equals(Model.UNIVERSITY_ID)).Select(x => new { x.BUILD_TYPE }).SingleOrDefault().BUILD_TYPE.Equals("Public"))
+                                            @if (DropDownList.GetUniversityMtlList().Where(x => x.STAT_UNIVERSITY_ID.Equals(Model.UniversityId)).Select(x => new { x.BUILD_TYPE }).SingleOrDefault().BUILD_TYPE.Equals("Public"))
                                             {
                                                 <div class="col-md-4 mb-4" id="AccountingCashFlowsStatementCard">
                                                     <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                                    @*@{Html.RenderAction("TourCard", "AccountingCashFlowsStatement", new { Parameter = Model.Parameter });}*@
+                                                    @*@{Html.RenderAction("TourCard", "AccountingCashFlowsStatement", new { Parameter = Parameter });}*@
                                                 </div>
 
                                                 <div class="col-md-4 mb-4" id="AccountingTuitionsFeesIncomeCard">
                                                     <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                                    @*@{Html.RenderAction("TourCard", "AccountingTuitionsFeesIncome", new { Parameter = Model.Parameter });}*@
+                                                    @*@{Html.RenderAction("TourCard", "AccountingTuitionsFeesIncome", new { Parameter = Parameter });}*@
                                                 </div>
                                                 <div class="col-md-4 mb-4" id="AccountingBalanceSheetCard">
                                                     <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                                    @*@{Html.RenderAction("TourCard", "AccountingBalanceSheet", new { Parameter = Model.Parameter });}*@
+                                                    @*@{Html.RenderAction("TourCard", "AccountingBalanceSheet", new { Parameter = Parameter });}*@
                                                 </div>
                                             }
                                             else
                                             {
                                                 <div class="col-md-4 mb-4" id="PriavteAccountingCashFlowsStatementCard">
                                                     <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                                    @*@{Html.RenderAction("TourCard", "PriavteAccountingCashFlowsStatement", new { Parameter = Model.Parameter });}*@
+                                                    @*@{Html.RenderAction("TourCard", "PriavteAccountingCashFlowsStatement", new { Parameter = Parameter });}*@
                                                 </div>
                                                 <div class="col-md-4 mb-4" id="AccountingPrivateTuitionsFeesIncomeCard">
                                                     <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                                    @*@{Html.RenderAction("TourCard", "AccountingTuitionsFeesIncome", new { Parameter = Model.Parameter });}*@
+                                                    @*@{Html.RenderAction("TourCard", "AccountingTuitionsFeesIncome", new { Parameter = Parameter });}*@
                                                 </div>
                                                 <div class="col-md-4 mb-4" id="AccountingPrivateBalanceSheetCard">
                                                     <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
-                                                    @*@{Html.RenderAction("TourCard", "AccountingBalanceSheet", new { Parameter = Model.Parameter });}*@
+                                                    @*@{Html.RenderAction("TourCard", "AccountingBalanceSheet", new { Parameter = Parameter });}*@
                                                 </div>
                                             }
-
-
-
                                         </div>
                                     </div>
                                 }
                             </div>
-
                         </div>
                     </div>
                 </div>
@@ -308,15 +292,14 @@
                         <div class="panel-body">Panel Content</div>
                     </div>*@
             </div>
-
         </div>
     </article>
 }
 
 @section scripts
 {
-
-        <script type="text/javascript">
+    @{ string Parameter = ParameterTranslate.Serialize(Model);}
+    <script type="text/javascript">
 	$(function () {
 		$.ajaxSetup({ cache: false });
 		DisplayStatStudentCard();
@@ -348,7 +331,7 @@
 	});
 	function DisplayStatStudentCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "StatStudent",new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "StatStudent",new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -361,7 +344,7 @@
 	}
 	function DisplayStatForeignStudentCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "StatForeignStudent", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "StatForeignStudent", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -374,7 +357,7 @@
 	}
 	function DisplayStatGraduateStudentCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "StatGraduateStudent", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "StatGraduateStudent", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -387,7 +370,7 @@
 	}
 	function DisplaySirdContinuingEducationAndExchangeStudentCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "SirdContinuingEducationAndExchangeStudent", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "SirdContinuingEducationAndExchangeStudent", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -399,10 +382,9 @@
 		});
 	}
 
-
 	function DisplaySirdStudySituationMinorCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "SirdStudySituationMinor", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "SirdStudySituationMinor", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -416,7 +398,7 @@
 
 	function DisplaySirdStudySituationDoubleMajorCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "SirdStudySituationDoubleMajor", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "SirdStudySituationDoubleMajor", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -429,7 +411,7 @@
 	}
 	function DisplayStatSuspendStudentCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "StatSuspendStudent", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "StatSuspendStudent", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -442,7 +424,7 @@
 	}
 	function DisplayStatDropOutStudentCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "StatDropOutStudent", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "StatDropOutStudent", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -455,7 +437,7 @@
 	}
 	function DisplayStatUniversityRegistrationRateCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "StatUniversityRegistrationRate", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "StatUniversityRegistrationRate", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -468,7 +450,7 @@
 	}
 	function DisplayStatDepartmentRegistrationRateCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "StatDepartmentRegistrationRate", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "StatDepartmentRegistrationRate", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -482,7 +464,7 @@
 
 	function DisplayStatSystemRegistrationRateCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "StatSystemRegistrationRate", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "StatSystemRegistrationRate", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -496,7 +478,7 @@
 
 	function DisplayStatRegularTeacherCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "StatRegularTeacher", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "StatRegularTeacher", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -509,7 +491,7 @@
 	}
 	function DisplayStatPartTimeTeacherCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "StatPartTimeTeacher", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "StatPartTimeTeacher", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -522,7 +504,7 @@
 	}
 	function DisplaySirdEmplotmentCounselorCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "SirdEmplotmentCounselor", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "SirdEmplotmentCounselor", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -535,7 +517,7 @@
 	}
 	@*function DisplaySirdRegularTeacherClassHourCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "SirdRegularTeacherClassHour", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "SirdRegularTeacherClassHour", new { Card = "Parameter", Parameter = Parameter })',
 			type: "POST",
 			cache: true,
 			traditional: true,
@@ -549,7 +531,7 @@
 
 	function DisplaySirdUniversityRegularTeacherClassHourCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "SirdUniversityRegularTeacherClassHour", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "SirdUniversityRegularTeacherClassHour", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -562,7 +544,7 @@
 	}
 	function DisplaySirdIndustryCooperativeResearchProjectCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "SirdIndustryCooperativeResearchProject", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "SirdIndustryCooperativeResearchProject", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -576,7 +558,7 @@
 
 	function DisplayStatAccommodationStatusCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "StatAccommodationStatus", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "StatAccommodationStatus", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -590,7 +572,7 @@
 
 	function DisplaySirdAssistancesForStudentResourceCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "SirdAssistancesForStudentResource", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "SirdAssistancesForStudentResource", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -603,7 +585,7 @@
             }
             function DisplayAccountingCashFlowsStatementCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "AccountingCashFlowsStatement", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "AccountingCashFlowsStatement", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -616,7 +598,7 @@
 	}
 	function DisplayPriavteAccountingCashFlowsStatementCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "AccountingPrivateCashFlowsStatement", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "AccountingPrivateCashFlowsStatement", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -630,7 +612,7 @@
 
 	function DisplayAccountingTuitionsFeesIncomeCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "AccountingTuitionsFeesIncome", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "AccountingTuitionsFeesIncome", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -644,7 +626,7 @@
 
     function DisplayAccountingPrivateTuitionsFeesIncomeCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "AccountingPrivateTuitionsFeesIncome", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "AccountingPrivateTuitionsFeesIncome", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -658,7 +640,7 @@
 
 	function DisplayAccountingBalanceSheetCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "AccountingBalanceSheet", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "AccountingBalanceSheet", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -672,7 +654,7 @@
 
     function DisplayAccountingPrivateBalanceSheetCard() {
 		$.ajax({
-			url: '@Url.Action("TourCard", "AccountingPrivateBalanceSheet", new { Card = "Parameter", Parameter = Model.Parameter })',
+			url: '@Url.Action("TourCard", "AccountingPrivateBalanceSheet", new { Card = "Parameter", Parameter = Parameter })',
             type: "GET",
 			cache: true,
 			traditional: true,
@@ -683,6 +665,5 @@
 			}
 		});
 	}
-
-        </script>
-    }
+    </script>
+}

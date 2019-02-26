@@ -4,7 +4,7 @@ using IP_Web.Domain.ReportVerification.Interface;
 using IP_Web.Extension.Pagination;
 using IP_Web.ReportBase;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Domain.Helper.Result;
 using IP_Web.Service.ReportVerification;
 using IP_Web.Service.ReportVerification.Interface;
 using IP_Web.Service.ReportVerification.ViewModel;
@@ -13,68 +13,39 @@ using OpenData.Models;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
-using System.Diagnostics;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
-using GemBox.Spreadsheet;
-using System.IO;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
 {
     public class QaOpenDataStatFormController : MasterBaseController<QaOpenDataStatFormAuditViewModel, QA_OPENDATA_STAT_AUDIT_FORM, IQaOpenDataStatAuditForm>
     {
-        public QaOpenDataStatFormController()
-     : this(new QaOpenDataStatFormAuditService())
+        private IQaOpenDataStatFormAuditService QaAuditService;
+        private IQaOpenDataCurrentStatusService QaCurrentStatus => new QaOpenDataCurrentStatusService();
+
+        public QaOpenDataStatFormController() : this(new QaOpenDataStatFormAuditService())
         {
         }
 
-        public QaOpenDataStatFormController(QaOpenDataStatFormAuditService service)
-            : base(service)
-        {
-        }
+        public QaOpenDataStatFormController(QaOpenDataStatFormAuditService service) : base(service) => QaAuditService = service;
 
-        public override string AddNewForm
-        {
-            get { return "QaOpenDataStatFormAddNew"; }
-        }
+        public override string AddNewForm => "QaOpenDataStatFormAddNew";
 
-        public override string ControllerName
-        {
-            get { return "QaOpenDataStatForm"; }
-        }
+        public override string ControllerName => "QaOpenDataStatForm";
 
-        public override string DeleteForm
-        {
-            get { return "QaOpenDataStatFormDelete"; }
-        }
+        public override string DeleteForm => "QaOpenDataStatFormDelete";
 
-        public override string DisplayForm
-        {
-            get { return "_QaOpenDataStatFormList"; }
-        }
+        public override string DisplayForm => "_QaOpenDataStatFormList";
 
-        public override string EditForm
-        {
-            get { return "QaOpenDataStatFormEdit"; }
-        }
+        public override string EditForm => "QaOpenDataStatFormEdit";
 
-        public override string FormName
-        {
-            get
-            {
-                return "資訊公開數據檢核作業";
-            }
-        }
+        public override string FormName => "資訊公開數據檢核作業";
 
         public override string FilterForm => throw new NotImplementedException();
 
         public override string RptType => throw new NotImplementedException();
 
-        public override bool IsDetialEditForm
-        {
-            get { return false; }
-        }
+        public override bool IsDetialEditForm => false;
 
         public override Result AfterConfirm(QaOpenDataStatFormAuditViewModel obj, FormMode mode)
         {
@@ -102,27 +73,14 @@ namespace OpenData.Areas.Backend.Controllers.Verification
 
             var comboPeriod = ContextManager.GetObjectSet(new SYS_B_PERIOD(), ContextManager.DataAccessIP)
            .Where(x => x.ACTIVE.Equals("Y"))
-          .Select(x => new
-          {
-              x.RPT_SEQ
-          ,
-              x.PERIOD_KEY
-          ,
-              PERIOD_NAME = x.YEAR + "-" + x.SEMESTER
-          })
+          .Select(x => new { x.RPT_SEQ, x.PERIOD_KEY, PERIOD_NAME = x.YEAR + "-" + x.SEMESTER })
           .OrderBy(x => x.RPT_SEQ).AsNoTracking().ToList();
             ViewBag.ComboPeriod = new SelectList(comboPeriod, "PERIOD_KEY", "PERIOD_NAME");
 
             var comboReport = ContextManager.GetObjectSet(new SBR_REPORT_DISPLAY(), ContextManager.DataAccessIP)
             .Where(x => x.ACTIVE.Equals("Y"))
            .Select(x => new
-           {
-               x.RPT_SEQ
-           ,
-               FORM_KEY = x.REPORT_DISPLAY_KEY
-           ,
-               FORM_NAME = x.REPORT_NAME
-           })
+           { x.RPT_SEQ, FORM_KEY = x.REPORT_DISPLAY_KEY, FORM_NAME = x.REPORT_NAME })
            .OrderBy(x => x.RPT_SEQ).AsNoTracking().ToList();
             ViewBag.ComboReport = new SelectList(comboReport, "FORM_KEY", "FORM_NAME");
             if (BeforeAddorUpdateResult.InnerResults.Count == 0)
@@ -133,17 +91,8 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         public override Result Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
-            IQaOpenDataStatFormAuditService qaService = base.Service as IQaOpenDataStatFormAuditService;
-            if (User.IsUniversity())
-            {
-                string UniversityKey = User.GetUserGroupUniversity();
-                FormModel.DataList = Service.GetAll(x => x.SECTION.Equals("First")).Where(x => x.OPENDATA_UNIVERSITY_KEY.Equals(UniversityKey)).AsPagination(base.PageIndex, base.PageSize);
-            }
-            else
-            {
-                FormModel.DataList = qaService.GetMangerData(x => x.ACTIVE.Equals("Y")).Where(x => x.USER_KEY.Equals(User.GetUserKey())).AsPagination(base.PageIndex, base.PageSize);
-            }
-
+            string UniversityKey = User.GetUserGroupUniversity();
+            FormModel.DataList = QaAuditService.GetProcessingAuditForm(User.GetUserKey()).AsPagination(PageIndex, PageSize);
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             ViewData["FinishStatus"] = InitialResult.Success;
@@ -152,30 +101,13 @@ namespace OpenData.Areas.Backend.Controllers.Verification
 
         public ActionResult Preview(FormDataRequest Parameter)
         {
-            Result InitialResult = new Result();
-            List<QaOpenDataStatFormAuditViewModel> previewList;
+            string UniversityKey = User.GetUserGroupUniversity();
+            List<QaOpenDataStatFormAuditViewModel> previewList = QaAuditService.GetProcessingAuditForm(User.GetUserKey());
             if (User.IsUniversity())
             {
-                string UniversityKey = User.GetUserGroupUniversity();
-                previewList = Service.GetAll(x => x.SECTION.Equals("First")).Where(x => x.OPENDATA_UNIVERSITY_KEY.Equals(UniversityKey)).ToList();
-                QaOpenDataStatFormCurrentStatusViewModel CurrentStatus =
-                    QaOpenDataStatFormAuditStaticService.QaOpenDataStatFormCurrentStatusByUniversity(x => x.UNIVERSITY_KEY.Equals(UniversityKey));
-                if (CurrentStatus.Status.Equals("N"))
-                {
-                    result.Success = false;
-                    result.Title = "系統訊息";
-                    result.Level = ResultLevel.Warning;
-                    result.InnerResults.Add(new Result { Level = ResultLevel.Warning, Messages = "資訊公開數據檢核作業尚未完成。" });
-                    result.InnerResults.Add(new Result { Level = ResultLevel.Warning, Messages = string.Format("已完成{0}張，{1}張尚未完成。", CurrentStatus.FinishCount, CurrentStatus.UndoneCount) });
-                    result.InnerResults.Add(new Result { Level = ResultLevel.Info, Messages = "請完成後再點選檢核表預覽。" });
-                    result.InnerResults.Add(new Result { Level = ResultLevel.Info, Messages = "列印檔案且核章後上傳系統。" });
+                result = QaCurrentStatus.GetUniversityAuditCurrentStatus(UniversityKey);
+                if (result.Success.Equals(false))
                     return PartialView("_MessageBox", result);
-                }
-            }
-            else
-            {
-                IQaOpenDataStatFormAuditService qaService = base.Service as IQaOpenDataStatFormAuditService;
-                previewList = qaService.GetMangerData(x => x.ACTIVE.Equals("Y"));
             }
             return View("_QaOpenDataStatFormPreview", previewList);
         }

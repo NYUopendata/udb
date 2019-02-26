@@ -1,8 +1,9 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Helper.Result.Interface;
+using IP_Web.Domain.Service.Report;
+using IP_Web.DataAccess.IP;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.ReportVerification;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.ReportVerification.Interface;
 using IP_Web.Service.ReportVerification.ViewModel;
 using System;
@@ -20,8 +21,8 @@ namespace IP_Web.Service.ReportVerification
         public QaOpendataStatAuditSignatureService()
             : this(new QaOpendataStatAuditSignature(), new QaOpendataStatAuditSignatureLog())
         {
-
         }
+
         public QaOpendataStatAuditSignatureService(QaOpendataStatAuditSignature obj, QaOpendataStatAuditSignatureLog log)
             : base(obj, log)
         { }
@@ -32,15 +33,14 @@ namespace IP_Web.Service.ReportVerification
             result.Success = true;
             return result;
         }
+
         private List<QaOpendataStatAuditSignatureViewModel> ReadData(Expression<Func<QA_OPENDATA_STAT_AUDIT_SIGNATURE, bool>> whereCondition)
         {
             List<QaOpendataStatAuditSignatureViewModel> resultTable;
             using (IPEntities db = (IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))
             {
-
                 //var query = (from QaForm in db.QA_OPENDATA_STAT_AUDIT_FORM.Where(whereCondition)
                 //             join tblPeriod in db.SYS_B_PERIOD on QaForm.PERIOD_KEY equals tblPeriod.PERIOD_KEY
-
 
                 var query = (from QaSignature in db.QA_OPENDATA_STAT_AUDIT_SIGNATURE.Where(whereCondition)
                                  //join U in db.SYS_B_UNIVERSITY on QaForm.UNIVERSITY_KEY equals U.UNIVERSITY_KEY
@@ -56,7 +56,7 @@ namespace IP_Web.Service.ReportVerification
                                  AUDIT_SIGNATURE_SERIAL_KEY = QaSignature.AUDIT_SIGNATURE_SERIAL_KEY,
                                  PERIOD_KEY = QaSignature.PERIOD_KEY,
                                  YEAR = Period.YEAR,
-                                 SEMESTER=Period.SEMESTER,
+                                 SEMESTER = Period.SEMESTER,
                                  OPENDATA_UNIVERSITY_KEY = UniversityMtl.UNIVERSITY_KEY,
                                  UNIVERSITY_KEY = QaSignature.UNIVERSITY_KEY,
                                  UNIVERSITY_ID = UniversityMtl.STAT_UNIVERSITY_ID,
@@ -71,12 +71,12 @@ namespace IP_Web.Service.ReportVerification
             return resultTable;
         }
 
-        public override List<QaOpendataStatAuditSignatureViewModel> GetAll()
+        public override IEnumerable<QaOpendataStatAuditSignatureViewModel> GetAll()
         {
             return ReadData(x => x.ACTIVE.Equals("Y"));
         }
 
-        public override List<QaOpendataStatAuditSignatureViewModel> GetAll(Expression<Func<QA_OPENDATA_STAT_AUDIT_SIGNATURE, bool>> whereCondition)
+        public override IEnumerable<QaOpendataStatAuditSignatureViewModel> GetAll(Expression<Func<QA_OPENDATA_STAT_AUDIT_SIGNATURE, bool>> whereCondition)
         {
             return ReadData(whereCondition);
         }
@@ -86,5 +86,5 @@ namespace IP_Web.Service.ReportVerification
             QaOpendataStatAuditSignatureViewModel model = this.GetAll(x => x.AUDIT_SIGNATURE_KEY.Equals(pk)).FirstOrDefault();
             return model;
         }
-	}
+    }
 }

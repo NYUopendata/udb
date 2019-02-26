@@ -67,6 +67,9 @@ namespace IP_Web.Service.System.ViewModel
         //[Required(AllowEmptyStrings = false, ErrorMessage = "分類群組為必填欄位")]
         public string NOTICE_GROUP { get; set; }
 
-        public virtual IPagination<SYS_B_NOTICE> Noticelist { get; set; }
+		public IEnumerable<SysNoticeViewModel> SysNoticeList { get; set; }
+		public IEnumerable<SysNoticeViewModel> SysNoticeKeyList { get; set; }
+
+		public virtual IPagination<SYS_B_NOTICE> Noticelist { get; set; }
     }
 }

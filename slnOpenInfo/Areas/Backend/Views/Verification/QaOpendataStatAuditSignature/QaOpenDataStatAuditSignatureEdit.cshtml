@@ -1,11 +1,5 @@
 ﻿@using IP_Web.ReportBase.FormModel;
 @using IP_Web.Service.ReportVerification.ViewModel;
-@using IP_Web.Service.Student.OpenData;
-@using IP_Web.Service.Student.OpenData.ViewModel;
-@using OpenData.Models.PageParameter;
-@using Newtonsoft.Json;
-@using IP_Web.Extension.Pagination
-@using IP_Web.DataAccess.Repository.DbContextFactory;
 @model  FormModel<QaOpendataStatAuditSignatureViewModel>
 @{
     Layout = "~/Areas/Backend/Views/Shared/AdminLayout.cshtml";
@@ -75,7 +69,6 @@
                                                         @Html.TextBoxFor(m => m.Entity.Files, new { type = "file", id = "Files", @class = "form-control" })
                                                     </span>
                                                     @*<a href="#" class="input-group-addon btn btn-default fileinput-exists" data-dismiss="fileinput">刪除</a>*@
-
                                                 </div>
                                                 @Html.ValidationMessage("123", new { @class = "text-danger", @id = "ErrorMessage" })
 
@@ -97,7 +90,6 @@
                             </div>
                             @*<div class="form-group">
                                     <div class="col-md-offset-2 col-md-10">
-
                                     </div>
                                 </div>*@
                             <br />
@@ -106,15 +98,11 @@
                                     @{ Html.RenderAction("Index", "SysFile", new { PrimaryKey = Model.Entity.AUDIT_SIGNATURE_KEY }); }
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </div>
 
-
             }
-
-
         </div>
         <div class="panel-footer">
             <div>
@@ -179,7 +167,6 @@
                     }
                 });
         }
-
 
         $('#UploadBtn').click(function () {
 
@@ -255,7 +242,6 @@
                     //$("#ListofFiles tbody").append(markup);
                     $('#Files').val('');
 
-
                     $('#FileBrowse').find("*").prop("disabled", false);
                 }
             });
@@ -296,8 +282,5 @@
 
         //Write your delete logic here
         }
-
     </script>
 }
-
-

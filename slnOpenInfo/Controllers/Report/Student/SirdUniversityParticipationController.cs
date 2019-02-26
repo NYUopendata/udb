@@ -1,26 +1,19 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Student.OpenData.Interface;
-using IP_Web.Service.Student.OpenData.ViewModel;
+﻿using IP_Web.ReportBase.DataRequest;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Student.ServiceLayer;
+using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
-using System;
+using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.Service.Student.OpenData;
-using OpenData.Models.ComBoBoxList;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Student
 {
-    public class SirdUniversityParticipationController : ReportBaseController<SirdUniversityParticipationViewModel, OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW, ISirdUniversityParticipation>
+    public class SirdUniversityParticipationController : ReportBaseController<SirdUniversityParticipationViewModel>
     {
         public SirdUniversityParticipationController()
-            : this(new SirdUniversityParticipationService())
-        {
-        }
-
-        public SirdUniversityParticipationController(SirdUniversityParticipationService service)
-            : base(service)
+            : base(new ReadOnlyAppReportService<SirdUniversityParticipationViewModel>(new SirdUniversityParticipationService()))
         {
         }
 
@@ -33,25 +26,17 @@ namespace OpenData.Controllers.Report.Student
 
         public override string RptType => "學生類";
 
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
-
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-
         public override string CardForm => string.Empty;
 
         public override Result Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
-            ///Check
-            ///
-            //var PeriodList = ContextManager.GetObjectSet(new SYS_RPT_MST(), "RPT_MST")
-            //    .Where(x => x.ACTIVE.Equals("Y") && x.YEAR.Equals("106")).Select(c => new { c.YEAR }).Distinct().AsNoTracking().ToList();
+
+            var PeriodList = ReadOnlyAppReportService.GetAll(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
 
             var heipEduSystemList = DropDownList.GetHeipEduSystemList().Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
 
-            //ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "DATA_ID", "DATA_NAME");
+            ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetUniversityList();

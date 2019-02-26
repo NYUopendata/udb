@@ -1,14 +1,10 @@
 ﻿using IP_Web.DataAccess.IP;
 using IP_Web.Domain.System;
-using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Domain.Service.Report;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Helper.Result.Interface;
 
 namespace IP_Web.Service.System
 {
@@ -17,13 +13,13 @@ namespace IP_Web.Service.System
         public SysPeriodService()
             : this(new SysPeriod(), new SysPeriodLog())
         {
-
         }
+
         public SysPeriodService(SysPeriod obj, SysPeriodLog log)
             : base(obj, log)
         { }
 
-		public override IResult Validation(SysPeriodViewModel entity)
+        public override IResult Validation(SysPeriodViewModel entity)
         {
             Result result = new Result();
             result.Success = true;

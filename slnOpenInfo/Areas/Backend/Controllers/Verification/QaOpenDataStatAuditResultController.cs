@@ -1,22 +1,18 @@
 ﻿using IP_Web.DataAccess.IP;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.ReportVerification;
 using IP_Web.Extension.Pagination;
 using IP_Web.ReportBase;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Helper.Result.Interface;
 using IP_Web.Service.ReportVerification;
 using IP_Web.Service.ReportVerification.Interface;
 using IP_Web.Service.ReportVerification.ViewModel;
-using IP_Web.Service.System.Interface;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models;
 using System;
-using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Web;
 using System.Web.Mvc;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
@@ -24,69 +20,22 @@ namespace OpenData.Areas.Backend.Controllers.Verification
     [Authorize]
     public class QaOpenDataStatAuditResultController : DetailBaseController<QaOpenDataStatAuditResultViewModel, QA_OPENDATA_STAT_AUDIT_RESULT, QaOpenDataStatAuditResult>
     {
-        public override string AddNewForm
-        {
-            get
-            {
-                return "_QaOpenDataStatAuditResultAddNew";
-            }
-        }
+        private IQaOpenDataCurrentStatusService QaCurrentStatus => new QaOpenDataCurrentStatusService();
+        public override string AddNewForm => "_QaOpenDataStatAuditResultAddNew";
 
-        public override string ControllerName
-        {
-            get
-            {
-                return "QaOpenDataStatAuditResult";
-            }
-        }
+        public override string ControllerName => "QaOpenDataStatAuditResult";
 
-        public override string DeleteForm
-        {
-            get
-            {
-                return "_QaOpenDataStatAuditResultDelete";
-            }
-        }
+        public override string DeleteForm => "_QaOpenDataStatAuditResultDelete";
 
-        public override string DisplayForm
-        {
-            get
-            {
-                return "_QaOpenDataStatAuditResultList";
-            }
-        }
+        public override string DisplayForm => "_QaOpenDataStatAuditResultList";
 
-        public override string EditForm
-        {
-            get
-            {
-                return "_QaOpenDataStatAuditResultEdit";
-            }
-        }
+        public override string EditForm => "_QaOpenDataStatAuditResultEdit";
 
-        public override string FormName
-        {
-            get
-            {
-                return "資訊公開數據檢核結果";
-            }
-        }
+        public override string FormName => "資訊公開數據檢核結果";
 
-        public override bool IsDetialEditForm
-        {
-            get
-            {
-                return true;
-            }
-        }
+        public override bool IsDetialEditForm => true;
 
-        public override string MasterControllerName
-        {
-            get
-            {
-                return "QaOpenDataStatForm";
-            }
-        }
+        public override string MasterControllerName => "QaOpenDataStatForm";
 
         public override string FilterForm => throw new NotImplementedException();
 
@@ -114,15 +63,9 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             if (User.IsUniversity())
             {
                 string UniversityKey = User.GetUserGroupUniversity();
-                if (QaOpenDataStatFormAuditStaticService.UniversityOpenDataQaCurrentStatus(UniversityKey))
-                {
+                addRestult = QaCurrentStatus.GetUniversityAuditCurrentStatus(UniversityKey);
+                if (addRestult.Success)
                     base.RedirectToMasterForm = true;
-                    addRestult.Title = "系統訊息";
-                    addRestult.Level = ResultLevel.Warning;
-                    addRestult.InnerResults.Add(new Result { Level = ResultLevel.Success, Messages = "資訊公開數據檢核作業完成。" });
-                    addRestult.InnerResults.Add(new Result { Level = ResultLevel.Info, Messages = "請完成後再點選檢核表預覽。" });
-                    addRestult.InnerResults.Add(new Result { Level = ResultLevel.Info, Messages = "列印檔案且核章後上傳系統。" });
-                }
             }
             return addRestult;
         }

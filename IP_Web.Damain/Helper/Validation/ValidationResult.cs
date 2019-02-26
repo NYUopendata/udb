@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 
-namespace IP_Web.Damain.Helper.Validation
+namespace IP_Web.Domain.Helper.Validation
 {
     public class ValidationResult
     {

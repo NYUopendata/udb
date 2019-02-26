@@ -1,6 +1,7 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel.School;
 using IP_Web.DataAccess.IP;
+using IP_Web.Domain.Helper.Validation;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
@@ -142,6 +143,10 @@ namespace ImportExcel.OpenData.School
 
                         switch (cellValue)
                         {
+                            case "董事長":
+                                objRequirement.Status = "Director";
+                                break;
+
                             case "董事":
                                 objRequirement.Status = "Director";
                                 break;
@@ -187,16 +192,17 @@ namespace ImportExcel.OpenData.School
                         else
                             objRequirement.Period = cellValue;
                     }
-                    Regex DateTimeNumberFormat = new Regex("^[0-9]*$");
                     string PeriodYear, PeriodMonth, PeriodDay = string.Empty;
                     if (HeaderValue.Trim() == "本屆任期起日")
                     {
-                        if (!string.IsNullOrEmpty(cellValue.ToString()) && DataSource.Equals("TVEDB") && DateTimeNumberFormat.IsMatch(cellValue))
+                        if (!string.IsNullOrEmpty(cellValue.ToString()) && Regex.IsMatch(cellValue, RegularExpressPattern.DateTimeNumberFormat))
                         {
                             DateTime BeginDate = DateTime.FromOADate(double.Parse(cellValue.ToString()));
                             objRequirement.BeginDate = BeginDate.ToString("yyyy/MM/dd");
                         }
-                        else
+                        if (Regex.IsMatch(cellValue, RegularExpressPattern.AdDateTimeFormat))
+                            objRequirement.BeginDate = cellValue;
+                        if (Regex.IsMatch(cellValue, RegularExpressPattern.ROCDateTimeFormat))
                         {
                             PeriodYear = (int.Parse(cellValue.Substring(0, 3)) + 1911).ToString();
                             PeriodMonth = cellValue.Substring(3, 2);
@@ -206,12 +212,14 @@ namespace ImportExcel.OpenData.School
                     }
                     if (HeaderValue.Trim() == "本屆任期迄日")
                     {
-                        if (!string.IsNullOrEmpty(cellValue.ToString()) && DataSource.Equals("TVEDB") && DateTimeNumberFormat.IsMatch(cellValue))
+                        if (!string.IsNullOrEmpty(cellValue.ToString()) && Regex.IsMatch(cellValue, RegularExpressPattern.DateTimeNumberFormat))
                         {
                             DateTime EndDate = DateTime.FromOADate(double.Parse(cellValue.ToString()));
                             objRequirement.EndDate = EndDate.ToString("yyyy/MM/dd");
                         }
-                        else
+                        if (Regex.IsMatch(cellValue, RegularExpressPattern.AdDateTimeFormat))
+                            objRequirement.EndDate = cellValue;
+                        if (Regex.IsMatch(cellValue, RegularExpressPattern.ROCDateTimeFormat))
                         {
                             PeriodYear = (int.Parse(cellValue.Substring(0, 3)) + 1911).ToString();
                             PeriodMonth = cellValue.Substring(3, 2);
@@ -228,30 +236,35 @@ namespace ImportExcel.OpenData.School
                 if (string.IsNullOrEmpty(objRequirement.Gender))
                     Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；性別：{ "空白"}");
                 if (string.IsNullOrEmpty(objRequirement.BeginDate) || string.IsNullOrEmpty(objRequirement.EndDate))
-                    Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起日或本屆任期迄日：{ "空白"}");
+                    Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起日{objRequirement.BeginDate}；" +
+                        $"本屆任期迄日：{objRequirement.EndDate}，本屆任期起日或本屆任期迄日：{ "空白"}");
                 else
                 {
                     if (DateTime.Parse(objRequirement.EndDate.ToString()) < DateTime.Parse(objRequirement.BeginDate.ToString()))
-                        Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期迄日<本屆任期起日");
+                        Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起日{objRequirement.BeginDate}；" +
+                            $"本屆任期迄日：{objRequirement.EndDate}，本屆任期迄日<本屆任期起日");
                     if (DateTime.Parse(objRequirement.BeginDate.ToString()) < DateTime.Now.AddYears(-4))
-                        Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起日超過現在日期4年前以上");
+                        Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起日{objRequirement.BeginDate}；" +
+                            $"本屆任期迄日：{objRequirement.EndDate},本屆任期起日超過現在日期4年前以上");
 
                     if (DateTime.Parse(objRequirement.EndDate.ToString()) > DateTime.Now.AddYears(4))
-                        Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期迄日超過現在日期4年後以上");
+                        Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起日{objRequirement.BeginDate}；" +
+                            $"本屆任期迄日：{objRequirement.EndDate},本屆任期迄日超過現在日期4年後以上");
                     bool TodayIsBetweenBeginDateAndEndDate = false;
                     if (DateTime.Parse("2018/10/15") > DateTime.Parse(objRequirement.BeginDate.ToString()))
                         if (DateTime.Parse("2018/10/15") < DateTime.Parse(objRequirement.EndDate.ToString()))
                             TodayIsBetweenBeginDateAndEndDate = true;
                     if (!TodayIsBetweenBeginDateAndEndDate)
-                        Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起迄日未包含現在日期");
+                        Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起日{objRequirement.BeginDate}；" +
+                            $"本屆任期迄日：{objRequirement.EndDate},本屆任期起迄日未包含現在日期");
                 }
-                if (objRequirement.Status.Equals("Controller") || objRequirement.Status.Equals("PublicController"))
-                    objRequirement.Period = "...";
+                //if (objRequirement.Status.Equals("Controller") || objRequirement.Status.Equals("PublicController"))
+                //    objRequirement.Period = "...";
 
                 if (requirementList.Any(x => x.UniversityId.Equals(objRequirement.UniversityId) && x.Name.Equals(objRequirement.Name)
                 && x.Status.Equals(objRequirement.Status) && x.Gender.Equals(objRequirement.Gender) && x.Period.Equals(objRequirement.Period)))
                 {
-                    string ErrorMsg = $"資料行：{row.RowNum + 1}行重覆；姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期迄日超過現在日期4年後以上";
+                    string ErrorMsg = $"資料行：{row.RowNum + 1}行重覆；姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起日{objRequirement.BeginDate}；本屆任期迄日：{objRequirement.EndDate},本屆任期迄日超過現在日期4年後以上";
                     Console.WriteLine(ErrorMsg);
                     Agent_Conn.ActiveucClient.SetErrMsg(ErrorMsg);
                     Agent_Conn.ActiveucClient.WriteLog();
@@ -287,7 +300,7 @@ namespace ImportExcel.OpenData.School
                 dr["CORPORATE_NAME"] = data.CorporateName;
                 dr["STATUS"] = data.Status;
                 dr["GENDER"] = data.Gender;
-                dr["NAME"] = data.Name.ToString();
+                dr["NAME"] = data.Name;
                 dr["PERIOD"] = data.Period;
                 dr["BEGIN_DATE"] = data.BeginDate;
                 dr["END_DATE"] = data.EndDate;

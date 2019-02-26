@@ -1,30 +1,17 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Teacher.OpenData.Interface;
-using IP_Web.Extension.Pagination;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Teacher.OpenData;
-using IP_Web.Service.Teacher.OpenData.ViewModel;
-using Newtonsoft.Json;
+﻿using IP_Web.ReportBase.DataRequest;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Teacher.ServiceLayer;
+using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using OpenData.Models.PageParameter;
-using System;
-using System.Collections.Generic;
-using System.Web.Mvc;
-using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class SirdUniversityRegularTeacherClassHourController : ReportBaseController<SirdUniversiytRegularTeacherClassHourViewModel, OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW, ISirdUniversiytRegularTeacherClassHour>
+    public class SirdUniversityRegularTeacherClassHourController : ReportBaseController<SirdUniversityRegularTeacherClassHourViewModel>
     {
         public SirdUniversityRegularTeacherClassHourController()
-            : this(new SirdUniversiytRegularTeacherClassHourService())
-        {
-        }
-
-        public SirdUniversityRegularTeacherClassHourController(SirdUniversiytRegularTeacherClassHourService service)
-            : base(service)
+             : base(new ReadOnlyAppReportService<SirdUniversityRegularTeacherClassHourViewModel>(new SirdUniversityRegularTeacherClassHourService()))
         {
         }
 
@@ -36,12 +23,6 @@ namespace OpenData.Controllers.Report.Teahcer
         public override string FilterForm => "_PartialSirdUniversityRegularTeacherClassHourFilter";
 
         public override string RptType => "教職類";
-
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
-
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
         public override string CardForm => "_PartialUniversityRegularTeacherClassHourCard";
 
@@ -58,7 +39,7 @@ namespace OpenData.Controllers.Report.Teahcer
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetUniversityList();
 
-            FormModel.Entity = new SirdUniversiytRegularTeacherClassHourViewModel();
+            FormModel.Entity = new SirdUniversityRegularTeacherClassHourViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;

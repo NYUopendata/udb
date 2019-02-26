@@ -248,6 +248,7 @@
     <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_WEB_ADDRESS.cs" />
     <Compile Include="OpenDataInputModel\BaseInputModel.cs" />
     <Compile Include="OpenDataInputModel\Financial\MOE_TUITION_FEE_STANDARD.cs" />
+    <Compile Include="OpenDataInputModel\School\MoeLectureInfo.cs" />
     <Compile Include="OpenDataInputModel\School\MOE_TUITION_REMISSION.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdInternationalUniversityCollaboration.cs" />
     <Compile Include="OpenDataInputModel\School\SirdDirectorAndSupervisorList.cs" />
@@ -258,6 +259,7 @@
     <Compile Include="OpenDataInputModel\School\SirdOpenDataWebSiteList.cs" />
     <Compile Include="OpenDataInputModel\School\SirdSchoolFeesChargesStandards.cs" />
     <Compile Include="OpenDataInputModel\School\SIRD_COMPULSORY_COURSE_CREDITS.cs" />
+    <Compile Include="OpenDataInputModel\School\TuitionAndMiscellaneousFeesExemption.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdFreshmanSourceStatistics.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdParticipationStatisticscs.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentOutSideSchoolTraining.cs" />
@@ -279,6 +281,7 @@
     <Compile Include="OpenDataInputModel\Teacher\SirdUniversityOutsideTechnicianPayAndRate.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdUniversityRegularResearchers.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdUniversityUnqualifiedAcadDirector.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\StatUniversityTeacherStudentRatio.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatUniversityTeacherType.cs" />
     <Compile Include="OpenDataInputModel\Teacher\STAT_FOREIGN_TEACHER_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\Teacher\STAT_REGULAR_TEACHER_GROWTH_RATE.cs" />
@@ -362,6 +365,12 @@
     <Compile Include="OpenData\Research\FrmSirdInternationalUniversityCollaboration.Designer.cs">
       <DependentUpon>FrmSirdInternationalUniversityCollaboration.cs</DependentUpon>
     </Compile>
+    <Compile Include="OpenData\School\FrmMoeLectureInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\School\FrmMoeLectureInfo.Designer.cs">
+      <DependentUpon>FrmMoeLectureInfo.cs</DependentUpon>
+    </Compile>
     <Compile Include="OpenData\School\FrmSirdDirectorAndSupervisorList.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -415,6 +424,12 @@
     </Compile>
     <Compile Include="OpenData\School\FrmSirdSchoolFeesChargesStandards.Designer.cs">
       <DependentUpon>FrmSirdSchoolFeesChargesStandards.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\School\FrmTuitionAndMiscellaneousFeesExemption.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\School\FrmTuitionAndMiscellaneousFeesExemption.Designer.cs">
+      <DependentUpon>FrmTuitionAndMiscellaneousFeesExemption.cs</DependentUpon>
     </Compile>
     <Compile Include="OpenData\Student\FrmSirdDelayGraduation.cs">
       <SubType>Form</SubType>
@@ -749,6 +764,12 @@
     </Compile>
     <Compile Include="OpenData\Teacher\FrmStatUniversityTeacherStatistics.Designer.cs">
       <DependentUpon>FrmStatUniversityTeacherStatistics.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmStatUniversityTeacherStudentRatio.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmStatUniversityTeacherStudentRatio.Designer.cs">
+      <DependentUpon>FrmStatUniversityTeacherStudentRatio.cs</DependentUpon>
     </Compile>
     <Compile Include="OpenData\Teacher\FrmStatUniversityTeacherType.cs">
       <SubType>Form</SubType>
@@ -1803,9 +1824,9 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Damain.csproj">
+    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
       <Project>{ee515ae5-d5ed-4d31-851f-6ad7291d625d}</Project>
-      <Name>IP_Web.Damain</Name>
+      <Name>IP_Web.Domain</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">
       <Project>{98c4bac8-a4cf-4cfb-8641-cc021fb997b4}</Project>
@@ -1839,10 +1860,6 @@
       <Project>{D5257DAE-6D14-465D-9DA3-0433E0530EC5}</Project>
       <Name>IP_Web.ReportBase</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Base\IP_Web.Service.Base.csproj">
-      <Project>{BCA79990-3E39-447D-823E-1A3EBD04ED45}</Project>
-      <Name>IP_Web.Service.Base</Name>
-    </ProjectReference>
     <ProjectReference Include="..\IP_Web.Service.ReportVerification\IP_Web.Service.ReportVerification.csproj">
       <Project>{d3e3edd7-43f6-4164-a647-c2d2226e3682}</Project>
       <Name>IP_Web.Service.ReportVerification</Name>
@@ -1850,10 +1867,6 @@
     <ProjectReference Include="..\IP_Web.Service.System\IP_Web.Service.System.csproj">
       <Project>{4746898b-e2aa-4486-906e-239c4017e4c0}</Project>
       <Name>IP_Web.Service.System</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Ulist\IP_Web.Service.Ulist.csproj">
-      <Project>{120caa5d-52dc-4df7-b024-1f0b37a30b0e}</Project>
-      <Name>IP_Web.Service.Ulist</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup />

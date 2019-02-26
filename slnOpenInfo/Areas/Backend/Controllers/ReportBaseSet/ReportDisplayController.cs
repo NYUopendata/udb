@@ -1,20 +1,16 @@
 ﻿using IP_Web.DataAccess.IP;
 using IP_Web.Domain.ReportBase.Interface;
-using IP_Web.Service.ReportBase.Interface;
 using IP_Web.Service.ReportBase.ViewModel;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using IP_Web.Service.ReportBase;
-using IP_Web.Service.Base.BaseModel;
 using OpenData.Controllers.ReportBase;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using System.Data.Entity;
 using IP_Web.ReportBase;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Domain.Helper.Result;
 
 namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 {
@@ -84,13 +80,13 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
         public ReportDisplayController()
             : this(new ReportDisplayService())
         {
-
         }
+
         public ReportDisplayController(ReportDisplayService service)
             : base(service)
         {
-
         }
+
         public override Result AfterConfirm(ReportDisplayViewModel obj, FormMode mode)
         {
             Result AfterConfirmResult = new Result();
@@ -106,10 +102,12 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
             ///Check
             var ReportGroup = ContextManager.GetObjectSet(new SBR_REPORT_GROUP(), ContextManager.DataAccessIP)
                 .Where(x => x.ACTIVE.Equals("Y"))
-               .Select(x => new { RPT_SEQ = x.RPT_SEQ
-               , REPORT_GROUP_KEY = x.REPORT_GROUP_KEY
-               , GROUP_NAME = x.GROUP_TYPE+"-"+x.GROUP_NAME })
-               .OrderBy(x => x.RPT_SEQ).AsNoTracking().ToList();
+               .Select(x => new
+               {
+                   x.RPT_SEQ,
+                   x.REPORT_GROUP_KEY,
+                   GROUP_NAME = x.GROUP_TYPE + "-" + x.GROUP_NAME
+               }).OrderBy(x => x.RPT_SEQ).AsNoTracking().ToList();
             ViewBag.ReportGroup = new SelectList(ReportGroup, "REPORT_GROUP_KEY", "GROUP_NAME");
             if (BeforeAddorUpdateResult.InnerResults.Count == 0)
                 BeforeAddorUpdateResult.Success = true;

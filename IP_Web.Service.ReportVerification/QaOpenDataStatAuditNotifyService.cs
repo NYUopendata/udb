@@ -1,10 +1,9 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Helper.Result.Interface;
+using IP_Web.Domain.Service.Report;
+using IP_Web.DataAccess.IP;
 using IP_Web.DataAccess.Repository.DbContextFactory;
-using IP_Web.DataAccess.Repository.Interface;
 using IP_Web.Domain.ReportVerification;
-using IP_Web.Domain.System;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.ReportVerification.Interface;
 using IP_Web.Service.ReportVerification.ViewModel;
 using System;
@@ -37,7 +36,7 @@ namespace IP_Web.Service.ReportVerification
             return result;
         }
 
-        public override List<QaOpenDataStatAuditNotifyViewModel> GetAll(Expression<Func<QA_OPENDATA_STAT_AUDIT_NOTIFY, bool>> whereCondition)
+        public override IEnumerable<QaOpenDataStatAuditNotifyViewModel> GetAll(Expression<Func<QA_OPENDATA_STAT_AUDIT_NOTIFY, bool>> whereCondition)
         {
             List<QaOpenDataStatAuditNotifyViewModel> resultTable;
             using (IPEntities db = (IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))

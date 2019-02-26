@@ -1,0 +1,92 @@
+﻿@using OpenData.Helpers
+@using OpenData.Models
+@using IP_Web.Service.System.ViewModel;
+@model StatIscedViewModel
+@*@model LayoutModel*@
+
+@{
+    ViewBag.Title = "以領域查詢-" + Model.ISCED_ID + "學門";
+    Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
+    //ViewBag.Title = "Index";
+    string Dep = "學門";
+    string Class = "學類";
+}
+
+@section MainContent
+{
+    <div class="container">
+        <div class="path">
+            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+                :::
+            </a>
+            網站尋覽列：
+            @*<a href="/OpenData/Index"><i class="fa fa-home" aria-hidden="true"></i>首頁</a>*@
+            <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
+            <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+            <a href="@Url.Action("Discpline_List","Query",new { sDep_ID=Model.ISCED_ID })">@(Model.CHT_NAME)學門</a>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <h2>@Model.CHT_NAME @Dep.ToString()</h2>
+        <hr />
+        @foreach (var Detailed in Model.DetailedList)
+        {
+            <div class="row">
+                <div class="panel panel-success">
+                    <div class="panel-heading">
+                        <h3>@Detailed.CHT_NAME@Class.ToString()</h3>
+                    </div>
+                    <div class="panel-body">
+                        <ul class="list-group">
+                            @foreach (var MoreDetailed in Detailed.DetailedList)
+                            {
+                                @*細學類*@
+                                <li class="list-group-item" style="float: left;margin-left:15px;">
+                                    @Html.ActionLink(MoreDetailed.CHT_NAME, "FindUniversityByISCED", "OpenData"
+                                                   , new { ISCED = "ISCED", DiscplineId = Model.ISCED_ID, DiscplineName = Model.CHT_NAME, ClassId = MoreDetailed.ISCED_ID, ClassName = MoreDetailed.CHT_NAME }
+                                                   , new
+                                                   {
+                                                       title = MoreDetailed.CHT_NAME,
+                                                       data_toggle = "popover",
+                                                       data_trigger = "hover",
+                                                       data_content = MoreDetailed.COMMENT,
+                                                   })
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                    <div class="panel-footer">
+                        <strong>學類說明：</strong>
+                        <span>@Detailed.COMMENT</span>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Scripts
+{
+
+    <script language="javascript" type="text/javascript">
+        $(document).ready(function () {
+            $('[data-toggle="popover"]').popover({ container: 'body' });
+
+        });
+        function SetRoot(id) {
+            //linux opera broswer
+            var $body = (window.opera) ? (document.compatMode == "CSS1Compat" ? $('html') : $('body')) : $('html,body');
+
+            if (id >= 14) {
+                $body.animate({
+                    scrollTop: $('#' + id).offset().top - 250
+                }, 600);
+            };
+
+            return false;
+        }
+    </script>
+
+}

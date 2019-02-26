@@ -2,7 +2,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using IP_Web.ReportBase.ToruCard;
+using IP_Web.Domain.Helper.ToruCard;
+
 namespace IP_Web.Service.Research.OpenData.ToruCard
 {
     public class SirdIndustryCooperativeResearchProjectCardModel : CardModel
@@ -11,10 +12,12 @@ namespace IP_Web.Service.Research.OpenData.ToruCard
         /// 年度
         /// </summary>
         public int Year { get; set; }
+
         /// <summary>
         /// 加總數
         /// </summary>
         public decimal Total { get; set; }
+
         /// <summary>
         /// 定義
         /// </summary>

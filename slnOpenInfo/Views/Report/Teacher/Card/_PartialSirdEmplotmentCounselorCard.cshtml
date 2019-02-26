@@ -1,4 +1,4 @@
-﻿@using IP_Web.Service.Teacher.OpenData.ToruCard;
+﻿@using IP_Web.Domain.Teacher.ServiceLayer.ToruCard;
 @model SirdEmplotmentCounselorCardModel
 <div class="card h-100">
     <div class="card-body">
@@ -6,8 +6,8 @@
             <strong></strong>
             @if (Model.IsEmpty)
             {
-            <strong>輔導人員數</strong>
-            <strong>就業輔導人員數</strong>
+                <strong>輔導人員數</strong>
+                <strong>就業輔導人員數</strong>
                 <br />
                 <span style="font-size:24px"> 無相關數據</span>
             }

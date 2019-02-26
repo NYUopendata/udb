@@ -1,31 +1,18 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Finance.OpenData.Interface;
-using IP_Web.Extension.Pagination;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Finance.OpenData;
-using IP_Web.Service.Finance.OpenData.ViewModel;
-using Newtonsoft.Json;
+﻿using IP_Web.ReportBase.DataRequest;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Finance.ServiceLayer;
+using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using OpenData.Models.PageParameter;
-using System;
-using System.Collections.Generic;
-using System.Web.Mvc;
-using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Finance
 {
-    public class AccountingPrivateTuitionsFeesIncomeController : ReportBaseController<AccountingTuitionsFeesIncomeViewModel, OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW, IAccountingTuitionsFeesIncome>
+    public class AccountingPrivateTuitionsFeesIncomeController : ReportBaseController<AccountingTuitionsFeesIncomeViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public AccountingPrivateTuitionsFeesIncomeController()
-            : this(new AccountingPrivateTuitionsFeesIncomeService())
-        {
-        }
-
-        public AccountingPrivateTuitionsFeesIncomeController(AccountingPrivateTuitionsFeesIncomeService service)
-            : base(service)
+            : base(new ReadOnlyAppReportService<AccountingTuitionsFeesIncomeViewModel>(new AccountingPrivateTuitionsFeesIncomeService()))
         {
         }
 
@@ -37,12 +24,6 @@ namespace OpenData.Controllers.Report.Finance
         public override string FilterForm => "_PartialAccountingPrivateTuitionsFeesIncomeFilter";
 
         public override string RptType => "財務類";
-
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
-
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
         public override string CardForm => "_PartialAccountingTuitionsFeesIncomeCard";
 

@@ -1,14 +1,10 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
-using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Service.System.Interface;
 using IP_Web.DataAccess.Repository.Repository;
 using IP_Web.Service.System;
 using IP_Web.Extension.Pagination;
-using IP_Web.Service.BaseInterface;
 using System.Net;
 using System.Reflection;
 using System.ComponentModel.DataAnnotations;
@@ -18,11 +14,11 @@ using IP_Web.ReportBase.Interface;
 using IP_Web.ReportBase.ActionFilter;
 using IP_Web.ReportBase.FormModel;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.IAuthorzation;
-using OpenData.ActionFilter;
 using OpenData.Models;
 using IP_Web.ReportBase;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Helper.Result.Interface;
+using IP_Web.Domain.Service.Interface;
 
 namespace OpenData.Controllers.ReportBase
 {

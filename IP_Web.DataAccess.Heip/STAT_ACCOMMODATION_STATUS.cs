@@ -33,5 +33,7 @@ namespace IP_Web.DataAccess.Heip
         public string TRX_USER_KEY { get; set; }
         public int TRX_USER_SERIAL_KEY { get; set; }
         public string GRADE { get; set; }
+        public Nullable<int> OUTSIDE_RESIDENCE_MALE { get; set; }
+        public Nullable<int> OUTSIDE_RESIDENCE_FEMALE { get; set; }
     }
 }

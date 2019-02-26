@@ -1,4 +1,4 @@
-﻿@using IP_Web.ReportBase.ExecuteResult
+﻿@using IP_Web.Domain.Helper.Result;
 @model Result
 
 <div class="modal-header">
@@ -6,46 +6,45 @@
     <h4 class="bg-al" id="myModalLabel">  <strong>@Model.Title</strong></h4>
 </div>
 <div class="modal-body">
-        @{ int row = 1;}
-        @foreach (var item in Model.InnerResults)
+    @{ int row = 1;}
+    @foreach (var item in Model.InnerResults)
+    {
+        string levelCss = string.Empty;
+        string IconCss = string.Empty;
+        switch (item.Level)
         {
-            string levelCss = string.Empty;
-            string IconCss = string.Empty;
-            switch(item.Level)
-            {
-                case ResultLevel.Info:
-                    levelCss = "alert-info";
-                    IconCss = "fa-info-circle";
-                    break;
-                case ResultLevel.Success:
-                    levelCss = "alert-success";
-                    IconCss = "fa fa-check";
-                    break;
-                case ResultLevel.Danger:
-                    levelCss = "alert-danger";
-                    IconCss = "fa-times-circle";
-                    break;
-                case ResultLevel.Warning:
-                    levelCss = "alert-warning";
-                    IconCss = "fa fa-warning";
-                    break;
-                default:
-                    levelCss = "alert-info";
-                    IconCss = "fa-info-circle";
-                    break;
-            }
-
-            <div class="alert @levelCss alert-white rounded">
-                <div class="icon">
-                    <i class="fa @IconCss"></i>
-                </div>
-                <strong>@row ：@item.Messages</strong>
-                @*<h3><span>@row ：@item.Messages</span></h3>*@
-            </div>
-            row++;
+            case ResultLevel.Info:
+                levelCss = "alert-info";
+                IconCss = "fa-info-circle";
+                break;
+            case ResultLevel.Success:
+                levelCss = "alert-success";
+                IconCss = "fa fa-check";
+                break;
+            case ResultLevel.Danger:
+                levelCss = "alert-danger";
+                IconCss = "fa-times-circle";
+                break;
+            case ResultLevel.Warning:
+                levelCss = "alert-warning";
+                IconCss = "fa fa-warning";
+                break;
+            default:
+                levelCss = "alert-info";
+                IconCss = "fa-info-circle";
+                break;
         }
-    </div>
+
+        <div class="alert @levelCss alert-white rounded">
+            <div class="icon">
+                <i class="fa @IconCss"></i>
+            </div>
+            <strong>@row ：@item.Messages</strong>
+            @*<h3><span>@row ：@item.Messages</span></h3>*@
+        </div>
+        row++;
+    }
+</div>
 <div class="modal-footer">
     <button class="btn" type="button" data-dismiss="modal">關閉</button>
 </div>
-

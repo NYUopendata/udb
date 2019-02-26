@@ -1,27 +1,18 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Teacher.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Teacher.OpenData;
-using IP_Web.Service.Teacher.OpenData.ViewModel;
+﻿using IP_Web.ReportBase.DataRequest;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Teacher.ServiceLayer;
+using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using System;
-
-//建構Test
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class MoeUniversityOutsideRegularTeacherPayAndRateController : ReportBaseController<MoeUniversityOutsideRegularTeacherPayAndRateViewModel, OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, IMoeUniversityOutsideRegularTeacherPayAndRate>
+    public class MoeUniversityOutsideRegularTeacherPayAndRateController : ReportBaseController<MoeUniversityOutsideRegularTeacherPayAndRateViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public MoeUniversityOutsideRegularTeacherPayAndRateController()
-            : this(new MoeUniversityOutsideRegularTeacherPayAndRateService())
-        {
-        }
-
-        public MoeUniversityOutsideRegularTeacherPayAndRateController(MoeUniversityOutsideRegularTeacherPayAndRateService service)
-            : base(service)
+            : base(new ReadOnlyAppReportService<MoeUniversityOutsideRegularTeacherPayAndRateViewModel>(new MoeUniversityOutsideRegularTeacherPayAndRateService()))
         {
         }
 
@@ -33,12 +24,6 @@ namespace OpenData.Controllers.Report.Teahcer
         public override string FilterForm => "_PartialMoeUniversityOutsideRegularTeacherPayAndRateFilter";
 
         public override string RptType => "教職類";
-
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
-
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
         public override string CardForm => string.Empty;
 

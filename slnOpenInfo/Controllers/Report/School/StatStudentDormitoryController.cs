@@ -1,25 +1,18 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.School.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.School.OpenData;
-using IP_Web.Service.School.OpenData.ViewModel;
+﻿using IP_Web.ReportBase.DataRequest;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.School.ServiceLayer;
+using IP_Web.Domain.School.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using System;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.School
 {
-    public class StatStudentDormitoryController : ReportBaseController<StatStudentDormitoryViewModel, OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW, IStatStudentDormitory>
+    public class StatStudentDormitoryController : ReportBaseController<StatStudentDormitoryViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public StatStudentDormitoryController()
-            : this(new StatStudentDormitoryService())
-        {
-        }
-
-        public StatStudentDormitoryController(StatStudentDormitoryService service)
-            : base(service)
+              : base(new ReadOnlyAppReportService<StatStudentDormitoryViewModel>(new StatStudentDormitoryService()))
         {
         }
 
@@ -31,12 +24,6 @@ namespace OpenData.Controllers.Report.School
         public override string FilterForm => "_PartialStatStudentDormitoryFilter";
 
         public override string RptType => "校務類";
-
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
-
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
         public override string CardForm => string.Empty;
 

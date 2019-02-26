@@ -4,19 +4,16 @@ using IP_Web.Domain.ReportVerification;
 using IP_Web.Service.ReportVerification;
 using IP_Web.Service.ReportVerification.ViewModel;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using System.Linq.Expressions;
-using IP_Web.Domain.ReportVerification.Interface;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using System.Data.Entity;
-using IP_Web.Service.BaseInterface;
 using OpenData.Models;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Helper.Result.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
 {
@@ -124,7 +121,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         {
             IResult result = new Result();
             result.InnerResults.Add(Service.Delete(obj));
-            if (Service.GetAll(x => x.TEACHER_KEY.Equals(obj.TEACHER_KEY)).Count == 0)
+            if (Service.GetAll(x => x.TEACHER_KEY.Equals(obj.TEACHER_KEY)).Count() == 0)
             {
                 QcTeacherExpertiseService qcTeacherExpertise = new QcTeacherExpertiseService();
                 QcTeacherExpertiseViewModel objTeacherExpertise = qcTeacherExpertise.GetSingle(x => x.TEACHER_KEY.Equals(obj.TEACHER_KEY));

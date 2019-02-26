@@ -15,17 +15,17 @@ namespace IP_Web.DataAccess.Heip
     public partial class OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDENT_RATIO_REPORT_VIEW
     {
         public int YEAR { get; set; }
-        public int SEMESTER { get; set; }
         public string BUILD_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_ID { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_ID { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public Nullable<int> TEACHER_COUNT { get; set; }
+        public int TEACHER_COUNT { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
         public Nullable<int> STUDENT_COUNT { get; set; }
         public Nullable<decimal> RATIO { get; set; }
+        public int SEMESTER { get; set; }
     }
 }

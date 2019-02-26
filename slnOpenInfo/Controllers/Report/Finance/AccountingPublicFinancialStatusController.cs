@@ -1,25 +1,18 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Finance.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Finance.OpenData;
-using IP_Web.Service.Finance.OpenData.ViewModel;
+﻿using IP_Web.ReportBase.DataRequest;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Finance.ServiceLayer;
+using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using System;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Finance
 {
-    public class AccountingPublicFinancialStatusController : ReportBaseController<AccountingPublicFinancialStatusViewModel, OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW, IAccountingPublicFinancialStatus>
+    public class AccountingPublicFinancialStatusController : ReportBaseController<AccountingPublicFinancialStatusViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public AccountingPublicFinancialStatusController()
-            : this(new AccountingPublicFinancialStatusService())
-        {
-        }
-
-        public AccountingPublicFinancialStatusController(AccountingPublicFinancialStatusService service)
-            : base(service)
+            : base(new ReadOnlyAppReportService<AccountingPublicFinancialStatusViewModel>(new AccountingPublicFinancialStatusService()))
         {
         }
 
@@ -31,12 +24,6 @@ namespace OpenData.Controllers.Report.Finance
         public override string FilterForm => "_PartialAccountingPublicFinancialStatusFilter";
 
         public override string RptType => "財務類";
-
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
-
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
         public override string CardForm => string.Empty;
 

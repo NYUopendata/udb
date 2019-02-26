@@ -1,24 +1,17 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Teacher.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Teacher.OpenData;
-using IP_Web.Service.Teacher.OpenData.ViewModel;
+﻿using IP_Web.ReportBase.DataRequest;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Teacher.ServiceLayer;
+using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using System;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class SirdUniversityFullTeacherLvUpAndRateController : ReportBaseController<SirdUniversityFullTeacherLvUpAndRateViewModel, OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW, ISirdUniversityFullTeacherLvUpAndRate>
+    public class SirdUniversityFullTeacherLvUpAndRateController : ReportBaseController<SirdUniversityFullTeacherLvUpAndRateViewModel>
     {
         public SirdUniversityFullTeacherLvUpAndRateController()
-            : this(new SirdUniversityFullTeacherLvUpAndRateService())
-        {
-        }
-
-        public SirdUniversityFullTeacherLvUpAndRateController(SirdUniversityFullTeacherLvUpAndRateService service)
-            : base(service)
+            : base(new ReadOnlyAppReportService<SirdUniversityFullTeacherLvUpAndRateViewModel>(new SirdUniversityFullTeacherLvUpAndRateService()))
         {
         }
 
@@ -30,12 +23,6 @@ namespace OpenData.Controllers.Report.Teahcer
         public override string FilterForm => "_PartialSirdUniversityFullTeacherLvUpAndRateFilter";
 
         public override string RptType => "教職類";
-
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
-
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
         public override string CardForm => string.Empty;
 

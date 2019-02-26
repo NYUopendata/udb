@@ -1,31 +1,18 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.School.OpenData.Interface;
-using IP_Web.Extension.Pagination;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.School.OpenData;
-using IP_Web.Service.School.OpenData.ViewModel;
-using Newtonsoft.Json;
+﻿using IP_Web.ReportBase.DataRequest;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.School.ServiceLayer;
+using IP_Web.Domain.School.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using OpenData.Models.PageParameter;
-using System;
-using System.Collections.Generic;
-using System.Web.Mvc;
-using IP_Web.ReportBase.ToruCard;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.School
 {
-    public class StatAccommodationStatusController : ReportBaseController<StatAccommodationStatusViewModel, OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW, IStatAccommodationStatus>
+    public class StatAccommodationStatusController : ReportBaseController<StatAccommodationStatusViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public StatAccommodationStatusController()
-            : this(new StatAccommodationStatusService())
-        {
-        }
-
-        public StatAccommodationStatusController(StatAccommodationStatusService service)
-            : base(service)
+            : base(new ReadOnlyAppReportService<StatAccommodationStatusViewModel>(new StatAccommodationStatusService()))
         {
         }
 
@@ -37,12 +24,6 @@ namespace OpenData.Controllers.Report.School
         public override string FilterForm => "_PartialStatAccommodationStatusFilter";
 
         public override string RptType => "校務類";
-
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
-
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
         public override string CardForm => "_PartialStatAccommodationStatusCard";
 

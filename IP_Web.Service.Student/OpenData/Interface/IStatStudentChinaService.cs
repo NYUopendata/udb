@@ -1,16 +1,9 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Student.OpenData.Interface;
-using IP_Web.Service.Base.BaseInterface;
+﻿using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Student.OpenData.ViewModel;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace IP_Web.Service.Student.OpenData.Interface
 {
-    public interface IStatStudentChinaService : IFilterBaseService<StatStudentChinaViewModel, OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW, IStatStudentChina>
+    public interface IStatStudentChinaService : IReadOnlyReportService<StatStudentChinaViewModel>
     {
     }
 }

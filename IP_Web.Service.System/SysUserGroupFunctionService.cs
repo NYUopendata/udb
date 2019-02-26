@@ -1,8 +1,6 @@
 ﻿using IP_Web.DataAccess.IP;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.System;
-using IP_Web.Service.Base.BaseModel;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
 using System;
@@ -11,6 +9,9 @@ using System.Data.Entity;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using IP_Web.Domain.Service.Report;
+using IP_Web.Domain.Helper.Result.Interface;
+using IP_Web.Domain.Helper.Result;
 
 namespace IP_Web.Service.System
 {
@@ -19,13 +20,13 @@ namespace IP_Web.Service.System
         public SysUserGroupFunctionService()
             : this(new SysUserGroupFunction(), new SysUserGroupFunctionLog())
         {
-
         }
+
         public SysUserGroupFunctionService(SysUserGroupFunction obj, SysUserGroupFunctionLog log)
             : base(obj, log)
         { }
 
-        public override List<SysUserGroupFunctionViewModel> GetAll()
+        public override IEnumerable<SysUserGroupFunctionViewModel> GetAll()
         {
             var functionTable = ContextManager.GetObjectSet(new SYS_B_FUNCTION(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).AsNoTracking().ToList();
             var userGroupTable = ContextManager.GetObjectSet(new SYS_B_USER_GROUP(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).AsNoTracking().ToList();
@@ -51,15 +52,15 @@ namespace IP_Web.Service.System
                                   TRX_USER_NAME = U.USER_NAME,
                                   TRX_DATE = userGroupFunction.TRX_DATE
                               };
-            
+
             return resultTable.ToList();
         }
 
-		public override IResult Validation(SysUserGroupFunctionViewModel entity)
+        public override IResult Validation(SysUserGroupFunctionViewModel entity)
         {
             Result result = new Result();
             result.Success = true;
             return result;
         }
-	}
+    }
 }

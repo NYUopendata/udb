@@ -1,19 +1,12 @@
 ﻿using IP_Web.DataAccess.IP;
-using IP_Web.Domain.ReportBase;
-using IP_Web.Service.ReportBase.Interface;
 using IP_Web.Service.ReportBase.ViewModel;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
-using IP_Web.Service.Base.BaseInterface;
 using IP_Web.Domain.ReportBase.Interface;
 using IP_Web.Service.ReportBase;
-using IP_Web.Service.Base.BaseModel;
 using OpenData.Controllers.ReportBase;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Domain.Helper.Result;
 using IP_Web.ReportBase;
 
 namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
@@ -24,12 +17,11 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
         public ReportImportController()
             : this(new ReportImportService())
         {
-
         }
+
         public ReportImportController(ReportImportService service)
             : base(service)
         {
-
         }
 
         public override string AddNewForm
@@ -39,7 +31,7 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 
         public override string ControllerName
         {
-            get{return "ReportImport"; }
+            get { return "ReportImport"; }
         }
 
         public override string DeleteForm
@@ -84,7 +76,6 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
                 BeforeAddorUpdateResult.Success = true;
             return BeforeAddorUpdateResult;
         }
-
 
         public override Result Initial(FormDataRequest Parameter)
         {

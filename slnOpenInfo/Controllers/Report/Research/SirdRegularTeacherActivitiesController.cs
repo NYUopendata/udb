@@ -1,25 +1,18 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Research.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Research.OpenData;
-using IP_Web.Service.Research.OpenData.ViewModel;
+﻿using IP_Web.ReportBase.DataRequest;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Research.ServiceLayer;
+using IP_Web.Domain.Research.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using System;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Research
 {
-    public class SirdRegularTeacherActivitiesController : ReportBaseController<SirdRegularTeacherActivitiesViewModel, OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW, ISirdRegularTeacherActivities>
+    public class SirdRegularTeacherActivitiesController : ReportBaseController<SirdRegularTeacherActivitiesViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdRegularTeacherActivitiesController()
-            : this(new SirdRegularTeacherActivitiesService())
-        {
-        }
-
-        public SirdRegularTeacherActivitiesController(SirdRegularTeacherActivitiesService service)
-            : base(service)
+             : base(new ReadOnlyAppReportService<SirdRegularTeacherActivitiesViewModel>(new SirdRegularTeacherActivitiesService()))
         {
         }
 
@@ -31,12 +24,6 @@ namespace OpenData.Controllers.Report.Research
         public override string FilterForm => "_PartialSirdRegularTeacherActivitiesFilter";
 
         public override string RptType => "研究類";
-
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
-
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
 
         public override string CardForm => string.Empty;
 

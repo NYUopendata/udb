@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.ReportBase.Interface
 {
-    public interface IEditBaseController<M, T, E> : IBaseController<M, T, E>
+    public interface IEditBaseController<M, T> : IBaseController<M, T>
     {
         M SetSystemValue(M obj, FormMode mode);
     }

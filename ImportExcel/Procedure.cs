@@ -181,6 +181,8 @@ namespace ImportExcel
                     /// 專、兼任教師類別統計表
                     /// </summary>
                     public const string StatUniversityTeacherType = "StatUniversityTeacherType";
+
+                    public const string StatUniversityTeacherStudentRatio = "StatUniversityTeacherStudentRatio";
                 }
 
                 public struct Moe
@@ -260,6 +262,10 @@ namespace ImportExcel
                     /// 校務類8.就學優待減免學雜費補助統計表
                     /// </summary>
                     public const string MOE_TUITION_REMISSION = "MOE_TUITION_REMISSION";
+
+                    public const string TuitionAndMiscellaneousFeesExemption = "TuitionAndMiscellaneousFeesExemption";
+
+                    public const string MoeLectureInfo = "MoeLectureInfo";
                 }
             }
 

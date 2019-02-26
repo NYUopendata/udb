@@ -15,20 +15,20 @@ namespace IP_Web.DataAccess.Heip
     public partial class OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW
     {
         public int YEAR { get; set; }
+        public int SEMESTER { get; set; }
         public string UNIVERSITY_ID { get; set; }
         public string BUILD_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_ID { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public int SEMESTER { get; set; }
         public string HEIP_SYSTEM_ID { get; set; }
         public string HEIP_SYSTEM_NAME { get; set; }
         public string D_5_COUNT { get; set; }
         public string D_6_COUNT { get; set; }
-        public Nullable<decimal> D_7_COUNT { get; set; }
-        public Nullable<decimal> D_8_COUNT { get; set; }
-        public Nullable<decimal> D_9_COUNT { get; set; }
+        public Nullable<int> D_7_COUNT { get; set; }
+        public Nullable<int> D_8_COUNT { get; set; }
+        public Nullable<int> D_9_COUNT { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }

@@ -1,0 +1,114 @@
+﻿using IP_Web.DataAccess.Heip;
+using IP_Web.Domain.Teacher.OpenData;
+using IP_Web.Domain.Teacher.ServiceLayer.Interface;
+using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
+using System.Collections.Generic;
+using System.Linq;
+using IP_Web.Domain.Teacher.ServiceLayer.PageParameter;
+using IP_Web.Domain.Helper.PageParameter;
+using System.Web;
+using IP_Web.Domain.Service.Report;
+
+namespace IP_Web.Domain.Teacher.ServiceLayer
+{
+    public class StatForeignTeacherService : ReadOnlyReportService<StatForeignTeacherViewModel, OPENDATA_STAT_T_FOREIGN_TEACHER_STATISTICS_REPORT_VIEW>
+        , IStatForeignTeacherService
+    {
+        public StatForeignTeacherService() : base(new StatForeignTeacher())
+        {
+        }
+
+        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        {
+            string[] arStats_Items =   {" "
+                                                    , "統計說明"
+                                                    , "一、學年度：係指【學年度】為篩選條件。"
+                                                    , "二、設立別：係指【公立、私立】大學校院等分類。"
+                                                    , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
+                                                    , "四、學校名稱：係指【學校校名】。"
+                                                    , "五、單位名稱：係指【學校院、系、所、學位學程、行政單位部門、處、室、各中心】之名稱。"
+                                                    , "六、各職級外籍專任教師數："
+                                                    ,"1.	專任教師：係指學校依據「教師法」、「教育人員任用條例」、「大學聘任專業技術人員擔任教學辦法」、「國立大學校務基金進用教學人員研究人員及工作人員實施原則」、「專科學校專業及技術教師遴聘辦法」、「學校教職員退休條例」、「學校法人及其所屬私立學校教職員退休撫卹離職資遣條例」、「公立專科以上學校辦理教授副教授延長服務案件處理要點」、學校制定「專任教師基本授課時數」等相關規定聘任之專任教師人數，包括任教中、帶職帶薪、留職停薪及借調到政府單位之專任教師，但不包括借調至他校或民間之專任教師。"
+                                                    ,"2.  外籍專任教師：係指經過正式人事提聘程序聘用者；並具有行政院勞動部之外國人聘僱許可證；若有中華民國國籍之雙重國籍身分教師，亦需有行政院勞動部之外國人聘僱許可證者，始計入外籍教師。若外籍教師符合就業服務法第48條規定，與中華民國境內設有戶籍之國民結婚且獲居留者，則不論有無工作證均可計入。"
+                                                    ,"3.  各職級外籍專任教師數：係指學校依相關規定「聘任」之外籍專任【教授、副教授、助理教授、講師、其他教師】等職級之【男、女】人數。"
+                                                    ,"4.  其他教師：係指學校專任軍訓教官、護理教師、運動教練、86年3月21日前之助教、護理臨床指導教師及其他不具有教授、副教授、助理教授、講師等名義之教師。另資料自106學年起包括運動教練。"
+                                                    ,"5.	本表資料不包括學校聘任來自於大陸、香港、澳門等地區之專任境外教師及僅授課於「附設進修學院及附設進修專校」之專任境外教師。"
+                                                    ,"七、資料來源 ：   資料由【教育部統計處】提供，以每年10月15日為統計基準日。"
+                        };
+            return arStats_Items;
+        }
+
+        public override string[] ExportSheetHeader(string FormName)
+        {
+            return new string[] {FormName
+            ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","單位代碼", "單位名稱", "外籍專任教師-教師總數", "外籍專任教師-教師總數男"
+                    , "外籍專任教師-教師總數女", "外籍專任教師-教授男","外籍專任教師-教授女","外籍專任教師-副教授男","外籍專任教師-副教授女"
+            ,"外籍專任教師-助理教授男","外籍專任教師-助理教授女","外籍專任教師-講師男","外籍專任教師-講師女"
+                    ,"外籍專任教師-其他教師男","外籍專任教師-其他教師女"
+                    //,"專任助理教授以上總人數","專任助理教授以上總人數男","專任助理教授以上總人數女"
+                    //,"專任講師以上總人數","專任講師以上總人數男","專任講師以上總人數女"
+                };
+        }
+
+        public override string[] ExportSheetColumn(bool IsAuthenticated)
+        {
+            string[] columnList = { "YEAR","BUILD_TYPE_NAME","UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID", "ISCED_NAME"
+                        ,"D_5_COUNT","D_6_COUNT","D_7_COUNT","D_8_COUNT","D_9_COUNT","D_10_COUNT","D_11_COUNT","D_12_COUNT","D_13_COUNT"
+                                          ,"D_14_COUNT","D_15_COUNT","D_16_COUNT","D_17_COUNT"
+                                          //,"D_18_COUNT","D_19_COUNT","D_20_COUNT","D_21_COUNT","D_22_COUNT"
+                                          //,"D_23_COUNT"
+                                       };
+            return columnList;
+        }
+
+        public override string ExportSheetFormName => string.Empty;
+
+        public override bool IsReportAuditOperator => true;
+
+        public override IEnumerable<StatForeignTeacherViewModel> FilterExecuting(string Parameter, bool IsAudit)
+        {
+            if (IsAudit)
+                AddCondition(x => x.ACTIVE.Equals("N"));
+            else
+                AddCondition(x => x.ACTIVE.Equals("Y"));
+            if (!string.IsNullOrEmpty(Parameter))
+            {
+                StatForeignTeacherParameterRequest parameters = ParameterTranslate.Deserialize<StatForeignTeacherParameterRequest>(Parameter);
+                if (parameters.Year != null && parameters.Year.Length > 0)
+                    AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
+                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+                    AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
+                    AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
+                    AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+                    AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
+                    AddCondition(x => x.ISCED_ID.StartsWith(parameters.IscedId));
+                if (!string.IsNullOrEmpty(parameters.DepartmentName))
+                {
+                    AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
+                    /// 模糊比對，待修正，需計算字符編輯距離，才能得出最正確結果
+                    //List<string> strArray = new List<string>();
+                    //IEnumerator stringArray = departmentName.GetEnumerator();
+                    //while (stringArray.MoveNext())
+                    //{
+                    //    //政{ 1,1}|\n | 資{ 1,1}|\n | 管{ 1,1}|\n
+                    //    string strregexmatch = "{1,1}|\n";
+                    //    strArray.Add(string.Format("{0}{1}", stringArray.Current.ToString(), strregexmatch));
+                    //}
+                    //string regexparameter = string.Join("|", strArray.ToArray());
+                    //var rx = new Regex(regexparameter, RegexOptions.IgnoreCase);
+
+                    //var deviceIds = FilterDate.Select(x => x.D_4_COUNT).AsEnumerable();
+                    //var matchingIds = deviceIds.Where(name => rx.IsMatch(name)).ToList();
+                    //FilterDate = FilterDate.Where(x => matchingIds.Contains(x.D_4_COUNT));
+                }
+            }
+            _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
+                            .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME);
+            return _FilterResult;
+        }
+    }
+}

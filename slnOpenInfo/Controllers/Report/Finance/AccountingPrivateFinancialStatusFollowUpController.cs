@@ -1,25 +1,18 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Finance.OpenData.Interface;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Finance.OpenData;
-using IP_Web.Service.Finance.OpenData.ViewModel;
+﻿using IP_Web.ReportBase.DataRequest;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Finance.ServiceLayer;
+using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using System;
+using IP_Web.Service.Report;
 
 namespace OpenData.Controllers.Report.Finance
 {
-    public class AccountingPrivateFinancialStatusFollowUpController : ReportBaseController<AccountingPrivateFinancialStatusFollowUpViewModel, OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW, IAccountingPrivateFinancialStatusFollowUp>
+    public class AccountingPrivateFinancialStatusFollowUpController : ReportBaseController<AccountingPrivateFinancialStatusFollowUpViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         public AccountingPrivateFinancialStatusFollowUpController()
-            : this(new AccountingPrivateFinancialStatusFollowUpService())
-        {
-        }
-
-        public AccountingPrivateFinancialStatusFollowUpController(AccountingPrivateFinancialStatusFollowUpService service)
-            : base(service)
+            : base(new ReadOnlyAppReportService<AccountingPrivateFinancialStatusFollowUpViewModel>(new AccountingPrivateFinancialStatusFollowUpService()))
         {
         }
 
@@ -31,13 +24,6 @@ namespace OpenData.Controllers.Report.Finance
         public override string FilterForm => "_PartialAccountingPrivateFinancialStatusFollowUpFilter";
 
         public override string RptType => "財務類";
-
-        public override string FormName => Service.ExportSheetFormName(Convert.ToBoolean(ViewData["IsAuthenticated"]));
-
-        public override string[] SheetHeader => Service.ExportSheetHeader(User.Identity.IsAuthenticated);
-
-        public override string[] SheetColumn => Service.ExportSheetColumn(User.Identity.IsAuthenticated);
-
         public override string CardForm => string.Empty;
 
         public override Result Initial(FormDataRequest Parameter)

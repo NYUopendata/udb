@@ -3,7 +3,7 @@
 }
 @using OpenData.Helpers.UI.Pagination
 @using IP_Web.ReportBase.FormModel
-@using IP_Web.Service.School.OpenData.ViewModel
+@using IP_Web.Domain.School.ServiceLayer.ViewModel;
 @model FormModel<SirdDirectorAndSupervisorListViewModel>
 
 @*@section FormheadingContent
@@ -212,19 +212,10 @@
             <tr>
                 <td><p>任期起迄年月日</p></td>
                 <td>
-                    <p>係指上述身分之【任期起迄年月日】。董事、監察人任期係指：依私立學校法第21條第1項、第23條第2項由法人主管機關核定之任期起迄年月日。公益監察人依學財團法人公益監察人指派辦法第5條，由法人主管機關指派公益監察人之任期。</p>
+                    <p>係指上述身分之【任期起迄年月日】。董事、監察人任期係指：依私立學校法第21條第1項、第23條第2項由法人主管機關核定之任期起迄年月日。公益監察人依學校財團法人公益監察人指派辦法第5條，由法人主管機關指派公益監察人之任期。</p>
                 </td>
             </tr>
-            <tr>
-                <td><p>備註</p></td>
-                <td>
-                    <p>
-                        本表茲因「一貫道崇德學院」之設校法人為「社團法人中華民國一貫道崇德學院教育協會」。依人民團體法相關規定，該法人設有理事、監事等，故無相關董事、監察人資訊。相關理監事請見下列網址：
-                    </p>
-                    <p><a href="http://foundations.olc.tw/foundations/view/5981717e-9814-4b8c-bedb-11e2acb5b862">http://foundations.olc.tw/foundations/view/5981717e-9814-4b8c-bedb-11e2acb5b862</a></p>
-
-                </td>
-            </tr>
+          
             <tr>
                 <td><p>資料來源</p></td>
                 <td>

@@ -869,7 +869,7 @@ namespace ImportExcel
 
         private void button107_Click(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.OpenData.School.Moe.MOE_TUITION_REMISSION);
+            ProcRptImportTime(Procedure.OpenData.School.Moe.TuitionAndMiscellaneousFeesExemption);
         }
 
         private void button108_Click(object sender, EventArgs e)
@@ -1009,6 +1009,21 @@ namespace ImportExcel
         private void button131_Click_1(object sender, EventArgs e)
         {
             ProcRptImportTime(Procedure.OpenData.Student.StuDB.StatStudentRetentionRate);
+        }
+
+        private void button115_Click_1(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.Stat.StatUniversityTeacherStudentRatio);
+        }
+
+        private void button132_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.School.Moe.MOE_TUITION_REMISSION);
+        }
+
+        private void button133_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.School.Moe.MoeLectureInfo);
         }
     }
 }

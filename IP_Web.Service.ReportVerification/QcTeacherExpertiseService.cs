@@ -1,18 +1,16 @@
 ﻿using IP_Web.DataAccess.IP;
 using IP_Web.Domain.ReportVerification.Interface;
-using IP_Web.Service.Base.BaseModel;
 using IP_Web.Service.ReportVerification.Interface;
 using IP_Web.Service.ReportVerification.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using System.Data.Entity;
 using System.Linq.Expressions;
-using IP_Web.Service.Base;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Domain.Service.Report;
+using IP_Web.Domain.Helper.Result.Interface;
+using IP_Web.Domain.Helper.Result;
 
 namespace IP_Web.Service.ReportVerification
 {
@@ -21,8 +19,8 @@ namespace IP_Web.Service.ReportVerification
         public QcTeacherExpertiseService()
             : this(new QcTeacherExpertise(), new QcTeacherExpertiseLog())
         {
-
         }
+
         public QcTeacherExpertiseService(QcTeacherExpertise obj, QcTeacherExpertiseLog log)
             : base(obj, log)
         { }
@@ -33,6 +31,7 @@ namespace IP_Web.Service.ReportVerification
             result.Success = true;
             return result;
         }
+
         private List<QcTeacherExpertiseViewModel> ReadData(Expression<Func<QC_TEACHER_EXPERTISE, bool>> whereCondition)
         {
             List<QcTeacherExpertiseViewModel> resultTable;
@@ -87,15 +86,15 @@ namespace IP_Web.Service.ReportVerification
                 resultTable = query.ToList();
                 db.Dispose();
             }
-            return resultTable;  
+            return resultTable;
         }
 
-        public override List<QcTeacherExpertiseViewModel> GetAll()
+        public override IEnumerable<QcTeacherExpertiseViewModel> GetAll()
         {
-            return ReadData(x=>x.ACTIVE.Equals("Y"));
+            return ReadData(x => x.ACTIVE.Equals("Y"));
         }
 
-        public override List<QcTeacherExpertiseViewModel> GetAll(Expression<Func<QC_TEACHER_EXPERTISE, bool>> whereCondition)
+        public override IEnumerable<QcTeacherExpertiseViewModel> GetAll(Expression<Func<QC_TEACHER_EXPERTISE, bool>> whereCondition)
         {
             return ReadData(whereCondition);
         }
@@ -105,5 +104,5 @@ namespace IP_Web.Service.ReportVerification
             QcTeacherExpertiseViewModel model = this.GetAll(x => x.QC_TEACHER_KEY.Equals(pk)).FirstOrDefault();
             return model;
         }
-	}
+    }
 }

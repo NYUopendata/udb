@@ -1,17 +1,9 @@
 ﻿using IP_Web.Extension.Pagination;
 using IP_Web.ReportBase.Interface;
-using IP_Web.ReportBase.SelectModel;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using IP_Web.ReportBase.DataRequest;
 
 namespace IP_Web.ReportBase.FormModel
 {
-
-
     public class FormModel<T> : IFormModel<T>
     {
         public FormModel()
@@ -20,7 +12,9 @@ namespace IP_Web.ReportBase.FormModel
             //FormArgument = new FormInfo();
             //ViewParameter = new FormParameter();
         }
+
         private IPagination<T> _DataList;
+
         public IPagination<T> DataList
         {
             get { return _DataList; }
@@ -35,10 +29,13 @@ namespace IP_Web.ReportBase.FormModel
                 }
             }
         }
+
         public T Entity { get; set; }
+
         //public FormInfo FormArgument { get; set; }
         //public IFormParameter ViewParameter { get; set; }
         private string _ControllerName;
+
         private string _FormName;
         private bool _IsDetialEditForm;
         private string _EditForm;
@@ -52,6 +49,7 @@ namespace IP_Web.ReportBase.FormModel
         private int _PageNumber;
         private int _PageSize;
         private Dictionary<string, object> _ValueList;
+
         public string DeleteForm
         {
             get
@@ -159,6 +157,7 @@ namespace IP_Web.ReportBase.FormModel
                 _PrimaryKey = value;
             }
         }
+
         public string MasterPrimaryKey
         {
             get
@@ -182,6 +181,7 @@ namespace IP_Web.ReportBase.FormModel
                 _DetialPrimaryKey = value;
             }
         }
+
         public int PageNumber
         {
             get
@@ -220,7 +220,6 @@ namespace IP_Web.ReportBase.FormModel
 
         private string _FilterParameters;
 
-
         public string FilterParameters
         {
             get
@@ -234,6 +233,7 @@ namespace IP_Web.ReportBase.FormModel
         }
 
         private string _RptType;
+
         public string RptType
         {
             get

@@ -1,11 +1,11 @@
-﻿using IP_Web.DataAccess.IP;
-using IP_Web.DataAccess.Repository.DbContextFactory;
+﻿using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Helper.Result.Interface;
+using IP_Web.Domain.Service.Report;
+using IP_Web.DataAccess.IP;
 using IP_Web.Domain.ReportVerification;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Base.BaseModel;
-using IP_Web.Service.Common.Email;
-using IP_Web.Service.Common.Email.Interface;
-using IP_Web.Service.Common.Email.Template;
+using IP_Web.Domain.Common.Email;
+using IP_Web.Domain.Common.Email.Interface;
+using IP_Web.Domain.Common.Email.Template;
 using IP_Web.Service.ReportVerification.Interface;
 using IP_Web.Service.ReportVerification.ViewModel;
 using IP_Web.Service.System;
@@ -39,7 +39,7 @@ namespace IP_Web.Service.ReportVerification
             return result;
         }
 
-        public override List<QaOpenDataCurrentStatusViewModel> GetAll()
+        public override IEnumerable<QaOpenDataCurrentStatusViewModel> GetAll()
         {
             return base.GetAll().OrderBy(x => x.STAT_UNIVERSITY_ID).ToList();
         }
@@ -99,6 +99,33 @@ namespace IP_Web.Service.ReportVerification
         {
             QaOpenDataCurrentStatusViewModel model = this.GetAll(x => x.STAT_UNIVERSITY_ID.Equals(pk)).FirstOrDefault();
             return model;
+        }
+
+        public Result GetUniversityAuditCurrentStatus(string UniversityKey)
+        {
+            Result result = new Result();
+            QaOpenDataCurrentStatusViewModel CurrentStatus = GetAll(x => x.UNIVERSITY_KEY.Equals(UniversityKey)).FirstOrDefault();
+            switch (CurrentStatus.STATUS)
+            {
+                case "Y":
+                    result.Title = "系統訊息";
+                    result.Level = ResultLevel.Success;
+                    result.InnerResults.Add(new Result { Level = ResultLevel.Success, Messages = "資訊公開數據檢核作業完成。" });
+                    result.InnerResults.Add(new Result { Level = ResultLevel.Info, Messages = "請完成後再點選檢核表預覽。" });
+                    result.InnerResults.Add(new Result { Level = ResultLevel.Info, Messages = "列印檔案且核章後上傳系統。" });
+                    break;
+
+                case "N":
+                    result.Success = false;
+                    result.Title = "系統訊息";
+                    result.Level = ResultLevel.Warning;
+                    result.InnerResults.Add(new Result { Level = ResultLevel.Warning, Messages = "資訊公開數據檢核作業尚未完成。" });
+                    result.InnerResults.Add(new Result { Level = ResultLevel.Warning, Messages = string.Format("已完成{0}張，{1}張尚未完成。", CurrentStatus.FINISH_COUNT, CurrentStatus.UNDONE_COUNT) });
+                    result.InnerResults.Add(new Result { Level = ResultLevel.Info, Messages = "請完成後再點選檢核表預覽。" });
+                    result.InnerResults.Add(new Result { Level = ResultLevel.Info, Messages = "列印檔案且核章後上傳系統。" });
+                    break;
+            }
+            return result;
         }
     }
 }

@@ -2,15 +2,13 @@
 using IP_Web.Domain.ReportBase;
 using IP_Web.ReportBase;
 using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Domain.Helper.Result;
 using IP_Web.Service.ReportBase;
 using IP_Web.Service.ReportBase.ViewModel;
 using OpenData.Controllers.ReportBase;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Web;
 using System.Web.Mvc;
 
 namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
@@ -91,12 +89,11 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
         public ReportDisplayContactController()
             : this(new ReportDisplayContactService(), new ReportDisplayContact())
         {
-
         }
+
         public ReportDisplayContactController(ReportDisplayContactService service, ReportDisplayContact entity)
             : base(service, entity)
         {
-
         }
 
         public override Result AfterConfirm(ReportDisplayContactViewModel obj, FormMode mode)

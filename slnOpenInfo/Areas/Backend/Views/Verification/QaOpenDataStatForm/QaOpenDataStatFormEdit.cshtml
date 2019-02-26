@@ -1,11 +1,7 @@
 ﻿@using IP_Web.ReportBase.FormModel;
 @using IP_Web.Service.ReportVerification.ViewModel;
-@using IP_Web.Service.Student.OpenData;
-@using IP_Web.Service.Student.OpenData.ViewModel;
-@using OpenData.Models.PageParameter;
+@using IP_Web.Domain.Helper.PageParameter;
 @using Newtonsoft.Json;
-@using IP_Web.Extension.Pagination
-@using IP_Web.DataAccess.Repository.DbContextFactory;
 @using OpenData.Models;
 @model  FormModel<QaOpenDataStatFormAuditViewModel>
 @{
@@ -68,9 +64,7 @@
                 </div>
             </div>
         </div>
-
     </div>
-
 
     @Html.HiddenFor(p => Model.PageSize, new { id = "PageSize" })
     @Html.HiddenFor(p => Model.PageNumber, new { id = "PageNumber" })
@@ -101,9 +95,7 @@
 
                     <div class="loader" style="margin:0px auto;"></div>
                 </div>
-
             </div>
-
         </div>
     </div>
     <!-- Modal(處理匯出時無資料的情形) -->
@@ -119,16 +111,13 @@
                 <div class="modal-body">
                     <p>所匯出的檔案，無相關統計資料…</p>
                 </div>
-
             </div>
-
         </div>
     </div>
 
 }
 
 @section Scripts {
-
 
     <script type="text/javascript">
         $(function () {

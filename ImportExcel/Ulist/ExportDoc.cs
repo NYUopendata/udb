@@ -1,6 +1,6 @@
 ﻿using GemBox.Document;
 using GemBox.Document.Tables;
-using IP_Web.Damain.Helper.Extension;
+using IP_Web.Domain.Helper.Extension;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -294,7 +294,7 @@ namespace ImportExcel.Ulist
             if (DtUnitAdmin.Rows.Count == 0)
                 return;
             Paragraph OtherScienceManager = new Paragraph(DocumentDmodel,
-                    new Run(DocumentDmodel, "二、其他學術單位及各類中心"))
+                    new Run(DocumentDmodel, "三、其他學術單位及各類中心"))
             { ParagraphFormat = new ParagraphFormat() { Style = GetParagraphStyle("FontSize12"), SpaceBefore = 10, SpaceAfter = 2, LineSpacing = 11, LineSpacingRule = LineSpacingRule.Exactly } };
             TargetSection.Blocks.Add(OtherScienceManager);
             string[] UnitColumnValue = { "ORGAN", "JOB_TITLE", "TEACHER_NAME", "PHONE", "EXTENSION", "FAX", "EMAIL" };

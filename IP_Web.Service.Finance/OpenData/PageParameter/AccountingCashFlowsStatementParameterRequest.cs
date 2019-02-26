@@ -1,4 +1,4 @@
-﻿using IP_Web.ReportBase.DataRequest;
+﻿using IP_Web.Domain.Helper.PageParameter;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,6 +15,6 @@ namespace IP_Web.Service.Finance.OpenData.PageParameter
         public string[] UniversityList { get; set; }
 
         public string UniversityKey { get; set; }
-		public string UniversityId { get;  set; }
-	}
+        public string UniversityId { get; set; }
+    }
 }

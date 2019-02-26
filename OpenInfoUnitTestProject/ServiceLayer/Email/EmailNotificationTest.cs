@@ -1,7 +1,6 @@
-﻿using System;
-using IP_Web.ReportBase.ExecuteResult;
-using IP_Web.Service.Common.Email;
-using IP_Web.Service.Common.Email.Template;
+﻿using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.Common.Email;
+using IP_Web.Domain.Common.Email.Template;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace OpenInfoUnitTestProject.ServiceLayer.Email

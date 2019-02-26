@@ -228,6 +228,7 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\IdentityConfig.cs" />
+    <Compile Include="App_Start\MappingConfig.cs" />
     <Compile Include="App_Start\ReportCacheConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\StartupAuth.cs" />
@@ -238,7 +239,6 @@
     <Compile Include="Areas\Backend\Controllers\ReportBaseSet\ReportDisplayController.cs" />
     <Compile Include="Areas\Backend\Controllers\ReportBaseSet\ReportGroupController.cs" />
     <Compile Include="Areas\Backend\Controllers\ReportBaseSet\ReportImportController.cs" />
-    <Compile Include="Areas\Backend\Controllers\System\DefaultController.cs" />
     <Compile Include="Areas\Backend\Controllers\Account\AccountController.cs" />
     <Compile Include="Areas\Backend\Controllers\System\AccountingWebController.cs" />
     <Compile Include="Areas\Backend\Controllers\Verification\QaOpenDataCurrentStatusController.cs" />
@@ -253,13 +253,11 @@
     <Compile Include="Areas\Backend\Controllers\ReportBaseSet\ReportOperatorController.cs" />
     <Compile Include="Areas\Backend\Models\DigitalSignature.cs" />
     <Compile Include="Areas\Backend\Models\FileOperation.cs" />
-    <Compile Include="Controllers\Audit\Class1.cs" />
     <Compile Include="Controllers\DownloadController.cs" />
     <Compile Include="Controllers\ErrorController.cs" />
     <Compile Include="Controllers\HistoricalController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\OpenDataController.cs" />
-    <Compile Include="Controllers\QueryController.cs" />
     <Compile Include="Controllers\ReportBase\DetailBaseController.cs" />
     <Compile Include="Controllers\ReportBase\EditBaseController.cs" />
     <Compile Include="Controllers\ReportBase\EditFormBaseController.cs" />
@@ -360,7 +358,6 @@
     <Compile Include="Controllers\Report\Teahcer\StatPartTimeTeacherController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatUniversityRegularTeacherController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatRegularTeacherController.cs" />
-    <Compile Include="Areas\Backend\Controllers\System\Class1.cs" />
     <Compile Include="Areas\Backend\Controllers\System\ComboBoxListController.cs" />
     <Compile Include="Areas\Backend\Controllers\System\ComboBoxTypeController.cs" />
     <Compile Include="Areas\Backend\Controllers\System\NoticeController.cs" />
@@ -381,148 +378,25 @@
       <DependentUpon>Global.asax</DependentUpon>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
-    <Compile Include="Helpers\Bible.cs" />
-    <Compile Include="Helpers\DB.cs" />
-    <Compile Include="Helpers\Gem.cs" />
-    <Compile Include="Helpers\Linq_Cmd.cs" />
-    <Compile Include="Helpers\ListHeplers.cs" />
-    <Compile Include="Helpers\PagerHeplers.cs" />
-    <Compile Include="Helpers\Sql.cs" />
-    <Compile Include="Helpers\test.cs" />
+    <Compile Include="Helpers\Config\Log.cs" />
+    <Compile Include="Helpers\ListHelper.cs" />
     <Compile Include="Helpers\UI\Editor\HtmlHelperExtensions.cs" />
     <Compile Include="Helpers\UI\Menu\MvcMenuExtension.cs" />
     <Compile Include="Helpers\UI\Pagination\Pager.cs" />
     <Compile Include="Helpers\UI\Pagination\PaginationExtensions.cs" />
     <Compile Include="Models\AccountViewModels.cs" />
-    <Compile Include="Models\CardModel\Finance\AccountingFinanceUrlCardModel.cs" />
-    <Compile Include="Models\CardModel\Student\SirdContinuingEducationAndExchangeStudentCardModel.cs" />
-    <Compile Include="Models\CardModel\Teacher\StatForeignTeacherCardModel.cs" />
-    <Compile Include="Models\CardModel\Teacher\StatUniversityTeacherStudentRatioCardModel.cs" />
     <Compile Include="Models\ComBoBoxList\SystemComboBoxList.cs" />
     <Compile Include="Models\ComBoBoxList\UniversityList.cs" />
-    <Compile Include="Models\CardModel\CardModel.cs" />
-    <Compile Include="Models\CardModel\Finance\AccountingBalanceSheetCardModel.cs" />
-    <Compile Include="Models\CardModel\Finance\AccountingCashFlowsStatementCardModel.cs" />
-    <Compile Include="Models\CardModel\Finance\AccountingTuitionsFeesIncomeCardModel.cs" />
-    <Compile Include="Models\CardModel\Finance\PrivateAccountingCashFlowsStatementCardModel.cs" />
-    <Compile Include="Models\CardModel\Research\SirdIndustryCooperativeResearchProjectCardModel.cs" />
-    <Compile Include="Models\CardModel\School\SirdAssistancesForStudentResourceCardModel.cs" />
-    <Compile Include="Models\CardModel\School\StatAccommodationStatusCardModel.cs" />
-    <Compile Include="Models\CardModel\Student\SirdStudySituationDoubleMajorCardModel.cs" />
-    <Compile Include="Models\CardModel\Student\SirdStudySituationMinorCardModel.cs" />
-    <Compile Include="Models\CardModel\Student\StatDepartmentRegistrationRateCardModel.cs" />
-    <Compile Include="Models\CardModel\Student\StatDropOutStudentCardModel.cs" />
-    <Compile Include="Models\CardModel\Student\StatForeignStudentCardModel.cs" />
-    <Compile Include="Models\CardModel\Student\StatGraduateStudentCardModel.cs" />
-    <Compile Include="Models\CardModel\Student\StatStudentCardModel.cs" />
-    <Compile Include="Models\CardModel\Student\StatSuspendStudentCardModel.cs" />
-    <Compile Include="Models\CardModel\Student\StatSystemRegistrationRateCardModel.cs" />
-    <Compile Include="Models\CardModel\Student\StatUniversityRegistrationRateCardModel.cs" />
-    <Compile Include="Models\CardModel\Teacher\SirdEmplotmentCounselorCardModel.cs" />
-    <Compile Include="Models\CardModel\Teacher\StatPartTimeTeacherCardModel.cs" />
-    <Compile Include="Models\CardModel\Teacher\StatRegularTeacherCardModel.cs" />
-    <Compile Include="Models\CardModel\Teacher\UniversityRegularTeacherClassHourCardModel.cs" />
     <Compile Include="Models\CustomResult.cs" />
     <Compile Include="Models\CustomResult\ExportResult.cs" />
-    <Compile Include="Models\DataDb.cs" />
-    <Compile Include="Models\ExportModel\GenerateTable.cs" />
-    <Compile Include="Models\FileExport.cs" />
     <Compile Include="Models\IdentityModels.cs" />
     <Compile Include="Models\MenuModel\CreateMenuModel.cs" />
-    <Compile Include="Models\PageParameter\Finance\AccountingPrivateBalanceOfPaymentsParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Finance\AccountingPrivateCapitalExpendituresParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Finance\AccountingPrivateCurrentExpenditureParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Finance\AccountingPrivateFinancialStatusParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Finance\AccountingPrivateFinancialStatusFollowUpParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Finance\AccountingPublicFinancialStatusFollowUpParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Finance\AccountingPublicFinancialStatusParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Finance\AccountingPrivateIncomeParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Finance\AccountingPrivateFinanceRatioParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Finance\AccountingPublicFinanceRatioParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Finance\AccountingFinanceUrlParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Finance\AccountingBalanceSheetParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Finance\AccountingCashFlowsStatementParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Finance\AccountingTuitionsFeesIncomeParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\ParameterTranslate.cs" />
-    <Compile Include="Models\PageParameter\Research\SirdUniversityFullTeacherAndForeignExpertAcadExchangeParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Research\SirdFullTeacherAndForeignExpertAcadExchangeParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Research\SirdUniversityRegularTeacherActivitiesParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Research\SirdRegularTeacherActivitiesParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Research\SirdInternationalAndCorssStraitSeminarParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Research\SirdIndustryCooperativeResearchProjectCaseParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Research\SirdRegularTeacherSurveyProjectFundsParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Research\SirdIndustryCooperativeResearchProjectRatioParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Research\SirdPatentAndAuthorizedCountRatioParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Research\SirdIntellectualPropertyUseParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Research\SirdIndustryCooperativeResearchProjectParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\School\MoeTuitionsFeesWavierParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\School\SirdDirectorAndSupervisorListParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\School\SirdCoursesAndRatioParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\School\SirdIRWebsiteListParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\School\SirdSchoolFeesChargesStandardsParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\School\SirdGraduateEarnParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\School\SirdRequiredElectiveSubjectEarnParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\School\StatLibaryBookInforMationFundingParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\School\SirdTuitionTollCollegeParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\School\SirdAssistancesForStudentParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\School\StatStudentDormitoryParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\School\StatSchoolBuildingsAndAreaParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\School\StatLibaryParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\School\SirdAssistancesForStudentResourceParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\School\StatAccommodationStatusParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\DepartmentRegistrationRateParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\SirdStudySituationInterscholasticParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\StatStudentChinaParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\StatStudentOverseasHKParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\StatStudentForeignParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\ForeignStudentParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\SirdContinuingEducationAndExchangeStudentParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\SirdJointDualTransnationalDegreeParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\SirdJointDualDegreeStudnetParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\SirdProlongedStudyStudentParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\SirdStudySituationDoubleMajorParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\SirdStudySituationMinorParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\StatDropOutStudentParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\SirdJointDualDegreeCaseParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\StatUniversityGraduateStudentParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\StatGraduateStudentParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\StatSuspendStudentParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\StatSystemRegistrationRateParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\StatUniversityRegistrationRateParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\StatUniversityStudentParmeterRequest.cs" />
-    <Compile Include="Models\PageParameter\Student\StudentParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Teacher\SirdEmplotmentCounselorParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Teacher\SirdRegularResearchersParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Teacher\SirdRegularTeacherClassHourParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Teacher\SirdUniversityFullTeacherLvUpAndRateParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Teacher\SirdUniversityOutsideTeacherAndRateParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Teacher\SirdUniversityRegularResearchersParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Teacher\StatUniversityRegularTeacherYearRatioParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Teacher\StatForeignTeacherUniversityParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Teacher\StatForeignTeacherParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Teacher\SirdUniversityUnqualifiedAcadDirectorParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Teacher\StatUniversityTeacherStudentRatioParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Teacher\StatUniversityPartTimeTeacherParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Teacher\StatPartTimeTeacherParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Teacher\StatUniversityRegularTeacherParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\Teacher\StatRegularTeacherParameterRequest.cs" />
-    <Compile Include="Models\PageParameter\TourParameterRequest.cs" />
-    <Compile Include="Models\SelectModel.cs" />
-    <Compile Include="Models\StaticForms.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Models\StatisticalDefinition\ReportDefinition.cs" />
-    <Compile Include="Models\TableSchema.cs" />
     <Compile Include="Models\UserExtended.cs" />
     <Compile Include="Models\ViewEngine\ReportBaseViewEngine.cs" />
-    <Compile Include="Models\ViewModel\BrowseViewModels.cs" />
+    <Compile Include="Models\ViewModel\IndexViewModel.cs" />
     <Compile Include="Models\ViewModel\ErrorModel.cs" />
-    <Compile Include="Models\ViewModel\UniversityListViewModel.cs" />
     <Compile Include="Models\ViewModel\DetailReportListViewModel.cs" />
-    <Compile Include="Models\ViewModel\EduSystemViewModel.cs" />
     <Compile Include="Models\ViewModel\HeipEduSystemViewModel.cs" />
-    <Compile Include="Models\ViewModel\StatISCEDViewModel.cs" />
-    <Compile Include="Models\ViewModel\StatSch_ViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Startup.cs" />
   </ItemGroup>
@@ -2208,7 +2082,6 @@
     <Content Include="Areas\Backend\Views\Shared\Edit.cshtml" />
     <Content Include="Areas\Backend\Views\Shared\EditDetials.cshtml" />
     <Content Include="Areas\Backend\Views\Shared\Error.cshtml" />
-    <Content Include="Areas\Backend\Views\Shared\Grid.cshtml" />
     <Content Include="Areas\Backend\Views\Shared\Index.cshtml" />
     <Content Include="Areas\Backend\Views\Shared\_LayoutGrid.cshtml" />
     <Content Include="Areas\Backend\Views\System\Notice\NoticeAddNew.cshtml" />
@@ -2318,7 +2191,7 @@
     <Content Include="Areas\Backend\Views\Verification\QaOpenDataStatAuditResult\_QaOpenDataStatAuditResultEdit.cshtml" />
     <Content Include="Areas\Backend\Views\Verification\QaOpenDataStatAuditResult\_QaOpenDataStatAuditResultDelete.cshtml" />
     <Content Include="Areas\Backend\Views\Shared\_MessageBox.cshtml" />
-    <Content Include="Views\OpenData\_StatIscedArea.cshtml" />
+    <Content Include="Views\OpenData\_StatISCEDList.cshtml" />
     <Content Include="Views\Report\Finance\_PartialAccountingPrivateCashFlowsStatementFilter.cshtml" />
     <Content Include="Views\Report\Finance\_PartialAccountingPrivateCashFlowsStatementList.cshtml" />
     <Content Include="Scripts\jquery-3.3.1.slim.min.map" />
@@ -2516,7 +2389,7 @@
     <Content Include="Views\Historical\DataDownload_From_105.cshtml" />
     <Content Include="Views\Home\MyView.cshtml" />
     <Content Include="Views\OpenData\Index.cshtml" />
-    <Content Include="Views\OpenData\Introduction.cshtml" />
+    <Content Include="Views\Home\Introduction.cshtml" />
     <Content Include="Views\Report\ReportCategories.cshtml" />
     <Content Include="Views\Report\DetailReportList.cshtml" />
     <Content Include="Views\Report\Student\_PartialStudentReportList.cshtml" />
@@ -2530,12 +2403,12 @@
     <Content Include="Views\Shared\_ResultBaseGrid.cshtml" />
     <Content Include="Views\Report\Student\_PartialStatStudentFilter.cshtml" />
     <Content Include="Views\Shared\_LayoutFormFilter.cshtml" />
-    <Content Include="Views\OpenData\SearchSchoolByArea.cshtml" />
-    <Content Include="Views\OpenData\SearchSchoolByEduSystem.cshtml" />
+    <Content Include="Views\OpenData\FindUniversityByArea.cshtml" />
+    <Content Include="Views\OpenData\FindUniversityByEduSystem.cshtml" />
     <Content Include="Views\OpenData\UniversityList.cshtml" />
     <Content Include="Views\OpenData\StatCardList.cshtml" />
-    <Content Include="Views\Query\Discpline_List.cshtml" />
-    <Content Include="Views\Query\Discpline_To_Sch.cshtml" />
+    <Content Include="Views\OpenData\ISCEDDetailedList.cshtml" />
+    <Content Include="Views\OpenData\FindUniversityByISCED.cshtml" />
     <Content Include="Views\Shared\_PartialUniversityList.cshtml" />
     <Content Include="Views\Report\Student\_PartialStatForeignStudentList.cshtml" />
     <Content Include="Views\Report\Student\_PartialStatForeignStudentFilter.cshtml" />
@@ -2723,9 +2596,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Areas\Backend\Controllers\Import\" />
     <Folder Include="Areas\Backend\Views\Default\" />
-    <Folder Include="Areas\Backend\Views\QaOpenDataCurrentStatus\" />
     <Folder Include="bower_components\datatables.net-bs\css\" />
     <Folder Include="Content\adminBootstrap\Images\" />
     <Folder Include="Uploads\" />
@@ -2752,6 +2623,10 @@
     </COMReference>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
+      <Project>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</Project>
+      <Name>IP_Web.Domain</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">
       <Project>{98c4bac8-a4cf-4cfb-8641-cc021fb997b4}</Project>
       <Name>IP_Web.DataAccess.Heip</Name>
@@ -2804,18 +2679,6 @@
       <Project>{d5257dae-6d14-465d-9da3-0433e0530ec5}</Project>
       <Name>IP_Web.ReportBase</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Base\IP_Web.Service.Base.csproj">
-      <Project>{bca79990-3e39-447d-823e-1a3ebd04ed45}</Project>
-      <Name>IP_Web.Service.Base</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Common\IP_Web.Service.Common.csproj">
-      <Project>{B753336B-F526-4DDD-B494-4E38F317D736}</Project>
-      <Name>IP_Web.Service.Common</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Finance\IP_Web.Service.Finance.csproj">
-      <Project>{8e03d1c5-09cd-4754-ba24-c2640add1ace}</Project>
-      <Name>IP_Web.Service.Finance</Name>
-    </ProjectReference>
     <ProjectReference Include="..\IP_Web.Service.ReportBase\IP_Web.Service.ReportBase.csproj">
       <Project>{87e5c060-8968-44e1-8117-40f646558157}</Project>
       <Name>IP_Web.Service.ReportBase</Name>
@@ -2824,25 +2687,13 @@
       <Project>{d3e3edd7-43f6-4164-a647-c2d2226e3682}</Project>
       <Name>IP_Web.Service.ReportVerification</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Research\IP_Web.Service.Research.csproj">
-      <Project>{c7e261ac-7d43-48ae-bd13-c0766318a2f2}</Project>
-      <Name>IP_Web.Service.Research</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.School\IP_Web.Service.School.csproj">
-      <Project>{7f0c1ac6-617d-45b3-81c4-2505e8cc1b7a}</Project>
-      <Name>IP_Web.Service.School</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Student\IP_Web.Service.Student.csproj">
-      <Project>{0fbb0e87-940f-4ebd-a6cd-bb4d2efc9e40}</Project>
-      <Name>IP_Web.Service.Student</Name>
+    <ProjectReference Include="..\IP_Web.Service.Report\IP_Web.Service.Report.csproj">
+      <Project>{DF0EB843-FD23-4AA7-BEC3-B3FB5002F86D}</Project>
+      <Name>IP_Web.Service.Report</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Service.System\IP_Web.Service.System.csproj">
       <Project>{4746898b-e2aa-4486-906e-239c4017e4c0}</Project>
       <Name>IP_Web.Service.System</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Teacher\IP_Web.Service.Teacher.csproj">
-      <Project>{3bd9fa92-7b62-4ef5-b598-559904e704df}</Project>
-      <Name>IP_Web.Service.Teacher</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

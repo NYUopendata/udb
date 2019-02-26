@@ -1,36 +1,27 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.Student.OpenData;
-using IP_Web.Extension.Pagination;
-using IP_Web.Service.Base.BaseModel;
-using IP_Web.ReportBase.ExecuteResult;
+using IP_Web.Domain.Service.Report;
 using IP_Web.Service.Student.OpenData.Interface;
 using IP_Web.Service.Student.OpenData.ViewModel;
-using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 using IP_Web.Service.Student.OpenData.PageParameter;
-using IP_Web.ReportBase.PageParameter;
-using IP_Web.ReportBase.ToruCard;
+using IP_Web.Domain.Helper.PageParameter;
+using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Service.Student.OpenData.ToruCard;
-using Newtonsoft.Json;
 using System.Web;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Service.Student.OpenData
 {
-    public class StatStudentService : FilterService<StatStudentViewModel, OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW, StatStudent>, IStatStudentService
+    public class StatStudentService : ReadOnlyReportService<StatStudentViewModel, OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW>
+        , IStatStudentService
     {
-        public StatStudentService()
-            : this(new StatStudent())
-        {
-        }
+        private IReportOperatorService ReportOperator => new ReportOperatorService();
+        private IReportDisplayService ReportDisplay => new ReportDisplayService();
 
-        public StatStudentService(StatStudent obj)
-            : base(obj)
+        public StatStudentService() : base(new StatStudent())
         {
         }
 
@@ -56,11 +47,10 @@ namespace IP_Web.Service.Student.OpenData
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(bool IsAuthenticated)
+        public override string[] ExportSheetHeader(string FormName)
         {
-            string[] sheet_header =  {ExportSheetFormName(IsAuthenticated),"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別", "在學學生數小計"
-                    , "在學學生數男", "在學學生數女" };
-            return sheet_header;
+            return new string[] {FormName
+            ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別", "在學學生數小計", "在學學生數男", "在學學生數女" };
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
@@ -70,65 +60,42 @@ namespace IP_Web.Service.Student.OpenData
             return columnList;
         }
 
-        public override string ExportSheetFormName(bool IsAuthenticated)
-        {
-            return "學1-1.正式學籍在學學生人數-以「系(所)」統計";
-        }
+        public override string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
+
+        public override bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
         public override IEnumerable<StatStudentViewModel> FilterExecuting(string Parameter)
         {
+            IEnumerable<StatStudentViewModel> FilterData = base.GetAllbyMemory(ExportSheetFormName, (x => x.ACTIVE.Equals("Y")));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StudentParameterRequest parameters = ParameterTranslate.Deserialize<StudentParameterRequest>(Parameter);
-                if (!string.IsNullOrEmpty(parameters.AuditStatus) && parameters.AuditStatus.Equals("Y"))
-                {
-                    try
-                    {
-                        if (HttpContext.Current.User.Identity.IsAuthenticated)
-                            AddCondition(x => x.ACTIVE.Equals("N"));
-                    }
-                    catch (HttpException)
-                    {
-                        AddCondition(x => x.ACTIVE.Equals("Y"));
-                    }
-                }
-                else
-                    AddCondition(x => x.ACTIVE.Equals("Y"));
+                if (IsReportAuditOperator && (parameters.AuditStatus ?? "N").Equals("Y"))
+                    FilterData = AddCondition(x => x.ACTIVE.Equals("N"));
                 if (parameters.Year != null && parameters.Year.Length > 0)
-                    AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
+                    FilterData = AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                    AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
+                    FilterData = AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
                 if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-                    AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
+                    FilterData = AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
                 if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-                    AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+                    FilterData = AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                    FilterData = AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
                 if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
-                    AddCondition(x => x.ISCED_ID.StartsWith(parameters.IscedId));
+                    FilterData = AddCondition(x => x.ISCED_ID.StartsWith(parameters.IscedId));
                 if (!string.IsNullOrEmpty(parameters.DepartmentName))
-                    AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
+                    FilterData = AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
-                    AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+                    FilterData = AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
                 if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
-                    AddCondition(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
-                base.CurrentPageNumber = parameters.PageNumber;
-                base.CurrentPageSize = parameters.PageSize;
+                    FilterData = AddCondition(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
             }
-            else
-                base.AddCondition(x => x.ACTIVE.Equals("Y"));
-
-            return FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
+            return FilterData.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.SORTING_CODE);
         }
 
-        /// <summary>
-        /// GetTourCard新增高雄科技大學三校判斷，若為三校，則再次篩選統計處學校代碼
-        /// </summary>
-        /// <param name="Card"></param>
-        /// <param name="Parameter"></param>
-        /// <returns></returns>
-        public override CardModel GetTourCard(string Card, string Parameter)
+        public CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<StatStudentViewModel> FilterCard = FilterExecuting(Parameter);
             StatStudentCardModel card = new StatStudentCardModel();

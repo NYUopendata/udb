@@ -1,7 +1,5 @@
 ﻿using IP_Web.DataAccess.IP;
 using IP_Web.Domain.System;
-using IP_Web.Service.Base.BaseModel;
-using IP_Web.ReportBase.ExecuteResult;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
 using System;
@@ -12,6 +10,9 @@ using System.Threading.Tasks;
 using System.Linq.Expressions;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using System.Data.Entity;
+using IP_Web.Domain.Service.Report;
+using IP_Web.Domain.Helper.Result.Interface;
+using IP_Web.Domain.Helper.Result;
 
 namespace IP_Web.Service.System
 {
@@ -20,8 +21,8 @@ namespace IP_Web.Service.System
         public SysStepUserService()
             : this(new SysStepUser(), new SysStepUserLog())
         {
-
         }
+
         public SysStepUserService(SysStepUser obj, SysStepUserLog log)
             : base(obj, log)
         { }
@@ -33,7 +34,7 @@ namespace IP_Web.Service.System
             return result;
         }
 
-        public override List<SysStepUserViewModel> GetAll(Expression<Func<SBRM_STEP_USER, bool>> whereCondition)
+        public override IEnumerable<SysStepUserViewModel> GetAll(Expression<Func<SBRM_STEP_USER, bool>> whereCondition)
         {
             var stepTable = ContextManager.GetObjectSet(new SBRM_STEP(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).AsNoTracking().ToList();
             var userTable = ContextManager.GetObjectSet(new SYS_B_USER(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).AsNoTracking().ToList();
@@ -63,7 +64,6 @@ namespace IP_Web.Service.System
                                   TRX_DATE = stepUser.TRX_DATE,
                                   TRX_USER_KEY = stepUser.USER_KEY,
                                   TRX_USER_SERIAL_KEY = stepUser.TRX_USER_SERIAL_KEY
-
                               };
 
             return resultTable.ToList();
@@ -99,10 +99,9 @@ namespace IP_Web.Service.System
                                   TRX_DATE = stepUser.TRX_DATE,
                                   TRX_USER_KEY = stepUser.USER_KEY,
                                   TRX_USER_SERIAL_KEY = stepUser.TRX_USER_SERIAL_KEY
-
                               };
 
             return resultTable.FirstOrDefault();
         }
-	}
+    }
 }
