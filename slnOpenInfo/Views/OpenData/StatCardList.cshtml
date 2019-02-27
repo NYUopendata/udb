@@ -80,13 +80,13 @@
                                 <li id="StudentClass" class="active">
                                     <a data-toggle="pill" href="#Student_List">學生類</a>
                                 </li>
-                                @if (string.IsNullOrEmpty(Model.EduSystemId))
+                                @if (Model.EduSystemId.Equals("N"))
                                 {
                                     <li id="TeacherClass">
                                         <a data-toggle="pill" href="#Teacher_List">教職類</a>
                                     </li>
                                 }
-                                @if (string.IsNullOrEmpty(Model.IscedId) && string.IsNullOrEmpty(Model.EduSystemId))
+                                @if (Model.IscedId.Equals("N") && Model.EduSystemId.Equals("N"))
                                 {
                                     <li id="ResearchClass">
                                         <a data-toggle="pill" href="#Research_List">研究類</a>
@@ -146,21 +146,21 @@
                                             <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
                                             @*@{Html.RenderAction("TourCard", "StatDropOutStudent", new { Parameter = Parameter });}*@
                                         </div>
-                                        @if (string.IsNullOrEmpty(Model.IscedId) && string.IsNullOrEmpty(Model.EduSystemId))
+                                        @if (Model.IscedId.Equals("N") && Model.EduSystemId.Equals("N"))
                                         {
                                             <div class="col-md-4 mb-4" id="StatUniversityRegistrationRateCard">
                                                 <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
                                                 @*@{Html.RenderAction("TourCard", "StatUniversityRegistrationRate", new { Parameter = Parameter });}*@
                                             </div>
                                         }
-                                        else if (!string.IsNullOrEmpty(Model.IscedId))
+                                        else if (!Model.IscedId.Equals("N"))
                                         {
                                             <div class="col-md-4 mb-4" id="StatDepartmentRegistrationRateCard">
                                                 <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
                                                 @*@{Html.RenderAction("TourCard", "StatDepartmentRegistrationRate", new { Parameter = Parameter });}*@
                                             </div>
                                         }
-                                        else if (!string.IsNullOrEmpty(Model.EduSystemId))
+                                        else if (!Model.EduSystemId.Equals("N"))
                                         {
                                             <div class="col-md-4 mb-4" id="StatSystemRegistrationRateCard">
                                                 <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
@@ -169,7 +169,7 @@
                                         }
                                     </div>
                                 </div>
-                                @if (string.IsNullOrEmpty(Model.EduSystemId))
+                                @if (Model.EduSystemId.Equals("N"))
                                 {
                                     <div id="Teacher_List" class="tab-pane fade">
 
@@ -185,7 +185,7 @@
                                                 @*@{Html.RenderAction("TourCard", "StatPartTimeTeacher", new { Parameter = Parameter });}*@
                                             </div>
 
-                                            @if (string.IsNullOrEmpty(Model.IscedId) && string.IsNullOrEmpty(Model.EduSystemId))
+                                            @if (Model.IscedId.Equals("N") &&Model.EduSystemId.Equals("N"))
                                             {
                                                 <!-- 具專業證照輔導人員 -->
                                                 <div class="col-md-4 mb-4" id="SirdEmplotmentCounselorCard">
@@ -195,7 +195,7 @@
                                             }
                                         </div>
                                         <hr />
-                                        @if (!string.IsNullOrEmpty(Model.IscedId))
+                                        @if (!Model.IscedId.Equals("N"))
                                         {
                                             <!-- 每週授課時數以系統計 -->
                                             @*<div class="row row-eq-height">
@@ -206,7 +206,7 @@
                                                 </div>*@
                                             @*@{Html.RenderAction("TourCard", "SirdRegularTeacherClassHour", new { Parameter = Parameter });}*@
                                         }
-                                        @if (string.IsNullOrEmpty(Model.IscedId) && string.IsNullOrEmpty(Model.EduSystemId))
+                                        @if (Model.IscedId.Equals("N") && Model.EduSystemId.Equals("N"))
                                         {
                                             <div class="row ">
                                                 <!-- 每週授課時數 -->
@@ -219,7 +219,7 @@
                                     </div>
                                 }
 
-                                @if (string.IsNullOrEmpty(Model.IscedId) && string.IsNullOrEmpty(Model.EduSystemId))
+                                @if (Model.IscedId.Equals("N") && Model.EduSystemId.Equals("N"))
                                 {
                                     <div id="Research_List" class="tab-pane fade">
                                         <div class="row">
