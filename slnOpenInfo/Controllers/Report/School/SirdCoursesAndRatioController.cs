@@ -48,7 +48,7 @@ namespace OpenData.Controllers.Report.School
             ViewBag.universityList = DropDownList.GetUniversityList();
 			ViewBag.heipEduSystemList = new SelectList(heipEduSystemList.ToList(), "HEIP_EDU_SYSTEM", "HEIP_EDU_SYSTEM_NAME");
 
-
+			ViewBag.semesterList = DropDownList.GetSemesterList();
 
 			FormModel.Entity = new SirdCoursesAndRatioViewModel();
             if (InitialResult.InnerResults.Count == 0)

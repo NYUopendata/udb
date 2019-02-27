@@ -9,7 +9,10 @@ namespace IP_Web.Domain.School.ServiceLayer.PageParameter
     public class SirdCoursesAndRatioParameterRequest : ParameterRequest
     {
         public string[] Year { get; set; }
-        public string[] BuildType { get; set; }
+
+		public string[] Semester { get; set; }
+
+		public string[] BuildType { get; set; }
         public string[] UniversityType { get; set; }
         public string[] UniversityList { get; set; }
 
