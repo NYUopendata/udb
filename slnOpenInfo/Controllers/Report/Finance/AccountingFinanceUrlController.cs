@@ -35,7 +35,7 @@ namespace OpenData.Controllers.Report.Finance
         public override IEnumerable<AccountingFinanceUrlViewModel> FilterExecuting(string Parameter)
         {
             //取得財4更新時間
-            ViewBag.UpdateTime = FinanceUrl.GetFinUrlUpdateTime();
+            //ViewBag.UpdateTime = FinanceUrl.GetFinUrlUpdateTime();
             return base.FilterExecuting(Parameter);
         }
 
@@ -47,7 +47,7 @@ namespace OpenData.Controllers.Report.Finance
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetPublicUniversityList();
-            ViewBag.UpdateTime = FinanceUrl.GetFinUrlUpdateTime();
+            //ViewBag.UpdateTime = FinanceUrl.GetFinUrlUpdateTime();
 
             FormModel.Entity = new AccountingFinanceUrlViewModel();
             if (InitialResult.InnerResults.Count == 0)
