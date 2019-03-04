@@ -65,7 +65,9 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 SirdStudySituationInterscholasticParameterRequest parameters = ParameterTranslate.Deserialize<SirdStudySituationInterscholasticParameterRequest>(Parameter);
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
-                if (parameters.Semester != null && parameters.Semester.Length > 0)
+				if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+					AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper().ToString()));
+				if (parameters.Semester != null && parameters.Semester.Length > 0)
                     AddCondition(x => parameters.Semester.Contains(x.SEMESTER.ToString()));
                 if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
                     AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
