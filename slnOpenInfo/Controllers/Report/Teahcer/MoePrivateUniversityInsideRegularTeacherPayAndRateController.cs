@@ -40,7 +40,7 @@ namespace OpenData.Controllers.Report.Teahcer
             //ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "DATA_ID", "DATA_NAME");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
-            ViewBag.universityList = DropDownList.GetPrivateUniversityList();
+            ViewBag.universityList = DropDownList.GetPrivateCurrentUniversityList();
 
             FormModel.Entity = new MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel();
             if (InitialResult.InnerResults.Count == 0)

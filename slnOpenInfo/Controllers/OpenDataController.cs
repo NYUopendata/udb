@@ -37,7 +37,7 @@ namespace OpenData.Controllers
             //學類
             BrowseView.StatISCEDLevel2 = StatIsced.GetISCEDbyLevel(2);
             //學校清單
-            BrowseView.UniversityList = UniversityMtl.GetUniversityList();
+            BrowseView.UniversityList = UniversityMtl.GetCurrentUniversityList();
             //地區&縣市
             BrowseView.AreaList = Area.GetAreaList();
             //學制

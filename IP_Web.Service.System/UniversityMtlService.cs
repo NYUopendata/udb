@@ -29,12 +29,17 @@ namespace IP_Web.Service.System
             return GetUniversityList().Where(x => x.BUILD_TYPE.Equals("Private")).ToList();
         }
 
-        public List<UniversityMtlViewModel> GetPublicUniversityList()
+		public List<UniversityMtlViewModel> GetPrivateCurrentUniversityList()
+		{
+			return GetCurrentUniversityList().Where(x => x.BUILD_TYPE.Equals("Private")).ToList();
+		}
+
+		public List<UniversityMtlViewModel> GetPublicUniversityList()
         {
             return GetUniversityList().Where(x => x.BUILD_TYPE.Equals("Public")).ToList();
         }
 
-        public List<UniversityMtlViewModel> GetUniversityList()
+        public List<UniversityMtlViewModel> GetCurrentUniversityList()
         {
             var allowedUniversityType = new[] { "Reg", "Rel", "Tech" };
             var query = GetAll(x => x.ACTIVE.Equals("Y") && x.UNIVERSITY_STATE.Equals("Current") && allowedUniversityType.Contains(x.UNIVERSITY_TYPE))
@@ -42,10 +47,19 @@ namespace IP_Web.Service.System
             return query.ToList();
         }
 
-        public List<UniversityMtlViewModel> GetUniversityList(string KeyWord)
+		public List<UniversityMtlViewModel> GetUniversityList()
+		{
+			var allowedUniversityType = new[] { "Reg", "Rel", "Tech" };
+			var query = GetAll(x => x.ACTIVE.Equals("Y") && x.UNIVERSITY_STATE.Equals("Current") || x.UNIVERSITY_STATE.Equals("Close") && allowedUniversityType.Contains(x.UNIVERSITY_TYPE))
+				.OrderBy(x => x.STAT_UNIVERSITY_ID);
+			return query.ToList();
+		}
+
+
+		public List<UniversityMtlViewModel> GetUniversityList(string KeyWord)
         {
             UniversityMtlViewModel UniversityMtlViewModel = new UniversityMtlViewModel();
-            var query = GetUniversityList();
+            var query = GetCurrentUniversityList();
             //依[學校名稱]取得[學校清單]
             List<string> keywordlist = new List<string>();
             if (!string.IsNullOrEmpty(KeyWord))
@@ -73,5 +87,6 @@ namespace IP_Web.Service.System
             result.Success = true;
             return result;
         }
-    }
+
+	}
 }
