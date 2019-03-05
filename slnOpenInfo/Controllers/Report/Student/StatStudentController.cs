@@ -43,7 +43,9 @@ namespace OpenData.Controllers.Report.Student
             ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
-            ViewBag.universityList = DropDownList.GetUniversityList();
+			var temp = DropDownList.GetCurrentUniversityList().ToList();
+
+			ViewBag.universityList = DropDownList.GetCurrentUniversityList();
             ViewBag.heipEduSystemList = new SelectList(heipEduSystemList.ToList(), "HEIP_EDU_SYSTEM", "HEIP_EDU_SYSTEM_NAME");
 
             FormModel.Entity = new StatStudentViewModel();

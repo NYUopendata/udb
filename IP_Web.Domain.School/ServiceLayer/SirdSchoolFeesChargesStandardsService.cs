@@ -75,6 +75,8 @@ namespace IP_Web.Domain.School.ServiceLayer
                     AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
                 if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
                     AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
+				if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
+					AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
             }

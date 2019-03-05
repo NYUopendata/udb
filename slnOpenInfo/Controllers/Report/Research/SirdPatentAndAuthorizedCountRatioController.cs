@@ -38,7 +38,7 @@ namespace OpenData.Controllers.Report.Research
             //ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "DATA_ID", "DATA_NAME");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
-            ViewBag.universityList = DropDownList.GetUniversityList();
+            ViewBag.universityList = DropDownList.GetCurrentUniversityList();
 
             FormModel.Entity = new SirdPatentAndAuthorizedCountRatioViewModel();
             if (InitialResult.InnerResults.Count == 0)

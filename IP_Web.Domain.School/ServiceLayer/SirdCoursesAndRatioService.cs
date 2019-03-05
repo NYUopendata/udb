@@ -77,7 +77,9 @@ namespace IP_Web.Domain.School.ServiceLayer
                 SirdCoursesAndRatioParameterRequest parameters = ParameterTranslate.Deserialize<SirdCoursesAndRatioParameterRequest>(Parameter);
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
-                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+				if (parameters.Semester != null && parameters.Semester.Length > 0)
+					AddCondition(x => parameters.Semester.Contains(x.SEMESTER.ToString()));
+				if (parameters.BuildType != null && parameters.BuildType.Length > 0)
                     AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
                 if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
                     AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
@@ -85,7 +87,9 @@ namespace IP_Web.Domain.School.ServiceLayer
                     AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-            }
+				if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
+					AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+			}
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID).ThenBy(x => x.ISCED_ID).ThenBy(x => x.SORTING_CODE);
             return _FilterResult;
         }

@@ -22,8 +22,16 @@
             <div class="col-sm-10">
                 @*@Html.DropDownList("ddlPeriodList", ViewBag.PeriodList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "請選擇" })*@
                 <select id="ddlYearList" class="selectpicker" multiple title="請選擇">
-                    <option value="106">106</option>
+                    <option value="107">107</option>
                 </select>
+            </div>
+        </div>
+        <hr />
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="ddlBuildTypeList">學期：</label>
+            <div class="col-sm-10">
+                @Html.DropDownList("ddlsemesterList", ViewBag.semesterList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
+
             </div>
         </div>
         <hr />
@@ -58,10 +66,17 @@
         </div>
         <hr />
         <div class="form-group">
+            <label class="control-label col-sm-2" for="ddlEduSystem">學制班別：</label>
+            <div class="col-sm-10">
+                @Html.DropDownList("ddlEduSystem", ViewBag.heipEduSystemList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
+            </div>
+        </div>
+        <hr />
+        <div class="form-group">
             <div class="col-sm-10 pull-right">
                 <div class="submit">
                     @*<button type="button" class="btn btn-primary" id="QueryData" onclick="QueryData()" title="查詢" value="查詢" />*@
-                    <a href="#"  class="btn btn-primary" id="QueryData"  title="查詢"  onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </a>
+                    <a href="#" class="btn btn-primary" id="QueryData" title="查詢" onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </a>
                 </div>
             </div>
         </div>
@@ -160,15 +175,19 @@
     function GetFilterValue(pagenumber)
     {
         var year = $('#ddlYearList').selectpicker('val');
+        var semester = $('#ddlsemesterList').selectpicker('val');
         var buildType = $('#ddlBuildTypeList').selectpicker('val');
         var universityType = $('#ddlUniversityType').selectpicker('val');
         var universityList = $('#ddluniversityList').selectpicker('val');
+        var eduSystemList = $('#ddlEduSystem').selectpicker('val');
         var pageSize = $("#PageSize").val();
         parameters = JSON.stringify({
             Year: year
+            , Semester: semester
             , BuildType: buildType
             , UniversityType: universityType
             , UniversityList: universityList
+            , EduSystem: eduSystemList
             , PageSize: pageSize
             , PageNumber: pagenumber
         });

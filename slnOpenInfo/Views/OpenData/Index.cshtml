@@ -408,7 +408,7 @@
                                                         <ul>
                                                             @foreach (var PrivateRel in Model.UniversityList)
                                                             {
-                                                                if (PrivateRel.BUILD_TYPE == "Rel" /*&& PrivateTech.UNIVERSITY_TYPE == "Tech"*/)
+                                                                if (PrivateRel.UNIVERSITY_TYPE == "Rel" /*&& PrivateTech.UNIVERSITY_TYPE == "Tech"*/)
                                                                 {
                                                                     <li>
                                                                         @Html.ActionLink(PrivateRel.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new {

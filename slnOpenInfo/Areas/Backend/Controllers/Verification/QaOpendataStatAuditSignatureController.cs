@@ -199,7 +199,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             List<string> SelectedUniversityList = ContextManager.GetObjectSet(new QA_OPENDATA_STAT_AUDIT_SIGNATURE(), ContextManager.DataAccessIP)
                 .Where(x => x.ACTIVE.Equals("Y"))
                 .Select(x => x.UNIVERSITY_KEY).ToList();
-            var UnSelectedUniversityList = UniversityMtl.GetUniversityList().Where(x => !SelectedUniversityList.Contains(x.UNIVERSITY_KEY));
+            var UnSelectedUniversityList = UniversityMtl.GetCurrentUniversityList().Where(x => !SelectedUniversityList.Contains(x.UNIVERSITY_KEY));
             ViewBag.comboUniversity = new SelectList(UnSelectedUniversityList, "UNIVERSITY_KEY", "UNIVERSITY_CHT_NAME");
 
             return BeforeAddorUpdateResult;

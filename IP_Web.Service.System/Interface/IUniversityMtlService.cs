@@ -8,12 +8,16 @@ namespace IP_Web.Service.System.Interface
 {
     public interface IUniversityMtlService : IService<UniversityMtlViewModel, SBRD_UNIVERSITY_MTL, IUniversityMtl>
     {
-        List<UniversityMtlViewModel> GetUniversityList();
+        List<UniversityMtlViewModel> GetCurrentUniversityList();
 
-        List<UniversityMtlViewModel> GetPublicUniversityList();
+		List<UniversityMtlViewModel> GetUniversityList();
+
+		List<UniversityMtlViewModel> GetPublicUniversityList();
 
         List<UniversityMtlViewModel> GetPrivateUniversityList();
 
-        List<UniversityMtlViewModel> GetUniversityList(string KeyWord);
+		List<UniversityMtlViewModel> GetPrivateCurrentUniversityList();
+
+		List<UniversityMtlViewModel> GetUniversityList(string KeyWord);
     }
 }

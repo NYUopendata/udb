@@ -107,7 +107,7 @@ namespace ImportExcel.OpenData.School
             IEnumerator rows = ISheet.GetRowEnumerator();
             List<MoeLectureInfo> requirementList = new List<MoeLectureInfo>();
             UniversityMtlService UniversityMaterial = new UniversityMtlService();
-            List<UniversityMtlViewModel> UniversityList = UniversityMaterial.GetUniversityList();
+            List<UniversityMtlViewModel> UniversityList = UniversityMaterial.GetCurrentUniversityList();
             while (rows.MoveNext())
             {
                 IRow row = (IRow)rows.Current;

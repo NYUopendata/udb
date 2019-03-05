@@ -39,7 +39,7 @@ namespace OpenData.Controllers.Report.Student
             ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
-            ViewBag.universityList = DropDownList.GetUniversityList();
+            ViewBag.universityList = DropDownList.GetCurrentUniversityList();
 
             FormModel.Entity = new StatUniversityRegistrationRateViewModel();
             if (InitialResult.InnerResults.Count == 0)

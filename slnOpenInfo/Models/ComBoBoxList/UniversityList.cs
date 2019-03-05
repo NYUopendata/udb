@@ -19,18 +19,27 @@ namespace OpenData.Models.ComBoBoxList
         public static List<UniversityMtlViewModel> GetUniversityMtlList()
         {
             IUniversityMtlService UniversityMtl = new UniversityMtlService();
-            return UniversityMtl.GetUniversityList();
+            return UniversityMtl.GetCurrentUniversityList();
         }
 
-        public static SelectList GetUniversityList()
+        public static SelectList GetCurrentUniversityList()
         {
             IUniversityMtlService UniversityMtl = new UniversityMtlService();
-            var universityList = UniversityMtl.GetUniversityList().Select(c => new { c.UNIVERSITY_KEY, c.UNIVERSITY_CHT_NAME }).ToList();
+            var universityList = UniversityMtl.GetCurrentUniversityList().Select(c => new { c.UNIVERSITY_KEY, c.UNIVERSITY_CHT_NAME }).ToList();
 
             return new SelectList(universityList, "UNIVERSITY_KEY", "UNIVERSITY_CHT_NAME");
         }
 
-        public static SelectList GetPublicUniversityList()
+		public static SelectList GetUniversityList()
+		{
+			IUniversityMtlService UniversityMtl = new UniversityMtlService();
+			var universityList = UniversityMtl.GetUniversityList().Select(c => new { c.UNIVERSITY_KEY, c.UNIVERSITY_CHT_NAME }).ToList();
+
+			return new SelectList(universityList, "UNIVERSITY_KEY", "UNIVERSITY_CHT_NAME");
+		}
+
+
+		public static SelectList GetPublicUniversityList()
         {
             IUniversityMtlService UniversityMtl = new UniversityMtlService();
             var universityList = UniversityMtl.GetPublicUniversityList().Select(c => new { c.UNIVERSITY_KEY, c.UNIVERSITY_CHT_NAME }).ToList();
@@ -45,6 +54,22 @@ namespace OpenData.Models.ComBoBoxList
 
             return new SelectList(universityList, "UNIVERSITY_KEY", "UNIVERSITY_CHT_NAME");
         }
+		
+		public static SelectList GetPrivateCurrentUniversityList()
+		{
+			IUniversityMtlService UniversityMtl = new UniversityMtlService();
+			var universityList = UniversityMtl.GetPrivateCurrentUniversityList().Select(c => new { c.UNIVERSITY_KEY, c.UNIVERSITY_CHT_NAME }).ToList();
+
+			return new SelectList(universityList, "UNIVERSITY_KEY", "UNIVERSITY_CHT_NAME");
+		}
+
+
+		public static SelectList GetSemesterList()
+		{
+			var Semester = new[] { "1", "2"};
+
+			return new SelectList(Semester);
+		}
 
         public static List<HeipEduSystemViewModel> GetHeipEduSystemList()
         {

@@ -17,7 +17,7 @@
             {
                 if (report.DEPLAY_ON_OPENDATA == "Current" ) //未登入顯示限制開放表冊
                 {
-                    if (report.REPORT_NAME.Contains("近3年"))//近3年數據不匯出
+                    if (report.REPORT_NAME.Contains("近3"))//近3年數據不匯出
                     {
                         <tr>
                             <td><a href="@Url.Action("Index", report.REPORT_ID)">@report.REPORT_NAME</a></td>
