@@ -36,8 +36,10 @@ namespace IP_Web.Service.System
 
 		public List<UniversityMtlViewModel> GetPublicUniversityList()
         {
-            return GetUniversityList().Where(x => x.BUILD_TYPE.Equals("Public")).ToList();
-        }
+			var query = GetUniversityList().Where(x => x.BUILD_TYPE.Equals("Public")&&!x.UNIVERSITY_TYPE.Equals("Air")&&!x.UNIVERSITY_CHT_NAME.Contains("市立"));
+			return query.ToList();
+
+		}
 
         public List<UniversityMtlViewModel> GetCurrentUniversityList()
         {
