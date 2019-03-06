@@ -286,7 +286,7 @@ namespace OpenData.Controllers.ReportBase
 
         public ActionResult CreateUniversityList(string[] BuildType, string[] UniversityType)
         {
-            IEnumerable<UniversityMtlViewModel> resultTable = DropDownList.GetUniversityMtlList();
+            IEnumerable<UniversityMtlViewModel> resultTable = DropDownList.GetCurrentUniversityMtlList();
 
             if (BuildType != null)
                 resultTable = resultTable.Where(x => BuildType.Contains(x.BUILD_TYPE.ToUpper()));

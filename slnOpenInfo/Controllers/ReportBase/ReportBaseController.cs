@@ -265,9 +265,16 @@ namespace OpenData.Controllers.ReportBase
             }
         }
 
-        public ActionResult CreateUniversityList(string[] BuildType, string[] UniversityType)
+        public ActionResult CreateUniversityList(string[] BuildType, string[] UniversityType, string RptType )
         {
-            IEnumerable<UniversityMtlViewModel> resultTable = DropDownList.GetUniversityMtlList();
+			
+			IEnumerable<UniversityMtlViewModel> resultTable;
+			if (RptType == "財務類")
+			{
+				resultTable = DropDownList.GetUniversityMtlList();
+			}
+			else
+				resultTable = DropDownList.GetCurrentUniversityMtlList();
 
             if (BuildType != null)
                 resultTable = resultTable.Where(x => BuildType.Contains(x.BUILD_TYPE.ToUpper()));

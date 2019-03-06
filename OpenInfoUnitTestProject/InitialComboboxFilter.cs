@@ -74,7 +74,7 @@ namespace OpenInfoUnitTestProject
 
         private string[] GetUniversityList()
         {
-            return DropDownList.GetUniversityMtlList().Select(x => x.UNIVERSITY_KEY).ToArray();
+            return DropDownList.GetCurrentUniversityMtlList().Select(x => x.UNIVERSITY_KEY).ToArray();
         }
 
         private string[] GetEduSystem()
