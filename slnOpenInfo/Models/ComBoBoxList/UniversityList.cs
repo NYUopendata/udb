@@ -16,13 +16,25 @@ namespace OpenData.Models.ComBoBoxList
 {
     public class DropDownList
     {
-        public static List<UniversityMtlViewModel> GetUniversityMtlList()
+        public static List<UniversityMtlViewModel> GetCurrentUniversityMtlList()
         {
             IUniversityMtlService UniversityMtl = new UniversityMtlService();
             return UniversityMtl.GetCurrentUniversityList();
         }
 
-        public static SelectList GetCurrentUniversityList()
+		public static List<UniversityMtlViewModel> GetUniversityMtlList()
+		{
+			IUniversityMtlService UniversityMtl = new UniversityMtlService();
+			return UniversityMtl.GetUniversityList();
+		}
+
+		public static List<UniversityMtlViewModel> GetPublicUniversityMtlList()
+		{
+			IUniversityMtlService UniversityMtl = new UniversityMtlService();
+			return UniversityMtl.GetPublicUniversityList();
+		}
+
+		public static SelectList GetCurrentUniversityList()
         {
             IUniversityMtlService UniversityMtl = new UniversityMtlService();
             var universityList = UniversityMtl.GetCurrentUniversityList().Select(c => new { c.UNIVERSITY_KEY, c.UNIVERSITY_CHT_NAME }).ToList();
