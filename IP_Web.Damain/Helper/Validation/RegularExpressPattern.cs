@@ -12,7 +12,7 @@ namespace IP_Web.Domain.Helper.Validation
 
         public const string StatUniversityIdFormat = @"^[0-9][AR][0-9]{2}+$|^[0-9]+$";
 
-        public const string DateTimeNumberFormat = @" ^\d{5}$";
+        public const string DateTimeNumberFormat = @"^\d{5}$";
 
         public const string AdDateTimeFormat = @"^((19|20)?[0-9]{2}[- \/.](0?[1-9]|1[012])[- \/.](0?[1-9]|[12][0-9]|3[01]))*$";
 
