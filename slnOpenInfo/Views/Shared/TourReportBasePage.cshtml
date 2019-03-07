@@ -57,11 +57,11 @@
             {
                 <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("Discpline_List","Query",new { sDep_ID=Param.IscedId.Substring(0, 3) })">@(IscednarrowName)學門</a>
+                <a href="@Url.Action("ISCEDDetailedList","OpenData",new { ISCEDId=Param.IscedId.Substring(0, 3) })">@(IscednarrowName)學門</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("Discpline_To_Sch","Query",new { Dis_ID=Param.IscedId.Substring(0, 3),Dis_Name="N",sClass_ID=Param.IscedId,sClass_Name=Param.IscedName })">@(Param.IscedName)細學類</a>
+                <a href="@Url.Action("FindUniversityByISCED","OpenData",new { DiscplineId=Param.IscedId.Substring(0, 3),DiscplineName="N",ClassId=Param.IscedId,ClassName=Param.IscedName })">@(Param.IscedName)細學類</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("ISCEDStatCardList","OpenData",new {
+                <a href="@Url.Action("StatCardList","OpenData",new {
                         CardType = "ISCED",
                                     UNIVERSITY_NAME =Param.UniversityName,
                                     UNIVERSITY_ID = Param.UniversityId,
@@ -78,9 +78,9 @@
             {
                 <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Degree" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("SearchSchoolByEduSystem","OpenData",new { HEIP_SYSTEM_ID=Param.EduSystemId, HEIP_SYSTEM_NAME=Param.EduSystemName})">@Param.EduSystemName</a>
+                <a href="@Url.Action("FindUniversityByEduSystem","OpenData",new { HEIP_SYSTEM_ID=Param.EduSystemId, HEIP_SYSTEM_NAME=Param.EduSystemName})">@Param.EduSystemName</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("EduSystemStatCardList","OpenData",new {
+                <a href="@Url.Action("StatCardList","OpenData",new {
                      CardType = "EduSystem",
                                     UNIVERSITY_NAME =Param.UniversityName,
                                     UNIVERSITY_ID = Param.UniversityId,
@@ -97,9 +97,9 @@
             {
                 <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Area" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以地區查詢)</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("SearchSchoolByArea","OpenData",new { City_id= Param.AreaId,City_name=Param.AreaName})">@(Param.AreaName)</a>
+                <a href="@Url.Action("FindUniversityByArea","OpenData",new { City_id= Param.AreaId,City_name=Param.AreaName})">@(Param.AreaName)</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("AreaStatCardList","OpenData",new {
+                <a href="@Url.Action("StatCardList","OpenData",new {
                      CardType = "Area",
                                     UNIVERSITY_NAME =Param.UniversityName,
                                     UNIVERSITY_ID = Param.UniversityId,
