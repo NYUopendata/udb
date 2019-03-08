@@ -27,6 +27,12 @@ namespace OpenData.Models.ComBoBoxList
 			IUniversityMtlService UniversityMtl = new UniversityMtlService();
 			return UniversityMtl.GetUniversityList();
 		}
+		public static List<UniversityMtlViewModel> GetPrivateUniversityMtlList()
+		{
+			IUniversityMtlService UniversityMtl = new UniversityMtlService();
+			return UniversityMtl.GetPrivateUniversityList();
+		}
+
 
 		public static List<UniversityMtlViewModel> GetPublicUniversityMtlList()
 		{
@@ -83,7 +89,15 @@ namespace OpenData.Models.ComBoBoxList
 			return new SelectList(Semester);
 		}
 
-        public static List<HeipEduSystemViewModel> GetHeipEduSystemList()
+		public static SelectList GetTypeList()
+		{
+			var Type = new[] { "監察人", "董事", "公益監察人" };
+
+			return new SelectList(Type);
+		}
+
+
+		public static List<HeipEduSystemViewModel> GetHeipEduSystemList()
         {
             List<HeipEduSystemViewModel> HeipSystemList;
             using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SYS_HEIP_EDU_SYSTEM"))
