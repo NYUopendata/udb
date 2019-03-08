@@ -39,9 +39,13 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public override string[] ExportSheetHeader(string FormName)
         {
-            int Year = 0;
+            int Year = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", FormName), x => x.ACTIVE.Equals("Y")).FirstOrDefault().YEAR;
             if (IsReportAuditOperator)
-                Year = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", FormName), x => x.ACTIVE.Equals("N")).FirstOrDefault().YEAR;
+			{
+				var query = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", FormName), x => x.ACTIVE.Equals("N"));
+				if (query.Count() > 0)
+					Year = query.FirstOrDefault().YEAR;				
+			}               
             else
                 Year = GetAllbyMemory(FormName, (x => x.ACTIVE.Equals("Y"))).FirstOrDefault().YEAR;
 

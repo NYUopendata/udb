@@ -38,21 +38,25 @@ namespace IP_Web.Domain.School.ServiceLayer
 
         public override string[] ExportSheetHeader(string FormName)
         {
-            int Year = 0;
-            if (IsReportAuditOperator)
-                Year = GetAllbyMemory(FormName, (x => x.ACTIVE.Equals("N"))).FirstOrDefault().YEAR;
+			int Year = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", FormName), x => x.ACTIVE.Equals("Y")).FirstOrDefault().YEAR;
+			if (IsReportAuditOperator)
+			{
+				var query = GetAllbyMemory(FormName, (x => x.ACTIVE.Equals("N")));
+				if (query.Count() > 0)
+					Year = query.FirstOrDefault().YEAR;
+			}
             else
                 Year = GetAllbyMemory(FormName, (x => x.ACTIVE.Equals("Y"))).FirstOrDefault().YEAR;
             string[] sheet_header =  {FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+                        ,string.Format("{0}學年度購買圖書經費",Year-1)
+                        ,string.Format("{0}學年度學生數",Year-1)
+                        ,string.Format("{0}學年度每生平均圖書經費",Year-1)
                         ,string.Format("{0}學年度購買圖書經費",Year-2)
                         ,string.Format("{0}學年度學生數",Year-2)
                         ,string.Format("{0}學年度每生平均圖書經費",Year-2)
                         ,string.Format("{0}學年度購買圖書經費",Year-3)
                         ,string.Format("{0}學年度學生數",Year-3)
                         ,string.Format("{0}學年度每生平均圖書經費",Year-3)
-                        ,string.Format("{0}學年度購買圖書經費",Year-4)
-                        ,string.Format("{0}學年度學生數",Year-4)
-                        ,string.Format("{0}學年度每生平均圖書經費",Year-4)
                         ,"近3學年度購買圖書經費之平均"};
             return sheet_header;
         }
