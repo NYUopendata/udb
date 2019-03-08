@@ -91,7 +91,7 @@ namespace OpenData.Models.ComBoBoxList
 
 		public static SelectList GetTypeList()
 		{
-			var Type = new[] { "監察人", "董事", "公益監察人" };
+			var Type = new[] { "董事", "監察人","公益監察人" };
 
 			return new SelectList(Type);
 		}
