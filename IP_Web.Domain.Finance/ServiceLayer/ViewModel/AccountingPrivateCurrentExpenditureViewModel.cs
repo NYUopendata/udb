@@ -31,92 +31,92 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
         
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "金額")]
-        public decimal D_5_COUNT { get; set; }
+        public decimal PERSONNEL { get; set; }
 
         [DisplayFormat(DataFormatString = "	{0}")]
         [Display(Name = "%")]
-        public decimal D_6_COUNT { get; set; }
+        public decimal PERSONNEL_PERCENT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "金額")]
-        public decimal D_7_COUNT { get; set; }
+        public decimal AGENCY { get; set; }
         
         //[DisplayFormat(DataFormatString = "	{0}%")]
         [DisplayFormat(DataFormatString = "	{0}")]
         [Display(Name = "%")]
-        public decimal D_8_COUNT { get; set; }
+        public decimal AGENCY_PERCENT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "金額")]
-        public decimal D_9_COUNT { get; set; }
+        public decimal DEPRECIATION { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
         [DisplayFormat(DataFormatString = "	{0}")]
         [Display(Name = "%")]
-        public decimal D_10_COUNT { get; set; }
+        public decimal DEPRECIATION_PERCENT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "金額")]
-        public decimal D_11_COUNT { get; set; }
+        public decimal SCHOLARSHIP { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
         [DisplayFormat(DataFormatString = "	{0}")]
         [Display(Name = "%")]
-        public decimal D_12_COUNT { get; set; }
+        public decimal SCHOLARSHIP_PERCENT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "金額")]
-        public decimal D_13_COUNT { get; set; }
+        public decimal SUBSIDIZE { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
         [DisplayFormat(DataFormatString = "	{0}")]
         [Display(Name = "%")]
-        public decimal D_14_COUNT { get; set; }
+        public decimal SUBSIDIZE_PERCENT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "金額")]
-        public decimal D_15_COUNT { get; set; }
+        public decimal MAINTENANCE { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
         [DisplayFormat(DataFormatString = "	{0}")]
         [Display(Name = "%")]
-        public decimal D_16_COUNT { get; set; }
+        public decimal MAINTENANCE_PERCENT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "金額")]
-        public decimal D_17_COUNT { get; set; }
+        public decimal INTEREST_EXPENSE { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
         [DisplayFormat(DataFormatString = "	{0}")]
         [Display(Name = "%")]
-        public decimal D_18_COUNT { get; set; }
+        public decimal INTEREST_EXPENSE_PERCENT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "金額")]
-        public decimal D_19_COUNT { get; set; }
+        public decimal INVESTMENT_LOSS { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
         [DisplayFormat(DataFormatString = "	{0}")]
         [Display(Name = "%")]
-        public decimal D_20_COUNT { get; set; }
+        public decimal INVESTMENT_LOSS_PERCENT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "金額")]
-        public decimal D_21_COUNT { get; set; }
+        public decimal OTHER { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
         [DisplayFormat(DataFormatString = "	{0}")]
         [Display(Name = "%")]
-        public decimal D_22_COUNT { get; set; }
+        public decimal OTHER_PERCENT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "金額")]
-        public decimal D_23_COUNT { get; set; }
+        public decimal TOTAL { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
         [DisplayFormat(DataFormatString = "	{0}")]
         [Display(Name = "%")]
-        public decimal D_24_COUNT { get; set; }
+        public decimal TOTAL_PERCENT { get; set; }
 
         
 

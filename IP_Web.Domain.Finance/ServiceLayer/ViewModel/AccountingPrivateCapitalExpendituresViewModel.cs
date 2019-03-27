@@ -31,31 +31,31 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
         
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "機械儀器及設備")]
-        public decimal D_5_COUNT { get; set; }
+        public decimal EQUIPMENT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "圖書及博物")]
-        public decimal D_6_COUNT { get; set; }
+        public decimal LIBEARY { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "無形資產")]
-        public decimal D_7_COUNT { get; set; }
+        public decimal INTANGIBLE { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "土地及土地改良物")]
-        public decimal D_8_COUNT { get; set; }
+        public decimal LAND { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "房屋及建築")]
-        public decimal D_9_COUNT { get; set; }
+        public decimal BUILDING { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "其他動產及不動產")]
-        public decimal D_10_COUNT { get; set; }
+        public decimal OTHER { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "合計")]
-        public decimal D_11_COUNT { get; set; }
+        public decimal TOTAL { get; set; }
         
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

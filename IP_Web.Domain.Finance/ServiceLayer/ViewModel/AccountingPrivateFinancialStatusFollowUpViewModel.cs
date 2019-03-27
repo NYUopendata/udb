@@ -33,16 +33,16 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
         public string AUDIT_RANGE { get; set; }
  
         [Display(Name = "未發現重大異常情形")]
-        public string D_5_COUNT { get; set; }
+        public string NO_ABNORMALITIES { get; set; }
 
         [Display(Name = "須持續追蹤改善(交易循環；建議改進事項、更正事項、收回事項、其他事項；件)")]
-        public string  D_6_COUNT { get; set; }
+        public string CONTINUOUS_TRACKING { get; set; }
 
         [Display(Name = "本部持續追蹤改善結果說明")]
-        public string D_7_COUNT { get; set; }
+        public string IMPROVED_RESULTS_DESCRIPTION { get; set; }
 
         [Display(Name = "備註")]
-        public string D_8_COUNT { get; set; }
+        public string COMMENT { get; set; }
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

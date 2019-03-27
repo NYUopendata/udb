@@ -53,10 +53,13 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR"/*, "BUILD_TYPE_NAME"*/, "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-                        , "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT"
-                        , "D_10_COUNT", "D_11_COUNT", "D_12_COUNT", "D_13_COUNT", "D_14_COUNT", "D_15_COUNT", "D_16_COUNT", "D_17_COUNT", "D_18_COUNT", "D_19_COUNT"
-                        , "D_20_COUNT", "D_21_COUNT", "D_22_COUNT", "D_23_COUNT", "D_24_COUNT"
-                };
+                        , "PERSONNEL", "PERSONNEL_PERCENT", "AGENCY", "AGENCY_PERCENT"
+						, "DEPRECIATION", "DEPRECIATION_PERCENT", "SCHOLARSHIP", "SCHOLARSHIP_PERCENT"
+						, "SUBSIDIZE", "SUBSIDIZE_PERCENT", "MAINTENANCE", "MAINTENANCE_PERCENT"
+						, "INTEREST_EXPENSE", "INTEREST_EXPENSE_PERCENT"
+						, "INVESTMENT_LOSS", "INVESTMENT_LOSS_PERCENT"
+						, "OTHER", "OTHER_PERCENT", "TOTAL", "TOTAL_PERCENT"
+				};
             return columnList;
         }
 

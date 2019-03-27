@@ -43,9 +43,9 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", /*"BUILD_TYPE_NAME"*/ "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT"
-                        , "D_10_COUNT", "D_11_COUNT"
-                };
+            string[] columnList = { "YEAR", /*"BUILD_TYPE_NAME"*/ "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
+					, "EQUIPMENT", "LIBEARY", "INTANGIBLE", "LAND", "BUILDING", "OTHER", "TOTAL"
+				};
             return columnList;
         }
 

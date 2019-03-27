@@ -51,13 +51,13 @@
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
                     <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_5_COUNT)
+                        @Html.DisplayNameFor(model => model.Entity.TUITION_INCOME)
                     </th>
                     <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_6_COUNT)
+                        @Html.DisplayNameFor(model => model.Entity.TOTAL_INCOME)
                     </th>
                     <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_7_COUNT)
+                        @Html.DisplayNameFor(model => model.Entity.INCOME_PERCENT)
                     </th>
                 </tr>
             </thead>
@@ -88,13 +88,13 @@
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
                                 <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.D_5_COUNT)
+                                    @Html.DisplayFor(modelItem => item.TUITION_INCOME)
                                 </td>
                                 <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.D_6_COUNT)
+                                    @Html.DisplayFor(modelItem => item.TOTAL_INCOME)
                                 </td>
                                 <td class="text-right">
-                                    @String.Format("{0:#,##0.###}", item.D_7_COUNT)
+                                    @String.Format("{0:#,##0.###}", item.INCOME_PERCENT)
                                 </td>
                             </tr>
                         }
