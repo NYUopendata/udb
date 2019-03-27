@@ -21,22 +21,22 @@ namespace IP_Web.DataAccess.Heip
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public Nullable<decimal> D_5_COUNT { get; set; }
-        public Nullable<decimal> D_6_COUNT { get; set; }
-        public Nullable<decimal> D_7_COUNT { get; set; }
-        public Nullable<decimal> D_8_COUNT { get; set; }
-        public Nullable<decimal> D_9_COUNT { get; set; }
-        public Nullable<decimal> D_10_COUNT { get; set; }
-        public Nullable<decimal> D_11_COUNT { get; set; }
-        public Nullable<decimal> D_12_COUNT { get; set; }
-        public Nullable<decimal> D_13_COUNT { get; set; }
-        public Nullable<decimal> D_14_COUNT { get; set; }
-        public Nullable<decimal> D_15_COUNT { get; set; }
-        public Nullable<decimal> D_16_COUNT { get; set; }
-        public Nullable<decimal> D_17_COUNT { get; set; }
-        public Nullable<decimal> D_18_COUNT { get; set; }
-        public Nullable<decimal> D_19_COUNT { get; set; }
-        public Nullable<decimal> D_20_COUNT { get; set; }
+        public Nullable<decimal> TUITION { get; set; }
+        public Nullable<decimal> TUITION_PERCENT { get; set; }
+        public Nullable<decimal> INDUSTRY { get; set; }
+        public Nullable<decimal> INDUSTRY_PERCENT { get; set; }
+        public Nullable<decimal> GRANTS { get; set; }
+        public Nullable<decimal> GRANTS_PERCENT { get; set; }
+        public Nullable<decimal> RECEIVED { get; set; }
+        public Nullable<decimal> RECEIVED_PERCENT { get; set; }
+        public Nullable<decimal> INTEREST { get; set; }
+        public Nullable<decimal> INTEREST_PERCENT { get; set; }
+        public Nullable<decimal> INVEST { get; set; }
+        public Nullable<decimal> INVEST_PERCENT { get; set; }
+        public Nullable<decimal> OTHER { get; set; }
+        public Nullable<decimal> OTHER_PERCENT { get; set; }
+        public Nullable<decimal> TOTAL { get; set; }
+        public Nullable<decimal> TOTAL_PERCENT { get; set; }
         public string ACTIVE { get; set; }
         public int SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }

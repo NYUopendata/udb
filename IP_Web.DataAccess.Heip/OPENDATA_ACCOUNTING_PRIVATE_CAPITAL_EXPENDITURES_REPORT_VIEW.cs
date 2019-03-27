@@ -21,13 +21,13 @@ namespace IP_Web.DataAccess.Heip
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public Nullable<decimal> D_5_COUNT { get; set; }
-        public Nullable<decimal> D_6_COUNT { get; set; }
-        public Nullable<decimal> D_7_COUNT { get; set; }
-        public Nullable<decimal> D_8_COUNT { get; set; }
-        public Nullable<decimal> D_9_COUNT { get; set; }
-        public Nullable<decimal> D_10_COUNT { get; set; }
-        public Nullable<decimal> D_11_COUNT { get; set; }
+        public Nullable<decimal> EQUIPMENT { get; set; }
+        public Nullable<decimal> LIBEARY { get; set; }
+        public Nullable<decimal> INTANGIBLE { get; set; }
+        public Nullable<decimal> LAND { get; set; }
+        public Nullable<decimal> BUILDING { get; set; }
+        public Nullable<decimal> OTHER { get; set; }
+        public Nullable<decimal> TOTAL { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }

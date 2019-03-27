@@ -4968,9 +4968,9 @@
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="D_5_COUNT" Type="decimal" Precision="15" Scale="0" />
-          <Property Name="D_6_COUNT" Type="decimal" Precision="15" Scale="0" />
-          <Property Name="D_7_COUNT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="LIABILITIES" Type="decimal" Precision="15" Scale="0" />
+          <Property Name="ASSETS" Type="decimal" Precision="15" Scale="0" />
+          <Property Name="BALANCE_PERCENT" Type="decimal" Precision="10" Scale="2" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
@@ -4988,7 +4988,6 @@
             <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
-            <PropertyRef Name="D_10_COUNT" />
           </Key>
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="YEAR_TYPE" Type="varchar" MaxLength="12" Nullable="false" />
@@ -4998,12 +4997,12 @@
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="D_5_COUNT" Type="decimal" Precision="15" Scale="0" />
-          <Property Name="D_6_COUNT" Type="decimal" Precision="15" Scale="0" />
-          <Property Name="D_7_COUNT" Type="decimal" Precision="15" Scale="0" />
-          <Property Name="D_8_COUNT" Type="decimal" Precision="15" Scale="0" />
-          <Property Name="D_10_COUNT" Type="varchar" MaxLength="30" Nullable="false" />
-          <Property Name="D_9_COUNT" Type="decimal" Precision="15" Scale="0" />
+          <Property Name="AVAILABLE_FUNDS" Type="decimal" Precision="15" Scale="0" />
+          <Property Name="BUSINESS" Type="decimal" Precision="15" Scale="0" />
+          <Property Name="INVESTMENT" Type="decimal" Precision="15" Scale="0" />
+          <Property Name="FINANCING" Type="decimal" Precision="15" Scale="0" />
+          <Property Name="REMITTANCE_SPREAD" Type="varchar" MaxLength="30" />
+          <Property Name="TOTAL" Type="decimal" Precision="15" Scale="0" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
@@ -5034,38 +5033,6 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_PRODUCTION.dbo.OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
-        <EntityType Name="OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME">
-          <Key>
-            <PropertyRef Name="RPT_SEQ" />
-            <PropertyRef Name="WEB_ADDRESS_KEY" />
-            <PropertyRef Name="WEB_ADDRESS_SERIAL_KEY" />
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="DATA_SOURCE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-            <PropertyRef Name="WEB_ADDRESS" />
-            <PropertyRef Name="HAVE_DATA" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="TRX_DATE" />
-            <PropertyRef Name="TRX_USER_KEY" />
-            <PropertyRef Name="TRX_USER_SERIAL_KEY" />
-            
-          </Key>
-          <Property Name="RPT_SEQ" Type="int" Nullable="false" />
-          <Property Name="WEB_ADDRESS_KEY" Type="varchar" MaxLength="12" Nullable="false" />
-          <Property Name="WEB_ADDRESS_SERIAL_KEY" Type="int" Nullable="false" />
-          <Property Name="YEAR" Type="int" Nullable="false" />
-          <Property Name="DATA_SOURCE" Type="varchar" MaxLength="12" Nullable="false" />
-          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
-          <Property Name="WEB_ADDRESS" Type="varchar" MaxLength="500" Nullable="false" />
-          <Property Name="HAVE_DATA" Type="varchar" MaxLength="1" Nullable="false" />
-          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
-          <Property Name="TRX_DATE" Type="varchar" MaxLength="19" Nullable="false" />
-          <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
-          <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
-          <Property Name="UPDATE_TIME" Type="varchar" MaxLength="9" Nullable="false" />
-        </EntityType>
-        <!--產生期間發現錯誤:
 警告 6002: 資料表/檢視 'HEIP_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW">
           <Key>
@@ -5077,19 +5044,18 @@
             <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
           </Key>
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="4" Nullable="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="12" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="D_5_COUNT" Type="decimal" Precision="15" Scale="0" />
-          <Property Name="D_6_COUNT" Type="decimal" Precision="15" Scale="0" />
-          <Property Name="D_7_COUNT" Type="decimal" Precision="15" Scale="0" />
-          <Property Name="D_8_COUNT" Type="varchar" MaxLength="3" />
+          <Property Name="INCOME" Type="decimal" Precision="15" Scale="0" />
+          <Property Name="EXPENDITURE" Type="decimal" Precision="15" Scale="0" />
+          <Property Name="SURPLUS_OR_DEFICIT" Type="decimal" Precision="15" Scale="0" />
+          <Property Name="ACCUMULATION_SURPLUS_OR_DEFICIT" Type="varchar" MaxLength="3" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
@@ -5114,13 +5080,13 @@
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="D_5_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_6_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_7_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_8_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_9_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_10_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_11_COUNT" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="EQUIPMENT" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="LIBEARY" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="INTANGIBLE" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="LAND" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="BUILDING" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="OTHER" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="TOTAL" Type="decimal" Precision="10" Scale="0" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
@@ -5136,35 +5102,34 @@
             <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
           </Key>
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="4" Nullable="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="12" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="D_5_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_6_COUNT" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="D_7_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_8_COUNT" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="D_9_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_10_COUNT" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="D_11_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_12_COUNT" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="D_13_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_14_COUNT" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="D_15_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_16_COUNT" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="D_17_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_18_COUNT" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="D_19_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_20_COUNT" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="D_21_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_22_COUNT" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="D_23_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_24_COUNT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="PERSONNEL" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="PERSONNEL_PERCENT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="AGENCY" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="AGENCY_PERCENT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="DEPRECIATION" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="DEPRECIATION_PERCENT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="SCHOLARSHIP" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="SCHOLARSHIP_PERCENT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="SUBSIDIZE" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="SUBSIDIZE_PERCENT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="MAINTENANCE" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="MAINTENANCE_PERCENT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="INTEREST_EXPENSE" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="INTEREST_EXPENSE_PERCENT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="INVESTMENT_LOSS" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="INVESTMENT_LOSS_PERCENT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="OTHER" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="OTHER_PERCENT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="TOTAL" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="TOTAL_PERCENT" Type="decimal" Precision="10" Scale="2" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
@@ -5180,14 +5145,8 @@
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="ACTIVE" />
-            
+            <PropertyRef Name="SORTING_CODE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
-            <PropertyRef Name="D_5_COUNT_LIGHT" />
-            <PropertyRef Name="D_6_COUNT_LIGHT" />
-            <PropertyRef Name="D_7_COUNT_LIGHT" />
-            <PropertyRef Name="D_8_COUNT_LIGHT" />
-            <PropertyRef Name="D_9_COUNT_LIGHT" />
-            <PropertyRef Name="D_10_COUNT_LIGHT" />
           </Key>
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
@@ -5196,19 +5155,19 @@
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="D_5_COUNT" Type="decimal" Precision="38" Scale="2" />
-          <Property Name="D_5_COUNT_LIGHT" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="D_6_COUNT" Type="decimal" Precision="38" Scale="2" />
-          <Property Name="D_6_COUNT_LIGHT" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="D_7_COUNT" Type="decimal" Precision="38" Scale="2" />
-          <Property Name="D_7_COUNT_LIGHT" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="D_8_COUNT" Type="decimal" Precision="38" Scale="2" />
-          <Property Name="D_8_COUNT_LIGHT" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="D_9_COUNT" Type="decimal" Precision="38" Scale="2" />
-          <Property Name="D_9_COUNT_LIGHT" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="D_10_COUNT" Type="decimal" Precision="38" Scale="2" />
-          <Property Name="D_10_COUNT_LIGHT" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="D_11_COUNT" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="ACCUMULATED_DEFICIT" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="ACCUMULATED_DEFICIT_LIGHT" Type="varchar" MaxLength="20" />
+          <Property Name="ASSET_EFFICIENCY" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="ASSET_EFFICIENCY_LIGHT" Type="varchar" MaxLength="20" />
+          <Property Name="TUITION_INCOME" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="TUITION_INCOME_LIGHT" Type="varchar" MaxLength="20" />
+          <Property Name="CASH_FLOW" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="CASH_FLOW_LIGHT" Type="varchar" MaxLength="20" />
+          <Property Name="QUICK_RATIO" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="QUICK_RATIO_LIGHT" Type="varchar" MaxLength="20" />
+          <Property Name="LIABILITIES" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="LIABILITIES_LIGHT" Type="varchar" MaxLength="20" />
+          <Property Name="DEBT_INDEX" Type="decimal" Precision="38" Scale="2" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="SORTING_CODE" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
@@ -5224,7 +5183,7 @@
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="AUDIT_RANGE" />
-            <PropertyRef Name="D_5_COUNT" />
+            <PropertyRef Name="NO_ABNORMALITIES" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
             <PropertyRef Name="COUNT" />
@@ -5237,44 +5196,13 @@
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="12" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
           <Property Name="AUDIT_RANGE" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="D_5_COUNT" Type="varchar" MaxLength="1" Nullable="false" />
-          <Property Name="D_6_COUNT" Type="varchar" MaxLength="400" />
-          <Property Name="D_7_COUNT" Type="varchar" MaxLength="400" />
-          <Property Name="D_8_COUNT" Type="varchar" MaxLength="400" />
+          <Property Name="NO_ABNORMALITIES" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="CONTINUOUS_TRACKING" Type="varchar" MaxLength="400" />
+          <Property Name="IMPROVED_RESULTS_DESCRIPTION" Type="varchar" MaxLength="400" />
+          <Property Name="COMMENT" Type="varchar" MaxLength="400" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="COUNT" Type="int" Nullable="false" />
-        </EntityType>
-        <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
-        <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="D_5_COUNT" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="SORTING_CODE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="int" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="D_5_COUNT" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="D_6_COUNT" Type="int" />
-          <Property Name="D_7_COUNT" Type="varchar" MaxLength="400" />
-          <Property Name="D_8_COUNT" Type="varchar" MaxLength="400" />
-          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
-          <Property Name="SORTING_CODE" Type="int" Nullable="false" />
-          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
 警告 6002: 資料表/檢視 'HEIP_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
@@ -5298,22 +5226,22 @@
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="D_5_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_6_COUNT" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="D_7_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_8_COUNT" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="D_9_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_10_COUNT" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="D_11_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_12_COUNT" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="D_13_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_14_COUNT" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="D_15_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_16_COUNT" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="D_17_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_18_COUNT" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="D_19_COUNT" Type="decimal" Precision="10" Scale="0" />
-          <Property Name="D_20_COUNT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="TUITION" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="TUITION_PERCENT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="INDUSTRY" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="INDUSTRY_PERCENT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="GRANTS" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="GRANTS_PERCENT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="RECEIVED" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="RECEIVED_PERCENT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="INTEREST" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="INTEREST_PERCENT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="INVEST" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="INVEST_PERCENT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="OTHER" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="OTHER_PERCENT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="TOTAL" Type="decimal" Precision="10" Scale="0" />
+          <Property Name="TOTAL_PERCENT" Type="decimal" Precision="10" Scale="2" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="SORTING_CODE" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
@@ -5329,21 +5257,20 @@
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="ACTIVE" />
-            
+            <PropertyRef Name="SORTING_CODE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
           </Key>
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="4" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="4" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="D_5_COUNT" Type="decimal" Precision="6" Scale="2" />
-          <Property Name="D_6_COUNT" Type="decimal" Precision="6" Scale="2" />
-          <Property Name="D_7_COUNT" Type="decimal" Precision="6" Scale="2" />
-          <Property Name="D_8_COUNT" Type="decimal" Precision="6" Scale="2" />
+          <Property Name="TOTALINCOME_RATE" Type="decimal" Precision="6" Scale="2" />
+          <Property Name="DEBTS_RATE" Type="decimal" Precision="6" Scale="2" />
+          <Property Name="QUICK_RATE" Type="decimal" Precision="6" Scale="2" />
+          <Property Name="CASHFLOW_RATE" Type="decimal" Precision="6" Scale="2" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="SORTING_CODE" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
@@ -5359,7 +5286,7 @@
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="AUDIT_RANGE" />
-            <PropertyRef Name="D_5_COUNT" />
+            <PropertyRef Name="NONE" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
           </Key>
@@ -5371,50 +5298,15 @@
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="12" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
           <Property Name="AUDIT_RANGE" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="D_5_COUNT" Type="varchar" MaxLength="1" Nullable="false" />
-          <Property Name="D_6_COUNT" Type="int" />
-          <Property Name="D_7_COUNT" Type="int" />
-          <Property Name="D_8_COUNT" Type="int" />
-          <Property Name="D_9_COUNT" Type="int" />
-          <Property Name="D_10_COUNT" Type="int" />
-          <Property Name="D_11_COUNT" Type="varchar" MaxLength="400" />
-          <Property Name="D_12_COUNT" Type="varchar" MaxLength="400" />
+          <Property Name="NONE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="IMPROVE" Type="int" />
+          <Property Name="REVISE" Type="int" />
+          <Property Name="RECOVER" Type="int" />
+          <Property Name="INQUIRY" Type="int" />
+          <Property Name="OTHER" Type="int" />
+          <Property Name="RESULT" Type="varchar" MaxLength="400" />
+          <Property Name="COMMENT" Type="varchar" MaxLength="400" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
-          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
-        </EntityType>
-        <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
-        <EntityType Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="D_5_COUNT" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="SORTING_CODE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="int" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="D_5_COUNT" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="D_6_COUNT" Type="int" />
-          <Property Name="D_7_COUNT" Type="int" />
-          <Property Name="D_8_COUNT" Type="int" />
-          <Property Name="D_9_COUNT" Type="int" />
-          <Property Name="D_10_COUNT" Type="int" />
-          <Property Name="D_11_COUNT" Type="int" />
-          <Property Name="D_12_COUNT" Type="varchar" MaxLength="400" />
-          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
-          <Property Name="SORTING_CODE" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
@@ -5440,9 +5332,9 @@
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="D_5_COUNT" Type="decimal" Precision="15" Scale="0" />
-          <Property Name="D_6_COUNT" Type="decimal" Precision="15" Scale="0" />
-          <Property Name="D_7_COUNT" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="TUITION_INCOME" Type="decimal" Precision="15" Scale="0" />
+          <Property Name="TOTAL_INCOME" Type="decimal" Precision="15" Scale="0" />
+          <Property Name="INCOME_PERCENT" Type="decimal" Precision="10" Scale="2" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
@@ -8607,7 +8499,7 @@
           <Property Name="HEIP_SYSTEM_NAME" Type="nvarchar" MaxLength="12" />
           <Property Name="D_5_COUNT" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="D_6_COUNT" Type="varchar" MaxLength="100" Nullable="false" />
-          <Property Name="D_7_COUNT" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="D_7_COUNT" Type="varchar" MaxLength="250" Nullable="false" />
           <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
@@ -10203,9 +10095,9 @@
     [OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
     [OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW].[D_5_COUNT] AS [D_5_COUNT], 
-    [OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
-    [OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
+    [OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW].[LIABILITIES] AS [LIABILITIES], 
+    [OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW].[ASSETS] AS [ASSETS], 
+    [OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW].[BALANCE_PERCENT] AS [BALANCE_PERCENT], 
     [OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW] AS [OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW]</DefiningQuery>
@@ -10220,12 +10112,12 @@
     [OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
     [OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW].[D_5_COUNT] AS [D_5_COUNT], 
-    [OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
-    [OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
-    [OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW].[D_8_COUNT] AS [D_8_COUNT], 
-    [OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW].[D_10_COUNT] AS [D_10_COUNT], 
-    [OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW].[D_9_COUNT] AS [D_9_COUNT], 
+    [OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW].[AVAILABLE_FUNDS] AS [AVAILABLE_FUNDS], 
+    [OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW].[BUSINESS] AS [BUSINESS], 
+    [OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW].[INVESTMENT] AS [INVESTMENT], 
+    [OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW].[FINANCING] AS [FINANCING], 
+    [OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW].[REMITTANCE_SPREAD] AS [REMITTANCE_SPREAD], 
+    [OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW].[TOTAL] AS [TOTAL], 
     [OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW] AS [OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW]</DefiningQuery>
@@ -10244,23 +10136,6 @@
     [OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW] AS [OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
-          <EntitySet Name="OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME" EntityType="Self.OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME" store:Type="Views" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME].[RPT_SEQ] AS [RPT_SEQ], 
-    [OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME].[WEB_ADDRESS_KEY] AS [WEB_ADDRESS_KEY], 
-    [OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME].[WEB_ADDRESS_SERIAL_KEY] AS [WEB_ADDRESS_SERIAL_KEY], 
-    [OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME].[YEAR] AS [YEAR], 
-    [OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME].[DATA_SOURCE] AS [DATA_SOURCE], 
-    [OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
-    [OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME].[WEB_ADDRESS] AS [WEB_ADDRESS], 
-    [OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME].[HAVE_DATA] AS [HAVE_DATA], 
-    [OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME].[ACTIVE] AS [ACTIVE], 
-    [OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME].[TRX_DATE] AS [TRX_DATE], 
-    [OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME].[TRX_USER_KEY] AS [TRX_USER_KEY], 
-    [OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME].[TRX_USER_SERIAL_KEY] AS [TRX_USER_SERIAL_KEY], 
-    [OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME].[UPDATE_TIME] AS [UPDATE_TIME]
-    FROM [dbo].[OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME] AS [OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME]</DefiningQuery>
-          </EntitySet>
           <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW" EntityType="Self.OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW].[YEAR] AS [YEAR], 
@@ -10270,10 +10145,10 @@
     [OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
     [OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW].[D_5_COUNT] AS [D_5_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW].[D_8_COUNT] AS [D_8_COUNT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW].[INCOME] AS [INCOME], 
+    [OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW].[EXPENDITURE] AS [EXPENDITURE], 
+    [OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW].[SURPLUS_OR_DEFICIT] AS [SURPLUS_OR_DEFICIT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW].[ACCUMULATION_SURPLUS_OR_DEFICIT] AS [ACCUMULATION_SURPLUS_OR_DEFICIT], 
     [OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW] AS [OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW]</DefiningQuery>
@@ -10287,13 +10162,13 @@
     [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
     [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW].[D_5_COUNT] AS [D_5_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW].[D_8_COUNT] AS [D_8_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW].[D_9_COUNT] AS [D_9_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW].[D_10_COUNT] AS [D_10_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW].[D_11_COUNT] AS [D_11_COUNT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW].[EQUIPMENT] AS [EQUIPMENT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW].[LIBEARY] AS [LIBEARY], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW].[INTANGIBLE] AS [INTANGIBLE], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW].[LAND] AS [LAND], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW].[BUILDING] AS [BUILDING], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW].[OTHER] AS [OTHER], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW].[TOTAL] AS [TOTAL], 
     [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW] AS [OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW]</DefiningQuery>
@@ -10307,26 +10182,26 @@
     [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
     [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_5_COUNT] AS [D_5_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_8_COUNT] AS [D_8_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_9_COUNT] AS [D_9_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_10_COUNT] AS [D_10_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_11_COUNT] AS [D_11_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_12_COUNT] AS [D_12_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_13_COUNT] AS [D_13_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_14_COUNT] AS [D_14_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_15_COUNT] AS [D_15_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_16_COUNT] AS [D_16_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_17_COUNT] AS [D_17_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_18_COUNT] AS [D_18_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_19_COUNT] AS [D_19_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_20_COUNT] AS [D_20_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_21_COUNT] AS [D_21_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_22_COUNT] AS [D_22_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_23_COUNT] AS [D_23_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[D_24_COUNT] AS [D_24_COUNT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[PERSONNEL] AS [PERSONNEL], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[PERSONNEL_PERCENT] AS [PERSONNEL_PERCENT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[AGENCY] AS [AGENCY], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[AGENCY_PERCENT] AS [AGENCY_PERCENT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[DEPRECIATION] AS [DEPRECIATION], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[DEPRECIATION_PERCENT] AS [DEPRECIATION_PERCENT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[SCHOLARSHIP] AS [SCHOLARSHIP], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[SCHOLARSHIP_PERCENT] AS [SCHOLARSHIP_PERCENT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[SUBSIDIZE] AS [SUBSIDIZE], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[SUBSIDIZE_PERCENT] AS [SUBSIDIZE_PERCENT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[MAINTENANCE] AS [MAINTENANCE], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[MAINTENANCE_PERCENT] AS [MAINTENANCE_PERCENT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[INTEREST_EXPENSE] AS [INTEREST_EXPENSE], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[INTEREST_EXPENSE_PERCENT] AS [INTEREST_EXPENSE_PERCENT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[INVESTMENT_LOSS] AS [INVESTMENT_LOSS], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[INVESTMENT_LOSS_PERCENT] AS [INVESTMENT_LOSS_PERCENT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[OTHER] AS [OTHER], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[OTHER_PERCENT] AS [OTHER_PERCENT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[TOTAL] AS [TOTAL], 
+    [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[TOTAL_PERCENT] AS [TOTAL_PERCENT], 
     [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW] AS [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW]</DefiningQuery>
@@ -10340,19 +10215,19 @@
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[D_5_COUNT] AS [D_5_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[D_5_COUNT_LIGHT] AS [D_5_COUNT_LIGHT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[D_6_COUNT_LIGHT] AS [D_6_COUNT_LIGHT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[D_7_COUNT_LIGHT] AS [D_7_COUNT_LIGHT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[D_8_COUNT] AS [D_8_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[D_8_COUNT_LIGHT] AS [D_8_COUNT_LIGHT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[D_9_COUNT] AS [D_9_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[D_9_COUNT_LIGHT] AS [D_9_COUNT_LIGHT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[D_10_COUNT] AS [D_10_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[D_10_COUNT_LIGHT] AS [D_10_COUNT_LIGHT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[D_11_COUNT] AS [D_11_COUNT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[ACCUMULATED_DEFICIT] AS [ACCUMULATED_DEFICIT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[ACCUMULATED_DEFICIT_LIGHT] AS [ACCUMULATED_DEFICIT_LIGHT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[ASSET_EFFICIENCY] AS [ASSET_EFFICIENCY], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[ASSET_EFFICIENCY_LIGHT] AS [ASSET_EFFICIENCY_LIGHT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[TUITION_INCOME] AS [TUITION_INCOME], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[TUITION_INCOME_LIGHT] AS [TUITION_INCOME_LIGHT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[CASH_FLOW] AS [CASH_FLOW], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[CASH_FLOW_LIGHT] AS [CASH_FLOW_LIGHT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[QUICK_RATIO] AS [QUICK_RATIO], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[QUICK_RATIO_LIGHT] AS [QUICK_RATIO_LIGHT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[LIABILITIES] AS [LIABILITIES], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[LIABILITIES_LIGHT] AS [LIABILITIES_LIGHT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[DEBT_INDEX] AS [DEBT_INDEX], 
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE], 
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
@@ -10368,32 +10243,14 @@
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[AUDIT_RANGE] AS [AUDIT_RANGE], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[D_5_COUNT] AS [D_5_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[D_8_COUNT] AS [D_8_COUNT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[NO_ABNORMALITIES] AS [NO_ABNORMALITIES], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[CONTINUOUS_TRACKING] AS [CONTINUOUS_TRACKING], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[IMPROVED_RESULTS_DESCRIPTION] AS [IMPROVED_RESULTS_DESCRIPTION], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[COMMENT] AS [COMMENT], 
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[COUNT] AS [COUNT]
     FROM [dbo].[OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW] AS [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW" EntityType="Self.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW].[YEAR] AS [YEAR], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW].[D_5_COUNT] AS [D_5_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW].[D_8_COUNT] AS [D_8_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
-    FROM [dbo].[OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW] AS [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW" EntityType="Self.OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -10404,22 +10261,22 @@
     [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
     [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[D_5_COUNT] AS [D_5_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[D_8_COUNT] AS [D_8_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[D_9_COUNT] AS [D_9_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[D_10_COUNT] AS [D_10_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[D_11_COUNT] AS [D_11_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[D_12_COUNT] AS [D_12_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[D_13_COUNT] AS [D_13_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[D_14_COUNT] AS [D_14_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[D_15_COUNT] AS [D_15_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[D_16_COUNT] AS [D_16_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[D_17_COUNT] AS [D_17_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[D_18_COUNT] AS [D_18_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[D_19_COUNT] AS [D_19_COUNT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[D_20_COUNT] AS [D_20_COUNT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[TUITION] AS [TUITION], 
+    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[TUITION_PERCENT] AS [TUITION_PERCENT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[INDUSTRY] AS [INDUSTRY], 
+    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[INDUSTRY_PERCENT] AS [INDUSTRY_PERCENT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[GRANTS] AS [GRANTS], 
+    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[GRANTS_PERCENT] AS [GRANTS_PERCENT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[RECEIVED] AS [RECEIVED], 
+    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[RECEIVED_PERCENT] AS [RECEIVED_PERCENT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[INTEREST] AS [INTEREST], 
+    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[INTEREST_PERCENT] AS [INTEREST_PERCENT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[INVEST] AS [INVEST], 
+    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[INVEST_PERCENT] AS [INVEST_PERCENT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[OTHER] AS [OTHER], 
+    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[OTHER_PERCENT] AS [OTHER_PERCENT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[TOTAL] AS [TOTAL], 
+    [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[TOTAL_PERCENT] AS [TOTAL_PERCENT], 
     [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE], 
     [OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
@@ -10434,10 +10291,10 @@
     [OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
     [OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW].[D_5_COUNT] AS [D_5_COUNT], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW].[D_8_COUNT] AS [D_8_COUNT], 
+    [OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW].[TOTALINCOME_RATE] AS [TOTALINCOME_RATE], 
+    [OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW].[DEBTS_RATE] AS [DEBTS_RATE], 
+    [OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW].[QUICK_RATE] AS [QUICK_RATE], 
+    [OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW].[CASHFLOW_RATE] AS [CASHFLOW_RATE], 
     [OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE], 
     [OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
@@ -10453,39 +10310,17 @@
     [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
     [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[AUDIT_RANGE] AS [AUDIT_RANGE], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[D_5_COUNT] AS [D_5_COUNT], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[D_8_COUNT] AS [D_8_COUNT], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[D_9_COUNT] AS [D_9_COUNT], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[D_10_COUNT] AS [D_10_COUNT], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[D_11_COUNT] AS [D_11_COUNT], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[D_12_COUNT] AS [D_12_COUNT], 
+    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[NONE] AS [NONE], 
+    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[IMPROVE] AS [IMPROVE], 
+    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[REVISE] AS [REVISE], 
+    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[RECOVER] AS [RECOVER], 
+    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[INQUIRY] AS [INQUIRY], 
+    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[OTHER] AS [OTHER], 
+    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[RESULT] AS [RESULT], 
+    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[COMMENT] AS [COMMENT], 
     [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW] AS [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW" EntityType="Self.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW].[YEAR] AS [YEAR], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW].[D_5_COUNT] AS [D_5_COUNT], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW].[D_8_COUNT] AS [D_8_COUNT], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW].[D_9_COUNT] AS [D_9_COUNT], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW].[D_10_COUNT] AS [D_10_COUNT], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW].[D_11_COUNT] AS [D_11_COUNT], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW].[D_12_COUNT] AS [D_12_COUNT], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE], 
-    [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
-    FROM [dbo].[OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW] AS [OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW" EntityType="Self.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -10497,9 +10332,9 @@
     [OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
     [OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW].[D_5_COUNT] AS [D_5_COUNT], 
-    [OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
-    [OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
+    [OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW].[TUITION_INCOME] AS [TUITION_INCOME], 
+    [OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW].[TOTAL_INCOME] AS [TOTAL_INCOME], 
+    [OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW].[INCOME_PERCENT] AS [INCOME_PERCENT], 
     [OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW] AS [OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW]</DefiningQuery>
@@ -19277,10 +19112,6 @@
           <EntitySet Name="UNIVERSITY_HISTORY_LIST" EntityType="HEIPModel.UNIVERSITY_HISTORY_LIST" />
           <EntitySet Name="OPENDATA_AREA_SCHOOL_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_AREA_SCHOOL_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" />
@@ -19301,19 +19132,12 @@
           <EntitySet Name="OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_SIRD_R_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_R_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME" EntityType="HEIPModel.OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME" />
-          <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW" />
           <EntitySet Name="SYS_OPENINFO_NOTICE_BOARD" EntityType="HEIPModel.SYS_OPENINFO_NOTICE_BOARD" />
           <EntitySet Name="OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VIEW" />
@@ -19349,8 +19173,6 @@
           <EntitySet Name="OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_R_SIRD_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" />
@@ -19359,8 +19181,6 @@
           <EntitySet Name="OPENDATA_B_EDU_SCHOOL" EntityType="HEIPModel.OPENDATA_B_EDU_SCHOOL" />
           <EntitySet Name="OPENDATA_B_CLASS_SCHOOL" EntityType="HEIPModel.OPENDATA_B_CLASS_SCHOOL" />
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_B_AREA_SCHOOL" EntityType="HEIPModel.OPENDATA_B_AREA_SCHOOL" />
           <EntitySet Name="SYS_DOWNLOAD_LOG" EntityType="HEIPModel.SYS_DOWNLOAD_LOG" />
           <EntitySet Name="OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW" />
@@ -19369,6 +19189,18 @@
           <EntitySet Name="OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW" />
         </EntityContainer>
         <EntityType Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT">
           <Key>
@@ -20023,127 +19855,6 @@
           <Property Name="D_9_COUNT" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="true" />
           <Property Name="D_10_COUNT" Type="String" Nullable="false" MaxLength="807" FixedLength="false" Unicode="true" />
           <Property Name="SORTING_CODE" Type="Int32" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="YEAR_TYPE" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="YEAR_TYPE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="D_5_COUNT" Type="Decimal" Precision="15" Scale="0" />
-          <Property Name="D_6_COUNT" Type="Decimal" Precision="15" Scale="0" />
-          <Property Name="D_7_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="SORTING_CODE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="D_5_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_6_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="D_7_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_8_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="D_9_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_10_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="D_11_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_12_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="D_13_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_14_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="D_15_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_16_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="D_17_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_18_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="D_19_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_20_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="D_5_COUNT" Type="Decimal" Precision="6" Scale="2" />
-          <Property Name="D_6_COUNT" Type="Decimal" Precision="6" Scale="2" />
-          <Property Name="D_7_COUNT" Type="Decimal" Precision="6" Scale="2" />
-          <Property Name="D_8_COUNT" Type="Decimal" Precision="6" Scale="2" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="YEAR_TYPE" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="YEAR_TYPE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="D_5_COUNT" Type="Decimal" Precision="15" Scale="0" />
-          <Property Name="D_6_COUNT" Type="Decimal" Precision="15" Scale="0" />
-          <Property Name="D_7_COUNT" Type="Decimal" Precision="10" Scale="2" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
@@ -20870,39 +20581,6 @@
           <Property Name="SORTING_CODE" Type="Int32" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="D_5_COUNT" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="SORTING_CODE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="D_5_COUNT" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="D_6_COUNT" Type="Int32" />
-          <Property Name="D_7_COUNT" Type="Int32" />
-          <Property Name="D_8_COUNT" Type="Int32" />
-          <Property Name="D_9_COUNT" Type="Int32" />
-          <Property Name="D_10_COUNT" Type="Int32" />
-          <Property Name="D_11_COUNT" Type="Int32" />
-          <Property Name="D_12_COUNT" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -20964,130 +20642,6 @@
           <Property Name="AREA_ID" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="false" />
           <Property Name="AREA" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="COOPERATION_SCHOOL" Type="Int32" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="D_5_COUNT" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="SORTING_CODE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="D_5_COUNT" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="D_6_COUNT" Type="Int32" />
-          <Property Name="D_7_COUNT" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
-          <Property Name="D_8_COUNT" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="URL" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="URL" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="D_5_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_6_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="D_7_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_8_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="D_9_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_10_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="D_11_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_12_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="D_13_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_14_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="D_15_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_16_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="D_17_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_18_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="D_19_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_20_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="D_21_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_22_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="D_23_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_24_COUNT" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="D_5_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_6_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_7_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_8_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_9_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_10_COUNT" Type="Decimal" Precision="10" Scale="0" />
-          <Property Name="D_11_COUNT" Type="Decimal" Precision="10" Scale="0" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
@@ -21216,77 +20770,6 @@
           <Property Name="EARN_01" Type="Decimal" Precision="6" Scale="2" />
           <Property Name="EARN_02" Type="Decimal" Precision="6" Scale="2" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME">
-          <Key>
-            <PropertyRef Name="RPT_SEQ" />
-            <PropertyRef Name="WEB_ADDRESS_KEY" />
-            <PropertyRef Name="WEB_ADDRESS_SERIAL_KEY" />
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="DATA_SOURCE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-            <PropertyRef Name="WEB_ADDRESS" />
-            <PropertyRef Name="HAVE_DATA" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="TRX_DATE" />
-            <PropertyRef Name="TRX_USER_KEY" />
-            <PropertyRef Name="TRX_USER_SERIAL_KEY" />
-          </Key>
-          <Property Name="RPT_SEQ" Type="Int32" Nullable="false" />
-          <Property Name="WEB_ADDRESS_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="WEB_ADDRESS_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="DATA_SOURCE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="WEB_ADDRESS" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="HAVE_DATA" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
-          <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="UPDATE_TIME" Type="String" MaxLength="9" FixedLength="false" Unicode="false" Nullable="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="D_5_COUNT_LIGHT" />
-            <PropertyRef Name="D_6_COUNT_LIGHT" />
-            <PropertyRef Name="D_7_COUNT_LIGHT" />
-            <PropertyRef Name="D_8_COUNT_LIGHT" />
-            <PropertyRef Name="D_9_COUNT_LIGHT" />
-            <PropertyRef Name="D_10_COUNT_LIGHT" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="D_5_COUNT" Type="Decimal" Precision="38" Scale="2" />
-          <Property Name="D_5_COUNT_LIGHT" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="D_6_COUNT" Type="Decimal" Precision="38" Scale="2" />
-          <Property Name="D_6_COUNT_LIGHT" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="D_7_COUNT" Type="Decimal" Precision="38" Scale="2" />
-          <Property Name="D_7_COUNT_LIGHT" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="D_8_COUNT" Type="Decimal" Precision="38" Scale="2" />
-          <Property Name="D_8_COUNT_LIGHT" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="D_9_COUNT" Type="Decimal" Precision="38" Scale="2" />
-          <Property Name="D_9_COUNT_LIGHT" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="D_10_COUNT" Type="Decimal" Precision="38" Scale="2" />
-          <Property Name="D_10_COUNT_LIGHT" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="D_11_COUNT" Type="Decimal" Precision="38" Scale="2" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="SYS_OPENINFO_NOTICE_BOARD">
@@ -22512,63 +21995,6 @@
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="D_5_COUNT" Type="Decimal" Precision="15" Scale="0" />
-          <Property Name="D_6_COUNT" Type="Decimal" Precision="15" Scale="0" />
-          <Property Name="D_7_COUNT" Type="Decimal" Precision="15" Scale="0" />
-          <Property Name="D_8_COUNT" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="YEAR_TYPE" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="D_10_COUNT" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="YEAR_TYPE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="D_5_COUNT" Type="Decimal" Precision="15" Scale="0" />
-          <Property Name="D_6_COUNT" Type="Decimal" Precision="15" Scale="0" />
-          <Property Name="D_7_COUNT" Type="Decimal" Precision="15" Scale="0" />
-          <Property Name="D_8_COUNT" Type="Decimal" Precision="15" Scale="0" />
-          <Property Name="D_10_COUNT" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
-          <Property Name="D_9_COUNT" Type="Decimal" Precision="15" Scale="0" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -22801,68 +22227,6 @@
           <Property Name="D_9_COUNT" Type="Int32" Nullable="false" />
           <Property Name="D_10_COUNT" Type="Int32" Nullable="false" />
           <Property Name="D_11_COUNT" Type="Decimal" Precision="6" Scale="2" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="AUDIT_RANGE" />
-            <PropertyRef Name="D_5_COUNT" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-            <PropertyRef Name="COUNT" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="AUDIT_RANGE" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="D_5_COUNT" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="D_6_COUNT" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
-          <Property Name="D_7_COUNT" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
-          <Property Name="D_8_COUNT" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="COUNT" Type="Int32" Nullable="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="AUDIT_RANGE" />
-            <PropertyRef Name="D_5_COUNT" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="AUDIT_RANGE" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="D_5_COUNT" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="D_6_COUNT" Type="Int32" />
-          <Property Name="D_7_COUNT" Type="Int32" />
-          <Property Name="D_8_COUNT" Type="Int32" />
-          <Property Name="D_9_COUNT" Type="Int32" />
-          <Property Name="D_10_COUNT" Type="Int32" />
-          <Property Name="D_11_COUNT" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
-          <Property Name="D_12_COUNT" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
@@ -23116,9 +22480,378 @@
           <Property Name="HEIP_SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="D_5_COUNT" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="D_6_COUNT" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="D_7_COUNT" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="D_7_COUNT" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
           <Property Name="SORTING_CODE" Type="Int32" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="YEAR_TYPE" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="YEAR_TYPE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="LIABILITIES" Type="Decimal" Precision="15" Scale="0" />
+          <Property Name="ASSETS" Type="Decimal" Precision="15" Scale="0" />
+          <Property Name="BALANCE_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="YEAR_TYPE" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="YEAR_TYPE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="AVAILABLE_FUNDS" Type="Decimal" Precision="15" Scale="0" />
+          <Property Name="BUSINESS" Type="Decimal" Precision="15" Scale="0" />
+          <Property Name="INVESTMENT" Type="Decimal" Precision="15" Scale="0" />
+          <Property Name="FINANCING" Type="Decimal" Precision="15" Scale="0" />
+          <Property Name="REMITTANCE_SPREAD" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="TOTAL" Type="Decimal" Precision="15" Scale="0" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="URL" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="URL" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="INCOME" Type="Decimal" Precision="15" Scale="0" />
+          <Property Name="EXPENDITURE" Type="Decimal" Precision="15" Scale="0" />
+          <Property Name="SURPLUS_OR_DEFICIT" Type="Decimal" Precision="15" Scale="0" />
+          <Property Name="ACCUMULATION_SURPLUS_OR_DEFICIT" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="EQUIPMENT" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="LIBEARY" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="INTANGIBLE" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="LAND" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="BUILDING" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="OTHER" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="TOTAL" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="PERSONNEL" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="PERSONNEL_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="AGENCY" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="AGENCY_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="DEPRECIATION" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="DEPRECIATION_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="SCHOLARSHIP" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="SCHOLARSHIP_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="SUBSIDIZE" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="SUBSIDIZE_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="MAINTENANCE" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="MAINTENANCE_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="INTEREST_EXPENSE" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="INTEREST_EXPENSE_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="INVESTMENT_LOSS" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="INVESTMENT_LOSS_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="OTHER" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="OTHER_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="TOTAL" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="TOTAL_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="SORTING_CODE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="ACCUMULATED_DEFICIT" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="ACCUMULATED_DEFICIT_LIGHT" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ASSET_EFFICIENCY" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="ASSET_EFFICIENCY_LIGHT" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TUITION_INCOME" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="TUITION_INCOME_LIGHT" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CASH_FLOW" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="CASH_FLOW_LIGHT" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="QUICK_RATIO" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="QUICK_RATIO_LIGHT" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="LIABILITIES" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="LIABILITIES_LIGHT" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DEBT_INDEX" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="AUDIT_RANGE" />
+            <PropertyRef Name="NO_ABNORMALITIES" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="COUNT" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="AUDIT_RANGE" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="NO_ABNORMALITIES" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CONTINUOUS_TRACKING" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
+          <Property Name="IMPROVED_RESULTS_DESCRIPTION" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
+          <Property Name="COMMENT" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="COUNT" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="SORTING_CODE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="TUITION" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="TUITION_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="INDUSTRY" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="INDUSTRY_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="GRANTS" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="GRANTS_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="RECEIVED" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="RECEIVED_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="INTEREST" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="INTEREST_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="INVEST" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="INVEST_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="OTHER" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="OTHER_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="TOTAL" Type="Decimal" Precision="10" Scale="0" />
+          <Property Name="TOTAL_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="SORTING_CODE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="TOTALINCOME_RATE" Type="Decimal" Precision="6" Scale="2" />
+          <Property Name="DEBTS_RATE" Type="Decimal" Precision="6" Scale="2" />
+          <Property Name="QUICK_RATE" Type="Decimal" Precision="6" Scale="2" />
+          <Property Name="CASHFLOW_RATE" Type="Decimal" Precision="6" Scale="2" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="AUDIT_RANGE" />
+            <PropertyRef Name="NONE" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="AUDIT_RANGE" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="NONE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="IMPROVE" Type="Int32" />
+          <Property Name="REVISE" Type="Int32" />
+          <Property Name="RECOVER" Type="Int32" />
+          <Property Name="INQUIRY" Type="Int32" />
+          <Property Name="OTHER" Type="Int32" />
+          <Property Name="RESULT" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
+          <Property Name="COMMENT" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="YEAR_TYPE" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="YEAR_TYPE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="TUITION_INCOME" Type="Decimal" Precision="15" Scale="0" />
+          <Property Name="TOTAL_INCOME" Type="Decimal" Precision="15" Scale="0" />
+          <Property Name="INCOME_PERCENT" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
@@ -29088,96 +28821,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
-                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
-                <ScalarProperty Name="D_5_COUNT" ColumnName="D_5_COUNT" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="YEAR_TYPE" ColumnName="YEAR_TYPE" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="D_20_COUNT" ColumnName="D_20_COUNT" />
-                <ScalarProperty Name="D_19_COUNT" ColumnName="D_19_COUNT" />
-                <ScalarProperty Name="D_18_COUNT" ColumnName="D_18_COUNT" />
-                <ScalarProperty Name="D_17_COUNT" ColumnName="D_17_COUNT" />
-                <ScalarProperty Name="D_16_COUNT" ColumnName="D_16_COUNT" />
-                <ScalarProperty Name="D_15_COUNT" ColumnName="D_15_COUNT" />
-                <ScalarProperty Name="D_14_COUNT" ColumnName="D_14_COUNT" />
-                <ScalarProperty Name="D_13_COUNT" ColumnName="D_13_COUNT" />
-                <ScalarProperty Name="D_12_COUNT" ColumnName="D_12_COUNT" />
-                <ScalarProperty Name="D_11_COUNT" ColumnName="D_11_COUNT" />
-                <ScalarProperty Name="D_10_COUNT" ColumnName="D_10_COUNT" />
-                <ScalarProperty Name="D_9_COUNT" ColumnName="D_9_COUNT" />
-                <ScalarProperty Name="D_8_COUNT" ColumnName="D_8_COUNT" />
-                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
-                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
-                <ScalarProperty Name="D_5_COUNT" ColumnName="D_5_COUNT" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="D_8_COUNT" ColumnName="D_8_COUNT" />
-                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
-                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
-                <ScalarProperty Name="D_5_COUNT" ColumnName="D_5_COUNT" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
-                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
-                <ScalarProperty Name="D_5_COUNT" ColumnName="D_5_COUNT" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="YEAR_TYPE" ColumnName="YEAR_TYPE" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW">
@@ -29707,30 +29350,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="D_12_COUNT" ColumnName="D_12_COUNT" />
-                <ScalarProperty Name="D_11_COUNT" ColumnName="D_11_COUNT" />
-                <ScalarProperty Name="D_10_COUNT" ColumnName="D_10_COUNT" />
-                <ScalarProperty Name="D_9_COUNT" ColumnName="D_9_COUNT" />
-                <ScalarProperty Name="D_8_COUNT" ColumnName="D_8_COUNT" />
-                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
-                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
-                <ScalarProperty Name="D_5_COUNT" ColumnName="D_5_COUNT" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW">
@@ -29763,99 +29382,6 @@
                 <ScalarProperty Name="COOPERATION_SCHOOL" ColumnName="COOPERATION_SCHOOL" />
                 <ScalarProperty Name="AREA" ColumnName="AREA" />
                 <ScalarProperty Name="AREA_ID" ColumnName="AREA_ID" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="D_8_COUNT" ColumnName="D_8_COUNT" />
-                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
-                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
-                <ScalarProperty Name="D_5_COUNT" ColumnName="D_5_COUNT" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="URL" ColumnName="URL" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="D_24_COUNT" ColumnName="D_24_COUNT" />
-                <ScalarProperty Name="D_23_COUNT" ColumnName="D_23_COUNT" />
-                <ScalarProperty Name="D_22_COUNT" ColumnName="D_22_COUNT" />
-                <ScalarProperty Name="D_21_COUNT" ColumnName="D_21_COUNT" />
-                <ScalarProperty Name="D_20_COUNT" ColumnName="D_20_COUNT" />
-                <ScalarProperty Name="D_19_COUNT" ColumnName="D_19_COUNT" />
-                <ScalarProperty Name="D_18_COUNT" ColumnName="D_18_COUNT" />
-                <ScalarProperty Name="D_17_COUNT" ColumnName="D_17_COUNT" />
-                <ScalarProperty Name="D_16_COUNT" ColumnName="D_16_COUNT" />
-                <ScalarProperty Name="D_15_COUNT" ColumnName="D_15_COUNT" />
-                <ScalarProperty Name="D_14_COUNT" ColumnName="D_14_COUNT" />
-                <ScalarProperty Name="D_13_COUNT" ColumnName="D_13_COUNT" />
-                <ScalarProperty Name="D_12_COUNT" ColumnName="D_12_COUNT" />
-                <ScalarProperty Name="D_11_COUNT" ColumnName="D_11_COUNT" />
-                <ScalarProperty Name="D_10_COUNT" ColumnName="D_10_COUNT" />
-                <ScalarProperty Name="D_9_COUNT" ColumnName="D_9_COUNT" />
-                <ScalarProperty Name="D_8_COUNT" ColumnName="D_8_COUNT" />
-                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
-                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
-                <ScalarProperty Name="D_5_COUNT" ColumnName="D_5_COUNT" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="D_11_COUNT" ColumnName="D_11_COUNT" />
-                <ScalarProperty Name="D_10_COUNT" ColumnName="D_10_COUNT" />
-                <ScalarProperty Name="D_9_COUNT" ColumnName="D_9_COUNT" />
-                <ScalarProperty Name="D_8_COUNT" ColumnName="D_8_COUNT" />
-                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
-                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
-                <ScalarProperty Name="D_5_COUNT" ColumnName="D_5_COUNT" />
                 <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
                 <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
                 <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
@@ -29957,54 +29483,6 @@
                 <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
                 <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
                 <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME">
-              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_FINANCE_URL_UPDATE_TIME">
-                <ScalarProperty Name="UPDATE_TIME" ColumnName="UPDATE_TIME" />
-                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
-                <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
-                <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="HAVE_DATA" ColumnName="HAVE_DATA" />
-                <ScalarProperty Name="WEB_ADDRESS" ColumnName="WEB_ADDRESS" />
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="DATA_SOURCE" ColumnName="DATA_SOURCE" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-                <ScalarProperty Name="WEB_ADDRESS_SERIAL_KEY" ColumnName="WEB_ADDRESS_SERIAL_KEY" />
-                <ScalarProperty Name="WEB_ADDRESS_KEY" ColumnName="WEB_ADDRESS_KEY" />
-                <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="D_11_COUNT" ColumnName="D_11_COUNT" />
-                <ScalarProperty Name="D_10_COUNT_LIGHT" ColumnName="D_10_COUNT_LIGHT" />
-                <ScalarProperty Name="D_10_COUNT" ColumnName="D_10_COUNT" />
-                <ScalarProperty Name="D_9_COUNT_LIGHT" ColumnName="D_9_COUNT_LIGHT" />
-                <ScalarProperty Name="D_9_COUNT" ColumnName="D_9_COUNT" />
-                <ScalarProperty Name="D_8_COUNT_LIGHT" ColumnName="D_8_COUNT_LIGHT" />
-                <ScalarProperty Name="D_8_COUNT" ColumnName="D_8_COUNT" />
-                <ScalarProperty Name="D_7_COUNT_LIGHT" ColumnName="D_7_COUNT_LIGHT" />
-                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
-                <ScalarProperty Name="D_6_COUNT_LIGHT" ColumnName="D_6_COUNT_LIGHT" />
-                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
-                <ScalarProperty Name="D_5_COUNT_LIGHT" ColumnName="D_5_COUNT_LIGHT" />
-                <ScalarProperty Name="D_5_COUNT" ColumnName="D_5_COUNT" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -30914,47 +30392,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="D_8_COUNT" ColumnName="D_8_COUNT" />
-                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
-                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
-                <ScalarProperty Name="D_5_COUNT" ColumnName="D_5_COUNT" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="D_9_COUNT" ColumnName="D_9_COUNT" />
-                <ScalarProperty Name="D_10_COUNT" ColumnName="D_10_COUNT" />
-                <ScalarProperty Name="D_8_COUNT" ColumnName="D_8_COUNT" />
-                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
-                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
-                <ScalarProperty Name="D_5_COUNT" ColumnName="D_5_COUNT" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="YEAR_TYPE" ColumnName="YEAR_TYPE" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW">
@@ -31116,51 +30553,6 @@
                 <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
                 <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
                 <ScalarProperty Name="D_5_COUNT" ColumnName="D_5_COUNT" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
-                <ScalarProperty Name="COUNT" ColumnName="COUNT" />
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="D_8_COUNT" ColumnName="D_8_COUNT" />
-                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
-                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
-                <ScalarProperty Name="D_5_COUNT" ColumnName="D_5_COUNT" />
-                <ScalarProperty Name="AUDIT_RANGE" ColumnName="AUDIT_RANGE" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="D_12_COUNT" ColumnName="D_12_COUNT" />
-                <ScalarProperty Name="D_11_COUNT" ColumnName="D_11_COUNT" />
-                <ScalarProperty Name="D_10_COUNT" ColumnName="D_10_COUNT" />
-                <ScalarProperty Name="D_9_COUNT" ColumnName="D_9_COUNT" />
-                <ScalarProperty Name="D_8_COUNT" ColumnName="D_8_COUNT" />
-                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
-                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
-                <ScalarProperty Name="D_5_COUNT" ColumnName="D_5_COUNT" />
-                <ScalarProperty Name="AUDIT_RANGE" ColumnName="AUDIT_RANGE" />
                 <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
                 <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
                 <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
@@ -31344,6 +30736,284 @@
                 <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
                 <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
                 <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="BALANCE_PERCENT" ColumnName="BALANCE_PERCENT" />
+                <ScalarProperty Name="ASSETS" ColumnName="ASSETS" />
+                <ScalarProperty Name="LIABILITIES" ColumnName="LIABILITIES" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="YEAR_TYPE" ColumnName="YEAR_TYPE" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="TOTAL" ColumnName="TOTAL" />
+                <ScalarProperty Name="REMITTANCE_SPREAD" ColumnName="REMITTANCE_SPREAD" />
+                <ScalarProperty Name="FINANCING" ColumnName="FINANCING" />
+                <ScalarProperty Name="INVESTMENT" ColumnName="INVESTMENT" />
+                <ScalarProperty Name="BUSINESS" ColumnName="BUSINESS" />
+                <ScalarProperty Name="AVAILABLE_FUNDS" ColumnName="AVAILABLE_FUNDS" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="YEAR_TYPE" ColumnName="YEAR_TYPE" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="URL" ColumnName="URL" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="ACCUMULATION_SURPLUS_OR_DEFICIT" ColumnName="ACCUMULATION_SURPLUS_OR_DEFICIT" />
+                <ScalarProperty Name="SURPLUS_OR_DEFICIT" ColumnName="SURPLUS_OR_DEFICIT" />
+                <ScalarProperty Name="EXPENDITURE" ColumnName="EXPENDITURE" />
+                <ScalarProperty Name="INCOME" ColumnName="INCOME" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="TOTAL" ColumnName="TOTAL" />
+                <ScalarProperty Name="OTHER" ColumnName="OTHER" />
+                <ScalarProperty Name="BUILDING" ColumnName="BUILDING" />
+                <ScalarProperty Name="LAND" ColumnName="LAND" />
+                <ScalarProperty Name="INTANGIBLE" ColumnName="INTANGIBLE" />
+                <ScalarProperty Name="LIBEARY" ColumnName="LIBEARY" />
+                <ScalarProperty Name="EQUIPMENT" ColumnName="EQUIPMENT" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="TOTAL_PERCENT" ColumnName="TOTAL_PERCENT" />
+                <ScalarProperty Name="TOTAL" ColumnName="TOTAL" />
+                <ScalarProperty Name="OTHER_PERCENT" ColumnName="OTHER_PERCENT" />
+                <ScalarProperty Name="OTHER" ColumnName="OTHER" />
+                <ScalarProperty Name="INVESTMENT_LOSS_PERCENT" ColumnName="INVESTMENT_LOSS_PERCENT" />
+                <ScalarProperty Name="INVESTMENT_LOSS" ColumnName="INVESTMENT_LOSS" />
+                <ScalarProperty Name="INTEREST_EXPENSE_PERCENT" ColumnName="INTEREST_EXPENSE_PERCENT" />
+                <ScalarProperty Name="INTEREST_EXPENSE" ColumnName="INTEREST_EXPENSE" />
+                <ScalarProperty Name="MAINTENANCE_PERCENT" ColumnName="MAINTENANCE_PERCENT" />
+                <ScalarProperty Name="MAINTENANCE" ColumnName="MAINTENANCE" />
+                <ScalarProperty Name="SUBSIDIZE_PERCENT" ColumnName="SUBSIDIZE_PERCENT" />
+                <ScalarProperty Name="SUBSIDIZE" ColumnName="SUBSIDIZE" />
+                <ScalarProperty Name="SCHOLARSHIP_PERCENT" ColumnName="SCHOLARSHIP_PERCENT" />
+                <ScalarProperty Name="SCHOLARSHIP" ColumnName="SCHOLARSHIP" />
+                <ScalarProperty Name="DEPRECIATION_PERCENT" ColumnName="DEPRECIATION_PERCENT" />
+                <ScalarProperty Name="DEPRECIATION" ColumnName="DEPRECIATION" />
+                <ScalarProperty Name="AGENCY_PERCENT" ColumnName="AGENCY_PERCENT" />
+                <ScalarProperty Name="AGENCY" ColumnName="AGENCY" />
+                <ScalarProperty Name="PERSONNEL_PERCENT" ColumnName="PERSONNEL_PERCENT" />
+                <ScalarProperty Name="PERSONNEL" ColumnName="PERSONNEL" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="DEBT_INDEX" ColumnName="DEBT_INDEX" />
+                <ScalarProperty Name="LIABILITIES_LIGHT" ColumnName="LIABILITIES_LIGHT" />
+                <ScalarProperty Name="LIABILITIES" ColumnName="LIABILITIES" />
+                <ScalarProperty Name="QUICK_RATIO_LIGHT" ColumnName="QUICK_RATIO_LIGHT" />
+                <ScalarProperty Name="QUICK_RATIO" ColumnName="QUICK_RATIO" />
+                <ScalarProperty Name="CASH_FLOW_LIGHT" ColumnName="CASH_FLOW_LIGHT" />
+                <ScalarProperty Name="CASH_FLOW" ColumnName="CASH_FLOW" />
+                <ScalarProperty Name="TUITION_INCOME_LIGHT" ColumnName="TUITION_INCOME_LIGHT" />
+                <ScalarProperty Name="TUITION_INCOME" ColumnName="TUITION_INCOME" />
+                <ScalarProperty Name="ASSET_EFFICIENCY_LIGHT" ColumnName="ASSET_EFFICIENCY_LIGHT" />
+                <ScalarProperty Name="ASSET_EFFICIENCY" ColumnName="ASSET_EFFICIENCY" />
+                <ScalarProperty Name="ACCUMULATED_DEFICIT_LIGHT" ColumnName="ACCUMULATED_DEFICIT_LIGHT" />
+                <ScalarProperty Name="ACCUMULATED_DEFICIT" ColumnName="ACCUMULATED_DEFICIT" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
+                <ScalarProperty Name="COUNT" ColumnName="COUNT" />
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="COMMENT" ColumnName="COMMENT" />
+                <ScalarProperty Name="IMPROVED_RESULTS_DESCRIPTION" ColumnName="IMPROVED_RESULTS_DESCRIPTION" />
+                <ScalarProperty Name="CONTINUOUS_TRACKING" ColumnName="CONTINUOUS_TRACKING" />
+                <ScalarProperty Name="NO_ABNORMALITIES" ColumnName="NO_ABNORMALITIES" />
+                <ScalarProperty Name="AUDIT_RANGE" ColumnName="AUDIT_RANGE" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="TOTAL_PERCENT" ColumnName="TOTAL_PERCENT" />
+                <ScalarProperty Name="TOTAL" ColumnName="TOTAL" />
+                <ScalarProperty Name="OTHER_PERCENT" ColumnName="OTHER_PERCENT" />
+                <ScalarProperty Name="OTHER" ColumnName="OTHER" />
+                <ScalarProperty Name="INVEST_PERCENT" ColumnName="INVEST_PERCENT" />
+                <ScalarProperty Name="INVEST" ColumnName="INVEST" />
+                <ScalarProperty Name="INTEREST_PERCENT" ColumnName="INTEREST_PERCENT" />
+                <ScalarProperty Name="INTEREST" ColumnName="INTEREST" />
+                <ScalarProperty Name="RECEIVED_PERCENT" ColumnName="RECEIVED_PERCENT" />
+                <ScalarProperty Name="RECEIVED" ColumnName="RECEIVED" />
+                <ScalarProperty Name="GRANTS_PERCENT" ColumnName="GRANTS_PERCENT" />
+                <ScalarProperty Name="GRANTS" ColumnName="GRANTS" />
+                <ScalarProperty Name="INDUSTRY_PERCENT" ColumnName="INDUSTRY_PERCENT" />
+                <ScalarProperty Name="INDUSTRY" ColumnName="INDUSTRY" />
+                <ScalarProperty Name="TUITION_PERCENT" ColumnName="TUITION_PERCENT" />
+                <ScalarProperty Name="TUITION" ColumnName="TUITION" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="CASHFLOW_RATE" ColumnName="CASHFLOW_RATE" />
+                <ScalarProperty Name="QUICK_RATE" ColumnName="QUICK_RATE" />
+                <ScalarProperty Name="DEBTS_RATE" ColumnName="DEBTS_RATE" />
+                <ScalarProperty Name="TOTALINCOME_RATE" ColumnName="TOTALINCOME_RATE" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="COMMENT" ColumnName="COMMENT" />
+                <ScalarProperty Name="RESULT" ColumnName="RESULT" />
+                <ScalarProperty Name="OTHER" ColumnName="OTHER" />
+                <ScalarProperty Name="INQUIRY" ColumnName="INQUIRY" />
+                <ScalarProperty Name="RECOVER" ColumnName="RECOVER" />
+                <ScalarProperty Name="REVISE" ColumnName="REVISE" />
+                <ScalarProperty Name="IMPROVE" ColumnName="IMPROVE" />
+                <ScalarProperty Name="NONE" ColumnName="NONE" />
+                <ScalarProperty Name="AUDIT_RANGE" ColumnName="AUDIT_RANGE" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="INCOME_PERCENT" ColumnName="INCOME_PERCENT" />
+                <ScalarProperty Name="TOTAL_INCOME" ColumnName="TOTAL_INCOME" />
+                <ScalarProperty Name="TUITION_INCOME" ColumnName="TUITION_INCOME" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="YEAR_TYPE" ColumnName="YEAR_TYPE" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
               </MappingFragment>
             </EntityTypeMapping>
