@@ -50,7 +50,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public override string[] ExportSheetHeader(string FormName)
         {
-            return new string[] { FormName, "設立別", "學校類別", "學校統計處代碼", "學校名稱", "財務報告公告網址" };
+            return new string[] { FormName, "設立別", "學校類別", "學校統計處代碼", "學校名稱", "財務報表公告網址" };
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
@@ -82,9 +82,9 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                     AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-            }
-            _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
-            return _FilterResult;
+            }           
+			_FilterResult = _FilterResult.OrderBy(x => x.UNIVERSITY_ID);
+			return _FilterResult;
         }
 
         public string GetFinUrlUpdateTime()

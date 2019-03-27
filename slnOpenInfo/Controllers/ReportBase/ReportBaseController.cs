@@ -272,7 +272,7 @@ namespace OpenData.Controllers.ReportBase
 			if (RptType == "財務類")
 			{
 				resultTable = DropDownList.GetUniversityMtlList();
-			}
+			}		
 			else
 				resultTable = DropDownList.GetCurrentUniversityMtlList();
 

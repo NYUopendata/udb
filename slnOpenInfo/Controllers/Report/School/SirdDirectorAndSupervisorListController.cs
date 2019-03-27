@@ -43,8 +43,9 @@ namespace OpenData.Controllers.Report.School
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetPrivateCurrentUniversityList();
+			ViewBag.TypeList = DropDownList.GetTypeList();
 
-            FormModel.Entity = new SirdDirectorAndSupervisorListViewModel();
+			FormModel.Entity = new SirdDirectorAndSupervisorListViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;

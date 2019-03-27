@@ -96,7 +96,7 @@ namespace OpenData
                 defaults: new { controller = "OpenData", action = "StatCardList", id = UrlParameter.Optional }, constraints: new
                 {
                     CardType = "EduSystem",
-                    HEIP_SYSTEM_ID = "(2R|2T|5|4R|4T|MR|MT|D)"
+                    HEIP_SYSTEM_ID = "(2R|2T|2TA|5|4R|4T|4TA|MR|MT|D)"
                     ,
                     action = "StatCardList"
                 }, namespaces: new[] { "OpenData.Controllers" });

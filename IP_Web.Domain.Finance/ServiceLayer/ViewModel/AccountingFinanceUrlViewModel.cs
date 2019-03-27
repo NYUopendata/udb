@@ -27,7 +27,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
         [Display(Name = "學校名稱")]
         public string UNIVERSITY_NAME { get; set; }
 
-        [Display(Name = "財務報告公告網址")]
+        [Display(Name = "財務報表公告網址")]
         public string URL { get; set; }
 
 
