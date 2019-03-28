@@ -269,9 +269,7 @@
     <Compile Include="Controllers\Report\Finance\AccountingPrivateBalanceSheetController.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateCurrentExpenditureController.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateFinancialStatusFollowUpController.cs" />
-    <Compile Include="Controllers\Report\Finance\AccountingPrivateFinancialStatusController.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPublicFinancialStatusFollowUpController.cs" />
-    <Compile Include="Controllers\Report\Finance\AccountingPublicFinancialStatusController.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateCapitalExpendituresController.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateIncomeController.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateFinanceRatioController.cs" />
