@@ -35,15 +35,15 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
 		//public decimal D_5_COUNT { get; set; }
 
 		//[DisplayFormat(DataFormatString = "	{0}%")]
-        //[DisplayFormat(DataFormatString = "	{0}")]
-        [Display(Name = "累積餘絀比率(%)")]
+		[DisplayFormat(DataFormatString = "{0:#,##0.###}")]
+		[Display(Name = "累積餘絀比率(%)")]
         public decimal ACCUMULATED_DEFICIT { get; set; }
 				
 		[Display(Name = "累積餘絀比率(%)燈號")]
 		public string ACCUMULATED_DEFICIT_LIGHT { get; set; }
 
 		//[DisplayFormat(DataFormatString = "	{0}%")]
-        //[DisplayFormat(DataFormatString = "	{0}")]
+        [DisplayFormat(DataFormatString = "{0:#,##0.###}")]
         [Display(Name = "資產效益比率(%)")]
         public decimal ASSET_EFFICIENCY { get; set; }
 
@@ -51,16 +51,16 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
 		public string ASSET_EFFICIENCY_LIGHT { get; set; }
 
 		//[DisplayFormat(DataFormatString = "	{0}%")]
-        //[DisplayFormat(DataFormatString = "	{0}")]
-        [Display(Name = "學雜費收入變動率(%)")]
+		[DisplayFormat(DataFormatString = "{0:#,##0.###}")]
+		[Display(Name = "學雜費收入變動率(%)")]
         public decimal TUITION_INCOME { get; set; }
 
 		[Display(Name = "學雜費收入變動率(%)燈號")]
 		public string TUITION_INCOME_LIGHT { get; set; }
 
 		//[DisplayFormat(DataFormatString = "	{0}%")]
-        //[DisplayFormat(DataFormatString = "	{0}")]
-        [Display(Name = "現金流量比率(%)	")]
+		[DisplayFormat(DataFormatString = "{0:#,##0.###}")]
+		[Display(Name = "現金流量比率(%)	")]
         public decimal CASH_FLOW { get; set; }
 
 		[Display(Name = "現金流量比率(%)燈號")]
@@ -68,8 +68,8 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
 
 
 		//[DisplayFormat(DataFormatString = "	{0}%")]
-        //[DisplayFormat(DataFormatString = "	{0}")]
-        [Display(Name = "速動比率(%)")]
+		[DisplayFormat(DataFormatString = "{0:#,##0.###}")]
+		[Display(Name = "速動比率(%)")]
         public decimal QUICK_RATIO { get; set; }
 
 		[Display(Name = "速動比率(%)燈號")]
@@ -77,8 +77,8 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
 
 
 		//[DisplayFormat(DataFormatString = "	{0}%")]
-        //[DisplayFormat(DataFormatString = "	{0}")]
-        [Display(Name = "負債變動率(%)")]
+		[DisplayFormat(DataFormatString = "{0:#,##0.###}")]
+		[Display(Name = "負債變動率(%)")]
         public decimal LIABILITIES { get; set; }
 
 		[Display(Name = "負債變動率(%)燈號")]
@@ -86,8 +86,8 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
 
 
 		//[DisplayFormat(DataFormatString = "	{0}%")]
-        //[DisplayFormat(DataFormatString = "	{0}")]
-        [Display(Name = "舉債指數(%)")]
+		[DisplayFormat(DataFormatString = "{0:#,##0.###}")]
+		[Display(Name = "舉債指數(%)")]
         public decimal DEBT_INDEX { get; set; }
 
         [Display(Name = "有效資料")]

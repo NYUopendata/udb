@@ -44,7 +44,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
         [Display(Name = "總資產金額(單位：千元)")]
         public decimal ASSETS { get; set; }
 
-        [DisplayFormat(DataFormatString = "	{0}")]
+        [DisplayFormat(DataFormatString = "	{0:#,##0.###}")]
         [Display(Name = "負債占總資產比率(%)")]
         public decimal BALANCE_PERCENT { get; set; }
 

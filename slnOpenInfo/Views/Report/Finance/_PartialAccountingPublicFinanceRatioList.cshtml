@@ -97,13 +97,13 @@
                                 @Html.DisplayFor(modelItem => item.TOTALINCOME_RATE)
                             </td>
                             <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.DEBTS_RATE)
+                                @String.Format("{0:#,##0.###}", item.DEBTS_RATE)                                
                             </td>
                             <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.QUICK_RATE)
+                                @String.Format("{0:#,##0.###}", item.QUICK_RATE)                                
                             </td>
                             <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.CASHFLOW_RATE)
+                                @String.Format("{0:#,##0.###}", item.CASHFLOW_RATE)                               
                             </td>
                         </tr>
                     }

@@ -35,7 +35,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
         public decimal TUITION { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
-        [DisplayFormat(DataFormatString = "	{0}")]
+        [DisplayFormat(DataFormatString = "	{0:#,##0.###}")]
         [Display(Name = "%")]
         public decimal TUITION_PERCENT { get; set; }
 
@@ -44,7 +44,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
         public decimal INDUSTRY { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
-        [DisplayFormat(DataFormatString = "	{0}")]
+        [DisplayFormat(DataFormatString = "	{0:#,##0.###}")]
         [Display(Name = "%")]
         public decimal INDUSTRY_PERCENT { get; set; }
 
@@ -53,7 +53,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
         public decimal GRANTS { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
-        [DisplayFormat(DataFormatString = "	{0}")]
+        [DisplayFormat(DataFormatString = "{0:#,##0.###}")]
         [Display(Name = "%")]
         public decimal GRANTS_PERCENT { get; set; }
 
@@ -62,7 +62,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
         public decimal RECEIVED { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
-        [DisplayFormat(DataFormatString = "	{0}")]
+        [DisplayFormat(DataFormatString = "	{0:#,##0.###}")]
         [Display(Name = "%")]
         public decimal RECEIVED_PERCENT { get; set; }
 
@@ -71,7 +71,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
         public decimal INTEREST { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
-        [DisplayFormat(DataFormatString = "	{0}")]
+        [DisplayFormat(DataFormatString = "	{0:#,##0.###}")]
         [Display(Name = "%")]
         public decimal INTEREST_PERCENT { get; set; }
 
@@ -80,7 +80,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
         public decimal INVEST { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
-        [DisplayFormat(DataFormatString = "	{0}")]
+        [DisplayFormat(DataFormatString = "	{0:#,##0.###}")]
         [Display(Name = "%")]
         public decimal INVEST_PERCENT { get; set; }
 
@@ -89,7 +89,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
         public decimal OTHER { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
-        [DisplayFormat(DataFormatString = "	{0}")]
+        [DisplayFormat(DataFormatString = "	{0:#,##0.###}")]
         [Display(Name = "%")]
         public decimal OTHER_PERCENT { get; set; }
 
@@ -98,7 +98,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
         public decimal TOTAL { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
-        [DisplayFormat(DataFormatString = "	{0}")]
+        [DisplayFormat(DataFormatString = "	{0:#,##0.###}")]
         [Display(Name = "%")]
         public decimal TOTAL_PERCENT { get; set; }
         
