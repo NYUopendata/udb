@@ -66,7 +66,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_10_COUNT", "D_9_COUNT" };
+            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "AVAILABLE_FUNDS", "BUSINESS", "INVESTMENT", "FINANCING", "REMITTANCE_SPREAD", "TOTAL" };
             return columnList;
         }
 
@@ -116,7 +116,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                             select new PrivateAccountingCashFlowsStatementCardModel()
                             {
                                 Year = filterdata.YEAR,
-                                AvailableFunds = filterdata.D_5_COUNT,
+                                AvailableFunds = filterdata.AVAILABLE_FUNDS,
                                 Definition = "",
                             }).SingleOrDefault();
 

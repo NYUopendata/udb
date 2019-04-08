@@ -38,15 +38,15 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "負債金額(單位：千元)")]
-        public decimal D_5_COUNT { get; set; }
+        public decimal LIABILITIES { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "總資產金額(單位：千元)")]
-        public decimal D_6_COUNT { get; set; }
+        public decimal ASSETS { get; set; }
 
-        [DisplayFormat(DataFormatString = "	{0}")]
+        [DisplayFormat(DataFormatString = "	{0:#,##0.###}")]
         [Display(Name = "負債占總資產比率(%)")]
-        public decimal D_7_COUNT { get; set; }
+        public decimal BALANCE_PERCENT { get; set; }
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

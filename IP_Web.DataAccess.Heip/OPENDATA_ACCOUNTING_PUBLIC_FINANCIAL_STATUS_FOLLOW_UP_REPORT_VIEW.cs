@@ -22,14 +22,14 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
         public string AUDIT_RANGE { get; set; }
-        public string D_5_COUNT { get; set; }
-        public Nullable<int> D_6_COUNT { get; set; }
-        public Nullable<int> D_7_COUNT { get; set; }
-        public Nullable<int> D_8_COUNT { get; set; }
-        public Nullable<int> D_9_COUNT { get; set; }
-        public Nullable<int> D_10_COUNT { get; set; }
-        public string D_11_COUNT { get; set; }
-        public string D_12_COUNT { get; set; }
+        public string NONE { get; set; }
+        public Nullable<int> IMPROVE { get; set; }
+        public Nullable<int> REVISE { get; set; }
+        public Nullable<int> RECOVER { get; set; }
+        public Nullable<int> INQUIRY { get; set; }
+        public Nullable<int> OTHER { get; set; }
+        public string RESULT { get; set; }
+        public string COMMENT { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }

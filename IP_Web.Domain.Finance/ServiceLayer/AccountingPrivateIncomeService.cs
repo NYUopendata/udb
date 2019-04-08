@@ -22,20 +22,21 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             string[] arStats_Items =  {" "
                                                     , "統計說明"
                                                     , "一、學年度：係指【學年度】為篩選條件。"
-                                                    , "二、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
-                                                    , "三、學校：係指【學校校名】。"
-                                                    , "四、各項收入情形"
-                                                    ,"1. 係指學校之學雜費收入、推廣及產學收入、補助收入、受贈收入、利息收入、投資、基金及附屬機構收益及其他收入等分類及合計。"
+                                                    , "二、設立別：係指【私立】大學校院等分類。"
+													, "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
+                                                    , "四、學校名稱：係指【學校校名】。"
+                                                    , "五、各項收入情形"
+													,"1. 係指學校之學雜費收入、推廣及產學收入、補助收入、受贈收入、利息收入、投資、基金及附屬機構收益及其他收入等分類及合計。"
                                                     ,"2. 其他收入係指主要為試務費收入、住宿費收入及財產交易賸餘等收入。"
-                                                    , "五、資料來源：資料由【教育部會計處】提供，以學校每年報送之決算資料為基礎公告。"
-                                                    , "六、備註：本表之各項金額數據以新臺幣「千元」為統計單位。"
+                                                    , "六、資料來源：資料由【教育部會計處】提供，以學校每年報送之決算資料為基礎公告。"
+													, "七、備註：本表之各項金額數據以新臺幣「千元」為統計單位。"
                         };
             return arStats_Items;
         }
 
         public override string[] ExportSheetHeader(string FormName)
         {
-            return new string[] { FormName, "學年度","學校類別", "學校統計處代碼", "學校"
+            return new string[] { FormName, "學年度","設立別","學校類別", "學校統計處代碼", "學校名稱"
                         , "學雜費收入金額(單位：千元)", "學雜費收入(%)"
                         ,"推廣及產學收入金額(單位：千元)","推廣及產學收入(%)"
                         ,"補助收入金額(單位：千元)","補助收入(%)"
@@ -49,10 +50,16 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", /*"BUILD_TYPE_NAME",*/ "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT"
-                        , "D_10_COUNT", "D_11_COUNT", "D_12_COUNT", "D_13_COUNT", "D_14_COUNT", "D_15_COUNT", "D_16_COUNT", "D_17_COUNT", "D_18_COUNT", "D_19_COUNT"
-                        , "D_20_COUNT"
-                };
+            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
+					, "TUITION", "TUITION_PERCENT"
+					, "INDUSTRY", "INDUSTRY_PERCENT"
+					, "GRANTS", "GRANTS_PERCENT"
+					, "RECEIVED", "RECEIVED_PERCENT"
+					, "INTEREST", "INTEREST_PERCENT"
+					, "INVEST", "INVEST_PERCENT"
+					, "OTHER", "OTHER_PERCENT"
+					, "TOTAL", "TOTAL_PERCENT"
+				};
             return columnList;
         }
 

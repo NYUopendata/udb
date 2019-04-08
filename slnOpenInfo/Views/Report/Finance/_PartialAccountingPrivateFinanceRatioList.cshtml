@@ -67,20 +67,21 @@
                         @*@Html.DisplayNameFor(model => model.Entity.YEAR)*@
                         學年度
                     </th>
-                    @*<th class="text-center" style="vertical-align:middle">
-                            @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
-                        </th>
-                        <th class="text-center" style="vertical-align:middle">
-                            @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
-                        </th>*@
+                    <th class="text-center" rowspan="4"  style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+    @*
+        <th class="text-center" style="vertical-align:middle">
+            @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+        </th>*@
                     <th headers="@sWCAG_Schtype" class="text-center" rowspan="4" style="vertical-align:middle">
 
                         學校類別
                     </th>
 
                     <th headers="@sWCAG_Sch" class="text-center" rowspan="4" style="vertical-align:middle">
-                        @*@Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)*@
-                        學校
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                        
                     </th>
 
 
@@ -107,25 +108,25 @@
 
                 <tr>
                     <th headers="@sWCAG_Finance @sWCAG_Operation" id="@sWCAG_Acc_Profit_Loss" class="text-center" colspan="2" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_5_COUNT) @*累積餘絀比率(%)*@
+                        @Html.DisplayNameFor(model => model.Entity.ACCUMULATED_DEFICIT) @*累積餘絀比率(%)*@
                     </th>
                     <th headers="@sWCAG_Finance @sWCAG_Operation" id="@sWCAG_Cur_Profit_Loss" class="text-center" colspan="2" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_6_COUNT) @*資產效益比率(%)*@
+                        @Html.DisplayNameFor(model => model.Entity.ASSET_EFFICIENCY) @*資產效益比率(%)*@
                     </th>
                     <th headers="@sWCAG_Finance @sWCAG_Operation" id="@sWCAG_Tuitions_Income" class="text-center" colspan="2" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_7_COUNT) @*學雜費收入變動率(%)*@
+                        @Html.DisplayNameFor(model => model.Entity.TUITION_INCOME) @*學雜費收入變動率(%)*@
                     </th>
                     <th headers="@sWCAG_Finance @sWCAG_Debt" id="@sWCAG_Cash_Cur_Rate" class="text-center" colspan="2" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_8_COUNT) @*現金流量比率(%)*@
+                        @Html.DisplayNameFor(model => model.Entity.CASH_FLOW) @*現金流量比率(%)*@
                     </th>
                     <th headers="@sWCAG_Finance @sWCAG_Debt" id="@sWCAG_Quick_Rate" class="text-center" colspan="2" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_9_COUNT) @*速動比率(%)*@
+                        @Html.DisplayNameFor(model => model.Entity.QUICK_RATIO) @*速動比率(%)*@
                     </th>
                     <th headers="@sWCAG_Finance @sWCAG_Fin_Structure" id="@sWCAG_Debt_Chg_Rate" class="text-center" colspan="2" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_10_COUNT) @*負債變動率(%)*@
+                        @Html.DisplayNameFor(model => model.Entity.LIABILITIES) @*負債變動率(%)*@
                     </th>
                     <th headers="@sWCAG_Finance @sWCAG_Other" id="@sWCAG_Debt_Index" class="text-center" rowspan="2" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_11_COUNT) @*舉債指數*@
+                        @Html.DisplayNameFor(model => model.Entity.DEBT_INDEX) @*舉債指數*@
                     </th>
 
                 </tr>
@@ -176,7 +177,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-center" colspan="16">查無相關統計資料</td>
+                            <td class="text-center" colspan="17">查無相關統計資料</td>
                         </tr>
                     }
                     else
@@ -187,10 +188,10 @@
                                 <td headers="@sWCAG_Year" class="text-right">
                                     @Html.DisplayFor(modelItem => item.YEAR)
                                 </td>
-                                @*<td class="text-left">
+                                <td class="text-left">
                                         @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
                                     </td>
-                                *@
+                                
                                 <td headers="@sWCAG_Schtype" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
                                 </td>
@@ -199,51 +200,51 @@
                                 </td>
 
                                 <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Acc_Profit_Loss @sWCAG_Light" style="vertical-align:middle;text-align:center">
-                                    <font color="@Html.DisplayFor(modelItem => item.D_5_COUNT_LIGHT)">●</font>
+                                    <font color="@Html.DisplayFor(modelItem => item.ACCUMULATED_DEFICIT_LIGHT)">●</font>
                                 </td>
 
                                 <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Acc_Profit_Loss @sWCAG_Value" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.D_5_COUNT)
+                                    @Html.DisplayFor(modelItem => item.ACCUMULATED_DEFICIT)
                                 </td>
 
                                 <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Cur_Profit_Loss @sWCAG_Light" style="vertical-align:middle;text-align:center">
-                                    <font color="@Html.DisplayFor(modelItem => item.D_6_COUNT_LIGHT)">●</font>
+                                    <font color="@Html.DisplayFor(modelItem => item.ASSET_EFFICIENCY_LIGHT)">●</font>
                                 </td>
                                 <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Acc_Profit_Loss @sWCAG_Value" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.D_6_COUNT)
+                                    @Html.DisplayFor(modelItem => item.ASSET_EFFICIENCY)
                                 </td>
 
 
                                 <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Tuitions_Income @sWCAG_Light" style="vertical-align:middle;text-align:center">
-                                    <font color="@Html.DisplayFor(modelItem => item.D_7_COUNT_LIGHT)">●</font>
+                                    <font color="@Html.DisplayFor(modelItem => item.TUITION_INCOME_LIGHT)">●</font>
                                 </td>
                                 <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Acc_Profit_Loss @sWCAG_Value" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.D_7_COUNT)
+                                    @Html.DisplayFor(modelItem => item.TUITION_INCOME)
                                 </td>
 
                                 <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Cash_Cur_Rate @sWCAG_Light" style="vertical-align:middle;text-align:center">
-                                    <font color="@Html.DisplayFor(modelItem => item.D_8_COUNT_LIGHT)">●</font>
+                                    <font color="@Html.DisplayFor(modelItem => item.CASH_FLOW_LIGHT)">●</font>
                                 </td>
                                 <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Acc_Profit_Loss @sWCAG_Value" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.D_8_COUNT)
+                                    @Html.DisplayFor(modelItem => item.CASH_FLOW)
                                 </td>
 
                                 <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Quick_Rate @sWCAG_Light" style="vertical-align:middle;text-align:center">
-                                    <font color="@Html.DisplayFor(modelItem => item.D_9_COUNT_LIGHT)">●</font>
+                                    <font color="@Html.DisplayFor(modelItem => item.QUICK_RATIO_LIGHT)">●</font>
                                 </td>
                                 <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Acc_Profit_Loss @sWCAG_Value" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.D_9_COUNT)
+                                    @Html.DisplayFor(modelItem => item.QUICK_RATIO)
                                 </td>
 
                                 <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Debt_Chg_Rate @sWCAG_Light" style="vertical-align:middle;text-align:center">
-                                    <font color="@Html.DisplayFor(modelItem => item.D_10_COUNT_LIGHT)">●</font>
+                                    <font color="@Html.DisplayFor(modelItem => item.LIABILITIES_LIGHT)">●</font>
                                 </td>
                                 <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Acc_Profit_Loss @sWCAG_Value" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.D_10_COUNT)
+                                    @Html.DisplayFor(modelItem => item.LIABILITIES)
                                 </td>
 
                                 <td headers="@sWCAG_Finance @sWCAG_Fin_Structure @sWCAG_Debt_Chg_Rate @sWCAG_Value" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.D_11_COUNT)
+                                    @Html.DisplayFor(modelItem => item.DEBT_INDEX)
                                 </td>
 
 
@@ -290,16 +291,16 @@
                 <td><p>學年度</p></td>
                 <td><p>係指【學年度】為篩選條件。</p></td>
             </tr>
-            @*<tr>
-                    <td><p>設立別</p></td>
-                    <td><p>係指【公立、私立】大學校院等分類。</p></td>
-                </tr>*@
+            <tr>
+                <td><p>設立別</p></td>
+                <td><p>係指【私立】大學校院等分類。</p></td>
+            </tr>
             <tr>
                 <td><p>學校類別</p></td>
                 <td><p>係指【一般大學、技專校院、宗教研修學院】等。</p></td>
             </tr>
             <tr>
-                <td><p>學校@*名稱*@</p></td>
+                <td><p>學校名稱</p></td>
                 <td><p>係指【學校校名】。</p></td>
             </tr>
             <tr>

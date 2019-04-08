@@ -31,19 +31,19 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "各項收入")]
-        public decimal D_5_COUNT { get; set; }
+        public decimal INCOME { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "各項支出")]
-        public decimal D_6_COUNT { get; set; }
+        public decimal EXPENDITURE { get; set; }
 				
 		[DisplayFormat(DataFormatString = "{0:#,0}")]
 		[Display(Name = "本期餘絀")]
-        public decimal D_7_COUNT { get; set; }
+        public decimal SURPLUS_OR_DEFICIT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "累積餘絀(108新增)")]
-        public string D_8_COUNT { get; set; }
+        public string ACCUMULATION_SURPLUS_OR_DEFICIT { get; set; }
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

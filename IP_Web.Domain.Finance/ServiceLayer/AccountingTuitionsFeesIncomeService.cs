@@ -46,7 +46,8 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT" };
+            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
+					, "TUITION_INCOME", "TOTAL_INCOME", "INCOME_PERCENT" };
             return columnList;
         }
 
@@ -99,7 +100,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                             select new AccountingTuitionsFeesIncomeCardModel()
                             {
                                 Year = filterdata.YEAR,
-                                TuitionsRatio = filterdata.D_7_COUNT,
+                                TuitionsRatio = filterdata.INCOME_PERCENT,
                                 Definition = "",
                             }).SingleOrDefault();
 

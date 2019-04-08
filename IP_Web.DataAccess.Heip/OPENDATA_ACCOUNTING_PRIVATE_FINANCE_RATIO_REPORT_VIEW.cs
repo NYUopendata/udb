@@ -21,19 +21,19 @@ namespace IP_Web.DataAccess.Heip
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public Nullable<decimal> D_5_COUNT { get; set; }
-        public string D_5_COUNT_LIGHT { get; set; }
-        public Nullable<decimal> D_6_COUNT { get; set; }
-        public string D_6_COUNT_LIGHT { get; set; }
-        public Nullable<decimal> D_7_COUNT { get; set; }
-        public string D_7_COUNT_LIGHT { get; set; }
-        public Nullable<decimal> D_8_COUNT { get; set; }
-        public string D_8_COUNT_LIGHT { get; set; }
-        public Nullable<decimal> D_9_COUNT { get; set; }
-        public string D_9_COUNT_LIGHT { get; set; }
-        public Nullable<decimal> D_10_COUNT { get; set; }
-        public string D_10_COUNT_LIGHT { get; set; }
-        public Nullable<decimal> D_11_COUNT { get; set; }
+        public Nullable<decimal> ACCUMULATED_DEFICIT { get; set; }
+        public string ACCUMULATED_DEFICIT_LIGHT { get; set; }
+        public Nullable<decimal> ASSET_EFFICIENCY { get; set; }
+        public string ASSET_EFFICIENCY_LIGHT { get; set; }
+        public Nullable<decimal> TUITION_INCOME { get; set; }
+        public string TUITION_INCOME_LIGHT { get; set; }
+        public Nullable<decimal> CASH_FLOW { get; set; }
+        public string CASH_FLOW_LIGHT { get; set; }
+        public Nullable<decimal> QUICK_RATIO { get; set; }
+        public string QUICK_RATIO_LIGHT { get; set; }
+        public Nullable<decimal> LIABILITIES { get; set; }
+        public string LIABILITIES_LIGHT { get; set; }
+        public Nullable<decimal> DEBT_INDEX { get; set; }
         public string ACTIVE { get; set; }
         public int SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }

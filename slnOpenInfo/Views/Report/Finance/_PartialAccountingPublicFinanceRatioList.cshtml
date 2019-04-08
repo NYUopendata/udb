@@ -38,9 +38,9 @@
                     @*@Html.DisplayNameFor(model => model.Entity.YEAR)*@
                     年度
                 </th>
-                @*<th class="text-center" style="vertical-align:middle">
+                <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
-                    </th>*@
+                    </th>
                 <th class="text-center" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                 </th>
@@ -73,7 +73,7 @@
                 if (Model.DataList.Count() == 0)
                 {
                     <tr role="row">
-                        <td class="text-center" colspan="7">查無相關統計資料</td>
+                        <td class="text-center" colspan="8">查無相關統計資料</td>
                     </tr>
                 }
                 else
@@ -84,9 +84,9 @@
                             <td class="text-right">
                                 @Html.DisplayFor(modelItem => item.YEAR)
                             </td>
-                            @*<td class="text-left">
+                            <td class="text-left">
                                 @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                            </td>*@
+                            </td>
                             <td class="text-left">
                                 @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
                             </td>
@@ -94,16 +94,16 @@
                                 @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                             </td>
                             <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.D_5_COUNT)
+                                @Html.DisplayFor(modelItem => item.TOTALINCOME_RATE)
                             </td>
                             <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.D_6_COUNT)
+                                @String.Format("{0:#,##0.###}", item.DEBTS_RATE)                                
                             </td>
                             <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.D_7_COUNT)
+                                @String.Format("{0:#,##0.###}", item.QUICK_RATE)                                
                             </td>
                             <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.D_8_COUNT)
+                                @String.Format("{0:#,##0.###}", item.CASHFLOW_RATE)                               
                             </td>
                         </tr>
                     }
@@ -145,6 +145,11 @@
                 <td><p>係指學校決算經費之【年度】，國立學校會計年度，於每年1月1日開始，至同年12月31日止。</p></td>
             </tr>
             <tr>
+                <td><p>設立別</p></td>
+                <td><p>係指【國立】大學校院等分類。</p></td>
+            </tr>
+
+            <tr>
                 <td><p>學校類別</p></td>
                 <td><p>係指【一般大學、技專校院、宗教研修學院】等。</p></td>
             </tr>
@@ -169,7 +174,8 @@
             </tr>
             <tr>
                 <td><p>速動比率(%)</p></td>
-                <td><p>速動比率＝（流動資產－存貨－預付款項）／流動負債</p>
+                <td>
+                    <p>速動比率＝（流動資產－存貨－預付款項）／流動負債</p>
                     <p>說明：分析學校流動負債由流動性較高之流動資產償還之能力，此指標比流動比率更能體現償還短期債務能力，該比率愈高，對短期債權人較有保障。</p>
                 </td>
             </tr>
@@ -185,6 +191,7 @@
                 <td>
                     <p>1.	(註1)學雜費收入無須扣除學雜費減免。</p>
                     <p>2.	財務比率分析皆含附設實驗國民小學之數據。本表不包括臺北市立大學資訊。</p>
+                    <p>3.	國立高雄第一科技大學、國立高雄海洋科技大學及國立高雄應用科技大學為107年2月1日合併為國立高雄科技大學，爰106年度數據仍以合併前情形分開列示。</p>
                 </td>
             </tr>
             <tr>

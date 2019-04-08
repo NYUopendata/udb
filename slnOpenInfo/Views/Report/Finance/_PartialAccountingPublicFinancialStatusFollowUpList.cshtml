@@ -76,19 +76,19 @@
 
             <tr>               
                 <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.D_6_COUNT)
+                    @Html.DisplayNameFor(model => model.Entity.IMPROVE)
                 </th>
                 <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.D_7_COUNT)
+                    @Html.DisplayNameFor(model => model.Entity.REVISE)
                 </th>  
                 <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.D_8_COUNT)
+                    @Html.DisplayNameFor(model => model.Entity.RECOVER)
                 </th> 
                 <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.D_9_COUNT)
+                    @Html.DisplayNameFor(model => model.Entity.INQUIRY)
                 </th> 
                 <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.D_10_COUNT)
+                    @Html.DisplayNameFor(model => model.Entity.OTHER)
                 </th>                      
             </tr>                         
 
@@ -124,30 +124,30 @@
                             </td>
                          
                             <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.D_5_COUNT)
+                                @Html.DisplayFor(modelItem => item.NONE)
                             </td>
                                                       
                             <td class="text-right">
-                                @String.Format("{0:#,##0}", item.D_6_COUNT)
+                                @String.Format("{0:#,##0}", item.IMPROVE)
                             </td>
                             <td class="text-right">
-                                @String.Format("{0:#,##0}", item.D_7_COUNT)
+                                @String.Format("{0:#,##0}", item.REVISE)
                             </td>
                             <td class="text-right">
-                                @String.Format("{0:#,##0}", item.D_8_COUNT)
+                                @String.Format("{0:#,##0}", item.RECOVER)
                             </td>
                             <td class="text-right">
-                                @String.Format("{0:#,##0}", item.D_9_COUNT)
+                                @String.Format("{0:#,##0}", item.INQUIRY)
                             </td>
                             <td class="text-right">
-                                @String.Format("{0:#,##0}", item.D_10_COUNT)
+                                @String.Format("{0:#,##0}", item.OTHER)
                             </td>
                             <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.D_11_COUNT)
+                                @Html.DisplayFor(modelItem => item.RESULT)
                             </td>
                           
                             <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.D_12_COUNT)
+                                @Html.DisplayFor(modelItem => item.COMMENT)
                             </td>
                         </tr>
                     }

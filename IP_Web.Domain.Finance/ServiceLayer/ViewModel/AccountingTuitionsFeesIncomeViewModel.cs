@@ -31,16 +31,16 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "學雜費收入(單位：千元)")]
-        public decimal D_5_COUNT { get; set; }
+        public decimal TUITION_INCOME { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "業務總收入(總收入)(單位：千元)")]
-        public decimal D_6_COUNT { get; set; }
+        public decimal TOTAL_INCOME { get; set; }
 
-        //[DisplayFormat(DataFormatString = "	{0}%")]
-        [DisplayFormat(DataFormatString = "	{0}")]
-        [Display(Name = "學雜費收入占總收入之比率(%)")]
-        public decimal D_7_COUNT { get; set; }
+		//[DisplayFormat(DataFormatString = "	{0}%")]
+		[DisplayFormat(DataFormatString = "{0:#,##0.###}")]
+		[Display(Name = "學雜費收入占總收入之比率(%)")]
+        public decimal INCOME_PERCENT { get; set; }
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

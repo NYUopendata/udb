@@ -21,26 +21,26 @@ namespace IP_Web.DataAccess.Heip
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public Nullable<decimal> D_5_COUNT { get; set; }
-        public Nullable<decimal> D_6_COUNT { get; set; }
-        public Nullable<decimal> D_7_COUNT { get; set; }
-        public Nullable<decimal> D_8_COUNT { get; set; }
-        public Nullable<decimal> D_9_COUNT { get; set; }
-        public Nullable<decimal> D_10_COUNT { get; set; }
-        public Nullable<decimal> D_11_COUNT { get; set; }
-        public Nullable<decimal> D_12_COUNT { get; set; }
-        public Nullable<decimal> D_13_COUNT { get; set; }
-        public Nullable<decimal> D_14_COUNT { get; set; }
-        public Nullable<decimal> D_15_COUNT { get; set; }
-        public Nullable<decimal> D_16_COUNT { get; set; }
-        public Nullable<decimal> D_17_COUNT { get; set; }
-        public Nullable<decimal> D_18_COUNT { get; set; }
-        public Nullable<decimal> D_19_COUNT { get; set; }
-        public Nullable<decimal> D_20_COUNT { get; set; }
-        public Nullable<decimal> D_21_COUNT { get; set; }
-        public Nullable<decimal> D_22_COUNT { get; set; }
-        public Nullable<decimal> D_23_COUNT { get; set; }
-        public Nullable<decimal> D_24_COUNT { get; set; }
+        public Nullable<decimal> PERSONNEL { get; set; }
+        public Nullable<decimal> PERSONNEL_PERCENT { get; set; }
+        public Nullable<decimal> AGENCY { get; set; }
+        public Nullable<decimal> AGENCY_PERCENT { get; set; }
+        public Nullable<decimal> DEPRECIATION { get; set; }
+        public Nullable<decimal> DEPRECIATION_PERCENT { get; set; }
+        public Nullable<decimal> SCHOLARSHIP { get; set; }
+        public Nullable<decimal> SCHOLARSHIP_PERCENT { get; set; }
+        public Nullable<decimal> SUBSIDIZE { get; set; }
+        public Nullable<decimal> SUBSIDIZE_PERCENT { get; set; }
+        public Nullable<decimal> MAINTENANCE { get; set; }
+        public Nullable<decimal> MAINTENANCE_PERCENT { get; set; }
+        public Nullable<decimal> INTEREST_EXPENSE { get; set; }
+        public Nullable<decimal> INTEREST_EXPENSE_PERCENT { get; set; }
+        public Nullable<decimal> INVESTMENT_LOSS { get; set; }
+        public Nullable<decimal> INVESTMENT_LOSS_PERCENT { get; set; }
+        public Nullable<decimal> OTHER { get; set; }
+        public Nullable<decimal> OTHER_PERCENT { get; set; }
+        public Nullable<decimal> TOTAL { get; set; }
+        public Nullable<decimal> TOTAL_PERCENT { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }

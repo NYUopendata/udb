@@ -21,10 +21,10 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_ID { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public Nullable<decimal> D_5_COUNT { get; set; }
-        public Nullable<decimal> D_6_COUNT { get; set; }
-        public Nullable<decimal> D_7_COUNT { get; set; }
-        public string D_8_COUNT { get; set; }
+        public Nullable<decimal> INCOME { get; set; }
+        public Nullable<decimal> EXPENDITURE { get; set; }
+        public Nullable<decimal> SURPLUS_OR_DEFICIT { get; set; }
+        public string ACCUMULATION_SURPLUS_OR_DEFICIT { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }

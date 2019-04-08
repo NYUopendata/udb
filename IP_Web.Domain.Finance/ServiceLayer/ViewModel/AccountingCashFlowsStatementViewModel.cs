@@ -31,28 +31,28 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "可用資金(千元)")]
-        public decimal D_5_COUNT { get; set; }
+        public decimal AVAILABLE_FUNDS { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "業務活動之淨現金流入(出)")]
-        public decimal D_6_COUNT { get; set; }
+        public decimal BUSINESS { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "投資活動之淨現金流入(出)")]
-        public decimal D_7_COUNT { get; set; }
+        public decimal INVESTMENT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "融資活動之淨現金流入(出)")]
-        public decimal D_8_COUNT { get; set; }
+        public decimal FINANCING { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "匯率變動影響數(107新增)")]
-        public string D_10_COUNT { get; set; }
+        public string REMITTANCE_SPREAD { get; set; }
 
 		//[DisplayFormat(DataFormatString = "{0:0,0}")]
 		[DisplayFormat(DataFormatString = "{0:#,0}")]
 		[Display(Name = "小計")]
-        public decimal D_9_COUNT { get; set; }
+        public decimal TOTAL { get; set; }
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

@@ -22,12 +22,12 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_ID { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public Nullable<decimal> D_5_COUNT { get; set; }
-        public Nullable<decimal> D_6_COUNT { get; set; }
-        public Nullable<decimal> D_7_COUNT { get; set; }
-        public Nullable<decimal> D_8_COUNT { get; set; }
-        public string D_10_COUNT { get; set; }
-        public Nullable<decimal> D_9_COUNT { get; set; }
+        public Nullable<decimal> AVAILABLE_FUNDS { get; set; }
+        public Nullable<decimal> BUSINESS { get; set; }
+        public Nullable<decimal> INVESTMENT { get; set; }
+        public Nullable<decimal> FINANCING { get; set; }
+        public string REMITTANCE_SPREAD { get; set; }
+        public Nullable<decimal> TOTAL { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }

@@ -32,75 +32,75 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
         //學雜費收入	推廣及產學收入	補助收入	受贈收入	利息收入	投資、基金及附屬機構收益	其他收入	合計
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "金額")]
-        public decimal D_5_COUNT { get; set; }
+        public decimal TUITION { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
-        [DisplayFormat(DataFormatString = "	{0}")]
+        [DisplayFormat(DataFormatString = "	{0:#,##0.###}")]
         [Display(Name = "%")]
-        public decimal D_6_COUNT { get; set; }
+        public decimal TUITION_PERCENT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "金額")]
-        public decimal D_7_COUNT { get; set; }
+        public decimal INDUSTRY { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
-        [DisplayFormat(DataFormatString = "	{0}")]
+        [DisplayFormat(DataFormatString = "	{0:#,##0.###}")]
         [Display(Name = "%")]
-        public decimal D_8_COUNT { get; set; }
+        public decimal INDUSTRY_PERCENT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "金額")]
-        public decimal D_9_COUNT { get; set; }
+        public decimal GRANTS { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
-        [DisplayFormat(DataFormatString = "	{0}")]
+        [DisplayFormat(DataFormatString = "{0:#,##0.###}")]
         [Display(Name = "%")]
-        public decimal D_10_COUNT { get; set; }
+        public decimal GRANTS_PERCENT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "金額")]
-        public decimal D_11_COUNT { get; set; }
+        public decimal RECEIVED { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
-        [DisplayFormat(DataFormatString = "	{0}")]
+        [DisplayFormat(DataFormatString = "	{0:#,##0.###}")]
         [Display(Name = "%")]
-        public decimal D_12_COUNT { get; set; }
+        public decimal RECEIVED_PERCENT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "金額")]
-        public decimal D_13_COUNT { get; set; }
+        public decimal INTEREST { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
-        [DisplayFormat(DataFormatString = "	{0}")]
+        [DisplayFormat(DataFormatString = "	{0:#,##0.###}")]
         [Display(Name = "%")]
-        public decimal D_14_COUNT { get; set; }
+        public decimal INTEREST_PERCENT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "金額")]
-        public decimal D_15_COUNT { get; set; }
+        public decimal INVEST { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
-        [DisplayFormat(DataFormatString = "	{0}")]
+        [DisplayFormat(DataFormatString = "	{0:#,##0.###}")]
         [Display(Name = "%")]
-        public decimal D_16_COUNT { get; set; }
+        public decimal INVEST_PERCENT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "金額")]
-        public decimal D_17_COUNT { get; set; }
+        public decimal OTHER { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
-        [DisplayFormat(DataFormatString = "	{0}")]
+        [DisplayFormat(DataFormatString = "	{0:#,##0.###}")]
         [Display(Name = "%")]
-        public decimal D_18_COUNT { get; set; }
+        public decimal OTHER_PERCENT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "金額")]
-        public decimal D_19_COUNT { get; set; }
+        public decimal TOTAL { get; set; }
 
         //[DisplayFormat(DataFormatString = "	{0}%")]
-        [DisplayFormat(DataFormatString = "	{0}")]
+        [DisplayFormat(DataFormatString = "	{0:#,##0.###}")]
         [Display(Name = "%")]
-        public decimal D_20_COUNT { get; set; }
+        public decimal TOTAL_PERCENT { get; set; }
         
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

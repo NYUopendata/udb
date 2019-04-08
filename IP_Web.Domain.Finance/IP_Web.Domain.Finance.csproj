@@ -49,8 +49,6 @@
     <Compile Include="OpenData\AccountingPrivateBalanceOfPayments.cs" />
     <Compile Include="OpenData\AccountingPrivateFinancialStatusFollowUp.cs" />
     <Compile Include="OpenData\AccountingPublicFinancialStatusFollowUp.cs" />
-    <Compile Include="OpenData\AccountingPrivateFinancialStatus.cs" />
-    <Compile Include="OpenData\AccountingPublicFinancialStatus.cs" />
     <Compile Include="OpenData\AccountingPrivateCapitalExpenditures.cs" />
     <Compile Include="OpenData\AccountingPrivateCurrentExpenditure.cs" />
     <Compile Include="OpenData\AccountingPrivateIncome.cs" />
@@ -62,9 +60,7 @@
     <Compile Include="OpenData\AccountingTuitionsFeesIncome.cs" />
     <Compile Include="OpenData\Interface\IAccountingPrivateBalanceOfPayments.cs" />
     <Compile Include="OpenData\Interface\IAccountingPrivateFinancialStatusFollowUp.cs" />
-    <Compile Include="OpenData\Interface\IAccountingPrivateFinancialStatus.cs" />
     <Compile Include="OpenData\Interface\IAccountingPublicFinancialStatusFollowUp.cs" />
-    <Compile Include="OpenData\Interface\IAccountingPublicFinancialStatus.cs" />
     <Compile Include="OpenData\Interface\IAccountingPrivateIncome.cs" />
     <Compile Include="OpenData\Interface\IAccountingPrivateFinanceRatio.cs" />
     <Compile Include="OpenData\Interface\IAccountingPrivateCapitalExpenditures.cs" />
@@ -86,12 +82,10 @@
     <Compile Include="ServiceLayer\AccountingPrivateFinanceRatioService.cs" />
     <Compile Include="ServiceLayer\AccountingPrivateFinanceUrlService.cs" />
     <Compile Include="ServiceLayer\AccountingPrivateFinancialStatusFollowUpService.cs" />
-    <Compile Include="ServiceLayer\AccountingPrivateFinancialStatusService.cs" />
     <Compile Include="ServiceLayer\AccountingPrivateIncomeService.cs" />
     <Compile Include="ServiceLayer\AccountingPrivateTuitionsFeesIncomeService.cs" />
     <Compile Include="ServiceLayer\AccountingPublicFinanceRatioService.cs" />
     <Compile Include="ServiceLayer\AccountingPublicFinancialStatusFollowUpService.cs" />
-    <Compile Include="ServiceLayer\AccountingPublicFinancialStatusService.cs" />
     <Compile Include="ServiceLayer\AccountingTuitionsFeesIncomeService.cs" />
     <Compile Include="ServiceLayer\Interface\IAccountingBalanceSheetService.cs" />
     <Compile Include="ServiceLayer\Interface\IAccountingCashFlowsStatementService.cs" />
@@ -105,7 +99,6 @@
     <Compile Include="ServiceLayer\Interface\IAccountingPrivateIncomeService.cs" />
     <Compile Include="ServiceLayer\Interface\IAccountingPublicFinanceRatioService.cs" />
     <Compile Include="ServiceLayer\Interface\IAccountingPublicFinancialStatusFollowUpService.cs" />
-    <Compile Include="ServiceLayer\Interface\IAccountingPublicFinancialStatusService.cs" />
     <Compile Include="ServiceLayer\Interface\IAccountingTuitionsFeesIncomeService.cs" />
     <Compile Include="ServiceLayer\PageParameter\AccountingBalanceSheetParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\AccountingCashFlowsStatementParameterRequest.cs" />

@@ -48,7 +48,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT" };
+            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "LIABILITIES", "ASSETS", "BALANCE_PERCENT" };
             return columnList;
         }
 
@@ -101,7 +101,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                             select new AccountingBalanceSheetCardModel()
                             {
                                 Year = filterdata.YEAR,
-                                DebtsRatio = filterdata.D_7_COUNT,
+                                DebtsRatio = filterdata.BALANCE_PERCENT,
                                 Definition = "",
                             }).SingleOrDefault();
 
