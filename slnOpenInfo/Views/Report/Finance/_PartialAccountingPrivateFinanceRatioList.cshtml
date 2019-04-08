@@ -67,12 +67,13 @@
                         @*@Html.DisplayNameFor(model => model.Entity.YEAR)*@
                         學年度
                     </th>
-                    @*<th class="text-center" style="vertical-align:middle">
-                            @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
-                        </th>
-                        <th class="text-center" style="vertical-align:middle">
-                            @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
-                        </th>*@
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+    @*
+        <th class="text-center" style="vertical-align:middle">
+            @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+        </th>*@
                     <th headers="@sWCAG_Schtype" class="text-center" rowspan="4" style="vertical-align:middle">
 
                         學校類別
@@ -176,7 +177,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-center" colspan="16">查無相關統計資料</td>
+                            <td class="text-center" colspan="17">查無相關統計資料</td>
                         </tr>
                     }
                     else
@@ -187,10 +188,10 @@
                                 <td headers="@sWCAG_Year" class="text-right">
                                     @Html.DisplayFor(modelItem => item.YEAR)
                                 </td>
-                                @*<td class="text-left">
+                                <td class="text-left">
                                         @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
                                     </td>
-                                *@
+                                
                                 <td headers="@sWCAG_Schtype" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
                                 </td>
@@ -290,10 +291,10 @@
                 <td><p>學年度</p></td>
                 <td><p>係指【學年度】為篩選條件。</p></td>
             </tr>
-            @*<tr>
-                    <td><p>設立別</p></td>
-                    <td><p>係指【公立、私立】大學校院等分類。</p></td>
-                </tr>*@
+            <tr>
+                <td><p>設立別</p></td>
+                <td><p>係指【私立】大學校院等分類。</p></td>
+            </tr>
             <tr>
                 <td><p>學校類別</p></td>
                 <td><p>係指【一般大學、技專校院、宗教研修學院】等。</p></td>

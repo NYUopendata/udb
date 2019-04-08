@@ -38,9 +38,9 @@
                     @*@Html.DisplayNameFor(model => model.Entity.YEAR)*@
                     學年度
                 </th>
-                @*<th class="text-center" style="vertical-align:middle">
+                <th class="text-center" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
-                </th>*@
+                </th>
                 <th class="text-center" rowspan="3" style="vertical-align:middle">
                     @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                 </th>
@@ -139,7 +139,7 @@
                 if (Model.DataList.Count() == 0)
                 {
                     <tr role="row">
-                        <td class="text-center" colspan="19">查無相關統計資料</td>
+                        <td class="text-center" colspan="20">查無相關統計資料</td>
                     </tr>
                 }
                 else
@@ -150,9 +150,9 @@
                             <td class="text-right">
                                 @Html.DisplayFor(modelItem => item.YEAR)
                             </td>
-                            @*<td class="text-left">
+                            <td class="text-left">
                                 @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                            </td>*@
+                            </td>
                             <td class="text-left">
                                 @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
                             </td>
@@ -245,6 +245,10 @@
             <tr>
                 <td><p>學年度</p></td>
                 <td><p>係指【學年度】為篩選條件。</p></td>
+            </tr>
+            <tr>
+                <td><p>設立別</p></td>
+                <td><p>係指【私立】大學校院等分類。</p></td>
             </tr>
             <tr>
                 <td><p>學校類別</p></td>
