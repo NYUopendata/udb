@@ -67,7 +67,7 @@
                         @*@Html.DisplayNameFor(model => model.Entity.YEAR)*@
                         學年度
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th class="text-center" rowspan="4"  style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
     @*
@@ -80,8 +80,8 @@
                     </th>
 
                     <th headers="@sWCAG_Sch" class="text-center" rowspan="4" style="vertical-align:middle">
-                        @*@Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)*@
-                        學校
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                        
                     </th>
 
 
@@ -300,7 +300,7 @@
                 <td><p>係指【一般大學、技專校院、宗教研修學院】等。</p></td>
             </tr>
             <tr>
-                <td><p>學校@*名稱*@</p></td>
+                <td><p>學校名稱</p></td>
                 <td><p>係指【學校校名】。</p></td>
             </tr>
             <tr>

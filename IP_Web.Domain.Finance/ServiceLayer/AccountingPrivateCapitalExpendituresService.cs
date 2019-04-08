@@ -34,7 +34,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public override string[] ExportSheetHeader(string FormName)
         {
-            return new string[] { FormName, "學年度","設立別","學校類別", "學校統計處代碼", "學校"
+            return new string[] { FormName, "學年度","設立別","學校類別", "學校統計處代碼", "學校名稱"
                         , "機械儀器及設備(單位：千元)" , "圖書及博物(單位：千元)"
                         , "無形資產(單位：千元)", "土地及土地改良物(單位：千元)"
                         ,"房屋及建築(單位：千元)","其他動產及不動產(單位：千元)"
