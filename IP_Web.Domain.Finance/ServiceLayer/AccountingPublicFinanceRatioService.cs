@@ -40,7 +40,8 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                                                     ,"八、備註："
                                                     ,"1.  (註1)學雜費收入無須扣除學雜費減免。"
                                                     ,"2.  財務比率分析皆含附設實驗國民小學之數據。本表不包括臺北市立大學資訊。"
-                                                    ,"九、資料由【教育部會計處】提供；國立以學校每年4月30日前，由行政院院編決算資料為基礎，經教育部彙整後公告。"
+                                                    ,"3.  國立高雄第一科技大學、國立高雄海洋科技大學及國立高雄應用科技大學為107年2月1日合併為國立高雄科技大學，爰106年度數據仍以合併前情形分開列示。"
+													,"九、資料由【教育部會計處】提供；國立以學校每年4月30日前，由行政院院編決算資料為基礎，經教育部彙整後公告。"
                         };
             return arStats_Items;
         }
@@ -54,7 +55,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR",/* "BUILD_TYPE_NAME",*/ "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "TOTALINCOME_RATE", "DEBTS_RATE", "QUICK_RATE", "CASHFLOW_RATE" };
+            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "TOTALINCOME_RATE", "DEBTS_RATE", "QUICK_RATE", "CASHFLOW_RATE" };
             return columnList;
         }
 
