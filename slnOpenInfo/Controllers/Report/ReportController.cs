@@ -19,8 +19,9 @@ namespace OpenData.Controllers.Report
         }
 
         [Route("DetailReportList/{RptType}")]
-        //[OutputCache(Duration = 3600, VaryByParam = "RptType")]
-        public ActionResult DetailReportList(string RptType)
+		//[ValidateAntiForgeryToken]
+		//[OutputCache(Duration = 3600, VaryByParam = "RptType")]
+		public ActionResult DetailReportList(string RptType)
         {
             DetailReportListViewModel detailReport = new DetailReportListViewModel();
             detailReport.RptType = RptType;
