@@ -22,6 +22,7 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_ID { get; set; }
         public string UNIVERSITY_NAME { get; set; }
         public string URL { get; set; }
+        public string TRX_DATE { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }

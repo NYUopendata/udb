@@ -30,8 +30,10 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
         [Display(Name = "財務報表公告網址")]
         public string URL { get; set; }
 
+		[Display(Name = "異動時間")]
+		public string TRX_DATE{ get; set; }
 
-        [Display(Name = "有效資料")]
+		[Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
     }
 }
