@@ -10,7 +10,7 @@
 {
     <h3 class="panel-title">@Model.FormName</h3>
 }
-
+@Html.AntiForgeryToken()
 @section FilterContent
 {
     <div class="form-horizontal">

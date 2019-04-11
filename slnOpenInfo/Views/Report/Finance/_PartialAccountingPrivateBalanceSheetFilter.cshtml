@@ -11,21 +11,21 @@
     <h3 class="panel-title">@Model.FormName</h3>
 }
 
-
+@Html.AntiForgeryToken()
 @section FilterContent
 {
     <div class="form-horizontal">
         @*<div class="form-group">
-            <label class="control-label col-sm-2" for="ddlComputationYearList">計算年度：</label>
-            <div class="col-sm-10">
-                
-                <select id="ddlComputationYearList" class="selectpicker" multiple title="請選擇">
-                    <option value="SY">學年度</option>
-                    <option value="FY">會計年度</option>
-                </select>
+                <label class="control-label col-sm-2" for="ddlComputationYearList">計算年度：</label>
+                <div class="col-sm-10">
+
+                    <select id="ddlComputationYearList" class="selectpicker" multiple title="請選擇">
+                        <option value="SY">學年度</option>
+                        <option value="FY">會計年度</option>
+                    </select>
+                </div>
             </div>
-        </div>
-        <hr />*@
+            <hr />*@
         <div class="form-group">
             <label class="control-label col-sm-2" for="ddlYearList">學年度：</label>
             <div class="col-sm-10">
@@ -38,15 +38,15 @@
         </div>
         <hr />
         @*<div class="form-group">
-            <label class="control-label col-sm-2" for="ddlBuildTypeList">設立別：</label>
-            <div class="col-sm-10">               
-                <select id="ddlBuildTypeList" class="selectpicker" multiple title="請選擇">
-                    <option value="PUBLIC">國立</option>
-                    <option value="PRIVATE">私立</option>
-                </select>
+                <label class="control-label col-sm-2" for="ddlBuildTypeList">設立別：</label>
+                <div class="col-sm-10">
+                    <select id="ddlBuildTypeList" class="selectpicker" multiple title="請選擇">
+                        <option value="PUBLIC">國立</option>
+                        <option value="PRIVATE">私立</option>
+                    </select>
+                </div>
             </div>
-        </div>
-        <hr />*@
+            <hr />*@
         <div class="form-group">
             <label class="control-label col-sm-2" for="ddlUniversityType">學校類別：</label>
             <div class="col-sm-10">
@@ -73,7 +73,7 @@
             <div class="col-sm-10 pull-right">
                 <div class="submit">
                     @*<button type="button" class="btn btn-primary" id="QueryData" onclick="QueryData()" title="查詢" value="查詢" />*@
-                    <a href="#"  class="btn btn-primary" id="QueryData"  title="查詢"  onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </a>
+                    <a href="#" class="btn btn-primary" id="QueryData" title="查詢" onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </a>
                 </div>
             </div>
         </div>
@@ -188,7 +188,7 @@
             , PageNumber: pagenumber
         });
         return parameters;
-    }    
+    }
     </script>
 }
 
