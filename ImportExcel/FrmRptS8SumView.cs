@@ -40,7 +40,7 @@ namespace ImportExcel
         public bool ProcessSummary()
         {
             //string SQL = string.Format("SELECT * FROM STUDENT8_VIEW WHERE ACTIVE='N' AND UTYPE in ('Reg','Rel','Air')");
-            string SQL = string.Format("SELECT * FROM STUDENT8_VIEW  WHERE ACTIVE='N'  AND UTYPE ='Tech'");
+            string SQL = string.Format("SELECT * FROM STUDENT8_VIEW  WHERE ACTIVE='N'");
             DataTable Targetdt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
             List<string> lstsql = new List<string>();
             foreach (DataRow dr in Targetdt.Rows)

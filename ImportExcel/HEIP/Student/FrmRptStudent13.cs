@@ -110,8 +110,23 @@ namespace ImportExcel
                     {
                         if (headerRow.GetCell(j).ToString().Trim() == "學年度")
                             dr["YEAR"] = crow.GetCell(j).ToString();
-                        if (headerRow.GetCell(j).ToString().Trim() == "學期")
-                            dr["SEMESTER"] = crow.GetCell(j).ToString();
+                        if (headerRow.GetCell(j).ToString() == "學期")
+                        {
+                            switch (crow.GetCell(j).ToString())
+                            {
+                                case "上":
+                                    dr["SEMESTER"] = 1;
+                                    break;
+
+                                case "下":
+                                    dr["SEMESTER"] = 2;
+                                    break;
+
+                                default:
+                                    dr["SEMESTER"] = crow.GetCell(j).ToString();
+                                    break;
+                            }
+                        }
                         if (headerRow.GetCell(j).ToString().Trim() == "學校代碼")
                         {
                             dr["UNIVERSITY_ID"] = crow.GetCell(j).ToString().PadLeft(4, '0'); ;
@@ -125,7 +140,11 @@ namespace ImportExcel
                         if (headerRow.GetCell(j).ToString().Trim() == "資料庫學系代碼")
                             dr["DEPARTMENT_KEY"] = crow.GetCell(j).ToString();
                         if (headerRow.GetCell(j).ToString().Trim() == "新制學系代碼")
+                        {
                             dr["ISCED_ID"] = crow.GetCell(j).ToString();
+                            dr["DEPARTMENT_ID"] = crow.GetCell(j).ToString();
+                        }
+
                         if (headerRow.GetCell(j).ToString().Trim() == "舊制學系代碼")
                             dr["DEPARTMENT_ID"] = crow.GetCell(j).ToString();
                         if (headerRow.GetCell(j).ToString().Trim() == "系所代碼")

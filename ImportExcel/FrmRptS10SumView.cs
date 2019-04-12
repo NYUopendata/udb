@@ -21,90 +21,92 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmRptS10SumView()
         {
             InitializeComponent();
         }
+
         public FrmRptS10SumView(string strGet)
         {
             InitializeComponent();
             this.strAuto = strGet;
         }
+
         private void FrmRptS10SumView_Load(object sender, EventArgs e)
         {
-
         }
 
         public bool ProcessSummary()
         {
-//            string SQL = string.Format("SELECT * FROM STUDENT10_VIEW WHERE ACTIVE='N'");
-//            DataTable Targetdt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
-//            List<string> lstsql = new List<string>();
-//            foreach (DataRow dr in Targetdt.Rows)
-//            {
-//                try
-//                {
-//                    string key = Agent_Conn.ActiveucClient.GetHexKey(Agent_Conn.ActiveucClient.GetSysKey("SEQ_RPT"));
-//                    string Sql = string.Format(@"INSERT INTO SYS_RPT_S10_SUM_VIEW
-//(S10_SUM_VIEW_KEY,
-//YEAR,
-//SEMESTER,
-//UNIVERSITY_ID,
-//UKIND,
-//UTYPE,
-//DISCIPLINE_ID,
-//CLASS_ID,
-//DEP_DET_TYPE,
-//HEIP_EDU_SYSTEM,
-//HEIP_EDU_SYSTEM_NAME,
-//NATION,
-//DateType,
-//D_1_COUNT,
-//D_2_COUNT,
-//D_3_COUNT,
-//D_5_COUNT,
-//D_6_COUNT,
-//D_7_COUNT,
-//D_8_COUNT,
-//D_9_COUNT,
-//D_10_COUNT,
-//D_11_COUNT,
-//D_12_COUNT,
-//D_13_COUNT,
-//ACTIVE
-//)
-//VALUES
-//('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}'
-//,'{10}','{11}','{12}','{13}','{14}','{15}','{16}','{17}','{18}','{19}','{20}'
-//,'{20}','{21}','{22}','{23}','{24}','{25}')"
-//                        , key, dr["YEAR"].ToString()
-//                        , dr["SEMESTER"].ToString(), dr["UNIVERSITY_ID"].ToString()
-//                        , dr["UKIND"].ToString(), dr["UTYPE"].ToString()
-//                        , dr["DID"].ToString(), dr["DID1"].ToString()
-//                        , dr["DEP_DET_TYPE"].ToString(), dr["HEIP_EDU_SYSTEM"].ToString()
-//                        , dr["HEIP_EDU_SYSTEM_NAME"].ToString(), dr["NATION"].ToString()
-//                        , dr["DateType"].ToString()
-//                         , dr["D_1_COUNT"].ToString(), dr["D_2_COUNT"].ToString()
-//                          , dr["D_3_COUNT"].ToString()
-//                           , dr["D_5_COUNT"].ToString(), dr["D_6_COUNT"].ToString()
-//                           , dr["D_7_COUNT"].ToString(), dr["D_8_COUNT"].ToString().Replace("'", "''")
-//                           , dr["D_9_COUNT"].ToString().Replace("'", "''"), dr["D_10_COUNT"].ToString()
-//                           , dr["D_11_COUNT"].ToString(), dr["D_12_COUNT"].ToString()
-//                           , dr["D_13_COUNT"].ToString(), dr["ACTIVE"].ToString());
-//                    lstsql.Add(Sql);
-//                }
-//                catch (Exception ex)
-//                {
-//                }
+            //            string SQL = string.Format("SELECT * FROM STUDENT10_VIEW WHERE ACTIVE='N'");
+            //            DataTable Targetdt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
+            //            List<string> lstsql = new List<string>();
+            //            foreach (DataRow dr in Targetdt.Rows)
+            //            {
+            //                try
+            //                {
+            //                    string key = Agent_Conn.ActiveucClient.GetHexKey(Agent_Conn.ActiveucClient.GetSysKey("SEQ_RPT"));
+            //                    string Sql = string.Format(@"INSERT INTO SYS_RPT_S10_SUM_VIEW
+            //(S10_SUM_VIEW_KEY,
+            //YEAR,
+            //SEMESTER,
+            //UNIVERSITY_ID,
+            //UKIND,
+            //UTYPE,
+            //DISCIPLINE_ID,
+            //CLASS_ID,
+            //DEP_DET_TYPE,
+            //HEIP_EDU_SYSTEM,
+            //HEIP_EDU_SYSTEM_NAME,
+            //NATION,
+            //DateType,
+            //D_1_COUNT,
+            //D_2_COUNT,
+            //D_3_COUNT,
+            //D_5_COUNT,
+            //D_6_COUNT,
+            //D_7_COUNT,
+            //D_8_COUNT,
+            //D_9_COUNT,
+            //D_10_COUNT,
+            //D_11_COUNT,
+            //D_12_COUNT,
+            //D_13_COUNT,
+            //ACTIVE
+            //)
+            //VALUES
+            //('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}'
+            //,'{10}','{11}','{12}','{13}','{14}','{15}','{16}','{17}','{18}','{19}','{20}'
+            //,'{20}','{21}','{22}','{23}','{24}','{25}')"
+            //                        , key, dr["YEAR"].ToString()
+            //                        , dr["SEMESTER"].ToString(), dr["UNIVERSITY_ID"].ToString()
+            //                        , dr["UKIND"].ToString(), dr["UTYPE"].ToString()
+            //                        , dr["DID"].ToString(), dr["DID1"].ToString()
+            //                        , dr["DEP_DET_TYPE"].ToString(), dr["HEIP_EDU_SYSTEM"].ToString()
+            //                        , dr["HEIP_EDU_SYSTEM_NAME"].ToString(), dr["NATION"].ToString()
+            //                        , dr["DateType"].ToString()
+            //                         , dr["D_1_COUNT"].ToString(), dr["D_2_COUNT"].ToString()
+            //                          , dr["D_3_COUNT"].ToString()
+            //                           , dr["D_5_COUNT"].ToString(), dr["D_6_COUNT"].ToString()
+            //                           , dr["D_7_COUNT"].ToString(), dr["D_8_COUNT"].ToString().Replace("'", "''")
+            //                           , dr["D_9_COUNT"].ToString().Replace("'", "''"), dr["D_10_COUNT"].ToString()
+            //                           , dr["D_11_COUNT"].ToString(), dr["D_12_COUNT"].ToString()
+            //                           , dr["D_13_COUNT"].ToString(), dr["ACTIVE"].ToString());
+            //                    lstsql.Add(Sql);
+            //                }
+            //                catch (Exception ex)
+            //                {
+            //                }
 
-//            }
-//            string Error = string.Empty;
-//            Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
-//            return true;
-             //string SQL = string.Format("SELECT * FROM STUDENT10_VIEW WHERE ACTIVE='N' AND UTYPE in ('Reg','Rel','Air')");
-            string SQL = string.Format("SELECT * FROM STUDENT10_VIEW  WHERE ACTIVE='N'  AND UTYPE ='Tech'");
+            //            }
+            //            string Error = string.Empty;
+            //            Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
+            //            return true;
+            //string SQL = string.Format("SELECT * FROM STUDENT10_VIEW WHERE ACTIVE='N' AND UTYPE in ('Reg','Rel','Air')");
+            string SQL = string.Format("SELECT * FROM STUDENT10_VIEW  WHERE ACTIVE='N'  ");
             DataTable Targetdt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
             string InsertSql = string.Format("SELECT * FROM SYS_RPT_S10_SUM_VIEW WHERE ACTIVE='1'");
             DataTable Insertdt = Agent_Conn.ActiveucClient.GetDataReader(InsertSql, "");
@@ -114,7 +116,7 @@ namespace ImportExcel
             foreach (DataColumn Col in Insertdt.Columns)
             {
                 InsertColumns.Add(Col.Caption);
-                if(Col.Caption=="D_8_COUNT")
+                if (Col.Caption == "D_8_COUNT")
                     InsertValues.Add("N'{" + i + "}'");
                 else
                     InsertValues.Add("'{" + i + "}'");
@@ -143,7 +145,6 @@ namespace ImportExcel
                     }
                     string ExecSql = string.Format(Sql, Values.ToArray());
                     lstsql.Add(ExecSql);
-
                 }
                 catch (Exception ex)
                 {
@@ -193,7 +194,7 @@ namespace ImportExcel
             obj.Columns.Add("D_12_COUNT");
             obj.Columns.Add("D_13_COUNT");
             obj.Columns.Add("ACTIVE");
-            
+
             return obj;
         }
     }

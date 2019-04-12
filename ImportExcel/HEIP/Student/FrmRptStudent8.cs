@@ -140,6 +140,7 @@ namespace ImportExcel
                         if (headerRow.GetCell(j).ToString().Trim() == "新制學系代碼")
                         {
                             dr["ISCED_ID"] = crow.GetCell(j).ToString();
+                            dr["DEPARTMENT_ID"] = crow.GetCell(j).ToString();
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "舊制學系代碼")
                         {

@@ -134,6 +134,7 @@ namespace ImportExcel
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "新制學系代碼")
                     {
                         objRequirement.ISCED_ID = cellValue.ToString();
+                        objRequirement.DEPARTMENT_ID = cellValue.ToString();
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "舊制學系代碼")
                     {

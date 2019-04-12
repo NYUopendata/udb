@@ -187,7 +187,7 @@ namespace ImportExcel
 
         public void SqlExecute(DataTable data)
         {
-            string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), "0");
+            string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), "1");
             List<string> lstsql = new List<string>();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
