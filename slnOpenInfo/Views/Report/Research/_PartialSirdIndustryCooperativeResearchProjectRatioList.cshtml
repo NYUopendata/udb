@@ -48,7 +48,7 @@
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
                     <th rowspan="2" class="col-sm-1" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_5_COUNT)
+                        @Html.DisplayNameFor(model => model.Entity.TEACHER_COUNT)
                     </th>
                     <th rowspan="2" class="col-sm-1" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.TOTAL_FUNDS)
@@ -61,22 +61,22 @@
                     </th>
 
                     <th rowspan="2" class="col-sm-1" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_10_COUNT)
+                        @Html.DisplayNameFor(model => model.Entity.TEACHER_AVG_TOTAL_FUNDS)
                     </th>
                 </tr>
                 <tr>
 
                     <th class="text-center">
-                        @Html.DisplayNameFor(model => model.Entity.D_6_COUNT)
+                        @Html.DisplayNameFor(model => model.Entity.SUBTTOTAL)
                     </th>
                     <th class="text-center">
-                        @Html.DisplayNameFor(model => model.Entity.D_7_COUNT)
+                        @Html.DisplayNameFor(model => model.Entity.GOVERNMENT)
                     </th>
                     <th class="text-center">
-                        @Html.DisplayNameFor(model => model.Entity.D_8_COUNT)
+                        @Html.DisplayNameFor(model => model.Entity.ENTERPRISE)
                     </th>
                     <th class="text-center">
-                        @Html.DisplayNameFor(model => model.Entity.D_9_COUNT)
+                        @Html.DisplayNameFor(model => model.Entity.OTHER)
                     </th>
                 </tr>
             </thead>
@@ -107,7 +107,7 @@
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
                                 <td class="text-right">
-                                    @string.Format("{0:#,##0.#####}", item.D_5_COUNT)
+                                    @string.Format("{0:#,##0.#####}", item.TEACHER_COUNT)
                                     @*@Html.DisplayFor(modelItem => item.D_5_COUNT)*@
                                 </td>
                                 <td class="text-right">
@@ -115,19 +115,19 @@
                                     @*@Html.DisplayFor(modelItem => item.D_5_COUNT)*@
                                 </td>
                                 <td class="text-right">
-                                    @string.Format("{0:#,##0.#####}", item.D_6_COUNT)
+                                    @string.Format("{0:#,##0.#####}", item.SUBTTOTAL)
                                     @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
                                 </td>
                                 <td class="text-right">
-                                    @string.Format("{0:#,##0.#####}", item.D_7_COUNT)
+                                    @string.Format("{0:#,##0.#####}", item.GOVERNMENT)
                                     @*@Html.DisplayFor(modelItem => item.D_7_COUNT)*@
                                 </td>
                                 <td class="text-right">
-                                    @string.Format("{0:#,##0.#####}", item.D_8_COUNT)
+                                    @string.Format("{0:#,##0.#####}", item.ENTERPRISE)
                                     @*@Html.DisplayFor(modelItem => item.D_8_COUNT)*@
                                 </td>
                                 <td class="text-right">
-                                    @string.Format("{0:#,##0.#####}", item.D_9_COUNT)
+                                    @string.Format("{0:#,##0.#####}", item.OTHER)
                                     @*@Html.DisplayFor(modelItem => item.D_9_COUNT)*@
                                 </td>
                                 <td class="text-right">
@@ -135,7 +135,7 @@
                                 </td>
 
                                 <td class="text-right">
-                                    @string.Format("{0:#,##0.#####}", item.D_10_COUNT)
+                                    @string.Format("{0:#,##0.#####}", item.TEACHER_AVG_TOTAL_FUNDS)
                                     @*@Html.DisplayFor(modelItem => item.D_10_COUNT)*@
                                 </td>
                             </tr>

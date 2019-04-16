@@ -11,7 +11,7 @@ using System.Web;
 
 namespace IP_Web.Domain.Research.ServiceLayer
 {
-    public class SirdIndustryCooperativeResearchProjectRatioService : ReadOnlyReportService<SirdIndustryCooperativeResearchProjectRatioViewModel, OPENDATA_SIRD_R_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW>
+    public class SirdIndustryCooperativeResearchProjectRatioService : ReadOnlyReportService<SirdIndustryCooperativeResearchProjectRatioViewModel, OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW>
         , ISirdIndustryCooperativeResearchProjectRatioService
     {
         public SirdIndustryCooperativeResearchProjectRatioService() : base(new SirdIndustryCooperativeResearchProjectRatio())
@@ -57,7 +57,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "TOTAL_FUNDS", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "FUNDS_RATIO", "D_10_COUNT" };
+            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "TEACHER_COUNT", "TOTAL_FUNDS", "SUBTTOTAL", "GOVERNMENT", "ENTERPRISE", "OTHER", "FUNDS_RATIO", "TEACHER_AVG_TOTAL_FUNDS" };
             return columnList;
         }
 
