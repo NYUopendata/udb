@@ -282,7 +282,6 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW" Width="1.5" PointX="58.375" PointY="62.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW" Width="1.5" PointX="62.375" PointY="54.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW" Width="1.5" PointX="21.375" PointY="61.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_R_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW" Width="1.5" PointX="54.375" PointY="60.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW" Width="1.5" PointX="61.375" PointY="35.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW" Width="1.5" PointX="5.375" PointY="62.75" />
         <EntityTypeShape EntityType="HEIPModel.SYS_OPENINFO_NOTICE_BOARD" Width="1.5" PointX="49.375" PointY="36.75" />
@@ -302,7 +301,6 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW" Width="1.5" PointX="60.375" PointY="27.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" Width="1.5" PointX="66.375" PointY="15.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW" Width="1.5" PointX="55.375" PointY="24.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" Width="1.5" PointX="49.375" PointY="50.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW" Width="1.5" PointX="26.375" PointY="66.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW" Width="1.5" PointX="28.375" PointY="66.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW" Width="1.5" PointX="30.375" PointY="66.75" />
@@ -348,6 +346,8 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" Width="1.5" PointX="65.375" PointY="4.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW" Width="1.5" PointX="67.375" PointY="4.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW" Width="1.5" PointX="29.375" PointY="54.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW" Width="1.5" PointX="54.375" PointY="60.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" Width="1.5" PointX="49.375" PointY="50.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

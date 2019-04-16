@@ -22,9 +22,9 @@ namespace OpenInfoUnitTestProject
             if (combox.compareDB)
             {
                 #region 比對兩個資料庫之sql_view是否一致			
-                var Actual = (from opendata in HeipDb.OPENDATA_SIRD_R_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW
+                var Actual = (from opendata in HeipDb.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW
                               select opendata);
-                var ActualTest = (from opendata in HeipTestDb.OPENDATA_SIRD_R_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW
+                var ActualTest = (from opendata in HeipTestDb.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW
                                   select opendata);
                 Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
                 #endregion
