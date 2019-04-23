@@ -5,6 +5,7 @@ using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
+using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
@@ -25,7 +26,8 @@ namespace OpenData.Controllers.Report.Teahcer
 
         public override string CardForm => string.Empty;
 
-        public override Result Initial(FormDataRequest Parameter)
+		[ValidateAntiForgeryToken]
+		public override Result Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
             ///Check

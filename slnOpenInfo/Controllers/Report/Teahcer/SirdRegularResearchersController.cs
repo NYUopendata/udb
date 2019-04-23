@@ -6,6 +6,7 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System;
 using IP_Web.Service.Report;
+using System.Web.Mvc;
 
 //建構Test
 
@@ -29,7 +30,8 @@ namespace OpenData.Controllers.Report.Teahcer
 
         public override string CardForm => throw new NotImplementedException();
 
-        public override Result Initial(FormDataRequest Parameter)
+		[ValidateAntiForgeryToken]
+		public override Result Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
             ///Check
