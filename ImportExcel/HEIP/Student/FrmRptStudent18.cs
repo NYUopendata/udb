@@ -171,8 +171,9 @@ namespace ImportExcel
                         }
 
                         //#region 滿一年
-                        /////任職單位就業人數政府機關	任職單位就業人數公(國)營、民營或企業單位
-                        /////任職單位就業人數非營利法人團體	任職單位就業人數學術研究機構	任職單位就業人數學校	任職單位就業人數其它
+
+                        ///任職單位就業人數政府機關	任職單位就業人數公(國)營、民營或企業單位
+                        ///任職單位就業人數非營利法人團體	任職單位就業人數學術研究機構	任職單位就業人數學校	任職單位就業人數其它
 
                         //if (headerRow.GetCell(j).ToString().Contains("任職單位就業人數政府機關"))
                         //{
@@ -310,7 +311,8 @@ namespace ImportExcel
                         //    newdr.ItemArray = dr.ItemArray;
                         //    dt.Rows.Add(newdr);
                         //}
-                        //#endregion
+
+                        //#endregion 滿一年
 
                         #region 應屆
 

@@ -24,8 +24,8 @@ namespace IP_Web.DataAccess.Heip
         public string ISCED_ID { get; set; }
         public string ISCED_NAME { get; set; }
         public string AREA { get; set; }
-        public Nullable<int> D_3_COUNT { get; set; }
-        public Nullable<int> D_4_COUNT { get; set; }
+        public Nullable<int> FOREIGN_VISIT { get; set; }
+        public Nullable<int> TEACHER_PARTICIPATE { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }

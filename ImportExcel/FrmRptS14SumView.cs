@@ -15,32 +15,34 @@ namespace ImportExcel
 {
     public partial class FrmRptS14SumView : BaseForm, ImportAction
     {
-         public string strYear = string.Empty;
+        public string strYear = string.Empty;
         public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmRptS14SumView()
         {
             InitializeComponent();
         }
+
         public FrmRptS14SumView(string strGet)
         {
             InitializeComponent();
             this.strAuto = strGet;
         }
+
         private void FrmRptS14SumView_Load(object sender, EventArgs e)
         {
-
         }
 
         public bool ProcessSummary()
         {
             //string SQL = string.Format("SELECT * FROM STUDENT14_VIEW --WHERE ACTIVE='N'  ");
-            string SQL = string.Format("SELECT * FROM STUDENT14_VIEW  WHERE ACTIVE='N'  AND UTYPE ='Tech'");
+            string SQL = string.Format("SELECT * FROM STUDENT14_VIEW  WHERE ACTIVE='N' ");
             DataTable Targetdt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
             string InsertSql = string.Format("SELECT * FROM HEIP_SIRD_EXPEL_OF_FACTOR_REPORT_VIEW WHERE ACTIVE='1'");
             DataTable Insertdt = Agent_Conn.ActiveucClient.GetDataReader(InsertSql, "");

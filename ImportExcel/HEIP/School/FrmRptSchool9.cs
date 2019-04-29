@@ -131,6 +131,10 @@ namespace ImportExcel
                         {
                             switch (crow.GetCell(j).ToString().Trim())
                             {
+                                case "大專校院弱勢學生助學金":
+                                    dr["MEASURES_KIND"] = "A";
+                                    break;
+
                                 case "工讀助學金":
                                     dr["MEASURES_KIND"] = "E";
                                     break;
@@ -156,8 +160,8 @@ namespace ImportExcel
                                     break;
                             }
                         }
-                        dr["MEASURES_KIND"] = "A";
-                        string Gender = "男";
+                        //dr["MEASURES_KIND"] = "A";
+                        string Gender = "女";
                         if (headerRow.GetCell(j).ToString().Trim() == string.Format("補助人數(次){0}", Gender))
                         {
                             decimal.TryParse(crow.GetCell(j).ToString().Trim().Replace("'", "''").Replace(",", "").Replace("_", "").Trim(), out AREA_TYPE_A);
@@ -200,7 +204,7 @@ namespace ImportExcel
         {
             if (data.Rows.Count == 0)
                 return;
-            string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), "0");
+            string Mstkey = Public.GetRptMstKey(data.Rows[0]["YEAR"].ToString(), "1");
             string[] key = IPEntities.GetsysKey("SEQ_RPT", data.Rows.Count);
             int i = 0;
             List<string> lstsql = new List<string>();

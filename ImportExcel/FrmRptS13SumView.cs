@@ -21,26 +21,28 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmRptS13SumView()
         {
             InitializeComponent();
         }
+
         public FrmRptS13SumView(string strGet)
         {
             InitializeComponent();
             this.strAuto = strGet;
         }
+
         private void FrmRptS13SumView_Load(object sender, EventArgs e)
         {
-
         }
 
         public bool ProcessSummary()
         {
             //string SQL = string.Format("SELECT * FROM STUDENT13_VIEW --WHERE ACTIVE='N' ");
-            string SQL = string.Format("SELECT * FROM STUDENT13_VIEW  WHERE ACTIVE='N'  AND UTYPE ='Tech'");
+            string SQL = string.Format("SELECT * FROM STUDENT13_VIEW  WHERE ACTIVE='N'  ");
             DataTable Targetdt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
             string InsertSql = string.Format("SELECT * FROM HEIP_SIRD_DROP_OUT_OF_FACTOR_REPORT_VIEW WHERE ACTIVE='1'");
             DataTable Insertdt = Agent_Conn.ActiveucClient.GetDataReader(InsertSql, "");
@@ -50,7 +52,7 @@ namespace ImportExcel
             foreach (DataColumn Col in Insertdt.Columns)
             {
                 InsertColumns.Add(Col.Caption);
-                InsertValues.Add("'{"+i+"}'");
+                InsertValues.Add("'{" + i + "}'");
                 i++;
             }
             string[] key = IPEntities.GetsysKey("SEQ_RPT", Targetdt.Rows.Count);

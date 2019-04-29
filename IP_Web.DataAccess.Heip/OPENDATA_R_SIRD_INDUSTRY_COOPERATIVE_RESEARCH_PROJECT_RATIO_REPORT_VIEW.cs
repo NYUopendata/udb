@@ -12,21 +12,24 @@ namespace IP_Web.DataAccess.Heip
     using System;
     using System.Collections.Generic;
     
-    public partial class OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW
+    public partial class OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW
     {
         public int YEAR { get; set; }
-        public string BUILD_TYPE_NAME { get; set; }
-        public string BUILD_TYPE_ID { get; set; }
-        public string UNIVERSITY_TYPE { get; set; }
-        public string UNIVERSITY_TYPE_ID { get; set; }
         public string UNIVERSITY_ID { get; set; }
+        public string BUILD_TYPE_ID { get; set; }
+        public string UNIVERSITY_TYPE_ID { get; set; }
+        public string BUILD_TYPE_NAME { get; set; }
+        public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public Nullable<int> Tech_Dollar { get; set; }
-        public Nullable<int> Economic_Dollar { get; set; }
-        public Nullable<int> Research_Total { get; set; }
-        public Nullable<int> Other_Total { get; set; }
-        public Nullable<int> Non_Total { get; set; }
-        public string UNIVERSITY_KEY { get; set; }
+        public Nullable<int> TEACHER_COUNT { get; set; }
+        public Nullable<decimal> TOTAL_FUNDS { get; set; }
+        public Nullable<decimal> SUBTTOTAL { get; set; }
+        public Nullable<decimal> GOVERNMENT { get; set; }
+        public Nullable<decimal> ENTERPRISE { get; set; }
+        public Nullable<decimal> OTHER { get; set; }
+        public Nullable<decimal> FUNDS_RATIO { get; set; }
+        public Nullable<decimal> TEACHER_AVG_TOTAL_FUNDS { get; set; }
         public string ACTIVE { get; set; }
+        public string UNIVERSITY_KEY { get; set; }
     }
 }

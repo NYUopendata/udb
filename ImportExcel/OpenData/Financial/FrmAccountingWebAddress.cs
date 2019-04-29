@@ -29,8 +29,8 @@ namespace ImportExcel.OpenData
         public string DataSource = string.Empty;
         public string Regular = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmAccountingWebAddress()
         {
@@ -126,6 +126,7 @@ namespace ImportExcel.OpenData
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("財務公告網址"))
                         objRequirement.WEB_ADDRESS = cellValue;
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
@@ -138,27 +139,28 @@ namespace ImportExcel.OpenData
         {
             dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
             List<string> lstsql = new List<string>();
-            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() );
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count());
             int i = 0;
             DataTable insertDataTable = Data();
             insertDataTable.TableName = "ACCOUNTING_WEB_ADDRESS";
             foreach (var data in dataList)
             {
-                    DataRow dr = insertDataTable.NewRow();
-                    dr["WEB_ADDRESS_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
-                    dr["WEB_ADDRESS_SERIAL_KEY"] = 1;
-                    dr["YEAR"] = data.YEAR;
-                    dr["DATA_SOURCE"] = data.DATA_SOURCE;
-                    dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
-                    dr["WEB_ADDRESS"] = data.WEB_ADDRESS;
-                    dr["HAVE_DATA"] = Public.YN.Y.ToString();
-                    dr["ACTIVE"] = Public.YN.N.ToString();
-                    dr["TRX_DATE"] = IPEntities.GetSysDateTime();
-                    dr["TRX_USER_KEY"] = "Robot";
-                    dr["TRX_USER_SERIAL_KEY"] = 1;
-                    insertDataTable.Rows.Add(dr);
-                    i++;
+                DataRow dr = insertDataTable.NewRow();
+                dr["WEB_ADDRESS_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
+                dr["WEB_ADDRESS_SERIAL_KEY"] = 1;
+                dr["YEAR"] = data.YEAR;
+                dr["DATA_SOURCE"] = data.DATA_SOURCE;
+                dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
+                dr["WEB_ADDRESS"] = data.WEB_ADDRESS;
+                dr["HAVE_DATA"] = Public.YN.Y.ToString();
+                dr["ACTIVE"] = Public.YN.N.ToString();
+                dr["TRX_DATE"] = IPEntities.GetSysDateTime();
+                dr["TRX_USER_KEY"] = "Robot";
+                dr["TRX_USER_SERIAL_KEY"] = 1;
+                insertDataTable.Rows.Add(dr);
+                i++;
             }
+
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
         }
@@ -180,6 +182,22 @@ namespace ImportExcel.OpenData
             obj.Columns.Add("TRX_USER_KEY");
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
             return obj;
+        }
+    }
+
+    public class Solution
+    {
+        public int RepeatedNTimes(int[] A)
+        {
+            Dictionary<int, int> TempList = new Dictionary<int, int>();
+            foreach (int obj in A)
+            {
+                if (TempList.ContainsKey(obj))
+                    TempList[obj] = +1;
+                else
+                    TempList.Add(obj, 1);
+            }
+            return TempList.FirstOrDefault(x => x.Value.Equals(TempList.Values.Max())).Key;
         }
     }
 }

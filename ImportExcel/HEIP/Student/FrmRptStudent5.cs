@@ -163,9 +163,17 @@ namespace ImportExcel
                             dr["COLLEGE_NAME"] = crow.GetCell(j).ToString();
                         }
                         if (headerRow.GetCell(j).ToString().Trim() == "新制學系代碼")
+                        {
                             dr["ISCED_ID"] = crow.GetCell(j).ToString();
-                        if (headerRow.GetCell(j).ToString().Trim() == "學系代碼")
                             dr["DEPARTMENT_ID"] = crow.GetCell(j).ToString();
+                        }
+
+                        if (headerRow.GetCell(j).ToString().Trim() == "學系代碼")
+                        {
+                            dr["ISCED_ID"] = crow.GetCell(j).ToString();
+                            dr["DEPARTMENT_ID"] = crow.GetCell(j).ToString();
+                        }
+
                         if (headerRow.GetCell(j).ToString() == "學系名稱")
                         {
                             dr["DEPARTMENT_NAME"] = crow.GetCell(j).ToString();
@@ -191,7 +199,7 @@ namespace ImportExcel
                         if (headerRow.GetCell(j).ToString() == "性別")
                             dr["GENDER"] = crow.GetCell(j).ToString();
 
-                        if (headerRow.GetCell(j).ToString() == "修讀學生數本國學生男")
+                        if (headerRow.GetCell(j).ToString() == "修讀學生數本國學生女")
                         {
                             if (headerRow.GetCell(j).ToString().Contains("男"))
                                 dr["GENDER"] = "Male";
@@ -200,17 +208,17 @@ namespace ImportExcel
                             int.TryParse(crow.GetCell(j).ToString(), out int NATIVE_COUNT);
                             dr["NATIVE_COUNT"] = NATIVE_COUNT;
                         }
-                        if (headerRow.GetCell(j).ToString() == "修讀學生數對方學校學生男")
+                        if (headerRow.GetCell(j).ToString() == "修讀學生數對方學校學生女")
                         {
                             int.TryParse(crow.GetCell(j).ToString(), out int OPPOSITE_COUNT);
                             dr["OPPOSITE_COUNT"] = OPPOSITE_COUNT;
                         }
-                        if (headerRow.GetCell(j).ToString() == "已取得學位之累計學生數本國學生男")
+                        if (headerRow.GetCell(j).ToString() == "已取得學位之累計學生數本國學生女")
                         {
                             int.TryParse(crow.GetCell(j).ToString(), out int T_NATIVE_COUNT);
                             dr["T_NATIVE_COUNT"] = T_NATIVE_COUNT;
                         }
-                        if (headerRow.GetCell(j).ToString() == "已取得學位之累計學生數對方學校學生男")
+                        if (headerRow.GetCell(j).ToString() == "已取得學位之累計學生數對方學校學生女")
                         {
                             int.TryParse(crow.GetCell(j).ToString(), out int T_OPPOSITE_COUNT);
                             dr["T_OPPOSITE_COUNT"] = T_OPPOSITE_COUNT;

@@ -12,7 +12,7 @@
     <h3 class="panel-title">@Model.FormName</h3>
 }
 
-
+@Html.AntiForgeryToken()
 @section FilterContent
 {
     <div class="form-horizontal">
@@ -24,8 +24,8 @@
                 </select>
             </div>
         </div>
-        <hr />        
-      
+        <hr />
+
         <div class="form-group">
             <label class="control-label col-sm-2" for="ddlBuildTypeList">設立別：</label>
             <div class="col-sm-10">
@@ -167,6 +167,6 @@
             , PageNumber: pagenumber
         });
         return parameters;
-    }    
+    }
     </script>
 }

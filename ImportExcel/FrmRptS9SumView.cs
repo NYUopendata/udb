@@ -12,7 +12,7 @@ using IP_Web.DataAccess.IP;
 
 namespace ImportExcel
 {
-    public partial class FrmRptS9SumView :  BaseForm, ImportAction
+    public partial class FrmRptS9SumView : BaseForm, ImportAction
     {
         public string strYear = string.Empty;
         public string strSemester = string.Empty;
@@ -20,26 +20,28 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmRptS9SumView()
         {
             InitializeComponent();
         }
+
         public FrmRptS9SumView(string strGet)
         {
             InitializeComponent();
             this.strAuto = strGet;
         }
+
         private void FrmRptS9SumView_Load(object sender, EventArgs e)
         {
-
         }
-    
-        public bool  ProcessSummary()
+
+        public bool ProcessSummary()
         {
             //string SQL = string.Format("SELECT * FROM STUDENT9_VIEW WHERE ACTIVE='N' AND UTYPE in ('Reg','Rel','Air')");
-            string SQL = string.Format("SELECT * FROM STUDENT9_VIEW  WHERE ACTIVE='N'  AND UTYPE ='Tech'");
+            string SQL = string.Format("SELECT * FROM STUDENT9_VIEW  WHERE ACTIVE='N'  ");
             DataTable Targetdt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
             List<string> lstsql = new List<string>();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", Targetdt.Rows.Count);
@@ -107,7 +109,6 @@ VALUES
                 catch (Exception ex)
                 {
                 }
-
             }
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
@@ -116,15 +117,15 @@ VALUES
 
         public bool StudentImport(ISheet ISheet, ref DataTable dt)
         {
- 	        throw new NotImplementedException();
+            throw new NotImplementedException();
         }
 
-        public void  SqlExecute(DataTable data)
+        public void SqlExecute(DataTable data)
         {
- 	        throw new NotImplementedException();
+            throw new NotImplementedException();
         }
 
-        public DataTable  Data()
+        public DataTable Data()
         {
             DataTable obj = new DataTable();
             obj.Columns.Add("S9_SUM_VIEW_KEY");

@@ -47,11 +47,11 @@ namespace IP_Web.Domain.Research.ServiceLayer.ViewModel
         /// </summary>
         [Display(Name = "境外學者來訪人次")]
         [DisplayFormat(DataFormatString = "{0:0,0}")]
-        public int D_3_COUNT { get; set; }
+        public int FOREIGN_VISIT { get; set; }
 
         [Display(Name = "專任教師參與人次")]
         [DisplayFormat(DataFormatString = "{0:0,0}")]
-        public int D_4_COUNT { get; set; }
+        public int TEACHER_PARTICIPATE { get; set; }
 
         ///// <summary>
         ///// 境外學者來訪人次-國際學術研討會發表論文

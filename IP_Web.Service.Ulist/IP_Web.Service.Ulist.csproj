@@ -87,7 +87,7 @@
   <ItemGroup>
     <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
       <Project>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</Project>
-      <Name>IP_Web.Damain</Name>
+      <Name>IP_Web.Domain</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.DataAccess.IP\IP_Web.DataAccess.IP.csproj">
       <Project>{053B2458-BECF-45D1-91B1-09E28B183A70}</Project>

@@ -36,47 +36,47 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "一年級學生申請學校宿舍人數(A)")]
-        public int D_5_COUNT { get; set; }
+        public int NUMBER_OF_APPLICANTS { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "自有宿舍住宿人數小計")]
-        public int D_6_COUNT { get; set; }
+        public int OWNERS_RESIDENCE { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "自有宿舍住宿人數男")]
-        public int D_7_COUNT { get; set; }
+        public int OWNERS_RESIDENCE_MALE { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "自有宿舍住宿人數女")]
-        public int D_8_COUNT { get; set; }
+        public int OWNERS_RESIDENCE_FEMALE { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "學校租賃宿舍住宿人數小計")]
-        public int D_9_COUNT { get; set; }
+        public int RENT_RESIDENCE { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "學校租賃宿舍住宿人數男")]
-        public int D_10_COUNT { get; set; }
+        public int RENT_RESIDENCE_MALE { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "學校租賃宿舍住宿人數女")]
-        public int D_11_COUNT { get; set; }
+        public int RENT_RESIDENCE_FEMALE { get; set; }
 
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
 		[Display(Name = "一年級學生校外租屋人數(107學年度新增)小計")]
-		public string D_13_COUNT { get; set; }
+		public string OUTSIDE_RESIDENCE { get; set; }
 
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
 		[Display(Name = "一年級學生校外租屋人數(107學年度新增)男")]
-		public string D_14_COUNT { get; set; }
+		public string OUTSIDE_RESIDENCE_MALE { get; set; }
 
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
 		[Display(Name = "一年級學生校外租屋人數(107學年度新增)女")]
-		public string D_15_COUNT { get; set; }
+		public string OUTSIDE_RESIDENCE_FEMALE { get; set; }
 
 		[DisplayFormat(DataFormatString = "	{0}")]
         [Display(Name = "學校提供一年級學生實際住宿之比率(%)E=(B+C)/（B+C+D）")]
-        public decimal D_12_COUNT { get; set; }
+        public decimal RESIDENCE_PERCENT { get; set; }
 
 
 

@@ -163,9 +163,16 @@ namespace ImportExcel
                         UniName = value;
                     }
                     if ((iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "新制學系代碼"))
+                    {
                         dr["ISCED_ID"] = value;
-                    if ((iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "學系代碼"))
                         dr["DEPARTMENT_ID"] = value;
+                    }
+
+                    if ((iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "學系代碼"))
+                    {
+                        dr["ISCED_ID"] = value;
+                        dr["DEPARTMENT_ID"] = value;
+                    }
                     if ((iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim() == "學系名稱"))
                     {
                         dr["DEPARTMENT_NAME"] = value.Trim();

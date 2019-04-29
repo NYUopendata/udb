@@ -20,26 +20,28 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmRptS11SumView()
         {
             InitializeComponent();
         }
+
         public FrmRptS11SumView(string strGet)
         {
             InitializeComponent();
             this.strAuto = strGet;
         }
+
         private void FrmRptS11SumView_Load(object sender, EventArgs e)
         {
-
         }
 
         public bool ProcessSummary()
         {
             //string SQL = string.Format("SELECT * FROM STUDENT11_VIEW --WHERE ACTIVE='N'  AND UTYPE in ('Reg','Rel','Air')");
-            string SQL = string.Format("SELECT * FROM STUDENT11_VIEW  WHERE ACTIVE='N'  AND UTYPE ='Tech'");
+            string SQL = string.Format("SELECT * FROM STUDENT11_VIEW  WHERE ACTIVE='N'  ");
             DataTable Targetdt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
             List<string> lstsql = new List<string>();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", Targetdt.Rows.Count);
@@ -113,7 +115,7 @@ VALUES
 
         public DataTable Data()
         {
-             DataTable obj = new DataTable();
+            DataTable obj = new DataTable();
             obj.Columns.Add("S11_SUM_VIEW_KEY");
             obj.Columns.Add("YEAR");
             obj.Columns.Add("SEMESTER");
