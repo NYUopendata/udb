@@ -13,7 +13,7 @@ using IP_Web.Domain.Helper.PageParameter;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
-    public class StatAccommodationStatusService : ReadOnlyReportService<StatAccommodationStatusViewModel, OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW>, IStatAccommodationStatusService
+    public class StatAccommodationStatusService : ReadOnlyReportService<StatAccommodationStatusViewModel, OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW>, IStatAccommodationStatusService
     {
         public StatAccommodationStatusService() : base(new StatAccommodationStatus())
         {
@@ -55,11 +55,11 @@ namespace IP_Web.Domain.School.ServiceLayer
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "COUNTY_NAME", "D_5_COUNT"
-					, "D_6_COUNT", "D_7_COUNT", "D_8_COUNT"
-					, "D_9_COUNT", "D_10_COUNT", "D_11_COUNT"
-					, "D_13_COUNT", "D_14_COUNT", "D_15_COUNT"
-					, "D_12_COUNT" };
+            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "COUNTY_NAME", "NUMBER_OF_APPLICANTS"
+					, "OWNERS_RESIDENCE", "OWNERS_RESIDENCE_MALE", "OWNERS_RESIDENCE_FEMALE"
+					, "RENT_RESIDENCE", "RENT_RESIDENCE_MALE", "RENT_RESIDENCE_FEMALE"
+					, "OUTSIDE_RESIDENCE", "OUTSIDE_RESIDENCE_MALE", "OUTSIDE_RESIDENCE_FEMALE"
+					, "RESIDENCE_PERCENT" };
             return columnList;
         }
 
@@ -110,7 +110,7 @@ namespace IP_Web.Domain.School.ServiceLayer
                                      {
                                          Year = filterdata.YEAR,
                                          CountyName = filterdata.COUNTY_NAME,
-                                         AccommodationRate = filterdata.D_12_COUNT,
+                                         AccommodationRate = filterdata.RESIDENCE_PERCENT,
                                          Definition = "",
                                      }).ToList<CardModel>();
                     card.IsCombine = true;

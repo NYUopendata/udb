@@ -519,11 +519,11 @@ namespace OpenInfoUnitTestProject.DataBase
 			}
 		}
 		
-		public System.Data.Linq.Table<OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW> OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW
+		public System.Data.Linq.Table<OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW> OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW
 		{
 			get
 			{
-				return this.GetTable<OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW>();
+				return this.GetTable<OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW>();
 			}
 		}
 		
@@ -18095,8 +18095,8 @@ namespace OpenInfoUnitTestProject.DataBase
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW")]
-	public partial class OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW")]
+	public partial class OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW
 	{
 		
 		private int _YEAR;
@@ -18139,7 +18139,7 @@ namespace OpenInfoUnitTestProject.DataBase
 		
 		private string _UNIVERSITY_KEY;
 		
-		public OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW()
+		public OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW()
 		{
 		}
 		

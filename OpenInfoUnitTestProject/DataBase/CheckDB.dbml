@@ -1158,8 +1158,8 @@
       <Column Name="UNIVERSITY_KEY" Type="System.String" DbType="VarChar(12) NOT NULL" CanBeNull="false" />
     </Type>
   </Table>
-  <Table Name="dbo.OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW" Member="OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW">
-    <Type Name="OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW">
+  <Table Name="dbo.OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW" Member="OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW">
+    <Type Name="OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW">
       <Column Name="YEAR" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="SEMESTER" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="UNIVERSITY_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />

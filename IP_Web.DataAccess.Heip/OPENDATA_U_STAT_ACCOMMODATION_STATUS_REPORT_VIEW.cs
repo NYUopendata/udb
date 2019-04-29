@@ -12,7 +12,7 @@ namespace IP_Web.DataAccess.Heip
     using System;
     using System.Collections.Generic;
     
-    public partial class OPENDATA_STAT_ACCOMMODATION_STATUS_REPORT_VIEW
+    public partial class OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW
     {
         public int YEAR { get; set; }
         public int SEMESTER { get; set; }
@@ -24,17 +24,17 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
         public string COUNTY_NAME { get; set; }
-        public int D_5_COUNT { get; set; }
-        public Nullable<int> D_6_COUNT { get; set; }
-        public int D_7_COUNT { get; set; }
-        public int D_8_COUNT { get; set; }
-        public Nullable<int> D_9_COUNT { get; set; }
-        public int D_10_COUNT { get; set; }
-        public int D_11_COUNT { get; set; }
-        public string D_13_COUNT { get; set; }
-        public string D_14_COUNT { get; set; }
-        public string D_15_COUNT { get; set; }
-        public Nullable<decimal> D_12_COUNT { get; set; }
+        public int NUMBER_OF_APPLICANTS { get; set; }
+        public Nullable<int> OWNERS_RESIDENCE { get; set; }
+        public int OWNERS_RESIDENCE_MALE { get; set; }
+        public int OWNERS_RESIDENCE_FEMALE { get; set; }
+        public Nullable<int> RENT_RESIDENCE { get; set; }
+        public int RENT_RESIDENCE_MALE { get; set; }
+        public int RENT_RESIDENCE_FEMALE { get; set; }
+        public string OUTSIDE_RESIDENCE { get; set; }
+        public string OUTSIDE_RESIDENCE_MALE { get; set; }
+        public string OUTSIDE_RESIDENCE_FEMALE { get; set; }
+        public Nullable<decimal> RESIDENCE_PERCENT { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }
