@@ -5669,6 +5669,29 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP_PRODUCTION.dbo.OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="int" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" />
+          <Property Name="BUILD_TYPE_ID" Type="varchar" MaxLength="80" />
+          <Property Name="UNIVERSITY_TYPE" Type="varchar" MaxLength="800" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="varchar" MaxLength="80" />
+          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" />
+          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" />
+          <Property Name="Tech_Dollar" Type="int" />
+          <Property Name="Economic_Dollar" Type="int" />
+          <Property Name="Research_Total" Type="int" />
+          <Property Name="Other_Total" Type="int" />
+          <Property Name="Non_Total" Type="int" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <!--產生期間發現錯誤:
 警告 6002: 資料表/檢視 'HEIP_PRODUCTION.dbo.OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW">
           <Key>
@@ -5757,6 +5780,32 @@
           <Property Name="D_9_COUNT" Type="varchar" MaxLength="19" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP_PRODUCTION.dbo.OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="int" Nullable="false" />
+          <Property Name="BUILD_TYPE" Type="varchar" MaxLength="800" />
+          <Property Name="UNIVERSITY_TYPE" Type="varchar" MaxLength="800" />
+          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" />
+          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="varchar" MaxLength="80" />
+          <Property Name="BUILD_TYPE_ID" Type="varchar" MaxLength="80" />
+          <Property Name="Teacher_Count" Type="int" />
+          <Property Name="Detials_Total" Type="numeric" Precision="38" Scale="0" />
+          <Property Name="Gov_Total" Type="numeric" Precision="38" Scale="0" />
+          <Property Name="Ent_Total" Type="numeric" Precision="38" Scale="0" />
+          <Property Name="Other_Total" Type="numeric" Precision="38" Scale="0" />
+          <Property Name="Sch_Dollar" Type="numeric" Precision="38" Scale="0" />
+          <Property Name="Geo_Each_Teacher" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="S_Each_Teacher" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
 警告 6002: 資料表/檢視 'HEIP_PRODUCTION.dbo.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
@@ -6332,58 +6381,6 @@
           <Property Name="D_8_COUNT" Type="decimal" Precision="38" Scale="0" />
           <Property Name="D_9_COUNT" Type="decimal" Precision="38" Scale="0" />
           <Property Name="D_10_COUNT" Type="decimal" Precision="20" Scale="2" />
-          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
-          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
-        </EntityType>
-        <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_PRODUCTION.dbo.OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
-        <EntityType Name="OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-            <PropertyRef Name="ACTIVE" />
-          </Key>
-          <Property Name="YEAR" Type="int" Nullable="false" />
-          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" />
-          <Property Name="BUILD_TYPE_ID" Type="varchar" MaxLength="80" />
-          <Property Name="UNIVERSITY_TYPE" Type="varchar" MaxLength="800" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="varchar" MaxLength="80" />
-          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" />
-          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" />
-          <Property Name="Tech_Dollar" Type="int" />
-          <Property Name="Economic_Dollar" Type="int" />
-          <Property Name="Research_Total" Type="int" />
-          <Property Name="Other_Total" Type="int" />
-          <Property Name="Non_Total" Type="int" />
-          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
-          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
-        </EntityType>
-        <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_PRODUCTION.dbo.OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
-        <EntityType Name="OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-            <PropertyRef Name="Teacher_Count" />
-            <PropertyRef Name="Geo_Each_Teacher" />
-            <PropertyRef Name="S_Each_Teacher" />
-          </Key>
-          <Property Name="YEAR" Type="int" Nullable="false" />
-          <Property Name="BUILD_TYPE" Type="varchar" MaxLength="800" />
-          <Property Name="UNIVERSITY_TYPE" Type="varchar" MaxLength="800" />
-          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" />
-          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="varchar" MaxLength="80" />
-          <Property Name="BUILD_TYPE_ID" Type="varchar" MaxLength="80" />
-          <Property Name="Teacher_Count" Type="int" Nullable="false" />
-          <Property Name="Detials_Total" Type="numeric" Precision="38" Scale="0" />
-          <Property Name="Gov_Total" Type="numeric" Precision="38" Scale="0" />
-          <Property Name="Ent_Total" Type="numeric" Precision="38" Scale="0" />
-          <Property Name="Other_Total" Type="numeric" Precision="38" Scale="0" />
-          <Property Name="Sch_Dollar" Type="numeric" Precision="38" Scale="0" />
-          <Property Name="Geo_Each_Teacher" Type="decimal" Precision="18" Scale="2" Nullable="false" />
-          <Property Name="S_Each_Teacher" Type="decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
@@ -10540,6 +10537,24 @@
     [OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW] AS [OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW" EntityType="Self.OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[YEAR] AS [YEAR], 
+    [OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
+    [OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
+    [OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[UNIVERSITY_TYPE] AS [UNIVERSITY_TYPE], 
+    [OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
+    [OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
+    [OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[Tech_Dollar] AS [Tech_Dollar], 
+    [OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[Economic_Dollar] AS [Economic_Dollar], 
+    [OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[Research_Total] AS [Research_Total], 
+    [OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[Other_Total] AS [Other_Total], 
+    [OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[Non_Total] AS [Non_Total], 
+    [OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
+    [OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[ACTIVE] AS [ACTIVE]
+    FROM [dbo].[OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW] AS [OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW]</DefiningQuery>
+          </EntitySet>
           <EntitySet Name="OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW" EntityType="Self.OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW].[YEAR] AS [YEAR], 
@@ -10599,6 +10614,27 @@
     [OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
     [OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW].[ACTIVE] AS [ACTIVE]
     FROM [dbo].[OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW] AS [OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" EntityType="Self.OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[YEAR] AS [YEAR], 
+    [OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[BUILD_TYPE] AS [BUILD_TYPE], 
+    [OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[UNIVERSITY_TYPE] AS [UNIVERSITY_TYPE], 
+    [OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
+    [OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
+    [OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
+    [OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[Teacher_Count] AS [Teacher_Count], 
+    [OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[Detials_Total] AS [Detials_Total], 
+    [OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[Gov_Total] AS [Gov_Total], 
+    [OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[Ent_Total] AS [Ent_Total], 
+    [OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[Other_Total] AS [Other_Total], 
+    [OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[Sch_Dollar] AS [Sch_Dollar], 
+    [OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[Geo_Each_Teacher] AS [Geo_Each_Teacher], 
+    [OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[S_Each_Teacher] AS [S_Each_Teacher], 
+    [OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
+    [OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
+    FROM [dbo].[OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW] AS [OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" EntityType="Self.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -10958,45 +10994,6 @@
     [OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW] AS [OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW" EntityType="Self.OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[YEAR] AS [YEAR], 
-    [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
-    [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
-    [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[UNIVERSITY_TYPE] AS [UNIVERSITY_TYPE], 
-    [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
-    [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
-    [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[Tech_Dollar] AS [Tech_Dollar], 
-    [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[Economic_Dollar] AS [Economic_Dollar], 
-    [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[Research_Total] AS [Research_Total], 
-    [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[Other_Total] AS [Other_Total], 
-    [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[Non_Total] AS [Non_Total], 
-    [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
-    [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW].[ACTIVE] AS [ACTIVE]
-    FROM [dbo].[OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW] AS [OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" EntityType="Self.OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[YEAR] AS [YEAR], 
-    [OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[BUILD_TYPE] AS [BUILD_TYPE], 
-    [OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[UNIVERSITY_TYPE] AS [UNIVERSITY_TYPE], 
-    [OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
-    [OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
-    [OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
-    [OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[Teacher_Count] AS [Teacher_Count], 
-    [OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[Detials_Total] AS [Detials_Total], 
-    [OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[Gov_Total] AS [Gov_Total], 
-    [OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[Ent_Total] AS [Ent_Total], 
-    [OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[Other_Total] AS [Other_Total], 
-    [OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[Sch_Dollar] AS [Sch_Dollar], 
-    [OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[Geo_Each_Teacher] AS [Geo_Each_Teacher], 
-    [OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[S_Each_Teacher] AS [S_Each_Teacher], 
-    [OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
-    [OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
-    FROM [dbo].[OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW] AS [OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW" EntityType="Self.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -19124,8 +19121,6 @@
           <EntitySet Name="OPENDATA_AREA_SCHOOL_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_AREA_SCHOOL_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_SIRD_U_CLASS_TEACHING_RATIO_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_U_CLASS_TEACHING_RATIO_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW" />
@@ -19212,6 +19207,8 @@
           <EntitySet Name="OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" />
         </EntityContainer>
         <EntityType Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT">
           <Key>
@@ -19905,54 +19902,6 @@
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-            <PropertyRef Name="ACTIVE" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="BUILD_TYPE_ID" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_NAME" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="Tech_Dollar" Type="Int32" />
-          <Property Name="Economic_Dollar" Type="Int32" />
-          <Property Name="Research_Total" Type="Int32" />
-          <Property Name="Other_Total" Type="Int32" />
-          <Property Name="Non_Total" Type="Int32" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-            <PropertyRef Name="Teacher_Count" />
-            <PropertyRef Name="Geo_Each_Teacher" />
-            <PropertyRef Name="S_Each_Teacher" />
-            <PropertyRef Name="ACTIVE" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="BUILD_TYPE" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_NAME" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
-          <Property Name="BUILD_TYPE_ID" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="Teacher_Count" Type="Int32" Nullable="false" />
-          <Property Name="Detials_Total" Type="Decimal" Precision="38" Scale="0" />
-          <Property Name="Gov_Total" Type="Decimal" Precision="38" Scale="0" />
-          <Property Name="Ent_Total" Type="Decimal" Precision="38" Scale="0" />
-          <Property Name="Other_Total" Type="Decimal" Precision="38" Scale="0" />
-          <Property Name="Sch_Dollar" Type="Decimal" Precision="38" Scale="0" />
-          <Property Name="Geo_Each_Teacher" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
-          <Property Name="S_Each_Teacher" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW">
           <Key>
@@ -22864,6 +22813,51 @@
           <Property Name="AREA" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="FOREIGN_VISIT" Type="Int32" />
           <Property Name="TEACHER_PARTICIPATE" Type="Int32" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="BUILD_TYPE_ID" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="Tech_Dollar" Type="Int32" />
+          <Property Name="Economic_Dollar" Type="Int32" />
+          <Property Name="Research_Total" Type="Int32" />
+          <Property Name="Other_Total" Type="Int32" />
+          <Property Name="Non_Total" Type="Int32" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="BUILD_TYPE" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="BUILD_TYPE_ID" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="Teacher_Count" Type="Int32" />
+          <Property Name="Detials_Total" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="Gov_Total" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="Ent_Total" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="Other_Total" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="Sch_Dollar" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="Geo_Each_Teacher" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="S_Each_Teacher" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
@@ -28857,49 +28851,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="Non_Total" ColumnName="Non_Total" />
-                <ScalarProperty Name="Other_Total" ColumnName="Other_Total" />
-                <ScalarProperty Name="Research_Total" ColumnName="Research_Total" />
-                <ScalarProperty Name="Economic_Dollar" ColumnName="Economic_Dollar" />
-                <ScalarProperty Name="Tech_Dollar" ColumnName="Tech_Dollar" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_TYPE" ColumnName="UNIVERSITY_TYPE" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="S_Each_Teacher" ColumnName="S_Each_Teacher" />
-                <ScalarProperty Name="Geo_Each_Teacher" ColumnName="Geo_Each_Teacher" />
-                <ScalarProperty Name="Sch_Dollar" ColumnName="Sch_Dollar" />
-                <ScalarProperty Name="Other_Total" ColumnName="Other_Total" />
-                <ScalarProperty Name="Ent_Total" ColumnName="Ent_Total" />
-                <ScalarProperty Name="Gov_Total" ColumnName="Gov_Total" />
-                <ScalarProperty Name="Detials_Total" ColumnName="Detials_Total" />
-                <ScalarProperty Name="Teacher_Count" ColumnName="Teacher_Count" />
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="UNIVERSITY_TYPE" ColumnName="UNIVERSITY_TYPE" />
-                <ScalarProperty Name="BUILD_TYPE" ColumnName="BUILD_TYPE" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW">
@@ -31028,6 +30979,49 @@
                 <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
                 <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
                 <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="Non_Total" ColumnName="Non_Total" />
+                <ScalarProperty Name="Other_Total" ColumnName="Other_Total" />
+                <ScalarProperty Name="Research_Total" ColumnName="Research_Total" />
+                <ScalarProperty Name="Economic_Dollar" ColumnName="Economic_Dollar" />
+                <ScalarProperty Name="Tech_Dollar" ColumnName="Tech_Dollar" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE" ColumnName="UNIVERSITY_TYPE" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="S_Each_Teacher" ColumnName="S_Each_Teacher" />
+                <ScalarProperty Name="Geo_Each_Teacher" ColumnName="Geo_Each_Teacher" />
+                <ScalarProperty Name="Sch_Dollar" ColumnName="Sch_Dollar" />
+                <ScalarProperty Name="Other_Total" ColumnName="Other_Total" />
+                <ScalarProperty Name="Ent_Total" ColumnName="Ent_Total" />
+                <ScalarProperty Name="Gov_Total" ColumnName="Gov_Total" />
+                <ScalarProperty Name="Detials_Total" ColumnName="Detials_Total" />
+                <ScalarProperty Name="Teacher_Count" ColumnName="Teacher_Count" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE" ColumnName="UNIVERSITY_TYPE" />
+                <ScalarProperty Name="BUILD_TYPE" ColumnName="BUILD_TYPE" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
               </MappingFragment>
             </EntityTypeMapping>

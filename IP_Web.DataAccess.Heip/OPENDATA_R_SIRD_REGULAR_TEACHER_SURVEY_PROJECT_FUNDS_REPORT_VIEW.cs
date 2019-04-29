@@ -12,21 +12,24 @@ namespace IP_Web.DataAccess.Heip
     using System;
     using System.Collections.Generic;
     
-    public partial class OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW
+    public partial class OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW
     {
         public int YEAR { get; set; }
-        public string BUILD_TYPE_NAME { get; set; }
-        public string BUILD_TYPE_ID { get; set; }
+        public string BUILD_TYPE { get; set; }
         public string UNIVERSITY_TYPE { get; set; }
-        public string UNIVERSITY_TYPE_ID { get; set; }
         public string UNIVERSITY_ID { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public Nullable<int> Tech_Dollar { get; set; }
-        public Nullable<int> Economic_Dollar { get; set; }
-        public Nullable<int> Research_Total { get; set; }
-        public Nullable<int> Other_Total { get; set; }
-        public Nullable<int> Non_Total { get; set; }
-        public string UNIVERSITY_KEY { get; set; }
+        public string UNIVERSITY_TYPE_ID { get; set; }
+        public string BUILD_TYPE_ID { get; set; }
+        public Nullable<int> Teacher_Count { get; set; }
+        public Nullable<decimal> Detials_Total { get; set; }
+        public Nullable<decimal> Gov_Total { get; set; }
+        public Nullable<decimal> Ent_Total { get; set; }
+        public Nullable<decimal> Other_Total { get; set; }
+        public Nullable<decimal> Sch_Dollar { get; set; }
+        public Nullable<decimal> Geo_Each_Teacher { get; set; }
+        public Nullable<decimal> S_Each_Teacher { get; set; }
         public string ACTIVE { get; set; }
+        public string UNIVERSITY_KEY { get; set; }
     }
 }
