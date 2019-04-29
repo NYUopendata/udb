@@ -11,7 +11,7 @@ using System.Web;
 
 namespace IP_Web.Domain.Research.ServiceLayer
 {
-    public class SirdIntellectualPropertyUseService : ReadOnlyReportService<SirdIntellectualPropertyUseViewModel, OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW>, ISirdIntellectualPropertyUseService
+    public class SirdIntellectualPropertyUseService : ReadOnlyReportService<SirdIntellectualPropertyUseViewModel, OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW>, ISirdIntellectualPropertyUseService
     {
         public SirdIntellectualPropertyUseService() : base(new SirdIntellectualPropertyUse())
         {

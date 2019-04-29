@@ -772,8 +772,8 @@
       <Column Name="ACTIVE" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </Type>
   </Table>
-  <Table Name="dbo.OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" Member="OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
-    <Type Name="OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
+  <Table Name="dbo.OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" Member="OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
+    <Type Name="OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
       <Column Name="YEAR" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="BUILD_TYPE" Type="System.String" DbType="VarChar(800)" CanBeNull="true" />
       <Column Name="UNIVERSITY_TYPE" Type="System.String" DbType="VarChar(800)" CanBeNull="true" />

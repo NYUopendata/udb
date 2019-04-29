@@ -11,7 +11,7 @@ using System.Web;
 
 namespace IP_Web.Domain.Research.ServiceLayer
 {
-    public class SirdRegularTeacherSurveyProjectFundsService : ReadOnlyReportService<SirdRegularTeacherSurveyProjectFundsViewModel, OPENDATA_SIRD_R_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW>
+    public class SirdRegularTeacherSurveyProjectFundsService : ReadOnlyReportService<SirdRegularTeacherSurveyProjectFundsViewModel, OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW>
         , ISirdRegularTeacherSurveyProjectFundsService
     {
         public SirdRegularTeacherSurveyProjectFundsService() : base(new SirdRegularTeacherSurveyProjectFunds())

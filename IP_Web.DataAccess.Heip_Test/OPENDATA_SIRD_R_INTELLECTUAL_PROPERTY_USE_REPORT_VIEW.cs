@@ -12,7 +12,7 @@ namespace IP_Web.DataAccess.Heip_Test
     using System;
     using System.Collections.Generic;
     
-    public partial class OPENDATA_SIRD_R_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW
+    public partial class OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW
     {
         public int YEAR { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
