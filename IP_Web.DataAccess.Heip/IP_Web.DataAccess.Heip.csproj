@@ -195,9 +195,6 @@
     <Compile Include="OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
-    <Compile Include="OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
     <Compile Include="OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
@@ -379,6 +376,9 @@
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW.cs">

@@ -11,7 +11,7 @@ using System.Web;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
-    public class SirdAssistancesForStudentService : ReadOnlyReportService<SirdAssistancesForStudentViewModel, OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW>, ISirdAssistancesForStudentService
+    public class SirdAssistancesForStudentService : ReadOnlyReportService<SirdAssistancesForStudentViewModel, OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW>, ISirdAssistancesForStudentService
     {
         public SirdAssistancesForStudentService() : base(new SirdAssistancesForStudent())
         {
@@ -49,7 +49,10 @@ namespace IP_Web.Domain.School.ServiceLayer
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT", "D_11_COUNT" };
+            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
+					, "TOTAL", "MALE", "FEMALE"
+					, "VULNERABLE_TOTAL", "VULNERABLE_MALE", "VULNERABLE_FEMALE"
+					, "VULNERABLE_FINANCIAL_AD_RATE" };
             return columnList;
         }
 
