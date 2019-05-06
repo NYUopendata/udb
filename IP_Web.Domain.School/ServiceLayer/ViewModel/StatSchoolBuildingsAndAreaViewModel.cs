@@ -33,31 +33,31 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
                
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "校舍總樓地板面積")]
-        public decimal D_5_COUNT { get; set; }
+        public decimal DORM_FLOOR_AREA { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "校地面積總計")]
-        public decimal D_6_COUNT { get; set; }
+        public decimal SCHOOL_SPACE_AREA { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "小計")]
-        public decimal D_7_COUNT { get; set; }
+        public decimal TOTAL_SCHOOL_SPACE { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "校舍基地")]
-        public decimal D_8_COUNT { get; set; }
+        public decimal DORM_SCHOOL_SPACE { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "露天運動場地")]
-        public decimal D_9_COUNT { get; set; }
+        public decimal SPORT_SCHOOL_SPACE { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "其他校地")]
-        public decimal D_10_COUNT { get; set; }
+        public decimal OTHER_SCHOOL_SPACE { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "無法使用校地")]
-        public decimal D_11_COUNT { get; set; }
+        public decimal UNABLE_SCHOOL_SPACE { get; set; }
         
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

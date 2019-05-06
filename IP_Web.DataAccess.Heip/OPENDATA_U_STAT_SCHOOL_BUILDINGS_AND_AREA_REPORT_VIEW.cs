@@ -12,7 +12,7 @@ namespace IP_Web.DataAccess.Heip
     using System;
     using System.Collections.Generic;
     
-    public partial class OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW
+    public partial class OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW
     {
         public int YEAR { get; set; }
         public string UNIVERSITY_ID { get; set; }
@@ -22,13 +22,13 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
         public string CITY { get; set; }
-        public Nullable<decimal> D_5_COUNT { get; set; }
-        public Nullable<decimal> D_6_COUNT { get; set; }
-        public Nullable<decimal> D_7_COUNT { get; set; }
-        public Nullable<decimal> D_8_COUNT { get; set; }
-        public Nullable<decimal> D_9_COUNT { get; set; }
-        public Nullable<decimal> D_10_COUNT { get; set; }
-        public Nullable<decimal> D_11_COUNT { get; set; }
+        public Nullable<decimal> DORM_FLOOR_AREA { get; set; }
+        public Nullable<decimal> SCHOOL_SPACE_AREA { get; set; }
+        public Nullable<decimal> TOTAL_SCHOOL_SPACE { get; set; }
+        public Nullable<decimal> DORM_SCHOOL_SPACE { get; set; }
+        public Nullable<decimal> SPORT_SCHOOL_SPACE { get; set; }
+        public Nullable<decimal> OTHER_SCHOOL_SPACE { get; set; }
+        public Nullable<decimal> UNABLE_SCHOOL_SPACE { get; set; }
         public string ACTIVE { get; set; }
         public int SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }

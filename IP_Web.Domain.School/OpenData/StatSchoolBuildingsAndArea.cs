@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.School.OpenData
 {
-    public class StatSchoolBuildingsAndArea : RepositoryBase<OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW>, IStatSchoolBuildingsAndArea
+    public class StatSchoolBuildingsAndArea : RepositoryBase<OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW>, IStatSchoolBuildingsAndArea
     {
         public StatSchoolBuildingsAndArea()
             : this(new HeipContextFactory())
@@ -24,22 +24,22 @@ namespace IP_Web.Domain.School.OpenData
         {
         }
 
-        protected override Expression<Func<OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW, object>> pkFieldExpression
+        protected override Expression<Func<OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW, object>> pkFieldExpression
         {
             get { return ent => ent.UNIVERSITY_ID; }
         }
 
-        public override Expression<Func<OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW, bool>> GetFilters()
+        public override Expression<Func<OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW, bool>> GetFilters()
         {
             return x => x.ACTIVE.Equals("Y");
         }
 
-        public override Expression<Func<OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW, bool>> SearchFilters(OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW obj)
+        public override Expression<Func<OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW, bool>> SearchFilters(OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW obj)
         {
             return x => x.UNIVERSITY_ID == obj.UNIVERSITY_ID;
         }
 
-        public override Expression<Func<OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW, bool>> SearchFiltersByPk(string pk)
+        public override Expression<Func<OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW, bool>> SearchFiltersByPk(string pk)
         {
             return x => x.UNIVERSITY_ID == pk;
         }

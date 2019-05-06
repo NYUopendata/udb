@@ -11,7 +11,7 @@ using System.Web;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
-    public class StatSchoolBuildingsAndAreaService : ReadOnlyReportService<StatSchoolBuildingsAndAreaViewModel, OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW>, IStatSchoolBuildingsAndAreaService
+    public class StatSchoolBuildingsAndAreaService : ReadOnlyReportService<StatSchoolBuildingsAndAreaViewModel, OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW>, IStatSchoolBuildingsAndAreaService
     {
         public StatSchoolBuildingsAndAreaService() : base(new StatSchoolBuildingsAndArea())
         {
@@ -53,10 +53,10 @@ namespace IP_Web.Domain.School.ServiceLayer
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
                         ,"CITY"
-                        , "D_5_COUNT", "D_6_COUNT"
-                        , "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT"
-                        , "D_11_COUNT"
-                };
+                        , "DORM_FLOOR_AREA", "SCHOOL_SPACE_AREA"
+						, "TOTAL_SCHOOL_SPACE", "DORM_SCHOOL_SPACE", "SPORT_SCHOOL_SPACE", "OTHER_SCHOOL_SPACE"
+						, "UNABLE_SCHOOL_SPACE"
+				};
             return columnList;
         }
 

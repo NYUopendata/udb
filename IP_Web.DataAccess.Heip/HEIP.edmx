@@ -7831,41 +7831,6 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_PRODUCTION.dbo.OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
-        <EntityType Name="OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="CITY" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="SORTING_CODE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="int" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="CITY" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="D_5_COUNT" Type="decimal" Precision="38" Scale="2" />
-          <Property Name="D_6_COUNT" Type="decimal" Precision="38" Scale="2" />
-          <Property Name="D_7_COUNT" Type="decimal" Precision="38" Scale="2" />
-          <Property Name="D_8_COUNT" Type="decimal" Precision="38" Scale="2" />
-          <Property Name="D_9_COUNT" Type="decimal" Precision="38" Scale="2" />
-          <Property Name="D_10_COUNT" Type="decimal" Precision="38" Scale="2" />
-          <Property Name="D_11_COUNT" Type="decimal" Precision="38" Scale="2" />
-          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
-          <Property Name="SORTING_CODE" Type="int" Nullable="false" />
-          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
-        </EntityType>
-        <!--產生期間發現錯誤:
 警告 6002: 資料表/檢視 'HEIP_PRODUCTION.dbo.OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW">
           <Key>
@@ -8506,6 +8471,41 @@
           <Property Name="OUTSIDE_RESIDENCE_FEMALE" Type="varchar" MaxLength="30" />
           <Property Name="RESIDENCE_PERCENT" Type="numeric" Precision="5" Scale="2" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP_PRODUCTION.dbo.OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="CITY" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="SORTING_CODE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="int" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="CITY" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="DORM_FLOOR_AREA" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="SCHOOL_SPACE_AREA" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="TOTAL_SCHOOL_SPACE" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="DORM_SCHOOL_SPACE" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="SPORT_SCHOOL_SPACE" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="OTHER_SCHOOL_SPACE" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="UNABLE_SCHOOL_SPACE" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="SORTING_CODE" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
@@ -11905,28 +11905,6 @@
     [OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW] AS [OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
-          <EntitySet Name="OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW" EntityType="Self.OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[YEAR] AS [YEAR], 
-    [OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
-    [OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
-    [OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
-    [OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
-    [OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
-    [OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[CITY] AS [CITY], 
-    [OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[D_5_COUNT] AS [D_5_COUNT], 
-    [OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
-    [OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
-    [OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[D_8_COUNT] AS [D_8_COUNT], 
-    [OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[D_9_COUNT] AS [D_9_COUNT], 
-    [OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[D_10_COUNT] AS [D_10_COUNT], 
-    [OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[D_11_COUNT] AS [D_11_COUNT], 
-    [OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
-    [OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE], 
-    [OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
-    FROM [dbo].[OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW] AS [OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW]</DefiningQuery>
-          </EntitySet>
           <EntitySet Name="OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW" EntityType="Self.OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW].[YEAR] AS [YEAR], 
@@ -12324,6 +12302,28 @@
     [OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW] AS [OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW" EntityType="Self.OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[YEAR] AS [YEAR], 
+    [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
+    [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
+    [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
+    [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
+    [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
+    [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[CITY] AS [CITY], 
+    [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[DORM_FLOOR_AREA] AS [DORM_FLOOR_AREA], 
+    [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[SCHOOL_SPACE_AREA] AS [SCHOOL_SPACE_AREA], 
+    [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[TOTAL_SCHOOL_SPACE] AS [TOTAL_SCHOOL_SPACE], 
+    [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[DORM_SCHOOL_SPACE] AS [DORM_SCHOOL_SPACE], 
+    [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[SPORT_SCHOOL_SPACE] AS [SPORT_SCHOOL_SPACE], 
+    [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[OTHER_SCHOOL_SPACE] AS [OTHER_SCHOOL_SPACE], 
+    [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[UNABLE_SCHOOL_SPACE] AS [UNABLE_SCHOOL_SPACE], 
+    [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
+    [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE], 
+    [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
+    FROM [dbo].[OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW] AS [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="ResearchType_ForChartResearch1" EntityType="Self.ResearchType_ForChartResearch1" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -19131,7 +19131,6 @@
           <EntitySet Name="OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_U_LIBARY_BOOK_INFORMATION_FUNDING_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_U_LIBARY_BOOK_INFORMATION_FUNDING_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW" />
@@ -19206,6 +19205,7 @@
           <EntitySet Name="OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW" />
         </EntityContainer>
         <EntityType Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT">
           <Key>
@@ -20390,39 +20390,6 @@
           <Property Name="D_25_COUNT" Type="Int32" />
           <Property Name="D_26_COUNT" Type="Int32" />
           <Property Name="D_27_COUNT" Type="Int32" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="CITY" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="SORTING_CODE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="CITY" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="D_5_COUNT" Type="Decimal" Precision="38" Scale="2" />
-          <Property Name="D_6_COUNT" Type="Decimal" Precision="38" Scale="2" />
-          <Property Name="D_7_COUNT" Type="Decimal" Precision="38" Scale="2" />
-          <Property Name="D_8_COUNT" Type="Decimal" Precision="38" Scale="2" />
-          <Property Name="D_9_COUNT" Type="Decimal" Precision="38" Scale="2" />
-          <Property Name="D_10_COUNT" Type="Decimal" Precision="38" Scale="2" />
-          <Property Name="D_11_COUNT" Type="Decimal" Precision="38" Scale="2" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
@@ -22853,6 +22820,39 @@
           <Property Name="VULNERABLE_FEMALE" Type="Int32" />
           <Property Name="VULNERABLE_FINANCIAL_AD_RATE" Type="Decimal" Precision="10" Scale="2" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="CITY" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="SORTING_CODE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="CITY" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="DORM_FLOOR_AREA" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="SCHOOL_SPACE_AREA" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="TOTAL_SCHOOL_SPACE" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="DORM_SCHOOL_SPACE" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="SPORT_SCHOOL_SPACE" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="OTHER_SCHOOL_SPACE" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="UNABLE_SCHOOL_SPACE" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
@@ -29206,30 +29206,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="D_11_COUNT" ColumnName="D_11_COUNT" />
-                <ScalarProperty Name="D_10_COUNT" ColumnName="D_10_COUNT" />
-                <ScalarProperty Name="D_9_COUNT" ColumnName="D_9_COUNT" />
-                <ScalarProperty Name="D_8_COUNT" ColumnName="D_8_COUNT" />
-                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
-                <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
-                <ScalarProperty Name="D_5_COUNT" ColumnName="D_5_COUNT" />
-                <ScalarProperty Name="CITY" ColumnName="CITY" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW">
@@ -31016,6 +30992,30 @@
                 <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
                 <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
                 <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="UNABLE_SCHOOL_SPACE" ColumnName="UNABLE_SCHOOL_SPACE" />
+                <ScalarProperty Name="OTHER_SCHOOL_SPACE" ColumnName="OTHER_SCHOOL_SPACE" />
+                <ScalarProperty Name="SPORT_SCHOOL_SPACE" ColumnName="SPORT_SCHOOL_SPACE" />
+                <ScalarProperty Name="DORM_SCHOOL_SPACE" ColumnName="DORM_SCHOOL_SPACE" />
+                <ScalarProperty Name="TOTAL_SCHOOL_SPACE" ColumnName="TOTAL_SCHOOL_SPACE" />
+                <ScalarProperty Name="SCHOOL_SPACE_AREA" ColumnName="SCHOOL_SPACE_AREA" />
+                <ScalarProperty Name="DORM_FLOOR_AREA" ColumnName="DORM_FLOOR_AREA" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
               </MappingFragment>
             </EntityTypeMapping>

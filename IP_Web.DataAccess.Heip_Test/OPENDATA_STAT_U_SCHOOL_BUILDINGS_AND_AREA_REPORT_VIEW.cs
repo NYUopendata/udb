@@ -12,7 +12,7 @@ namespace IP_Web.DataAccess.Heip_Test
     using System;
     using System.Collections.Generic;
     
-    public partial class OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW
+    public partial class OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW
     {
         public int YEAR { get; set; }
         public string UNIVERSITY_ID { get; set; }
