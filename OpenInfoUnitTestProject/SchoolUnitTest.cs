@@ -392,9 +392,9 @@ namespace OpenInfoUnitTestProject
             if(combox.compareDB)
             {
                 #region 比對兩個資料庫之sql_view是否一致			
-                var Actual = (from opendata in HeipDb.OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW
+                var Actual = (from opendata in HeipDb.OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW
                               select opendata);
-                var ActualTest = (from opendata in HeipTestDb.OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW
+                var ActualTest = (from opendata in HeipTestDb.OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW
                                   select opendata);
                 Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
                 #endregion

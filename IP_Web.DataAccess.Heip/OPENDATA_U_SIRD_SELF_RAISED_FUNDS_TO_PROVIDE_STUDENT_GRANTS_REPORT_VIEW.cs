@@ -12,7 +12,7 @@ namespace IP_Web.DataAccess.Heip
     using System;
     using System.Collections.Generic;
     
-    public partial class OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW
+    public partial class OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW
     {
         public int YEAR { get; set; }
         public int SEMESTER { get; set; }
@@ -22,11 +22,11 @@ namespace IP_Web.DataAccess.Heip
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public Nullable<decimal> D_5_COUNT { get; set; }
-        public Nullable<decimal> D_6_COUNT { get; set; }
-        public Nullable<decimal> D_7_COUNT { get; set; }
-        public Nullable<decimal> D_8_COUNT { get; set; }
-        public Nullable<decimal> D_9_COUNT { get; set; }
+        public Nullable<decimal> LIFE_SUPPORT { get; set; }
+        public Nullable<decimal> EMERGENCY_RELIEF { get; set; }
+        public Nullable<decimal> ACCOMMODATION_OFFER { get; set; }
+        public Nullable<decimal> WORK_STUDY_GRANT { get; set; }
+        public Nullable<decimal> GRADUATE { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }
