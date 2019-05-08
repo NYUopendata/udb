@@ -231,9 +231,6 @@
     <Compile Include="OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
-    <Compile Include="OPENDATA_SIRD_U_CLASS_TEACHING_RATIO_REPORT_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
     <Compile Include="OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>

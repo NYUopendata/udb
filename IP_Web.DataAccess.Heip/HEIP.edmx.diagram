@@ -262,7 +262,6 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" Width="1.5" PointX="28.375" PointY="59.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW" Width="1.5" PointX="50.375" PointY="60.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW" Width="1.5" PointX="62.375" PointY="0.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_U_CLASS_TEACHING_RATIO_REPORT_VIEW" Width="1.5" PointX="3.375" PointY="62.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW" Width="1.5" PointX="62.375" PointY="13.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_U_PRIVATE_BOARD_OF_DIRECTORS_INFORMATION_REPORT_VIEW" Width="1.5" PointX="62.375" PointY="19.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_U_TUITION_TOLL_MISCELLANEOUS_REPORT_VIEW" Width="1.5" PointX="62.375" PointY="43.75" />
