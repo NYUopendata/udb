@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.School.OpenData
 {
-    public class SirdGraduateEarn : RepositoryBase<OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW>, ISirdGraduateEarn
+    public class SirdGraduateEarn : RepositoryBase<OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW>, ISirdGraduateEarn
     {
         public SirdGraduateEarn()
             : this(new HeipContextFactory())
@@ -24,27 +24,27 @@ namespace IP_Web.Domain.School.OpenData
         {
         }
 
-        protected override Expression<Func<OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW, object>> pkFieldExpression
+        protected override Expression<Func<OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW, object>> pkFieldExpression
         {
             get { return ent => ent.UNIVERSITY_ID; }
         }
 
-        public override Expression<Func<OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW, bool>> GetFilters()
+        public override Expression<Func<OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW, bool>> GetFilters()
         {
             return x => x.ACTIVE.Equals("Y");
         }
 
-        public override Expression<Func<OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW, bool>> SearchFilters(OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW obj)
+        public override Expression<Func<OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW, bool>> SearchFilters(OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW obj)
         {
             return x => x.UNIVERSITY_ID == obj.UNIVERSITY_ID;
         }
 
-        public override Expression<Func<OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW, bool>> SearchFiltersByPk(string pk)
+        public override Expression<Func<OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW, bool>> SearchFiltersByPk(string pk)
         {
             return x => x.UNIVERSITY_ID == pk;
         }
 
-        public override IQueryable<OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW> GetQueryable()
+        public override IQueryable<OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW> GetQueryable()
         {
             return base.GetQueryable().OrderBy(x=>x.UNIVERSITY_ID).ThenBy(x=>x.ISCED_ID).ThenBy(x=>x.SORTING_CODE);
         }

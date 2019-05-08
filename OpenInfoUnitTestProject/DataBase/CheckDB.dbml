@@ -1034,8 +1034,8 @@
       <Column Name="UNIVERSITY_KEY" Type="System.String" DbType="VarChar(12) NOT NULL" CanBeNull="false" />
     </Type>
   </Table>
-  <Table Name="dbo.OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW" Member="OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW">
-    <Type Name="OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW">
+  <Table Name="dbo.OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW" Member="OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW">
+    <Type Name="OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW">
       <Column Name="YEAR" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="UNIVERSITY_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
       <Column Name="BUILD_TYPE_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
