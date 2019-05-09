@@ -265,6 +265,7 @@
     <Compile Include="Controllers\ReportBase\MasterBaseController.cs" />
     <Compile Include="Controllers\ReportBase\ReportBaseController.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateBalanceOfPaymentsController.cs" />
+    <Compile Include="Controllers\Report\Finance\AccountingPrivateFinanceRatioAndMonitoringIndicatorController.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateFinanceUrlController.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateBalanceSheetController.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateCurrentExpenditureController.cs" />
@@ -2222,6 +2223,8 @@
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityOutsideTeacherAndRateList.cshtml" />
     <Content Include="Views\Report\Student\_PartialStudbUniversityStudentSchoolAttendanceRateList.cshtml" />
     <Content Include="Views\Report\Student\_PartialStudbUniversityStudentSchoolAttendanceRateFilter.cshtml" />
+    <Content Include="Views\Report\Finance\_PartialAccountingPrivateFinanceRatioAndMonitoringIndicatorFilter.cshtml" />
+    <Content Include="Views\Report\Finance\_PartialAccountingPrivateFinanceRatioAndMonitoringIndicatorList.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

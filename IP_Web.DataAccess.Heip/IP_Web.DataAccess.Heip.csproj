@@ -117,6 +117,9 @@
     <Compile Include="OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
+    <Compile Include="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
     <Compile Include="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>

@@ -5136,6 +5136,53 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="CASH_SURPLUS" />
+            <PropertyRef Name="CASH_SURPLUS_LIGHT" />
+            <PropertyRef Name="CURRENTT_SURPLUS" />
+            <PropertyRef Name="CURRENTT_SURPLUS_LIGHT" />
+            <PropertyRef Name="AVAILABLE_FUND" />
+            <PropertyRef Name="AVAILABLE_FUND_LIGHT" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="SORTING_CODE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="int" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="TUITION_INCOME" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="TUITION_INCOME_LIGHT" Type="varchar" MaxLength="20" />
+          <Property Name="CASH_SURPLUS" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="CASH_SURPLUS_LIGHT" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="CURRENTT_SURPLUS" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="CURRENTT_SURPLUS_LIGHT" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="CASH_FLOW" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="CASH_FLOW_LIGHT" Type="varchar" MaxLength="20" />
+          <Property Name="QUICK_RATIO" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="QUICK_RATIO_LIGHT" Type="varchar" MaxLength="20" />
+          <Property Name="AVAILABLE_FUND" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+          <Property Name="AVAILABLE_FUND_LIGHT" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="LIABILITIES" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="LIABILITIES_LIGHT" Type="varchar" MaxLength="20" />
+          <Property Name="DEBT_INDEX" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="SORTING_CODE" Type="int" Nullable="false" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+        </EntityType>
+        <!--產生期間發現錯誤:
 警告 6002: 資料表/檢視 'HEIP_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW">
           <Key>
@@ -10169,6 +10216,35 @@
     [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW] AS [OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW" EntityType="Self.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[YEAR] AS [YEAR], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[TUITION_INCOME] AS [TUITION_INCOME], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[TUITION_INCOME_LIGHT] AS [TUITION_INCOME_LIGHT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[CASH_SURPLUS] AS [CASH_SURPLUS], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[CASH_SURPLUS_LIGHT] AS [CASH_SURPLUS_LIGHT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[CURRENTT_SURPLUS] AS [CURRENTT_SURPLUS], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[CURRENTT_SURPLUS_LIGHT] AS [CURRENTT_SURPLUS_LIGHT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[CASH_FLOW] AS [CASH_FLOW], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[CASH_FLOW_LIGHT] AS [CASH_FLOW_LIGHT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[QUICK_RATIO] AS [QUICK_RATIO], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[QUICK_RATIO_LIGHT] AS [QUICK_RATIO_LIGHT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[AVAILABLE_FUND] AS [AVAILABLE_FUND], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[AVAILABLE_FUND_LIGHT] AS [AVAILABLE_FUND_LIGHT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[LIABILITIES] AS [LIABILITIES], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[LIABILITIES_LIGHT] AS [LIABILITIES_LIGHT], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[DEBT_INDEX] AS [DEBT_INDEX], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
+    FROM [dbo].[OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW] AS [OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW" EntityType="Self.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -19142,6 +19218,7 @@
           <EntitySet Name="OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW" />
         </EntityContainer>
         <EntityType Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT">
           <Key>
@@ -22750,6 +22827,51 @@
           <Property Name="TOTAL" Type="Decimal" Precision="38" Scale="2" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
           <Property Name="SORTING_CODE" Type="Int32" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="CASH_SURPLUS" />
+            <PropertyRef Name="CASH_SURPLUS_LIGHT" />
+            <PropertyRef Name="CURRENTT_SURPLUS" />
+            <PropertyRef Name="CURRENTT_SURPLUS_LIGHT" />
+            <PropertyRef Name="AVAILABLE_FUND" />
+            <PropertyRef Name="AVAILABLE_FUND_LIGHT" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="SORTING_CODE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="TUITION_INCOME" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="TUITION_INCOME_LIGHT" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CASH_SURPLUS" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="CASH_SURPLUS_LIGHT" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CURRENTT_SURPLUS" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="CURRENTT_SURPLUS_LIGHT" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="CASH_FLOW" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="CASH_FLOW_LIGHT" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="QUICK_RATIO" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="QUICK_RATIO_LIGHT" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="AVAILABLE_FUND" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="AVAILABLE_FUND_LIGHT" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="LIABILITIES" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="LIABILITIES_LIGHT" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DEBT_INDEX" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
@@ -30883,6 +31005,37 @@
                 <ScalarProperty Name="SYSTEM_NAME" ColumnName="SYSTEM_NAME" />
                 <ScalarProperty Name="ISCED_NAME" ColumnName="ISCED_NAME" />
                 <ScalarProperty Name="ISCED_ID" ColumnName="ISCED_ID" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="DEBT_INDEX" ColumnName="DEBT_INDEX" />
+                <ScalarProperty Name="LIABILITIES_LIGHT" ColumnName="LIABILITIES_LIGHT" />
+                <ScalarProperty Name="LIABILITIES" ColumnName="LIABILITIES" />
+                <ScalarProperty Name="AVAILABLE_FUND_LIGHT" ColumnName="AVAILABLE_FUND_LIGHT" />
+                <ScalarProperty Name="AVAILABLE_FUND" ColumnName="AVAILABLE_FUND" />
+                <ScalarProperty Name="QUICK_RATIO_LIGHT" ColumnName="QUICK_RATIO_LIGHT" />
+                <ScalarProperty Name="QUICK_RATIO" ColumnName="QUICK_RATIO" />
+                <ScalarProperty Name="CASH_FLOW_LIGHT" ColumnName="CASH_FLOW_LIGHT" />
+                <ScalarProperty Name="CASH_FLOW" ColumnName="CASH_FLOW" />
+                <ScalarProperty Name="CURRENTT_SURPLUS_LIGHT" ColumnName="CURRENTT_SURPLUS_LIGHT" />
+                <ScalarProperty Name="CURRENTT_SURPLUS" ColumnName="CURRENTT_SURPLUS" />
+                <ScalarProperty Name="CASH_SURPLUS_LIGHT" ColumnName="CASH_SURPLUS_LIGHT" />
+                <ScalarProperty Name="CASH_SURPLUS" ColumnName="CASH_SURPLUS" />
+                <ScalarProperty Name="TUITION_INCOME_LIGHT" ColumnName="TUITION_INCOME_LIGHT" />
+                <ScalarProperty Name="TUITION_INCOME" ColumnName="TUITION_INCOME" />
                 <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
                 <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
                 <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
