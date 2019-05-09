@@ -83,10 +83,10 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
 
 		//[DisplayFormat(DataFormatString = "	{0}%")]
 		[DisplayFormat(DataFormatString = "{0:#,##0.###}")]
-		[Display(Name = "負債變動率(%)")]
+		[Display(Name = "負債權益比率(%)")]
         public decimal LIABILITIES { get; set; }
 
-		[Display(Name = "負債變動率(%)燈號")]
+		[Display(Name = "負債權益比率(%)燈號")]
 		public string LIABILITIES_LIGHT { get; set; }
 
 

@@ -87,7 +87,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
 
 		//[DisplayFormat(DataFormatString = "	{0}%")]
 		[DisplayFormat(DataFormatString = "{0:#,##0.###}")]
-		[Display(Name = "舉債指數(%)")]
+		[Display(Name = "舉債指數")]
         public decimal DEBT_INDEX { get; set; }
 
         [Display(Name = "有效資料")]
