@@ -30,8 +30,8 @@ namespace ImportExcel.OpenData
         public string FileName = string.Empty;
         public string YearType = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmAccountingPrivateCapitalExpenditure()
         {
@@ -42,8 +42,8 @@ namespace ImportExcel.OpenData
         {
             InitializeComponent();
             this.strAuto = strGet;
-
         }
+
         public bool Initial()
         {
             if (FileName.Contains("高教"))
@@ -147,13 +147,12 @@ namespace ImportExcel.OpenData
 
                     if (HeaderValue.Trim().Contains("機械儀器及設備"))
                     {
-                                objRequirement.CapitalExpenditureList.Add(new CapitalExpenditure { CAPITAL_EXPENDITURE_TYPE = "EQUIPMENT", NT = decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
+                        objRequirement.CapitalExpenditureList.Add(new CapitalExpenditure { CAPITAL_EXPENDITURE_TYPE = "EQUIPMENT", NT = decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
                         continue;
                     }
                     if (HeaderValue.Trim().Contains("圖書及博物"))
                     {
-
-                                objRequirement.CapitalExpenditureList.Add(new CapitalExpenditure { CAPITAL_EXPENDITURE_TYPE = "LIBEARY", NT = decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
+                        objRequirement.CapitalExpenditureList.Add(new CapitalExpenditure { CAPITAL_EXPENDITURE_TYPE = "LIBEARY", NT = decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
                     }
                     if (HeaderValue.Trim().Contains("無形資產"))
                     {
@@ -161,21 +160,22 @@ namespace ImportExcel.OpenData
                     }
                     if (HeaderValue.Trim().Contains("土地及土地改良物"))
                     {
-                                objRequirement.CapitalExpenditureList.Add(new CapitalExpenditure { CAPITAL_EXPENDITURE_TYPE = "LAND", NT = decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
+                        objRequirement.CapitalExpenditureList.Add(new CapitalExpenditure { CAPITAL_EXPENDITURE_TYPE = "LAND", NT = decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
                     }
                     if (HeaderValue.Trim().Contains("房屋及建築"))
                     {
-                                objRequirement.CapitalExpenditureList.Add(new CapitalExpenditure { CAPITAL_EXPENDITURE_TYPE = "BUILDING", NT = decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
+                        objRequirement.CapitalExpenditureList.Add(new CapitalExpenditure { CAPITAL_EXPENDITURE_TYPE = "BUILDING", NT = decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
                     }
                     if (HeaderValue.Trim().Contains("其他動產及不動產"))
                     {
-                                objRequirement.CapitalExpenditureList.Add(new CapitalExpenditure { CAPITAL_EXPENDITURE_TYPE = "OTHER", NT = decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
+                        objRequirement.CapitalExpenditureList.Add(new CapitalExpenditure { CAPITAL_EXPENDITURE_TYPE = "OTHER", NT = decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
                     }
                     if (HeaderValue.Trim().Contains("合計"))
                     {
-                                objRequirement.CapitalExpenditureList.Add(new CapitalExpenditure { CAPITAL_EXPENDITURE_TYPE = "TOTAL", NT = decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
+                        objRequirement.CapitalExpenditureList.Add(new CapitalExpenditure { CAPITAL_EXPENDITURE_TYPE = "TOTAL", NT = decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
                     }
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
@@ -211,7 +211,7 @@ namespace ImportExcel.OpenData
                     dr["CAPITAL_EXPENDITURE_TYPE"] = item.CAPITAL_EXPENDITURE_TYPE;
                     dr["NT"] = item.NT;
                     dr["HAVE_DATA"] = Public.YN.Y.ToString();
-                    dr["ACTIVE"] = "-";
+                    dr["ACTIVE"] = Public.YN.N.ToString();
                     dr["TRX_DATE"] = IPEntities.GetSysDateTime();
                     dr["TRX_USER_KEY"] = "Robot";
                     dr["TRX_USER_SERIAL_KEY"] = 1;
@@ -224,6 +224,7 @@ namespace ImportExcel.OpenData
             //Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
             Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
         }
+
         public DataTable Data()
         {
             DataTable obj = new DataTable();

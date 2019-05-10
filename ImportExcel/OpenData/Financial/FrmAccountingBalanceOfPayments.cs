@@ -30,12 +30,14 @@ namespace ImportExcel.OpenData
         public string FileName = string.Empty;
         public string YearType = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
+
         public FrmAccountingBalanceOfPayments()
         {
             InitializeComponent();
         }
+
         public FrmAccountingBalanceOfPayments(string strGet)
         {
             InitializeComponent();
@@ -70,6 +72,7 @@ namespace ImportExcel.OpenData
                 dr["INCOME"] = data.INCOME;
                 dr["EXPENDITURE"] = data.EXPENDITURE;
                 dr["SURPLUS_OR_DEFICIT"] = data.SURPLUS_OR_DEFICIT;
+                dr["ACCUMULATED_PROFIT_AND_LOSS"] = data.SURPLUS_OR_DEFICIT;
                 dr["HAVE_DATA"] = Public.YN.Y.ToString();
                 dr["ACTIVE"] = Public.YN.N.ToString();
                 dr["TRX_DATE"] = IPEntities.GetSysDateTime();
@@ -102,6 +105,7 @@ namespace ImportExcel.OpenData
             obj.Columns.Add("TRX_DATE");
             obj.Columns.Add("TRX_USER_KEY");
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("ACCUMULATED_PROFIT_AND_LOSS", typeof(decimal));
             return obj;
         }
 
@@ -205,7 +209,6 @@ namespace ImportExcel.OpenData
                         decimal count = 0;
                         count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
                         objRequirement.INCOME = count;
-
                     }
                     if (HeaderValue.Trim() == "各項支出")
                     {
@@ -219,6 +222,13 @@ namespace ImportExcel.OpenData
                         count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
                         objRequirement.SURPLUS_OR_DEFICIT = count;
                     }
+                    if (HeaderValue.Trim() == "累積餘絀")
+                    {
+                        decimal count = 0;
+                        count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
+                        objRequirement.ACCUMULATED_PROFIT_AND_LOSS = count;
+                    }
+
                     #endregion Cell填值
                 }
                 requirementList.Add(objRequirement);
@@ -226,6 +236,5 @@ namespace ImportExcel.OpenData
             Execute(requirementList);
             return true;
         }
-
     }
 }
