@@ -30,13 +30,14 @@ namespace ImportExcel.OpenData
         public string FileName = string.Empty;
         public string YearType = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        XSSFWorkbook workbook;
-        ISheet ISheet;
+        private XSSFWorkbook workbook;
+        private ISheet ISheet;
 
         public FrmAccountingFinancialRatio()
         {
             InitializeComponent();
         }
+
         public FrmAccountingFinancialRatio(string strGet)
         {
             InitializeComponent();
@@ -73,7 +74,7 @@ namespace ImportExcel.OpenData
                     dr["YEAR"] = data.YEAR;
                     dr["DATA_SOURCE"] = data.DATA_SOURCE;
                     dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
-                    dr["ITEM"] = data.ITEM ;
+                    dr["ITEM"] = data.ITEM;
                     dr["RATIO_TYPE"] = item.RATIO_TYPE;
                     dr["VALUE"] = item.LIGHT;
                     dr["RATIO"] = item.RATIO;
@@ -176,6 +177,7 @@ namespace ImportExcel.OpenData
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
+
             List<ACCOUNTING_FINANCIAL_RATIO> requirementList = new List<ACCOUNTING_FINANCIAL_RATIO>();
             while (rows.MoveNext())
             {
@@ -184,6 +186,7 @@ namespace ImportExcel.OpenData
                 if (row.RowNum.Equals(0))
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+                string ColorName = string.Empty;
 
                 #region Cell填值
 
@@ -194,6 +197,13 @@ namespace ImportExcel.OpenData
                         break;
                     string cellValue = dataFormatter.FormatCellValue(cell).Trim();
                     string HeaderValue = iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim();
+                    XSSFFont fontR = (XSSFFont)cell.CellStyle.GetFont(workbook);
+                    if (fontR.GetXSSFColor() != null)
+                    {
+                        XSSFColor FontColor = new XSSFColor(fontR.GetXSSFColor().GetRgb());
+                        ColorName = Color.FromArgb(FontColor.RGB[0], FontColor.RGB[1], FontColor.RGB[2]).Name;
+                    }
+
                     if (HeaderValue == "年度")
                     {
                         objRequirement.YEAR = int.Parse(cellValue.ToString());
@@ -212,14 +222,16 @@ namespace ImportExcel.OpenData
                     if (HeaderValue.Trim() == "項目")
                     {
                         string ItemValue;
-                        switch(cellValue.ToString())
+                        switch (cellValue.ToString())
                         {
                             case "燈號":
                                 ItemValue = "LIGHT";
                                 break;
+
                             case "數值":
                                 ItemValue = "RATIO";
                                 break;
+
                             default:
                                 ItemValue = cellValue.ToString();
                                 break;
@@ -227,7 +239,64 @@ namespace ImportExcel.OpenData
                         objRequirement.ITEM = ItemValue;
                     }
                     ///累積餘絀比率(%)	扣減不動產前現金餘絀比率(%)	學雜費收入變動率(%)	現金流量比率(%)	速動比率(%)	負債變動率(%)	舉債指數
-
+                    ///                    現金餘絀變動率(%)：H                    本期餘絀比率(%)：I                    可用資金比率(%)：J
+                    if (HeaderValue.Trim() == "現金餘絀變動率(%)")
+                    {
+                        //紅：Red
+                        //黃：Yellow
+                        //橘：Orange
+                        //藍：Blue
+                        //綠：Green
+                        string Color = string.Empty;
+                        bool isNumeric = decimal.TryParse(cellValue.ToString(), out decimal count);
+                        if (isNumeric)
+                        {
+                            count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
+                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "H", LIGHT = string.Empty, RATIO = count });
+                        }
+                        else
+                        {
+                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "H", LIGHT = GetColor(ColorName) });
+                        }
+                    }
+                    if (HeaderValue.Trim() == "本期餘絀比率(%)")
+                    {
+                        //紅：Red
+                        //黃：Yellow
+                        //橘：Orange
+                        //藍：Blue
+                        //綠：Green
+                        string Color = string.Empty;
+                        bool isNumeric = decimal.TryParse(cellValue.ToString(), out decimal count);
+                        if (isNumeric)
+                        {
+                            count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
+                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "I", LIGHT = string.Empty, RATIO = count });
+                        }
+                        else
+                        {
+                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "I", LIGHT = GetColor(ColorName) });
+                        }
+                    }
+                    if (HeaderValue.Trim() == "可用資金比率(%)")
+                    {
+                        //紅：Red
+                        //黃：Yellow
+                        //橘：Orange
+                        //藍：Blue
+                        //綠：Green
+                        string Color = string.Empty;
+                        bool isNumeric = decimal.TryParse(cellValue.ToString(), out decimal count);
+                        if (isNumeric)
+                        {
+                            count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
+                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "J", LIGHT = string.Empty, RATIO = count });
+                        }
+                        else
+                        {
+                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "J", LIGHT = GetColor(ColorName) });
+                        }
+                    }
                     if (HeaderValue.Trim() == "累積餘絀比率(%)")
                     {
                         //紅：Red
@@ -236,41 +305,18 @@ namespace ImportExcel.OpenData
                         //藍：Blue
                         //綠：Green
                         string Color = string.Empty;
-                        bool isNumeric=decimal.TryParse(cellValue.ToString(), out decimal count);
-                        if(isNumeric)
+                        bool isNumeric = decimal.TryParse(cellValue.ToString(), out decimal count);
+                        if (isNumeric)
                         {
                             count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
                             objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "A", LIGHT = string.Empty, RATIO = count });
                         }
                         else
                         {
-                            switch(cellValue.ToString())
-                            {
-                                case"紅色":
-                                    Color = "Red";
-                                  break;
-                                case "藍色":
-                                    Color = "Blue";
-                                    break;
-                                case "綠色":
-                                    Color = "Green";
-                                    break;
-                                case "黃色":
-                                    Color = "Yellow";
-                                    break;
-                                case "橘色":
-                                    Color = "Orange";
-                                    break;
-                                default:
-                                    Color = cellValue.ToString();
-                                    break;
-                            }
-
-                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "A", LIGHT = Color });
+                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "A", LIGHT = GetColor(ColorName) });
                         }
-
                     }
-                    if (HeaderValue.Trim() == "扣減不動產前現金餘絀比率(%)")
+                    if (HeaderValue.Trim() == "資產效益率(%)")
                     {
                         string Color = string.Empty;
                         bool isNumeric = decimal.TryParse(cellValue.ToString(), out decimal count);
@@ -281,29 +327,7 @@ namespace ImportExcel.OpenData
                         }
                         else
                         {
-                            switch (cellValue.ToString())
-                            {
-                                case "紅色":
-                                    Color = "Red";
-                                    break;
-                                case "藍色":
-                                    Color = "Blue";
-                                    break;
-                                case "綠色":
-                                    Color = "Green";
-                                    break;
-                                case "黃色":
-                                    Color = "Yellow";
-                                    break;
-                                case "橘色":
-                                    Color = "Orange";
-                                    break;
-                                default:
-                                    Color = cellValue.ToString();
-                                    break;
-                            }
-
-                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "B", LIGHT = Color });
+                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "B", LIGHT = GetColor(ColorName) });
                         }
                     }
                     if (HeaderValue.Trim() == "學雜費收入變動率(%)")
@@ -317,29 +341,7 @@ namespace ImportExcel.OpenData
                         }
                         else
                         {
-                            switch (cellValue.ToString())
-                            {
-                                case "紅色":
-                                    Color = "Red";
-                                    break;
-                                case "藍色":
-                                    Color = "Blue";
-                                    break;
-                                case "綠色":
-                                    Color = "Green";
-                                    break;
-                                case "黃色":
-                                    Color = "Yellow";
-                                    break;
-                                case "橘色":
-                                    Color = "Orange";
-                                    break;
-                                default:
-                                    Color = cellValue.ToString();
-                                    break;
-                            }
-
-                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "C", LIGHT = Color });
+                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "C", LIGHT = GetColor(ColorName) });
                         }
                     }
                     if (HeaderValue.Trim() == "現金流量比率(%)")
@@ -353,29 +355,7 @@ namespace ImportExcel.OpenData
                         }
                         else
                         {
-                            switch (cellValue.ToString())
-                            {
-                                case "紅色":
-                                    Color = "Red";
-                                    break;
-                                case "藍色":
-                                    Color = "Blue";
-                                    break;
-                                case "綠色":
-                                    Color = "Green";
-                                    break;
-                                case "黃色":
-                                    Color = "Yellow";
-                                    break;
-                                case "橘色":
-                                    Color = "Orange";
-                                    break;
-                                default:
-                                    Color = cellValue.ToString();
-                                    break;
-                            }
-
-                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "D", LIGHT = Color });
+                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "D", LIGHT = GetColor(ColorName) });
                         }
                     }
                     if (HeaderValue.Trim() == "速動比率(%)")
@@ -389,32 +369,10 @@ namespace ImportExcel.OpenData
                         }
                         else
                         {
-                            switch (cellValue.ToString())
-                            {
-                                case "紅色":
-                                    Color = "Red";
-                                    break;
-                                case "藍色":
-                                    Color = "Blue";
-                                    break;
-                                case "綠色":
-                                    Color = "Green";
-                                    break;
-                                case "黃色":
-                                    Color = "Yellow";
-                                    break;
-                                case "橘色":
-                                    Color = "Orange";
-                                    break;
-                                default:
-                                    Color = cellValue.ToString();
-                                    break;
-                            }
-
-                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "E", LIGHT = Color });
+                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "E", LIGHT = GetColor(ColorName) });
                         }
                     }
-                    if (HeaderValue.Trim() == "負債變動率(%)")
+                    if (HeaderValue.Trim() == "負債權益比率(%)")
                     {
                         string Color = string.Empty;
                         bool isNumeric = decimal.TryParse(cellValue.ToString(), out decimal count);
@@ -425,29 +383,7 @@ namespace ImportExcel.OpenData
                         }
                         else
                         {
-                            switch (cellValue.ToString())
-                            {
-                                case "紅色":
-                                    Color = "Red";
-                                    break;
-                                case "藍色":
-                                    Color = "Blue";
-                                    break;
-                                case "綠色":
-                                    Color = "Green";
-                                    break;
-                                case "黃色":
-                                    Color = "Yellow";
-                                    break;
-                                case "橘色":
-                                    Color = "Orange";
-                                    break;
-                                default:
-                                    Color = cellValue.ToString();
-                                    break;
-                            }
-
-                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "F", LIGHT = Color });
+                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "F", LIGHT = GetColor(ColorName) });
                         }
                     }
                     if (HeaderValue.Trim() == "舉債指數")
@@ -461,38 +397,49 @@ namespace ImportExcel.OpenData
                         }
                         else
                         {
-                            switch (cellValue.ToString())
-                            {
-                                case "紅色":
-                                    Color = "Red";
-                                    break;
-                                case "藍色":
-                                    Color = "Blue";
-                                    break;
-                                case "綠色":
-                                    Color = "Green";
-                                    break;
-                                case "黃色":
-                                    Color = "Yellow";
-                                    break;
-                                case "橘色":
-                                    Color = "Orange";
-                                    break;
-                                default:
-                                    Color = cellValue.ToString();
-                                    break;
-                            }
-
-                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "G", LIGHT = Color });
+                            objRequirement.RatioTypeList.Add(new RatioType { RATIO_TYPE = "G", LIGHT = GetColor(ColorName) });
                         }
                     }
                 }
+
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
             }
             Execute(requirementList);
             return true;
+        }
+
+        public string GetColor(string ColorCode)
+        {
+            string Color = string.Empty;
+            switch (ColorCode)
+            {
+                case "ffff0000":
+                    Color = "Red";
+                    break;
+
+                case "ff00b0f0":
+                    Color = "Blue";
+                    break;
+
+                case "ff00b050":
+                    Color = "Green";
+                    break;
+
+                case "ffffff00":
+                    Color = "Yellow";
+                    break;
+
+                case "ffffb700":
+                    Color = "Orange";
+                    break;
+
+                default:
+                    Color = "Unknown";
+                    break;
+            }
+            return Color;
         }
     }
 }
