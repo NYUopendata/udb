@@ -12,23 +12,25 @@ namespace IP_Web.DataAccess.Heip
     using System;
     using System.Collections.Generic;
     
-    public partial class OPENDATA_SIRD_U_CLASS_TEACHING_RATIO_REPORT_VIEW
+    public partial class OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW
     {
-        public int YEAR { get; set; }
-        public int SEMESTER { get; set; }
+        public Nullable<int> YEAR { get; set; }
         public string UNIVERSITY_ID { get; set; }
         public string BUILD_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_ID { get; set; }
-        public string HEIP_SYSTEM_ID { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
+        public string ISCED_ID { get; set; }
+        public string ISCED_NAME { get; set; }
+        public string SYSTEM_NAME { get; set; }
+        public string HEIP_SYSTEM_ID { get; set; }
         public string HEIP_SYSTEM_NAME { get; set; }
-        public string D_5_COUNT { get; set; }
-        public string D_6_COUNT { get; set; }
-        public string D_7_COUNT { get; set; }
-        public string D_8_COUNT { get; set; }
-        public string D_9_COUNT { get; set; }
+        public Nullable<decimal> PROFESSION { get; set; }
+        public Nullable<decimal> COMMON { get; set; }
+        public Nullable<decimal> PRACTICE { get; set; }
+        public Nullable<decimal> OTHER { get; set; }
+        public Nullable<decimal> TOTAL { get; set; }
         public string ACTIVE { get; set; }
         public Nullable<int> SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }

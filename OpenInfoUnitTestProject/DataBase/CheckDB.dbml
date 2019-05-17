@@ -626,8 +626,8 @@
       <Column Name="RATE" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
     </Type>
   </Table>
-  <Table Name="dbo.OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW" Member="OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW">
-    <Type Name="OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW">
+  <Table Name="dbo.OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW" Member="OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW">
+    <Type Name="OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW">
       <Column Name="YEAR" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="SEMESTER" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="UNIVERSITY_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
@@ -647,8 +647,8 @@
       <Column Name="UNIVERSITY_KEY" Type="System.String" DbType="VarChar(12) NOT NULL" CanBeNull="false" />
     </Type>
   </Table>
-  <Table Name="dbo.OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW" Member="OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW">
-    <Type Name="OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW">
+  <Table Name="dbo.OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW" Member="OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW">
+    <Type Name="OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW">
       <Column Name="YEAR" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="SEMESTER" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="UNIVERSITY_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
@@ -1034,8 +1034,8 @@
       <Column Name="UNIVERSITY_KEY" Type="System.String" DbType="VarChar(12) NOT NULL" CanBeNull="false" />
     </Type>
   </Table>
-  <Table Name="dbo.OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW" Member="OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW">
-    <Type Name="OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW">
+  <Table Name="dbo.OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW" Member="OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW">
+    <Type Name="OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW">
       <Column Name="YEAR" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="UNIVERSITY_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
       <Column Name="BUILD_TYPE_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
@@ -1816,8 +1816,8 @@
       <Column Name="UNIVERSITY_KEY" Type="System.String" DbType="VarChar(12) NOT NULL" CanBeNull="false" />
     </Type>
   </Table>
-  <Table Name="dbo.OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW" Member="OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW">
-    <Type Name="OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW">
+  <Table Name="dbo.OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW" Member="OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW">
+    <Type Name="OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW">
       <Column Name="YEAR" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="UNIVERSITY_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />
       <Column Name="BUILD_TYPE_ID" Type="System.String" DbType="NVarChar(12) NOT NULL" CanBeNull="false" />

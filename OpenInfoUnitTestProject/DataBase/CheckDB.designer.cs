@@ -319,19 +319,19 @@ namespace OpenInfoUnitTestProject.DataBase
 			}
 		}
 		
-		public System.Data.Linq.Table<OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW> OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW
+		public System.Data.Linq.Table<OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW> OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW
 		{
 			get
 			{
-				return this.GetTable<OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW>();
+				return this.GetTable<OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW>();
 			}
 		}
 		
-		public System.Data.Linq.Table<OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW> OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW
+		public System.Data.Linq.Table<OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW> OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW
 		{
 			get
 			{
-				return this.GetTable<OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW>();
+				return this.GetTable<OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW>();
 			}
 		}
 		
@@ -471,11 +471,11 @@ namespace OpenInfoUnitTestProject.DataBase
 			}
 		}
 		
-		public System.Data.Linq.Table<OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW> OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW
+		public System.Data.Linq.Table<OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW> OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW
 		{
 			get
 			{
-				return this.GetTable<OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW>();
+				return this.GetTable<OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW>();
 			}
 		}
 		
@@ -703,11 +703,11 @@ namespace OpenInfoUnitTestProject.DataBase
 			}
 		}
 		
-		public System.Data.Linq.Table<OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW> OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW
+		public System.Data.Linq.Table<OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW> OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW
 		{
 			get
 			{
-				return this.GetTable<OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW>();
+				return this.GetTable<OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW>();
 			}
 		}
 		
@@ -10093,8 +10093,8 @@ namespace OpenInfoUnitTestProject.DataBase
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW")]
-	public partial class OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW")]
+	public partial class OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW
 	{
 		
 		private int _YEAR;
@@ -10131,7 +10131,7 @@ namespace OpenInfoUnitTestProject.DataBase
 		
 		private string _UNIVERSITY_KEY;
 		
-		public OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW()
+		public OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW()
 		{
 		}
 		
@@ -10408,8 +10408,8 @@ namespace OpenInfoUnitTestProject.DataBase
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW")]
-	public partial class OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW")]
+	public partial class OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW
 	{
 		
 		private int _YEAR;
@@ -10442,7 +10442,7 @@ namespace OpenInfoUnitTestProject.DataBase
 		
 		private string _UNIVERSITY_KEY;
 		
-		public OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW()
+		public OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW()
 		{
 		}
 		
@@ -16241,8 +16241,8 @@ namespace OpenInfoUnitTestProject.DataBase
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW")]
-	public partial class OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW")]
+	public partial class OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW
 	{
 		
 		private System.Nullable<int> _YEAR;
@@ -16283,7 +16283,7 @@ namespace OpenInfoUnitTestProject.DataBase
 		
 		private string _UNIVERSITY_KEY;
 		
-		public OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW()
+		public OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW()
 		{
 		}
 		
@@ -28490,8 +28490,8 @@ namespace OpenInfoUnitTestProject.DataBase
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW")]
-	public partial class OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW")]
+	public partial class OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW
 	{
 		
 		private int _YEAR;
@@ -28530,7 +28530,7 @@ namespace OpenInfoUnitTestProject.DataBase
 		
 		private string _UNIVERSITY_KEY;
 		
-		public OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW()
+		public OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW()
 		{
 		}
 		

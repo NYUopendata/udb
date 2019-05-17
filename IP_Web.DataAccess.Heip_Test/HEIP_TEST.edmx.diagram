@@ -54,7 +54,7 @@
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW" Width="1.5" PointX="23.75" PointY="6.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW" Width="1.5" PointX="23.75" PointY="12.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_SIRD_U_CLASS_TEACHING_RATIO_REPORT_VIEW" Width="1.5" PointX="20.75" PointY="23.75" />
-        <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW" Width="1.5" PointX="22.75" PointY="23.75" />
+        <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW" Width="1.5" PointX="22.75" PointY="23.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_SIRD_U_PRIVATE_BOARD_OF_DIRECTORS_INFORMATION_REPORT_VIEW" Width="1.5" PointX="4.75" PointY="24.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW" Width="1.5" PointX="6.75" PointY="24.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW" Width="1.5" PointX="24.75" PointY="23.75" />
@@ -83,7 +83,7 @@
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDENT_RATIO_REPORT_VIEW" Width="1.5" PointX="22.75" PointY="29.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_STAT_U_LIBARY_BOOK_INFORMATION_FUNDING_REPORT_VIEW" Width="1.5" PointX="30.75" PointY="20.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW" Width="1.5" PointX="30.75" PointY="26.75" />
-        <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW" Width="1.5" PointX="31.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW" Width="1.5" PointX="31.75" PointY="0.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW" Width="1.5" PointX="31.75" PointY="6.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="6.75" PointY="31.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" Width="1.5" PointX="31.75" PointY="12.75" />

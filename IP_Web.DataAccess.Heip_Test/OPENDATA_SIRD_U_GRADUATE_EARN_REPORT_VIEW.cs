@@ -12,7 +12,7 @@ namespace IP_Web.DataAccess.Heip_Test
     using System;
     using System.Collections.Generic;
     
-    public partial class OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW
+    public partial class OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW
     {
         public Nullable<int> YEAR { get; set; }
         public string UNIVERSITY_ID { get; set; }

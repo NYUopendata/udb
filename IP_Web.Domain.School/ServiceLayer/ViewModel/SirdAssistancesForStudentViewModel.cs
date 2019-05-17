@@ -32,31 +32,31 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "在學學生數小計")]
-        public int D_5_COUNT { get; set; }
+        public int TOTAL { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "在學學生數男")]
-        public int D_6_COUNT { get; set; }
+        public int MALE { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "在學學生數女")]
-        public int D_7_COUNT { get; set; }
+        public int FEMALE { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "獲弱勢學生助學計畫補助之受惠學生人數小計")]
-        public int D_8_COUNT { get; set; }
+        public int VULNERABLE_TOTAL { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "獲弱勢學生助學計畫補助之受惠學生人數男")]
-        public int D_9_COUNT { get; set; }
+        public int VULNERABLE_MALE { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "獲弱勢學生助學計畫補助之受惠學生人數女")]
-        public int D_10_COUNT { get; set; }
+        public int VULNERABLE_FEMALE { get; set; }
 
         [DisplayFormat(DataFormatString = "{0}")]
         [Display(Name = "每千名學生獲弱勢學生助學計畫補助之受惠學生人數比率(%)")]
-        public decimal D_11_COUNT { get; set; }
+        public decimal VULNERABLE_FINANCIAL_AD_RATE { get; set; }
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

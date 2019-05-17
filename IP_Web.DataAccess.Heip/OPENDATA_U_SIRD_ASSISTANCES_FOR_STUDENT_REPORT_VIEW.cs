@@ -12,25 +12,24 @@ namespace IP_Web.DataAccess.Heip
     using System;
     using System.Collections.Generic;
     
-    public partial class OPENDATA_STAT_U_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW
+    public partial class OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW
     {
         public int YEAR { get; set; }
+        public int SEMESTER { get; set; }
         public string UNIVERSITY_ID { get; set; }
         public string BUILD_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_ID { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public string CITY { get; set; }
-        public Nullable<decimal> D_5_COUNT { get; set; }
-        public Nullable<decimal> D_6_COUNT { get; set; }
-        public Nullable<decimal> D_7_COUNT { get; set; }
-        public Nullable<decimal> D_8_COUNT { get; set; }
-        public Nullable<decimal> D_9_COUNT { get; set; }
-        public Nullable<decimal> D_10_COUNT { get; set; }
-        public Nullable<decimal> D_11_COUNT { get; set; }
+        public Nullable<int> TOTAL { get; set; }
+        public Nullable<int> MALE { get; set; }
+        public Nullable<int> FEMALE { get; set; }
+        public Nullable<int> VULNERABLE_TOTAL { get; set; }
+        public Nullable<int> VULNERABLE_MALE { get; set; }
+        public Nullable<int> VULNERABLE_FEMALE { get; set; }
+        public Nullable<decimal> VULNERABLE_FINANCIAL_AD_RATE { get; set; }
         public string ACTIVE { get; set; }
-        public int SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }
 }

@@ -12,27 +12,25 @@ namespace IP_Web.DataAccess.Heip
     using System;
     using System.Collections.Generic;
     
-    public partial class OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW
+    public partial class OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW
     {
-        public Nullable<int> YEAR { get; set; }
+        public int YEAR { get; set; }
         public string UNIVERSITY_ID { get; set; }
         public string BUILD_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_ID { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public string ISCED_ID { get; set; }
-        public string ISCED_NAME { get; set; }
-        public string HEIP_SYSTEM_ID { get; set; }
-        public string HEIP_SYSTEM_NAME { get; set; }
-        public Nullable<decimal> D_5_COUNT { get; set; }
-        public Nullable<decimal> D_6_COUNT { get; set; }
-        public Nullable<decimal> D_7_COUNT { get; set; }
-        public Nullable<decimal> D_8_COUNT { get; set; }
-        public Nullable<decimal> D_9_COUNT { get; set; }
+        public string CITY { get; set; }
+        public Nullable<decimal> DORM_FLOOR_AREA { get; set; }
+        public Nullable<decimal> SCHOOL_SPACE_AREA { get; set; }
+        public Nullable<decimal> TOTAL_SCHOOL_SPACE { get; set; }
+        public Nullable<decimal> DORM_SCHOOL_SPACE { get; set; }
+        public Nullable<decimal> SPORT_SCHOOL_SPACE { get; set; }
+        public Nullable<decimal> OTHER_SCHOOL_SPACE { get; set; }
+        public Nullable<decimal> UNABLE_SCHOOL_SPACE { get; set; }
         public string ACTIVE { get; set; }
-        public Nullable<int> SORTING_CODE { get; set; }
+        public int SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
-        public string SYSTEM_NAME { get; set; }
     }
 }

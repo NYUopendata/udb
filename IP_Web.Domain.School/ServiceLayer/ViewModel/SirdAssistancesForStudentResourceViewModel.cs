@@ -33,35 +33,35 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
         /// </summary>
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "生活助學金")]
-        public decimal D_5_COUNT { get; set; }
+        public decimal LIFE_SUPPORT { get; set; }
 
         /// <summary>
         /// 學校「自籌」補助學生相關助學措施之金額-緊急紓困助學金
         /// </summary>
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "緊急紓困助學金")]
-        public decimal D_6_COUNT { get; set; }
+        public decimal EMERGENCY_RELIEF { get; set; }
 
         /// <summary>
         /// 學校「自籌」補助學生相關助學措施之金額-住宿優惠
         /// </summary>
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "住宿優惠")]
-        public decimal D_7_COUNT { get; set; }
+        public decimal ACCOMMODATION_OFFER { get; set; }
 
         /// <summary>
         /// 學校「自籌」補助學生相關助學措施之金額-工讀助學金
         /// </summary>
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "工讀助學金")]
-        public decimal D_8_COUNT { get; set; }
+        public decimal WORK_STUDY_GRANT { get; set; }
 
         /// <summary>
         /// 學校「自籌」補助學生相關助學措施之金額-研究生獎助學金
         /// </summary>
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "研究生獎助學金")]
-        public decimal D_9_COUNT { get; set; }
+        public decimal GRADUATE { get; set; }
 
 
         [Display(Name = "有效資料")]

@@ -47,6 +47,7 @@
   <ItemGroup>
     <Compile Include="Class1.cs" />
     <Compile Include="OpenData\AccountingPrivateBalanceOfPayments.cs" />
+    <Compile Include="OpenData\AccountingPrivateFinanceRatioAndMonitoringIndicator.cs" />
     <Compile Include="OpenData\AccountingPrivateFinancialStatusFollowUp.cs" />
     <Compile Include="OpenData\AccountingPublicFinancialStatusFollowUp.cs" />
     <Compile Include="OpenData\AccountingPrivateCapitalExpenditures.cs" />
@@ -59,6 +60,7 @@
     <Compile Include="OpenData\AccountingCashFlowsStatement.cs" />
     <Compile Include="OpenData\AccountingTuitionsFeesIncome.cs" />
     <Compile Include="OpenData\Interface\IAccountingPrivateBalanceOfPayments.cs" />
+    <Compile Include="OpenData\Interface\IAccountingPrivateFinanceRatioAndMonitoringIndicator.cs" />
     <Compile Include="OpenData\Interface\IAccountingPrivateFinancialStatusFollowUp.cs" />
     <Compile Include="OpenData\Interface\IAccountingPublicFinancialStatusFollowUp.cs" />
     <Compile Include="OpenData\Interface\IAccountingPrivateIncome.cs" />
@@ -79,6 +81,7 @@
     <Compile Include="ServiceLayer\AccountingPrivateCapitalExpendituresService.cs" />
     <Compile Include="ServiceLayer\AccountingPrivateCashFlowsStatementService.cs" />
     <Compile Include="ServiceLayer\AccountingPrivateCurrentExpenditureService.cs" />
+    <Compile Include="ServiceLayer\AccountingPrivateFinanceRatioAndMonitoringIndicatorService.cs" />
     <Compile Include="ServiceLayer\AccountingPrivateFinanceRatioService.cs" />
     <Compile Include="ServiceLayer\AccountingPrivateFinanceUrlService.cs" />
     <Compile Include="ServiceLayer\AccountingPrivateFinancialStatusFollowUpService.cs" />
@@ -93,6 +96,7 @@
     <Compile Include="ServiceLayer\Interface\IAccountingPrivateBalanceOfPaymentsService.cs" />
     <Compile Include="ServiceLayer\Interface\IAccountingPrivateCapitalExpendituresService.cs" />
     <Compile Include="ServiceLayer\Interface\IAccountingPrivateCurrentExpenditureService.cs" />
+    <Compile Include="ServiceLayer\Interface\IAccountingPrivateFinanceRatioAndMonitoringIndicatorService.cs" />
     <Compile Include="ServiceLayer\Interface\IAccountingPrivateFinanceRatioService.cs" />
     <Compile Include="ServiceLayer\Interface\IAccountingPrivateFinancialStatusFollowUpService.cs" />
     <Compile Include="ServiceLayer\Interface\IAccountingPrivateFinancialStatusService.cs" />
@@ -106,6 +110,7 @@
     <Compile Include="ServiceLayer\PageParameter\AccountingPrivateBalanceOfPaymentsParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\AccountingPrivateCapitalExpendituresParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\AccountingPrivateCurrentExpenditureParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\AccountingPrivateFinanceRatioAndMonitoringIndicatorParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\AccountingPrivateFinanceRatioParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\AccountingPrivateFinancialStatusFollowUpParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\AccountingPrivateFinancialStatusParameterRequest.cs" />
@@ -125,6 +130,7 @@
     <Compile Include="ServiceLayer\ViewModel\AccountingPrivateBalanceOfPaymentsViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\AccountingPrivateCapitalExpendituresViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\AccountingPrivateCurrentExpenditureViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\AccountingPrivateFinanceRatioAndMonitoringIndicatorViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\AccountingPrivateFinanceRatioViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\AccountingPrivateFinancialStatusFollowUpViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\AccountingPrivateFinancialStatusViewModel.cs" />

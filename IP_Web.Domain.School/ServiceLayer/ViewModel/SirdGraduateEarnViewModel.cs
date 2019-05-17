@@ -39,19 +39,19 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
         //畢業專業學分數	畢業通識/共同學分數	畢業實習學分數	畢業其他畢業學分數	畢業總學分數
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "畢業專業學分數")]
-        public decimal D_5_COUNT { get; set; }
+        public decimal PROFESSION { get; set; }
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "畢業通識/共同學分數")]
-        public decimal D_6_COUNT { get; set; }
+        public decimal COMMON { get; set; }
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "畢業實習學分數")]
-        public decimal D_7_COUNT { get; set; }
+        public decimal PRACTICE { get; set; }
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "畢業其他畢業學分數")]
-        public decimal D_8_COUNT { get; set; }
+        public decimal OTHER { get; set; }
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "畢業總學分數")]
-        public decimal D_9_COUNT { get; set; }
+        public decimal TOTAL { get; set; }
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

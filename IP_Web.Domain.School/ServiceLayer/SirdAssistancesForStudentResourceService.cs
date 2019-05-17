@@ -13,7 +13,7 @@ using System.Web;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
-    public class SirdAssistancesForStudentResourceService : ReadOnlyReportService<SirdAssistancesForStudentResourceViewModel, OPENDATA_SIRD_ASSISTANCES_FOR_STUDENT_RESOURCE_REPORT_VIEW>, ISirdAssistancesForStudentResourceService
+    public class SirdAssistancesForStudentResourceService : ReadOnlyReportService<SirdAssistancesForStudentResourceViewModel, OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW>, ISirdAssistancesForStudentResourceService
     {
         public SirdAssistancesForStudentResourceService() : base(new SirdAssistancesForStudentResource())
         {
@@ -47,7 +47,8 @@ namespace IP_Web.Domain.School.ServiceLayer
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT" };
+            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
+					, "LIFE_SUPPORT", "EMERGENCY_RELIEF", "ACCOMMODATION_OFFER", "WORK_STUDY_GRANT", "GRADUATE" };
             return columnList;
         }
 
@@ -98,8 +99,8 @@ namespace IP_Web.Domain.School.ServiceLayer
                             select new SirdAssistancesForStudentResourceCardModel()
                             {
                                 Year = TourCard.Key.YEAR,
-                                Total = TourCard.Sum(x => x.D_5_COUNT) + TourCard.Sum(x => x.D_6_COUNT)
-                             + TourCard.Sum(x => x.D_7_COUNT) + TourCard.Sum(x => x.D_8_COUNT) + TourCard.Sum(x => x.D_9_COUNT),
+                                Total = TourCard.Sum(x => x.LIFE_SUPPORT) + TourCard.Sum(x => x.EMERGENCY_RELIEF)
+                             + TourCard.Sum(x => x.ACCOMMODATION_OFFER) + TourCard.Sum(x => x.WORK_STUDY_GRANT) + TourCard.Sum(x => x.GRADUATE),
                                 Definition = "",
                             }).SingleOrDefault();
                     card.IsCombine = true;

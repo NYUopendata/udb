@@ -11,7 +11,7 @@ using System.Web;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
-    public class SirdGraduateEarnService : ReadOnlyReportService<SirdGraduateEarnViewModel, OPENDATA_SIRD_U_GRADUATE_EARN_REPORT_VIEW>
+    public class SirdGraduateEarnService : ReadOnlyReportService<SirdGraduateEarnViewModel, OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW>
         , ISirdGraduateEarnService
     {
         public SirdGraduateEarnService() : base(new SirdGraduateEarn())
@@ -52,8 +52,8 @@ namespace IP_Web.Domain.School.ServiceLayer
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID","ISCED_NAME","HEIP_SYSTEM_NAME"
-                        , "D_5_COUNT", "D_6_COUNT","D_7_COUNT","D_8_COUNT","D_9_COUNT"
-                };
+                        , "PROFESSION", "COMMON","PRACTICE","OTHER","TOTAL"
+				};
             return columnList;
         }
 

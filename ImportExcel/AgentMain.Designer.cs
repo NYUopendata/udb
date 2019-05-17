@@ -2528,7 +2528,7 @@
             this.button110.TabIndex = 77;
             this.button110.Text = "私校收支餘絀情形表";
             this.button110.UseVisualStyleBackColor = true;
-            this.button110.Click += new System.EventHandler(this.button104_Click);
+            this.button110.Click += new System.EventHandler(this.button110_Click);
             // 
             // button109
             // 
