@@ -197,6 +197,12 @@ namespace OpenData.Controllers
 					sFull_Path += "\\01_XLSX_CSV_ODS";
 					sFileName += ".pdf";
 				}
+				else if (sExtName == "E05")
+				{
+					sFull_Path += "\\01_XLSX_CSV_ODS";
+					sFileName += ".zip";
+				}
+
 			}
 
 			//================================================

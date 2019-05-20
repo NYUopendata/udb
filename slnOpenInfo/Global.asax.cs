@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Web;
+using System.Web.Helpers;
 using System.Web.Http;
 using System.Web.Mvc;
 using System.Web.Optimization;
@@ -12,6 +13,7 @@ using OpenData.App_Start;
 
 //自訂參考
 using OpenData.Controllers;
+using OpenData.Helpers;
 using OpenData.Models;
 using OpenData.Models.ViewEngine;
 
@@ -48,7 +50,10 @@ namespace OpenData
             handleError.Order = 0;
             //加到全域的filter中
             GlobalFilters.Filters.Add(handleError);
-        }
+
+			//CSRF防範
+			AntiForgeryConfig.AdditionalDataProvider = new CSRFHelper();
+		}
 
         //public class ReportBaseViewEngine : RazorViewEngine
         //{
