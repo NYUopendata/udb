@@ -56,10 +56,10 @@
                     @Html.DisplayNameFor(model => model.Entity.SYSTEM_NAME)
                 </th>
                 <th class="text-center " style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.EARN_01)
+                    @Html.DisplayNameFor(model => model.Entity.COMPULSORY_CREDITS)
                 </th>
                 <th class="text-center " style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.EARN_02)
+                    @Html.DisplayNameFor(model => model.Entity.ELECTIVE_CREDITS)
                 </th>
             </tr>
           
@@ -100,10 +100,10 @@
                     @Html.DisplayFor(modelItem => item.SYSTEM_NAME)
                 </td>
                 <td class="text-right">                                  
-                    @string.Format("{0:#,##0.#####}", item.EARN_01)
+                    @string.Format("{0:#,##0.#####}", item.COMPULSORY_CREDITS)
                 </td>
                 <td class="text-right">             
-                    @string.Format("{0:#,##0.#####}", item.EARN_02)
+                    @string.Format("{0:#,##0.#####}", item.ELECTIVE_CREDITS)
                 </td>
                 
             </tr>
