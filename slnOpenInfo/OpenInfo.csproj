@@ -2226,6 +2226,7 @@
     <Content Include="Views\Report\Student\_PartialStudbUniversityStudentSchoolAttendanceRateFilter.cshtml" />
     <Content Include="Views\Report\Finance\_PartialAccountingPrivateFinanceRatioAndMonitoringIndicatorFilter.cshtml" />
     <Content Include="Views\Report\Finance\_PartialAccountingPrivateFinanceRatioAndMonitoringIndicatorList.cshtml" />
+    <Content Include="Views\Shared\_OpenDataShortLayout.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
