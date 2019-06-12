@@ -72,7 +72,7 @@ namespace ImportExcel.OpenData
                 dr["INCOME"] = data.INCOME;
                 dr["EXPENDITURE"] = data.EXPENDITURE;
                 dr["SURPLUS_OR_DEFICIT"] = data.SURPLUS_OR_DEFICIT;
-                dr["ACCUMULATED_PROFIT_AND_LOSS"] = data.SURPLUS_OR_DEFICIT;
+                dr["ACCUMULATED_PROFIT_AND_LOSS"] = data.ACCUMULATED_PROFIT_AND_LOSS;
                 dr["HAVE_DATA"] = Public.YN.Y.ToString();
                 dr["ACTIVE"] = Public.YN.N.ToString();
                 dr["TRX_DATE"] = IPEntities.GetSysDateTime();
