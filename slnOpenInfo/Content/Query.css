@@ -489,7 +489,7 @@ background: url("Images/footerbk.gif") repeat-x 0 0px;
 }*/
 	.carousel-inner > .item > img,
 	.carousel-inner > .item > a > img {
-		width: 100%;
+		width: 1400px;
 		margin: auto;
 	}
 
