@@ -321,7 +321,7 @@
       </nestedChildShapes>
     </classShape>
     <classShape Id="8dbef7aa-af13-4793-b030-5a7d7234726d" absoluteBounds="18.75, 27.75, 2, 3.7548343912760416">
-      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW" />
+      <DataClassMoniker Name="/CheckDBDataContext/OPENDATA_U_SIRD_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW" />
       <nestedChildShapes>
         <elementListCompartment Id="6cc53924-0495-49e4-90d4-00184c2cb14b" absoluteBounds="18.765, 28.21, 1.9700000000000002, 3.1948343912760415" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>

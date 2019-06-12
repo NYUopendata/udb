@@ -11,7 +11,7 @@ using System.Web;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
-    public class SirdRequiredElectiveSubjectEarnService : ReadOnlyReportService<SirdRequiredElectiveSubjectEarnViewModel, OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW>, ISirdRequiredElectiveSubjectEarnService
+    public class SirdRequiredElectiveSubjectEarnService : ReadOnlyReportService<SirdRequiredElectiveSubjectEarnViewModel, OPENDATA_U_SIRD_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW>, ISirdRequiredElectiveSubjectEarnService
     {
         public SirdRequiredElectiveSubjectEarnService() : base(new SirdRequiredElectiveSubjectEarn())
         {
@@ -51,8 +51,8 @@ namespace IP_Web.Domain.School.ServiceLayer
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR","SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID","ISCED_NAME","SYSTEM_NAME"
-                        , "EARN_01", "EARN_02"
-                };
+                        , "COMPULSORY_CREDITS", "ELECTIVE_CREDITS"
+				};
             return columnList;
         }
 

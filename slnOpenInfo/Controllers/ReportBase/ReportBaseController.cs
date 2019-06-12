@@ -271,7 +271,11 @@ namespace OpenData.Controllers.ReportBase
 			IEnumerable<UniversityMtlViewModel> resultTable;
 			if (RptType == "財務類")
 			{
-				resultTable = DropDownList.GetUniversityMtlList();
+				//resultTable = DropDownList.GetUniversityMtlList();
+				if (BuildType.Contains("PUBLIC"))
+					resultTable = DropDownList.GetPublicUniversityMtlList();
+				else
+					resultTable = DropDownList.GetPrivateUniversityMtlList();
 			}		
 			else
 				resultTable = DropDownList.GetCurrentUniversityMtlList();
