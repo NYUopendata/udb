@@ -79,10 +79,15 @@
                     AjaxPageSize();
                 }
         });
-        $(".pagination a").on("click", function (event) {
+        $(".pagination a").on("click", function (event) {            
             event.preventDefault(); /* prevent form submiting here */
             var pageindex = $(this).attr("value");
-            AjaxPaging("&" + pageindex);
+            if (isNaN(pageindex)) {
+                false
+            } else {
+                AjaxPaging("&" + pageindex);
+            }
+           
         });
     }
 
