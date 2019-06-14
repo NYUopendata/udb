@@ -36,6 +36,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Web" />
@@ -58,6 +59,7 @@
     <Compile Include="UI\Pagination\IPagination.cs" />
     <Compile Include="UI\Pagination\Pagination.cs" />
     <Compile Include="UI\Pagination\PaginationHelper.cs" />
+    <Compile Include="Validation\PhoneCheckAttribute.cs" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="ActionFilter\" />
