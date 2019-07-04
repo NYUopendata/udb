@@ -63,6 +63,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class1.cs" />
+    <Compile Include="Form\FormInfo\EditFormInfo.cs" />
+    <Compile Include="Form\FormMode.cs" />
+    <Compile Include="Form\FormModel\EditFormModel.cs" />
+    <Compile Include="Form\FormDataRequest.cs" />
     <Compile Include="Entities\BaseEntity.cs" />
     <Compile Include="Entities\Functions\Function.cs" />
     <Compile Include="Entities\PeriodOrder\Period.cs" />
@@ -80,6 +84,15 @@
     <Compile Include="Entities\Report\StatisticsReport.cs" />
     <Compile Include="Entities\Users\User.cs" />
     <Compile Include="Entities\Users\UserGroup.cs" />
+    <Compile Include="Form\Interface\IBaseFormAction.cs" />
+    <Compile Include="Form\Interface\IEditFormInfo.cs" />
+    <Compile Include="Form\Interface\IFormData.cs" />
+    <Compile Include="Form\Interface\IReadonlyFormInfo.cs" />
+    <Compile Include="Form\Interface\IFormDataRequest.cs" />
+    <Compile Include="Form\Interface\IFormInfo.cs" />
+    <Compile Include="Form\Interface\IMasterDetial.cs" />
+    <Compile Include="Form\FormInfo\ReadOnlyFormInfo.cs" />
+    <Compile Include="Form\FormModel\ReadOnlyFormModel.cs" />
     <Compile Include="Helper\Domain\DomainEvent.cs" />
     <Compile Include="Helper\Domain\DomainEventHandle.cs" />
     <Compile Include="Helper\Domain\DomainEventRecord.cs" />
@@ -138,6 +151,10 @@
     <ProjectReference Include="..\IP_Web.DataContext\IP_Web.DataContext.csproj">
       <Project>{6FDC1BF2-62D2-407D-BB61-EBA94D7893C8}</Project>
       <Name>IP_Web.DataContext</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Extension\IP_Web.Extension.csproj">
+      <Project>{2E87062F-F039-4FD2-BD84-257EB8BFBCB8}</Project>
+      <Name>IP_Web.Extension</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Validation\IP_Web.Validation.csproj">
       <Project>{8E4EFAB9-A74C-41A6-B493-DA3AED85B8DB}</Project>

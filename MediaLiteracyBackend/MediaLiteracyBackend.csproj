@@ -132,8 +132,12 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\BaseController\DefaultController.cs" />
-    <Compile Include="Models\BaseController\ReadonlyBaseController.cs" />
+    <Compile Include="Models\BaseController\Interface\IBaseController.cs" />
+    <Compile Include="Models\BaseController\ReadOnlyBaseController.cs" />
     <Compile Include="Models\EditController\EditFormController.cs" />
+    <Compile Include="Models\Form\Interface\IEditAction.cs" />
+    <Compile Include="Models\Form\Interface\IFilterAction.cs" />
+    <Compile Include="Models\Form\Interface\IBaseAction.cs" />
     <Compile Include="Models\ReportController\ReportFormController.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -1936,6 +1940,16 @@
     <None Include="packages.config" />
     <Content Include="Scripts\jquery-3.3.1.slim.min.map" />
     <Content Include="Scripts\jquery-3.3.1.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
+      <Project>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</Project>
+      <Name>IP_Web.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Extension\IP_Web.Extension.csproj">
+      <Project>{2E87062F-F039-4FD2-BD84-257EB8BFBCB8}</Project>
+      <Name>IP_Web.Extension</Name>
+    </ProjectReference>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
