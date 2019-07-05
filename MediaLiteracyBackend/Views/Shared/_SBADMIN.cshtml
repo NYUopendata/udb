@@ -74,18 +74,28 @@
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities" aria-expanded="true" aria-controls="collapseUtilities">
                     <i class="fas fa-fw fa-wrench"></i>
-                    <span>Utilities</span>
+                    <span>系統管理</span>
                 </a>
                 <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Utilities:</h6>
-                        <a class="collapse-item" href="utilities-color.html">Colors</a>
-                        <a class="collapse-item" href="utilities-border.html">Borders</a>
-                        <a class="collapse-item" href="utilities-animation.html">Animations</a>
-                        <a class="collapse-item" href="utilities-other.html">Other</a>
+                        <h6 class="collapse-header">功能權限:</h6>
+                        <a class="collapse-item" href="utilities-color.html">功能資料維護</a>
+                        <a class="collapse-item" href="utilities-border.html">身份功能維護</a>
+                        <a class="collapse-item" href="utilities-animation.html">帳號管理</a>
+                    </div>
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">系統設定:</h6>
+                        <a class="collapse-item" href="utilities-color.html">系統基本設定</a>
+                        <a class="collapse-item" href="utilities-border.html">系統郵寄設定</a>
+                    </div>
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">系統記錄:</h6>
+                        <a class="collapse-item" href="utilities-color.html">錯誤訊息記錄</a>
+                        <a class="collapse-item" href="utilities-border.html">系統登入記錄</a>
                     </div>
                 </div>
-            </li>
+            </li>        
+        
             <!-- Divider -->
             <hr class="sidebar-divider">
             <!-- Heading -->
@@ -100,7 +110,7 @@
                 </a>
                 <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Login Screens:</h6>               
+                        <h6 class="collapse-header">Login Screens:</h6>
 
                         <a class="collapse-item" href="@Url.Action("Login", "Home")"> Login</a>
                         <a class="collapse-item" href="register.html">Register</a>
@@ -145,7 +155,7 @@
                         <i class="fa fa-bars"></i>
                     </button>
                     <!-- Topbar Search -->
-                    <form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
+                    @*<form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
                         <div class="input-group">
                             <input type="text" class="form-control bg-light border-0 small" placeholder="Search for..." aria-label="Search" aria-describedby="basic-addon2">
                             <div class="input-group-append">
@@ -154,7 +164,7 @@
                                 </button>
                             </div>
                         </div>
-                    </form>
+                    </form>*@
                     <!-- Topbar Navbar -->
                     <ul class="navbar-nav ml-auto">
                         <!-- Nav Item - Search Dropdown (Visible Only XS) -->
