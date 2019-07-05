@@ -1,6 +1,6 @@
 ﻿
 @{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "Table";
     Layout = "~/Views/Shared/_Sbadmin.cshtml";
 }
 
@@ -12,7 +12,7 @@
         <p class="mb-4">DataTables is a third party plugin that is used to generate the demo table below. For more information about DataTables, please visit the <a target="_blank" href="https://datatables.net">official DataTables documentation</a>.</p>
         <!-- DataTales Example -->
         <div class="card shadow mb-4">
-            <div class="card-header py-3">               
+            <div class="card-header py-3">
                 <!-- Topbar Search -->
                 <form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
                     <div class="input-group">
@@ -29,7 +29,7 @@
             <div class="card-body">
                 <div class="table-responsive">
                     <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
-                       
+
                         <thead>
                             <tr>
                                 <th>Name</th>
@@ -73,9 +73,9 @@
                                             <i class="fas fa-trash"></i>
                                         </a>
 
-                                    </div>                                   
+                                    </div>
                                 </td>
-                             
+
                             </tr>
                             <tr>
                                 <td>Garrett Winters</td>
@@ -100,9 +100,7 @@
                                 <td>66</td>
                                 <td>2009/01/12</td>
                                 <td>$86,000</td>
-                                <td>
-                                  
-                                </td>
+                                <td></td>
                             </tr>
                             <tr>
                                 <td>Cedric Kelly</td>
@@ -545,3 +543,14 @@
 </body>
 
 
+@section ScriptContent
+{
+
+    <!-- Page level plugins -->
+    @Scripts.Render("~/Scripts/sbadmin/vendor/datatables/jquery.dataTables.min.js")
+    @Scripts.Render("~/Scripts/sbadmin/vendor/datatables/dataTables.bootstrap4.min.js")
+
+    <!-- Page level custom scripts -->
+    @Scripts.Render("~/Scripts/sbadmin/js/demo/datatables-demo.js")
+
+}
