@@ -1943,6 +1943,8 @@
     <Content Include="Views\SystemLogLogin\Index.cshtml" />
     <Content Include="Views\SystemSettingBase\Index.cshtml" />
     <Content Include="Views\SystemSettingMail\Index.cshtml" />
+    <Content Include="Views\Home\Register.cshtml" />
+    <Content Include="Views\Home\ForgotPassword.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
