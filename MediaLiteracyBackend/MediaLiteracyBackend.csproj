@@ -128,6 +128,13 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\ReportController.cs" />
+    <Compile Include="Controllers\SystemAuthorityFunctionController.cs" />
+    <Compile Include="Controllers\SystemAuthorityIdentityController.cs" />
+    <Compile Include="Controllers\SystemAuthorityManagementController.cs" />
+    <Compile Include="Controllers\SystemLogErrorMessageController.cs" />
+    <Compile Include="Controllers\SystemLogLoginController.cs" />
+    <Compile Include="Controllers\SystemSettingBaseController.cs" />
+    <Compile Include="Controllers\SystemSettingMailController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -1922,11 +1929,19 @@
     <Content Include="Scripts\sbadmin\vendor\jquery\jquery.min.map" />
     <Content Include="Scripts\sbadmin\vendor\jquery\jquery.slim.min.map" />
     <Content Include="Views\Home\Login.cshtml" />
-    <Content Include="Views\Report\Index.cshtml" />
+    <Content Include="Views\Report\Table.cshtml" />
+    <Content Include="Views\Home\Error.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Views\Default\" />
+    <Folder Include="Views\SystemAuthorityFunction\" />
+    <Folder Include="Views\SystemAuthorityIdentity\" />
+    <Folder Include="Views\SystemAuthorityManagement\" />
+    <Folder Include="Views\SystemLogErrorMessage\" />
+    <Folder Include="Views\SystemLogLogin\" />
+    <Folder Include="Views\SystemSettingBase\" />
+    <Folder Include="Views\SystemSettingMail\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff2" />
