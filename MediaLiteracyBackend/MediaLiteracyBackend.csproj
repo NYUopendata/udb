@@ -153,6 +153,7 @@
     <Content Include="Content\bootstrap-theme.min.css" />
     <Content Include="Content\bootstrap.css" />
     <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\jquery.dataTables.min.css" />
     <Content Include="Content\sbadmin\css\sb-admin-2.css" />
     <Content Include="Content\sbadmin\css\sb-admin-2.min.css" />
     <Content Include="favicon.ico" />
@@ -1769,6 +1770,7 @@
     <Content Include="Scripts\sbadmin\vendor\jquery\jquery.min.js" />
     <Content Include="Scripts\sbadmin\vendor\jquery\jquery.slim.js" />
     <Content Include="Scripts\sbadmin\vendor\jquery\jquery.slim.min.js" />
+    <Content Include="Scripts\table\jquery.dataTables.min.js" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -1931,17 +1933,20 @@
     <Content Include="Views\Home\Login.cshtml" />
     <Content Include="Views\Report\Table.cshtml" />
     <Content Include="Views\Home\Error.cshtml" />
+    <Content Include="Views\Shared\_Menu.cshtml" />
+    <Content Include="Views\SystemAuthorityFunction\_PartialSystemAuthorityFunction.cshtml" />
+    <Content Include="Views\Shared\_ReportBase.cshtml" />
+    <Content Include="Views\SystemAuthorityFunction\Index.cshtml" />
+    <Content Include="Views\SystemAuthorityIdentity\Index.cshtml" />
+    <Content Include="Views\SystemAuthorityManagement\Index.cshtml" />
+    <Content Include="Views\SystemLogErrorMessage\Index.cshtml" />
+    <Content Include="Views\SystemLogLogin\Index.cshtml" />
+    <Content Include="Views\SystemSettingBase\Index.cshtml" />
+    <Content Include="Views\SystemSettingMail\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Views\Default\" />
-    <Folder Include="Views\SystemAuthorityFunction\" />
-    <Folder Include="Views\SystemAuthorityIdentity\" />
-    <Folder Include="Views\SystemAuthorityManagement\" />
-    <Folder Include="Views\SystemLogErrorMessage\" />
-    <Folder Include="Views\SystemLogLogin\" />
-    <Folder Include="Views\SystemSettingBase\" />
-    <Folder Include="Views\SystemSettingMail\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff2" />
