@@ -19,10 +19,6 @@ namespace MediaLiteracyBackend.Models.EditController
 	//    , IBaseAction<TViewModel>, IEditAction<TViewModel>, IFilterAction<TViewModel>, IEditFormInfo, IReadOnlyFormInfo
 	//     where TEntity : class
 	//{
-	//    public virtual string[] SheetHeader => throw new NotImplementedException();
-
-	//    public virtual string[] SheetColumn => throw new NotImplementedException();
-
 	//    public string AddNewForm => throw new NotImplementedException();
 
 	//    public string EditForm => throw new NotImplementedException();
@@ -32,16 +28,6 @@ namespace MediaLiteracyBackend.Models.EditController
 	//    public EditFormBaseController(IService<TViewModel, TEntity, TRepositoryBase> service)
 	//        : base(service)
 	//    {
-	//    }
-
-	//    public override IEnumerable<TViewModel> FilterExecuting(string Parameter)
-	//    {
-	//        throw new NotImplementedException();
-	//    }
-
-	//    public override Result Initial(FormDataRequest Parameter)
-	//    {
-	//        throw new NotImplementedException();
 	//    }
 
 	//    public ActionResult AddNew(FormDataRequest Parameter)

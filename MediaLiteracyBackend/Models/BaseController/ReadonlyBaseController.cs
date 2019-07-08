@@ -16,7 +16,7 @@ using System.Web.Mvc;
 
 namespace MediaLiteracyBackend.Models.BaseController
 {
-    public abstract class ReadOnlyBaseController<TViewModel> : Controller, IBaseController<TViewModel>, IFilterAction<TViewModel>, IReadOnlyFormInfo
+    public abstract class ReadOnlyBaseController<TViewModel> : Controller, IBaseController<TViewModel>, IBaseAction<TViewModel>, IFilterAction<TViewModel>, IReadOnlyFormInfo
            where TViewModel : class
     {
         public abstract string ControllerName { get; }
