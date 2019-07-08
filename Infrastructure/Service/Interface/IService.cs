@@ -1,0 +1,107 @@
+﻿using Infrastructure.Helper.Result.Interface;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Infrastructure.Service.Interface
+{
+    public interface IService<TEntity> : IDisposable where TEntity : class
+    {
+        TEntity Find(string key);
+
+        TEntity Find(Expression<Func<TEntity, bool>> predicate);
+
+        IList<TEntity> Select(Expression<Func<TEntity, bool>> predicate = null,
+            Expression<Func<TEntity, string>> orderBy = null,
+            string includeProperties = "");
+
+        IList<TEntity> SelectAsQuery(Expression<Func<TEntity, bool>> predicate = null, Expression<Func<TEntity, string>> orderBy = null, string includeProperties = "");
+
+        TEntity Create(TEntity obj);
+
+        TEntity Update(TEntity obj);
+
+        bool Delete(TEntity obj);
+
+        bool Delete(string key);
+
+        bool Delete(Expression<Func<TEntity, bool>> predicate);
+    }
+
+    public interface IService<T1, TView> : IServiceViewData<TView>, IDisposable
+        where T1 : class
+        where TView : class
+    {
+        T1 Find(string key);
+
+        T1 Find(Expression<Func<T1, bool>> predicate);
+
+        IList<T1> Select(
+            Expression<Func<T1, bool>> predicate = null,
+            Expression<Func<T1, string>> orderBy = null,
+            string includeProperties = "");
+
+        IResult FormValidation();
+
+        IResult Create(T1 obj);
+
+        IResult Edit(T1 obj);
+
+        IResult Delete(string key);
+
+        IResult Delete(T1 obj);
+
+        //IList<T1> SelectAsQuery(
+        //    Expression<Func<T1, bool>> predicate = null,
+        //    Expression<Func<T1, string>> orderBy = null,
+        //    string includeProperties = "");
+    }
+
+    public interface IService<TViewModel, TEntity, TRepository>
+    {
+        TEntity Find(Expression<Func<TEntity, bool>> whereCondition);
+
+        TViewModel GetSingle(Expression<Func<TEntity, bool>> whereCondition);
+
+        TViewModel GetSingle(string pk);
+
+        IResult Validation(TViewModel entity);
+
+        IResult Add(TViewModel entity);
+
+        IResult Delete(TViewModel entity);
+
+        IResult Update(TViewModel entity);
+
+        IEnumerable<TViewModel> GetAll(Expression<Func<TEntity, bool>> whereCondition);
+
+        IEnumerable<TViewModel> GetAll();
+
+        IQueryable<TEntity> Query(Expression<Func<TEntity, bool>> whereCondition);
+
+        long Count(Expression<Func<TEntity, bool>> whereCondition);
+
+        long Count();
+    }
+
+    public interface IServiceLog<M, L>
+    {
+        void AddLog(M entity);
+    }
+
+    public interface IExcuteCommandService<T1, TView> : IDisposable
+        where T1 : class
+        where TView : class
+    {
+    }
+
+    public interface IServiceViewData<T>
+    {
+        T GenerateCurrentData();
+
+        IList<T> GenerateDataList();
+    }
+}
