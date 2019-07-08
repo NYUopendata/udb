@@ -1,0 +1,2775 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="MLENModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="B_Function_Data">
+          <Key>
+            <PropertyRef Name="FD_idno" />
+          </Key>
+          <Property Name="SY_idno" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="FD_idno" Type="varchar" MaxLength="4" Nullable="false" />
+          <Property Name="FD_with" Type="varchar" MaxLength="4" Nullable="false" />
+          <Property Name="FD_name" Type="nvarchar" MaxLength="15" Nullable="false" />
+          <Property Name="FD_link" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="FD_icon" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="AD_user" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UP_user" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="AD_time" Type="datetime" Nullable="false" />
+          <Property Name="UP_time" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="B_Function_Kind">
+          <Key>
+            <PropertyRef Name="FD_idno" />
+            <PropertyRef Name="UK_idno" />
+          </Key>
+          <Property Name="FD_idno" Type="varchar" MaxLength="4" Nullable="false" />
+          <Property Name="UK_idno" Type="varchar" MaxLength="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="B_Part_Project">
+          <Key>
+            <PropertyRef Name="PD_idno" />
+            <PropertyRef Name="PT_idno" />
+          </Key>
+          <Property Name="PD_idno" Type="varchar" MaxLength="2" Nullable="false" />
+          <Property Name="PT_idno" Type="varchar" MaxLength="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="B_Part_Type">
+          <Key>
+            <PropertyRef Name="PT_idno" />
+          </Key>
+          <Property Name="PT_idno" Type="varchar" MaxLength="2" Nullable="false" />
+          <Property Name="PT_name" Type="nvarchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="B_Project_Data">
+          <Key>
+            <PropertyRef Name="PD_idno" />
+          </Key>
+          <Property Name="PG_idno" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="PD_idno" Type="varchar" MaxLength="2" Nullable="false" />
+          <Property Name="PD_name" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="B_Project_Group">
+          <Key>
+            <PropertyRef Name="PG_idno" />
+          </Key>
+          <Property Name="PG_idno" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="PG_name" Type="nvarchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="B_User_Data">
+          <Key>
+            <PropertyRef Name="UD_idno" />
+          </Key>
+          <Property Name="UK_idno" Type="varchar" MaxLength="2" />
+          <Property Name="UD_idno" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UD_upwd" Type="varchar" MaxLength="50" />
+          <Property Name="UD_dpwd" Type="varchar" MaxLength="20" />
+          <Property Name="UD_guid" Type="varchar" MaxLength="50" />
+          <Property Name="UD_name" Type="nvarchar" MaxLength="20" />
+          <Property Name="UD_sex" Type="nvarchar" MaxLength="1" />
+          <Property Name="UD_unit" Type="nvarchar" MaxLength="20" />
+          <Property Name="UD_title" Type="nvarchar" MaxLength="20" />
+          <Property Name="UD_phone" Type="nvarchar" MaxLength="20" />
+          <Property Name="UD_mail" Type="varchar" MaxLength="50" />
+          <Property Name="UD_ipv4" Type="varchar" MaxLength="15" />
+          <Property Name="UD_rkey" Type="varchar" MaxLength="50" />
+          <Property Name="UD_level_ID" Type="varchar" MaxLength="150" />
+          <Property Name="UD_level_NO" Type="tinyint" />
+          <Property Name="UD_status" Type="varchar" MaxLength="1" />
+          <Property Name="UD_user" Type="varchar" MaxLength="20" />
+          <Property Name="UD_time" Type="datetime" />
+          <Property Name="UD_helper" Type="varchar" MaxLength="150" />
+        </EntityType>
+        <EntityType Name="B_User_Kind">
+          <Key>
+            <PropertyRef Name="UK_idno" />
+          </Key>
+          <Property Name="UK_idno" Type="varchar" MaxLength="2" Nullable="false" />
+          <Property Name="UK_name" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="UK_note" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="UK_level_NO" Type="tinyint" Nullable="false" />
+          <Property Name="UK_user" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UK_time" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="B_User_Process">
+          <Key>
+            <PropertyRef Name="PD_idno" />
+            <PropertyRef Name="UD_idno" />
+          </Key>
+          <Property Name="PD_idno" Type="varchar" MaxLength="2" Nullable="false" />
+          <Property Name="UD_idno" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UD_chk1" Type="varchar" MaxLength="20" />
+          <Property Name="UD_chk2" Type="varchar" MaxLength="20" />
+          <Property Name="AD_user" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UP_user" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="AD_time" Type="datetime" Nullable="false" />
+          <Property Name="UP_time" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="B_User_Project">
+          <Key>
+            <PropertyRef Name="PD_idno" />
+            <PropertyRef Name="UD_idno" />
+          </Key>
+          <Property Name="PD_idno" Type="varchar" MaxLength="2" Nullable="false" />
+          <Property Name="UD_idno" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="AD_user" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UP_user" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="AD_time" Type="datetime" Nullable="false" />
+          <Property Name="UP_time" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="PD_idno" Type="varchar" MaxLength="2" Nullable="false" />
+          <Property Name="DD_idno" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DD_shelf" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="DD_like" Type="int" Nullable="false" />
+          <Property Name="DD_look" Type="int" Nullable="false" />
+          <Property Name="AD_user" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="AD_time" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_AA">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_AB">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_BA">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_BB">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_BC">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_CA">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_CB">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_DA">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+          <Property Name="DA_name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_DB">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+          <Property Name="DB_name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_EA">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_EB">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_EC">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_ED">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_FA">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_FB">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Process">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+          <Property Name="UP_idno" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UP_chk1" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UP_chk2" Type="varchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Review">
+          <Key>
+            <PropertyRef Name="DR_idno" />
+          </Key>
+          <Property Name="DR_idno" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+          <Property Name="UP_idno" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UP_time" Type="datetime" Nullable="false" />
+          <Property Name="DC_mode" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="DC_situation" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="P_Part_Data">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="DP_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+          <Property Name="DP_idno" Type="smallint" Nullable="false" />
+          <Property Name="PT_idno" Type="varchar" MaxLength="2" Nullable="false" />
+          <Property Name="AD_user" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UP_user" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="AD_time" Type="datetime" Nullable="false" />
+          <Property Name="UP_time" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="P_Part_Data_FL">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="DP_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+          <Property Name="DP_idno" Type="smallint" Nullable="false" />
+          <Property Name="DP_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="DP_caption" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="DP_path" Type="varchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="P_Part_Data_IG">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="DP_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+          <Property Name="DP_idno" Type="smallint" Nullable="false" />
+          <Property Name="DP_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="DP_caption" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="DP_path" Type="varchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="P_Part_Data_IR">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="DP_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+          <Property Name="DP_idno" Type="smallint" Nullable="false" />
+          <Property Name="DP_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="DP_caption" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="DP_path" Type="varchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="P_Part_Data_PG">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="DP_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+          <Property Name="DP_idno" Type="smallint" Nullable="false" />
+          <Property Name="DP_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="DP_caption" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="DP_path" Type="varchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="P_Part_Data_PR">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="DP_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+          <Property Name="DP_idno" Type="smallint" Nullable="false" />
+          <Property Name="DP_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="DP_caption" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="DP_path" Type="varchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="P_Part_Data_TX">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="DP_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+          <Property Name="DP_idno" Type="smallint" Nullable="false" />
+          <Property Name="DP_content" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="DP_align" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="DP_margin" Type="tinyint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="P_Part_Data_VD">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="DP_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+          <Property Name="DP_idno" Type="smallint" Nullable="false" />
+          <Property Name="DP_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="DP_caption" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="DP_content" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="DP_path" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="DP_length" Type="int" Nullable="false" />
+          <Property Name="DP_load" Type="varchar" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="P_Part_Data_VR">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="DP_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+          <Property Name="DP_idno" Type="smallint" Nullable="false" />
+          <Property Name="DP_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="DP_caption" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="DP_content" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="DP_path" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="DP_length" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="S_System_Default">
+          <Key>
+            <PropertyRef Name="SY_idno" />
+          </Key>
+          <Property Name="SY_idno" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="SY_name" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="SY_show" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="S_System_Server">
+          <Key>
+            <PropertyRef Name="SY_idno" />
+            <PropertyRef Name="SY_ipv4" />
+          </Key>
+          <Property Name="SY_idno" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="SY_ipv4" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="SY_kind" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="SY_smpt_domain" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="SY_smpt_port" Type="varchar" MaxLength="4" Nullable="false" />
+          <Property Name="SY_smpt_account" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="SY_smpt_password" Type="varchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="TEMP">
+          <Key>
+            <PropertyRef Name="SID" />
+          </Key>
+          <Property Name="SID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MSG" Type="nvarchar" MaxLength="2000" />
+        </EntityType>
+        <Association Name="FK_B_Function_Data_S_System_Default">
+          <End Role="S_System_Default" Type="Self.S_System_Default" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="B_Function_Data" Type="Self.B_Function_Data" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="S_System_Default">
+              <PropertyRef Name="SY_idno" />
+            </Principal>
+            <Dependent Role="B_Function_Data">
+              <PropertyRef Name="SY_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_B_Function_Kind_B_Funciton_Data">
+          <End Role="B_Function_Data" Type="Self.B_Function_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="B_Function_Kind" Type="Self.B_Function_Kind" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_Function_Data">
+              <PropertyRef Name="FD_idno" />
+            </Principal>
+            <Dependent Role="B_Function_Kind">
+              <PropertyRef Name="FD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_B_Function_Kind_B_User_Kind">
+          <End Role="B_User_Kind" Type="Self.B_User_Kind" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="B_Function_Kind" Type="Self.B_Function_Kind" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_User_Kind">
+              <PropertyRef Name="UK_idno" />
+            </Principal>
+            <Dependent Role="B_Function_Kind">
+              <PropertyRef Name="UK_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_B_Part_Project_B_Part_Type">
+          <End Role="B_Part_Type" Type="Self.B_Part_Type" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="B_Part_Project" Type="Self.B_Part_Project" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_Part_Type">
+              <PropertyRef Name="PT_idno" />
+            </Principal>
+            <Dependent Role="B_Part_Project">
+              <PropertyRef Name="PT_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_B_Part_Project_B_Project_Data">
+          <End Role="B_Project_Data" Type="Self.B_Project_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="B_Part_Project" Type="Self.B_Part_Project" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_Project_Data">
+              <PropertyRef Name="PD_idno" />
+            </Principal>
+            <Dependent Role="B_Part_Project">
+              <PropertyRef Name="PD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_B_Project_Data_B_Project_Group">
+          <End Role="B_Project_Group" Type="Self.B_Project_Group" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="B_Project_Data" Type="Self.B_Project_Data" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_Project_Group">
+              <PropertyRef Name="PG_idno" />
+            </Principal>
+            <Dependent Role="B_Project_Data">
+              <PropertyRef Name="PG_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_B_User_Data_B_User_Kind">
+          <End Role="B_User_Kind" Type="Self.B_User_Kind" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="B_User_Data" Type="Self.B_User_Data" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_User_Kind">
+              <PropertyRef Name="UK_idno" />
+            </Principal>
+            <Dependent Role="B_User_Data">
+              <PropertyRef Name="UK_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_B_User_Project_B_Project_Data">
+          <End Role="B_Project_Data" Type="Self.B_Project_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="B_User_Project" Type="Self.B_User_Project" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_Project_Data">
+              <PropertyRef Name="PD_idno" />
+            </Principal>
+            <Dependent Role="B_User_Project">
+              <PropertyRef Name="PD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_B_User_Project_B_User_Data">
+          <End Role="B_User_Data" Type="Self.B_User_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="B_User_Project" Type="Self.B_User_Project" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_User_Data">
+              <PropertyRef Name="UD_idno" />
+            </Principal>
+            <Dependent Role="B_User_Project">
+              <PropertyRef Name="UD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_AA_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_AA" Type="Self.D_Draft_Data_AA" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_AA">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_AB_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_AB" Type="Self.D_Draft_Data_AB" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_AB">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_B_Project_Data">
+          <End Role="B_Project_Data" Type="Self.B_Project_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_Project_Data">
+              <PropertyRef Name="PD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data">
+              <PropertyRef Name="PD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_BA_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_BA" Type="Self.D_Draft_Data_BA" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_BA">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_BB_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_BB" Type="Self.D_Draft_Data_BB" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_BB">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_BC_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_BC" Type="Self.D_Draft_Data_BC" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_BC">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_CA_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_CA" Type="Self.D_Draft_Data_CA" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_CA">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_CB_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_CB" Type="Self.D_Draft_Data_CB" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_CB">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_DA_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_DA" Type="Self.D_Draft_Data_DA" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_DA">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_DB_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_DB" Type="Self.D_Draft_Data_DB" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_DB">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_EA_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_EA" Type="Self.D_Draft_Data_EA" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_EA">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_EB_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_EB" Type="Self.D_Draft_Data_EB" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_EB">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_EC_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_EC" Type="Self.D_Draft_Data_EC" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_EC">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_ED_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_ED" Type="Self.D_Draft_Data_ED" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_ED">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_FA_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_FA" Type="Self.D_Draft_Data_FA" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_FA">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_FB_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_FB" Type="Self.D_Draft_Data_FB" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_FB">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Process_B_User_Data">
+          <End Role="B_User_Data" Type="Self.B_User_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Process" Type="Self.D_Draft_Process" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_User_Data">
+              <PropertyRef Name="UD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Process">
+              <PropertyRef Name="UP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Process_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Process" Type="Self.D_Draft_Process" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Process">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Review_B_User_Data">
+          <End Role="B_User_Data" Type="Self.B_User_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Review" Type="Self.D_Draft_Review" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_User_Data">
+              <PropertyRef Name="UD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Review">
+              <PropertyRef Name="UP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Review_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Review" Type="Self.D_Draft_Review" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Review">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_B_Part_Type">
+          <End Role="B_Part_Type" Type="Self.B_Part_Type" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_Part_Type">
+              <PropertyRef Name="PT_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data">
+              <PropertyRef Name="PT_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_FL_P_Part_Data">
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data_FL" Type="Self.P_Part_Data_FL" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="P_Part_Data">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data_FL">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_IG_P_Part_Data">
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data_IG" Type="Self.P_Part_Data_IG" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="P_Part_Data">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data_IG">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_IR_P_Part_Data">
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data_IR" Type="Self.P_Part_Data_IR" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="P_Part_Data">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data_IR">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_PG_P_Part_Data">
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data_PG" Type="Self.P_Part_Data_PG" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="P_Part_Data">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data_PG">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_PR_P_Part_Data">
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data_PR" Type="Self.P_Part_Data_PR" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="P_Part_Data">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data_PR">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_TX_P_Part_Data">
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data_TX" Type="Self.P_Part_Data_TX" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="P_Part_Data">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data_TX">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_VD_P_Part_Data">
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data_VD" Type="Self.P_Part_Data_VD" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="P_Part_Data">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data_VD">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_VR_P_Part_Data">
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data_VR" Type="Self.P_Part_Data_VR" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="P_Part_Data">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data_VR">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_S_System_Server_S_System_Default">
+          <End Role="S_System_Default" Type="Self.S_System_Default" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="S_System_Server" Type="Self.S_System_Server" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="S_System_Default">
+              <PropertyRef Name="SY_idno" />
+            </Principal>
+            <Dependent Role="S_System_Server">
+              <PropertyRef Name="SY_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="MLENModelStoreContainer">
+          <EntitySet Name="B_Function_Data" EntityType="Self.B_Function_Data" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="B_Function_Kind" EntityType="Self.B_Function_Kind" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="B_Part_Project" EntityType="Self.B_Part_Project" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="B_Part_Type" EntityType="Self.B_Part_Type" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="B_Project_Data" EntityType="Self.B_Project_Data" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="B_Project_Group" EntityType="Self.B_Project_Group" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="B_User_Data" EntityType="Self.B_User_Data" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="B_User_Kind" EntityType="Self.B_User_Kind" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="B_User_Process" EntityType="Self.B_User_Process" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="B_User_Project" EntityType="Self.B_User_Project" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Data" EntityType="Self.D_Draft_Data" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Data_AA" EntityType="Self.D_Draft_Data_AA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Data_AB" EntityType="Self.D_Draft_Data_AB" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Data_BA" EntityType="Self.D_Draft_Data_BA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Data_BB" EntityType="Self.D_Draft_Data_BB" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Data_BC" EntityType="Self.D_Draft_Data_BC" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Data_CA" EntityType="Self.D_Draft_Data_CA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Data_CB" EntityType="Self.D_Draft_Data_CB" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Data_DA" EntityType="Self.D_Draft_Data_DA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Data_DB" EntityType="Self.D_Draft_Data_DB" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Data_EA" EntityType="Self.D_Draft_Data_EA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Data_EB" EntityType="Self.D_Draft_Data_EB" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Data_EC" EntityType="Self.D_Draft_Data_EC" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Data_ED" EntityType="Self.D_Draft_Data_ED" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Data_FA" EntityType="Self.D_Draft_Data_FA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Data_FB" EntityType="Self.D_Draft_Data_FB" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Process" EntityType="Self.D_Draft_Process" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Review" EntityType="Self.D_Draft_Review" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="P_Part_Data" EntityType="Self.P_Part_Data" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="P_Part_Data_FL" EntityType="Self.P_Part_Data_FL" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="P_Part_Data_IG" EntityType="Self.P_Part_Data_IG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="P_Part_Data_IR" EntityType="Self.P_Part_Data_IR" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="P_Part_Data_PG" EntityType="Self.P_Part_Data_PG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="P_Part_Data_PR" EntityType="Self.P_Part_Data_PR" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="P_Part_Data_TX" EntityType="Self.P_Part_Data_TX" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="P_Part_Data_VD" EntityType="Self.P_Part_Data_VD" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="P_Part_Data_VR" EntityType="Self.P_Part_Data_VR" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="S_System_Default" EntityType="Self.S_System_Default" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="S_System_Server" EntityType="Self.S_System_Server" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TEMP" EntityType="Self.TEMP" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_B_Function_Data_S_System_Default" Association="Self.FK_B_Function_Data_S_System_Default">
+            <End Role="S_System_Default" EntitySet="S_System_Default" />
+            <End Role="B_Function_Data" EntitySet="B_Function_Data" />
+          </AssociationSet>
+          <AssociationSet Name="FK_B_Function_Kind_B_Funciton_Data" Association="Self.FK_B_Function_Kind_B_Funciton_Data">
+            <End Role="B_Function_Data" EntitySet="B_Function_Data" />
+            <End Role="B_Function_Kind" EntitySet="B_Function_Kind" />
+          </AssociationSet>
+          <AssociationSet Name="FK_B_Function_Kind_B_User_Kind" Association="Self.FK_B_Function_Kind_B_User_Kind">
+            <End Role="B_User_Kind" EntitySet="B_User_Kind" />
+            <End Role="B_Function_Kind" EntitySet="B_Function_Kind" />
+          </AssociationSet>
+          <AssociationSet Name="FK_B_Part_Project_B_Part_Type" Association="Self.FK_B_Part_Project_B_Part_Type">
+            <End Role="B_Part_Type" EntitySet="B_Part_Type" />
+            <End Role="B_Part_Project" EntitySet="B_Part_Project" />
+          </AssociationSet>
+          <AssociationSet Name="FK_B_Part_Project_B_Project_Data" Association="Self.FK_B_Part_Project_B_Project_Data">
+            <End Role="B_Project_Data" EntitySet="B_Project_Data" />
+            <End Role="B_Part_Project" EntitySet="B_Part_Project" />
+          </AssociationSet>
+          <AssociationSet Name="FK_B_Project_Data_B_Project_Group" Association="Self.FK_B_Project_Data_B_Project_Group">
+            <End Role="B_Project_Group" EntitySet="B_Project_Group" />
+            <End Role="B_Project_Data" EntitySet="B_Project_Data" />
+          </AssociationSet>
+          <AssociationSet Name="FK_B_User_Data_B_User_Kind" Association="Self.FK_B_User_Data_B_User_Kind">
+            <End Role="B_User_Kind" EntitySet="B_User_Kind" />
+            <End Role="B_User_Data" EntitySet="B_User_Data" />
+          </AssociationSet>
+          <AssociationSet Name="FK_B_User_Project_B_Project_Data" Association="Self.FK_B_User_Project_B_Project_Data">
+            <End Role="B_Project_Data" EntitySet="B_Project_Data" />
+            <End Role="B_User_Project" EntitySet="B_User_Project" />
+          </AssociationSet>
+          <AssociationSet Name="FK_B_User_Project_B_User_Data" Association="Self.FK_B_User_Project_B_User_Data">
+            <End Role="B_User_Data" EntitySet="B_User_Data" />
+            <End Role="B_User_Project" EntitySet="B_User_Project" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_AA_D_Draft_Data" Association="Self.FK_D_Draft_Data_AA_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_AA" EntitySet="D_Draft_Data_AA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_AB_D_Draft_Data" Association="Self.FK_D_Draft_Data_AB_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_AB" EntitySet="D_Draft_Data_AB" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_B_Project_Data" Association="Self.FK_D_Draft_Data_B_Project_Data">
+            <End Role="B_Project_Data" EntitySet="B_Project_Data" />
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_BA_D_Draft_Data" Association="Self.FK_D_Draft_Data_BA_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_BA" EntitySet="D_Draft_Data_BA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_BB_D_Draft_Data" Association="Self.FK_D_Draft_Data_BB_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_BB" EntitySet="D_Draft_Data_BB" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_BC_D_Draft_Data" Association="Self.FK_D_Draft_Data_BC_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_BC" EntitySet="D_Draft_Data_BC" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_CA_D_Draft_Data" Association="Self.FK_D_Draft_Data_CA_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_CA" EntitySet="D_Draft_Data_CA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_CB_D_Draft_Data" Association="Self.FK_D_Draft_Data_CB_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_CB" EntitySet="D_Draft_Data_CB" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_DA_D_Draft_Data" Association="Self.FK_D_Draft_Data_DA_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_DA" EntitySet="D_Draft_Data_DA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_DB_D_Draft_Data" Association="Self.FK_D_Draft_Data_DB_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_DB" EntitySet="D_Draft_Data_DB" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_EA_D_Draft_Data" Association="Self.FK_D_Draft_Data_EA_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_EA" EntitySet="D_Draft_Data_EA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_EB_D_Draft_Data" Association="Self.FK_D_Draft_Data_EB_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_EB" EntitySet="D_Draft_Data_EB" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_EC_D_Draft_Data" Association="Self.FK_D_Draft_Data_EC_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_EC" EntitySet="D_Draft_Data_EC" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_ED_D_Draft_Data" Association="Self.FK_D_Draft_Data_ED_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_ED" EntitySet="D_Draft_Data_ED" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_FA_D_Draft_Data" Association="Self.FK_D_Draft_Data_FA_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_FA" EntitySet="D_Draft_Data_FA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_FB_D_Draft_Data" Association="Self.FK_D_Draft_Data_FB_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_FB" EntitySet="D_Draft_Data_FB" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Process_B_User_Data" Association="Self.FK_D_Draft_Process_B_User_Data">
+            <End Role="B_User_Data" EntitySet="B_User_Data" />
+            <End Role="D_Draft_Process" EntitySet="D_Draft_Process" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Process_D_Draft_Data" Association="Self.FK_D_Draft_Process_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Process" EntitySet="D_Draft_Process" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Review_B_User_Data" Association="Self.FK_D_Draft_Review_B_User_Data">
+            <End Role="B_User_Data" EntitySet="B_User_Data" />
+            <End Role="D_Draft_Review" EntitySet="D_Draft_Review" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Review_D_Draft_Data" Association="Self.FK_D_Draft_Review_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Review" EntitySet="D_Draft_Review" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_B_Part_Type" Association="Self.FK_P_Part_Data_B_Part_Type">
+            <End Role="B_Part_Type" EntitySet="B_Part_Type" />
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_D_Draft_Data" Association="Self.FK_P_Part_Data_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_FL_P_Part_Data" Association="Self.FK_P_Part_Data_FL_P_Part_Data">
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+            <End Role="P_Part_Data_FL" EntitySet="P_Part_Data_FL" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_IG_P_Part_Data" Association="Self.FK_P_Part_Data_IG_P_Part_Data">
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+            <End Role="P_Part_Data_IG" EntitySet="P_Part_Data_IG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_IR_P_Part_Data" Association="Self.FK_P_Part_Data_IR_P_Part_Data">
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+            <End Role="P_Part_Data_IR" EntitySet="P_Part_Data_IR" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_PG_P_Part_Data" Association="Self.FK_P_Part_Data_PG_P_Part_Data">
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+            <End Role="P_Part_Data_PG" EntitySet="P_Part_Data_PG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_PR_P_Part_Data" Association="Self.FK_P_Part_Data_PR_P_Part_Data">
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+            <End Role="P_Part_Data_PR" EntitySet="P_Part_Data_PR" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_TX_P_Part_Data" Association="Self.FK_P_Part_Data_TX_P_Part_Data">
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+            <End Role="P_Part_Data_TX" EntitySet="P_Part_Data_TX" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_VD_P_Part_Data" Association="Self.FK_P_Part_Data_VD_P_Part_Data">
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+            <End Role="P_Part_Data_VD" EntitySet="P_Part_Data_VD" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_VR_P_Part_Data" Association="Self.FK_P_Part_Data_VR_P_Part_Data">
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+            <End Role="P_Part_Data_VR" EntitySet="P_Part_Data_VR" />
+          </AssociationSet>
+          <AssociationSet Name="FK_S_System_Server_S_System_Default" Association="Self.FK_S_System_Server_S_System_Default">
+            <End Role="S_System_Default" EntitySet="S_System_Default" />
+            <End Role="S_System_Server" EntitySet="S_System_Server" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="MLENModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="B_Function_Data">
+          <Key>
+            <PropertyRef Name="FD_idno" />
+          </Key>
+          <Property Name="SY_idno" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FD_idno" Type="String" MaxLength="4" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FD_with" Type="String" MaxLength="4" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FD_name" Type="String" MaxLength="15" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FD_link" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FD_icon" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="AD_user" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UP_user" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="AD_time" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UP_time" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="S_System_Default" Relationship="Self.FK_B_Function_Data_S_System_Default" FromRole="B_Function_Data" ToRole="S_System_Default" />
+          <NavigationProperty Name="B_User_Kind" Relationship="Self.B_Function_Kind" FromRole="B_Function_Data" ToRole="B_User_Kind" />
+        </EntityType>
+        <EntityType Name="B_Part_Type">
+          <Key>
+            <PropertyRef Name="PT_idno" />
+          </Key>
+          <Property Name="PT_idno" Type="String" MaxLength="2" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PT_name" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="P_Part_Data" Relationship="Self.FK_P_Part_Data_B_Part_Type" FromRole="B_Part_Type" ToRole="P_Part_Data" />
+          <NavigationProperty Name="B_Project_Data" Relationship="Self.B_Part_Project" FromRole="B_Part_Type" ToRole="B_Project_Data" />
+        </EntityType>
+        <EntityType Name="B_Project_Data">
+          <Key>
+            <PropertyRef Name="PD_idno" />
+          </Key>
+          <Property Name="PG_idno" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PD_idno" Type="String" MaxLength="2" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PD_name" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="B_Project_Group" Relationship="Self.FK_B_Project_Data_B_Project_Group" FromRole="B_Project_Data" ToRole="B_Project_Group" />
+          <NavigationProperty Name="B_User_Project" Relationship="Self.FK_B_User_Project_B_Project_Data" FromRole="B_Project_Data" ToRole="B_User_Project" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Data_B_Project_Data" FromRole="B_Project_Data" ToRole="D_Draft_Data" />
+          <NavigationProperty Name="B_Part_Type" Relationship="Self.B_Part_Project" FromRole="B_Project_Data" ToRole="B_Part_Type" />
+        </EntityType>
+        <EntityType Name="B_Project_Group">
+          <Key>
+            <PropertyRef Name="PG_idno" />
+          </Key>
+          <Property Name="PG_idno" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PG_name" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="B_Project_Data" Relationship="Self.FK_B_Project_Data_B_Project_Group" FromRole="B_Project_Group" ToRole="B_Project_Data" />
+        </EntityType>
+        <EntityType Name="B_User_Data">
+          <Key>
+            <PropertyRef Name="UD_idno" />
+          </Key>
+          <Property Name="UK_idno" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="UD_idno" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UD_upwd" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UD_dpwd" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UD_guid" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UD_name" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="UD_sex" Type="String" MaxLength="1" FixedLength="false" Unicode="true" />
+          <Property Name="UD_unit" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="UD_title" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="UD_phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="UD_mail" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UD_ipv4" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UD_rkey" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UD_level_ID" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="UD_level_NO" Type="Byte" />
+          <Property Name="UD_status" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UD_user" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UD_time" Type="DateTime" Precision="3" />
+          <Property Name="UD_helper" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="B_User_Kind" Relationship="Self.FK_B_User_Data_B_User_Kind" FromRole="B_User_Data" ToRole="B_User_Kind" />
+          <NavigationProperty Name="B_User_Project" Relationship="Self.FK_B_User_Project_B_User_Data" FromRole="B_User_Data" ToRole="B_User_Project" />
+          <NavigationProperty Name="D_Draft_Process" Relationship="Self.FK_D_Draft_Process_B_User_Data" FromRole="B_User_Data" ToRole="D_Draft_Process" />
+          <NavigationProperty Name="D_Draft_Review" Relationship="Self.FK_D_Draft_Review_B_User_Data" FromRole="B_User_Data" ToRole="D_Draft_Review" />
+        </EntityType>
+        <EntityType Name="B_User_Kind">
+          <Key>
+            <PropertyRef Name="UK_idno" />
+          </Key>
+          <Property Name="UK_idno" Type="String" MaxLength="2" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UK_name" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="UK_note" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="UK_level_NO" Type="Byte" Nullable="false" />
+          <Property Name="UK_user" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UK_time" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="B_User_Data" Relationship="Self.FK_B_User_Data_B_User_Kind" FromRole="B_User_Kind" ToRole="B_User_Data" />
+          <NavigationProperty Name="B_Function_Data" Relationship="Self.B_Function_Kind" FromRole="B_User_Kind" ToRole="B_Function_Data" />
+        </EntityType>
+        <EntityType Name="B_User_Process">
+          <Key>
+            <PropertyRef Name="PD_idno" />
+            <PropertyRef Name="UD_idno" />
+          </Key>
+          <Property Name="PD_idno" Type="String" MaxLength="2" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UD_idno" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UD_chk1" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UD_chk2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="AD_user" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UP_user" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="AD_time" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UP_time" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="B_User_Project">
+          <Key>
+            <PropertyRef Name="PD_idno" />
+            <PropertyRef Name="UD_idno" />
+          </Key>
+          <Property Name="PD_idno" Type="String" MaxLength="2" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UD_idno" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="AD_user" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UP_user" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="AD_time" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UP_time" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="B_Project_Data" Relationship="Self.FK_B_User_Project_B_Project_Data" FromRole="B_User_Project" ToRole="B_Project_Data" />
+          <NavigationProperty Name="B_User_Data" Relationship="Self.FK_B_User_Project_B_User_Data" FromRole="B_User_Project" ToRole="B_User_Data" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="PD_idno" Type="String" MaxLength="2" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DD_idno" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DD_shelf" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DD_like" Type="Int32" Nullable="false" />
+          <Property Name="DD_look" Type="Int32" Nullable="false" />
+          <Property Name="AD_user" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="AD_time" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="B_Project_Data" Relationship="Self.FK_D_Draft_Data_B_Project_Data" FromRole="D_Draft_Data" ToRole="B_Project_Data" />
+          <NavigationProperty Name="D_Draft_Data_AA" Relationship="Self.FK_D_Draft_Data_AA_D_Draft_Data" FromRole="D_Draft_Data" ToRole="D_Draft_Data_AA" />
+          <NavigationProperty Name="D_Draft_Data_AB" Relationship="Self.FK_D_Draft_Data_AB_D_Draft_Data" FromRole="D_Draft_Data" ToRole="D_Draft_Data_AB" />
+          <NavigationProperty Name="D_Draft_Data_BA" Relationship="Self.FK_D_Draft_Data_BA_D_Draft_Data" FromRole="D_Draft_Data" ToRole="D_Draft_Data_BA" />
+          <NavigationProperty Name="D_Draft_Data_BB" Relationship="Self.FK_D_Draft_Data_BB_D_Draft_Data" FromRole="D_Draft_Data" ToRole="D_Draft_Data_BB" />
+          <NavigationProperty Name="D_Draft_Data_BC" Relationship="Self.FK_D_Draft_Data_BC_D_Draft_Data" FromRole="D_Draft_Data" ToRole="D_Draft_Data_BC" />
+          <NavigationProperty Name="D_Draft_Data_CA" Relationship="Self.FK_D_Draft_Data_CA_D_Draft_Data" FromRole="D_Draft_Data" ToRole="D_Draft_Data_CA" />
+          <NavigationProperty Name="D_Draft_Data_CB" Relationship="Self.FK_D_Draft_Data_CB_D_Draft_Data" FromRole="D_Draft_Data" ToRole="D_Draft_Data_CB" />
+          <NavigationProperty Name="D_Draft_Data_DA" Relationship="Self.FK_D_Draft_Data_DA_D_Draft_Data" FromRole="D_Draft_Data" ToRole="D_Draft_Data_DA" />
+          <NavigationProperty Name="D_Draft_Data_DB" Relationship="Self.FK_D_Draft_Data_DB_D_Draft_Data" FromRole="D_Draft_Data" ToRole="D_Draft_Data_DB" />
+          <NavigationProperty Name="D_Draft_Data_EA" Relationship="Self.FK_D_Draft_Data_EA_D_Draft_Data" FromRole="D_Draft_Data" ToRole="D_Draft_Data_EA" />
+          <NavigationProperty Name="D_Draft_Data_EB" Relationship="Self.FK_D_Draft_Data_EB_D_Draft_Data" FromRole="D_Draft_Data" ToRole="D_Draft_Data_EB" />
+          <NavigationProperty Name="D_Draft_Data_EC" Relationship="Self.FK_D_Draft_Data_EC_D_Draft_Data" FromRole="D_Draft_Data" ToRole="D_Draft_Data_EC" />
+          <NavigationProperty Name="D_Draft_Data_ED" Relationship="Self.FK_D_Draft_Data_ED_D_Draft_Data" FromRole="D_Draft_Data" ToRole="D_Draft_Data_ED" />
+          <NavigationProperty Name="D_Draft_Data_FA" Relationship="Self.FK_D_Draft_Data_FA_D_Draft_Data" FromRole="D_Draft_Data" ToRole="D_Draft_Data_FA" />
+          <NavigationProperty Name="D_Draft_Data_FB" Relationship="Self.FK_D_Draft_Data_FB_D_Draft_Data" FromRole="D_Draft_Data" ToRole="D_Draft_Data_FB" />
+          <NavigationProperty Name="D_Draft_Process" Relationship="Self.FK_D_Draft_Process_D_Draft_Data" FromRole="D_Draft_Data" ToRole="D_Draft_Process" />
+          <NavigationProperty Name="D_Draft_Review" Relationship="Self.FK_D_Draft_Review_D_Draft_Data" FromRole="D_Draft_Data" ToRole="D_Draft_Review" />
+          <NavigationProperty Name="P_Part_Data" Relationship="Self.FK_P_Part_Data_D_Draft_Data" FromRole="D_Draft_Data" ToRole="P_Part_Data" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_AA">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Data_AA_D_Draft_Data" FromRole="D_Draft_Data_AA" ToRole="D_Draft_Data" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_AB">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Data_AB_D_Draft_Data" FromRole="D_Draft_Data_AB" ToRole="D_Draft_Data" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_BA">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Data_BA_D_Draft_Data" FromRole="D_Draft_Data_BA" ToRole="D_Draft_Data" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_BB">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Data_BB_D_Draft_Data" FromRole="D_Draft_Data_BB" ToRole="D_Draft_Data" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_BC">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Data_BC_D_Draft_Data" FromRole="D_Draft_Data_BC" ToRole="D_Draft_Data" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_CA">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Data_CA_D_Draft_Data" FromRole="D_Draft_Data_CA" ToRole="D_Draft_Data" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_CB">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Data_CB_D_Draft_Data" FromRole="D_Draft_Data_CB" ToRole="D_Draft_Data" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_DA">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <Property Name="DA_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Data_DA_D_Draft_Data" FromRole="D_Draft_Data_DA" ToRole="D_Draft_Data" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_DB">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <Property Name="DB_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Data_DB_D_Draft_Data" FromRole="D_Draft_Data_DB" ToRole="D_Draft_Data" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_EA">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Data_EA_D_Draft_Data" FromRole="D_Draft_Data_EA" ToRole="D_Draft_Data" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_EB">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Data_EB_D_Draft_Data" FromRole="D_Draft_Data_EB" ToRole="D_Draft_Data" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_EC">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Data_EC_D_Draft_Data" FromRole="D_Draft_Data_EC" ToRole="D_Draft_Data" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_ED">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Data_ED_D_Draft_Data" FromRole="D_Draft_Data_ED" ToRole="D_Draft_Data" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_FA">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Data_FA_D_Draft_Data" FromRole="D_Draft_Data_FA" ToRole="D_Draft_Data" />
+        </EntityType>
+        <EntityType Name="D_Draft_Data_FB">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Data_FB_D_Draft_Data" FromRole="D_Draft_Data_FB" ToRole="D_Draft_Data" />
+        </EntityType>
+        <EntityType Name="D_Draft_Process">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <Property Name="UP_idno" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UP_chk1" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UP_chk2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="B_User_Data" Relationship="Self.FK_D_Draft_Process_B_User_Data" FromRole="D_Draft_Process" ToRole="B_User_Data" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Process_D_Draft_Data" FromRole="D_Draft_Process" ToRole="D_Draft_Data" />
+        </EntityType>
+        <EntityType Name="D_Draft_Review">
+          <Key>
+            <PropertyRef Name="DR_idno" />
+          </Key>
+          <Property Name="DR_idno" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <Property Name="UP_idno" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UP_time" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="DC_mode" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DC_situation" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="B_User_Data" Relationship="Self.FK_D_Draft_Review_B_User_Data" FromRole="D_Draft_Review" ToRole="B_User_Data" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Review_D_Draft_Data" FromRole="D_Draft_Review" ToRole="D_Draft_Data" />
+        </EntityType>
+        <EntityType Name="P_Part_Data">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="DP_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <Property Name="DP_idno" Type="Int16" Nullable="false" />
+          <Property Name="PT_idno" Type="String" MaxLength="2" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="AD_user" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UP_user" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="AD_time" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UP_time" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="B_Part_Type" Relationship="Self.FK_P_Part_Data_B_Part_Type" FromRole="P_Part_Data" ToRole="B_Part_Type" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_P_Part_Data_D_Draft_Data" FromRole="P_Part_Data" ToRole="D_Draft_Data" />
+          <NavigationProperty Name="P_Part_Data_FL" Relationship="Self.FK_P_Part_Data_FL_P_Part_Data" FromRole="P_Part_Data" ToRole="P_Part_Data_FL" />
+          <NavigationProperty Name="P_Part_Data_IG" Relationship="Self.FK_P_Part_Data_IG_P_Part_Data" FromRole="P_Part_Data" ToRole="P_Part_Data_IG" />
+          <NavigationProperty Name="P_Part_Data_IR" Relationship="Self.FK_P_Part_Data_IR_P_Part_Data" FromRole="P_Part_Data" ToRole="P_Part_Data_IR" />
+          <NavigationProperty Name="P_Part_Data_PG" Relationship="Self.FK_P_Part_Data_PG_P_Part_Data" FromRole="P_Part_Data" ToRole="P_Part_Data_PG" />
+          <NavigationProperty Name="P_Part_Data_PR" Relationship="Self.FK_P_Part_Data_PR_P_Part_Data" FromRole="P_Part_Data" ToRole="P_Part_Data_PR" />
+          <NavigationProperty Name="P_Part_Data_TX" Relationship="Self.FK_P_Part_Data_TX_P_Part_Data" FromRole="P_Part_Data" ToRole="P_Part_Data_TX" />
+          <NavigationProperty Name="P_Part_Data_VD" Relationship="Self.FK_P_Part_Data_VD_P_Part_Data" FromRole="P_Part_Data" ToRole="P_Part_Data_VD" />
+          <NavigationProperty Name="P_Part_Data_VR" Relationship="Self.FK_P_Part_Data_VR_P_Part_Data" FromRole="P_Part_Data" ToRole="P_Part_Data_VR" />
+        </EntityType>
+        <EntityType Name="P_Part_Data_FL">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="DP_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <Property Name="DP_idno" Type="Int16" Nullable="false" />
+          <Property Name="DP_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DP_caption" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DP_path" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="P_Part_Data" Relationship="Self.FK_P_Part_Data_FL_P_Part_Data" FromRole="P_Part_Data_FL" ToRole="P_Part_Data" />
+        </EntityType>
+        <EntityType Name="P_Part_Data_IG">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="DP_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <Property Name="DP_idno" Type="Int16" Nullable="false" />
+          <Property Name="DP_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DP_caption" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DP_path" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="P_Part_Data" Relationship="Self.FK_P_Part_Data_IG_P_Part_Data" FromRole="P_Part_Data_IG" ToRole="P_Part_Data" />
+        </EntityType>
+        <EntityType Name="P_Part_Data_IR">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="DP_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <Property Name="DP_idno" Type="Int16" Nullable="false" />
+          <Property Name="DP_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DP_caption" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DP_path" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="P_Part_Data" Relationship="Self.FK_P_Part_Data_IR_P_Part_Data" FromRole="P_Part_Data_IR" ToRole="P_Part_Data" />
+        </EntityType>
+        <EntityType Name="P_Part_Data_PG">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="DP_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <Property Name="DP_idno" Type="Int16" Nullable="false" />
+          <Property Name="DP_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DP_caption" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DP_path" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="P_Part_Data" Relationship="Self.FK_P_Part_Data_PG_P_Part_Data" FromRole="P_Part_Data_PG" ToRole="P_Part_Data" />
+        </EntityType>
+        <EntityType Name="P_Part_Data_PR">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="DP_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <Property Name="DP_idno" Type="Int16" Nullable="false" />
+          <Property Name="DP_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DP_caption" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DP_path" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="P_Part_Data" Relationship="Self.FK_P_Part_Data_PR_P_Part_Data" FromRole="P_Part_Data_PR" ToRole="P_Part_Data" />
+        </EntityType>
+        <EntityType Name="P_Part_Data_TX">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="DP_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <Property Name="DP_idno" Type="Int16" Nullable="false" />
+          <Property Name="DP_content" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DP_align" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DP_margin" Type="Byte" Nullable="false" />
+          <NavigationProperty Name="P_Part_Data" Relationship="Self.FK_P_Part_Data_TX_P_Part_Data" FromRole="P_Part_Data_TX" ToRole="P_Part_Data" />
+        </EntityType>
+        <EntityType Name="P_Part_Data_VD">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="DP_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <Property Name="DP_idno" Type="Int16" Nullable="false" />
+          <Property Name="DP_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DP_caption" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DP_content" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DP_path" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DP_length" Type="Int32" Nullable="false" />
+          <Property Name="DP_load" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="P_Part_Data" Relationship="Self.FK_P_Part_Data_VD_P_Part_Data" FromRole="P_Part_Data_VD" ToRole="P_Part_Data" />
+        </EntityType>
+        <EntityType Name="P_Part_Data_VR">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="DP_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="Int64" Nullable="false" />
+          <Property Name="DP_idno" Type="Int16" Nullable="false" />
+          <Property Name="DP_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DP_caption" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DP_content" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DP_path" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="DP_length" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="P_Part_Data" Relationship="Self.FK_P_Part_Data_VR_P_Part_Data" FromRole="P_Part_Data_VR" ToRole="P_Part_Data" />
+        </EntityType>
+        <EntityType Name="S_System_Default">
+          <Key>
+            <PropertyRef Name="SY_idno" />
+          </Key>
+          <Property Name="SY_idno" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="SY_name" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SY_show" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="B_Function_Data" Relationship="Self.FK_B_Function_Data_S_System_Default" FromRole="S_System_Default" ToRole="B_Function_Data" />
+          <NavigationProperty Name="S_System_Server" Relationship="Self.FK_S_System_Server_S_System_Default" FromRole="S_System_Default" ToRole="S_System_Server" />
+        </EntityType>
+        <EntityType Name="S_System_Server">
+          <Key>
+            <PropertyRef Name="SY_idno" />
+            <PropertyRef Name="SY_ipv4" />
+          </Key>
+          <Property Name="SY_idno" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="SY_ipv4" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="SY_kind" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="SY_smpt_domain" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="SY_smpt_port" Type="String" MaxLength="4" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="SY_smpt_account" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="SY_smpt_password" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="S_System_Default" Relationship="Self.FK_S_System_Server_S_System_Default" FromRole="S_System_Server" ToRole="S_System_Default" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="TEMP">
+          <Key>
+            <PropertyRef Name="SID" />
+          </Key>
+          <Property Name="SID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MSG" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_B_Function_Data_S_System_Default">
+          <End Role="S_System_Default" Type="Self.S_System_Default" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="B_Function_Data" Type="Self.B_Function_Data" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="S_System_Default">
+              <PropertyRef Name="SY_idno" />
+            </Principal>
+            <Dependent Role="B_Function_Data">
+              <PropertyRef Name="SY_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_B_Part_Type">
+          <End Role="B_Part_Type" Type="Self.B_Part_Type" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_Part_Type">
+              <PropertyRef Name="PT_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data">
+              <PropertyRef Name="PT_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_B_Project_Data_B_Project_Group">
+          <End Role="B_Project_Group" Type="Self.B_Project_Group" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="B_Project_Data" Type="Self.B_Project_Data" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_Project_Group">
+              <PropertyRef Name="PG_idno" />
+            </Principal>
+            <Dependent Role="B_Project_Data">
+              <PropertyRef Name="PG_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_B_User_Project_B_Project_Data">
+          <End Role="B_Project_Data" Type="Self.B_Project_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="B_User_Project" Type="Self.B_User_Project" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_Project_Data">
+              <PropertyRef Name="PD_idno" />
+            </Principal>
+            <Dependent Role="B_User_Project">
+              <PropertyRef Name="PD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_B_Project_Data">
+          <End Role="B_Project_Data" Type="Self.B_Project_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_Project_Data">
+              <PropertyRef Name="PD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data">
+              <PropertyRef Name="PD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_B_User_Data_B_User_Kind">
+          <End Role="B_User_Kind" Type="Self.B_User_Kind" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="B_User_Data" Type="Self.B_User_Data" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_User_Kind">
+              <PropertyRef Name="UK_idno" />
+            </Principal>
+            <Dependent Role="B_User_Data">
+              <PropertyRef Name="UK_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_B_User_Project_B_User_Data">
+          <End Role="B_User_Data" Type="Self.B_User_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="B_User_Project" Type="Self.B_User_Project" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_User_Data">
+              <PropertyRef Name="UD_idno" />
+            </Principal>
+            <Dependent Role="B_User_Project">
+              <PropertyRef Name="UD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Process_B_User_Data">
+          <End Role="B_User_Data" Type="Self.B_User_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Process" Type="Self.D_Draft_Process" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_User_Data">
+              <PropertyRef Name="UD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Process">
+              <PropertyRef Name="UP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Review_B_User_Data">
+          <End Role="B_User_Data" Type="Self.B_User_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Review" Type="Self.D_Draft_Review" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_User_Data">
+              <PropertyRef Name="UD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Review">
+              <PropertyRef Name="UP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_AA_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_AA" Type="Self.D_Draft_Data_AA" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_AA">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_AB_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_AB" Type="Self.D_Draft_Data_AB" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_AB">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_BA_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_BA" Type="Self.D_Draft_Data_BA" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_BA">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_BB_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_BB" Type="Self.D_Draft_Data_BB" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_BB">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_BC_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_BC" Type="Self.D_Draft_Data_BC" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_BC">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_CA_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_CA" Type="Self.D_Draft_Data_CA" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_CA">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_CB_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_CB" Type="Self.D_Draft_Data_CB" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_CB">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_DA_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_DA" Type="Self.D_Draft_Data_DA" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_DA">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_DB_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_DB" Type="Self.D_Draft_Data_DB" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_DB">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_EA_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_EA" Type="Self.D_Draft_Data_EA" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_EA">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_EB_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_EB" Type="Self.D_Draft_Data_EB" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_EB">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_EC_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_EC" Type="Self.D_Draft_Data_EC" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_EC">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_ED_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_ED" Type="Self.D_Draft_Data_ED" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_ED">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_FA_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_FA" Type="Self.D_Draft_Data_FA" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_FA">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Data_FB_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Data_FB" Type="Self.D_Draft_Data_FB" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Data_FB">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Process_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Process" Type="Self.D_Draft_Process" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Process">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Review_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Review" Type="Self.D_Draft_Review" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Review">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_FL_P_Part_Data">
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data_FL" Type="Self.P_Part_Data_FL" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="P_Part_Data">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data_FL">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_IG_P_Part_Data">
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data_IG" Type="Self.P_Part_Data_IG" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="P_Part_Data">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data_IG">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_IR_P_Part_Data">
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data_IR" Type="Self.P_Part_Data_IR" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="P_Part_Data">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data_IR">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_PG_P_Part_Data">
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data_PG" Type="Self.P_Part_Data_PG" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="P_Part_Data">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data_PG">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_PR_P_Part_Data">
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data_PR" Type="Self.P_Part_Data_PR" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="P_Part_Data">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data_PR">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_TX_P_Part_Data">
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data_TX" Type="Self.P_Part_Data_TX" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="P_Part_Data">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data_TX">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_VD_P_Part_Data">
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data_VD" Type="Self.P_Part_Data_VD" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="P_Part_Data">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data_VD">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_P_Part_Data_VR_P_Part_Data">
+          <End Role="P_Part_Data" Type="Self.P_Part_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="P_Part_Data_VR" Type="Self.P_Part_Data_VR" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="P_Part_Data">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Principal>
+            <Dependent Role="P_Part_Data_VR">
+              <PropertyRef Name="DD_idno" />
+              <PropertyRef Name="DP_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_S_System_Server_S_System_Default">
+          <End Role="S_System_Default" Type="Self.S_System_Default" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="S_System_Server" Type="Self.S_System_Server" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="S_System_Default">
+              <PropertyRef Name="SY_idno" />
+            </Principal>
+            <Dependent Role="S_System_Server">
+              <PropertyRef Name="SY_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="B_Function_Kind">
+          <End Role="B_Function_Data" Type="Self.B_Function_Data" Multiplicity="*" />
+          <End Role="B_User_Kind" Type="Self.B_User_Kind" Multiplicity="*" />
+        </Association>
+        <Association Name="B_Part_Project">
+          <End Role="B_Part_Type" Type="Self.B_Part_Type" Multiplicity="*" />
+          <End Role="B_Project_Data" Type="Self.B_Project_Data" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="MLENEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="B_Function_Data" EntityType="Self.B_Function_Data" />
+          <EntitySet Name="B_Part_Type" EntityType="Self.B_Part_Type" />
+          <EntitySet Name="B_Project_Data" EntityType="Self.B_Project_Data" />
+          <EntitySet Name="B_Project_Group" EntityType="Self.B_Project_Group" />
+          <EntitySet Name="B_User_Data" EntityType="Self.B_User_Data" />
+          <EntitySet Name="B_User_Kind" EntityType="Self.B_User_Kind" />
+          <EntitySet Name="B_User_Process" EntityType="Self.B_User_Process" />
+          <EntitySet Name="B_User_Project" EntityType="Self.B_User_Project" />
+          <EntitySet Name="D_Draft_Data" EntityType="Self.D_Draft_Data" />
+          <EntitySet Name="D_Draft_Data_AA" EntityType="Self.D_Draft_Data_AA" />
+          <EntitySet Name="D_Draft_Data_AB" EntityType="Self.D_Draft_Data_AB" />
+          <EntitySet Name="D_Draft_Data_BA" EntityType="Self.D_Draft_Data_BA" />
+          <EntitySet Name="D_Draft_Data_BB" EntityType="Self.D_Draft_Data_BB" />
+          <EntitySet Name="D_Draft_Data_BC" EntityType="Self.D_Draft_Data_BC" />
+          <EntitySet Name="D_Draft_Data_CA" EntityType="Self.D_Draft_Data_CA" />
+          <EntitySet Name="D_Draft_Data_CB" EntityType="Self.D_Draft_Data_CB" />
+          <EntitySet Name="D_Draft_Data_DA" EntityType="Self.D_Draft_Data_DA" />
+          <EntitySet Name="D_Draft_Data_DB" EntityType="Self.D_Draft_Data_DB" />
+          <EntitySet Name="D_Draft_Data_EA" EntityType="Self.D_Draft_Data_EA" />
+          <EntitySet Name="D_Draft_Data_EB" EntityType="Self.D_Draft_Data_EB" />
+          <EntitySet Name="D_Draft_Data_EC" EntityType="Self.D_Draft_Data_EC" />
+          <EntitySet Name="D_Draft_Data_ED" EntityType="Self.D_Draft_Data_ED" />
+          <EntitySet Name="D_Draft_Data_FA" EntityType="Self.D_Draft_Data_FA" />
+          <EntitySet Name="D_Draft_Data_FB" EntityType="Self.D_Draft_Data_FB" />
+          <EntitySet Name="D_Draft_Process" EntityType="Self.D_Draft_Process" />
+          <EntitySet Name="D_Draft_Review" EntityType="Self.D_Draft_Review" />
+          <EntitySet Name="P_Part_Data" EntityType="Self.P_Part_Data" />
+          <EntitySet Name="P_Part_Data_FL" EntityType="Self.P_Part_Data_FL" />
+          <EntitySet Name="P_Part_Data_IG" EntityType="Self.P_Part_Data_IG" />
+          <EntitySet Name="P_Part_Data_IR" EntityType="Self.P_Part_Data_IR" />
+          <EntitySet Name="P_Part_Data_PG" EntityType="Self.P_Part_Data_PG" />
+          <EntitySet Name="P_Part_Data_PR" EntityType="Self.P_Part_Data_PR" />
+          <EntitySet Name="P_Part_Data_TX" EntityType="Self.P_Part_Data_TX" />
+          <EntitySet Name="P_Part_Data_VD" EntityType="Self.P_Part_Data_VD" />
+          <EntitySet Name="P_Part_Data_VR" EntityType="Self.P_Part_Data_VR" />
+          <EntitySet Name="S_System_Default" EntityType="Self.S_System_Default" />
+          <EntitySet Name="S_System_Server" EntityType="Self.S_System_Server" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="TEMP" EntityType="Self.TEMP" />
+          <AssociationSet Name="FK_B_Function_Data_S_System_Default" Association="Self.FK_B_Function_Data_S_System_Default">
+            <End Role="S_System_Default" EntitySet="S_System_Default" />
+            <End Role="B_Function_Data" EntitySet="B_Function_Data" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_B_Part_Type" Association="Self.FK_P_Part_Data_B_Part_Type">
+            <End Role="B_Part_Type" EntitySet="B_Part_Type" />
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+          </AssociationSet>
+          <AssociationSet Name="FK_B_Project_Data_B_Project_Group" Association="Self.FK_B_Project_Data_B_Project_Group">
+            <End Role="B_Project_Group" EntitySet="B_Project_Group" />
+            <End Role="B_Project_Data" EntitySet="B_Project_Data" />
+          </AssociationSet>
+          <AssociationSet Name="FK_B_User_Project_B_Project_Data" Association="Self.FK_B_User_Project_B_Project_Data">
+            <End Role="B_Project_Data" EntitySet="B_Project_Data" />
+            <End Role="B_User_Project" EntitySet="B_User_Project" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_B_Project_Data" Association="Self.FK_D_Draft_Data_B_Project_Data">
+            <End Role="B_Project_Data" EntitySet="B_Project_Data" />
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+          </AssociationSet>
+          <AssociationSet Name="FK_B_User_Data_B_User_Kind" Association="Self.FK_B_User_Data_B_User_Kind">
+            <End Role="B_User_Kind" EntitySet="B_User_Kind" />
+            <End Role="B_User_Data" EntitySet="B_User_Data" />
+          </AssociationSet>
+          <AssociationSet Name="FK_B_User_Project_B_User_Data" Association="Self.FK_B_User_Project_B_User_Data">
+            <End Role="B_User_Data" EntitySet="B_User_Data" />
+            <End Role="B_User_Project" EntitySet="B_User_Project" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Process_B_User_Data" Association="Self.FK_D_Draft_Process_B_User_Data">
+            <End Role="B_User_Data" EntitySet="B_User_Data" />
+            <End Role="D_Draft_Process" EntitySet="D_Draft_Process" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Review_B_User_Data" Association="Self.FK_D_Draft_Review_B_User_Data">
+            <End Role="B_User_Data" EntitySet="B_User_Data" />
+            <End Role="D_Draft_Review" EntitySet="D_Draft_Review" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_AA_D_Draft_Data" Association="Self.FK_D_Draft_Data_AA_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_AA" EntitySet="D_Draft_Data_AA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_AB_D_Draft_Data" Association="Self.FK_D_Draft_Data_AB_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_AB" EntitySet="D_Draft_Data_AB" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_BA_D_Draft_Data" Association="Self.FK_D_Draft_Data_BA_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_BA" EntitySet="D_Draft_Data_BA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_BB_D_Draft_Data" Association="Self.FK_D_Draft_Data_BB_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_BB" EntitySet="D_Draft_Data_BB" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_BC_D_Draft_Data" Association="Self.FK_D_Draft_Data_BC_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_BC" EntitySet="D_Draft_Data_BC" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_CA_D_Draft_Data" Association="Self.FK_D_Draft_Data_CA_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_CA" EntitySet="D_Draft_Data_CA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_CB_D_Draft_Data" Association="Self.FK_D_Draft_Data_CB_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_CB" EntitySet="D_Draft_Data_CB" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_DA_D_Draft_Data" Association="Self.FK_D_Draft_Data_DA_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_DA" EntitySet="D_Draft_Data_DA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_DB_D_Draft_Data" Association="Self.FK_D_Draft_Data_DB_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_DB" EntitySet="D_Draft_Data_DB" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_EA_D_Draft_Data" Association="Self.FK_D_Draft_Data_EA_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_EA" EntitySet="D_Draft_Data_EA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_EB_D_Draft_Data" Association="Self.FK_D_Draft_Data_EB_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_EB" EntitySet="D_Draft_Data_EB" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_EC_D_Draft_Data" Association="Self.FK_D_Draft_Data_EC_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_EC" EntitySet="D_Draft_Data_EC" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_ED_D_Draft_Data" Association="Self.FK_D_Draft_Data_ED_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_ED" EntitySet="D_Draft_Data_ED" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_FA_D_Draft_Data" Association="Self.FK_D_Draft_Data_FA_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_FA" EntitySet="D_Draft_Data_FA" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Data_FB_D_Draft_Data" Association="Self.FK_D_Draft_Data_FB_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Data_FB" EntitySet="D_Draft_Data_FB" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Process_D_Draft_Data" Association="Self.FK_D_Draft_Process_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Process" EntitySet="D_Draft_Process" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Review_D_Draft_Data" Association="Self.FK_D_Draft_Review_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Review" EntitySet="D_Draft_Review" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_D_Draft_Data" Association="Self.FK_P_Part_Data_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_FL_P_Part_Data" Association="Self.FK_P_Part_Data_FL_P_Part_Data">
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+            <End Role="P_Part_Data_FL" EntitySet="P_Part_Data_FL" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_IG_P_Part_Data" Association="Self.FK_P_Part_Data_IG_P_Part_Data">
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+            <End Role="P_Part_Data_IG" EntitySet="P_Part_Data_IG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_IR_P_Part_Data" Association="Self.FK_P_Part_Data_IR_P_Part_Data">
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+            <End Role="P_Part_Data_IR" EntitySet="P_Part_Data_IR" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_PG_P_Part_Data" Association="Self.FK_P_Part_Data_PG_P_Part_Data">
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+            <End Role="P_Part_Data_PG" EntitySet="P_Part_Data_PG" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_PR_P_Part_Data" Association="Self.FK_P_Part_Data_PR_P_Part_Data">
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+            <End Role="P_Part_Data_PR" EntitySet="P_Part_Data_PR" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_TX_P_Part_Data" Association="Self.FK_P_Part_Data_TX_P_Part_Data">
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+            <End Role="P_Part_Data_TX" EntitySet="P_Part_Data_TX" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_VD_P_Part_Data" Association="Self.FK_P_Part_Data_VD_P_Part_Data">
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+            <End Role="P_Part_Data_VD" EntitySet="P_Part_Data_VD" />
+          </AssociationSet>
+          <AssociationSet Name="FK_P_Part_Data_VR_P_Part_Data" Association="Self.FK_P_Part_Data_VR_P_Part_Data">
+            <End Role="P_Part_Data" EntitySet="P_Part_Data" />
+            <End Role="P_Part_Data_VR" EntitySet="P_Part_Data_VR" />
+          </AssociationSet>
+          <AssociationSet Name="FK_S_System_Server_S_System_Default" Association="Self.FK_S_System_Server_S_System_Default">
+            <End Role="S_System_Default" EntitySet="S_System_Default" />
+            <End Role="S_System_Server" EntitySet="S_System_Server" />
+          </AssociationSet>
+          <AssociationSet Name="B_Function_Kind" Association="Self.B_Function_Kind">
+            <End Role="B_Function_Data" EntitySet="B_Function_Data" />
+            <End Role="B_User_Kind" EntitySet="B_User_Kind" />
+          </AssociationSet>
+          <AssociationSet Name="B_Part_Project" Association="Self.B_Part_Project">
+            <End Role="B_Part_Type" EntitySet="B_Part_Type" />
+            <End Role="B_Project_Data" EntitySet="B_Project_Data" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="MLENModelStoreContainer" CdmEntityContainer="MLENEntities">
+          <EntitySetMapping Name="B_Function_Data">
+            <EntityTypeMapping TypeName="MLENModel.B_Function_Data">
+              <MappingFragment StoreEntitySet="B_Function_Data">
+                <ScalarProperty Name="SY_idno" ColumnName="SY_idno" />
+                <ScalarProperty Name="FD_idno" ColumnName="FD_idno" />
+                <ScalarProperty Name="FD_with" ColumnName="FD_with" />
+                <ScalarProperty Name="FD_name" ColumnName="FD_name" />
+                <ScalarProperty Name="FD_link" ColumnName="FD_link" />
+                <ScalarProperty Name="FD_icon" ColumnName="FD_icon" />
+                <ScalarProperty Name="AD_user" ColumnName="AD_user" />
+                <ScalarProperty Name="UP_user" ColumnName="UP_user" />
+                <ScalarProperty Name="AD_time" ColumnName="AD_time" />
+                <ScalarProperty Name="UP_time" ColumnName="UP_time" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="B_Part_Type">
+            <EntityTypeMapping TypeName="MLENModel.B_Part_Type">
+              <MappingFragment StoreEntitySet="B_Part_Type">
+                <ScalarProperty Name="PT_idno" ColumnName="PT_idno" />
+                <ScalarProperty Name="PT_name" ColumnName="PT_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="B_Project_Data">
+            <EntityTypeMapping TypeName="MLENModel.B_Project_Data">
+              <MappingFragment StoreEntitySet="B_Project_Data">
+                <ScalarProperty Name="PG_idno" ColumnName="PG_idno" />
+                <ScalarProperty Name="PD_idno" ColumnName="PD_idno" />
+                <ScalarProperty Name="PD_name" ColumnName="PD_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="B_Project_Group">
+            <EntityTypeMapping TypeName="MLENModel.B_Project_Group">
+              <MappingFragment StoreEntitySet="B_Project_Group">
+                <ScalarProperty Name="PG_idno" ColumnName="PG_idno" />
+                <ScalarProperty Name="PG_name" ColumnName="PG_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="B_User_Data">
+            <EntityTypeMapping TypeName="MLENModel.B_User_Data">
+              <MappingFragment StoreEntitySet="B_User_Data">
+                <ScalarProperty Name="UK_idno" ColumnName="UK_idno" />
+                <ScalarProperty Name="UD_idno" ColumnName="UD_idno" />
+                <ScalarProperty Name="UD_upwd" ColumnName="UD_upwd" />
+                <ScalarProperty Name="UD_dpwd" ColumnName="UD_dpwd" />
+                <ScalarProperty Name="UD_guid" ColumnName="UD_guid" />
+                <ScalarProperty Name="UD_name" ColumnName="UD_name" />
+                <ScalarProperty Name="UD_sex" ColumnName="UD_sex" />
+                <ScalarProperty Name="UD_unit" ColumnName="UD_unit" />
+                <ScalarProperty Name="UD_title" ColumnName="UD_title" />
+                <ScalarProperty Name="UD_phone" ColumnName="UD_phone" />
+                <ScalarProperty Name="UD_mail" ColumnName="UD_mail" />
+                <ScalarProperty Name="UD_ipv4" ColumnName="UD_ipv4" />
+                <ScalarProperty Name="UD_rkey" ColumnName="UD_rkey" />
+                <ScalarProperty Name="UD_level_ID" ColumnName="UD_level_ID" />
+                <ScalarProperty Name="UD_level_NO" ColumnName="UD_level_NO" />
+                <ScalarProperty Name="UD_status" ColumnName="UD_status" />
+                <ScalarProperty Name="UD_user" ColumnName="UD_user" />
+                <ScalarProperty Name="UD_time" ColumnName="UD_time" />
+                <ScalarProperty Name="UD_helper" ColumnName="UD_helper" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="B_User_Kind">
+            <EntityTypeMapping TypeName="MLENModel.B_User_Kind">
+              <MappingFragment StoreEntitySet="B_User_Kind">
+                <ScalarProperty Name="UK_idno" ColumnName="UK_idno" />
+                <ScalarProperty Name="UK_name" ColumnName="UK_name" />
+                <ScalarProperty Name="UK_note" ColumnName="UK_note" />
+                <ScalarProperty Name="UK_level_NO" ColumnName="UK_level_NO" />
+                <ScalarProperty Name="UK_user" ColumnName="UK_user" />
+                <ScalarProperty Name="UK_time" ColumnName="UK_time" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="B_User_Process">
+            <EntityTypeMapping TypeName="MLENModel.B_User_Process">
+              <MappingFragment StoreEntitySet="B_User_Process">
+                <ScalarProperty Name="PD_idno" ColumnName="PD_idno" />
+                <ScalarProperty Name="UD_idno" ColumnName="UD_idno" />
+                <ScalarProperty Name="UD_chk1" ColumnName="UD_chk1" />
+                <ScalarProperty Name="UD_chk2" ColumnName="UD_chk2" />
+                <ScalarProperty Name="AD_user" ColumnName="AD_user" />
+                <ScalarProperty Name="UP_user" ColumnName="UP_user" />
+                <ScalarProperty Name="AD_time" ColumnName="AD_time" />
+                <ScalarProperty Name="UP_time" ColumnName="UP_time" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="B_User_Project">
+            <EntityTypeMapping TypeName="MLENModel.B_User_Project">
+              <MappingFragment StoreEntitySet="B_User_Project">
+                <ScalarProperty Name="PD_idno" ColumnName="PD_idno" />
+                <ScalarProperty Name="UD_idno" ColumnName="UD_idno" />
+                <ScalarProperty Name="AD_user" ColumnName="AD_user" />
+                <ScalarProperty Name="UP_user" ColumnName="UP_user" />
+                <ScalarProperty Name="AD_time" ColumnName="AD_time" />
+                <ScalarProperty Name="UP_time" ColumnName="UP_time" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="D_Draft_Data">
+            <EntityTypeMapping TypeName="MLENModel.D_Draft_Data">
+              <MappingFragment StoreEntitySet="D_Draft_Data">
+                <ScalarProperty Name="PD_idno" ColumnName="PD_idno" />
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+                <ScalarProperty Name="DD_shelf" ColumnName="DD_shelf" />
+                <ScalarProperty Name="DD_like" ColumnName="DD_like" />
+                <ScalarProperty Name="DD_look" ColumnName="DD_look" />
+                <ScalarProperty Name="AD_user" ColumnName="AD_user" />
+                <ScalarProperty Name="AD_time" ColumnName="AD_time" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="D_Draft_Data_AA">
+            <EntityTypeMapping TypeName="MLENModel.D_Draft_Data_AA">
+              <MappingFragment StoreEntitySet="D_Draft_Data_AA">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="D_Draft_Data_AB">
+            <EntityTypeMapping TypeName="MLENModel.D_Draft_Data_AB">
+              <MappingFragment StoreEntitySet="D_Draft_Data_AB">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="D_Draft_Data_BA">
+            <EntityTypeMapping TypeName="MLENModel.D_Draft_Data_BA">
+              <MappingFragment StoreEntitySet="D_Draft_Data_BA">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="D_Draft_Data_BB">
+            <EntityTypeMapping TypeName="MLENModel.D_Draft_Data_BB">
+              <MappingFragment StoreEntitySet="D_Draft_Data_BB">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="D_Draft_Data_BC">
+            <EntityTypeMapping TypeName="MLENModel.D_Draft_Data_BC">
+              <MappingFragment StoreEntitySet="D_Draft_Data_BC">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="D_Draft_Data_CA">
+            <EntityTypeMapping TypeName="MLENModel.D_Draft_Data_CA">
+              <MappingFragment StoreEntitySet="D_Draft_Data_CA">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="D_Draft_Data_CB">
+            <EntityTypeMapping TypeName="MLENModel.D_Draft_Data_CB">
+              <MappingFragment StoreEntitySet="D_Draft_Data_CB">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="D_Draft_Data_DA">
+            <EntityTypeMapping TypeName="MLENModel.D_Draft_Data_DA">
+              <MappingFragment StoreEntitySet="D_Draft_Data_DA">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+                <ScalarProperty Name="DA_name" ColumnName="DA_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="D_Draft_Data_DB">
+            <EntityTypeMapping TypeName="MLENModel.D_Draft_Data_DB">
+              <MappingFragment StoreEntitySet="D_Draft_Data_DB">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+                <ScalarProperty Name="DB_name" ColumnName="DB_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="D_Draft_Data_EA">
+            <EntityTypeMapping TypeName="MLENModel.D_Draft_Data_EA">
+              <MappingFragment StoreEntitySet="D_Draft_Data_EA">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="D_Draft_Data_EB">
+            <EntityTypeMapping TypeName="MLENModel.D_Draft_Data_EB">
+              <MappingFragment StoreEntitySet="D_Draft_Data_EB">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="D_Draft_Data_EC">
+            <EntityTypeMapping TypeName="MLENModel.D_Draft_Data_EC">
+              <MappingFragment StoreEntitySet="D_Draft_Data_EC">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="D_Draft_Data_ED">
+            <EntityTypeMapping TypeName="MLENModel.D_Draft_Data_ED">
+              <MappingFragment StoreEntitySet="D_Draft_Data_ED">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="D_Draft_Data_FA">
+            <EntityTypeMapping TypeName="MLENModel.D_Draft_Data_FA">
+              <MappingFragment StoreEntitySet="D_Draft_Data_FA">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="D_Draft_Data_FB">
+            <EntityTypeMapping TypeName="MLENModel.D_Draft_Data_FB">
+              <MappingFragment StoreEntitySet="D_Draft_Data_FB">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="D_Draft_Process">
+            <EntityTypeMapping TypeName="MLENModel.D_Draft_Process">
+              <MappingFragment StoreEntitySet="D_Draft_Process">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+                <ScalarProperty Name="UP_idno" ColumnName="UP_idno" />
+                <ScalarProperty Name="UP_chk1" ColumnName="UP_chk1" />
+                <ScalarProperty Name="UP_chk2" ColumnName="UP_chk2" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="D_Draft_Review">
+            <EntityTypeMapping TypeName="MLENModel.D_Draft_Review">
+              <MappingFragment StoreEntitySet="D_Draft_Review">
+                <ScalarProperty Name="DR_idno" ColumnName="DR_idno" />
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+                <ScalarProperty Name="UP_idno" ColumnName="UP_idno" />
+                <ScalarProperty Name="UP_time" ColumnName="UP_time" />
+                <ScalarProperty Name="DC_mode" ColumnName="DC_mode" />
+                <ScalarProperty Name="DC_situation" ColumnName="DC_situation" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="P_Part_Data">
+            <EntityTypeMapping TypeName="MLENModel.P_Part_Data">
+              <MappingFragment StoreEntitySet="P_Part_Data">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+                <ScalarProperty Name="DP_idno" ColumnName="DP_idno" />
+                <ScalarProperty Name="PT_idno" ColumnName="PT_idno" />
+                <ScalarProperty Name="AD_user" ColumnName="AD_user" />
+                <ScalarProperty Name="UP_user" ColumnName="UP_user" />
+                <ScalarProperty Name="AD_time" ColumnName="AD_time" />
+                <ScalarProperty Name="UP_time" ColumnName="UP_time" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="P_Part_Data_FL">
+            <EntityTypeMapping TypeName="MLENModel.P_Part_Data_FL">
+              <MappingFragment StoreEntitySet="P_Part_Data_FL">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+                <ScalarProperty Name="DP_idno" ColumnName="DP_idno" />
+                <ScalarProperty Name="DP_name" ColumnName="DP_name" />
+                <ScalarProperty Name="DP_caption" ColumnName="DP_caption" />
+                <ScalarProperty Name="DP_path" ColumnName="DP_path" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="P_Part_Data_IG">
+            <EntityTypeMapping TypeName="MLENModel.P_Part_Data_IG">
+              <MappingFragment StoreEntitySet="P_Part_Data_IG">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+                <ScalarProperty Name="DP_idno" ColumnName="DP_idno" />
+                <ScalarProperty Name="DP_name" ColumnName="DP_name" />
+                <ScalarProperty Name="DP_caption" ColumnName="DP_caption" />
+                <ScalarProperty Name="DP_path" ColumnName="DP_path" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="P_Part_Data_IR">
+            <EntityTypeMapping TypeName="MLENModel.P_Part_Data_IR">
+              <MappingFragment StoreEntitySet="P_Part_Data_IR">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+                <ScalarProperty Name="DP_idno" ColumnName="DP_idno" />
+                <ScalarProperty Name="DP_name" ColumnName="DP_name" />
+                <ScalarProperty Name="DP_caption" ColumnName="DP_caption" />
+                <ScalarProperty Name="DP_path" ColumnName="DP_path" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="P_Part_Data_PG">
+            <EntityTypeMapping TypeName="MLENModel.P_Part_Data_PG">
+              <MappingFragment StoreEntitySet="P_Part_Data_PG">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+                <ScalarProperty Name="DP_idno" ColumnName="DP_idno" />
+                <ScalarProperty Name="DP_name" ColumnName="DP_name" />
+                <ScalarProperty Name="DP_caption" ColumnName="DP_caption" />
+                <ScalarProperty Name="DP_path" ColumnName="DP_path" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="P_Part_Data_PR">
+            <EntityTypeMapping TypeName="MLENModel.P_Part_Data_PR">
+              <MappingFragment StoreEntitySet="P_Part_Data_PR">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+                <ScalarProperty Name="DP_idno" ColumnName="DP_idno" />
+                <ScalarProperty Name="DP_name" ColumnName="DP_name" />
+                <ScalarProperty Name="DP_caption" ColumnName="DP_caption" />
+                <ScalarProperty Name="DP_path" ColumnName="DP_path" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="P_Part_Data_TX">
+            <EntityTypeMapping TypeName="MLENModel.P_Part_Data_TX">
+              <MappingFragment StoreEntitySet="P_Part_Data_TX">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+                <ScalarProperty Name="DP_idno" ColumnName="DP_idno" />
+                <ScalarProperty Name="DP_content" ColumnName="DP_content" />
+                <ScalarProperty Name="DP_align" ColumnName="DP_align" />
+                <ScalarProperty Name="DP_margin" ColumnName="DP_margin" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="P_Part_Data_VD">
+            <EntityTypeMapping TypeName="MLENModel.P_Part_Data_VD">
+              <MappingFragment StoreEntitySet="P_Part_Data_VD">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+                <ScalarProperty Name="DP_idno" ColumnName="DP_idno" />
+                <ScalarProperty Name="DP_name" ColumnName="DP_name" />
+                <ScalarProperty Name="DP_caption" ColumnName="DP_caption" />
+                <ScalarProperty Name="DP_content" ColumnName="DP_content" />
+                <ScalarProperty Name="DP_path" ColumnName="DP_path" />
+                <ScalarProperty Name="DP_length" ColumnName="DP_length" />
+                <ScalarProperty Name="DP_load" ColumnName="DP_load" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="P_Part_Data_VR">
+            <EntityTypeMapping TypeName="MLENModel.P_Part_Data_VR">
+              <MappingFragment StoreEntitySet="P_Part_Data_VR">
+                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+                <ScalarProperty Name="DP_idno" ColumnName="DP_idno" />
+                <ScalarProperty Name="DP_name" ColumnName="DP_name" />
+                <ScalarProperty Name="DP_caption" ColumnName="DP_caption" />
+                <ScalarProperty Name="DP_content" ColumnName="DP_content" />
+                <ScalarProperty Name="DP_path" ColumnName="DP_path" />
+                <ScalarProperty Name="DP_length" ColumnName="DP_length" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="S_System_Default">
+            <EntityTypeMapping TypeName="MLENModel.S_System_Default">
+              <MappingFragment StoreEntitySet="S_System_Default">
+                <ScalarProperty Name="SY_idno" ColumnName="SY_idno" />
+                <ScalarProperty Name="SY_name" ColumnName="SY_name" />
+                <ScalarProperty Name="SY_show" ColumnName="SY_show" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="S_System_Server">
+            <EntityTypeMapping TypeName="MLENModel.S_System_Server">
+              <MappingFragment StoreEntitySet="S_System_Server">
+                <ScalarProperty Name="SY_idno" ColumnName="SY_idno" />
+                <ScalarProperty Name="SY_ipv4" ColumnName="SY_ipv4" />
+                <ScalarProperty Name="SY_kind" ColumnName="SY_kind" />
+                <ScalarProperty Name="SY_smpt_domain" ColumnName="SY_smpt_domain" />
+                <ScalarProperty Name="SY_smpt_port" ColumnName="SY_smpt_port" />
+                <ScalarProperty Name="SY_smpt_account" ColumnName="SY_smpt_account" />
+                <ScalarProperty Name="SY_smpt_password" ColumnName="SY_smpt_password" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="MLENModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TEMP">
+            <EntityTypeMapping TypeName="MLENModel.TEMP">
+              <MappingFragment StoreEntitySet="TEMP">
+                <ScalarProperty Name="SID" ColumnName="SID" />
+                <ScalarProperty Name="MSG" ColumnName="MSG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="B_Function_Kind" TypeName="MLENModel.B_Function_Kind" StoreEntitySet="B_Function_Kind">
+            <EndProperty Name="B_Function_Data">
+              <ScalarProperty Name="FD_idno" ColumnName="FD_idno" />
+            </EndProperty>
+            <EndProperty Name="B_User_Kind">
+              <ScalarProperty Name="UK_idno" ColumnName="UK_idno" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="B_Part_Project" TypeName="MLENModel.B_Part_Project" StoreEntitySet="B_Part_Project">
+            <EndProperty Name="B_Part_Type">
+              <ScalarProperty Name="PT_idno" ColumnName="PT_idno" />
+            </EndProperty>
+            <EndProperty Name="B_Project_Data">
+              <ScalarProperty Name="PD_idno" ColumnName="PD_idno" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="無" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

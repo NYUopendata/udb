@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Service.Interface
 {
-    public interface IReadOnlyReportService<TViewModel> : IReportBaseSetting
+    public interface IReadOnlyReportService<TViewModel>
     {
         IEnumerable<TViewModel> FilterResult { get; }
 
@@ -20,7 +20,10 @@ namespace IP_Web.Domain.Service.Interface
     public interface IReportBaseSetting
     {
         string ServiceName { get; }
+    }
 
+    public interface IReportExport
+    {
         string[] ExportStatisticalDefinition(bool IsAuthenticated);
 
         string[] ExportSheetHeader(string FormName);

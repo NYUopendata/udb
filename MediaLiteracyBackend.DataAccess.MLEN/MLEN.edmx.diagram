@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="d28566fcd6d7459485237f634535f2c2" Name="Diagram1">
+        <EntityTypeShape EntityType="MLENModel.B_Function_Data" Width="1.5" PointX="1.5" PointY="21.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.B_Part_Type" Width="1.5" PointX="0.75" PointY="35.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.B_Project_Data" Width="1.5" PointX="3" PointY="35.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.B_Project_Group" Width="1.5" PointX="0.75" PointY="32.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.B_User_Data" Width="1.5" PointX="3" PointY="25.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.B_User_Kind" Width="1.5" PointX="0.75" PointY="27" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.B_User_Process" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.B_User_Project" Width="1.5" PointX="5.25" PointY="30" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data" Width="1.5" PointX="5.25" PointY="61.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_AA" Width="1.5" PointX="7.5" PointY="48.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_AB" Width="1.5" PointX="7.5" PointY="50.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_BA" Width="1.5" PointX="7.5" PointY="53" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_BB" Width="1.5" PointX="7.5" PointY="55.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_BC" Width="1.5" PointX="7.5" PointY="57.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_CA" Width="1.5" PointX="7.5" PointY="59.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_CB" Width="1.5" PointX="7.5" PointY="61.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_DA" Width="1.5" PointX="7.5" PointY="63.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_DB" Width="1.5" PointX="7.5" PointY="65.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_EA" Width="1.5" PointX="7.5" PointY="68.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_EB" Width="1.5" PointX="7.5" PointY="70.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_EC" Width="1.5" PointX="7.5" PointY="72.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_ED" Width="1.5" PointX="7.5" PointY="74.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_FA" Width="1.5" PointX="7.5" PointY="76.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_FB" Width="1.5" PointX="7.5" PointY="78.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Process" Width="1.5" PointX="10.5" PointY="63.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Review" Width="1.5" PointX="10.5" PointY="59.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.P_Part_Data" Width="1.5" PointX="6" PointY="34.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.P_Part_Data_FL" Width="1.5" PointX="8.25" PointY="24.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.P_Part_Data_IG" Width="1.5" PointX="8.25" PointY="27.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.P_Part_Data_IR" Width="1.5" PointX="8.25" PointY="30.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.P_Part_Data_PG" Width="1.5" PointX="8.25" PointY="33.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.P_Part_Data_PR" Width="1.5" PointX="8.25" PointY="36.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.P_Part_Data_TX" Width="1.5" PointX="8.25" PointY="39" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.P_Part_Data_VD" Width="1.5" PointX="8.25" PointY="41.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.P_Part_Data_VR" Width="1.5" PointX="8.25" PointY="45.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.S_System_Default" Width="1.5" PointX="1.5" PointY="18.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.S_System_Server" Width="1.5" PointX="3.75" PointY="18" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.sysdiagrams" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MLENModel.TEMP" Width="1.5" PointX="2.75" PointY="3.75" IsExpanded="true" />
+        <AssociationConnector Association="MLENModel.FK_B_Function_Data_S_System_Default" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_B_Part_Type" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_B_Project_Data_B_Project_Group" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_B_User_Project_B_Project_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_B_Project_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_B_User_Data_B_User_Kind" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_B_User_Project_B_User_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Process_B_User_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Review_B_User_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_AA_D_Draft_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_AB_D_Draft_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_BA_D_Draft_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_BB_D_Draft_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_BC_D_Draft_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_CA_D_Draft_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_CB_D_Draft_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_DA_D_Draft_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_DB_D_Draft_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_EA_D_Draft_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_EB_D_Draft_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_EC_D_Draft_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_ED_D_Draft_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_FA_D_Draft_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_FB_D_Draft_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Process_D_Draft_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Review_D_Draft_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_D_Draft_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_FL_P_Part_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_IG_P_Part_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_IR_P_Part_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_PG_P_Part_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_PR_P_Part_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_TX_P_Part_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_VD_P_Part_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_VR_P_Part_Data" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.FK_S_System_Server_S_System_Default" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.B_Function_Kind" ManuallyRouted="false" />
+        <AssociationConnector Association="MLENModel.B_Part_Project" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
