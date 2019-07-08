@@ -9,7 +9,7 @@ using System.Linq.Expressions;
 
 namespace IP_Web.Domain.Service.Report
 {
-    public abstract class ReadOnlyReportService<TViewModel> : IReadOnlyReportService<TViewModel>, IReportAuditInfo
+    public abstract class ReadOnlyReportService<TViewModel> : IReadOnlyReportService<TViewModel>, IReportBaseSetting, IReportExport, IReportAuditInfo
     {
         public string ServiceName => GetType().Name.Replace("Service", "").Trim();
 
@@ -43,7 +43,7 @@ namespace IP_Web.Domain.Service.Report
         }
     }
 
-    public abstract class ReadOnlyReportService<TViewModel, TEntity> : IReadOnlyService<TViewModel, TEntity>, IReadOnlyReportService<TViewModel>, IReportAuditInfo
+    public abstract class ReadOnlyReportService<TViewModel, TEntity> : IReadOnlyService<TViewModel, TEntity>, IReadOnlyReportService<TViewModel>, IReportBaseSetting, IReportExport, IReportAuditInfo
     where TEntity : class
     {
         public IReadOnlyRepository<TEntity> Repository { get; }
