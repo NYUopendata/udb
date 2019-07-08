@@ -1,0 +1,233 @@
+﻿
+@{
+    ViewBag.Title = "_ResultForm";
+    Layout = "~/Views/Shared/_ReportBasePage.cshtml";
+
+}
+
+@RenderSection("css", required: false)
+@section css
+{
+    <link href="~/Content/Select/bootstrap-select.css" rel="stylesheet">
+    <link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+}
+
+@section ResultContent
+{
+
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="description" content="">
+        <meta name="author" content="">
+        <title> </title>
+
+    </head>
+
+
+    <body id="page-top">      
+       
+        <table id="table" class="display" style="width:100%">
+            @RenderSection("MainContent", required: false)
+        </table>
+    </body>
+}
+
+
+
+</html>
+@*@Scripts.Render("~/Scripts/table/jquery.dataTables.min.js")
+    @Scripts.Render("~/Scripts/jquery-3.3.1.js")*@
+
+
+@section ScriptContent
+{
+
+    @*<script type="text/javascript">
+    $(function () {
+        $.ajaxSetup({ cache: false });
+        handledropdown();
+        //handlebutton();
+    });
+
+    function handledropdown() {
+        //$(".dropdown-menu").on("click", "li a", function () {
+
+        //    alert($(this).parents(".dropdown").find('.btn').val($(this).data('value')));
+        //    alert($(this).data('value'));
+
+        //});
+
+        $(".dropdown-menu li a").click(function (event) {
+            ///暫時解，因會影響mutiselect ，同樣參考dropdown-menu css樣式
+            if ($(this).data('value') == 10 || $(this).data('value') == 50 || $(this).data('value') == 100) {
+                $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
+                $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
+                $('#PageSize').val($(this).data('value'));
+                event.preventDefault();
+                    AjaxPageSize();
+                }
+        });
+        $(".pagination a").on("click", function (event) {
+            event.preventDefault(); /* prevent form submiting here */
+            var pageindex = $(this).attr("value");
+            if (isNaN(pageindex)) {
+                false
+            } else {
+                AjaxPaging("&" + pageindex);
+            }
+
+        });
+    }
+
+    //$('#ddluniversityList').selectpicker(
+    //     {
+    //         selectAllText: "全選", deselectAllText: "取消全選",
+    //         countSelectedText: function (num) {
+    //             if (num == 1) {
+    //                 return "{0} 間學校";
+    //             } else {
+    //                 return "{0} 間學校";
+    //             }
+    //         }
+    //     });
+    //$('#ddlEduSystem').selectpicker({
+    //    selectAllText: "全選", deselectAllText: "取消全選",
+    //    countSelectedText: function (num) {
+    //        if (num == 1) {
+    //            return "{0} 個學制";
+    //        } else {
+    //            return "{0} 個學制";
+    //        }
+    //    }
+    //});
+
+    //function handledropdown() {
+    //    $(".dropdown-menu li a").click(function () {
+    //        $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
+    //        $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
+    //        $('#PageSize').val($(this).data('value'));
+    //        AjaxPageSize();
+    //    });
+    //}
+
+    function AjaxPaging(page) {
+        page = page.split("&");
+        var pageSize = $("#PageSize").val();
+        $(window).bind();
+        $.ajax({
+            url: '@Url.Action("Read", Model.ControllerName)',
+            data: {
+                PageNumber: page[1],
+                PageSize: pageSize,
+                FilterParameters: GetFilterValue(page[1])
+            },
+            type: "POST",
+            cache: true,
+            traditional: true,
+            async: false,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#replacetarget').html(htmlVal);
+                //handlebutton();
+                handledropdown();
+            }
+        });
+    }
+    //顯示筆數Ajax
+    function AjaxPageSize() {
+        //var Filter = $('#Filter').val();
+        //var PageIndex = $("#PageIndex").val();
+        var PageSize = $("#PageSize").val();
+        $.ajax({
+            url: '@Url.Action("Read", Model.ControllerName)',
+            data: {
+                //Filter: Filter,
+                PageSize: PageSize,
+                PageNumber: 1,
+                FilterParameters: GetFilterValue(1)
+            },
+            type: "POST",
+            traditional: true,
+            async: true,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#replacetarget').html(htmlVal);
+                //handlebutton();
+                handledropdown();
+                //$(".dropdown-menu li a").parents(".dropdown").find('.btn').val(PageSize);
+            }
+        });
+    }
+
+    $("#QueryData").click(function (event) {
+        event.preventDefault(); /* prevent form submiting here */
+        $('#DataProcessModal').modal('show');
+            $.ajax({
+            type: "POST",
+            url: '@Url.Action("Filter", Model.ControllerName)',
+            data: {
+                parameters: GetFilterValue(1)
+            },
+            traditional: true,
+            async: true,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#replacetarget').html(htmlVal);
+                handledropdown();
+                $('#DataProcessModal').modal('hide');
+                }
+                ,
+                error: function (request, textStatus, errorThrown) {
+
+                }
+        });
+    });
+
+    //各表冊資料查詢鈕(放大鏡的圖示)
+    function QueryData() {
+        $('#DataProcessModal').modal('show');
+
+    }
+    //匯出
+    function ExportFile(exportType) {
+        $('#DataProcessModal').modal('show');
+        event.preventDefault();
+        $.ajax({
+            url: '@Url.Action("Export", Model.ControllerName)',
+            data: {
+                FileType: exportType,
+                Parameter: GetFilterValue(1)
+            },
+            type: "POST",
+            traditional: true,
+            async: true,
+            success: function (data) {
+                //執行
+                if (data.handle != "") {
+                    if (data.fileResult == false)
+                        $('#ExportNoData').modal('show');
+                    //use window.location.href for redirect to download action for download the file
+                    window.location.href = "@Url.RouteUrl(new
+                                       { Controller = Model.ControllerName, Action = "Download"})/?fileGuid=" + data.handle + "&filename=" + data.fileName;
+
+                }
+                //+ '&filename=' + response.FileName;
+                //成功的話
+                $('#DataProcessModal').modal('hide');
+            },
+            error: function (jqXHR, exception) {
+                $('#DataProcessModal').modal('hide');
+                $('#ErrorData').modal('show');
+            }
+        });
+    }
+    </script>*@
+
+
+
+}

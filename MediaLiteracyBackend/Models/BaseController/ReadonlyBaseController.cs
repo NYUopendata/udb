@@ -99,7 +99,7 @@ namespace MediaLiteracyBackend.Models.BaseController
                 result.InnerResults.Add(new Result() { Exception = ex, Messages = ex.Message, Success = false });
                 throw ex;
             }
-            return View("ReportBasePage", FormModel);
+            return View("_ReportBasePage", FormModel);
         }
 
         public abstract Result Initial(FormDataRequest Parameter);

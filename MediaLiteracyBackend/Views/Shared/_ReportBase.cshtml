@@ -5,7 +5,11 @@
 
 }
 
-<link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+@section css
+{
+    <link href="~/Content/Select/bootstrap-select.css" rel="stylesheet">
+    <link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+}
 
 
 
@@ -35,12 +39,12 @@
 
 </html>
 @*@Scripts.Render("~/Scripts/table/jquery.dataTables.min.js")
-@Scripts.Render("~/Scripts/jquery-3.3.1.js")*@
+    @Scripts.Render("~/Scripts/jquery-3.3.1.js")*@
 
 @section ScriptContent   {
 
-    <script src="~/Scripts/jquery-3.3.1.js"></script>
-    <script src="~/Scripts/table/jquery.dataTables.min.js"></script>
+    @*<script src="~/Scripts/jquery-3.3.1.js"></script>
+        <script src="~/Scripts/table/jquery.dataTables.min.js"></script>*@
 
     <script type="text/javascript">
         $(document)
