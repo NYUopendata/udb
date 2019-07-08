@@ -67,7 +67,7 @@
     <Compile Include="B_User_Project.cs">
       <DependentUpon>MLEN.tt</DependentUpon>
     </Compile>
-    <Compile Include="Class1.cs" />
+    <Compile Include="MLENEntities.cs" />
     <Compile Include="D_Draft_Data.cs">
       <DependentUpon>MLEN.tt</DependentUpon>
     </Compile>

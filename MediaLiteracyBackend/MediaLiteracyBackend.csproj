@@ -2006,6 +2006,10 @@
       <Project>{2E87062F-F039-4FD2-BD84-257EB8BFBCB8}</Project>
       <Name>IP_Web.Extension</Name>
     </ProjectReference>
+    <ProjectReference Include="..\IP_Web.ReportBase\IP_Web.ReportBase.csproj">
+      <Project>{d5257dae-6d14-465d-9da3-0433e0530ec5}</Project>
+      <Name>IP_Web.ReportBase</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <TypeScriptCompile Include="Scripts\index.d.ts" />

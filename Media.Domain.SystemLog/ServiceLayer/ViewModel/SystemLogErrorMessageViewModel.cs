@@ -7,8 +7,8 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
 {
-    public class MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel
-    {
+    public class SystemLogErrorMessageViewModel
+	{
         [Display(Name = "學年度")]
         public int YEAR { get; set; }
 

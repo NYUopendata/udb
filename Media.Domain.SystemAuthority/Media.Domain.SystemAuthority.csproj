@@ -50,5 +50,23 @@
     <Compile Include="ServiceLayer\PageParameter\SystemAuthorityFunctionParameterRequest.cs" />
     <Compile Include="ServiceLayer\ViewModel\SystemAuthorityFunctionViewModel.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
+      <Project>{ee515ae5-d5ed-4d31-851f-6ad7291d625d}</Project>
+      <Name>IP_Web.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
+      <Project>{a32342b1-dff9-4467-a2ef-f9801ea84f86}</Project>
+      <Name>IP_Web.DataAccess.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MediaLiteracyBackend.DataAccess.MLEN\MediaLiteracyBackend.DataAccess.MLEN.csproj">
+      <Project>{d433bb81-b0e9-4ea6-990a-6d9543600c3b}</Project>
+      <Name>MediaLiteracyBackend.DataAccess.MLEN</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MediaLiteracyBackend.MLEN.Record\MediaLiteracyBackend.MLEN.Record.csproj">
+      <Project>{275700cd-5849-4e5c-bf38-fa682e8f0a64}</Project>
+      <Name>MediaLiteracyBackend.MLEN.Record</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -1,4 +1,5 @@
-﻿
+﻿@using IP_Web.ReportBase.Interface
+@model IFormInfo
 @{
     ViewBag.Title = "_ReportBase";
     Layout = "~/Views/Shared/_Menu.cshtml";
@@ -11,34 +12,29 @@
     <link href="~/Content/Select/bootstrap-select.css" rel="stylesheet">
     <link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
     <link href="~/Content/bootstrap-select/bootstrap-select.css">
-  }
+}
 
 @section MainContent
 {
     @RenderSection("FliterContent", required: false)
     @RenderSection("ResultContent", required: false)
-    <!DOCTYPE html>
-    <html lang="en">
-
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <meta name="description" content="">
-        <meta name="author" content="">
-        <title> </title>
-
-    </head>
+    @*
+             <div class="row">
+                 @if (!string.IsNullOrEmpty(Model.FilterForm))
+                 {
+                     @Html.Partial(Model.FilterForm, Model)
+                 }
+             </div>
 
 
-    <body id="page-top">
-        <table id="table" class="display" style="width:100%"></table>
-    </body>
+            @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
+             @Html.HiddenFor(p => DataRequest.PageNumber, new { id = "PageNumber" })
+        <div class="row" id="replacetarget">
+            @Html.Partial(Model.DisplayForm, Model)
+        </div>*@
 }
 
 
-
-</html>
 @*@Scripts.Render("~/Scripts/table/jquery.dataTables.min.js")
     @Scripts.Render("~/Scripts/jquery-3.3.1.js")*@
 

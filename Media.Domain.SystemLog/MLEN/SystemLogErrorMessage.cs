@@ -3,6 +3,7 @@ using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.DataAccess.Repository.Interface;
 using IP_Web.DataAccess.Repository.Repository;
 using IP_Web.Domain.Teacher.OpenData.Interface;
+using MediaLiteracyBackend.MLEN.Record;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,14 +13,14 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Teacher.OpenData
 {
-    public class MoePrivateUniversityInsideRegularTeacherPayAndRate : RepositoryBase<OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW>, IMoePrivateUniversityInsideRegularTeacherPayAndRate
+    public class SystemLogErrorMessage : RepositoryBase<S_Log_Error>, ISystemLogErrorMessage
 	{
-        public MoePrivateUniversityInsideRegularTeacherPayAndRate()
+        public SystemLogErrorMessage()
             : this(new HeipContextFactory())
         {
         }
 
-        public MoePrivateUniversityInsideRegularTeacherPayAndRate(IDbContextFactory repositoryContext)
+        public SystemLogErrorMessage(IDbContextFactory repositoryContext)
             : base(repositoryContext)
         {
         }

@@ -1,5 +1,6 @@
 ﻿using IP_Web.Domain.Repository.Interface;
-using IP_Web.DataAccess.Heip;
+using IP_Web.DataAccess.Repository.Interface;
+using MediaLiteracyBackend.MLEN.Record;
 
 namespace IP_Web.Domain.Teacher.OpenData.Interface
 {
