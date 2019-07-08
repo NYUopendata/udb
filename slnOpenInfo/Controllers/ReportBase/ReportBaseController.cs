@@ -52,17 +52,17 @@ namespace OpenData.Controllers.ReportBase
         /// <summary>
         /// 功能名稱
         /// </summary>
-        public string FormName => ReportBaseSetting.ExportSheetFormName;
+        public string FormName => ReportExport.ExportSheetFormName;
 
         /// <summary>
         /// 匯出檔案表頭
         /// </summary>
-        public string[] SheetHeader => ReportBaseSetting.ExportSheetHeader(FormName);
+        public string[] SheetHeader => ReportExport.ExportSheetHeader(FormName);
 
         /// <summary>
         /// 匯出檔案欄位
         /// </summary>
-        public string[] SheetColumn => ReportBaseSetting.ExportSheetColumn(User.Identity.IsAuthenticated);
+        public string[] SheetColumn => ReportExport.ExportSheetColumn(User.Identity.IsAuthenticated);
 
         /// <summary>
         /// 頁面Model
@@ -71,6 +71,7 @@ namespace OpenData.Controllers.ReportBase
 
         protected IReadOnlyAppService<TViewModel> ReadOnlyAppReportService;
         protected IReportBaseSetting ReportBaseSetting;
+        protected IReportExport ReportExport;
         protected IReportTourCard ReportTourCard;
 
         /// <summary>
@@ -89,7 +90,7 @@ namespace OpenData.Controllers.ReportBase
         public ReportBaseController(IReadOnlyAppService<TViewModel> _ReadOnlyAppReportService)
         {
             ReadOnlyAppReportService = _ReadOnlyAppReportService;
-            ReportBaseSetting = _ReadOnlyAppReportService as IReportBaseSetting;
+            ReportExport = _ReadOnlyAppReportService as IReportExport;
             ReportTourCard = _ReadOnlyAppReportService as IReportTourCard;
             FormModel = new FormModel<TViewModel>();
             result = new Result(true);
@@ -238,7 +239,7 @@ namespace OpenData.Controllers.ReportBase
             TempData["Guid"] = handle;
             using (var memoryStream = new MemoryStream())
             {
-                ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", ReportBaseSetting.ExportStatisticalDefinition(User.Identity.IsAuthenticated));
+                ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", ReportExport.ExportStatisticalDefinition(User.Identity.IsAuthenticated));
                 ExportFile.Save(memoryStream, fileType);
                 TempData[handle] = memoryStream.ToArray();
                 memoryStream.Close();
@@ -265,20 +266,19 @@ namespace OpenData.Controllers.ReportBase
             }
         }
 
-        public ActionResult CreateUniversityList(string[] BuildType, string[] UniversityType, string RptType )
+        public ActionResult CreateUniversityList(string[] BuildType, string[] UniversityType, string RptType)
         {
-			
-			IEnumerable<UniversityMtlViewModel> resultTable;
-			if (RptType == "財務類")
-			{
-				//resultTable = DropDownList.GetUniversityMtlList();
-				if (BuildType.Contains("PUBLIC"))
-					resultTable = DropDownList.GetPublicUniversityMtlList();
-				else
-					resultTable = DropDownList.GetPrivateUniversityMtlList();
-			}		
-			else
-				resultTable = DropDownList.GetCurrentUniversityMtlList();
+            IEnumerable<UniversityMtlViewModel> resultTable;
+            if (RptType == "財務類")
+            {
+                //resultTable = DropDownList.GetUniversityMtlList();
+                if (BuildType.Contains("PUBLIC"))
+                    resultTable = DropDownList.GetPublicUniversityMtlList();
+                else
+                    resultTable = DropDownList.GetPrivateUniversityMtlList();
+            }
+            else
+                resultTable = DropDownList.GetCurrentUniversityMtlList();
 
             if (BuildType != null)
                 resultTable = resultTable.Where(x => BuildType.Contains(x.BUILD_TYPE.ToUpper()));
