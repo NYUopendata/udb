@@ -1,12 +1,13 @@
-﻿using Infrastructure.Entities;
+﻿using Infrastructure.Entity;
 using Infrastructure.Helper.Validation.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Infrastructure.Repository.Interface
+namespace Infrastructure.DataAccess.Repository.Interface
 {
     public interface IAsyncRepository<TEntity> where TEntity : BaseEntity
     {
@@ -15,6 +16,12 @@ namespace Infrastructure.Repository.Interface
         Task<List<TEntity>> ListAllAsync();
 
         Task<List<TEntity>> ListAsync(ISpecification<TEntity> spec);
+
+        Task<IList<TEntity>> GetAllAsync(Expression<Func<TEntity, bool>> whereCondition);
+
+        Task<IList<TEntity>> GetAllAsync();
+
+        Task<TEntity> GetSingleAsync(Expression<Func<TEntity, bool>> whereCondition);
 
         Task<TEntity> AddAsync(TEntity entity);
 

@@ -31,11 +31,16 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EntityFramework">
+      <HintPath>..\IP_Web.Service.ReportVerification\bin\Debug\EntityFramework.dll</HintPath>
+    </Reference>
     <Reference Include="GemBox.Spreadsheet">
       <HintPath>..\..\..\G\Source\System_Design\SourceCode\Source\OpenInfo\slnOpenInfo\bin\GemBox.Spreadsheet.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -45,6 +50,15 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class1.cs" />
+    <Compile Include="DataAccess\Context\Config\BaseContext.cs" />
+    <Compile Include="DataAccess\Context\ContextManager.cs" />
+    <Compile Include="DataAccess\Context\Interface\IContextManager.cs" />
+    <Compile Include="DataAccess\Context\Interface\IDbContext.cs" />
+    <Compile Include="DataAccess\Context\Interface\IUnitOfWork.cs" />
+    <Compile Include="DataAccess\Context\UnitOfWork.cs" />
+    <Compile Include="DataAccess\Repository\Interface\IBaseRepository.cs" />
+    <Compile Include="DataAccess\Repository\RepositoryBase.cs" />
+    <Compile Include="Entity\BaseEntity.cs" />
     <Compile Include="Form\FormDataRequest.cs" />
     <Compile Include="Form\FormInfo\EditFormInfo.cs" />
     <Compile Include="Form\FormInfo\ReadOnlyFormInfo.cs" />
@@ -87,9 +101,9 @@
     <Compile Include="Helper\Validation\ValidationResult.cs" />
     <Compile Include="Helper\Validation\ValidationRule.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Repository\Interface\IAsyncRepository.cs" />
-    <Compile Include="Repository\Interface\IReadOnlyRepository.cs" />
-    <Compile Include="Repository\Interface\IRepository.cs" />
+    <Compile Include="DataAccess\Repository\Interface\IAsyncRepository.cs" />
+    <Compile Include="DataAccess\Repository\Interface\IReadOnlyRepository.cs" />
+    <Compile Include="DataAccess\Repository\Interface\IRepository.cs" />
     <Compile Include="Service\AppService.cs" />
     <Compile Include="Service\Interface\IAppService.cs" />
     <Compile Include="Service\Interface\IEditBaseService.cs" />

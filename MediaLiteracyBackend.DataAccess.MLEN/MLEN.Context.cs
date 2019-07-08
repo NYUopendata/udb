@@ -12,6 +12,8 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
     using System;
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
+    using System.Data.Entity.Core.Objects;
+    using System.Linq;
     
     public partial class MLENEntities : DbContext
     {
@@ -64,5 +66,210 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public virtual DbSet<S_System_Server> S_System_Server { get; set; }
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<TEMP> TEMP { get; set; }
+    
+        public virtual ObjectResult<string> sp_Add_User(string mIdno, string uK_idno, string uD_idno, string uD_upwd, string uD_name, string uD_sex, string uD_unit, string uD_title, string uD_phone, string uD_mail, string uD_ipv4, string uP_USER, string pD_idno)
+        {
+            var mIdnoParameter = mIdno != null ?
+                new ObjectParameter("mIdno", mIdno) :
+                new ObjectParameter("mIdno", typeof(string));
+    
+            var uK_idnoParameter = uK_idno != null ?
+                new ObjectParameter("UK_idno", uK_idno) :
+                new ObjectParameter("UK_idno", typeof(string));
+    
+            var uD_idnoParameter = uD_idno != null ?
+                new ObjectParameter("UD_idno", uD_idno) :
+                new ObjectParameter("UD_idno", typeof(string));
+    
+            var uD_upwdParameter = uD_upwd != null ?
+                new ObjectParameter("UD_upwd", uD_upwd) :
+                new ObjectParameter("UD_upwd", typeof(string));
+    
+            var uD_nameParameter = uD_name != null ?
+                new ObjectParameter("UD_name", uD_name) :
+                new ObjectParameter("UD_name", typeof(string));
+    
+            var uD_sexParameter = uD_sex != null ?
+                new ObjectParameter("UD_sex", uD_sex) :
+                new ObjectParameter("UD_sex", typeof(string));
+    
+            var uD_unitParameter = uD_unit != null ?
+                new ObjectParameter("UD_unit", uD_unit) :
+                new ObjectParameter("UD_unit", typeof(string));
+    
+            var uD_titleParameter = uD_title != null ?
+                new ObjectParameter("UD_title", uD_title) :
+                new ObjectParameter("UD_title", typeof(string));
+    
+            var uD_phoneParameter = uD_phone != null ?
+                new ObjectParameter("UD_phone", uD_phone) :
+                new ObjectParameter("UD_phone", typeof(string));
+    
+            var uD_mailParameter = uD_mail != null ?
+                new ObjectParameter("UD_mail", uD_mail) :
+                new ObjectParameter("UD_mail", typeof(string));
+    
+            var uD_ipv4Parameter = uD_ipv4 != null ?
+                new ObjectParameter("UD_ipv4", uD_ipv4) :
+                new ObjectParameter("UD_ipv4", typeof(string));
+    
+            var uP_USERParameter = uP_USER != null ?
+                new ObjectParameter("UP_USER", uP_USER) :
+                new ObjectParameter("UP_USER", typeof(string));
+    
+            var pD_idnoParameter = pD_idno != null ?
+                new ObjectParameter("PD_idno", pD_idno) :
+                new ObjectParameter("PD_idno", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<string>("sp_Add_User", mIdnoParameter, uK_idnoParameter, uD_idnoParameter, uD_upwdParameter, uD_nameParameter, uD_sexParameter, uD_unitParameter, uD_titleParameter, uD_phoneParameter, uD_mailParameter, uD_ipv4Parameter, uP_USERParameter, pD_idnoParameter);
+        }
+    
+        public virtual int sp_alterdiagram(string diagramname, Nullable<int> owner_id, Nullable<int> version, byte[] definition)
+        {
+            var diagramnameParameter = diagramname != null ?
+                new ObjectParameter("diagramname", diagramname) :
+                new ObjectParameter("diagramname", typeof(string));
+    
+            var owner_idParameter = owner_id.HasValue ?
+                new ObjectParameter("owner_id", owner_id) :
+                new ObjectParameter("owner_id", typeof(int));
+    
+            var versionParameter = version.HasValue ?
+                new ObjectParameter("version", version) :
+                new ObjectParameter("version", typeof(int));
+    
+            var definitionParameter = definition != null ?
+                new ObjectParameter("definition", definition) :
+                new ObjectParameter("definition", typeof(byte[]));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_alterdiagram", diagramnameParameter, owner_idParameter, versionParameter, definitionParameter);
+        }
+    
+        public virtual int sp_creatediagram(string diagramname, Nullable<int> owner_id, Nullable<int> version, byte[] definition)
+        {
+            var diagramnameParameter = diagramname != null ?
+                new ObjectParameter("diagramname", diagramname) :
+                new ObjectParameter("diagramname", typeof(string));
+    
+            var owner_idParameter = owner_id.HasValue ?
+                new ObjectParameter("owner_id", owner_id) :
+                new ObjectParameter("owner_id", typeof(int));
+    
+            var versionParameter = version.HasValue ?
+                new ObjectParameter("version", version) :
+                new ObjectParameter("version", typeof(int));
+    
+            var definitionParameter = definition != null ?
+                new ObjectParameter("definition", definition) :
+                new ObjectParameter("definition", typeof(byte[]));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_creatediagram", diagramnameParameter, owner_idParameter, versionParameter, definitionParameter);
+        }
+    
+        public virtual int sp_dropdiagram(string diagramname, Nullable<int> owner_id)
+        {
+            var diagramnameParameter = diagramname != null ?
+                new ObjectParameter("diagramname", diagramname) :
+                new ObjectParameter("diagramname", typeof(string));
+    
+            var owner_idParameter = owner_id.HasValue ?
+                new ObjectParameter("owner_id", owner_id) :
+                new ObjectParameter("owner_id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_dropdiagram", diagramnameParameter, owner_idParameter);
+        }
+    
+        public virtual ObjectResult<sp_helpdiagramdefinition_Result> sp_helpdiagramdefinition(string diagramname, Nullable<int> owner_id)
+        {
+            var diagramnameParameter = diagramname != null ?
+                new ObjectParameter("diagramname", diagramname) :
+                new ObjectParameter("diagramname", typeof(string));
+    
+            var owner_idParameter = owner_id.HasValue ?
+                new ObjectParameter("owner_id", owner_id) :
+                new ObjectParameter("owner_id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_helpdiagramdefinition_Result>("sp_helpdiagramdefinition", diagramnameParameter, owner_idParameter);
+        }
+    
+        public virtual ObjectResult<sp_helpdiagrams_Result> sp_helpdiagrams(string diagramname, Nullable<int> owner_id)
+        {
+            var diagramnameParameter = diagramname != null ?
+                new ObjectParameter("diagramname", diagramname) :
+                new ObjectParameter("diagramname", typeof(string));
+    
+            var owner_idParameter = owner_id.HasValue ?
+                new ObjectParameter("owner_id", owner_id) :
+                new ObjectParameter("owner_id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_helpdiagrams_Result>("sp_helpdiagrams", diagramnameParameter, owner_idParameter);
+        }
+    
+        public virtual int sp_renamediagram(string diagramname, Nullable<int> owner_id, string new_diagramname)
+        {
+            var diagramnameParameter = diagramname != null ?
+                new ObjectParameter("diagramname", diagramname) :
+                new ObjectParameter("diagramname", typeof(string));
+    
+            var owner_idParameter = owner_id.HasValue ?
+                new ObjectParameter("owner_id", owner_id) :
+                new ObjectParameter("owner_id", typeof(int));
+    
+            var new_diagramnameParameter = new_diagramname != null ?
+                new ObjectParameter("new_diagramname", new_diagramname) :
+                new ObjectParameter("new_diagramname", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_renamediagram", diagramnameParameter, owner_idParameter, new_diagramnameParameter);
+        }
+    
+        public virtual ObjectResult<string> sp_Update_User(string uD_idno, string uD_name, string uD_sex, string uD_unit, string uD_title, string uD_phone, string uD_mail, string uD_ipv4, string uP_USER, string pD_idno)
+        {
+            var uD_idnoParameter = uD_idno != null ?
+                new ObjectParameter("UD_idno", uD_idno) :
+                new ObjectParameter("UD_idno", typeof(string));
+    
+            var uD_nameParameter = uD_name != null ?
+                new ObjectParameter("UD_name", uD_name) :
+                new ObjectParameter("UD_name", typeof(string));
+    
+            var uD_sexParameter = uD_sex != null ?
+                new ObjectParameter("UD_sex", uD_sex) :
+                new ObjectParameter("UD_sex", typeof(string));
+    
+            var uD_unitParameter = uD_unit != null ?
+                new ObjectParameter("UD_unit", uD_unit) :
+                new ObjectParameter("UD_unit", typeof(string));
+    
+            var uD_titleParameter = uD_title != null ?
+                new ObjectParameter("UD_title", uD_title) :
+                new ObjectParameter("UD_title", typeof(string));
+    
+            var uD_phoneParameter = uD_phone != null ?
+                new ObjectParameter("UD_phone", uD_phone) :
+                new ObjectParameter("UD_phone", typeof(string));
+    
+            var uD_mailParameter = uD_mail != null ?
+                new ObjectParameter("UD_mail", uD_mail) :
+                new ObjectParameter("UD_mail", typeof(string));
+    
+            var uD_ipv4Parameter = uD_ipv4 != null ?
+                new ObjectParameter("UD_ipv4", uD_ipv4) :
+                new ObjectParameter("UD_ipv4", typeof(string));
+    
+            var uP_USERParameter = uP_USER != null ?
+                new ObjectParameter("UP_USER", uP_USER) :
+                new ObjectParameter("UP_USER", typeof(string));
+    
+            var pD_idnoParameter = pD_idno != null ?
+                new ObjectParameter("PD_idno", pD_idno) :
+                new ObjectParameter("PD_idno", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<string>("sp_Update_User", uD_idnoParameter, uD_nameParameter, uD_sexParameter, uD_unitParameter, uD_titleParameter, uD_phoneParameter, uD_mailParameter, uD_ipv4Parameter, uP_USERParameter, pD_idnoParameter);
+        }
+    
+        public virtual int sp_upgraddiagrams()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_upgraddiagrams");
+        }
     }
 }

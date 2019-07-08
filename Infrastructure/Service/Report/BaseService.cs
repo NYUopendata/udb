@@ -1,17 +1,16 @@
 ﻿using AutoMapper;
 using Infrastructure.Helper.Result.Interface;
 using Infrastructure.Service.Interface;
-using IP_Web.DataAccess.Repository.Interface;
-using IP_Web.DataAccess.Repository.Repository;
-using Infrastructure.Helper.Result;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Data.Entity;
-using System.Data.Entity.Validation;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using Infrastructure.DataAccess.Repository.Interface;
+using Infrastructure.DataAccess.Repository;
+using System.Data.Entity;
+using System.Data.Entity.Validation;
 
 namespace Infrastructure.Service.Report
 {
@@ -87,201 +86,6 @@ namespace Infrastructure.Service.Report
             return this.Repository.Update(obj);
         }
     }
-
-    //public abstract class BaseService<T1, T2> : IService<T1, T2>, IViewFactory
-    //    where T1 : class
-    //    where T2 : class, new()
-    //{
-    //    public IBaseRepository<T1> Repository;
-    //    public string ServiceName;
-    //    private Dictionary<string, DataTable> _OtherData;
-
-    //    private T2 _ViewModel;
-
-    //    public BaseService(IBaseRepository<T1> respository)
-    //    {
-    //        Repository = respository;
-    //        _ViewModel = new T2();
-    //    }
-
-    //    public Dictionary<string, DataTable> OtherData
-    //    {
-    //        get { return _OtherData; }
-    //        set { value = _OtherData; }
-    //    }
-
-    //    public IResult Create(T1 obj)
-    //    {
-    //        IResult result = FormValidation();
-    //        if (result.Success)
-    //        {
-    //            Repository.Create(obj);
-    //        }
-    //        else
-    //        {
-    //        }
-    //        return result;
-    //    }
-
-    //    IList<T2> IViewFactory.CreateView<T2>()
-    //    {
-    //        Mapper.Initialize(cfg =>
-    //        {
-    //            cfg.CreateMissingTypeMaps = true;
-    //            cfg.CreateMap<T1, T2>().ReverseMap();
-    //        });
-    //        //Mapper.AssertConfigurationIsValid();
-    //        //var config = new MapperConfiguration(cfg => cfg.CreateMap<T1, T2>());
-    //        //var mapper = new Mapper(config);
-    //        //OrderDto dto = mapper.Map<T2>(T1);
-    //        var viewModel2 = Mapper.Map<IList<T2>>(this.Select());
-    //        return viewModel2;
-    //    }
-
-    //    public IResult Delete(string key)
-    //    {
-    //        IResult result = FormValidation();
-    //        if (result.Success)
-    //        {
-    //            Repository.Delete(key);
-    //        }
-    //        else
-    //        {
-    //        }
-    //        return result;
-    //    }
-
-    //    public IResult Delete(T1 obj)
-    //    {
-    //        IResult result = FormValidation();
-    //        if (result.Success)
-    //        {
-    //            Repository.Delete(obj);
-    //        }
-    //        else
-    //        {
-    //        }
-    //        return result;
-    //    }
-
-    //    public virtual void Dispose()
-    //    {
-    //        if (this.Repository != null)
-    //            this.Repository.Dispose();
-    //    }
-
-    //    public IResult Edit(T1 obj)
-    //    {
-    //        IResult result = FormValidation();
-    //        if (result.Success)
-    //        {
-    //            Repository.Update(obj);
-    //        }
-    //        else
-    //        {
-    //        }
-    //        return result;
-    //    }
-
-    //    public virtual T1 Find(string key)
-    //    {
-    //        return this.Repository.Find(key);
-    //    }
-
-    //    public virtual T1 Find(Expression<Func<T1, bool>> predicate)
-    //    {
-    //        return this.Repository.Find(predicate);
-    //    }
-
-    //    public virtual IResult FormValidation()
-    //    {
-    //        return new Result();
-    //    }
-
-    //    //public void Initial()
-    //    //{
-    //    //    Mapper.Initialize(cfg =>
-    //    //    {
-    //    //        cfg.CreateMissingTypeMaps = true;
-    //    //        cfg.CreateMap<T1, T2>().ReverseMap();
-    //    //    });
-    //    //    _DataList = Mapper.Map<ICollection<T2>>(this.SelectAsQuery());
-    //    //}
-    //    public T2 GenerateCurrentData()
-    //    {
-    //        throw new NotImplementedException();
-    //    }
-
-    //    public virtual IList<T2> GenerateDataList()
-    //    {
-    //        Mapper.Initialize(cfg =>
-    //        {
-    //            cfg.CreateMissingTypeMaps = true;
-    //            cfg.CreateMap<T1, T2>().ReverseMap();
-    //        });
-    //        //Mapper.AssertConfigurationIsValid();
-    //        //var config = new MapperConfiguration(cfg => cfg.CreateMap<T1, T2>());
-    //        //var mapper = new Mapper(config);
-    //        //OrderDto dto = mapper.Map<T2>(T1);
-    //        var viewModel2 = Mapper.Map<IList<T2>>(this.Select());
-    //        return viewModel2;
-    //    }
-
-    //    public virtual IEnumerable<T2> GetAll()
-    //    {
-    //        Mapper.Initialize(cfg =>
-    //        {
-    //            cfg.CreateMissingTypeMaps = true;
-    //            cfg.CreateMap<T1, T2>().ReverseMap();
-    //        });
-    //        var viewModel2 = Mapper.Map<IEnumerable<T2>>(this.Select());
-    //        return viewModel2;
-    //    }
-
-    //    //public virtual IList<T1> SelectAsQuery(
-    //    //    Expression<Func<T1, bool>> predicate = null,
-    //    //    Expression<Func<T1, string>> orderBy = null,
-    //    //    string includeProperties = "")
-    //    //{
-    //    //    return this.Repository.SelectAsQuery(predicate, orderBy, includeProperties).ToList();
-    //    //}
-    //    public virtual T2 GetByClient(string id)
-    //    {
-    //        throw new NotImplementedException();
-    //    }
-
-    //    public virtual string GetServiceName()
-    //    {
-    //        return this.ServiceName;
-    //    }
-
-    //    public Type GetViewType()
-    //    {
-    //        return this._ViewModel.GetType();
-    //    }
-
-    //    public virtual IList<T1> Select(
-    //        Expression<Func<T1, bool>> predicate = null,
-    //        Expression<Func<T1, string>> orderBy = null,
-    //        string includeProperties = "")
-    //    {
-    //        return Repository.Select(predicate, orderBy, includeProperties).ToList();
-    //    }
-
-    //    //public virtual TView CreateView<TInput, TView>(TInput input)
-    //    //{
-    //    //    throw new NotImplementedException();
-    //    //}
-
-    //    //public virtual IList<TView> IViewFactory.CreateView<TView>()
-    //    //{
-    //    //    throw new NotImplementedException();
-    //    //}
-    //    //TView IViewFactory.CreateView<TInput, TView>(TInput input)
-    //    //{
-    //    //    throw new NotImplementedException();
-    //    //}
-    //}
 
     public abstract class ServiceBase<TViewModel, TEntity, TRepository> : IService<TViewModel, TEntity, TRepository>
     where TRepository : RepositoryBase<TEntity>
@@ -594,46 +398,4 @@ namespace Infrastructure.Service.Report
             return Entity.GetSingle(whereCondition);
         }
     }
-
-    //public abstract class BaseLog<M,T,L> : IServiceLog<M>
-    //where L : RepositoryBase<T>
-    //where T : class
-    //{
-    //    L Entitylog;
-    //    public BaseLog(RepositoryBase<T> obj)
-    //    {
-    //        Mapper.Initialize(cfg =>
-    //        {
-    //            cfg.CreateMissingTypeMaps = true;
-    //            cfg.CreateMap<T, M>();
-    //            cfg.CreateMap<M, T>();
-    //        });
-    //        Entitylog = (L)obj;
-    //    }
-
-    //    public IResult AddLog(M entity)
-    //    {
-    //        IResult result = new Result();
-    //        if (result.Success)
-    //        {
-    //            try
-    //            {
-    //                var model = Mapper.Map<M, T>(entity);
-    //                Entitylog.Add(model);
-    //            }
-    //            catch (Exception ex)
-    //            {
-    //                result.Exception = ex;
-    //                result.Messages = ex.Message;
-    //                result.Success = false;
-    //            }
-    //            finally
-    //            {
-    //                if (result.Success)
-    //                    result.Messages = "新增成功";
-    //            }
-    //        }
-    //        return result;
-    //    }
-    //}
 }

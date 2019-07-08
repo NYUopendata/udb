@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
+using Infrastructure.DataAccess.Repository.Interface;
 using Infrastructure.Helper.MemoryCache;
-using Infrastructure.Repository.Interface;
 using Infrastructure.Service.Interface;
 using System;
 using System.Collections.Generic;
