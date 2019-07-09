@@ -259,8 +259,8 @@ namespace IP_Web.DataAccess.Repository.DbContextFactory
 
 	public class MediaRecordContextFactory : IDbContextFactory, IDisposable
 	{
-		private const string OBJECT_CONTEXT_KEY = "MediaLiteracyBackend.MLEN.Record";
-		private readonly string _ConnectionString = "MLENRecordEntities";
+		private const string OBJECT_CONTEXT_KEY = "MediaLiteracyBackend.DataAccess.MLEN.Record";
+		private readonly string _ConnectionString = "MLEN_RecordEntities";
 
 		private DbContext _dbContext;
 
