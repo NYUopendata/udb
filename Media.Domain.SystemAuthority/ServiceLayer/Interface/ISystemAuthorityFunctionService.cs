@@ -1,9 +1,9 @@
 ﻿using IP_Web.Domain.Service.Interface;
-using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
+using Media.Domain.SystemAuthority.ServiceLayer.ViewModel;
 
-namespace IP_Web.Domain.Teacher.ServiceLayer.Interface
+namespace Media.Domain.SystemAuthority.ServiceLayer.Interface
 {
-    public interface ISystemAuthorityFunctionService : IReadOnlyReportService<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel>
+    public interface ISystemAuthorityFunctionService : IReadOnlyReportService<SystemAuthorityFunctionViewModel>
     {
     }
 }

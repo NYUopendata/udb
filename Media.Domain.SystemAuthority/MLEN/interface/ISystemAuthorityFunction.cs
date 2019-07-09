@@ -1,10 +1,10 @@
 ﻿using IP_Web.Domain.Repository.Interface;
 using IP_Web.DataAccess.Repository.Interface;
-using MediaLiteracyBackend.MLEN.Record;
+using MediaLiteracyBackend.DataAccess.MLEN;
 
-namespace IP_Web.Domain.Teacher.OpenData.Interface
+namespace Media.Domain.SystemAuthority.MLEN.Interface
 {
-    public interface ISystemAuthorityFunction : IReadOnlyRepository<OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW>
+    public interface ISystemAuthorityFunction : IReadOnlyRepository<B_Function_Data>
     {
     }
 }
