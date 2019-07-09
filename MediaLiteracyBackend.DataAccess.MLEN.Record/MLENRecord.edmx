@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="MLEN_RecordModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="MLEN_RecordModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="S_Log_Error">
           <Key>
             <PropertyRef Name="LE_idno" />
@@ -67,15 +67,15 @@
           <EntitySet Name="S_Operation" EntityType="Self.S_Operation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="S_Operation_Log" EntityType="Self.S_Operation_Log" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
-    [S_Operation_Log].[OL_SID] AS [OL_SID], 
-    [S_Operation_Log].[UP_user] AS [UP_user], 
-    [S_Operation_Log].[OL_Type] AS [OL_Type], 
-    [S_Operation_Log].[UD_idno] AS [UD_idno], 
-    [S_Operation_Log].[OL_Description] AS [OL_Description], 
-    [S_Operation_Log].[OL_Sys_Note] AS [OL_Sys_Note], 
-    [S_Operation_Log].[UP_time] AS [UP_time], 
-    [S_Operation_Log].[UP_IP] AS [UP_IP]
-    FROM [dbo].[S_Operation_Log] AS [S_Operation_Log]</DefiningQuery>
+[S_Operation_Log].[OL_SID] AS [OL_SID], 
+[S_Operation_Log].[UP_user] AS [UP_user], 
+[S_Operation_Log].[OL_Type] AS [OL_Type], 
+[S_Operation_Log].[UD_idno] AS [UD_idno], 
+[S_Operation_Log].[OL_Description] AS [OL_Description], 
+[S_Operation_Log].[OL_Sys_Note] AS [OL_Sys_Note], 
+[S_Operation_Log].[UP_time] AS [UP_time], 
+[S_Operation_Log].[UP_IP] AS [UP_IP]
+FROM [dbo].[S_Operation_Log] AS [S_Operation_Log]</DefiningQuery>
           </EntitySet>
         </EntityContainer>
       </Schema>
@@ -222,7 +222,7 @@
         <DesignerProperty Name="ValidateOnBuild" Value="true" />
         <DesignerProperty Name="EnablePluralization" Value="false" />
         <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
-        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
         <DesignerProperty Name="CodeGenerationStrategy" Value="無" />
       </DesignerInfoPropertySet>
     </Options>

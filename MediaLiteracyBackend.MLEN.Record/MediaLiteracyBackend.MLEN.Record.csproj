@@ -9,9 +9,10 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>MediaLiteracyBackend.MLEN.Record</RootNamespace>
     <AssemblyName>MediaLiteracyBackend.MLEN.Record</AssemblyName>
-    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.7.1</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -30,6 +31,9 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
@@ -44,58 +48,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="MLENRecordEntities.cs" />
-    <Compile Include="MLENRecord.Context.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>MLENRecord.Context.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MLENRecord.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>MLENRecord.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MLENRecord.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>MLENRecord.edmx</DependentUpon>
-    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="S_Log_Error.cs">
-      <DependentUpon>MLENRecord.tt</DependentUpon>
-    </Compile>
-    <Compile Include="S_Log_Login.cs">
-      <DependentUpon>MLENRecord.tt</DependentUpon>
-    </Compile>
-    <Compile Include="S_Operation.cs">
-      <DependentUpon>MLENRecord.tt</DependentUpon>
-    </Compile>
-    <Compile Include="S_Operation_Log.cs">
-      <DependentUpon>MLENRecord.tt</DependentUpon>
-    </Compile>
-  </ItemGroup>
-  <ItemGroup>
-    <EntityDeploy Include="MLENRecord.edmx">
-      <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>MLENRecord.Designer.cs</LastGenOutput>
-    </EntityDeploy>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="App.Config" />
-    <None Include="MLENRecord.edmx.diagram">
-      <DependentUpon>MLENRecord.edmx</DependentUpon>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="MLENRecord.Context.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>MLENRecord.edmx</DependentUpon>
-      <LastGenOutput>MLENRecord.Context.cs</LastGenOutput>
-    </Content>
-    <Content Include="MLENRecord.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>MLENRecord.edmx</DependentUpon>
-      <LastGenOutput>MLENRecord.cs</LastGenOutput>
-    </Content>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="EntityFramework">

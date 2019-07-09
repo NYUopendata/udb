@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace MediaLiteracyBackend.DataAccess.MLEN.Record
 {
-    public class MLENRecordEntities
-    {
-		public MLENRecordEntities(bool SetConfiguration) : base("name=MLEN_RecordEntities")
+    public partial class MLEN_RecordEntities
+	{
+		public MLEN_RecordEntities(bool SetConfiguration) : base("name=MLEN_RecordEntities")
 		{
 			if (SetConfiguration)
 			{

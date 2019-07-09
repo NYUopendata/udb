@@ -63,10 +63,6 @@
       <Project>{d433bb81-b0e9-4ea6-990a-6d9543600c3b}</Project>
       <Name>MediaLiteracyBackend.DataAccess.MLEN</Name>
     </ProjectReference>
-    <ProjectReference Include="..\MediaLiteracyBackend.MLEN.Record\MediaLiteracyBackend.MLEN.Record.csproj">
-      <Project>{275700cd-5849-4e5c-bf38-fa682e8f0a64}</Project>
-      <Name>MediaLiteracyBackend.MLEN.Record</Name>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

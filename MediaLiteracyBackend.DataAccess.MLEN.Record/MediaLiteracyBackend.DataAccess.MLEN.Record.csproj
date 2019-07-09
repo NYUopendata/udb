@@ -4,14 +4,15 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{95CB556C-C29F-4919-A1A9-2E96199B72CB}</ProjectGuid>
+    <ProjectGuid>{A3DAE5F7-C2F5-49CA-9560-B6B887EFCD63}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>MediaLiteracyBackend.DataAccess.MLEN.Record</RootNamespace>
     <AssemblyName>MediaLiteracyBackend.DataAccess.MLEN.Record</AssemblyName>
-    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.7.1</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -50,59 +51,58 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="MLENRecordEntities.cs" />
-    <Compile Include="Model1.Context.cs">
+    <Compile Include="MLENEntities.cs" />
+    <Compile Include="MLENRecord.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>Model1.Context.tt</DependentUpon>
+      <DependentUpon>MLENRecord.Context.tt</DependentUpon>
     </Compile>
-    <Compile Include="Model1.cs">
+    <Compile Include="MLENRecord.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>Model1.tt</DependentUpon>
+      <DependentUpon>MLENRecord.tt</DependentUpon>
     </Compile>
-    <Compile Include="MLEN_Record.Designer.cs">
+    <Compile Include="MLENRecord.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>MLEN_Record.edmx</DependentUpon>
+      <DependentUpon>MLENRecord.edmx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="S_Log_Error.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
+      <DependentUpon>MLENRecord.tt</DependentUpon>
     </Compile>
     <Compile Include="S_Log_Login.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
+      <DependentUpon>MLENRecord.tt</DependentUpon>
     </Compile>
     <Compile Include="S_Operation.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
+      <DependentUpon>MLENRecord.tt</DependentUpon>
     </Compile>
     <Compile Include="S_Operation_Log.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
+      <DependentUpon>MLENRecord.tt</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <EntityDeploy Include="MLEN_Record.edmx">
+    <EntityDeploy Include="MLENRecord.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>MLEN_Record.Designer.cs</LastGenOutput>
+      <LastGenOutput>MLENRecord.Designer.cs</LastGenOutput>
     </EntityDeploy>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.Config" />
-    <None Include="MLEN_Record.edmx.diagram">
-      <DependentUpon>MLEN_Record.edmx</DependentUpon>
+    <None Include="MLENRecord.edmx.diagram">
+      <DependentUpon>MLENRecord.edmx</DependentUpon>
     </None>
-    <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Model1.Context.tt">
+    <Content Include="MLENRecord.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Model1.Context.cs</LastGenOutput>
-      <DependentUpon>MLEN_Record.edmx</DependentUpon>
+      <LastGenOutput>MLENRecord.Context.cs</LastGenOutput>
+      <DependentUpon>MLENRecord.edmx</DependentUpon>
     </Content>
-    <Content Include="Model1.tt">
+    <Content Include="MLENRecord.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>MLEN_Record.edmx</DependentUpon>
-      <LastGenOutput>Model1.cs</LastGenOutput>
+      <DependentUpon>MLENRecord.edmx</DependentUpon>
+      <LastGenOutput>MLENRecord.cs</LastGenOutput>
     </Content>
   </ItemGroup>
   <ItemGroup>
