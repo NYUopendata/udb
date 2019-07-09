@@ -2028,6 +2028,10 @@
       <Project>{f00bc8dc-7045-4850-be04-51badf136659}</Project>
       <Name>Media.Domain.SystemSetting</Name>
     </ProjectReference>
+    <ProjectReference Include="..\MediaLiteracyBackend.DataAccess.MLEN\MediaLiteracyBackend.DataAccess.MLEN.csproj">
+      <Project>{d433bb81-b0e9-4ea6-990a-6d9543600c3b}</Project>
+      <Name>MediaLiteracyBackend.DataAccess.MLEN</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <TypeScriptCompile Include="Scripts\index.d.ts" />

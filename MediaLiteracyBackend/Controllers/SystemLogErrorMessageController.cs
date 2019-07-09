@@ -16,10 +16,7 @@ namespace MediaLiteracyBackend.Controllers
     public class SystemLogErrorMessageController : ReadOnlyBaseController<SystemLogErrorMessageViewModel>
 	{
         // GET: SystemLogErrorMessage
-        public ActionResult Index()
-        {
-            return View();
-        }
+    
 
 		public SystemLogErrorMessageController()
 		   : base(new ReadOnlyAppReportService<SystemLogErrorMessageViewModel>(new SystemLogErrorMessageService()))
@@ -33,7 +30,7 @@ namespace MediaLiteracyBackend.Controllers
 
 		public override string FilterForm => "_PartialSystemLogErrorMessageFilter";
 
-		public override string RptType => "研究類";
+		public override string RptType => "";
 
 
 		public override Result Initial(FormDataRequest Parameter)

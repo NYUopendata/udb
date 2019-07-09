@@ -63,6 +63,13 @@
       <Project>{a3dae5f7-c2f5-49ca-9560-b6b887efcd63}</Project>
       <Name>MediaLiteracyBackend.DataAccess.MLEN.Record</Name>
     </ProjectReference>
+    <ProjectReference Include="..\MediaLiteracyBackend.DataAccess.MLEN\MediaLiteracyBackend.DataAccess.MLEN.csproj">
+      <Project>{d433bb81-b0e9-4ea6-990a-6d9543600c3b}</Project>
+      <Name>MediaLiteracyBackend.DataAccess.MLEN</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
