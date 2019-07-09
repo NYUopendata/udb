@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace IP_Web.Domain.Teacher.ServiceLayer.PageParameter
+namespace Media.Domain.SystemLog.ServiceLayer.PageParameter
 {
     public class SystemLogErrorMessageParameterRequest : ParameterRequest
     {

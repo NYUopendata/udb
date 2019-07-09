@@ -1,9 +1,8 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
+﻿using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.DataAccess.Repository.Interface;
 using IP_Web.DataAccess.Repository.Repository;
-using IP_Web.Domain.Teacher.OpenData.Interface;
-using MediaLiteracyBackend.MLEN.Record;
+using Media.Domain.SystemLog.MLEN.Interface;
+using MediaLiteracyBackend.DataAccess.MLEN.Record;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,7 +10,7 @@ using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Domain.Teacher.OpenData
+namespace Media.Domain.SystemLog.MLEN
 {
     public class SystemLogErrorMessage : RepositoryBase<S_Log_Error>, ISystemLogErrorMessage
 	{

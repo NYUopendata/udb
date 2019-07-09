@@ -42,7 +42,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Class1.cs" />
     <Compile Include="MLEN\interface\ISystemLogErrorMessage.cs" />
     <Compile Include="MLEN\SystemLogErrorMessage.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -59,6 +58,10 @@
     <ProjectReference Include="..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
       <Project>{a32342b1-dff9-4467-a2ef-f9801ea84f86}</Project>
       <Name>IP_Web.DataAccess.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MediaLiteracyBackend.DataAccess.MLEN.Record\MediaLiteracyBackend.DataAccess.MLEN.Record.csproj">
+      <Project>{a3dae5f7-c2f5-49ca-9560-b6b887efcd63}</Project>
+      <Name>MediaLiteracyBackend.DataAccess.MLEN.Record</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

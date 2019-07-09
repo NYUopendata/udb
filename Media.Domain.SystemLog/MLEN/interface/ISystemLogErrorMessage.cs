@@ -1,7 +1,7 @@
 ﻿using IP_Web.Domain.Repository.Interface;
-using MediaLiteracyBackend.MLEN.Record;
+using MediaLiteracyBackend.DataAccess.MLEN.Record;
 
-namespace IP_Web.Domain.Teacher.OpenData.Interface
+namespace Media.Domain.SystemLog.MLEN.Interface
 {
     public interface ISystemLogErrorMessage : IReadOnlyRepository<S_Log_Error>
     {

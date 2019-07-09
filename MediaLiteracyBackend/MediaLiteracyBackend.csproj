@@ -1987,6 +1987,8 @@
     <Content Include="Scripts\popper.js.map" />
     <Content Include="Scripts\popper-utils.min.js.map" />
     <Content Include="Scripts\popper-utils.js.map" />
+    <Content Include="Views\SystemLogErrorMessage\_PartialSystemLogErrorMessageFliter.cshtml" />
+    <Content Include="Views\SystemLogErrorMessage\_PartialSystemLogErrorMessageList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -2009,6 +2011,22 @@
     <ProjectReference Include="..\IP_Web.ReportBase\IP_Web.ReportBase.csproj">
       <Project>{d5257dae-6d14-465d-9da3-0433e0530ec5}</Project>
       <Name>IP_Web.ReportBase</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Service.Report\IP_Web.Service.Report.csproj">
+      <Project>{df0eb843-fd23-4aa7-bec3-b3fb5002f86d}</Project>
+      <Name>IP_Web.Service.Report</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Media.Domain.SystemAuthority\Media.Domain.SystemAuthority.csproj">
+      <Project>{384fc870-f47f-4f5d-b8cc-9bcd5b519493}</Project>
+      <Name>Media.Domain.SystemAuthority</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Media.Domain.SystemLog\Media.Domain.SystemLog.csproj">
+      <Project>{22502a1e-59ea-4922-b7e4-cc0107aa6465}</Project>
+      <Name>Media.Domain.SystemLog</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Media.Domain.SystemSetting\Media.Domain.SystemSetting.csproj">
+      <Project>{f00bc8dc-7045-4850-be04-51badf136659}</Project>
+      <Name>Media.Domain.SystemSetting</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

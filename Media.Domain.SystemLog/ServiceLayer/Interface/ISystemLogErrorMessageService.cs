@@ -1,7 +1,7 @@
 ﻿using IP_Web.Domain.Service.Interface;
-using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
+using Media.Domain.SystemLog.ServiceLayer.ViewModel;
 
-namespace IP_Web.Domain.Teacher.ServiceLayer.Interface
+namespace Media.Domain.SystemLog.ServiceLayer.Interface
 {
     public interface ISystemLogErrorMessageService : IReadOnlyReportService<SystemLogErrorMessageViewModel>
     {
