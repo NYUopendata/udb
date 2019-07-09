@@ -21,13 +21,13 @@ namespace MediaLiteracyBackend.Models.BaseController
     {
         public abstract string ControllerName { get; }
 
-        public string RptType { get; }
+        public abstract string RptType { get; }
 
         public string FormName { get; }
 
-        public string DisplayForm { get; }
+        public abstract string DisplayForm { get; }
 
-        public string FilterForm { get; }
+        public abstract string FilterForm { get; }
 
         public ReadOnlyFormModel<TViewModel> FormModel { get; set; }
 
