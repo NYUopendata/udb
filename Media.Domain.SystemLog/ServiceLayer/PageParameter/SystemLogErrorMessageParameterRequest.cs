@@ -6,7 +6,7 @@ using System.Web;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer.PageParameter
 {
-    public class MoePrivateUniversityInsideRegularTeacherPayAndRateParameterRequest : ParameterRequest
+    public class SystemLogErrorMessageParameterRequest : ParameterRequest
     {
         public string[] Year { get; set; }
         public string[] BuildType { get; set; }

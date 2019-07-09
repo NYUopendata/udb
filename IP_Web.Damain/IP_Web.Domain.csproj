@@ -140,6 +140,7 @@
     <Compile Include="Service\Report\BaseService.cs" />
     <Compile Include="Service\Report\EditService.cs" />
     <Compile Include="Service\Report\FormMode.cs" />
+    <Compile Include="Service\Report\ReadOnlyReportBaseService.cs" />
     <Compile Include="Service\Report\ReadOnlyReportService.cs" />
     <Compile Include="Service\Report\ReportViewService.cs" />
   </ItemGroup>

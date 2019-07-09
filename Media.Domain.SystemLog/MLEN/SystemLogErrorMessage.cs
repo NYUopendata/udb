@@ -16,7 +16,7 @@ namespace IP_Web.Domain.Teacher.OpenData
     public class SystemLogErrorMessage : RepositoryBase<S_Log_Error>, ISystemLogErrorMessage
 	{
         public SystemLogErrorMessage()
-            : this(new HeipContextFactory())
+            : this(new MediaRecordContextFactory())
         {
         }
 
@@ -25,24 +25,25 @@ namespace IP_Web.Domain.Teacher.OpenData
         {
         }
 
-        protected override Expression<Func<OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, object>> pkFieldExpression
+        protected override Expression<Func<S_Log_Error, object>> pkFieldExpression
         {
-            get { return ent => ent.UNIVERSITY_ID; }
+            get { return ent => ent.LE_idno; }
         }
 
-        public override Expression<Func<OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, bool>> GetFilters()
+        public override Expression<Func<S_Log_Error, bool>> GetFilters()
         {
-            return x => x.ACTIVE.Equals("Y");
+			throw new NotImplementedException();
+			//return x => x.ACTIVE.Equals("Y");
+		}
+
+        public override Expression<Func<S_Log_Error, bool>> SearchFilters(S_Log_Error obj)
+        {
+            return x => x.LE_idno == obj.LE_idno;
         }
 
-        public override Expression<Func<OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, bool>> SearchFilters(OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW obj)
+        public override Expression<Func<S_Log_Error, bool>> SearchFiltersByPk(string pk)
         {
-            return x => x.UNIVERSITY_ID == obj.UNIVERSITY_ID;
-        }
-
-        public override Expression<Func<OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW, bool>> SearchFiltersByPk(string pk)
-        {
-            return x => x.UNIVERSITY_ID == pk;
+            return x => x.LE_idno.ToString() == pk;
         }
     }
 }
