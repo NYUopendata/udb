@@ -14,8 +14,8 @@ namespace IP_Web.Domain.Form.FormModel
             ValueList = new Dictionary<string, object>();
         }
 
-        public Extension.Pagination.IPagination<TViewModel> DataList { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public TViewModel Entity { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public Extension.Pagination.IPagination<TViewModel> DataList { get; set; }
+        public TViewModel Entity { get; set; }
 
         public string ControllerName { get; set; }
 
