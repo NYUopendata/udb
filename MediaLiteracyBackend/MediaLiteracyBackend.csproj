@@ -48,6 +48,12 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System" />
     <Reference Include="System.Data" />
@@ -140,6 +146,10 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Helper\UI\Editor\HtmlHelperExtensions.cs" />
+    <Compile Include="Helper\UI\Menu\MvcMenuExtension.cs" />
+    <Compile Include="Helper\UI\Pagination\Pager.cs" />
+    <Compile Include="Helper\UI\Pagination\PaginationExtensions.cs" />
     <Compile Include="Models\BaseController\DefaultController.cs" />
     <Compile Include="Models\BaseController\Interface\IBaseController.cs" />
     <Compile Include="Models\BaseController\ReadOnlyBaseController.cs" />
@@ -1987,8 +1997,10 @@
     <Content Include="Scripts\popper.js.map" />
     <Content Include="Scripts\popper-utils.min.js.map" />
     <Content Include="Scripts\popper-utils.js.map" />
-    <Content Include="Views\SystemLogErrorMessage\_PartialSystemLogErrorMessageFliter.cshtml" />
+    <Content Include="Views\SystemLogErrorMessage\_PartialSystemLogErrorMessageFilter.cshtml" />
     <Content Include="Views\SystemLogErrorMessage\_PartialSystemLogErrorMessageList.cshtml" />
+    <Content Include="Views\Shared\_ResultFormGrid.cshtml" />
+    <Content Include="Views\Shared\_LayoutFormFilter.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
