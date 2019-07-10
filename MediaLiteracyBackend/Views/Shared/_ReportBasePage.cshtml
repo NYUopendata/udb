@@ -1,4 +1,7 @@
-﻿@using IP_Web.ReportBase.Interface
+﻿
+
+
+@using IP_Web.Domain.Form.Interface
 @model IFormInfo
 @{
     ViewBag.Title = "_ReportBase";
@@ -6,7 +9,7 @@
 
 }
 
-@RenderSection("css", required: false)
+@*@RenderSection("css", required: false)*@
 @section css
 {
     <link href="~/Content/Select/bootstrap-select.css" rel="stylesheet">
@@ -16,9 +19,10 @@
 
 @section MainContent
 {
-    @RenderSection("FliterContent", required: false)
-    @RenderSection("ResultContent", required: false)
-    @*
+     @{ IFormDataRequest DataRequest = (IFormDataRequest)Model; }
+    @*@RenderSection("FliterContent", required: false)
+    @RenderSection("ResultContent", required: false)*@
+    
              <div class="row">
                  @if (!string.IsNullOrEmpty(Model.FilterForm))
                  {
@@ -27,23 +31,23 @@
              </div>
 
 
-            @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
-             @Html.HiddenFor(p => DataRequest.PageNumber, new { id = "PageNumber" })
+            @*@Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
+             @Html.HiddenFor(p => DataRequest.PageNumber, new { id = "PageNumber" })*@
         <div class="row" id="replacetarget">
             @Html.Partial(Model.DisplayForm, Model)
-        </div>*@
+        </div>
 }
 
 
 @*@Scripts.Render("~/Scripts/table/jquery.dataTables.min.js")
     @Scripts.Render("~/Scripts/jquery-3.3.1.js")*@
 
-@RenderSection("ScriptContent", required: false)
+@*@RenderSection("ScriptContent", required: false)*@
 
 @section ScriptContent
 {
 
-    @*<script type="text/javascript">
+    <script type="text/javascript">
         $(function () {
             $.ajaxSetup({ cache: false });
             handledropdown();
@@ -222,7 +226,7 @@
                 }
             });
         }
-        </script>*@
+        </script>
 
 
 

@@ -5,39 +5,63 @@
 
 }
 
-@RenderSection("css", required: false)
+
 @section css
 {
     @*<link href="~/Content/Select/bootstrap-select.css" rel="stylesheet">
-    <link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />*@
+        <link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />*@
 }
 
-@section FliterContent
-{ 
-    <!DOCTYPE html>
-    <html lang="en">
+@*@section FliterContent
+    {
+        <!DOCTYPE html>
+        <html lang="en">
 
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <meta name="description" content="">
-        <meta name="author" content="">
-        <title> </title>
+        <head>
+            <meta charset="utf-8">
+            <meta http-equiv="X-UA-Compatible" content="IE=edge">
+            <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+            <meta name="description" content="">
+            <meta name="author" content="">
+            <title> </title>
 
-    </head>
-
-
-    <body id="page-top">
-        
-        <table id="table" class="display" style="width:100%"></table>
-        <a>fliter</a>
-    </body>
-}
+        </head>
 
 
+        <body id="page-top">
 
-</html>
+            <table id="table" class="display" style="width:100%"></table>
+            <a>fliter</a>
+        </body>
+        }
+            </html>
+*@
+
+
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        @*@RenderSection("FormheadingContent", required: false)*@
+    </div>
+    <div class="panel-body">
+        <div class="row col-sm-12">
+            <form class="form-horizontal">
+                <div class="form-group">
+                    <label class="control-label" for="email">查詢條件</label>
+                </div>
+            </form>
+
+            @RenderSection("FilterContent", required: false)
+
+        </div>
+
+    </div>
+</div>
+
+@RenderSection("FilterScriptContent", required: false)
+
+
+
 @*@Scripts.Render("~/Scripts/table/jquery.dataTables.min.js")
     @Scripts.Render("~/Scripts/jquery-3.3.1.js")*@
 
