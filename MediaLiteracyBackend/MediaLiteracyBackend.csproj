@@ -2099,7 +2099,6 @@
     <Content Include="Views\Report\Table.cshtml" />
     <Content Include="Views\Home\Error.cshtml" />
     <Content Include="Views\Shared\_Menu.cshtml" />
-    <Content Include="Views\SystemAuthorityFunction\_PartialSystemAuthorityFunctionList.cshtml" />
     <Content Include="Views\Shared\_ReportBase.cshtml" />
     <Content Include="Views\SystemAuthorityFunction\Index.cshtml" />
     <Content Include="Views\SystemAuthorityIdentity\Index.cshtml" />
@@ -2113,7 +2112,6 @@
     <Content Include="Views\Shared\_ReportBasePage.cshtml" />
     <Content Include="Views\Shared\_FliterForm.cshtml" />
     <Content Include="Views\Shared\_ResultForm.cshtml" />
-    <Content Include="Views\SystemAuthorityFunction\_PartialSystemAuthorityFunctionFliter.cshtml" />
     <Content Include="Scripts\umd\popper.min.js.map" />
     <Content Include="Scripts\umd\popper.js.map" />
     <Content Include="Scripts\umd\popper-utils.min.js.map" />
@@ -2127,6 +2125,8 @@
     <Content Include="Views\SystemLogErrorMessage\_PartialSystemLogErrorMessageList.cshtml" />
     <Content Include="Views\Shared\_ResultFormGrid.cshtml" />
     <Content Include="Views\Shared\_LayoutFormFilter.cshtml" />
+    <Content Include="Views\SystemAuthorityFunction\_PartialSystemAuthorityFunctionList.cshtml" />
+    <Content Include="Views\SystemAuthorityFunction\_PartialSystemAuthorityFunctionFilter.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

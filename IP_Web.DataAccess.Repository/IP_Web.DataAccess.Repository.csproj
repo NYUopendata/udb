@@ -92,6 +92,10 @@
       <Project>{A3DAE5F7-C2F5-49CA-9560-B6B887EFCD63}</Project>
       <Name>MediaLiteracyBackend.DataAccess.MLEN.Record</Name>
     </ProjectReference>
+    <ProjectReference Include="..\MediaLiteracyBackend.DataAccess.MLEN\MediaLiteracyBackend.DataAccess.MLEN.csproj">
+      <Project>{D433BB81-B0E9-4EA6-990A-6D9543600C3B}</Project>
+      <Name>MediaLiteracyBackend.DataAccess.MLEN</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

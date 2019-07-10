@@ -15,7 +15,7 @@ namespace IP_Web.Domain.Teacher.OpenData
     public class SystemAuthorityFunction : RepositoryBase<B_Function_Data>, ISystemAuthorityFunction
 	{
         public SystemAuthorityFunction()
-            : this(new HeipContextFactory())
+            : this(new MediaContextFactory())
         {
         }
 

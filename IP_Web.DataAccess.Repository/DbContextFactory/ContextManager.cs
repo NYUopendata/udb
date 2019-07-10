@@ -1,5 +1,6 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.DataAccess.IP;
+using MediaLiteracyBackend.DataAccess.MLEN;
 using MediaLiteracyBackend.DataAccess.MLEN.Record;
 using System.Collections;
 using System.Data.Entity;
@@ -52,6 +53,10 @@ namespace IP_Web.DataAccess.Repository.DbContextFactory
 
 					case "MediaLiteracyBackend.DataAccess.MLEN.Record":
 						objectContext = new MLEN_RecordEntities(true);
+						break;
+
+					case "MediaLiteracyBackend.DataAccess.MLEN":
+						objectContext = new MLENEntities(true);
 						break;
 
 					default:
