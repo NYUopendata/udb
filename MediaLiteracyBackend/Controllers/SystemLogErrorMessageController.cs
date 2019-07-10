@@ -46,6 +46,10 @@ namespace MediaLiteracyBackend.Controllers
 			//ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
 			//ViewBag.universityList = DropDownList.GetCurrentUniversityList();
 
+			var UserList = ReadOnlyAppReportService.GetAll(null).Select(x => x.UP_user)/*.Distinct()*/.ToList();
+			
+			ViewBag.UserList = new SelectList(UserList.ToList(), "UserList");
+
 			FormModel.Entity = new SystemLogErrorMessageViewModel();
 			if (InitialResult.InnerResults.Count == 0)
 				InitialResult.Success = true;

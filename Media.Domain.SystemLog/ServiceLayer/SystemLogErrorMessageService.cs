@@ -14,9 +14,17 @@ namespace Media.Domain.SystemLog.ServiceLayer
 	{
         public SystemLogErrorMessageService() : base(new SystemLogErrorMessage())
         {
-        }		
+        }
 
-        public override IEnumerable<SystemLogErrorMessageViewModel> FilterExecuting(string Parameter, bool IsAudit)
+		//public override IEnumerable<SystemLogErrorMessageViewModel> GetAll()
+		//{
+		//	var resultTable = (from s in GetAll()
+							   
+		//					   select s).ToList();
+		//	return resultTable;
+		//}
+
+		public override IEnumerable<SystemLogErrorMessageViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
 			//        if (!string.IsNullOrEmpty(Parameter))
 			//        {

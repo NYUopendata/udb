@@ -88,6 +88,10 @@
       <Project>{98c4bac8-a4cf-4cfb-8641-cc021fb997b4}</Project>
       <Name>IP_Web.DataAccess.Heip</Name>
     </ProjectReference>
+    <ProjectReference Include="..\MediaLiteracyBackend.DataAccess.MLEN.Record\MediaLiteracyBackend.DataAccess.MLEN.Record.csproj">
+      <Project>{A3DAE5F7-C2F5-49CA-9560-B6B887EFCD63}</Project>
+      <Name>MediaLiteracyBackend.DataAccess.MLEN.Record</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

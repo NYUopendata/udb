@@ -93,7 +93,11 @@ namespace MediaLiteracyBackend.Models.BaseController
             FormModel.PageSize = DefaultPageSize;
             try
             {
-            }
+				if (FormModel.DataList == null)
+					FormModel.DataList = ReadOnlyAppReportService.GetAll(null).AsPagination(_PageIndex);
+				ViewData["PageNumber"] = PageNumber;
+				ViewData["PageSize"] = FormModel.DataList.PageSize;
+			}
             catch (Exception ex)
             {
                 result.InnerResults.Add(new Result() { Exception = ex, Messages = ex.Message, Success = false });
