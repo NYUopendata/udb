@@ -86,27 +86,22 @@ namespace Infrastructure.Service.Report
 
         public virtual IEnumerable<TViewModel> GetAll(Expression<Func<TEntity, bool>> whereCondition)
         {
-            return Repository.GetQueryable().Where(whereCondition).Select(Mapper.Map<TEntity, TViewModel>).ToList();
+            return Repository.Find(whereCondition, true).Select(Mapper.Map<TEntity, TViewModel>).ToList();
         }
 
         public virtual IEnumerable<TViewModel> GetAll()
         {
-            return Repository.GetQueryable().Select(Mapper.Map<TEntity, TViewModel>).ToList();
-        }
-
-        public IQueryable<TEntity> Query(Expression<Func<TEntity, bool>> whereCondition)
-        {
-            return Repository.GetQueryable().Where(whereCondition).AsQueryable();
+            return Repository.GetAll(true).Select(Mapper.Map<TEntity, TViewModel>).ToList();
         }
 
         public long Count(Expression<Func<TEntity, bool>> whereCondition)
         {
-            return Repository.GetQueryable().Where(whereCondition).Count();
+            return Repository.Find(whereCondition, true).Count();
         }
 
         public long Count()
         {
-            return Repository.GetQueryable().Count();
+            return Repository.GetAll(true).Count();
         }
 
         public IEnumerable<TViewModel> GetAllbyMemory(string itemName, Expression<Func<TEntity, bool>> whereCondition)

@@ -15,8 +15,6 @@ namespace Infrastructure.Service.Interface
 
         IEnumerable<TViewModel> GetAllbyMemory(string itemName, Expression<Func<TEntity, bool>> whereCondition);
 
-        IQueryable<TEntity> Query(Expression<Func<TEntity, bool>> whereCondition);
-
         long Count(Expression<Func<TEntity, bool>> whereCondition);
 
         long Count();

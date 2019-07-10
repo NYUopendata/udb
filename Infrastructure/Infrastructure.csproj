@@ -56,8 +56,10 @@
     <Compile Include="DataAccess\Context\Interface\IDbContext.cs" />
     <Compile Include="DataAccess\Context\Interface\IUnitOfWork.cs" />
     <Compile Include="DataAccess\Context\UnitOfWork.cs" />
+    <Compile Include="DataAccess\DbFactory\Interface\IDbContextFactory.cs" />
+    <Compile Include="DataAccess\Repository\GenericRepository.cs" />
     <Compile Include="DataAccess\Repository\Interface\IBaseRepository.cs" />
-    <Compile Include="DataAccess\Repository\RepositoryBase.cs" />
+    <Compile Include="DataAccess\Repository\ReadOnlyReposity.cs" />
     <Compile Include="Entity\BaseEntity.cs" />
     <Compile Include="Form\FormDataRequest.cs" />
     <Compile Include="Form\FormInfo\EditFormInfo.cs" />
@@ -121,6 +123,9 @@
     <Compile Include="Service\Report\Interface\IReadOnlyReportService.cs" />
     <Compile Include="Service\Report\ReadOnlyReportService.cs" />
     <Compile Include="Service\Report\ReportViewService.cs" />
+    <Compile Include="UI\Pagination\IPagination.cs" />
+    <Compile Include="UI\Pagination\Pagination.cs" />
+    <Compile Include="UI\Pagination\PaginationHelper.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="AutoMapper">
@@ -128,6 +133,9 @@
     </PackageReference>
     <PackageReference Include="GemBox.Document">
       <Version>25.3.30.1365</Version>
+    </PackageReference>
+    <PackageReference Include="Newtonsoft.Json">
+      <Version>12.0.2</Version>
     </PackageReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

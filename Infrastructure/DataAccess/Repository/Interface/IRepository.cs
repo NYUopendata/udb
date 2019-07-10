@@ -16,9 +16,9 @@ namespace Infrastructure.DataAccess.Repository.Interface
 
         void Delete(TEntity entity);
 
-        TEntity Get(int id);
+        TEntity Get(string Key);
 
-        IEnumerable<TEntity> All(bool @readonly = false);
+        IEnumerable<TEntity> GetAll(bool @readonly = false);
 
         IEnumerable<TEntity> Find(Expression<Func<TEntity, bool>> predicate, bool @readonly = false);
     }

@@ -1,4 +1,4 @@
-﻿using IP_Web.DataContext.Interface;
+﻿using Infrastructure.DataAccess.Context.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +11,7 @@ namespace Infrastructure.Service.Interface
         where TContext : IDbContext, new()
     {
         void BeginTransaction();
+
         void Commit();
     }
 }

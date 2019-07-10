@@ -10,10 +10,10 @@ namespace Infrastructure.DataAccess.Repository.Interface
     public interface IReadOnlyRepository<TEntity>
         where TEntity : class
     {
-        IEnumerable<TEntity> GetAll();
+        TEntity Get(string Key);
 
-        IEnumerable<TEntity> GetAll(Expression<Func<TEntity, bool>> predicate);
+        IEnumerable<TEntity> GetAll(bool @readonly = false);
 
-        IQueryable<TEntity> GetQueryable();
+        IEnumerable<TEntity> Find(Expression<Func<TEntity, bool>> predicate, bool @readonly = false);
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Infrastructure.Form.Interface;
+using Infrastructure.UI.Pagination;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,7 +15,7 @@ namespace Infrastructure.Form.FormModel
             ValueList = new Dictionary<string, object>();
         }
 
-        public Extension.Pagination.IPagination<TViewModel> DataList { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public IPagination<TViewModel> DataList { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public TViewModel Entity { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
         public string ControllerName { get; set; }
