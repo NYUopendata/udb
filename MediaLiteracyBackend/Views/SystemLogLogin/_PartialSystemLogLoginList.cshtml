@@ -11,14 +11,14 @@
 
 @section ResultheadingContent
 {
-    @*<h3 class="panel-title">查詢結果</h3>*@
+    <h3 class="panel-title">@Model.FormName</h3>
 }
 @section FilterDownLoadContent
 {
     <div class="FilterDownLoad">
         @*<a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-        <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
-        <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
+            <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+            <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>*@
         @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
             <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
             <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
@@ -62,7 +62,7 @@
                         </span>
                     </th>
 
-</thead>
+            </thead>
             <tbody>
                 @if (Model.DataList != null)
                 {
@@ -76,45 +76,45 @@
                     {
                         foreach (var item in Model.DataList.ToList())
                         {
-                        <tr role="row">
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.LL_idno)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.LL_lacc)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.LL_lpwd)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.LL_svip)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.LL_clip)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.LL_brower)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.LL_plattform)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.LL_login)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.UP_time)
-                                @*@String.Format("{0:#,##0}", item.UP_time)*@
-                            </td>
-                            <td class="text-right">
-                                <a href="#" class="btn btn-default">
-                                    <i class="glyphicon glyphicon-pencil"></i>
-                                </a>
-                                <a href="#" class="btn btn-danger">
-                                    <i class="fas fa-trash"></i>
-                                </a>
-                            </td>
-                         
-                        </tr>
+                            <tr role="row">
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.LL_idno)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.LL_lacc)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.LL_lpwd)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.LL_svip)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.LL_clip)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.LL_brower)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.LL_plattform)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.LL_login)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.UP_time)
+                                    @*@String.Format("{0:#,##0}", item.UP_time)*@
+                                </td>
+                                <td class="text-right">
+                                    <a href="#" class="btn btn-default">
+                                        <i class="glyphicon glyphicon-pencil"></i>
+                                    </a>
+                                    <a href="#" class="btn btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+
+                            </tr>
                         }
                     }
 

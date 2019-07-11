@@ -11,7 +11,7 @@
 
 @section ResultheadingContent
 {
-    @*<h3 class="panel-title">查詢結果</h3>*@
+    <h3 class="panel-title">@Model.FormName</h3>
 }
 @section FilterDownLoadContent
 {
@@ -48,14 +48,14 @@
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UK_time)
                     </th>
-                    
-                    
+
+
                     <th class="text-center" style="vertical-align:middle">
                         <span class="btn btn-primary glyphicon glyphicon-plus ">
                         </span>
                     </th>
 
-</thead>
+            </thead>
             <tbody>
                 @if (Model.DataList != null)
                 {
@@ -69,36 +69,36 @@
                     {
                         foreach (var item in Model.DataList.ToList())
                         {
-                        <tr role="row">
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.UK_idno)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.UK_name)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.UK_note)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.UK_level_NO)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.UK_user)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.UK_time)
-                            </td>
-                            
-                            <td class="text-right">
-                                <a href="#" class="btn btn-default">
-                                    <i class="glyphicon glyphicon-pencil"></i>
-                                </a>
-                                <a href="#" class="btn btn-danger">
-                                    <i class="fas fa-trash"></i>
-                                </a>
-                            </td>
+                            <tr role="row">
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.UK_idno)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.UK_name)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UK_note)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UK_level_NO)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UK_user)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UK_time)
+                                </td>
 
-                        </tr>
+                                <td class="text-right">
+                                    <a href="#" class="btn btn-default">
+                                        <i class="glyphicon glyphicon-pencil"></i>
+                                    </a>
+                                    <a href="#" class="btn btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+
+                            </tr>
                         }
                     }
 

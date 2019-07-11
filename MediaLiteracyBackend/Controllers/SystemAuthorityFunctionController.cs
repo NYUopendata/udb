@@ -30,6 +30,7 @@ namespace MediaLiteracyBackend.Controllers
 
 		public override string RptType => "";
 
+		public override string FormName => "功能資料維護";
 
 		public override Result Initial(FormDataRequest Parameter)
 		{

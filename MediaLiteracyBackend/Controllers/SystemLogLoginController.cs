@@ -31,6 +31,8 @@ namespace MediaLiteracyBackend.Controllers
 
 		public override string RptType => "";
 
+		public override string FormName => "系統登入紀錄";
+
 
 		public override Result Initial(FormDataRequest Parameter)
 		{

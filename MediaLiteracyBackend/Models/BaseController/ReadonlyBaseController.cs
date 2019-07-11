@@ -23,7 +23,7 @@ namespace MediaLiteracyBackend.Models.BaseController
 
         public abstract string RptType { get; }
 
-        public string FormName { get; }
+        public abstract string FormName { get; }
 
         public abstract string DisplayForm { get; }
 

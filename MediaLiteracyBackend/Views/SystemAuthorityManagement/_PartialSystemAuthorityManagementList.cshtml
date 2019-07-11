@@ -11,7 +11,7 @@
 
 @section ResultheadingContent
 {
-    @*<h3 class="panel-title">查詢結果</h3>*@
+    <h3 class="panel-title">@Model.FormName</h3>
 }
 @section FilterDownLoadContent
 {
@@ -67,17 +67,17 @@
                         @Html.DisplayNameFor(model => model.Entity.UD_ipv4)
                     </th>
                     @*<th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.UD_rkey)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.UD_level_ID)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.UD_level_NO)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.UD_status)
-                    </th>*@
+                            @Html.DisplayNameFor(model => model.Entity.UD_rkey)
+                        </th>
+                        <th class="text-center" style="vertical-align:middle">
+                            @Html.DisplayNameFor(model => model.Entity.UD_level_ID)
+                        </th>
+                        <th class="text-center" style="vertical-align:middle">
+                            @Html.DisplayNameFor(model => model.Entity.UD_level_NO)
+                        </th>
+                        <th class="text-center" style="vertical-align:middle">
+                            @Html.DisplayNameFor(model => model.Entity.UD_status)
+                        </th>*@
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UD_user)
                     </th>
@@ -85,15 +85,15 @@
                         @Html.DisplayNameFor(model => model.Entity.UD_time)
                     </th>
                     @*<th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.UD_helper)
-                    </th>*@
-                    
+                            @Html.DisplayNameFor(model => model.Entity.UD_helper)
+                        </th>*@
+
                     <th class="text-center" style="vertical-align:middle">
                         <span class="btn btn-primary glyphicon glyphicon-plus ">
                         </span>
                     </th>
 
-</thead>
+            </thead>
             <tbody>
                 @if (Model.DataList != null)
                 {
@@ -107,78 +107,78 @@
                     {
                         foreach (var item in Model.DataList.ToList())
                         {
-                        <tr role="row">
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.UK_idno)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.UD_idno)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.UD_upwd)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.UD_dpwd)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.UD_guid)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.UD_name)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.UD_sex)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.UD_unit)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.UD_title)
-                                @*@String.Format("{0:#,##0}", item.UP_time)*@
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.UD_phone)
-                                @*@String.Format("{0:#,##0}", item.UP_time)*@
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.UD_mail)
-                                @*@String.Format("{0:#,##0}", item.UP_time)*@
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.UD_ipv4)
-                                @*@String.Format("{0:#,##0}", item.UP_time)*@
-                            </td>
-                            @*<td class="text-right">
-                                @Html.DisplayFor(modelItem => item.UD_rkey)                             
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.UD_level_ID)                              
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.UD_level_NO)                               
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.UD_status)                              
-                            </td>*@
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.UD_user)                              
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.UD_time)                               
-                            </td>
-                            @*<td class="text-right">
-                                @Html.DisplayFor(modelItem => item.UD_helper)                             
-                            </td>*@
-                            <td class="text-right">
-                                <a href="#" class="btn btn-default">
-                                    <i class="glyphicon glyphicon-pencil"></i>
-                                </a>
-                                <a href="#" class="btn btn-danger">
-                                    <i class="fas fa-trash"></i>
-                                </a>
-                            </td>
+                            <tr role="row">
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.UK_idno)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.UD_idno)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UD_upwd)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UD_dpwd)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UD_guid)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UD_name)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UD_sex)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.UD_unit)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.UD_title)
+                                    @*@String.Format("{0:#,##0}", item.UP_time)*@
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.UD_phone)
+                                    @*@String.Format("{0:#,##0}", item.UP_time)*@
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.UD_mail)
+                                    @*@String.Format("{0:#,##0}", item.UP_time)*@
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.UD_ipv4)
+                                    @*@String.Format("{0:#,##0}", item.UP_time)*@
+                                </td>
+                                @*<td class="text-right">
+                                        @Html.DisplayFor(modelItem => item.UD_rkey)
+                                    </td>
+                                    <td class="text-right">
+                                        @Html.DisplayFor(modelItem => item.UD_level_ID)
+                                    </td>
+                                    <td class="text-right">
+                                        @Html.DisplayFor(modelItem => item.UD_level_NO)
+                                    </td>
+                                    <td class="text-right">
+                                        @Html.DisplayFor(modelItem => item.UD_status)
+                                    </td>*@
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.UD_user)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.UD_time)
+                                </td>
+                                @*<td class="text-right">
+                                        @Html.DisplayFor(modelItem => item.UD_helper)
+                                    </td>*@
+                                <td class="text-right">
+                                    <a href="#" class="btn btn-default">
+                                        <i class="glyphicon glyphicon-pencil"></i>
+                                    </a>
+                                    <a href="#" class="btn btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
 
-                        </tr>
+                            </tr>
                         }
                     }
 
