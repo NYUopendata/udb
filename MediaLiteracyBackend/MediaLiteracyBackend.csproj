@@ -2132,6 +2132,10 @@
     <Content Include="Views\SystemAuthorityFunction\_PartialSystemAuthorityFunctionFilter.cshtml" />
     <Content Include="Views\SystemLogLogin\_PartialSystemLogLoginFilter.cshtml" />
     <Content Include="Views\SystemLogLogin\_PartialSystemLogLoginList.cshtml" />
+    <Content Include="Views\SystemAuthorityIdentity\_PartialSystemAuthorityIdentityFilter.cshtml" />
+    <Content Include="Views\SystemAuthorityIdentity\_PartialSystemAuthorityIdentityList.cshtml" />
+    <Content Include="Views\SystemAuthorityManagement\_PartialSystemAuthorityManagementFilter.cshtml" />
+    <Content Include="Views\SystemAuthorityManagement\_PartialSystemAuthorityManagementList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
