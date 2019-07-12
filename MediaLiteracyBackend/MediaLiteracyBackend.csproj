@@ -54,6 +54,12 @@
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.2\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.2\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System" />
     <Reference Include="System.Data" />
@@ -156,10 +162,11 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Helper\UI\Editor\HtmlHelperExtensions.cs" />
-    <Compile Include="Helper\UI\Menu\MvcMenuExtension.cs" />
-    <Compile Include="Helper\UI\Pagination\Pager.cs" />
-    <Compile Include="Helper\UI\Pagination\PaginationExtensions.cs" />
+    <Compile Include="Helpers\ListHelper.cs" />
+    <Compile Include="Helpers\UI\Editor\HtmlHelperExtensions.cs" />
+    <Compile Include="Helpers\UI\Menu\MvcMenuExtension.cs" />
+    <Compile Include="Helpers\UI\Pagination\Pager.cs" />
+    <Compile Include="Helpers\UI\Pagination\PaginationExtensions.cs" />
     <Compile Include="Models\BaseController\DefaultController.cs" />
     <Compile Include="Models\BaseController\Interface\IBaseController.cs" />
     <Compile Include="Models\BaseController\ReadOnlyBaseController.cs" />
@@ -2102,7 +2109,6 @@
     <Content Include="Views\Report\Table.cshtml" />
     <Content Include="Views\Home\Error.cshtml" />
     <Content Include="Views\Shared\_Menu.cshtml" />
-    <Content Include="Views\Shared\_ReportBase.cshtml" />
     <Content Include="Views\SystemAuthorityFunction\Index.cshtml" />
     <Content Include="Views\SystemAuthorityIdentity\Index.cshtml" />
     <Content Include="Views\SystemAuthorityManagement\Index.cshtml" />
@@ -2114,7 +2120,6 @@
     <Content Include="Views\Home\ForgotPassword.cshtml" />
     <Content Include="Views\Shared\_ReportBasePage.cshtml" />
     <Content Include="Views\Shared\_FliterForm.cshtml" />
-    <Content Include="Views\Shared\_ResultForm.cshtml" />
     <Content Include="Scripts\umd\popper.min.js.map" />
     <Content Include="Scripts\umd\popper.js.map" />
     <Content Include="Scripts\umd\popper-utils.min.js.map" />
@@ -2136,6 +2141,8 @@
     <Content Include="Views\SystemAuthorityIdentity\_PartialSystemAuthorityIdentityList.cshtml" />
     <Content Include="Views\SystemAuthorityManagement\_PartialSystemAuthorityManagementFilter.cshtml" />
     <Content Include="Views\SystemAuthorityManagement\_PartialSystemAuthorityManagementList.cshtml" />
+    <Content Include="Views\SystemAuthorityFunction\_PartialSystemAuthorityFunctionAddNew.cshtml" />
+    <Content Include="Views\SystemAuthorityFunction\_PartialSystemAuthorityFunctionEdit.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
