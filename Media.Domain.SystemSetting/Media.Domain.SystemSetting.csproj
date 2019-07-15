@@ -32,6 +32,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -41,7 +42,33 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="MLEN\interface\ISystemSettingBase.cs" />
+    <Compile Include="MLEN\interface\ISystemSettingMail.cs" />
+    <Compile Include="MLEN\SystemSettingBase.cs" />
+    <Compile Include="MLEN\SystemSettingMail.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ServiceLayer\Interface\ISystemSettingBaseService.cs" />
+    <Compile Include="ServiceLayer\Interface\ISystemSettingMailService.cs" />
+    <Compile Include="ServiceLayer\PageParameter\SystemSettingBaseParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\SystemSettingMailParameterRequest.cs" />
+    <Compile Include="ServiceLayer\SystemSettingMailService.cs" />
+    <Compile Include="ServiceLayer\SystemSettingBaseService.cs" />
+    <Compile Include="ServiceLayer\ViewModel\SystemSettingMailViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\SystemSettingBaseViewModel.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
+      <Project>{ee515ae5-d5ed-4d31-851f-6ad7291d625d}</Project>
+      <Name>IP_Web.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
+      <Project>{a32342b1-dff9-4467-a2ef-f9801ea84f86}</Project>
+      <Name>IP_Web.DataAccess.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MediaLiteracyBackend.DataAccess.MLEN\MediaLiteracyBackend.DataAccess.MLEN.csproj">
+      <Project>{d433bb81-b0e9-4ea6-990a-6d9543600c3b}</Project>
+      <Name>MediaLiteracyBackend.DataAccess.MLEN</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
