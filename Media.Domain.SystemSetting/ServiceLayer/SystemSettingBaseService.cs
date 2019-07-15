@@ -3,10 +3,11 @@ using IP_Web.Domain.Service.Report;
 using System.Collections.Generic;
 using System.Linq;
 using MediaLiteracyBackend.DataAccess.MLEN;
-using Media.Domain.SystemLog.ServiceLayer.ViewModel;
+
 using Media.Domain.SystemLog.MLEN;
-using Media.Domain.SystemLog.ServiceLayer.PageParameter;
-using Media.Domain.SystemLog.ServiceLayer.Interface;
+
+using Media.Domain.SystemSetting.ServiceLayer.ViewModel;
+using Media.Domain.SystemSetting.ServiceLayer.Interface;
 
 namespace Media.Domain.SystemSetting.ServiceLayer
 {

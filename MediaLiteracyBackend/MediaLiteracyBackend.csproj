@@ -1946,7 +1946,9 @@
     <Content Include="Scripts\umd\popper-utils.min.js" />
     <Content Include="Scripts\umd\popper.js" />
     <Content Include="Scripts\umd\popper.min.js" />
-    <Content Include="Web.config" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
@@ -2143,6 +2145,10 @@
     <Content Include="Views\SystemAuthorityManagement\_PartialSystemAuthorityManagementList.cshtml" />
     <Content Include="Views\SystemAuthorityFunction\_PartialSystemAuthorityFunctionAddNew.cshtml" />
     <Content Include="Views\SystemAuthorityFunction\_PartialSystemAuthorityFunctionEdit.cshtml" />
+    <Content Include="Views\SystemSettingBase\_PartialSystemSettingBaseFilter.cshtml" />
+    <Content Include="Views\SystemSettingBase\_PartialSystemSettingBaseList.cshtml" />
+    <Content Include="Views\SystemSettingMail\_PartialSystemSettingMailFilter.cshtml" />
+    <Content Include="Views\SystemSettingMail\_PartialSystemSettingMailList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

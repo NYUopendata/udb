@@ -1,4 +1,8 @@
 ﻿using IP_Web.Domain.Form;
+using IP_Web.Domain.Helper.Result;
+using IP_Web.Service.Report;
+using Media.Domain.SystemSetting.ServiceLayer;
+using Media.Domain.SystemSetting.ServiceLayer.ViewModel;
 using MediaLiteracyBackend.Models.BaseController;
 using System;
 using System.Collections.Generic;
@@ -27,7 +31,7 @@ namespace MediaLiteracyBackend.Controllers
 
 		public override string RptType => "";
 
-		public override string FormName => "系統登入紀錄";
+		public override string FormName => "系統初始資料";
 
 
 		public override Result Initial(FormDataRequest Parameter)
@@ -43,7 +47,7 @@ namespace MediaLiteracyBackend.Controllers
 			//ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
 			//ViewBag.universityList = DropDownList.GetCurrentUniversityList();
 
-			var UserList = ReadOnlyAppReportService.GetAll(null).Select(x => x.LL_lacc)/*.Distinct()*/.ToList();
+			var UserList = ReadOnlyAppReportService.GetAll(null).Select(x => x.SY_name)/*.Distinct()*/.ToList();
 
 			ViewBag.UserList = new SelectList(UserList.ToList(), "UserList");
 
