@@ -8,7 +8,7 @@ using Media.Domain.SystemLog.MLEN;
 using Media.Domain.SystemLog.ServiceLayer.PageParameter;
 using Media.Domain.SystemLog.ServiceLayer.Interface;
 
-namespace Media.Domain.SystemLog.ServiceLayer
+namespace Media.Domain.SystemSetting.ServiceLayer
 {
     public class SystemSettingMailService : ReadOnlyReportBaseService<SystemSettingMailViewModel, S_System_Server>, ISystemSettingMailService
 	{

@@ -1,7 +1,7 @@
 ﻿using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.DataAccess.Repository.Interface;
 using IP_Web.DataAccess.Repository.Repository;
-using Media.Domain.SystemLog.MLEN.Interface;
+using Media.Domain.SystemSetting.MLEN.Interface;
 using MediaLiteracyBackend.DataAccess.MLEN;
 using System;
 using System.Collections.Generic;

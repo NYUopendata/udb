@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Media.Domain.SystemLog.ServiceLayer.ViewModel
+namespace Media.Domain.SystemSetting.ServiceLayer.ViewModel
 {
     public class SystemSettingBaseViewModel
 	{
