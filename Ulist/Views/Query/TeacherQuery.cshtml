@@ -1,0 +1,201 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section MainContent
+{
+    <form class="form-horizontal">
+        <fieldset>
+            <!-- Form Name -->
+            <legend>教師查詢-查詢條件</legend>
+            <!-- Select Basic -->
+            <div class="form-group">
+                <label class="col-md-2 col-md-pull-0 control-label" for="radius">公私立</label>
+                <div class="col-md-4">
+                    <select id="radius" name="radius" class="form-control">
+                        <option value="1">請選譯</option>
+                        <option value="2">Option two</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Select Basic -->
+            <div class="form-group">
+                <label class="col-md-2 col-md-pull-0 control-label" for="radius">體制</label>
+                <div class="col-md-4">
+                    <select id="radius" name="radius" class="form-control">
+                        <option value="1">請選譯</option>
+                        <option value="2">Option two</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Select Basic -->
+            <div class="form-group">
+                <label class="col-md-2 col-md-pull-0 control-label" for="property_type">學校名稱</label>
+                <div class="col-md-4">
+                    <select id="property_type" name="property_type" class="form-control">
+                        <option value="1">請選譯</option>
+                        <option value="2">Option two</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Select Basic -->
+            <div class="form-group">
+                <label class="col-md-2 col-md-pull-0 control-label" for="price_min">學門/學類</label>
+                <div class="col-md-2">
+                    <select id="price_min" name="price_min" class="form-control">
+                        <option value="1">請選譯</option>
+                        <option value="2">Option two</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Select Basic -->
+            <div class="form-group">
+                <label class="col-md-2 col-md-pull-0 control-label" for="selectbasic">專兼任</label>
+                <div class="col-md-2">
+                    <select id="selectbasic" name="selectbasic" class="form-control">
+                        <option value="1">請選譯</option>
+                        <option value="2">Option two</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Select Basic -->
+            <div class="form-group">
+                <label class="col-md-2 col-md-pull-0 control-label" for="selectbasic">聘書職級</label>
+                <div class="col-md-2">
+                    <select id="selectbasic" name="selectbasic" class="form-control">
+                        <option value="1">請選譯</option>
+                        <option value="2">Option two</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-md-2 col-md-pull-0 control-label" for="location">教師姓名</label>
+                <div class="col-md-4">
+                    <input id="location" name="location" type="text" placeholder="placeholder" class="form-control input-md">
+                    @*<span class="help-block">help</span>*@
+                </div>
+            </div>
+            <!-- Button -->
+            <div class="form-group">
+                <label class="col-md-4 control-label" for="submit"></label>
+                <div class="col-md-4">
+                    <button id="submit" name="submit" class="btn btn-primary">Search</button>
+                </div>
+            </div>
+        </fieldset>
+    </form>
+    <hr />
+    <div class="row">
+        <div class="span12">
+            <div class="widget stacked widget-table action-table">
+                <div class="page-header">
+                    <h4>
+                        查詢結果
+                    </h4>
+                </div>
+                @*<div class="row">
+                        <div class="span2 side-by-side clearfix">
+                            <select tabindex="-1" id="Show" class="chosen-select" data-placeholder="Show" style="display: none;">
+                                <option value=""></option>
+                                <option>5</option>
+                                <option>10</option>
+                                <option>20</option>
+                                <option>50</option>
+                                <option>All</option>
+                            </select><div class="chosen-container chosen-container-single" style="width: 150px;" title="" id="Show_chosen"><a tabindex="-1" class="chosen-single chosen-default"><span>Show</span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off" tabindex="2"></div><ul class="chosen-results"><li data-option-array-index="1" style="" class="active-result">5</li><li data-option-array-index="2" style="" class="active-result">10</li><li data-option-array-index="3" style="" class="active-result">20</li><li data-option-array-index="4" style="" class="active-result">50</li><li data-option-array-index="5" style="" class="active-result">All</li></ul></div></div>
+                        </div>
+                        <div class="span2 side-by-side clearfix">
+                            <select tabindex="-1" id="Sort" class="chosen-select" data-placeholder="Sort by" style="display: none;">
+                                <option value=""></option>
+                                <option>Exam ID</option>
+                                <option>Exam Name</option>
+                                <option>Department</option>
+                                <option>Program/Level</option>
+                                <option>Course</option>
+                                <option>Date Created</option>
+                                <option>Exam Date</option>
+                                <option>Status</option>
+                            </select><div class="chosen-container chosen-container-single" style="width: 150px;" title="" id="Sort_chosen"><a tabindex="-1" class="chosen-single chosen-default"><span>Sort by</span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off" tabindex="2"></div><ul class="chosen-results"><li data-option-array-index="1" style="" class="active-result">Exam ID</li><li data-option-array-index="2" style="" class="active-result">Exam Name</li><li data-option-array-index="3" style="" class="active-result">Department</li><li data-option-array-index="4" style="" class="active-result">Program/Level</li><li data-option-array-index="5" style="" class="active-result">Course</li><li data-option-array-index="6" style="" class="active-result">Date Created</li><li data-option-array-index="7" style="" class="active-result">Exam Date</li><li data-option-array-index="8" style="" class="active-result">Status</li></ul></div></div>
+                        </div>
+                        <div class="span3 side-by-side clearfix offset4">
+                            <form action="#" method="get">
+                                <div class="input-group">
+                                    <input class="form-control" id="system-search" name="q" placeholder="Search for" required="">
+                                    <span class="input-group-btn">
+                                        <button type="submit" class="btn btn-default" data-original-title="" title=""><i class="glyphicon glyphicon-search"></i></button>
+                                    </span>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="span1 side-by-side clearfix">
+                            <a class="btn btn-default" href="javascript:;">
+                                <span class="glyphicon glyphicon-globe"></span> Adv.
+                            </a>
+                        </div>
+                    </div><br><br>*@
+                <div class="widget-content table-responsive">
+                    <table class="table table-striped table-bordered">
+                        <thead>
+                            <tr>
+                                <th id="table_id">
+                                    公私立
+                                </th>
+                                <th id="">
+                                    體制
+                                </th>
+                                <th id="">
+                                    學校名稱
+                                </th>
+                                <th id="">
+                                    單位名稱
+                                </th>
+                                <th id="">
+                                    專兼任
+                                </th>
+                                <th id="">
+                                    聘書職級
+                                </th>
+                                <th id="">
+                                    教師姓名
+                                </th>
+                                <th id="">
+                                    學術專長
+                                </th>
+                                <th id="">
+                                    網址
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>公立(含市立)</td>
+                                <td>大學校院</td>
+                                <td>國立政治大學</td>
+                                <td>師資培育中心</td>
+                                <td>專任</td>
+                                <td>教授</td>
+                                <td>施淑慎</td>
+                                <td>認知心理學、教學心理學、學習障礙研究</td>
+                                <td>http://www.nccu.edu.tw</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div> <!-- /widget-content -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="pagination pagination-sm pull-left">
+                            <li class="disabled"><a href="javascript:void(0)">«</a></li>
+                            <li class="active"><a href="javascript:void(0)">1 <span class="sr-only">(current)</span></a></li>
+                            <li><a href="#">2</a></li>
+                            <li><a href="#">3</a></li>
+                            <li><a href="#">4</a></li>
+                            <li><a href="#">5</a></li>
+                            <li><a href="javascript:void(0)">»</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}

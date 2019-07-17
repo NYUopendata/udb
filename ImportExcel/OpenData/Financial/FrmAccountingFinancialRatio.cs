@@ -63,7 +63,7 @@ namespace ImportExcel.OpenData
             int i = 0;
 
             DataTable insertDataTable = Data();
-            insertDataTable.TableName = "ACCOUNTING_FINANCIAL_RATIO";
+            insertDataTable.TableName = "ACCOUNTING_FINANCIAL_MONITORING_INDICATOR";
             foreach (var data in dataList)
             {
                 foreach (var item in data.RatioTypeList)
@@ -76,7 +76,7 @@ namespace ImportExcel.OpenData
                     dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
                     dr["ITEM"] = data.ITEM;
                     dr["RATIO_TYPE"] = item.RATIO_TYPE;
-                    dr["VALUE"] = item.LIGHT;
+                    dr["INDICATOR"] = item.LIGHT;
                     dr["RATIO"] = item.RATIO;
                     dr["HAVE_DATA"] = Public.YN.Y.ToString();
                     dr["ACTIVE"] = Public.YN.N.ToString();
@@ -105,7 +105,7 @@ namespace ImportExcel.OpenData
             obj.Columns.Add("UNIVERSITY_KEY");
             obj.Columns.Add("ITEM");
             obj.Columns.Add("RATIO_TYPE");
-            obj.Columns.Add("VALUE");
+            obj.Columns.Add("INDICATOR");
             obj.Columns.Add("RATIO", typeof(decimal));
             obj.Columns.Add("HAVE_DATA");
             obj.Columns.Add("ACTIVE");

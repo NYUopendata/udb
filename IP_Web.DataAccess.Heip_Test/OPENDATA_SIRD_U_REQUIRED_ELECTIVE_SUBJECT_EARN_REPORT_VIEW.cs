@@ -12,7 +12,7 @@ namespace IP_Web.DataAccess.Heip_Test
     using System;
     using System.Collections.Generic;
     
-    public partial class OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW
+    public partial class OPENDATA_U_SIRD_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW
     {
         public int YEAR { get; set; }
         public int SEMESTER { get; set; }

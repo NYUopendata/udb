@@ -41,11 +41,11 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
         //[DisplayFormat(DataFormatString = "{0:0,0}")]
         [DisplayFormat(DataFormatString = "	{0:0.##}")]
         [Display(Name = "專業必修實際開設學分數")]
-        public decimal EARN_01 { get; set; }
+        public decimal COMPULSORY_CREDITS { get; set; }
         //[DisplayFormat(DataFormatString = "{0:0,0}")]
         [DisplayFormat(DataFormatString = "	{0:0.##}")]
         [Display(Name = "專業選修實際開設學分數")]
-        public decimal EARN_02 { get; set; }       
+        public decimal ELECTIVE_CREDITS { get; set; }       
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

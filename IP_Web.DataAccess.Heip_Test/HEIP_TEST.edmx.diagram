@@ -56,7 +56,7 @@
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_SIRD_U_CLASS_TEACHING_RATIO_REPORT_VIEW" Width="1.5" PointX="20.75" PointY="23.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW" Width="1.5" PointX="22.75" PointY="23.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_SIRD_U_PRIVATE_BOARD_OF_DIRECTORS_INFORMATION_REPORT_VIEW" Width="1.5" PointX="4.75" PointY="24.75" />
-        <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW" Width="1.5" PointX="6.75" PointY="24.75" />
+        <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_U_SIRD_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW" Width="1.5" PointX="6.75" PointY="24.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW" Width="1.5" PointX="24.75" PointY="23.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_SIRD_U_TUITION_TOLL_MISCELLANEOUS_REPORT_VIEW" Width="1.5" PointX="25.75" PointY="0.75" />
         <EntityTypeShape EntityType="HEIP_TEST_Model.OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW" Width="1.5" PointX="25.75" PointY="5.75" />

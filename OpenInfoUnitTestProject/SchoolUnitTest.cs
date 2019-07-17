@@ -91,9 +91,9 @@ namespace OpenInfoUnitTestProject
             if(combox.compareDB)
             {
                 #region 比對兩個資料庫之sql_view是否一致			
-                var Actual = (from opendata in HeipDb.OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW
+                var Actual = (from opendata in HeipDb.OPENDATA_U_SIRD_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW
                               select opendata);
-                var ActualTest = (from opendata in HeipTestDb.OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW
+                var ActualTest = (from opendata in HeipTestDb.OPENDATA_U_SIRD_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW
                                   select opendata);
                 Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
                 #endregion
@@ -126,9 +126,9 @@ namespace OpenInfoUnitTestProject
             if(combox.compareDB)
             {
                 #region 比對兩個資料庫之sql_view是否一致			
-                var Actual = (from opendata in HeipDb.OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW
+                var Actual = (from opendata in HeipDb.OPENDATA_U_SIRD_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW
                               select opendata);
-                var ActualTest = (from opendata in HeipTestDb.OPENDATA_SIRD_U_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW
+                var ActualTest = (from opendata in HeipTestDb.OPENDATA_U_SIRD_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW
                                   select opendata);
                 Assert.IsTrue(JsonConvert.SerializeObject(Actual) == JsonConvert.SerializeObject(ActualTest));
                 #endregion
