@@ -15,7 +15,7 @@ namespace Media.Domain.SystemLog.MLEN
     public class SystemSettingMail : RepositoryBase<S_System_Server>, ISystemSettingMail
 	{
         public SystemSettingMail()
-            : this(new MediaRecordContextFactory())
+            : this(new MediaContextFactory())
         {
         }
 

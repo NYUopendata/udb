@@ -15,7 +15,7 @@ namespace Media.Domain.SystemLog.MLEN
     public class SystemSettingBase : RepositoryBase<S_System_Default>, ISystemSettingBase
 	{
         public SystemSettingBase()
-            : this(new MediaRecordContextFactory())
+            : this(new MediaContextFactory())
         {
         }
 
