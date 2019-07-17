@@ -427,7 +427,15 @@ namespace ImportExcel
             objcollege.Name = GetCellValue(datarow, headerRow, "學院名稱");
 
             if (UniversityList.Any(x => x.Key.Equals(objcollege.CUSTOMIEZ_UNIVERSITY_ID)))
-                UniversityList[objcollege.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Add(objcollege.CUSTOMIEZ_COLLEGE_ID, objcollege);
+            {
+                if (UniversityList[objcollege.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(x => x.Key.Equals(objcollege.CUSTOMIEZ_COLLEGE_ID)))
+                {
+                    objcollege.ErrorMessage = "重覆資料列";
+                    AddErrorCollegeRow(objcollege);
+                }
+                else
+                    UniversityList[objcollege.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Add(objcollege.CUSTOMIEZ_COLLEGE_ID, objcollege);
+            }
             else
             {
                 AddErrorCollegeRow(objcollege);
@@ -746,7 +754,11 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
             if (TeacherName.IsChinese())
             {
                 if (TeacherName.Trim().Contains("&#"))
+<<<<<<< HEAD
                     TeacherName.Replace("'", "''").HtmlDecodeGenerateCorrectWord();
+=======
+                    objTeacher.Name = TeacherName.Replace("'", "''").HtmlDecodeGenerateCorrectChineseWord();
+>>>>>>> # <fix>: (FrmRptQueryImport) <fix>
                 else
                     objTeacher.Name = TeacherName.Replace("'", "''");
             }
@@ -2307,6 +2319,7 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
                                 {
                                     AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_MAIL", "學院主管電子郵件格式");
 
+<<<<<<< HEAD
                                     //lstsql.Add(InsertImportError(UniversityKey, colTeakey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_MAIL", "學院主管電子郵件格式"));
                                 }
 
@@ -2316,6 +2329,16 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
                                     AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_STRING", "學院主管姓名亂碼");
 
                                     //lstsql.Add(InsertImportError(UniversityKey, colTeakey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_STRING", "學院主管姓名亂碼"));
+=======
+                                try
+                                {
+                                    ///學院主管姓名亂碼
+                                    if (colTea.Name.Contains("?") || colTea.Name.Contains("&#"))
+                                        AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_STRING", "學院主管姓名亂碼");
+                                }
+                                catch (Exception ex1)
+                                {
+>>>>>>> # <fix>: (FrmRptQueryImport) <fix>
                                 }
                             }
                             if (colTea.Type == "Teacher")
@@ -2602,6 +2625,7 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.StackTrace);
             }
 
             return true;
