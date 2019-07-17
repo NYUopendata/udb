@@ -1,7 +1,4 @@
-﻿
-
-
-@using IP_Web.Domain.Form.Interface
+﻿@using IP_Web.Domain.Form.Interface
 @model IFormInfo
 @{
     ViewBag.Title = "_ReportBase";
@@ -21,7 +18,7 @@
     @*@RenderSection("FliterContent", required: false)
     @RenderSection("ResultContent", required: false)*@
     
-             <div class="row">
+             <div class="container-fluid">
                  @if (!string.IsNullOrEmpty(Model.FilterForm))
                  {
                      @Html.Partial(Model.FilterForm, Model)
@@ -31,7 +28,7 @@
 
             @*@Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
              @Html.HiddenFor(p => DataRequest.PageNumber, new { id = "PageNumber" })*@
-        <div class="row" id="replacetarget">
+        <div class="container-fluid" id="replacetarget">
             @Html.Partial(Model.DisplayForm, Model)
         </div>
 }

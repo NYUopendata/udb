@@ -13,44 +13,56 @@
 }
 
 
-
+<!--
 <div id="mfrType">
 
-</div>
-<div class="form-horizontal">
-    <div class="form-group">
+</div>-->
+<div class="row">
+    <div class="input-group mb-3 col">
+        <div class="input-group-prepend">
+            <span class="input-group-text" id="basic-addon1">條件1：</span>
+        </div>
+        <select class="form-control">
+            <option value="" data-name="">請選擇1</option>
+            <option value="" data-name="">請選擇2</option>
+            <option value="" data-name="">請選擇3</option>
+            <option value="" data-name="">請選擇4</option>
+            <option value="" data-name="">請選擇5</option>
+            <option value="" data-name="">請選擇6</option>
+        </select>
     </div>
-    <label class="control-label " for="ddlYearList">條件：</label>
-    <select class="" style="outline: none;width:200px;">
-        <option value="" data-name="">請選擇1</option>
-        <option value="" data-name="">請選擇2</option>
-        <option value="" data-name="">請選擇3</option>
-        <option value="" data-name="">請選擇4</option>
-        <option value="" data-name="">請選擇5</option>
-        <option value="" data-name="">請選擇6</option>
-    </select>
-    <label class="control-label " for="ddlYearList">條件：</label>
-    <select class="" style="outline: none;width:200px;">
-        <option value="" data-name="">請選擇1</option>
-        <option value="" data-name="">請選擇2</option>
-        <option value="" data-name="">請選擇3</option>
-        <option value="" data-name="">請選擇4</option>
-        <option value="" data-name="">請選擇5</option>
-        <option value="" data-name="">請選擇6</option>
-    </select>
-    <label class="control-label " for="ddlYearList">條件：</label>
-    <select class="" style="outline: none;width:200px;">
-        <option value="" data-name="">請選擇1</option>
-        <option value="" data-name="">請選擇2</option>
-        <option value="" data-name="">請選擇3</option>
-        <option value="" data-name="">請選擇4</option>
-        <option value="" data-name="">請選擇5</option>
-        <option value="" data-name="">請選擇6</option>
-    </select>
-    <label class="control-label " for="ddlYearList">條件：</label>
-    <select class="" style="outline: none;width:200px;"></select>
-    
-    @Html.DropDownList("ddlUserList", ViewBag.UserList as SelectList, new
+    <div class="input-group mb-3 col">
+        <div class="input-group-prepend">
+            <span class="input-group-text" id="basic-addon1">條件2：</span>
+        </div>
+        <select class="form-control">
+            <option value="" data-name="">請選擇1</option>
+            <option value="" data-name="">請選擇2</option>
+            <option value="" data-name="">請選擇3</option>
+            <option value="" data-name="">請選擇4</option>
+            <option value="" data-name="">請選擇5</option>
+            <option value="" data-name="">請選擇6</option>
+        </select>
+    </div>
+    <div class="input-group mb-3 col">
+        <div class="input-group-prepend">
+            <span class="input-group-text" id="basic-addon1">條件3：</span>
+        </div>
+        <select class="form-control">
+            <option value="" data-name="">請選擇1</option>
+            <option value="" data-name="">請選擇2</option>
+            <option value="" data-name="">請選擇3</option>
+            <option value="" data-name="">請選擇4</option>
+            <option value="" data-name="">請選擇5</option>
+            <option value="" data-name="">請選擇6</option>
+        </select>
+    </div>
+    <div class="input-group mb-3 col">
+        <div class="input-group-prepend">
+            <span class="input-group-text" id="basic-addon1">條件4：</span>
+        </div>
+        <select class="form-control">    </select>
+        @Html.DropDownList("ddlUserList", ViewBag.UserList as SelectList, new
                   {
                       @class = "selectpicker",
                       @multiple = string.Empty,
@@ -59,9 +71,12 @@
                       @data_actions_box = "true",
                       @title = "請選擇"
                   })
-    <a href="#" class="btn btn-primary" id="QueryData" title="查詢" onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </a>
+    </div>
+    <div class="col"><a href="#" class="btn btn-primary" id="QueryData" title="查詢" onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </a></div>
+    
 
 </div>
+
 
 <div class="form-group">
     @*<form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
