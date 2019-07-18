@@ -10,7 +10,7 @@ namespace Media.Domain.SystemSetting.ServiceLayer.ViewModel
     public class SystemSettingBaseViewModel
 	{
         [Display(Name = "系統編號")]
-        public int SY_idno { get; set; }
+        public string SY_idno { get; set; }
 
         [Display(Name = "系統名稱")]
         public string SY_name { get; set; }
