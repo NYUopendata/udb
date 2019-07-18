@@ -14,12 +14,6 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
     
     public partial class B_Function_Data
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public B_Function_Data()
-        {
-            this.B_User_Kind = new HashSet<B_User_Kind>();
-        }
-    
         public string SY_idno { get; set; }
         public string FD_idno { get; set; }
         public string FD_with { get; set; }
@@ -32,7 +26,5 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public System.DateTime UP_time { get; set; }
     
         public virtual S_System_Default S_System_Default { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<B_User_Kind> B_User_Kind { get; set; }
     }
 }

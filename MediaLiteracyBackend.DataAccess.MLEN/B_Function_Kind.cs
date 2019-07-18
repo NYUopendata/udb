@@ -12,7 +12,7 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
     using System;
     using System.Collections.Generic;
     
-    public partial class B_Function_Kind2
+    public partial class B_Function_Kind
     {
         public string FD_idno { get; set; }
         public string UK_idno { get; set; }

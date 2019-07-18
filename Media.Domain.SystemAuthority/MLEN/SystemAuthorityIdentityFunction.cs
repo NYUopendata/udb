@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Teacher.OpenData
 {
-    public class SystemAuthorityIdentityFunction : RepositoryBase<B_Function_Kind2>, ISystemAuthorityIdentityFunction
+    public class SystemAuthorityIdentityFunction : RepositoryBase<B_Function_Kind>, ISystemAuthorityIdentityFunction
 	{
         public SystemAuthorityIdentityFunction()
             : this(new MediaContextFactory())
@@ -24,23 +24,23 @@ namespace IP_Web.Domain.Teacher.OpenData
         {
         }
 
-        protected override Expression<Func<B_Function_Kind2, object>> pkFieldExpression
+        protected override Expression<Func<B_Function_Kind, object>> pkFieldExpression
         {
             get { return ent => ent.UK_idno; }
         }
 
-        public override Expression<Func<B_Function_Kind2, bool>> GetFilters()
+        public override Expression<Func<B_Function_Kind, bool>> GetFilters()
         {
 			//return x => x.ACTIVE.Equals("Y");
 			throw new NotImplementedException();
 		}
 
-        public override Expression<Func<B_Function_Kind2, bool>> SearchFilters(B_Function_Kind2 obj)
+        public override Expression<Func<B_Function_Kind, bool>> SearchFilters(B_Function_Kind obj)
         {
             return x => x.UK_idno == obj.UK_idno;
         }
 
-        public override Expression<Func<B_Function_Kind2, bool>> SearchFiltersByPk(string pk)
+        public override Expression<Func<B_Function_Kind, bool>> SearchFiltersByPk(string pk)
         {
             return x => x.UK_idno == pk;
         }

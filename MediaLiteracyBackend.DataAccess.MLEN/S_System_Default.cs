@@ -17,8 +17,8 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public S_System_Default()
         {
-            this.B_Function_Data = new HashSet<B_Function_Data>();
             this.S_System_Server = new HashSet<S_System_Server>();
+            this.B_Function_Data = new HashSet<B_Function_Data>();
         }
     
         public string SY_idno { get; set; }
@@ -26,8 +26,8 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public string SY_show { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<B_Function_Data> B_Function_Data { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<S_System_Server> S_System_Server { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<B_Function_Data> B_Function_Data { get; set; }
     }
 }

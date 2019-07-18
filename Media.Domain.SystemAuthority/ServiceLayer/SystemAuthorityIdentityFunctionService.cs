@@ -9,7 +9,7 @@ using MediaLiteracyBackend.DataAccess.MLEN;
 
 namespace Media.Domain.SystemAuthority
 {
-    public class SystemAuthorityIdentityFunctionService : ReadOnlyReportBaseService<SystemAuthorityIdentityFunctionViewModel, B_Function_Kind2>, ISystemAuthorityIdentityFunctionService
+    public class SystemAuthorityIdentityFunctionService : ReadOnlyReportBaseService<SystemAuthorityIdentityFunctionViewModel, B_Function_Kind>, ISystemAuthorityIdentityFunctionService
 	{
         public SystemAuthorityIdentityFunctionService() : base(new SystemAuthorityIdentityFunction())
         {
