@@ -82,6 +82,14 @@
         <AssociationConnector Association="MLENModel.FK_S_System_Server_S_System_Default" ManuallyRouted="false" />
         <AssociationConnector Association="MLENModel.B_Function_Kind" ManuallyRouted="false" />
         <AssociationConnector Association="MLENModel.B_Part_Project" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="MLENModel.B_Project_Rank" Width="1.5" PointX="5.375" PointY="1.125" />
+        <EntityTypeShape EntityType="MLENModel.B_Project_Sort" Width="1.5" PointX="3" PointY="64.375" />
+        <EntityTypeShape EntityType="MLENModel.B_Project_Type" Width="1.5" PointX="7.625" PointY="0.875" />
+        <AssociationConnector Association="MLENModel.FK_B_User_Process_B_Project_Data" />
+        <AssociationConnector Association="MLENModel.FK_B_Project_Type_B_Project_Rank" />
+        <AssociationConnector Association="MLENModel.FK_B_User_Process_B_User_Data" />
+        <AssociationConnector Association="MLENModel.D_Draft_Sort" />
+        <AssociationConnector Association="MLENModel.D_Draft_Type" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

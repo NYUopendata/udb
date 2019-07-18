@@ -29,5 +29,6 @@ namespace MediaLiteracyBackend.DataAccess.MLEN.Record
         public DbSet<S_Log_Login> S_Log_Login { get; set; }
         public DbSet<S_Operation> S_Operation { get; set; }
         public DbSet<S_Operation_Log> S_Operation_Log { get; set; }
+        public DbSet<S_Log_Download> S_Log_Download { get; set; }
     }
 }

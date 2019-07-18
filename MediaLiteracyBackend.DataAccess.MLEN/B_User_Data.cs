@@ -20,6 +20,7 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
             this.B_User_Project = new HashSet<B_User_Project>();
             this.D_Draft_Process = new HashSet<D_Draft_Process>();
             this.D_Draft_Review = new HashSet<D_Draft_Review>();
+            this.B_User_Process = new HashSet<B_User_Process>();
         }
     
         public string UK_idno { get; set; }
@@ -49,5 +50,7 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public virtual ICollection<D_Draft_Process> D_Draft_Process { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<D_Draft_Review> D_Draft_Review { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<B_User_Process> B_User_Process { get; set; }
     }
 }

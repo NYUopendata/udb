@@ -24,5 +24,6 @@ namespace MediaLiteracyBackend.DataAccess.MLEN.Record
         public string LE_stackTrace { get; set; }
         public string UP_user { get; set; }
         public System.DateTime UP_time { get; set; }
+        public string SY_idno { get; set; }
     }
 }

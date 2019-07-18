@@ -22,6 +22,7 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
     
         public string PG_idno { get; set; }
         public string PG_name { get; set; }
+        public byte PG_sort { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<B_Project_Data> B_Project_Data { get; set; }

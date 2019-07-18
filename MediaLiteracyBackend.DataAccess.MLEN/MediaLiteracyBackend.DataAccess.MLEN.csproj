@@ -55,6 +55,15 @@
     <Compile Include="B_Project_Group.cs">
       <DependentUpon>MLEN.tt</DependentUpon>
     </Compile>
+    <Compile Include="B_Project_Rank.cs">
+      <DependentUpon>MLEN.tt</DependentUpon>
+    </Compile>
+    <Compile Include="B_Project_Sort.cs">
+      <DependentUpon>MLEN.tt</DependentUpon>
+    </Compile>
+    <Compile Include="B_Project_Type.cs">
+      <DependentUpon>MLEN.tt</DependentUpon>
+    </Compile>
     <Compile Include="B_User_Data.cs">
       <DependentUpon>MLEN.tt</DependentUpon>
     </Compile>

@@ -50,6 +50,7 @@
           <Property Name="PG_idno" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="PD_idno" Type="varchar" MaxLength="2" Nullable="false" />
           <Property Name="PD_name" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="PD_sort" Type="tinyint" Nullable="false" />
         </EntityType>
         <EntityType Name="B_Project_Group">
           <Key>
@@ -57,6 +58,29 @@
           </Key>
           <Property Name="PG_idno" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="PG_name" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="PG_sort" Type="tinyint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="B_Project_Rank">
+          <Key>
+            <PropertyRef Name="PR_idno" />
+          </Key>
+          <Property Name="PR_idno" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="PR_name" Type="nvarchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="B_Project_Sort">
+          <Key>
+            <PropertyRef Name="PS_idno" />
+          </Key>
+          <Property Name="PS_idno" Type="varchar" MaxLength="2" Nullable="false" />
+          <Property Name="PS_name" Type="nvarchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="B_Project_Type">
+          <Key>
+            <PropertyRef Name="PT_idno" />
+          </Key>
+          <Property Name="PR_idno" Type="varchar" MaxLength="1" />
+          <Property Name="PT_idno" Type="varchar" MaxLength="2" Nullable="false" />
+          <Property Name="PT_name" Type="nvarchar" MaxLength="10" Nullable="false" />
         </EntityType>
         <EntityType Name="B_User_Data">
           <Key>
@@ -114,9 +138,7 @@
           </Key>
           <Property Name="PD_idno" Type="varchar" MaxLength="2" Nullable="false" />
           <Property Name="UD_idno" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="AD_user" Type="varchar" MaxLength="20" Nullable="false" />
           <Property Name="UP_user" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="AD_time" Type="datetime" Nullable="false" />
           <Property Name="UP_time" Type="datetime" Nullable="false" />
         </EntityType>
         <EntityType Name="D_Draft_Data">
@@ -125,11 +147,14 @@
           </Key>
           <Property Name="PD_idno" Type="varchar" MaxLength="2" Nullable="false" />
           <Property Name="DD_idno" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UP_idno" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UP_chk1" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UP_chk2" Type="varchar" MaxLength="20" Nullable="false" />
           <Property Name="DD_shelf" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="UP_user" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UP_time" Type="datetime" Nullable="false" />
           <Property Name="DD_like" Type="int" Nullable="false" />
           <Property Name="DD_look" Type="int" Nullable="false" />
-          <Property Name="AD_user" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="AD_time" Type="datetime" Nullable="false" />
         </EntityType>
         <EntityType Name="D_Draft_Data_AA">
           <Key>
@@ -223,25 +248,32 @@
           </Key>
           <Property Name="DD_idno" Type="bigint" Nullable="false" />
         </EntityType>
-        <EntityType Name="D_Draft_Process">
-          <Key>
-            <PropertyRef Name="DD_idno" />
-          </Key>
-          <Property Name="DD_idno" Type="bigint" Nullable="false" />
-          <Property Name="UP_idno" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="UP_chk1" Type="varchar" MaxLength="20" Nullable="false" />
-          <Property Name="UP_chk2" Type="varchar" MaxLength="20" Nullable="false" />
-        </EntityType>
         <EntityType Name="D_Draft_Review">
           <Key>
             <PropertyRef Name="DR_idno" />
           </Key>
-          <Property Name="DR_idno" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="DD_idno" Type="bigint" Nullable="false" />
+          <Property Name="DR_idno" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DR_mode" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="DR_situation" Type="nvarchar" MaxLength="100" Nullable="false" />
           <Property Name="UP_idno" Type="varchar" MaxLength="20" Nullable="false" />
           <Property Name="UP_time" Type="datetime" Nullable="false" />
-          <Property Name="DC_mode" Type="varchar" MaxLength="1" Nullable="false" />
-          <Property Name="DC_situation" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Sort">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="PS_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+          <Property Name="PS_idno" Type="varchar" MaxLength="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="D_Draft_Type">
+          <Key>
+            <PropertyRef Name="DD_idno" />
+            <PropertyRef Name="PT_idno" />
+          </Key>
+          <Property Name="DD_idno" Type="bigint" Nullable="false" />
+          <Property Name="PT_idno" Type="varchar" MaxLength="2" Nullable="false" />
         </EntityType>
         <EntityType Name="P_Part_Data">
           <Key>
@@ -251,6 +283,7 @@
           <Property Name="DD_idno" Type="bigint" Nullable="false" />
           <Property Name="DP_idno" Type="smallint" Nullable="false" />
           <Property Name="PT_idno" Type="varchar" MaxLength="2" Nullable="false" />
+          <Property Name="DP_sort" Type="smallint" Nullable="false" />
           <Property Name="AD_user" Type="varchar" MaxLength="20" Nullable="false" />
           <Property Name="UP_user" Type="varchar" MaxLength="20" Nullable="false" />
           <Property Name="AD_time" Type="datetime" Nullable="false" />
@@ -380,13 +413,6 @@
           <Property Name="version" Type="int" />
           <Property Name="definition" Type="varbinary(max)" />
         </EntityType>
-        <EntityType Name="TEMP">
-          <Key>
-            <PropertyRef Name="SID" />
-          </Key>
-          <Property Name="SID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="MSG" Type="nvarchar" MaxLength="2000" />
-        </EntityType>
         <Association Name="FK_B_Function_Data_S_System_Default">
           <End Role="S_System_Default" Type="Self.S_System_Default" Multiplicity="1">
             <OnDelete Action="Cascade" />
@@ -471,6 +497,20 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_B_Project_Type_B_Project_Rank">
+          <End Role="B_Project_Rank" Type="Self.B_Project_Rank" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="B_Project_Type" Type="Self.B_Project_Type" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_Project_Rank">
+              <PropertyRef Name="PR_idno" />
+            </Principal>
+            <Dependent Role="B_Project_Type">
+              <PropertyRef Name="PR_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_B_User_Data_B_User_Kind">
           <End Role="B_User_Kind" Type="Self.B_User_Kind" Multiplicity="0..1">
             <OnDelete Action="Cascade" />
@@ -482,6 +522,34 @@
             </Principal>
             <Dependent Role="B_User_Data">
               <PropertyRef Name="UK_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_B_User_Process_B_Project_Data">
+          <End Role="B_Project_Data" Type="Self.B_Project_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="B_User_Process" Type="Self.B_User_Process" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_Project_Data">
+              <PropertyRef Name="PD_idno" />
+            </Principal>
+            <Dependent Role="B_User_Process">
+              <PropertyRef Name="PD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_B_User_Process_B_User_Data">
+          <End Role="B_User_Data" Type="Self.B_User_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="B_User_Process" Type="Self.B_User_Process" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_User_Data">
+              <PropertyRef Name="UD_idno" />
+            </Principal>
+            <Dependent Role="B_User_Process">
+              <PropertyRef Name="UD_idno" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -737,34 +805,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_D_Draft_Process_B_User_Data">
-          <End Role="B_User_Data" Type="Self.B_User_Data" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Role="D_Draft_Process" Type="Self.D_Draft_Process" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="B_User_Data">
-              <PropertyRef Name="UD_idno" />
-            </Principal>
-            <Dependent Role="D_Draft_Process">
-              <PropertyRef Name="UP_idno" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_D_Draft_Process_D_Draft_Data">
-          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Role="D_Draft_Process" Type="Self.D_Draft_Process" Multiplicity="0..1" />
-          <ReferentialConstraint>
-            <Principal Role="D_Draft_Data">
-              <PropertyRef Name="DD_idno" />
-            </Principal>
-            <Dependent Role="D_Draft_Process">
-              <PropertyRef Name="DD_idno" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_D_Draft_Review_B_User_Data">
           <End Role="B_User_Data" Type="Self.B_User_Data" Multiplicity="1">
             <OnDelete Action="Cascade" />
@@ -789,6 +829,62 @@
               <PropertyRef Name="DD_idno" />
             </Principal>
             <Dependent Role="D_Draft_Review">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Sort_B_Project_Sort">
+          <End Role="B_Project_Sort" Type="Self.B_Project_Sort" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Sort" Type="Self.D_Draft_Sort" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_Project_Sort">
+              <PropertyRef Name="PS_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Sort">
+              <PropertyRef Name="PS_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Sort_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Sort" Type="Self.D_Draft_Sort" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Sort">
+              <PropertyRef Name="DD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Type_B_Project_Type">
+          <End Role="B_Project_Type" Type="Self.B_Project_Type" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Type" Type="Self.D_Draft_Type" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_Project_Type">
+              <PropertyRef Name="PT_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Type">
+              <PropertyRef Name="PT_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_D_Draft_Type_D_Draft_Data">
+          <End Role="D_Draft_Data" Type="Self.D_Draft_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="D_Draft_Type" Type="Self.D_Draft_Type" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="D_Draft_Data">
+              <PropertyRef Name="DD_idno" />
+            </Principal>
+            <Dependent Role="D_Draft_Type">
               <PropertyRef Name="DD_idno" />
             </Dependent>
           </ReferentialConstraint>
@@ -1031,6 +1127,9 @@
           <EntitySet Name="B_Part_Type" EntityType="Self.B_Part_Type" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="B_Project_Data" EntityType="Self.B_Project_Data" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="B_Project_Group" EntityType="Self.B_Project_Group" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="B_Project_Rank" EntityType="Self.B_Project_Rank" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="B_Project_Sort" EntityType="Self.B_Project_Sort" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="B_Project_Type" EntityType="Self.B_Project_Type" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="B_User_Data" EntityType="Self.B_User_Data" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="B_User_Kind" EntityType="Self.B_User_Kind" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="B_User_Process" EntityType="Self.B_User_Process" Schema="dbo" store:Type="Tables" />
@@ -1051,8 +1150,9 @@
           <EntitySet Name="D_Draft_Data_ED" EntityType="Self.D_Draft_Data_ED" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="D_Draft_Data_FA" EntityType="Self.D_Draft_Data_FA" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="D_Draft_Data_FB" EntityType="Self.D_Draft_Data_FB" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="D_Draft_Process" EntityType="Self.D_Draft_Process" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="D_Draft_Review" EntityType="Self.D_Draft_Review" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Sort" EntityType="Self.D_Draft_Sort" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="D_Draft_Type" EntityType="Self.D_Draft_Type" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="P_Part_Data" EntityType="Self.P_Part_Data" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="P_Part_Data_FL" EntityType="Self.P_Part_Data_FL" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="P_Part_Data_IG" EntityType="Self.P_Part_Data_IG" Schema="dbo" store:Type="Tables" />
@@ -1065,7 +1165,6 @@
           <EntitySet Name="S_System_Default" EntityType="Self.S_System_Default" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="S_System_Server" EntityType="Self.S_System_Server" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="TEMP" EntityType="Self.TEMP" Schema="dbo" store:Type="Tables" />
           <AssociationSet Name="FK_B_Function_Data_S_System_Default" Association="Self.FK_B_Function_Data_S_System_Default">
             <End Role="S_System_Default" EntitySet="S_System_Default" />
             <End Role="B_Function_Data" EntitySet="B_Function_Data" />
@@ -1090,9 +1189,21 @@
             <End Role="B_Project_Group" EntitySet="B_Project_Group" />
             <End Role="B_Project_Data" EntitySet="B_Project_Data" />
           </AssociationSet>
+          <AssociationSet Name="FK_B_Project_Type_B_Project_Rank" Association="Self.FK_B_Project_Type_B_Project_Rank">
+            <End Role="B_Project_Rank" EntitySet="B_Project_Rank" />
+            <End Role="B_Project_Type" EntitySet="B_Project_Type" />
+          </AssociationSet>
           <AssociationSet Name="FK_B_User_Data_B_User_Kind" Association="Self.FK_B_User_Data_B_User_Kind">
             <End Role="B_User_Kind" EntitySet="B_User_Kind" />
             <End Role="B_User_Data" EntitySet="B_User_Data" />
+          </AssociationSet>
+          <AssociationSet Name="FK_B_User_Process_B_Project_Data" Association="Self.FK_B_User_Process_B_Project_Data">
+            <End Role="B_Project_Data" EntitySet="B_Project_Data" />
+            <End Role="B_User_Process" EntitySet="B_User_Process" />
+          </AssociationSet>
+          <AssociationSet Name="FK_B_User_Process_B_User_Data" Association="Self.FK_B_User_Process_B_User_Data">
+            <End Role="B_User_Data" EntitySet="B_User_Data" />
+            <End Role="B_User_Process" EntitySet="B_User_Process" />
           </AssociationSet>
           <AssociationSet Name="FK_B_User_Project_B_Project_Data" Association="Self.FK_B_User_Project_B_Project_Data">
             <End Role="B_Project_Data" EntitySet="B_Project_Data" />
@@ -1166,14 +1277,6 @@
             <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
             <End Role="D_Draft_Data_FB" EntitySet="D_Draft_Data_FB" />
           </AssociationSet>
-          <AssociationSet Name="FK_D_Draft_Process_B_User_Data" Association="Self.FK_D_Draft_Process_B_User_Data">
-            <End Role="B_User_Data" EntitySet="B_User_Data" />
-            <End Role="D_Draft_Process" EntitySet="D_Draft_Process" />
-          </AssociationSet>
-          <AssociationSet Name="FK_D_Draft_Process_D_Draft_Data" Association="Self.FK_D_Draft_Process_D_Draft_Data">
-            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
-            <End Role="D_Draft_Process" EntitySet="D_Draft_Process" />
-          </AssociationSet>
           <AssociationSet Name="FK_D_Draft_Review_B_User_Data" Association="Self.FK_D_Draft_Review_B_User_Data">
             <End Role="B_User_Data" EntitySet="B_User_Data" />
             <End Role="D_Draft_Review" EntitySet="D_Draft_Review" />
@@ -1181,6 +1284,22 @@
           <AssociationSet Name="FK_D_Draft_Review_D_Draft_Data" Association="Self.FK_D_Draft_Review_D_Draft_Data">
             <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
             <End Role="D_Draft_Review" EntitySet="D_Draft_Review" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Sort_B_Project_Sort" Association="Self.FK_D_Draft_Sort_B_Project_Sort">
+            <End Role="B_Project_Sort" EntitySet="B_Project_Sort" />
+            <End Role="D_Draft_Sort" EntitySet="D_Draft_Sort" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Sort_D_Draft_Data" Association="Self.FK_D_Draft_Sort_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Sort" EntitySet="D_Draft_Sort" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Type_B_Project_Type" Association="Self.FK_D_Draft_Type_B_Project_Type">
+            <End Role="B_Project_Type" EntitySet="B_Project_Type" />
+            <End Role="D_Draft_Type" EntitySet="D_Draft_Type" />
+          </AssociationSet>
+          <AssociationSet Name="FK_D_Draft_Type_D_Draft_Data" Association="Self.FK_D_Draft_Type_D_Draft_Data">
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+            <End Role="D_Draft_Type" EntitySet="D_Draft_Type" />
           </AssociationSet>
           <AssociationSet Name="FK_P_Part_Data_B_Part_Type" Association="Self.FK_P_Part_Data_B_Part_Type">
             <End Role="B_Part_Type" EntitySet="B_Part_Type" />
@@ -1268,6 +1387,8 @@
           <NavigationProperty Name="B_User_Project" Relationship="Self.FK_B_User_Project_B_Project_Data" FromRole="B_Project_Data" ToRole="B_User_Project" />
           <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Data_B_Project_Data" FromRole="B_Project_Data" ToRole="D_Draft_Data" />
           <NavigationProperty Name="B_Part_Type" Relationship="Self.B_Part_Project" FromRole="B_Project_Data" ToRole="B_Part_Type" />
+          <Property Name="PD_sort" Type="Byte" Nullable="false" />
+          <NavigationProperty Name="B_User_Process" Relationship="MLENModel.FK_B_User_Process_B_Project_Data" FromRole="B_Project_Data" ToRole="B_User_Process" />
         </EntityType>
         <EntityType Name="B_Project_Group">
           <Key>
@@ -1276,6 +1397,7 @@
           <Property Name="PG_idno" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="PG_name" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="B_Project_Data" Relationship="Self.FK_B_Project_Data_B_Project_Group" FromRole="B_Project_Group" ToRole="B_Project_Data" />
+          <Property Name="PG_sort" Type="Byte" Nullable="false" />
         </EntityType>
         <EntityType Name="B_User_Data">
           <Key>
@@ -1304,6 +1426,7 @@
           <NavigationProperty Name="B_User_Project" Relationship="Self.FK_B_User_Project_B_User_Data" FromRole="B_User_Data" ToRole="B_User_Project" />
           <NavigationProperty Name="D_Draft_Process" Relationship="Self.FK_D_Draft_Process_B_User_Data" FromRole="B_User_Data" ToRole="D_Draft_Process" />
           <NavigationProperty Name="D_Draft_Review" Relationship="Self.FK_D_Draft_Review_B_User_Data" FromRole="B_User_Data" ToRole="D_Draft_Review" />
+          <NavigationProperty Name="B_User_Process" Relationship="MLENModel.FK_B_User_Process_B_User_Data" FromRole="B_User_Data" ToRole="B_User_Process" />
         </EntityType>
         <EntityType Name="B_User_Kind">
           <Key>
@@ -1331,6 +1454,8 @@
           <Property Name="UP_user" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="AD_time" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="UP_time" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="B_Project_Data" Relationship="MLENModel.FK_B_User_Process_B_Project_Data" FromRole="B_User_Process" ToRole="B_Project_Data" />
+          <NavigationProperty Name="B_User_Data" Relationship="MLENModel.FK_B_User_Process_B_User_Data" FromRole="B_User_Process" ToRole="B_User_Data" />
         </EntityType>
         <EntityType Name="B_User_Project">
           <Key>
@@ -1376,6 +1501,13 @@
           <NavigationProperty Name="D_Draft_Process" Relationship="Self.FK_D_Draft_Process_D_Draft_Data" FromRole="D_Draft_Data" ToRole="D_Draft_Process" />
           <NavigationProperty Name="D_Draft_Review" Relationship="Self.FK_D_Draft_Review_D_Draft_Data" FromRole="D_Draft_Data" ToRole="D_Draft_Review" />
           <NavigationProperty Name="P_Part_Data" Relationship="Self.FK_P_Part_Data_D_Draft_Data" FromRole="D_Draft_Data" ToRole="P_Part_Data" />
+          <Property Name="UP_idno" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UP_chk1" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UP_chk2" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UP_user" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UP_time" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="B_Project_Sort" Relationship="MLENModel.D_Draft_Sort" FromRole="D_Draft_Data" ToRole="B_Project_Sort" />
+          <NavigationProperty Name="B_Project_Type" Relationship="MLENModel.D_Draft_Type" FromRole="D_Draft_Data" ToRole="B_Project_Type" />
         </EntityType>
         <EntityType Name="D_Draft_Data_AA">
           <Key>
@@ -1507,6 +1639,8 @@
           <Property Name="DC_situation" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="B_User_Data" Relationship="Self.FK_D_Draft_Review_B_User_Data" FromRole="D_Draft_Review" ToRole="B_User_Data" />
           <NavigationProperty Name="D_Draft_Data" Relationship="Self.FK_D_Draft_Review_D_Draft_Data" FromRole="D_Draft_Review" ToRole="D_Draft_Data" />
+          <Property Name="DR_mode" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="DR_situation" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="P_Part_Data">
           <Key>
@@ -1530,6 +1664,7 @@
           <NavigationProperty Name="P_Part_Data_TX" Relationship="Self.FK_P_Part_Data_TX_P_Part_Data" FromRole="P_Part_Data" ToRole="P_Part_Data_TX" />
           <NavigationProperty Name="P_Part_Data_VD" Relationship="Self.FK_P_Part_Data_VD_P_Part_Data" FromRole="P_Part_Data" ToRole="P_Part_Data_VD" />
           <NavigationProperty Name="P_Part_Data_VR" Relationship="Self.FK_P_Part_Data_VR_P_Part_Data" FromRole="P_Part_Data" ToRole="P_Part_Data_VR" />
+          <Property Name="DP_sort" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="P_Part_Data_FL">
           <Key>
@@ -2450,6 +2585,29 @@
             <Parameter Name="PD_idno" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="sp_upgraddiagrams" />
+          <EntitySet Name="B_Project_Rank" EntityType="MLENModel.B_Project_Rank" />
+          <EntitySet Name="B_Project_Sort" EntityType="MLENModel.B_Project_Sort" />
+          <EntitySet Name="B_Project_Type" EntityType="MLENModel.B_Project_Type" />
+          <AssociationSet Name="FK_B_User_Process_B_Project_Data" Association="MLENModel.FK_B_User_Process_B_Project_Data">
+            <End Role="B_Project_Data" EntitySet="B_Project_Data" />
+            <End Role="B_User_Process" EntitySet="B_User_Process" />
+          </AssociationSet>
+          <AssociationSet Name="FK_B_Project_Type_B_Project_Rank" Association="MLENModel.FK_B_Project_Type_B_Project_Rank">
+            <End Role="B_Project_Rank" EntitySet="B_Project_Rank" />
+            <End Role="B_Project_Type" EntitySet="B_Project_Type" />
+          </AssociationSet>
+          <AssociationSet Name="FK_B_User_Process_B_User_Data" Association="MLENModel.FK_B_User_Process_B_User_Data">
+            <End Role="B_User_Data" EntitySet="B_User_Data" />
+            <End Role="B_User_Process" EntitySet="B_User_Process" />
+          </AssociationSet>
+          <AssociationSet Name="D_Draft_Sort" Association="MLENModel.D_Draft_Sort">
+            <End Role="B_Project_Sort" EntitySet="B_Project_Sort" />
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+          </AssociationSet>
+          <AssociationSet Name="D_Draft_Type" Association="MLENModel.D_Draft_Type">
+            <End Role="B_Project_Type" EntitySet="B_Project_Type" />
+            <End Role="D_Draft_Data" EntitySet="D_Draft_Data" />
+          </AssociationSet>
         </EntityContainer>
         <ComplexType Name="sp_helpdiagramdefinition_Result">
           <Property Type="Int32" Name="version" Nullable="true" />
@@ -2462,6 +2620,82 @@
           <Property Type="String" Name="Owner" Nullable="true" MaxLength="128" />
           <Property Type="Int32" Name="OwnerID" Nullable="false" />
         </ComplexType>
+        <EntityType Name="B_Project_Rank">
+          <Key>
+            <PropertyRef Name="PR_idno" />
+          </Key>
+          <Property Name="PR_idno" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="PR_name" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="B_Project_Type" Relationship="MLENModel.FK_B_Project_Type_B_Project_Rank" FromRole="B_Project_Rank" ToRole="B_Project_Type" />
+        </EntityType>
+        <EntityType Name="B_Project_Sort">
+          <Key>
+            <PropertyRef Name="PS_idno" />
+          </Key>
+          <Property Name="PS_idno" Type="String" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="PS_name" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="MLENModel.D_Draft_Sort" FromRole="B_Project_Sort" ToRole="D_Draft_Data" />
+        </EntityType>
+        <EntityType Name="B_Project_Type">
+          <Key>
+            <PropertyRef Name="PT_idno" />
+          </Key>
+          <Property Name="PR_idno" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="PT_idno" Type="String" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="PT_name" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="B_Project_Rank" Relationship="MLENModel.FK_B_Project_Type_B_Project_Rank" FromRole="B_Project_Type" ToRole="B_Project_Rank" />
+          <NavigationProperty Name="D_Draft_Data" Relationship="MLENModel.D_Draft_Type" FromRole="B_Project_Type" ToRole="D_Draft_Data" />
+        </EntityType>
+        <Association Name="FK_B_User_Process_B_Project_Data">
+          <End Type="MLENModel.B_Project_Data" Role="B_Project_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="MLENModel.B_User_Process" Role="B_User_Process" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_Project_Data">
+              <PropertyRef Name="PD_idno" />
+            </Principal>
+            <Dependent Role="B_User_Process">
+              <PropertyRef Name="PD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_B_Project_Type_B_Project_Rank">
+          <End Type="MLENModel.B_Project_Rank" Role="B_Project_Rank" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="MLENModel.B_Project_Type" Role="B_Project_Type" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_Project_Rank">
+              <PropertyRef Name="PR_idno" />
+            </Principal>
+            <Dependent Role="B_Project_Type">
+              <PropertyRef Name="PR_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_B_User_Process_B_User_Data">
+          <End Type="MLENModel.B_User_Data" Role="B_User_Data" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="MLENModel.B_User_Process" Role="B_User_Process" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_User_Data">
+              <PropertyRef Name="UD_idno" />
+            </Principal>
+            <Dependent Role="B_User_Process">
+              <PropertyRef Name="UD_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="D_Draft_Sort">
+          <End Type="MLENModel.B_Project_Sort" Role="B_Project_Sort" Multiplicity="*" />
+          <End Type="MLENModel.D_Draft_Data" Role="D_Draft_Data" Multiplicity="*" />
+        </Association>
+        <Association Name="D_Draft_Type">
+          <End Type="MLENModel.B_Project_Type" Role="B_Project_Type" Multiplicity="*" />
+          <End Type="MLENModel.D_Draft_Data" Role="D_Draft_Data" Multiplicity="*" />
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -2495,6 +2729,7 @@
           <EntitySetMapping Name="B_Project_Data">
             <EntityTypeMapping TypeName="MLENModel.B_Project_Data">
               <MappingFragment StoreEntitySet="B_Project_Data">
+                <ScalarProperty Name="PD_sort" ColumnName="PD_sort" />
                 <ScalarProperty Name="PG_idno" ColumnName="PG_idno" />
                 <ScalarProperty Name="PD_idno" ColumnName="PD_idno" />
                 <ScalarProperty Name="PD_name" ColumnName="PD_name" />
@@ -2504,6 +2739,7 @@
           <EntitySetMapping Name="B_Project_Group">
             <EntityTypeMapping TypeName="MLENModel.B_Project_Group">
               <MappingFragment StoreEntitySet="B_Project_Group">
+                <ScalarProperty Name="PG_sort" ColumnName="PG_sort" />
                 <ScalarProperty Name="PG_idno" ColumnName="PG_idno" />
                 <ScalarProperty Name="PG_name" ColumnName="PG_name" />
               </MappingFragment>
@@ -2565,9 +2801,7 @@
               <MappingFragment StoreEntitySet="B_User_Project">
                 <ScalarProperty Name="PD_idno" ColumnName="PD_idno" />
                 <ScalarProperty Name="UD_idno" ColumnName="UD_idno" />
-                <ScalarProperty Name="AD_user" ColumnName="AD_user" />
                 <ScalarProperty Name="UP_user" ColumnName="UP_user" />
-                <ScalarProperty Name="AD_time" ColumnName="AD_time" />
                 <ScalarProperty Name="UP_time" ColumnName="UP_time" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -2575,14 +2809,17 @@
           <EntitySetMapping Name="D_Draft_Data">
             <EntityTypeMapping TypeName="MLENModel.D_Draft_Data">
               <MappingFragment StoreEntitySet="D_Draft_Data">
+                <ScalarProperty Name="UP_time" ColumnName="UP_time" />
+                <ScalarProperty Name="UP_user" ColumnName="UP_user" />
+                <ScalarProperty Name="UP_chk2" ColumnName="UP_chk2" />
+                <ScalarProperty Name="UP_chk1" ColumnName="UP_chk1" />
+                <ScalarProperty Name="UP_idno" ColumnName="UP_idno" />
                 <ScalarProperty Name="PD_idno" ColumnName="PD_idno" />
                 <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
                 <ScalarProperty Name="DD_shelf" ColumnName="DD_shelf" />
                 <ScalarProperty Name="DD_like" ColumnName="DD_like" />
                 <ScalarProperty Name="DD_look" ColumnName="DD_look" />
-                <ScalarProperty Name="AD_user" ColumnName="AD_user" />
-                <ScalarProperty Name="AD_time" ColumnName="AD_time" />
-              </MappingFragment>
+                </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="D_Draft_Data_AA">
@@ -2692,31 +2929,22 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="D_Draft_Process">
-            <EntityTypeMapping TypeName="MLENModel.D_Draft_Process">
-              <MappingFragment StoreEntitySet="D_Draft_Process">
-                <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
-                <ScalarProperty Name="UP_idno" ColumnName="UP_idno" />
-                <ScalarProperty Name="UP_chk1" ColumnName="UP_chk1" />
-                <ScalarProperty Name="UP_chk2" ColumnName="UP_chk2" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="D_Draft_Review">
             <EntityTypeMapping TypeName="MLENModel.D_Draft_Review">
               <MappingFragment StoreEntitySet="D_Draft_Review">
+                <ScalarProperty Name="DR_situation" ColumnName="DR_situation" />
+                <ScalarProperty Name="DR_mode" ColumnName="DR_mode" />
                 <ScalarProperty Name="DR_idno" ColumnName="DR_idno" />
                 <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
                 <ScalarProperty Name="UP_idno" ColumnName="UP_idno" />
                 <ScalarProperty Name="UP_time" ColumnName="UP_time" />
-                <ScalarProperty Name="DC_mode" ColumnName="DC_mode" />
-                <ScalarProperty Name="DC_situation" ColumnName="DC_situation" />
-              </MappingFragment>
+                </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="P_Part_Data">
             <EntityTypeMapping TypeName="MLENModel.P_Part_Data">
               <MappingFragment StoreEntitySet="P_Part_Data">
+                <ScalarProperty Name="DP_sort" ColumnName="DP_sort" />
                 <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
                 <ScalarProperty Name="DP_idno" ColumnName="DP_idno" />
                 <ScalarProperty Name="PT_idno" ColumnName="PT_idno" />
@@ -2853,14 +3081,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="TEMP">
-            <EntityTypeMapping TypeName="MLENModel.TEMP">
-              <MappingFragment StoreEntitySet="TEMP">
-                <ScalarProperty Name="SID" ColumnName="SID" />
-                <ScalarProperty Name="MSG" ColumnName="MSG" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <AssociationSetMapping Name="B_Function_Kind" TypeName="MLENModel.B_Function_Kind" StoreEntitySet="B_Function_Kind">
             <EndProperty Name="B_Function_Data">
               <ScalarProperty Name="FD_idno" ColumnName="FD_idno" />
@@ -2903,6 +3123,47 @@
           <FunctionImportMapping FunctionImportName="sp_renamediagram" FunctionName="MLENModel.Store.sp_renamediagram" />
           <FunctionImportMapping FunctionImportName="sp_Update_User" FunctionName="MLENModel.Store.sp_Update_User" />
           <FunctionImportMapping FunctionImportName="sp_upgraddiagrams" FunctionName="MLENModel.Store.sp_upgraddiagrams" />
+          <EntitySetMapping Name="B_Project_Rank">
+            <EntityTypeMapping TypeName="MLENModel.B_Project_Rank">
+              <MappingFragment StoreEntitySet="B_Project_Rank">
+                <ScalarProperty Name="PR_name" ColumnName="PR_name" />
+                <ScalarProperty Name="PR_idno" ColumnName="PR_idno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="B_Project_Sort">
+            <EntityTypeMapping TypeName="MLENModel.B_Project_Sort">
+              <MappingFragment StoreEntitySet="B_Project_Sort">
+                <ScalarProperty Name="PS_name" ColumnName="PS_name" />
+                <ScalarProperty Name="PS_idno" ColumnName="PS_idno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="B_Project_Type">
+            <EntityTypeMapping TypeName="MLENModel.B_Project_Type">
+              <MappingFragment StoreEntitySet="B_Project_Type">
+                <ScalarProperty Name="PT_name" ColumnName="PT_name" />
+                <ScalarProperty Name="PT_idno" ColumnName="PT_idno" />
+                <ScalarProperty Name="PR_idno" ColumnName="PR_idno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="D_Draft_Sort" TypeName="MLENModel.D_Draft_Sort" StoreEntitySet="D_Draft_Sort">
+            <EndProperty Name="D_Draft_Data">
+              <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+            </EndProperty>
+            <EndProperty Name="B_Project_Sort">
+              <ScalarProperty Name="PS_idno" ColumnName="PS_idno" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="D_Draft_Type" TypeName="MLENModel.D_Draft_Type" StoreEntitySet="D_Draft_Type">
+            <EndProperty Name="D_Draft_Data">
+              <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />
+            </EndProperty>
+            <EndProperty Name="B_Project_Type">
+              <ScalarProperty Name="PT_idno" ColumnName="PT_idno" />
+            </EndProperty>
+          </AssociationSetMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

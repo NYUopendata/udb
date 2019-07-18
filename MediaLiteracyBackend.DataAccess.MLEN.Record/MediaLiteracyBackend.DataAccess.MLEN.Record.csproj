@@ -68,6 +68,9 @@
       <DependentUpon>MLENRecord.edmx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="S_Log_Download.cs">
+      <DependentUpon>MLENRecord.tt</DependentUpon>
+    </Compile>
     <Compile Include="S_Log_Error.cs">
       <DependentUpon>MLENRecord.tt</DependentUpon>
     </Compile>

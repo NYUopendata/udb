@@ -21,6 +21,7 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public string UP_user { get; set; }
         public System.DateTime AD_time { get; set; }
         public System.DateTime UP_time { get; set; }
+        public short DP_sort { get; set; }
     
         public virtual B_Part_Type B_Part_Type { get; set; }
         public virtual D_Draft_Data D_Draft_Data { get; set; }

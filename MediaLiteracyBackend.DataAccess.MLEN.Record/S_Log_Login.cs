@@ -23,5 +23,6 @@ namespace MediaLiteracyBackend.DataAccess.MLEN.Record
         public string LL_platform { get; set; }
         public string LL_login { get; set; }
         public System.DateTime UP_time { get; set; }
+        public string SY_idno { get; set; }
     }
 }

@@ -66,6 +66,9 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public virtual DbSet<S_System_Server> S_System_Server { get; set; }
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<TEMP> TEMP { get; set; }
+        public virtual DbSet<B_Project_Rank> B_Project_Rank { get; set; }
+        public virtual DbSet<B_Project_Sort> B_Project_Sort { get; set; }
+        public virtual DbSet<B_Project_Type> B_Project_Type { get; set; }
     
         public virtual ObjectResult<string> sp_Add_User(string mIdno, string uK_idno, string uD_idno, string uD_upwd, string uD_name, string uD_sex, string uD_unit, string uD_title, string uD_phone, string uD_mail, string uD_ipv4, string uP_USER, string pD_idno)
         {

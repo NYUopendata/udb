@@ -22,5 +22,8 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public string UP_user { get; set; }
         public System.DateTime AD_time { get; set; }
         public System.DateTime UP_time { get; set; }
+    
+        public virtual B_Project_Data B_Project_Data { get; set; }
+        public virtual B_User_Data B_User_Data { get; set; }
     }
 }

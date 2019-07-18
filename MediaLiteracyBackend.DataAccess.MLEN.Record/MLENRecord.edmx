@@ -4,11 +4,21 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="MLEN_RecordModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="MLEN_RecordModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="S_Log_Download">
+          <Key>
+            <PropertyRef Name="LD_idno" />
+          </Key>
+          <Property Name="SY_idno" Type="varchar" MaxLength="1" />
+          <Property Name="LD_idno" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LD_svip" Type="varchar" MaxLength="15" />
+          <Property Name="LD_usip" Type="varchar" MaxLength="15" />
+        </EntityType>
         <EntityType Name="S_Log_Error">
           <Key>
             <PropertyRef Name="LE_idno" />
           </Key>
+          <Property Name="SY_idno" Type="varchar" MaxLength="1" />
           <Property Name="LE_idno" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="LE_clip" Type="varchar" MaxLength="15" Nullable="false" />
           <Property Name="LE_svip" Type="varchar" MaxLength="15" Nullable="false" />
@@ -24,6 +34,7 @@
           <Key>
             <PropertyRef Name="LL_idno" />
           </Key>
+          <Property Name="SY_idno" Type="varchar" MaxLength="1" />
           <Property Name="LL_idno" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="LL_lacc" Type="varchar" MaxLength="20" Nullable="false" />
           <Property Name="LL_lpwd" Type="varchar" MaxLength="50" Nullable="false" />
@@ -34,6 +45,12 @@
           <Property Name="LL_login" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UP_time" Type="datetime" Nullable="false" />
         </EntityType>
+        <!--產生期間發現錯誤:
+警告 6013: 資料表/檢視 'MLEN_Record.dbo.S_Log_Mail' 未定義主索引鍵，也無法推斷有效的主索引鍵。此資料表/檢視已被排除。如果要使用此實體，您必須檢閱您的結構描述，加入正確的索引鍵，並將它取消註解。
+        <EntityType Name="S_Log_Mail">
+          <Property Name="SY_idno" Type="nchar" MaxLength="10" />
+          <Property Name="LM_idno" Type="nchar" MaxLength="10" />
+        </EntityType>-->
         <EntityType Name="S_Operation">
           <Key>
             <PropertyRef Name="OL_SID" />
@@ -62,24 +79,24 @@
           <Property Name="UP_IP" Type="varchar" MaxLength="15" />
         </EntityType>
         <EntityContainer Name="MLEN_RecordModelStoreContainer">
+          <EntitySet Name="S_Log_Download" EntityType="Self.S_Log_Download" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="S_Log_Error" EntityType="Self.S_Log_Error" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="S_Log_Login" EntityType="Self.S_Log_Login" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="S_Operation" EntityType="Self.S_Operation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="S_Operation_Log" EntityType="Self.S_Operation_Log" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
-[S_Operation_Log].[OL_SID] AS [OL_SID], 
-[S_Operation_Log].[UP_user] AS [UP_user], 
-[S_Operation_Log].[OL_Type] AS [OL_Type], 
-[S_Operation_Log].[UD_idno] AS [UD_idno], 
-[S_Operation_Log].[OL_Description] AS [OL_Description], 
-[S_Operation_Log].[OL_Sys_Note] AS [OL_Sys_Note], 
-[S_Operation_Log].[UP_time] AS [UP_time], 
-[S_Operation_Log].[UP_IP] AS [UP_IP]
-FROM [dbo].[S_Operation_Log] AS [S_Operation_Log]</DefiningQuery>
+    [S_Operation_Log].[OL_SID] AS [OL_SID], 
+    [S_Operation_Log].[UP_user] AS [UP_user], 
+    [S_Operation_Log].[OL_Type] AS [OL_Type], 
+    [S_Operation_Log].[UD_idno] AS [UD_idno], 
+    [S_Operation_Log].[OL_Description] AS [OL_Description], 
+    [S_Operation_Log].[OL_Sys_Note] AS [OL_Sys_Note], 
+    [S_Operation_Log].[UP_time] AS [UP_time], 
+    [S_Operation_Log].[UP_IP] AS [UP_IP]
+    FROM [dbo].[S_Operation_Log] AS [S_Operation_Log]</DefiningQuery>
           </EntitySet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="MLEN_RecordModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -97,6 +114,7 @@ FROM [dbo].[S_Operation_Log] AS [S_Operation_Log]</DefiningQuery>
           <Property Name="LE_stackTrace" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="UP_user" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="UP_time" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="SY_idno" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="S_Log_Login">
           <Key>
@@ -111,6 +129,7 @@ FROM [dbo].[S_Operation_Log] AS [S_Operation_Log]</DefiningQuery>
           <Property Name="LL_platform" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="LL_login" Type="String" MaxLength="1" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="UP_time" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="SY_idno" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="S_Operation">
           <Key>
@@ -142,7 +161,17 @@ FROM [dbo].[S_Operation_Log] AS [S_Operation_Log]</DefiningQuery>
           <EntitySet Name="S_Log_Login" EntityType="Self.S_Log_Login" />
           <EntitySet Name="S_Operation" EntityType="Self.S_Operation" />
           <EntitySet Name="S_Operation_Log" EntityType="Self.S_Operation_Log" />
+          <EntitySet Name="S_Log_Download" EntityType="MLEN_RecordModel.S_Log_Download" />
         </EntityContainer>
+        <EntityType Name="S_Log_Download">
+          <Key>
+            <PropertyRef Name="LD_idno" />
+          </Key>
+          <Property Name="SY_idno" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="LD_idno" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LD_svip" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="LD_usip" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -152,6 +181,7 @@ FROM [dbo].[S_Operation_Log] AS [S_Operation_Log]</DefiningQuery>
           <EntitySetMapping Name="S_Log_Error">
             <EntityTypeMapping TypeName="MLEN_RecordModel.S_Log_Error">
               <MappingFragment StoreEntitySet="S_Log_Error">
+                <ScalarProperty Name="SY_idno" ColumnName="SY_idno" />
                 <ScalarProperty Name="LE_idno" ColumnName="LE_idno" />
                 <ScalarProperty Name="LE_clip" ColumnName="LE_clip" />
                 <ScalarProperty Name="LE_svip" ColumnName="LE_svip" />
@@ -168,6 +198,7 @@ FROM [dbo].[S_Operation_Log] AS [S_Operation_Log]</DefiningQuery>
           <EntitySetMapping Name="S_Log_Login">
             <EntityTypeMapping TypeName="MLEN_RecordModel.S_Log_Login">
               <MappingFragment StoreEntitySet="S_Log_Login">
+                <ScalarProperty Name="SY_idno" ColumnName="SY_idno" />
                 <ScalarProperty Name="LL_idno" ColumnName="LL_idno" />
                 <ScalarProperty Name="LL_lacc" ColumnName="LL_lacc" />
                 <ScalarProperty Name="LL_lpwd" ColumnName="LL_lpwd" />
@@ -206,6 +237,16 @@ FROM [dbo].[S_Operation_Log] AS [S_Operation_Log]</DefiningQuery>
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="S_Log_Download">
+            <EntityTypeMapping TypeName="MLEN_RecordModel.S_Log_Download">
+              <MappingFragment StoreEntitySet="S_Log_Download">
+                <ScalarProperty Name="LD_usip" ColumnName="LD_usip" />
+                <ScalarProperty Name="LD_svip" ColumnName="LD_svip" />
+                <ScalarProperty Name="LD_idno" ColumnName="LD_idno" />
+                <ScalarProperty Name="SY_idno" ColumnName="SY_idno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>
@@ -222,7 +263,7 @@ FROM [dbo].[S_Operation_Log] AS [S_Operation_Log]</DefiningQuery>
         <DesignerProperty Name="ValidateOnBuild" Value="true" />
         <DesignerProperty Name="EnablePluralization" Value="false" />
         <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
-        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="False" />
         <DesignerProperty Name="CodeGenerationStrategy" Value="無" />
       </DesignerInfoPropertySet>
     </Options>

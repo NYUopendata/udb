@@ -19,6 +19,8 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         {
             this.D_Draft_Review = new HashSet<D_Draft_Review>();
             this.P_Part_Data = new HashSet<P_Part_Data>();
+            this.B_Project_Sort = new HashSet<B_Project_Sort>();
+            this.B_Project_Type = new HashSet<B_Project_Type>();
         }
     
         public string PD_idno { get; set; }
@@ -28,6 +30,11 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public int DD_look { get; set; }
         public string AD_user { get; set; }
         public System.DateTime AD_time { get; set; }
+        public string UP_idno { get; set; }
+        public string UP_chk1 { get; set; }
+        public string UP_chk2 { get; set; }
+        public string UP_user { get; set; }
+        public System.DateTime UP_time { get; set; }
     
         public virtual B_Project_Data B_Project_Data { get; set; }
         public virtual D_Draft_Data_AA D_Draft_Data_AA { get; set; }
@@ -50,5 +57,9 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public virtual ICollection<D_Draft_Review> D_Draft_Review { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<P_Part_Data> P_Part_Data { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<B_Project_Sort> B_Project_Sort { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<B_Project_Type> B_Project_Type { get; set; }
     }
 }
