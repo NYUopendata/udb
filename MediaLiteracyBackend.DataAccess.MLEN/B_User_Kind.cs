@@ -18,6 +18,7 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public B_User_Kind()
         {
             this.B_User_Data = new HashSet<B_User_Data>();
+            this.B_Function_Kind2 = new HashSet<B_Function_Kind2>();
             this.B_Function_Data = new HashSet<B_Function_Data>();
         }
     
@@ -30,6 +31,8 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<B_User_Data> B_User_Data { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<B_Function_Kind2> B_Function_Kind2 { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<B_Function_Data> B_Function_Data { get; set; }
     }

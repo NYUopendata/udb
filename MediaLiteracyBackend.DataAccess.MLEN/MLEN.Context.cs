@@ -28,7 +28,6 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         }
     
         public virtual DbSet<B_Function_Data> B_Function_Data { get; set; }
-        public virtual DbSet<B_Function_Kind2> B_Function_Kind2 { get; set; }
         public virtual DbSet<B_Part_Type> B_Part_Type { get; set; }
         public virtual DbSet<B_Project_Data> B_Project_Data { get; set; }
         public virtual DbSet<B_Project_Group> B_Project_Group { get; set; }
@@ -36,7 +35,6 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public virtual DbSet<B_Project_Sort> B_Project_Sort { get; set; }
         public virtual DbSet<B_Project_Type> B_Project_Type { get; set; }
         public virtual DbSet<B_User_Data> B_User_Data { get; set; }
-        public virtual DbSet<B_User_Kind> B_User_Kind { get; set; }
         public virtual DbSet<B_User_Process> B_User_Process { get; set; }
         public virtual DbSet<B_User_Project> B_User_Project { get; set; }
         public virtual DbSet<D_Draft_Data> D_Draft_Data { get; set; }
@@ -68,6 +66,8 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public virtual DbSet<S_System_Default> S_System_Default { get; set; }
         public virtual DbSet<S_System_Server> S_System_Server { get; set; }
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
+        public virtual DbSet<B_User_Kind> B_User_Kind { get; set; }
+        public virtual DbSet<B_Function_Kind2> B_Function_Kind2 { get; set; }
     
         public virtual ObjectResult<string> sp_Add_User(string mIdno, string uK_idno, string uD_idno, string uD_upwd, string uD_name, string uD_sex, string uD_unit, string uD_title, string uD_phone, string uD_mail, string uD_ipv4, string uP_USER, string pD_idno)
         {

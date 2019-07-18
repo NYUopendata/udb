@@ -16,5 +16,7 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
     {
         public string FD_idno { get; set; }
         public string UK_idno { get; set; }
+    
+        public virtual B_User_Kind B_User_Kind { get; set; }
     }
 }
