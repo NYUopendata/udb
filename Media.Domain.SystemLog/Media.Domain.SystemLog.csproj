@@ -42,17 +42,29 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="MLEN\interface\ISystemLogMail.cs" />
+    <Compile Include="MLEN\interface\ISystemLogDownload.cs" />
     <Compile Include="MLEN\interface\ISystemLogLogin.cs" />
     <Compile Include="MLEN\interface\ISystemLogErrorMessage.cs" />
+    <Compile Include="MLEN\SystemLogMail.cs" />
+    <Compile Include="MLEN\SystemLogDownload.cs" />
     <Compile Include="MLEN\SystemLogLogin.cs" />
     <Compile Include="MLEN\SystemLogErrorMessage.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ServiceLayer\Interface\ISystemLogMailService.cs" />
+    <Compile Include="ServiceLayer\Interface\ISystemLogDownloadService.cs" />
     <Compile Include="ServiceLayer\Interface\ISystemLogLoginService.cs" />
     <Compile Include="ServiceLayer\Interface\ISystemLogErrorMessageService.cs" />
+    <Compile Include="ServiceLayer\PageParameter\SystemLogMailParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\SystemLogDownloadParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SystemLogLoginParameterRequest.cs" />
+    <Compile Include="ServiceLayer\SystemLogMailService.cs" />
+    <Compile Include="ServiceLayer\SystemLogDownloadService.cs" />
     <Compile Include="ServiceLayer\SystemLogLoginService.cs" />
     <Compile Include="ServiceLayer\SystemLogErrorMessageService.cs" />
     <Compile Include="ServiceLayer\PageParameter\SystemLogErrorMessageParameterRequest.cs" />
+    <Compile Include="ServiceLayer\ViewModel\SystemLogMailViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\SystemLogDownloadViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SystemLogLoginViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SystemLogErrorMessageViewModel.cs" />
   </ItemGroup>

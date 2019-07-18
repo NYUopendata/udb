@@ -157,6 +157,8 @@
     <Compile Include="Controllers\SystemAuthorityIdentityController.cs" />
     <Compile Include="Controllers\SystemAuthorityManagementController.cs" />
     <Compile Include="Controllers\SystemLogErrorMessageController.cs" />
+    <Compile Include="Controllers\SystemLogDownloadController.cs" />
+    <Compile Include="Controllers\SystemLogMailController.cs" />
     <Compile Include="Controllers\SystemLogLoginController.cs" />
     <Compile Include="Controllers\SystemSettingBaseController.cs" />
     <Compile Include="Controllers\SystemSettingMailController.cs" />
@@ -3772,6 +3774,10 @@
     <Content Include="Views\Report\SystemSetting\_PartialSystemSettingMailList.cshtml" />
     <Content Include="Views\Report\SystemAuthority\_PartialSystemAuthorityIdentityFunctionFilter.cshtml" />
     <Content Include="Views\Report\SystemAuthority\_PartialSystemAuthorityIdentityFunctionList.cshtml" />
+    <Content Include="Views\Report\SystemLog\_PartialSystemLogMailFilter.cshtml" />
+    <Content Include="Views\Report\SystemLog\_PartialSystemLogMailList.cshtml" />
+    <Content Include="Views\Report\SystemLog\_PartialSystemLogDownloadList.cshtml" />
+    <Content Include="Views\Report\SystemLog\_PartialSystemLogDownloadFilter.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
