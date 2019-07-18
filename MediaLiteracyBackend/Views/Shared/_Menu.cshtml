@@ -90,19 +90,35 @@
                 <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">功能權限:</h6>
-                        <a class="collapse-item" href="@Url.Action("Index","SystemAuthorityFunction")">功能資料維護</a>
-                        <a class="collapse-item" href="@Url.Action("Index","SystemAuthorityIdentity")">身份功能維護</a>
-                        <a class="collapse-item" href="@Url.Action("Index","SystemAuthorityManagement")">帳號管理</a>
+                        <a class="collapse-item" href="@Url.Action("Index","SystemAuthorityFunction")">系統功能維護</a>
+                        <a class="collapse-item" href="@Url.Action("Index","SystemAuthorityManagement")">人員帳號維護</a>
+                        <a class="collapse-item" href="@Url.Action("Index","SystemAuthorityIdentity")">權限類型維護</a>
+                        <a class="collapse-item" href="@Url.Action("Index","SystemAuthorityIdentityFunction")">權限對應功能</a>
                     </div>
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">系統設定:</h6>
-                        <a class="collapse-item" href="@Url.Action("Index","SystemSettingBase")">系統基本設定</a>
-                        <a class="collapse-item" href="@Url.Action("Index","SystemSettingMail")">系統郵寄設定</a>
+                        <a class="collapse-item" href="@Url.Action("Index","SystemSettingBase")">系統資料維護</a>
+                        <a class="collapse-item" href="@Url.Action("Index","SystemSettingMail")">系統位址維護</a>
+
                     </div>
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">系統記錄:</h6>
-                        <a class="collapse-item" href="@Url.Action("Index","SystemLogErrorMessage")">錯誤訊息記錄</a>
-                        <a class="collapse-item" href="@Url.Action("Index","SystemLogLogin")">系統登入記錄</a>
+                        <a class="collapse-item" href="@Url.Action("Index","SystemLogErrorMessage")">錯誤記錄查詢</a>
+                        <a class="collapse-item" href="@Url.Action("Index","SystemLogLogin")">登入記錄查詢</a>
+                        <a class="collapse-item" href="@Url.Action("Index","SystemLogDownload")">下載紀錄查詢</a>
+                        <a class="collapse-item" href="@Url.Action("Index","SystemLogMail")">郵寄紀錄查詢</a>
+                        <a class="collapse-item" href="@Url.Action("Index","SystemLogOperation")">作業記錄查詢</a>
+                    </div>
+
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">系統維護:</h6>
+                        <a class="collapse-item" href="@Url.Action("Index","SystemMaintainanceGroup")">網站大類維護</a>
+                        <a class="collapse-item" href="@Url.Action("Index","SystemMaintainanceData")">網站項目維護</a>
+                        <a class="collapse-item" href="@Url.Action("Index","SystemMaintainanceIdentity")">稿件對應身分</a>
+                        <a class="collapse-item" href="@Url.Action("Index","SystemMaintainanceIdentityType")">稿件身分類別</a>
+                        <a class="collapse-item" href="@Url.Action("Index","SystemMaintainanceSort")">稿件所屬分類</a>
+                        <a class="collapse-item" href="@Url.Action("Index","SystemMaintainanceContentType")">稿件內容類型</a>
+                        <a class="collapse-item" href="@Url.Action("Index","SystemMaintainanceProjectType")">稿件項目類型</a>
                     </div>
                 </div>
             </li>
