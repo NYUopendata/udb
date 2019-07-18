@@ -153,6 +153,7 @@
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\ReportController.cs" />
     <Compile Include="Controllers\SystemAuthorityFunctionController.cs" />
+    <Compile Include="Controllers\SystemAuthorityIdentityFunctionController.cs" />
     <Compile Include="Controllers\SystemAuthorityIdentityController.cs" />
     <Compile Include="Controllers\SystemAuthorityManagementController.cs" />
     <Compile Include="Controllers\SystemLogErrorMessageController.cs" />
@@ -175,6 +176,7 @@
     <Compile Include="Models\Form\Interface\IFilterAction.cs" />
     <Compile Include="Models\Form\Interface\IBaseAction.cs" />
     <Compile Include="Models\ReportController\ReportFormController.cs" />
+    <Compile Include="Models\ViewEngine\ReportBaseViewEngine.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -3584,7 +3586,6 @@
       <DependentUpon>Web.config</DependentUpon>
     </Content>
     <Content Include="Views\Web.config" />
-    <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Views\Shared\Error.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\Home\About.cshtml" />
@@ -3736,16 +3737,8 @@
     <Content Include="Scripts\sbadmin\vendor\jquery\jquery.min.map" />
     <Content Include="Scripts\sbadmin\vendor\jquery\jquery.slim.min.map" />
     <Content Include="Views\Home\Login.cshtml" />
-    <Content Include="Views\Report\Table.cshtml" />
     <Content Include="Views\Home\Error.cshtml" />
     <Content Include="Views\Shared\_Menu.cshtml" />
-    <Content Include="Views\SystemAuthorityFunction\Index.cshtml" />
-    <Content Include="Views\SystemAuthorityIdentity\Index.cshtml" />
-    <Content Include="Views\SystemAuthorityManagement\Index.cshtml" />
-    <Content Include="Views\SystemLogErrorMessage\Index.cshtml" />
-    <Content Include="Views\SystemLogLogin\Index.cshtml" />
-    <Content Include="Views\SystemSettingBase\Index.cshtml" />
-    <Content Include="Views\SystemSettingMail\Index.cshtml" />
     <Content Include="Views\Home\Register.cshtml" />
     <Content Include="Views\Home\ForgotPassword.cshtml" />
     <Content Include="Views\Shared\_ReportBasePage.cshtml" />
@@ -3759,28 +3752,29 @@
     <Content Include="Scripts\popper.js.map" />
     <Content Include="Scripts\popper-utils.min.js.map" />
     <Content Include="Scripts\popper-utils.js.map" />
-    <Content Include="Views\SystemLogErrorMessage\_PartialSystemLogErrorMessageFilter.cshtml" />
-    <Content Include="Views\SystemLogErrorMessage\_PartialSystemLogErrorMessageList.cshtml" />
+    <Content Include="Views\Report\SystemLog\_PartialSystemLogErrorMessageFilter.cshtml" />
+    <Content Include="Views\Report\SystemLog\_PartialSystemLogErrorMessageList.cshtml" />
     <Content Include="Views\Shared\_ResultFormGrid.cshtml" />
     <Content Include="Views\Shared\_LayoutFormFilter.cshtml" />
-    <Content Include="Views\SystemAuthorityFunction\_PartialSystemAuthorityFunctionList.cshtml" />
-    <Content Include="Views\SystemAuthorityFunction\_PartialSystemAuthorityFunctionFilter.cshtml" />
-    <Content Include="Views\SystemLogLogin\_PartialSystemLogLoginFilter.cshtml" />
-    <Content Include="Views\SystemLogLogin\_PartialSystemLogLoginList.cshtml" />
-    <Content Include="Views\SystemAuthorityIdentity\_PartialSystemAuthorityIdentityFilter.cshtml" />
-    <Content Include="Views\SystemAuthorityIdentity\_PartialSystemAuthorityIdentityList.cshtml" />
-    <Content Include="Views\SystemAuthorityManagement\_PartialSystemAuthorityManagementFilter.cshtml" />
-    <Content Include="Views\SystemAuthorityManagement\_PartialSystemAuthorityManagementList.cshtml" />
-    <Content Include="Views\SystemAuthorityFunction\_PartialSystemAuthorityFunctionAddNew.cshtml" />
-    <Content Include="Views\SystemAuthorityFunction\_PartialSystemAuthorityFunctionEdit.cshtml" />
-    <Content Include="Views\SystemSettingBase\_PartialSystemSettingBaseFilter.cshtml" />
-    <Content Include="Views\SystemSettingBase\_PartialSystemSettingBaseList.cshtml" />
-    <Content Include="Views\SystemSettingMail\_PartialSystemSettingMailFilter.cshtml" />
-    <Content Include="Views\SystemSettingMail\_PartialSystemSettingMailList.cshtml" />
+    <Content Include="Views\Report\SystemAuthority\_PartialSystemAuthorityFunctionList.cshtml" />
+    <Content Include="Views\Report\SystemAuthority\_PartialSystemAuthorityFunctionFilter.cshtml" />
+    <Content Include="Views\Report\SystemLog\_PartialSystemLogLoginFilter.cshtml" />
+    <Content Include="Views\Report\SystemLog\_PartialSystemLogLoginList.cshtml" />
+    <Content Include="Views\Report\SystemAuthority\_PartialSystemAuthorityIdentityFilter.cshtml" />
+    <Content Include="Views\Report\SystemAuthority\_PartialSystemAuthorityIdentityList.cshtml" />
+    <Content Include="Views\Report\SystemAuthority\_PartialSystemAuthorityManagementFilter.cshtml" />
+    <Content Include="Views\Report\SystemAuthority\_PartialSystemAuthorityManagementList.cshtml" />
+    <Content Include="Views\Report\SystemAuthority\_PartialSystemAuthorityFunctionAddNew.cshtml" />
+    <Content Include="Views\Report\SystemAuthority\_PartialSystemAuthorityFunctionEdit.cshtml" />
+    <Content Include="Views\Report\SystemSetting\_PartialSystemSettingBaseFilter.cshtml" />
+    <Content Include="Views\Report\SystemSetting\_PartialSystemSettingBaseList.cshtml" />
+    <Content Include="Views\Report\SystemSetting\_PartialSystemSettingMailFilter.cshtml" />
+    <Content Include="Views\Report\SystemSetting\_PartialSystemSettingMailList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Views\Default\" />
+    <Folder Include="Views\Report\SystemMaintainance\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

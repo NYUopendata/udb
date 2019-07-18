@@ -1,4 +1,5 @@
-﻿using System;
+﻿using OpenData.Models.ViewEngine;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -16,6 +17,12 @@ namespace MediaLiteracyBackend
 			FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
 			RouteConfig.RegisterRoutes(RouteTable.Routes);
 			BundleConfig.RegisterBundles(BundleTable.Bundles);
+
+
+			ViewEngines.Engines.Clear();// 全部清除
+			var customEngine = new ReportBaseViewEngine();
+			ViewEngines.Engines.Add(new ReportBaseViewEngine());
+
 		}
 	}
 }
