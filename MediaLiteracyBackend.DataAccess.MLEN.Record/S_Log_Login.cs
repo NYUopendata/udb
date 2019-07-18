@@ -14,15 +14,14 @@ namespace MediaLiteracyBackend.DataAccess.MLEN.Record
     
     public partial class S_Log_Login
     {
+        public string SY_idno { get; set; }
         public int LL_idno { get; set; }
         public string LL_lacc { get; set; }
-        public string LL_lpwd { get; set; }
         public string LL_svip { get; set; }
         public string LL_clip { get; set; }
         public string LL_browser { get; set; }
         public string LL_platform { get; set; }
         public string LL_login { get; set; }
         public System.DateTime UP_time { get; set; }
-        public string SY_idno { get; set; }
     }
 }

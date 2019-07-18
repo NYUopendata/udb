@@ -25,10 +25,11 @@ namespace MediaLiteracyBackend.DataAccess.MLEN.Record
             throw new UnintentionalCodeFirstException();
         }
     
+        public DbSet<S_Log_Download> S_Log_Download { get; set; }
         public DbSet<S_Log_Error> S_Log_Error { get; set; }
         public DbSet<S_Log_Login> S_Log_Login { get; set; }
+        public DbSet<S_Log_Mail> S_Log_Mail { get; set; }
         public DbSet<S_Operation> S_Operation { get; set; }
         public DbSet<S_Operation_Log> S_Operation_Log { get; set; }
-        public DbSet<S_Log_Download> S_Log_Download { get; set; }
     }
 }

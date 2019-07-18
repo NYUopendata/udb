@@ -14,6 +14,7 @@ namespace MediaLiteracyBackend.DataAccess.MLEN.Record
     
     public partial class S_Log_Error
     {
+        public string SY_idno { get; set; }
         public int LE_idno { get; set; }
         public string LE_clip { get; set; }
         public string LE_svip { get; set; }
@@ -24,6 +25,5 @@ namespace MediaLiteracyBackend.DataAccess.MLEN.Record
         public string LE_stackTrace { get; set; }
         public string UP_user { get; set; }
         public System.DateTime UP_time { get; set; }
-        public string SY_idno { get; set; }
     }
 }

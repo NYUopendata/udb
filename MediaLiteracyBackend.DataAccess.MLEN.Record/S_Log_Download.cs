@@ -16,7 +16,11 @@ namespace MediaLiteracyBackend.DataAccess.MLEN.Record
     {
         public string SY_idno { get; set; }
         public int LD_idno { get; set; }
+        public string LD_clip { get; set; }
         public string LD_svip { get; set; }
-        public string LD_usip { get; set; }
+        public string LD_kind { get; set; }
+        public string LD_form { get; set; }
+        public string UP_user { get; set; }
+        public System.DateTime UP_time { get; set; }
     }
 }
