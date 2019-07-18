@@ -3770,6 +3770,8 @@
     <Content Include="Views\Report\SystemSetting\_PartialSystemSettingBaseList.cshtml" />
     <Content Include="Views\Report\SystemSetting\_PartialSystemSettingMailFilter.cshtml" />
     <Content Include="Views\Report\SystemSetting\_PartialSystemSettingMailList.cshtml" />
+    <Content Include="Views\Report\SystemAuthority\_PartialSystemAuthorityIdentityFunctionFilter.cshtml" />
+    <Content Include="Views\Report\SystemAuthority\_PartialSystemAuthorityIdentityFunctionList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

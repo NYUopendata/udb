@@ -42,22 +42,28 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="MLEN\interface\ISystemAuthorityIdentityFunction.cs" />
     <Compile Include="MLEN\interface\ISystemAuthorityManagement.cs" />
     <Compile Include="MLEN\interface\ISystemAuthorityIdentity.cs" />
     <Compile Include="MLEN\interface\ISystemAuthorityFunction.cs" />
+    <Compile Include="MLEN\SystemAuthorityIdentityFunction.cs" />
     <Compile Include="MLEN\SystemAuthorityManagement.cs" />
     <Compile Include="MLEN\SystemAuthorityIdentity.cs" />
     <Compile Include="MLEN\SystemAuthorityFunction.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ServiceLayer\Interface\SystemAuthorityIdentityFunctionService.cs" />
     <Compile Include="ServiceLayer\Interface\ISystemAuthorityManagementService.cs" />
     <Compile Include="ServiceLayer\Interface\ISystemAuthorityIdentityService.cs" />
     <Compile Include="ServiceLayer\Interface\ISystemAuthorityFunctionService.cs" />
+    <Compile Include="ServiceLayer\PageParameter\SystemAuthorityIdentityFunctionRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SystemAuthorityManagementRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SystemAuthorityIdentityRequest.cs" />
+    <Compile Include="ServiceLayer\SystemAuthorityIdentityFunctionService.cs" />
     <Compile Include="ServiceLayer\SystemAuthorityManagementService.cs" />
     <Compile Include="ServiceLayer\SystemAuthorityIdentityService.cs" />
     <Compile Include="ServiceLayer\SystemAuthorityFunctionService.cs" />
     <Compile Include="ServiceLayer\PageParameter\SystemAuthorityFunctionParameterRequest.cs" />
+    <Compile Include="ServiceLayer\ViewModel\SystemAuthorityIdentityFunctionViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SystemAuthorityManagementViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SystemAuthorityIdentityViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SystemAuthorityFunctionViewModel.cs" />
