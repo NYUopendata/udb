@@ -14,14 +14,12 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
     
     public partial class D_Draft_Review
     {
-        public long DR_idno { get; set; }
         public long DD_idno { get; set; }
-        public string UP_idno { get; set; }
-        public System.DateTime UP_time { get; set; }
-        public string DC_mode { get; set; }
-        public string DC_situation { get; set; }
+        public long DR_idno { get; set; }
         public string DR_mode { get; set; }
         public string DR_situation { get; set; }
+        public string UP_idno { get; set; }
+        public System.DateTime UP_time { get; set; }
     
         public virtual B_User_Data B_User_Data { get; set; }
         public virtual D_Draft_Data D_Draft_Data { get; set; }

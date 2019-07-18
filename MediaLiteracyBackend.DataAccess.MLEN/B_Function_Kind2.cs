@@ -12,9 +12,9 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
     using System;
     using System.Collections.Generic;
     
-    public partial class TEMP
+    public partial class B_Function_Kind2
     {
-        public int SID { get; set; }
-        public string MSG { get; set; }
+        public string FD_idno { get; set; }
+        public string UK_idno { get; set; }
     }
 }

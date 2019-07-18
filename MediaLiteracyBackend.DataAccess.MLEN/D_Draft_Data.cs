@@ -25,16 +25,14 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
     
         public string PD_idno { get; set; }
         public long DD_idno { get; set; }
-        public string DD_shelf { get; set; }
-        public int DD_like { get; set; }
-        public int DD_look { get; set; }
-        public string AD_user { get; set; }
-        public System.DateTime AD_time { get; set; }
         public string UP_idno { get; set; }
         public string UP_chk1 { get; set; }
         public string UP_chk2 { get; set; }
+        public string DD_shelf { get; set; }
         public string UP_user { get; set; }
         public System.DateTime UP_time { get; set; }
+        public int DD_like { get; set; }
+        public int DD_look { get; set; }
     
         public virtual B_Project_Data B_Project_Data { get; set; }
         public virtual D_Draft_Data_AA D_Draft_Data_AA { get; set; }
@@ -52,7 +50,6 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public virtual D_Draft_Data_ED D_Draft_Data_ED { get; set; }
         public virtual D_Draft_Data_FA D_Draft_Data_FA { get; set; }
         public virtual D_Draft_Data_FB D_Draft_Data_FB { get; set; }
-        public virtual D_Draft_Process D_Draft_Process { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<D_Draft_Review> D_Draft_Review { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
