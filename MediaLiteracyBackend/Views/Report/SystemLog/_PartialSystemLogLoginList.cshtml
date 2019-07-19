@@ -31,14 +31,15 @@
             <thead>
                 <tr role="row">
                     <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.SY_idno)
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.LL_idno)
                     </th>
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.LL_lacc)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.LL_lpwd)
-                    </th>
+
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.LL_svip)
                     </th>
@@ -62,7 +63,7 @@
                         </span>
                     </th>
 
-            </thead>
+</thead>
             <tbody>
                 @if (Model.DataList != null)
                 {
@@ -76,45 +77,46 @@
                     {
                         foreach (var item in Model.DataList.ToList())
                         {
-                            <tr role="row">
-                                <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.LL_idno)
-                                </td>
-                                <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.LL_lacc)
-                                </td>
-                                <td class="text-left">
-                                    @Html.DisplayFor(modelItem => item.LL_lpwd)
-                                </td>
-                                <td class="text-left">
-                                    @Html.DisplayFor(modelItem => item.LL_svip)
-                                </td>
-                                <td class="text-left">
-                                    @Html.DisplayFor(modelItem => item.LL_clip)
-                                </td>
-                                <td class="text-left">
-                                    @Html.DisplayFor(modelItem => item.LL_brower)
-                                </td>
-                                <td class="text-left">
-                                    @Html.DisplayFor(modelItem => item.LL_plattform)
-                                </td>
-                                <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.LL_login)
-                                </td>
-                                <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.UP_time)
-                                    @*@String.Format("{0:#,##0}", item.UP_time)*@
-                                </td>
-                                <td class="text-right">
-                                    <a href="#" class="btn btn-default">
-                                        <i class="glyphicon glyphicon-pencil"></i>
-                                    </a>
-                                    <a href="#" class="btn btn-danger">
-                                        <i class="fas fa-trash"></i>
-                                    </a>
-                                </td>
+                        <tr role="row">
+                            <td class="text-left">
+                                @Html.DisplayFor(modelItem => item.SY_idno)
+                            </td>
+                            <td class="text-right">
+                                @Html.DisplayFor(modelItem => item.LL_idno)
+                            </td>
+                            <td class="text-right">
+                                @Html.DisplayFor(modelItem => item.LL_lacc)
+                            </td>
 
-                            </tr>
+                            <td class="text-left">
+                                @Html.DisplayFor(modelItem => item.LL_svip)
+                            </td>
+                            <td class="text-left">
+                                @Html.DisplayFor(modelItem => item.LL_clip)
+                            </td>
+                            <td class="text-left">
+                                @Html.DisplayFor(modelItem => item.LL_brower)
+                            </td>
+                            <td class="text-left">
+                                @Html.DisplayFor(modelItem => item.LL_plattform)
+                            </td>
+                            <td class="text-right">
+                                @Html.DisplayFor(modelItem => item.LL_login)
+                            </td>
+                            <td class="text-right">
+                                @Html.DisplayFor(modelItem => item.UP_time)
+                                @*@String.Format("{0:#,##0}", item.UP_time)*@
+                            </td>
+                            <td class="text-right">
+                                <a href="#" class="btn btn-default">
+                                    <i class="glyphicon glyphicon-pencil"></i>
+                                </a>
+                                <a href="#" class="btn btn-danger">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+
+                        </tr>
                         }
                     }
 

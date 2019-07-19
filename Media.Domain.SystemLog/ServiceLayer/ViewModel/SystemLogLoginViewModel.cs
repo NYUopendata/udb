@@ -10,7 +10,7 @@ namespace Media.Domain.SystemLog.ServiceLayer.ViewModel
     public class SystemLogLoginViewModel
 	{
 		[Display(Name = "系統編號")]
-		public int SY_idno { get; set; }
+		public string SY_idno { get; set; }
 
 		[Display(Name = "登入編號")]
         public int LL_idno { get; set; }
