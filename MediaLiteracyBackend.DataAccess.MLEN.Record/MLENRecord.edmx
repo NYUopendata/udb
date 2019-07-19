@@ -115,10 +115,10 @@
         <EntityContainer Name="MLEN_RecordEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="S_Log_Download" EntityType="MLEN_RecordModel.S_Log_Download" />
           <EntitySet Name="S_Log_Error" EntityType="MLEN_RecordModel.S_Log_Error" />
-          <EntitySet Name="S_Log_Login" EntityType="MLEN_RecordModel.S_Log_Login" />
           <EntitySet Name="S_Log_Mail" EntityType="MLEN_RecordModel.S_Log_Mail" />
           <EntitySet Name="S_Operation" EntityType="MLEN_RecordModel.S_Operation" />
           <EntitySet Name="S_Operation_Log" EntityType="MLEN_RecordModel.S_Operation_Log" />
+          <EntitySet Name="S_Log_Login" EntityType="MLEN_RecordModel.S_Log_Login" />
         </EntityContainer>
         <EntityType Name="S_Log_Download">
           <Key>
@@ -147,20 +147,6 @@
           <Property Name="LE_message" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="LE_stackTrace" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="UP_user" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="UP_time" Type="DateTime" Nullable="false" Precision="3" />
-        </EntityType>
-        <EntityType Name="S_Log_Login">
-          <Key>
-            <PropertyRef Name="LL_idno" />
-          </Key>
-          <Property Name="SY_idno" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="LL_idno" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="LL_lacc" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="LL_svip" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
-          <Property Name="LL_clip" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
-          <Property Name="LL_browser" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="LL_platform" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="LL_login" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UP_time" Type="DateTime" Nullable="false" Precision="3" />
         </EntityType>
         <EntityType Name="S_Log_Mail">
@@ -202,6 +188,20 @@
           <Property Name="UP_time" Type="DateTime" Precision="3" />
           <Property Name="UP_IP" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
         </EntityType>
+        <EntityType Name="S_Log_Login">
+          <Key>
+            <PropertyRef Name="LL_idno" />
+          </Key>
+          <Property Name="SY_idno" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="LL_idno" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LL_lacc" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="LL_svip" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="LL_clip" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="LL_browser" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LL_platform" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="LL_login" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UP_time" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -235,21 +235,6 @@
                 <ScalarProperty Name="LE_svip" ColumnName="LE_svip" />
                 <ScalarProperty Name="LE_clip" ColumnName="LE_clip" />
                 <ScalarProperty Name="LE_idno" ColumnName="LE_idno" />
-                <ScalarProperty Name="SY_idno" ColumnName="SY_idno" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="S_Log_Login">
-            <EntityTypeMapping TypeName="MLEN_RecordModel.S_Log_Login">
-              <MappingFragment StoreEntitySet="S_Log_Login">
-                <ScalarProperty Name="UP_time" ColumnName="UP_time" />
-                <ScalarProperty Name="LL_login" ColumnName="LL_login" />
-                <ScalarProperty Name="LL_platform" ColumnName="LL_platform" />
-                <ScalarProperty Name="LL_browser" ColumnName="LL_browser" />
-                <ScalarProperty Name="LL_clip" ColumnName="LL_clip" />
-                <ScalarProperty Name="LL_svip" ColumnName="LL_svip" />
-                <ScalarProperty Name="LL_lacc" ColumnName="LL_lacc" />
-                <ScalarProperty Name="LL_idno" ColumnName="LL_idno" />
                 <ScalarProperty Name="SY_idno" ColumnName="SY_idno" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -292,6 +277,21 @@
                 <ScalarProperty Name="OL_Type" ColumnName="OL_Type" />
                 <ScalarProperty Name="UP_user" ColumnName="UP_user" />
                 <ScalarProperty Name="OL_SID" ColumnName="OL_SID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="S_Log_Login">
+            <EntityTypeMapping TypeName="MLEN_RecordModel.S_Log_Login">
+              <MappingFragment StoreEntitySet="S_Log_Login">
+                <ScalarProperty Name="UP_time" ColumnName="UP_time" />
+                <ScalarProperty Name="LL_login" ColumnName="LL_login" />
+                <ScalarProperty Name="LL_platform" ColumnName="LL_platform" />
+                <ScalarProperty Name="LL_browser" ColumnName="LL_browser" />
+                <ScalarProperty Name="LL_clip" ColumnName="LL_clip" />
+                <ScalarProperty Name="LL_svip" ColumnName="LL_svip" />
+                <ScalarProperty Name="LL_lacc" ColumnName="LL_lacc" />
+                <ScalarProperty Name="LL_idno" ColumnName="LL_idno" />
+                <ScalarProperty Name="SY_idno" ColumnName="SY_idno" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
