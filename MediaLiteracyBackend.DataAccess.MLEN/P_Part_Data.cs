@@ -23,7 +23,6 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public System.DateTime AD_time { get; set; }
         public System.DateTime UP_time { get; set; }
     
-        public virtual B_Part_Type B_Part_Type { get; set; }
         public virtual D_Draft_Data D_Draft_Data { get; set; }
         public virtual P_Part_Data_FL P_Part_Data_FL { get; set; }
         public virtual P_Part_Data_IG P_Part_Data_IG { get; set; }
@@ -33,5 +32,6 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public virtual P_Part_Data_TX P_Part_Data_TX { get; set; }
         public virtual P_Part_Data_VD P_Part_Data_VD { get; set; }
         public virtual P_Part_Data_VR P_Part_Data_VR { get; set; }
+        public virtual B_Part_Type B_Part_Type { get; set; }
     }
 }

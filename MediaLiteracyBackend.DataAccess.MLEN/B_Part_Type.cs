@@ -18,7 +18,6 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public B_Part_Type()
         {
             this.P_Part_Data = new HashSet<P_Part_Data>();
-            this.B_Project_Data = new HashSet<B_Project_Data>();
         }
     
         public string PT_idno { get; set; }
@@ -26,7 +25,5 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<P_Part_Data> P_Part_Data { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<B_Project_Data> B_Project_Data { get; set; }
     }
 }

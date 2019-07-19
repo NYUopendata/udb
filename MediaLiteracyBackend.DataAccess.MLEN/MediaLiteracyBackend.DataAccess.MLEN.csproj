@@ -46,7 +46,7 @@
     <Compile Include="B_Function_Data.cs">
       <DependentUpon>MLEN.tt</DependentUpon>
     </Compile>
-    <Compile Include="B_Function_Kind.cs">
+    <Compile Include="B_Part_Project.cs">
       <DependentUpon>MLEN.tt</DependentUpon>
     </Compile>
     <Compile Include="B_Part_Type.cs">

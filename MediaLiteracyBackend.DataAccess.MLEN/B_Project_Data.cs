@@ -20,7 +20,6 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
             this.B_User_Process = new HashSet<B_User_Process>();
             this.B_User_Project = new HashSet<B_User_Project>();
             this.D_Draft_Data = new HashSet<D_Draft_Data>();
-            this.B_Part_Type = new HashSet<B_Part_Type>();
         }
     
         public string PG_idno { get; set; }
@@ -35,7 +34,5 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public virtual ICollection<B_User_Project> B_User_Project { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<D_Draft_Data> D_Draft_Data { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<B_Part_Type> B_Part_Type { get; set; }
     }
 }

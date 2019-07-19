@@ -37,10 +37,9 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public string UD_rkey { get; set; }
         public string UD_level_ID { get; set; }
         public Nullable<byte> UD_level_NO { get; set; }
-        public string UD_status { get; set; }
-        public string UD_user { get; set; }
-        public Nullable<System.DateTime> UD_time { get; set; }
-        public string UD_helper { get; set; }
+        public string UD_mode { get; set; }
+        public string UP_user { get; set; }
+        public Nullable<System.DateTime> UP_time { get; set; }
     
         public virtual B_User_Kind B_User_Kind { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
