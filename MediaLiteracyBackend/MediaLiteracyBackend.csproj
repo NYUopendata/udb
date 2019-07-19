@@ -162,6 +162,7 @@
     <Compile Include="Controllers\SystemAuthorityManagementController.cs" />
     <Compile Include="Controllers\SystemLogErrorMessageController.cs" />
     <Compile Include="Controllers\SystemLogDownloadController.cs" />
+    <Compile Include="Controllers\SystemLogOperationController.cs" />
     <Compile Include="Controllers\SystemLogMailController.cs" />
     <Compile Include="Controllers\SystemLogLoginController.cs" />
     <Compile Include="Controllers\SystemMaintainanceData.cs" />
@@ -3803,6 +3804,8 @@
     <Content Include="Views\Report\SystemMaintainance\_PartialSystemMaintainanceDataList.cshtml" />
     <Content Include="Views\Report\SystemMaintainance\_PartialSystemMaintainanceProjectTypeList.cshtml" />
     <Content Include="Views\Report\SystemMaintainance\_PartialSystemMaintainanceProjectTypeFilter.cshtml" />
+    <Content Include="Views\Report\SystemLog\_PartialSystemLogOperationFilter.cshtml" />
+    <Content Include="Views\Report\SystemLog\_PartialSystemLogOperationList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
