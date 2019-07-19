@@ -9,31 +9,34 @@ namespace Media.Domain.SystemLog.ServiceLayer.ViewModel
 {
     public class SystemLogLoginViewModel
 	{
-        [Display(Name = "id")]
+		[Display(Name = "系統編號")]
+		public int SY_idno { get; set; }
+
+		[Display(Name = "登入編號")]
         public int LL_idno { get; set; }
 
-        [Display(Name = "sip")]
+        [Display(Name = "登入帳號")]
         public string LL_lacc { get; set; }
 		        
-        [Display(Name = "LL_lpwd")]
-        public string LL_lpwd { get; set; }
+        //[Display(Name = "LL_lpwd")]
+        //public string LL_lpwd { get; set; }
 
-        [Display(Name = "LL_svip")]
+        [Display(Name = "伺服器位址")]
         public string LL_svip { get; set; }
 
-        [Display(Name = "LL_clip")]
+        [Display(Name = "使用端位址")]
         public string LL_clip { get; set; }
 
-        [Display(Name = "LL_brower")]
+        [Display(Name = "使用瀏覽器")]
         public string LL_brower { get; set; }
 
-        [Display(Name = "LL_plattform")]
+        [Display(Name = "使用端系統")]
         public string LL_plattform { get; set; }
 
-        [Display(Name = "LL_login")]
+        [Display(Name = "登入狀況")]
         public string LL_login { get; set; }
 
-        [Display(Name = "UpdateTime")]
+        [Display(Name = "登入時間")]
         public DateTime UP_time { get; set; }
 
         

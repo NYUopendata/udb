@@ -9,37 +9,37 @@ namespace Media.Domain.SystemAuthority.ServiceLayer.ViewModel
 {
     public class SystemAuthorityFunctionViewModel
 	{
-        [Display(Name = "SY_idno")]
+        [Display(Name = "系統編號")]
         public string SY_idno { get; set; }
 
-        [Display(Name = "FD_idno")]
+        [Display(Name = "功能編號")]
         public string FD_idno { get; set; }
 
         /// <summary>
         /// 學校識別碼
         /// </summary>
-        [Display(Name = "FD_with")]
+        [Display(Name = "功能從屬")]
         public string FD_with { get; set; }
 
-        [Display(Name = "功能")]
+        [Display(Name = "功能名稱")]
         public string FD_name { get; set; }
 
-        [Display(Name = "FD_link")]
+        [Display(Name = "功能連結")]
         public string FD_link { get; set; }
 
-        [Display(Name = "FD_icon")]
+        [Display(Name = "功能圖標")]
         public string FD_icon { get; set; }
 
-        [Display(Name = "AD_user")]
+        [Display(Name = "建立人員")]
         public string AD_user { get; set; }
 
-        [Display(Name = "UP_user")]
+        [Display(Name = "異動人員")]
         public string UP_user { get; set; }
 
-        [Display(Name = "AD_time")]
+        [Display(Name = "建立時間")]
         public DateTime AD_time { get; set; }
 
-        [Display(Name = "UP_time")]
+        [Display(Name = "異動時間")]
         public DateTime UP_time { get; set; }
        
     }

@@ -9,34 +9,38 @@ namespace Media.Domain.SystemLog.ServiceLayer.ViewModel
 {
     public class SystemLogErrorMessageViewModel
 	{
-        [Display(Name = "cip")]
+		[Display(Name = "系統編號")]
+		public string SY_idno { get; set; }
+
+		[Display(Name = "錯誤編號")]
+		public string LE_idno { get; set; }
+
+		[Display(Name = "錯誤功能")]
+		public string LE_source { get; set; }
+
+		[Display(Name = "使用端位址")]
         public string LE_clip { get; set; }
 
-        [Display(Name = "sip")]
+        [Display(Name = "伺服器位址")]
         public string LE_svip { get; set; }
 
-        /// <summary>
-        /// 學校識別碼
-        /// </summary>
-        [Display(Name = "LE_source")]
-        public string LE_source { get; set; }
-
-        [Display(Name = "browser")]
+      
+        [Display(Name = "使用瀏覽器")]
         public string LE_browser { get; set; }
 
-        [Display(Name = "platform")]
+        [Display(Name = "使用端系統")]
         public string LE_platform { get; set; }
 
-        [Display(Name = "message")]
+        [Display(Name = "錯誤訊息")]
         public string LE_message { get; set; }
 
-        [Display(Name = "stackTrace")]
+        [Display(Name = "錯誤堆疊")]
         public string LE_stackTrace { get; set; }
 
-        [Display(Name = "UpdateUser")]
+        [Display(Name = "異動人員")]
         public string UP_user { get; set; }
 
-        [Display(Name = "UpdateTime")]
+        [Display(Name = "異動時間")]
         public DateTime UP_time { get; set; }
 
         
