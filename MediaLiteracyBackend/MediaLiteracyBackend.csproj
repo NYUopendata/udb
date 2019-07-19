@@ -164,6 +164,13 @@
     <Compile Include="Controllers\SystemLogDownloadController.cs" />
     <Compile Include="Controllers\SystemLogMailController.cs" />
     <Compile Include="Controllers\SystemLogLoginController.cs" />
+    <Compile Include="Controllers\SystemMaintainanceData.cs" />
+    <Compile Include="Controllers\SystemMaintainanceIdentityController.cs" />
+    <Compile Include="Controllers\SystemMaintainanceIdentityTypeController.cs" />
+    <Compile Include="Controllers\SystemMaintainanceSortController.cs" />
+    <Compile Include="Controllers\SystemMaintainanceContentTypeController.cs" />
+    <Compile Include="Controllers\SystemMaintainanceProjectTypeController.cs" />
+    <Compile Include="Controllers\SystemMaintainanceGroupController.cs" />
     <Compile Include="Controllers\SystemSettingBaseController.cs" />
     <Compile Include="Controllers\SystemSettingMailController.cs" />
     <Compile Include="Global.asax.cs">
@@ -3782,11 +3789,24 @@
     <Content Include="Views\Report\SystemLog\_PartialSystemLogMailList.cshtml" />
     <Content Include="Views\Report\SystemLog\_PartialSystemLogDownloadList.cshtml" />
     <Content Include="Views\Report\SystemLog\_PartialSystemLogDownloadFilter.cshtml" />
+    <Content Include="Views\Report\SystemMaintainance\_PartialSystemMaintainanceGroupFilter.cshtml" />
+    <Content Include="Views\Report\SystemMaintainance\_PartialSystemMaintainanceGroupList.cshtml" />
+    <Content Include="Views\Report\SystemMaintainance\_PartialSystemMaintainanceContentTypeFilter.cshtml" />
+    <Content Include="Views\Report\SystemMaintainance\_PartialSystemMaintainanceContentTypeList.cshtml" />
+    <Content Include="Views\Report\SystemMaintainance\_PartialSystemMaintainanceDataFilter.cshtml" />
+    <Content Include="Views\Report\SystemMaintainance\_PartialSystemMaintainanceIdentityList.cshtml" />
+    <Content Include="Views\Report\SystemMaintainance\_PartialSystemMaintainanceIdentityFilter.cshtml" />
+    <Content Include="Views\Report\SystemMaintainance\_PartialSystemMaintainanceIdentityTypeList.cshtml" />
+    <Content Include="Views\Report\SystemMaintainance\_PartialSystemMaintainanceIdentityTypeFilter.cshtml" />
+    <Content Include="Views\Report\SystemMaintainance\_PartialSystemMaintainanceSortList.cshtml" />
+    <Content Include="Views\Report\SystemMaintainance\_PartialSystemMaintainanceSortFilter.cshtml" />
+    <Content Include="Views\Report\SystemMaintainance\_PartialSystemMaintainanceDataList.cshtml" />
+    <Content Include="Views\Report\SystemMaintainance\_PartialSystemMaintainanceProjectTypeList.cshtml" />
+    <Content Include="Views\Report\SystemMaintainance\_PartialSystemMaintainanceProjectTypeFilter.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Views\Default\" />
-    <Folder Include="Views\Report\SystemMaintainance\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -3817,6 +3837,10 @@
     <ProjectReference Include="..\Media.Domain.SystemLog\Media.Domain.SystemLog.csproj">
       <Project>{22502a1e-59ea-4922-b7e4-cc0107aa6465}</Project>
       <Name>Media.Domain.SystemLog</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Media.Domain.SystemMaintainance\Media.Domain.SystemMaintainance.csproj">
+      <Project>{9fd8e6e9-0e98-4f27-9e40-b38fb3eb1875}</Project>
+      <Name>Media.Domain.SystemMaintainance</Name>
     </ProjectReference>
     <ProjectReference Include="..\Media.Domain.SystemSetting\Media.Domain.SystemSetting.csproj">
       <Project>{f00bc8dc-7045-4850-be04-51badf136659}</Project>
