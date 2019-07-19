@@ -426,20 +426,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_B_Function_Kind_B_Funciton_Data">
-          <End Role="B_Function_Data" Type="Self.B_Function_Data" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Role="B_Function_Kind" Type="Self.B_Function_Kind" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="B_Function_Data">
-              <PropertyRef Name="FD_idno" />
-            </Principal>
-            <Dependent Role="B_Function_Kind">
-              <PropertyRef Name="FD_idno" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_B_Function_Kind_B_User_Kind">
           <End Role="B_User_Kind" Type="Self.B_User_Kind" Multiplicity="1">
             <OnDelete Action="Cascade" />
@@ -1140,10 +1126,6 @@
             <End Role="S_System_Default" EntitySet="S_System_Default" />
             <End Role="B_Function_Data" EntitySet="B_Function_Data" />
           </AssociationSet>
-          <AssociationSet Name="FK_B_Function_Kind_B_Funciton_Data" Association="Self.FK_B_Function_Kind_B_Funciton_Data">
-            <End Role="B_Function_Data" EntitySet="B_Function_Data" />
-            <End Role="B_Function_Kind" EntitySet="B_Function_Kind" />
-          </AssociationSet>
           <AssociationSet Name="FK_B_Function_Kind_B_User_Kind" Association="Self.FK_B_Function_Kind_B_User_Kind">
             <End Role="B_User_Kind" EntitySet="B_User_Kind" />
             <End Role="B_Function_Kind" EntitySet="B_Function_Kind" />
@@ -1505,6 +1487,7 @@
             <End Role="S_System_Server" EntitySet="S_System_Server" />
           </AssociationSet>
           <EntitySet Name="B_Function_Data" EntityType="MLENModel.B_Function_Data" />
+          <EntitySet Name="B_Function_Kind" EntityType="MLENModel.B_Function_Kind" />
           <EntitySet Name="B_Part_Project" EntityType="MLENModel.B_Part_Project" />
           <EntitySet Name="B_Part_Type" EntityType="MLENModel.B_Part_Type" />
           <EntitySet Name="B_Project_Data" EntityType="MLENModel.B_Project_Data" />
@@ -1519,6 +1502,10 @@
           <AssociationSet Name="FK_B_Function_Data_S_System_Default" Association="MLENModel.FK_B_Function_Data_S_System_Default">
             <End Role="S_System_Default" EntitySet="S_System_Default" />
             <End Role="B_Function_Data" EntitySet="B_Function_Data" />
+          </AssociationSet>
+          <AssociationSet Name="FK_B_Function_Kind_B_User_Kind" Association="MLENModel.FK_B_Function_Kind_B_User_Kind">
+            <End Role="B_User_Kind" EntitySet="B_User_Kind" />
+            <End Role="B_Function_Kind" EntitySet="B_Function_Kind" />
           </AssociationSet>
           <AssociationSet Name="FK_P_Part_Data_B_Part_Type" Association="MLENModel.FK_P_Part_Data_B_Part_Type">
             <End Role="B_Part_Type" EntitySet="B_Part_Type" />
@@ -1559,10 +1546,6 @@
           <AssociationSet Name="FK_D_Draft_Review_B_User_Data" Association="MLENModel.FK_D_Draft_Review_B_User_Data">
             <End Role="B_User_Data" EntitySet="B_User_Data" />
             <End Role="D_Draft_Review" EntitySet="D_Draft_Review" />
-          </AssociationSet>
-          <AssociationSet Name="B_Function_Kind" Association="MLENModel.B_Function_Kind">
-            <End Role="B_Function_Data" EntitySet="B_Function_Data" />
-            <End Role="B_User_Kind" EntitySet="B_User_Kind" />
           </AssociationSet>
           <AssociationSet Name="D_Draft_Sort" Association="MLENModel.D_Draft_Sort">
             <End Role="B_Project_Sort" EntitySet="B_Project_Sort" />
@@ -2293,7 +2276,15 @@
           <Property Name="AD_time" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="UP_time" Type="DateTime" Nullable="false" Precision="3" />
           <NavigationProperty Name="S_System_Default" Relationship="MLENModel.FK_B_Function_Data_S_System_Default" FromRole="B_Function_Data" ToRole="S_System_Default" />
-          <NavigationProperty Name="B_User_Kind" Relationship="MLENModel.B_Function_Kind" FromRole="B_Function_Data" ToRole="B_User_Kind" />
+        </EntityType>
+        <EntityType Name="B_Function_Kind">
+          <Key>
+            <PropertyRef Name="FD_idno" />
+            <PropertyRef Name="UK_idno" />
+          </Key>
+          <Property Name="FD_idno" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="UK_idno" Type="String" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="B_User_Kind" Relationship="MLENModel.FK_B_Function_Kind_B_User_Kind" FromRole="B_Function_Kind" ToRole="B_User_Kind" />
         </EntityType>
         <EntityType Name="B_Part_Project">
           <Key>
@@ -2396,8 +2387,8 @@
           <Property Name="UK_level_NO" Type="Byte" Nullable="false" />
           <Property Name="UK_user" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
           <Property Name="UK_time" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="B_Function_Kind" Relationship="MLENModel.FK_B_Function_Kind_B_User_Kind" FromRole="B_User_Kind" ToRole="B_Function_Kind" />
           <NavigationProperty Name="B_User_Data" Relationship="MLENModel.FK_B_User_Data_B_User_Kind" FromRole="B_User_Kind" ToRole="B_User_Data" />
-          <NavigationProperty Name="B_Function_Data" Relationship="MLENModel.B_Function_Kind" FromRole="B_User_Kind" ToRole="B_Function_Data" />
         </EntityType>
         <EntityType Name="B_User_Process">
           <Key>
@@ -2438,6 +2429,20 @@
             </Principal>
             <Dependent Role="B_Function_Data">
               <PropertyRef Name="SY_idno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_B_Function_Kind_B_User_Kind">
+          <End Type="MLENModel.B_User_Kind" Role="B_User_Kind" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="MLENModel.B_Function_Kind" Role="B_Function_Kind" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="B_User_Kind">
+              <PropertyRef Name="UK_idno" />
+            </Principal>
+            <Dependent Role="B_Function_Kind">
+              <PropertyRef Name="UK_idno" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -2580,10 +2585,6 @@
               <PropertyRef Name="UP_idno" />
             </Dependent>
           </ReferentialConstraint>
-        </Association>
-        <Association Name="B_Function_Kind">
-          <End Type="MLENModel.B_Function_Data" Role="B_Function_Data" Multiplicity="*" />
-          <End Type="MLENModel.B_User_Kind" Role="B_User_Kind" Multiplicity="*" />
         </Association>
         <Association Name="D_Draft_Sort">
           <End Type="MLENModel.B_Project_Sort" Role="B_Project_Sort" Multiplicity="*" />
@@ -2916,6 +2917,14 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="B_Function_Kind">
+            <EntityTypeMapping TypeName="MLENModel.B_Function_Kind">
+              <MappingFragment StoreEntitySet="B_Function_Kind">
+                <ScalarProperty Name="UK_idno" ColumnName="UK_idno" />
+                <ScalarProperty Name="FD_idno" ColumnName="FD_idno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="B_Part_Project">
             <EntityTypeMapping TypeName="MLENModel.B_Part_Project">
               <MappingFragment StoreEntitySet="B_Part_Project">
@@ -3036,14 +3045,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <AssociationSetMapping Name="B_Function_Kind" TypeName="MLENModel.B_Function_Kind" StoreEntitySet="B_Function_Kind">
-            <EndProperty Name="B_User_Kind">
-              <ScalarProperty Name="UK_idno" ColumnName="UK_idno" />
-            </EndProperty>
-            <EndProperty Name="B_Function_Data">
-              <ScalarProperty Name="FD_idno" ColumnName="FD_idno" />
-            </EndProperty>
-          </AssociationSetMapping>
           <AssociationSetMapping Name="D_Draft_Sort" TypeName="MLENModel.D_Draft_Sort" StoreEntitySet="D_Draft_Sort">
             <EndProperty Name="D_Draft_Data">
               <ScalarProperty Name="DD_idno" ColumnName="DD_idno" />

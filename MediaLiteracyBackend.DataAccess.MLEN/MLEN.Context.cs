@@ -57,6 +57,7 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public virtual DbSet<S_System_Server> S_System_Server { get; set; }
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<B_Function_Data> B_Function_Data { get; set; }
+        public virtual DbSet<B_Function_Kind> B_Function_Kind { get; set; }
         public virtual DbSet<B_Part_Project> B_Part_Project { get; set; }
         public virtual DbSet<B_Part_Type> B_Part_Type { get; set; }
         public virtual DbSet<B_Project_Data> B_Project_Data { get; set; }

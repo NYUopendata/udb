@@ -60,7 +60,8 @@
         <AssociationConnector Association="MLENModel.FK_P_Part_Data_VD_P_Part_Data" />
         <AssociationConnector Association="MLENModel.FK_P_Part_Data_VR_P_Part_Data" />
         <AssociationConnector Association="MLENModel.FK_S_System_Server_S_System_Default" />
-        <EntityTypeShape EntityType="MLENModel.B_Function_Data" Width="1.5" PointX="7.125" PointY="7.875" />
+        <EntityTypeShape EntityType="MLENModel.B_Function_Data" Width="1.5" PointX="7.125" PointY="9" />
+        <EntityTypeShape EntityType="MLENModel.B_Function_Kind" Width="1.5" PointX="5.625" PointY="18.75" />
         <EntityTypeShape EntityType="MLENModel.B_Part_Project" Width="1.5" PointX="2.75" PointY="3.75" />
         <EntityTypeShape EntityType="MLENModel.B_Part_Type" Width="1.5" PointX="0.75" PointY="3.875" />
         <EntityTypeShape EntityType="MLENModel.B_Project_Data" Width="1.5" PointX="3.375" PointY="29.25" />
@@ -68,11 +69,12 @@
         <EntityTypeShape EntityType="MLENModel.B_Project_Rank" Width="1.5" PointX="4.125" PointY="21.625" />
         <EntityTypeShape EntityType="MLENModel.B_Project_Sort" Width="1.5" PointX="6.375" PointY="34.25" />
         <EntityTypeShape EntityType="MLENModel.B_Project_Type" Width="1.5" PointX="6.375" PointY="21.375" />
-        <EntityTypeShape EntityType="MLENModel.B_User_Data" Width="1.5" PointX="11.625" PointY="6.875" />
-        <EntityTypeShape EntityType="MLENModel.B_User_Kind" Width="1.5" PointX="9.375" PointY="8.25" />
-        <EntityTypeShape EntityType="MLENModel.B_User_Process" Width="1.5" PointX="13.875" PointY="17.875" />
-        <EntityTypeShape EntityType="MLENModel.B_User_Project" Width="1.5" PointX="16.875" PointY="18.25" />
+        <EntityTypeShape EntityType="MLENModel.B_User_Data" Width="1.5" PointX="8.625" PointY="21" />
+        <EntityTypeShape EntityType="MLENModel.B_User_Kind" Width="1.5" PointX="3.375" PointY="24.25" />
+        <EntityTypeShape EntityType="MLENModel.B_User_Process" Width="1.5" PointX="13.875" PointY="24.875" />
+        <EntityTypeShape EntityType="MLENModel.B_User_Project" Width="1.5" PointX="10.875" PointY="23.25" />
         <AssociationConnector Association="MLENModel.FK_B_Function_Data_S_System_Default" />
+        <AssociationConnector Association="MLENModel.FK_B_Function_Kind_B_User_Kind" />
         <AssociationConnector Association="MLENModel.FK_P_Part_Data_B_Part_Type" />
         <AssociationConnector Association="MLENModel.FK_B_Project_Data_B_Project_Group" />
         <AssociationConnector Association="MLENModel.FK_B_User_Process_B_Project_Data" />
@@ -83,7 +85,6 @@
         <AssociationConnector Association="MLENModel.FK_B_User_Process_B_User_Data" />
         <AssociationConnector Association="MLENModel.FK_B_User_Project_B_User_Data" />
         <AssociationConnector Association="MLENModel.FK_D_Draft_Review_B_User_Data" />
-        <AssociationConnector Association="MLENModel.B_Function_Kind" />
         <AssociationConnector Association="MLENModel.D_Draft_Sort" />
         <AssociationConnector Association="MLENModel.D_Draft_Type" />
         </Diagram>

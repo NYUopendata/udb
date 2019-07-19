@@ -17,8 +17,8 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public B_User_Kind()
         {
+            this.B_Function_Kind = new HashSet<B_Function_Kind>();
             this.B_User_Data = new HashSet<B_User_Data>();
-            this.B_Function_Data = new HashSet<B_Function_Data>();
         }
     
         public string UK_idno { get; set; }
@@ -29,8 +29,8 @@ namespace MediaLiteracyBackend.DataAccess.MLEN
         public System.DateTime UK_time { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<B_User_Data> B_User_Data { get; set; }
+        public virtual ICollection<B_Function_Kind> B_Function_Kind { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<B_Function_Data> B_Function_Data { get; set; }
+        public virtual ICollection<B_User_Data> B_User_Data { get; set; }
     }
 }
