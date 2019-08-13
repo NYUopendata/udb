@@ -105,7 +105,9 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
                     AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
-            }
+				if (parameters.AreaNation != null && parameters.AreaNation.Length > 0)
+					AddCondition(x => parameters.AreaNation.Contains(x.AREA_ID));
+			}
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.AREA_ID).ThenBy(x => x.SORTING_CODE);
             return _FilterResult;

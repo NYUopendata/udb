@@ -46,9 +46,9 @@ namespace OpenData.Controllers.Report.Student
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetCurrentUniversityList();
             ViewBag.heipEduSystemList = new SelectList(heipEduSystemList.ToList(), "HEIP_EDU_SYSTEM", "HEIP_EDU_SYSTEM_NAME");
-            //ViewBag.genderList = new SelectList(genderList.ToList(), "DATA_ID", "DATA_NAME");
-
-            FormModel.Entity = new SirdJointDualDegreeCaseViewModel();
+			//ViewBag.genderList = new SelectList(genderList.ToList(), "DATA_ID", "DATA_NAME");
+			ViewBag.AreaNationList = SystemComboBoxList.GetAreaNationList();
+			FormModel.Entity = new SirdJointDualDegreeCaseViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;

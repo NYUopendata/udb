@@ -79,7 +79,9 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     AddCondition(x => x.ISCED_NAME.StartsWith(parameters.IscedId));
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
                     AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
-                if (!string.IsNullOrEmpty(parameters.DepartmentName))
+				if (parameters.AreaNation != null && parameters.AreaNation.Length > 0)
+					AddCondition(x => parameters.AreaNation.Contains(x.AREA_ID));
+				if (!string.IsNullOrEmpty(parameters.DepartmentName))
                 {
                     AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
                     /// 模糊比對，待修正，需計算字符編輯距離，才能得出最正確結果
