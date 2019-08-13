@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="d28566fcd6d7459485237f634535f2c2" Name="Diagram1">
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data" Width="1.5" PointX="8.25" PointY="27.25" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_AA" Width="1.5" PointX="10.5" PointY="38.875" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_AB" Width="1.5" PointX="10.5" PointY="49.75" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_BA" Width="1.5" PointX="10.5" PointY="14.75" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_BB" Width="1.5" PointX="10.5" PointY="41" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_BC" Width="1.5" PointX="10.5" PointY="30.75" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_CA" Width="1.5" PointX="10.5" PointY="28.625" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_CB" Width="1.5" PointX="10.5" PointY="47.625" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_DA" Width="1.5" PointX="10.5" PointY="43.125" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_DB" Width="1.5" PointX="10.5" PointY="51.875" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_EA" Width="1.5" PointX="10.5" PointY="32.875" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_EB" Width="1.5" PointX="10.5" PointY="16.875" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_EC" Width="1.5" PointX="10.5" PointY="21.125" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_ED" Width="1.5" PointX="10.5" PointY="26.5" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_FA" Width="1.5" PointX="10.5" PointY="19" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Data_FB" Width="1.5" PointX="10.5" PointY="45.5" />
+        <EntityTypeShape EntityType="MLENModel.D_Draft_Review" Width="1.5" PointX="13.5" PointY="29.25" />
+        <EntityTypeShape EntityType="MLENModel.P_Part_Data" Width="1.5" PointX="3" PointY="34.25" />
+        <EntityTypeShape EntityType="MLENModel.P_Part_Data_FL" Width="1.5" PointX="5.25" PointY="42.375" />
+        <EntityTypeShape EntityType="MLENModel.P_Part_Data_IG" Width="1.5" PointX="5.25" PointY="25" />
+        <EntityTypeShape EntityType="MLENModel.P_Part_Data_IR" Width="1.5" PointX="5.25" PointY="39.5" />
+        <EntityTypeShape EntityType="MLENModel.P_Part_Data_PG" Width="1.5" PointX="5.25" PointY="30.625" />
+        <EntityTypeShape EntityType="MLENModel.P_Part_Data_PR" Width="1.5" PointX="5.25" PointY="48.625" />
+        <EntityTypeShape EntityType="MLENModel.P_Part_Data_TX" Width="1.5" PointX="5.25" PointY="27.75" />
+        <EntityTypeShape EntityType="MLENModel.P_Part_Data_VD" Width="1.5" PointX="5.25" PointY="45.25" />
+        <EntityTypeShape EntityType="MLENModel.P_Part_Data_VR" Width="1.5" PointX="5.25" PointY="51.5" />
+        <EntityTypeShape EntityType="MLENModel.S_System_Default" Width="1.5" PointX="4.5" PointY="9.5" />
+        <EntityTypeShape EntityType="MLENModel.S_System_Server" Width="1.5" PointX="6.75" PointY="13.25" />
+        <EntityTypeShape EntityType="MLENModel.sysdiagrams" Width="1.5" PointX="2.75" PointY="0.75" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_AA_D_Draft_Data" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_AB_D_Draft_Data" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_BA_D_Draft_Data" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_BB_D_Draft_Data" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_BC_D_Draft_Data" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_CA_D_Draft_Data" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_CB_D_Draft_Data" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_DA_D_Draft_Data" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_DB_D_Draft_Data" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_EA_D_Draft_Data" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_EB_D_Draft_Data" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_EC_D_Draft_Data" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_ED_D_Draft_Data" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_FA_D_Draft_Data" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_FB_D_Draft_Data" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Review_D_Draft_Data" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_D_Draft_Data" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_FL_P_Part_Data" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_IG_P_Part_Data" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_IR_P_Part_Data" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_PG_P_Part_Data" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_PR_P_Part_Data" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_TX_P_Part_Data" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_VD_P_Part_Data" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_VR_P_Part_Data" />
+        <AssociationConnector Association="MLENModel.FK_S_System_Server_S_System_Default" />
+        <EntityTypeShape EntityType="MLENModel.B_Function_Data" Width="1.5" PointX="7.125" PointY="9" />
+        <EntityTypeShape EntityType="MLENModel.B_Function_Kind" Width="1.5" PointX="5.625" PointY="18.75" />
+        <EntityTypeShape EntityType="MLENModel.B_Part_Project" Width="1.5" PointX="2.75" PointY="3.75" />
+        <EntityTypeShape EntityType="MLENModel.B_Part_Type" Width="1.5" PointX="0.75" PointY="3.875" />
+        <EntityTypeShape EntityType="MLENModel.B_Project_Data" Width="1.5" PointX="3.375" PointY="29.25" />
+        <EntityTypeShape EntityType="MLENModel.B_Project_Group" Width="1.5" PointX="1.125" PointY="29.625" />
+        <EntityTypeShape EntityType="MLENModel.B_Project_Rank" Width="1.5" PointX="4.125" PointY="21.625" />
+        <EntityTypeShape EntityType="MLENModel.B_Project_Sort" Width="1.5" PointX="6.375" PointY="34.25" />
+        <EntityTypeShape EntityType="MLENModel.B_Project_Type" Width="1.5" PointX="6.375" PointY="21.375" />
+        <EntityTypeShape EntityType="MLENModel.B_User_Data" Width="1.5" PointX="8.625" PointY="21" />
+        <EntityTypeShape EntityType="MLENModel.B_User_Kind" Width="1.5" PointX="3.375" PointY="24.25" />
+        <EntityTypeShape EntityType="MLENModel.B_User_Process" Width="1.5" PointX="13.875" PointY="24.875" />
+        <EntityTypeShape EntityType="MLENModel.B_User_Project" Width="1.5" PointX="10.875" PointY="23.25" />
+        <AssociationConnector Association="MLENModel.FK_B_Function_Data_S_System_Default" />
+        <AssociationConnector Association="MLENModel.FK_B_Function_Kind_B_User_Kind" />
+        <AssociationConnector Association="MLENModel.FK_P_Part_Data_B_Part_Type" />
+        <AssociationConnector Association="MLENModel.FK_B_Project_Data_B_Project_Group" />
+        <AssociationConnector Association="MLENModel.FK_B_User_Process_B_Project_Data" />
+        <AssociationConnector Association="MLENModel.FK_B_User_Project_B_Project_Data" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Data_B_Project_Data" />
+        <AssociationConnector Association="MLENModel.FK_B_Project_Type_B_Project_Rank" />
+        <AssociationConnector Association="MLENModel.FK_B_User_Data_B_User_Kind" />
+        <AssociationConnector Association="MLENModel.FK_B_User_Process_B_User_Data" />
+        <AssociationConnector Association="MLENModel.FK_B_User_Project_B_User_Data" />
+        <AssociationConnector Association="MLENModel.FK_D_Draft_Review_B_User_Data" />
+        <AssociationConnector Association="MLENModel.D_Draft_Sort" />
+        <AssociationConnector Association="MLENModel.D_Draft_Type" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

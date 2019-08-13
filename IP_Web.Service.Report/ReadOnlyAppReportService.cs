@@ -13,20 +13,22 @@ using System.Web;
 
 namespace IP_Web.Service.Report
 {
-    public class ReadOnlyAppReportService<TViewModel> : IReadOnlyAppService<TViewModel>, IReportBaseSetting, IReportTourCard, IReportAuditInfo
+    public class ReadOnlyAppReportService<TViewModel> : IReadOnlyAppService<TViewModel>, IReportBaseSetting, IReportExport, IReportTourCard, IReportAuditInfo
                 where TViewModel : class
     {
         private IReadOnlyReportService<TViewModel> _ReportService;
+        private IReportBaseSetting _ReportBaseSetting;
+        private IReportExport _IReportExport;
         private IReportOperatorService ReportOperator => new ReportOperatorService();
         private IReportDisplayService ReportDisplay => new ReportDisplayService();
 
-        public string ServiceName => _ReportService.ServiceName;
+        public string ServiceName => _ReportBaseSetting.ServiceName;
 
-        public string[] ExportSheetHeader(string FormName) => _ReportService.ExportSheetHeader(ExportSheetFormName);
+        public string[] ExportSheetHeader(string FormName) => _IReportExport.ExportSheetHeader(ExportSheetFormName);
 
-        public string[] ExportStatisticalDefinition(bool IsAuthenticated) => _ReportService.ExportStatisticalDefinition(true);
+        public string[] ExportStatisticalDefinition(bool IsAuthenticated) => _IReportExport.ExportStatisticalDefinition(true);
 
-        public string[] ExportSheetColumn(bool IsAuthenticated) => _ReportService.ExportSheetColumn(true);
+        public string[] ExportSheetColumn(bool IsAuthenticated) => _IReportExport.ExportSheetColumn(true);
 
         public string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
 
@@ -35,6 +37,8 @@ namespace IP_Web.Service.Report
         public ReadOnlyAppReportService(IReadOnlyReportService<TViewModel> ReportService)
         {
             _ReportService = ReportService;
+            _ReportBaseSetting = ReportService as IReportBaseSetting;
+            _IReportExport = ReportService as IReportExport;
         }
 
         public IEnumerable<TViewModel> GetAll(string Parameter)

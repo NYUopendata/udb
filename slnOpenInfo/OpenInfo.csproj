@@ -406,6 +406,7 @@
     <Compile Include="Models\MenuModel\CreateMenuModel.cs" />
     <Compile Include="Models\UserExtended.cs" />
     <Compile Include="Models\ViewEngine\ReportBaseViewEngine.cs" />
+    <Compile Include="Models\ViewModel\AreaNationViewModel.cs" />
     <Compile Include="Models\ViewModel\IndexViewModel.cs" />
     <Compile Include="Models\ViewModel\ErrorModel.cs" />
     <Compile Include="Models\ViewModel\DetailReportListViewModel.cs" />

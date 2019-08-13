@@ -1,7 +1,11 @@
-﻿using IP_Web.Service.System;
+﻿using IP_Web.DataAccess.Heip;
+using IP_Web.DataAccess.Repository.DbContextFactory;
+using IP_Web.Service.System;
 using IP_Web.Service.System.Interface;
+using OpenData.Models.ViewModel;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
@@ -33,5 +37,23 @@ namespace OpenData.Models.ComBoBoxList
             var universityTypeList = ComboBoxList.GetDataTypeList("GENDER").Select(c => new { c.DATA_ID, c.DATA_NAME }).ToList();
             return new SelectList(universityTypeList, "DATA_ID", "DATA_NAME");
         }
-    }
+
+		public static SelectList GetAreaNationList()
+		{
+			List<AreaNationViewModel> AreaNationList;
+			using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("OPENDATA_AREA_NATION__REPORT_VIEW"))
+			{
+				var q = (from a in db.OPENDATA_AREA_NATION__REPORT_VIEW select a).ToList();
+				var query = (from area in db.OPENDATA_AREA_NATION__REPORT_VIEW
+							 select new AreaNationViewModel
+							 {
+								 AREA_ID = area.AREA_ID,
+								 AREA_NAME = area.AREA_CHT_NAME,
+							 }).Distinct().AsNoTracking();
+				AreaNationList = query.ToList();
+				db.Dispose();
+			}
+			return new SelectList(AreaNationList, "AREA_ID", "AREA_NAME");
+		}
+	}
 }

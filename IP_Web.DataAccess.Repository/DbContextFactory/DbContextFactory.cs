@@ -256,4 +256,166 @@ namespace IP_Web.DataAccess.Repository.DbContextFactory
             throw new NotImplementedException();
         }
     }
+
+	public class MediaRecordContextFactory : IDbContextFactory, IDisposable
+	{
+		private const string OBJECT_CONTEXT_KEY = "MediaLiteracyBackend.DataAccess.MLEN.Record";
+		private readonly string _ConnectionString = "MLEN_RecordEntities";
+
+		private DbContext _dbContext;
+
+		private DbContext dbContext
+		{
+			get
+			{
+				if (this._dbContext == null)
+				{
+					Type t = typeof(DbContext);
+					this._dbContext =
+						(DbContext)Activator.CreateInstance(t, this._ConnectionString);
+				}
+				return _dbContext;
+			}
+		}
+
+		public DbContext ObjectContext
+		{
+			get
+			{
+				return ContextManager.GetObjectContext(OBJECT_CONTEXT_KEY);
+			}
+		}
+
+		public DbContext GetDbContext()
+		{
+			return dbContext;
+		}
+
+		public IDbSet<T> GetObjectSet<T>() where T : class
+		{
+			return ContextManager.GetObjectContext(OBJECT_CONTEXT_KEY).Set<T>();
+		}
+
+		public int SaveChanges()
+		{
+			return this.ObjectContext.SaveChanges();
+		}
+
+		public int TransactionSaveChanges()
+		{
+			int success = 0;
+			using (DbContext context = GetDbContext())
+			{
+				using (var transaction = context.Database.BeginTransaction())
+				{
+					try
+					{
+						success = context.SaveChanges();
+						transaction.Commit();
+					}
+					catch (DbEntityValidationException ex)
+					{
+						transaction.Rollback();
+					}
+				}
+			}
+			return success;
+		}
+
+		public void Terminate()
+		{
+			ContextManager.SetRepositoryContext(null, OBJECT_CONTEXT_KEY);
+		}
+
+		public void Dispose()
+		{
+			this.Dispose();
+		}
+
+		public TDbContext CreateDbContext<TDbContext>() where TDbContext : DbContext
+		{
+			throw new NotImplementedException();
+		}
+	}
+
+	public class MediaContextFactory : IDbContextFactory, IDisposable
+	{
+		private const string OBJECT_CONTEXT_KEY = "MediaLiteracyBackend.DataAccess.MLEN";
+		private readonly string _ConnectionString = "MLENEntities";
+
+		private DbContext _dbContext;
+
+		private DbContext dbContext
+		{
+			get
+			{
+				if (this._dbContext == null)
+				{
+					Type t = typeof(DbContext);
+					this._dbContext =
+						(DbContext)Activator.CreateInstance(t, this._ConnectionString);
+				}
+				return _dbContext;
+			}
+		}
+
+		public DbContext ObjectContext
+		{
+			get
+			{
+				return ContextManager.GetObjectContext(OBJECT_CONTEXT_KEY);
+			}
+		}
+
+		public DbContext GetDbContext()
+		{
+			return dbContext;
+		}
+
+		public IDbSet<T> GetObjectSet<T>() where T : class
+		{
+			return ContextManager.GetObjectContext(OBJECT_CONTEXT_KEY).Set<T>();
+		}
+
+		public int SaveChanges()
+		{
+			return this.ObjectContext.SaveChanges();
+		}
+
+		public int TransactionSaveChanges()
+		{
+			int success = 0;
+			using (DbContext context = GetDbContext())
+			{
+				using (var transaction = context.Database.BeginTransaction())
+				{
+					try
+					{
+						success = context.SaveChanges();
+						transaction.Commit();
+					}
+					catch (DbEntityValidationException ex)
+					{
+						transaction.Rollback();
+					}
+				}
+			}
+			return success;
+		}
+
+		public void Terminate()
+		{
+			ContextManager.SetRepositoryContext(null, OBJECT_CONTEXT_KEY);
+		}
+
+		public void Dispose()
+		{
+			this.Dispose();
+		}
+
+		public TDbContext CreateDbContext<TDbContext>() where TDbContext : DbContext
+		{
+			throw new NotImplementedException();
+		}
+	}
 }

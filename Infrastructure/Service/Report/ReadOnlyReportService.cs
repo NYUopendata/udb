@@ -1,0 +1,117 @@
+﻿using AutoMapper;
+using Infrastructure.DataAccess.Repository.Interface;
+using Infrastructure.Helper.MemoryCache;
+using Infrastructure.Service.Interface;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
+
+namespace Infrastructure.Service.Report
+{
+    public abstract class ReadOnlyReportService<TViewModel> : IReadOnlyReportService<TViewModel>, IReportBaseSetting, IReportExport, IReportAuditInfo
+    {
+        public string ServiceName => GetType().Name.Replace("Service", "").Trim();
+
+        public abstract string[] ExportSheetHeader(string FormName);
+
+        public abstract string ExportSheetFormName { get; }
+        public abstract bool IsReportAuditOperator { get; }
+
+        protected IEnumerable<TViewModel> _FilterResult { get; set; }
+        public IEnumerable<TViewModel> FilterResult => _FilterResult;
+
+        public abstract string[] ExportStatisticalDefinition(bool IsAuthenticated);
+
+        public abstract string[] ExportSheetColumn(bool IsAuthenticated);
+
+        public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter, bool IsAudit);
+
+        public abstract IEnumerable<TViewModel> GetAll();
+
+        public IEnumerable<TViewModel> AddCondition(Expression<Func<TViewModel, bool>> Column)
+        {
+            if (_FilterResult is null)
+                _FilterResult = GetAllbyMemory(ServiceName, null);
+            _FilterResult = _FilterResult.AsQueryable().Where(Column).ToList();
+            return _FilterResult;
+        }
+
+        public IEnumerable<TViewModel> GetAllbyMemory(string itemName, Expression<Func<TViewModel, bool>> Column)
+        {
+            return MemoryCache.Cache.Get(itemName, () => GetAll());
+        }
+    }
+
+    public abstract class ReadOnlyReportService<TViewModel, TEntity> : IReadOnlyService<TViewModel, TEntity>, IReadOnlyReportService<TViewModel>, IReportBaseSetting, IReportExport, IReportAuditInfo
+    where TEntity : class
+    {
+        public IReadOnlyRepository<TEntity> Repository { get; }
+
+        protected IEnumerable<TViewModel> _FilterResult { get; set; }
+        public IEnumerable<TViewModel> FilterResult => _FilterResult;
+
+        public string ServiceName => GetType().Name.Replace("Service", "").Trim();
+
+        public abstract bool IsReportAuditOperator { get; }
+
+        public abstract string[] ExportSheetHeader(string FormName);
+
+        public abstract string ExportSheetFormName { get; }
+
+        public abstract string[] ExportStatisticalDefinition(bool IsAuthenticated);
+
+        public abstract string[] ExportSheetColumn(bool IsAuthenticated);
+
+        public ReadOnlyReportService(IReadOnlyRepository<TEntity> repository)
+        {
+            Mapper.Initialize(cfg =>
+            {
+                cfg.CreateMissingTypeMaps = true;
+                cfg.CreateMap<TEntity, TViewModel>();
+                cfg.CreateMap<TViewModel, TEntity>();
+            });
+            Repository = repository;
+        }
+
+        public IEnumerable<TViewModel> AddCondition(Expression<Func<TViewModel, bool>> Column)
+        {
+            if (_FilterResult is null)
+                _FilterResult = GetAllbyMemory(Repository.GetType().ToString(), null);
+            _FilterResult = _FilterResult.AsQueryable().Where(Column).ToList();
+            return _FilterResult;
+        }
+
+        public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter, bool IsAudit);
+
+        public virtual IEnumerable<TViewModel> GetAll(Expression<Func<TEntity, bool>> whereCondition)
+        {
+            return Repository.Find(whereCondition, true).Select(Mapper.Map<TEntity, TViewModel>).ToList();
+        }
+
+        public virtual IEnumerable<TViewModel> GetAll()
+        {
+            return Repository.GetAll(true).Select(Mapper.Map<TEntity, TViewModel>).ToList();
+        }
+
+        public long Count(Expression<Func<TEntity, bool>> whereCondition)
+        {
+            return Repository.Find(whereCondition, true).Count();
+        }
+
+        public long Count()
+        {
+            return Repository.GetAll(true).Count();
+        }
+
+        public IEnumerable<TViewModel> GetAllbyMemory(string itemName, Expression<Func<TEntity, bool>> whereCondition)
+        {
+            List<TViewModel> obj = new List<TViewModel>();
+            if (whereCondition != null)
+                obj = MemoryCache.Cache.Get(itemName, () => this.GetAll(whereCondition).ToList());
+            else
+                obj = MemoryCache.Cache.Get(itemName, () => this.GetAll().ToList());
+            return obj;
+        }
+    }
+}
