@@ -28,5 +28,6 @@ namespace IP_Web.DataAccess.IP
         public int TRX_USER_SERIAL_KEY { get; set; }
         public string LOCAL_HOST_IP { get; set; }
         public string LOCAL_HOST_NAME { get; set; }
+        public string SECTION { get; set; }
     }
 }

@@ -33,7 +33,7 @@
           <Property Name="PERIOD_KEY" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="SECTION" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="FORM_KEY" Type="nvarchar" MaxLength="100" Nullable="false" />
-          <Property Name="CHECK_STATUS" Type="nvarchar" MaxLength="1" Nullable="false" />
+          <Property Name="CHECK_STATUS" Type="nvarchar" MaxLength="15" />
           <Property Name="COMMENT" Type="nvarchar" MaxLength="200" />
           <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
           <Property Name="TRX_DATE" Type="nvarchar" MaxLength="19" Nullable="false" />
@@ -50,7 +50,7 @@
           <Property Name="PERIOD_KEY" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="SECTION" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="FORM_KEY" Type="nvarchar" MaxLength="100" Nullable="false" />
-          <Property Name="CHECK_STATUS" Type="nvarchar" MaxLength="1" Nullable="false" />
+          <Property Name="CHECK_STATUS" Type="nvarchar" MaxLength="15" />
           <Property Name="COMMENT" Type="nvarchar" MaxLength="200" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="TRX_MODE" Type="varchar" MaxLength="10" Nullable="false" />
@@ -149,6 +149,7 @@
           <Property Name="TRX_DATE" Type="nvarchar" MaxLength="19" Nullable="false" />
           <Property Name="TRX_USER_KEY" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
+          <Property Name="SECTION" Type="nvarchar" MaxLength="12" />
         </EntityType>
         <EntityType Name="QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG">
           <Key>
@@ -168,6 +169,7 @@
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
           <Property Name="LOCAL_HOST_IP" Type="varchar" MaxLength="15" Nullable="false" />
           <Property Name="LOCAL_HOST_NAME" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="SECTION" Type="nvarchar" MaxLength="12" />
         </EntityType>
         <EntityType Name="QA_OPENDATA_STAT_FORM">
           <Key>
@@ -757,8 +759,8 @@
           <Property Name="LOCAL_HOST_NAME" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6005: 目標 Entity Framework 版本目前不支援資料型別 'hierarchyid'; 已排除資料表 'IP.dbo.STAT_ISCED' 中的資料行 'LEVEL'。
-警告 6002: 資料表/檢視 'IP.dbo.STAT_ISCED' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6005: 目標 Entity Framework 版本目前不支援資料型別 'hierarchyid'; 已排除資料表 'IP_PRODUCTION.dbo.STAT_ISCED' 中的資料行 'LEVEL'。
+警告 6002: 資料表/檢視 'IP_PRODUCTION.dbo.STAT_ISCED' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STAT_ISCED">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
@@ -2253,7 +2255,7 @@
           <Property Name="LOCAL_HOST_NAME" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'IP.dbo.TEST' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'IP_PRODUCTION.dbo.TEST' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="TEST">
           <Key>
             <PropertyRef Name="TEACHER_NAME" />
@@ -2263,7 +2265,7 @@
           <Property Name="EXPERTISE" Type="nvarchar" MaxLength="150" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'IP.dbo.QA_OPENDATA_STAT_FORM_AUDIT_RESULT' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'IP_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_AUDIT_RESULT' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="QA_OPENDATA_STAT_FORM_AUDIT_RESULT">
           <Key>
             <PropertyRef Name="ERROR_ID" />
@@ -2285,7 +2287,7 @@
           <Property Name="REPORT_SEQ" Type="int" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'IP.dbo.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'IP_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2313,7 +2315,7 @@
           <Property Name="REPORT_SEQ" Type="int" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'IP.dbo.QA_OPENDATA_STAT_FORM_CURRENT_STATUS' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'IP_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_CURRENT_STATUS' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
           <Key>
             <PropertyRef Name="ID" />
@@ -4579,6 +4581,7 @@
           <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="true" />
           <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="SECTION" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG">
           <Key>
@@ -4598,6 +4601,7 @@
           <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
           <Property Name="LOCAL_HOST_IP" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
           <Property Name="LOCAL_HOST_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="SECTION" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
           <Key>
@@ -4724,7 +4728,7 @@
           <Property Name="PERIOD_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="SECTION" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="FORM_KEY" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="CHECK_STATUS" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
+          <Property Name="CHECK_STATUS" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
           <Property Name="COMMENT" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
           <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="true" />
@@ -4741,7 +4745,7 @@
           <Property Name="PERIOD_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="SECTION" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="FORM_KEY" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="CHECK_STATUS" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
+          <Property Name="CHECK_STATUS" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
           <Property Name="COMMENT" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="TRX_MODE" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
@@ -6974,6 +6978,7 @@
           <EntitySetMapping Name="QA_OPENDATA_STAT_AUDIT_SIGNATURE">
             <EntityTypeMapping TypeName="IPModel.QA_OPENDATA_STAT_AUDIT_SIGNATURE">
               <MappingFragment StoreEntitySet="QA_OPENDATA_STAT_AUDIT_SIGNATURE">
+                <ScalarProperty Name="SECTION" ColumnName="SECTION" />
                 <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
                 <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
                 <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
@@ -6991,6 +6996,7 @@
           <EntitySetMapping Name="QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG">
             <EntityTypeMapping TypeName="IPModel.QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG">
               <MappingFragment StoreEntitySet="QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG">
+                <ScalarProperty Name="SECTION" ColumnName="SECTION" />
                 <ScalarProperty Name="LOCAL_HOST_NAME" ColumnName="LOCAL_HOST_NAME" />
                 <ScalarProperty Name="LOCAL_HOST_IP" ColumnName="LOCAL_HOST_IP" />
                 <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
