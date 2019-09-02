@@ -8,6 +8,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using IP_Web.Domain.Helper.PageParameter;
+using IP_Web.Domain.Helper.ToruCard;
+using IP_Web.Domain.Finance.ServiceLayer.ToruCard;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
@@ -30,9 +32,9 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                                                       , "七、本期餘絀：凡學校該學年度賸餘或短絀者屬之。"
                                                       , "八、累積餘絀：凡學校截至本期止累積之賸餘或累積之短絀，與會計政策變動及前期錯誤更正累積影響數等屬之。(108首次新增)"
                                                       , "九、備註："
-													  ,"1.本表之各項金額數據以新臺幣「千元」為統計單位。"
-													  ,"2.	105學年度決算尚未備查者：中國文化大學、明道大學。106學年度決算尚未備查者：中國文化大學、明道大學、亞太學校財團法人亞太創意技術學院。"
-													  , "十、資料來源：資料由【教育部會計處】提供，並以學校決算數為主。"
+                                                      ,"1.本表之各項金額數據以新臺幣「千元」為統計單位。"
+                                                      ,"2.	105學年度決算尚未備查者：中國文化大學、明道大學。106學年度決算尚未備查者：中國文化大學、明道大學、亞太學校財團法人亞太創意技術學院。"
+                                                      , "十、資料來源：資料由【教育部會計處】提供，並以學校決算數為主。"
                         };
             return arStats_Items;
         }
@@ -77,6 +79,33 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
+        }
+
+        public CardModel GetTourCard(string Card, string Parameter)
+        {
+            IEnumerable<AccountingPrivateBalanceOfPaymentsViewModel> FilterCard = FilterExecuting(Parameter, false);
+            AccountingPrivateBalanceOfPaymentsCardModel card = new AccountingPrivateBalanceOfPaymentsCardModel();
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
+            else
+            {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card.Year = FilterCard.FirstOrDefault().YEAR;
+                    card.Income = FilterCard.FirstOrDefault().INCOME;
+                    card.Expenditure = FilterCard.FirstOrDefault().EXPENDITURE;
+                    card.Surplus = FilterCard.FirstOrDefault().SURPLUS_OR_DEFICIT;
+                    card.AccumulatedSurplus = FilterCard.FirstOrDefault().ACCUMULATION_SURPLUS_OR_DEFICIT;
+                    card.Definition = "";
+                    card.IsCombine = true;
+                }
+                card.CurrentPeriod = Year.ToString();
+            }
+            return card;
         }
     }
 }

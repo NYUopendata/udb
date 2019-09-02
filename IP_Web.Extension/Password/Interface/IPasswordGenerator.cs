@@ -13,5 +13,6 @@ namespace IP_Web.Extension.Password.Interface
         string AutoCreatePassword();
 
         string EncryptPassWordSha256(string Password);
+
     }
 }

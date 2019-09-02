@@ -1,0 +1,35 @@
+﻿@using IP_Web.Domain.Student.ServiceLayer.ToruCard;
+@model StudbUniversityStudentSchoolAttendanceRateCardModel
+
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
+
+            @if (Model.IsEmpty)
+            {
+                <strong>學士班以下就學穩定率</strong>
+                <br />
+                <span style="font-size:24px"> 無相關數據</span>
+            }
+            else
+            {
+                <strong>@string.Format("{0}學士班以下就學穩定率", Model.CurrentPeriod) </strong>
+                <br />
+                if (Model.IsCombine)
+                {
+                    <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Rate)%</span>
+                }
+            }
+        </h2>
+        <p align="justify">
+            @*<strong>說明：</strong>
+                <br />係指學校【全校新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)+境外生實際註冊人數／核定招生名額(不含各類外加名額人數、保留入學資格人數)+境外生實際註冊人數】。*@
+        </p>
+    </div>
+    @if (Model.IsEmpty.Equals(false))
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>

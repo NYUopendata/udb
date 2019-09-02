@@ -8,6 +8,8 @@ using IP_Web.Domain.School.ServiceLayer.PageParameter;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using IP_Web.Domain.Helper.ToruCard;
+using IP_Web.Domain.School.ServiceLayer.ToruCard;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
@@ -53,7 +55,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID","ISCED_NAME","HEIP_SYSTEM_NAME"
                         , "PROFESSION", "COMMON","PRACTICE","OTHER","TOTAL"
-				};
+                };
             return columnList;
         }
 
@@ -91,6 +93,34 @@ namespace IP_Web.Domain.School.ServiceLayer
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID).ThenBy(x => x.ISCED_ID).ThenBy(x => x.SORTING_CODE);
             return _FilterResult;
+        }
+
+        public CardModel GetTourCard(string Card, string Parameter)
+        {
+            IEnumerable<SirdGraduateEarnViewModel> FilterCard = FilterExecuting(Parameter, false);
+            SirdGraduateEarnCardModel card = new SirdGraduateEarnCardModel();
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
+            else
+            {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card.Year = FilterCard.FirstOrDefault().YEAR;
+                    card.Profession = FilterCard.FirstOrDefault().PROFESSION;
+                    card.Common = FilterCard.FirstOrDefault().COMMON;
+                    card.Practice = FilterCard.FirstOrDefault().PRACTICE;
+                    card.Other = FilterCard.FirstOrDefault().OTHER;
+                    card.Total = FilterCard.FirstOrDefault().TOTAL;
+                    card.Definition = "";
+                    card.IsCombine = true;
+                }
+                card.CurrentPeriod = Year.ToString();
+            }
+            return card;
         }
     }
 }

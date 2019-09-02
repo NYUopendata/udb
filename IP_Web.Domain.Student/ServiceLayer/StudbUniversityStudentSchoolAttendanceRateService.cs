@@ -8,6 +8,8 @@ using System.Linq;
 using IP_Web.Domain.Student.ServiceLayer.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
+using IP_Web.Domain.Helper.ToruCard;
+using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -86,6 +88,35 @@ namespace IP_Web.Domain.Student.ServiceLayer
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                    .ThenBy(x => x.SORTING_CODE);
             return _FilterResult;
+        }
+
+        public CardModel GetTourCard(string Card, string Parameter)
+        {
+            IEnumerable<StudbUniversityStudentSchoolAttendanceRateViewModel> FilterCard = FilterExecuting(Parameter, false);
+            StudbUniversityStudentSchoolAttendanceRateCardModel card = new StudbUniversityStudentSchoolAttendanceRateCardModel();
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
+            else
+            {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card = (from filterdata in FilterCard
+                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
+                            select new StudbUniversityStudentSchoolAttendanceRateCardModel()
+                            {
+                                Year = TourCard.Key.YEAR,
+                                Rate = TourCard.Sum(x => x.D_7_COUNT),
+                                Definition = "",
+                            }).SingleOrDefault();
+                    card.IsCombine = true;
+                }
+                card.CurrentPeriod = Year.ToString();
+            }
+            return card;
         }
     }
 }

@@ -2241,6 +2241,34 @@
     <Content Include="Views\Report\Finance\_PartialAccountingPrivateFinanceRatioAndMonitoringIndicatorFilter.cshtml" />
     <Content Include="Views\Report\Finance\_PartialAccountingPrivateFinanceRatioAndMonitoringIndicatorList.cshtml" />
     <Content Include="Views\Shared\_OpenDataShortLayout.cshtml" />
+    <Content Include="Views\Report\Student\Card\_PartialStatChinaStudentCard.cshtml" />
+    <Content Include="Views\Report\Student\Card\_PartialStatStudentOverseasHKCard.cshtml" />
+    <Content Include="Views\Report\Student\Card\_PartialStatForeignGraduateStudentCard.cshtml" />
+    <Content Include="Views\Report\Student\Card\_PartialSirdProlongedStudyStudentCard.cshtml" />
+    <Content Include="Views\Report\Student\Card\_PartialSirdStudySituationInterscholasticCard.cshtml" />
+    <Content Include="Views\Report\Student\Card\_PartialSirdJointDualDegreeCaseCard.cshtml" />
+    <Content Include="Views\Report\Student\Card\_PartialSirdJointDualTransnationalDegreeCard.cshtml" />
+    <Content Include="Views\Report\Student\Card\_PartialSirdParticipationCard.cshtml" />
+    <Content Include="Views\Report\Student\Card\_PartialStudbUniversityStudentSchoolAttendanceRateCard.cshtml" />
+    <Content Include="Views\Report\Teacher\Card\_Partial SirdUniversityOutsideTeacherAndRateCard.cshtml" />
+    <Content Include="Views\Report\Teacher\Card\_PartialSirdUniversityUnqualifiedAcadDirectorCard.cshtml" />
+    <Content Include="Views\Report\Research\Card\_PartialSirdIndustryCooperativeResearchProjectRatioCard.cshtml" />
+    <Content Include="Views\Report\Research\Card\_PartialSirdPatentAndAuthorizedCountRatioCard.cshtml" />
+    <Content Include="Views\Report\Research\Card\_PartialSirdIntellectualPropertyUseCard.cshtml" />
+    <Content Include="Views\Report\Research\Card\_PartialSirdRegularTeacherSurveyProjectFundsCard.cshtml" />
+    <Content Include="Views\Report\School\Card\_Partial SirdSchoolFeesChargesStandardsCard.cshtml" />
+    <Content Include="Views\Report\School\Card\_PartialSirdAssistancesForStudentCard.cshtml" />
+    <Content Include="Views\Report\School\Card\_PartialSirdRequiredElectiveSubjectEarnCard.cshtml" />
+    <Content Include="Views\Report\School\Card\_PartialSirdGraduateEarnCard.cshtml" />
+    <Content Include="Views\Report\School\Card\_PartialSirdCoursesAndRatioCard.cshtml" />
+    <Content Include="Views\Report\School\Card\_PartialStatLibaryCard.cshtml" />
+    <Content Include="Views\Report\School\Card\_PartialStatSchoolBuildingsAndAreaCard.cshtml" />
+    <Content Include="Views\Report\School\Card\_PartialMoeTuitionsFeesWavierCard.cshtml" />
+    <Content Include="Views\Report\Finance\Card\_PartialAccountingPublicFinanceRatioCard.cshtml" />
+    <Content Include="Views\Report\Finance\Card\_PartialAccountingPrivateIncomeCard.cshtml" />
+    <Content Include="Views\Report\Finance\Card\_PartialAccountingPrivateCurrentExpenditureCard.cshtml" />
+    <Content Include="Views\Report\Finance\Card\_PartialAccountingPrivateCapitalExpendituresCard.cshtml" />
+    <Content Include="Views\Report\Finance\Card\_PartialAccountingPrivateBalanceOfPaymentsCard.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

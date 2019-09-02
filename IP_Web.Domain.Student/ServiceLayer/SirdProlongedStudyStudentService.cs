@@ -8,6 +8,8 @@ using System.Linq;
 using IP_Web.Domain.Student.ServiceLayer.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
+using IP_Web.Domain.Helper.ToruCard;
+using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -123,6 +125,35 @@ namespace IP_Web.Domain.Student.ServiceLayer
             _FilterResult = _FilterResult.OrderBy(x => x.Year).ThenBy(x => x.University_ID)
                     .ThenBy(x => x.Department_ID).ThenBy(x => x.Department_Name).ThenByDescending(x => x.Gender_ID);
             return _FilterResult;
+        }
+
+        public CardModel GetTourCard(string Card, string Parameter)
+        {
+            IEnumerable<SirdProlongedStudyStudentViewModel> FilterCard = FilterExecuting(Parameter, false);
+            SirdProlongedStudyStudentCardModel card = new SirdProlongedStudyStudentCardModel();
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
+            else
+            {
+                int Year = FilterCard.Max(x => x.Year);
+                FilterCard = FilterCard.Where(x => x.Year.Equals(Year));
+                if (FilterCard.Select(x => new { x.University_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card.CardList = (from filterdata in FilterCard
+                                     group filterdata by new { filterdata.Year, filterdata.UNIVERSITY_KEY } into TourCard
+                                     select new SirdProlongedStudyStudentCardModel()
+                                     {
+                                         Year = TourCard.Key.Year,
+                                         Total = TourCard.Sum(x => x.Factor_count.GetValueOrDefault()),
+                                         Definition = "",
+                                     }).OrderBy(x => x.Year).ToList<CardModel>();
+                    card.IsCombine = true;
+                }
+                card.CurrentPeriod = Year.ToString();
+            }
+            return card;
         }
     }
 }

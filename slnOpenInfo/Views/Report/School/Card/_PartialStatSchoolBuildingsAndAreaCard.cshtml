@@ -1,0 +1,39 @@
+﻿@using IP_Web.Domain.School.ServiceLayer.ToruCard;
+@model StatSchoolBuildingsAndAreaCardModel
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
+
+            @if (Model.IsEmpty)
+            {
+                <strong>校地面積</strong>
+                <br />
+                <span style="font-size:24px"> 無相關數據</span>
+            }
+            else
+            {
+                <strong>@string.Format("{0}學年校地面積", Model.CurrentPeriod) </strong>
+                <br />
+                if (Model.IsCombine)
+                {
+                    foreach (StatSchoolBuildingsAndAreaCardModel item in Model.CardList)
+                    {
+                        <span style="font-size:24px">@item.CountyName：  @String.Format("{0:#,##0.#####}", item.Area) </span>
+                        <br />
+                    }
+                }
+            }
+        </h2>
+
+        @*<p align="justify">
+                <strong>說明：</strong>
+                <br />係指學校提供一年級學生實際住宿之比率，其計算為【一年級學生實際住宿人數】除以【一年級學生實際住宿人數+一年級學生校外租屋人數】。
+            </p>*@
+    </div>
+    @if (Model.IsEmpty.Equals(false))
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>

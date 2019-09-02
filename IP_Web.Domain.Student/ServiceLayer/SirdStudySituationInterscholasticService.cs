@@ -65,9 +65,9 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 SirdStudySituationInterscholasticParameterRequest parameters = ParameterTranslate.Deserialize<SirdStudySituationInterscholasticParameterRequest>(Parameter);
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
-				if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-					AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper().ToString()));
-				if (parameters.Semester != null && parameters.Semester.Length > 0)
+                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+                    AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper().ToString()));
+                if (parameters.Semester != null && parameters.Semester.Length > 0)
                     AddCondition(x => parameters.Semester.Contains(x.SEMESTER.ToString()));
                 if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
                     AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
@@ -92,7 +92,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         public CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<SirdStudySituationInterscholasticViewModel> FilterCard = FilterExecuting(Parameter, false);
-            SirdStudySituationMinorCardModel card = new SirdStudySituationMinorCardModel();
+            SirdStudySituationInterscholasticCardModel card = new SirdStudySituationInterscholasticCardModel();
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -105,7 +105,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 {
                     card.CardList = (from filterdata in FilterCard
                                      group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, filterdata.SEMESTER } into TourCard
-                                     select new SirdStudySituationMinorCardModel()
+                                     select new SirdStudySituationInterscholasticCardModel()
                                      {
                                          Year = TourCard.Key.YEAR,
                                          Semester = TourCard.Key.SEMESTER == 1 ? "上" : "下",

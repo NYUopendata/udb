@@ -1,5 +1,4 @@
-﻿@using OpenData.Models.PageParameter
-@using OpenData.Models.CardModel.Teacher
+﻿@using IP_Web.Domain.Teacher.ServiceLayer.ToruCard;
 @model StatUniversityTeacherStudentRatioCardModel
 <div class="card h-100">
     <div class="card-body">
@@ -17,11 +16,11 @@
                 <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Ratio) %</span>
             }
         </h2>
-        <p align="justify">
-            <strong>說明：</strong>
-            <br />
-            日間生師比：係指【日間學制學生】占【日間學制專任教師】之比率。
-        </p>
+        @*<p align="justify">
+                <strong>說明：</strong>
+                <br />
+                日間生師比：係指【日間學制學生】占【日間學制專任教師】之比率。
+            </p>*@
     </div>
     @if (Model != null)
     {

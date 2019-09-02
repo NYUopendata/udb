@@ -1,0 +1,37 @@
+﻿@using IP_Web.Domain.Student.ServiceLayer.ToruCard;
+@model SirdJointDualTransnationalDegreeCardModel
+    <div class="card h-100">
+        <div class="card-body">
+            <h2 class="card-title">
+
+                @if (Model.IsEmpty)
+                {
+                    <strong>學校建立跨國學位合作（雙聯學制）之校數</strong>
+                    <br />
+                    <span style="font-size:24px"> 無相關數據 </span>
+                }
+                else
+                {
+                    <strong>@string.Format("{0}學校建立跨國學位合作（雙聯學制）之校數", Model.CurrentPeriod) </strong>
+                    <br />
+                    if (Model.IsCombine)
+                    {
+                        <span style="font-size:24px">總數：@String.Format("{0:#,##0.#####}", Model.Total)人</span>
+                        <br />
+                    }
+                }
+            </h2>
+            <p align="justify">
+                <strong> 說明：</strong>
+                <br />
+                @*@Model.Definition*@
+                @*係指學生經行政單位或系所登記確認為具修讀輔系之【男、女】身份者，包括在學學生以前申請通過者(未達修業期滿)及新申請通過者之人次，但不包括中途放棄及已取得資格者。*@
+            </p>
+        </div>
+        @if (Model.IsEmpty.Equals(false))
+        {
+            <div class="card-footer">
+                <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+            </div>
+        }
+    </div>

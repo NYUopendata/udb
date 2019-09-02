@@ -8,6 +8,8 @@ using IP_Web.Domain.School.ServiceLayer.PageParameter;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using IP_Web.Domain.Helper.ToruCard;
+using IP_Web.Domain.School.ServiceLayer.ToruCard;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
@@ -36,8 +38,8 @@ namespace IP_Web.Domain.School.ServiceLayer
                                                       ,"九、每期課程開課數：係指學校每一期課程開課數。"
                                                       ,"十、課程數-上課人數達100至199人：係指學校每一學期開設之課程數中，該課程之實際上課人數達100至199人之課程數。"
                                                       ,"十一、課程數-上課人數達200人以上：係指學校每一學期開設之課程數中，該課程之實際上課人數達200人以上之課程數。"
-													  ,"十二、資料來源：資料由【教育部高教司大學課程網】、【教育部技職司技專課程網】提供，每年3月及10月為統計基準日。"
-						};
+                                                      ,"十二、資料來源：資料由【教育部高教司大學課程網】、【教育部技職司技專課程網】提供，每年3月及10月為統計基準日。"
+                        };
             return arStats_Items;
         }
 
@@ -77,9 +79,9 @@ namespace IP_Web.Domain.School.ServiceLayer
                 SirdCoursesAndRatioParameterRequest parameters = ParameterTranslate.Deserialize<SirdCoursesAndRatioParameterRequest>(Parameter);
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
-				if (parameters.Semester != null && parameters.Semester.Length > 0)
-					AddCondition(x => parameters.Semester.Contains(x.SEMESTER.ToString()));
-				if (parameters.BuildType != null && parameters.BuildType.Length > 0)
+                if (parameters.Semester != null && parameters.Semester.Length > 0)
+                    AddCondition(x => parameters.Semester.Contains(x.SEMESTER.ToString()));
+                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
                     AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
                 if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
                     AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
@@ -87,11 +89,39 @@ namespace IP_Web.Domain.School.ServiceLayer
                     AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-				if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
-					AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
-			}
+                if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
+                    AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+            }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID).ThenBy(x => x.ISCED_ID).ThenBy(x => x.SORTING_CODE);
             return _FilterResult;
+        }
+
+        public CardModel GetTourCard(string Card, string Parameter)
+        {
+            IEnumerable<SirdCoursesAndRatioViewModel> FilterCard = FilterExecuting(Parameter, false);
+            SirdCoursesAndRatioCardModel card = new SirdCoursesAndRatioCardModel();
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
+            else
+            {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card = (from filterdata in FilterCard
+                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
+                            select new SirdCoursesAndRatioCardModel()
+                            {
+                                Year = TourCard.Key.YEAR,
+                                CourseTotalCount = TourCard.Sum(x => x.D_7_COUNT),
+                                Definition = "",
+                            }).SingleOrDefault();
+                }
+                card.CurrentPeriod = Year.ToString();
+            }
+            return card;
         }
     }
 }

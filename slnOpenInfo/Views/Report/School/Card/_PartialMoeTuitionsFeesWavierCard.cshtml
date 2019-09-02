@@ -1,0 +1,37 @@
+﻿@using IP_Web.Domain.School.ServiceLayer.ToruCard;
+@model MoeTuitionsFeesWavierCardModel
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
+
+            @if (Model.IsEmpty)
+            {
+                <strong>學雜費減免人數</strong>
+                <br />
+                <span style="font-size:24px"> 無相關數據</span>
+            }
+            else
+            {
+                <strong>@string.Format("{0}學年學雜費減免人數", Model.CurrentPeriod) </strong>
+                <br />
+                if (Model.IsCombine)
+                {
+                    <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Total)元</span>
+                    <br />
+                }
+
+            }
+        </h2>
+        @*<p align="justify">
+                <strong>說明：</strong>
+                <br />
+                @Model.Definition
+            </p>*@
+    </div>
+    @if (Model.IsEmpty.Equals(false))
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>

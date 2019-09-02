@@ -104,6 +104,10 @@
     <Compile Include="ServiceLayer\SirdUniversityFullTeacherAndForeignExpertAcadExchangeService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityRegularTeacherActivitiesService.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdIndustryCooperativeResearchProjectCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\SirdIndustryCooperativeResearchProjectRatioCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\SirdIntellectualPropertyUseCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\SirdPatentAndAuthorizedCountRatioCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\SirdRegularTeacherSurveyProjectFundsCardModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdFullTeacherAndForeignExpertAcadExchangeViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdIndustryCooperativeResearchProjectCaseViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdIndustryCooperativeResearchProjectRatioViewModel.cs" />

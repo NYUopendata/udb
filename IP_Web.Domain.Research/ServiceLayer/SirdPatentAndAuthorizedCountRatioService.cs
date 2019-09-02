@@ -8,6 +8,8 @@ using IP_Web.Domain.Research.ServiceLayer.ViewModel;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using IP_Web.Domain.Helper.ToruCard;
+using IP_Web.Domain.Research.ServiceLayer.ToruCard;
 
 namespace IP_Web.Domain.Research.ServiceLayer
 {
@@ -90,6 +92,39 @@ namespace IP_Web.Domain.Research.ServiceLayer
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
+        }
+
+        public CardModel GetTourCard(string Card, string Parameter)
+        {
+            IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> FilterCard = FilterExecuting(Parameter, false);
+
+            SirdPatentAndAuthorizedCountRatioCardModel card = new SirdPatentAndAuthorizedCountRatioCardModel();
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
+            else
+            {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card = (from filterdata in FilterCard
+                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
+                            select new SirdPatentAndAuthorizedCountRatioCardModel()
+                            {
+                                Year = TourCard.Key.YEAR,
+                                Roc = TourCard.Sum(x => x.Roc_Total),
+                                US = TourCard.Sum(x => x.Us_Total),
+                                Other = TourCard.Sum(x => x.Other_Total),
+                                Authorized = TourCard.Sum(x => x.Authorised_Total),
+                                Definition = "",
+                            }).SingleOrDefault();
+                    card.IsCombine = true;
+                }
+                card.CurrentPeriod = Year.ToString();
+            }
+            return card;
         }
     }
 }

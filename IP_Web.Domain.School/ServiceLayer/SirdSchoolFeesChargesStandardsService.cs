@@ -8,6 +8,8 @@ using IP_Web.Domain.School.ServiceLayer.PageParameter;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using IP_Web.Domain.Helper.ToruCard;
+using IP_Web.Domain.School.ServiceLayer.ToruCard;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
@@ -30,10 +32,10 @@ namespace IP_Web.Domain.School.ServiceLayer
                                                       ,"七、學費收費基準："
                                                       ,"1.	學校依據大學法、私立學校法及專科以上學校學雜費收取辦法規定向學生收取【學費；雜費】等費用。"
                                                       ,"2.	係指學校向日間學士班以下之「本國籍學生」收取【學費】收費基準；「學費」係指與教學活動直接相關，用以支付學校教學、訓輔、研究、人事所需之費用，不包括境外學生之學費收費基準。"
-													  ,"八、雜費收費基準：係指學校向日間學士班以下之「本國籍學生」收取【雜費】之收費基準；「雜費」指與教學活動間接相關，用以支付學校行政、業務、實驗、基本設備使用所需之費用，不包括境外學生之雜費收費基準。"
-													  ,"九、資料來源：資料由【教育部高教司大學校院校務資料庫】之「校24.日間學制學士班以下學費、雜費收費基準-以「系(所)」統計」、【教育部技職司技專校院校務資料庫】之「表13-8.學校學制資料表」提供，以每年10月15日為統計基準日。"
-													  ,"十、備註：各校詳細收費標準，依各校通知單資訊辦理。"
-						};
+                                                      ,"八、雜費收費基準：係指學校向日間學士班以下之「本國籍學生」收取【雜費】之收費基準；「雜費」指與教學活動間接相關，用以支付學校行政、業務、實驗、基本設備使用所需之費用，不包括境外學生之雜費收費基準。"
+                                                      ,"九、資料來源：資料由【教育部高教司大學校院校務資料庫】之「校24.日間學制學士班以下學費、雜費收費基準-以「系(所)」統計」、【教育部技職司技專校院校務資料庫】之「表13-8.學校學制資料表」提供，以每年10月15日為統計基準日。"
+                                                      ,"十、備註：各校詳細收費標準，依各校通知單資訊辦理。"
+                        };
             return arStats_Items;
         }
 
@@ -75,13 +77,38 @@ namespace IP_Web.Domain.School.ServiceLayer
                     AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
                 if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
                     AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
-				if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
-					AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+                if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
+                    AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
+        }
+
+        public CardModel GetTourCard(string Card, string Parameter)
+        {
+            IEnumerable<SirdSchoolFeesChargesStandardsViewModel> FilterCard = FilterExecuting(Parameter, false);
+            SirdSchoolFeesChargesStandardsCardModel card = new SirdSchoolFeesChargesStandardsCardModel();
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
+            else
+            {
+                int Year = FilterCard.Max(x => int.Parse(x.YEAR));
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card.Year = FilterCard.FirstOrDefault().YEAR;
+                    card.Tuition = FilterCard.FirstOrDefault().D_5_COUNT;
+                    card.MiscellaneousCharge = FilterCard.FirstOrDefault().D_6_COUNT;
+                    card.Definition = "";
+                    card.IsCombine = true;
+                }
+                card.CurrentPeriod = Year.ToString();
+            }
+            return card;
         }
     }
 }

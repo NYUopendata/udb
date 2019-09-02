@@ -7,6 +7,8 @@ using System.Collections.Generic;
 using System.Linq;
 using IP_Web.Domain.Student.ServiceLayer.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
+using IP_Web.Domain.Helper.ToruCard;
+using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -111,6 +113,39 @@ namespace IP_Web.Domain.Student.ServiceLayer
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.SORTING_CODE);
             return _FilterResult;
+        }
+
+        public CardModel GetTourCard(string Card, string Parameter)
+        {
+            IEnumerable<StatForeignGraduateStudentViewModel> FilterCard = FilterExecuting(Parameter, false);
+            StatForeignGraduateStudentCardModel card = new StatForeignGraduateStudentCardModel();
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
+            else
+            {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card.CardList = (from filterdata in FilterCard
+                                     group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY } into TourCard
+                                     select new StatForeignGraduateStudentCardModel()
+                                     {
+                                         Year = TourCard.Key.YEAR,
+                                         OutlandTotal = TourCard.Sum(x => x.D_5_COUNT),
+                                         ForeignTotal = TourCard.Sum(x => int.Parse(x.D_8_COUNT)),
+                                         ChinaTotal = TourCard.Sum(x => int.Parse(x.D_17_COUNT)),
+                                         OverseasTotal = TourCard.Sum(x => int.Parse(x.D_11_COUNT)),
+                                         HKTotal = TourCard.Sum(x => int.Parse(x.D_14_COUNT)),
+                                         Definition = "",
+                                     }).OrderBy(x => x.Year).ToList<CardModel>();
+                    card.IsCombine = true;
+                }
+                card.CurrentPeriod = Year.ToString();
+            }
+            return card;
         }
     }
 }

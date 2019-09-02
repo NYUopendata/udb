@@ -8,6 +8,8 @@ using IP_Web.Domain.School.ServiceLayer.PageParameter;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using IP_Web.Domain.Helper.ToruCard;
+using IP_Web.Domain.School.ServiceLayer.ToruCard;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
@@ -28,7 +30,7 @@ namespace IP_Web.Domain.School.ServiceLayer
                                                       , "五、在學學生數：係指學校當學年度(10月15日)具備正式學籍之在學學生【男、女】總人數，包括本國籍學生、僑生、外國學生(含雙聯學制學生)、大陸地區來臺就讀之學位生等；但不包括選讀生、休退學生、學分班、交換生(非學位生)、保留入學資格或無學籍學生等。"
                                                       , "六、獲弱勢學生助學計畫補助之受惠學生人數：係指依據「大專校院弱勢學生助學計畫」規定申請並獲補助之受惠學生【男、女】人數。"
                                                       , "七、每千名學生獲弱勢學生助學計畫補助之受惠學生人數比率(%)：係指【獲弱勢學生助學計畫補助之受惠學生人數】占【每千名全校在學學生人數】之比率。受惠學生人數比率 = 受惠學生人數/(全校在學學生人數/1000)，計算後之數值超過100％者，將以100呈現。"
-													  , "八、資料來源：資料由【教育部統計處】、【教育部高教司】、【教育部技職司】提供，並以每年10月提供前一學年度資料。"
+                                                      , "八、資料來源：資料由【教育部統計處】、【教育部高教司】、【教育部技職司】提供，並以每年10月提供前一學年度資料。"
                         };
             return arStats_Items;
         }
@@ -50,9 +52,9 @@ namespace IP_Web.Domain.School.ServiceLayer
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-					, "TOTAL", "MALE", "FEMALE"
-					, "VULNERABLE_TOTAL", "VULNERABLE_MALE", "VULNERABLE_FEMALE"
-					, "VULNERABLE_FINANCIAL_AD_RATE" };
+                    , "TOTAL", "MALE", "FEMALE"
+                    , "VULNERABLE_TOTAL", "VULNERABLE_MALE", "VULNERABLE_FEMALE"
+                    , "VULNERABLE_FINANCIAL_AD_RATE" };
             return columnList;
         }
 
@@ -82,6 +84,31 @@ namespace IP_Web.Domain.School.ServiceLayer
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
+        }
+
+        public CardModel GetTourCard(string Card, string Parameter)
+        {
+            IEnumerable<SirdAssistancesForStudentViewModel> FilterCard = FilterExecuting(Parameter, false);
+            SirdAssistancesForStudentCardModel card = new SirdAssistancesForStudentCardModel();
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
+            else
+            {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card.Year = FilterCard.FirstOrDefault().YEAR;
+                    card.beneficiary = FilterCard.FirstOrDefault().VULNERABLE_TOTAL;
+                    card.Ratio = FilterCard.FirstOrDefault().VULNERABLE_FINANCIAL_AD_RATE;
+                    card.Definition = "";
+                    card.IsCombine = true;
+                }
+                card.CurrentPeriod = Year.ToString();
+            }
+            return card;
         }
     }
 }

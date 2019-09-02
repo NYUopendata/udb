@@ -1,0 +1,54 @@
+﻿@using IP_Web.Domain.School.ServiceLayer.ToruCard;
+@model StatLibaryCardModel
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
+
+            @if (Model.IsEmpty)
+            {
+                <strong>圖書館統計</strong>
+                <br />
+                <span style="font-size:24px"> 無相關數據</span>
+            }
+            else
+            {
+                <strong>@string.Format("{0}學年圖書館統計", Model.CurrentPeriod) </strong>
+                <br />
+                if (Model.IsCombine)
+                {
+                    <span style="font-size:24px">總類：@String.Format("{0:#,##0.#####}", Model.Total)</span>
+                    <br />
+                    <span style="font-size:24px">哲學類：@String.Format("{0:#,##0.#####}", Model.Philosophy)</span>
+                    <br />
+                    <span style="font-size:24px">宗教類：@String.Format("{0:#,##0.#####}", Model.Religion)</span>
+                    <br />
+                    <span style="font-size:24px">自然科學類：@String.Format("{0:#,##0.#####}", Model.NaturalScience)</span>
+                    <br />
+                    <span style="font-size:24px">應用科學類：@String.Format("{0:#,##0.#####}", Model.AppliedScience)</span>
+                    <br />
+                    <span style="font-size:24px">社會科學類：@String.Format("{0:#,##0.#####}", Model.SocialScience)</span>
+                    <br />
+                    <span style="font-size:24px">史地類：@String.Format("{0:#,##0.#####}", Model.GeographyAndHistory)</span>
+                    <br />
+                    <span style="font-size:24px">語言文學類：@String.Format("{0:#,##0.#####}", Model.LanguageLiterature)</span>
+                    <br />
+                    <span style="font-size:24px">藝術類：@String.Format("{0:#,##0.#####}", Model.Art)</span>
+                    <br />
+                    <span style="font-size:24px">外文紙本圖書：@String.Format("{0:#,##0.#####}", Model.ForeignLanguage)</span>
+                }
+
+            }
+        </h2>
+        @*<p align="justify">
+                <strong>說明：</strong>
+                <br />
+                @Model.Definition
+            </p>*@
+    </div>
+    @if (Model.IsEmpty.Equals(false))
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>

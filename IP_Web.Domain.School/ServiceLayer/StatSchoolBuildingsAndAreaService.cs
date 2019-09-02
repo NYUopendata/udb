@@ -8,6 +8,8 @@ using IP_Web.Domain.School.ServiceLayer.PageParameter;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using IP_Web.Domain.Helper.ToruCard;
+using IP_Web.Domain.School.ServiceLayer.ToruCard;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
@@ -54,9 +56,9 @@ namespace IP_Web.Domain.School.ServiceLayer
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
                         ,"CITY"
                         , "DORM_FLOOR_AREA", "SCHOOL_SPACE_AREA"
-						, "TOTAL_SCHOOL_SPACE", "DORM_SCHOOL_SPACE", "SPORT_SCHOOL_SPACE", "OTHER_SCHOOL_SPACE"
-						, "UNABLE_SCHOOL_SPACE"
-				};
+                        , "TOTAL_SCHOOL_SPACE", "DORM_SCHOOL_SPACE", "SPORT_SCHOOL_SPACE", "OTHER_SCHOOL_SPACE"
+                        , "UNABLE_SCHOOL_SPACE"
+                };
             return columnList;
         }
 
@@ -86,6 +88,35 @@ namespace IP_Web.Domain.School.ServiceLayer
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
+        }
+
+        public CardModel GetTourCard(string Card, string Parameter)
+        {
+            IEnumerable<StatSchoolBuildingsAndAreaViewModel> FilterCard = FilterExecuting(Parameter, false);
+            StatSchoolBuildingsAndAreaCardModel card = new StatSchoolBuildingsAndAreaCardModel();
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
+            else
+            {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card.CardList = (from filterdata in FilterCard
+                                     select new StatSchoolBuildingsAndAreaCardModel()
+                                     {
+                                         Year = filterdata.YEAR,
+                                         CountyName = filterdata.CITY,
+                                         Area = filterdata.SCHOOL_SPACE_AREA,
+                                         Definition = "",
+                                     }).ToList<CardModel>();
+                    card.IsCombine = true;
+                }
+                card.CurrentPeriod = Year.ToString();
+            }
+            return card;
         }
     }
 }

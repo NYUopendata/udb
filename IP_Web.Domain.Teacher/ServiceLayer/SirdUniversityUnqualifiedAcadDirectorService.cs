@@ -8,6 +8,8 @@ using IP_Web.Domain.Teacher.ServiceLayer.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 using IP_Web.Domain.Service.Report;
+using IP_Web.Domain.Helper.ToruCard;
+using IP_Web.Domain.Teacher.ServiceLayer.ToruCard;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
@@ -81,6 +83,36 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.D_5_COUNT).ThenBy(x => x.D_6_COUNT);
             return _FilterResult;
+        }
+
+        public CardModel GetTourCard(string Card, string Parameter)
+        {
+            IEnumerable<SirdUniversityUnqualifiedAcadDirectorViewModel> FilterCard = FilterExecuting(Parameter, false);
+
+            SirdUniversityUnqualifiedAcadDirectorCardModel card = new SirdUniversityUnqualifiedAcadDirectorCardModel();
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
+            else
+            {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card.CardList = (from filterdata in FilterCard
+                                     group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY } into TourCard
+                                     select new SirdUniversityUnqualifiedAcadDirectorCardModel()
+                                     {
+                                         Year = TourCard.Key.YEAR,
+                                         Total = TourCard.Count(),
+                                         Definition = "",
+                                     }).OrderBy(x => x.Year).ToList<CardModel>();
+                    card.IsCombine = true;
+                }
+                card.CurrentPeriod = Year.ToString();
+            }
+            return card;
         }
     }
 }

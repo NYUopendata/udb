@@ -8,6 +8,8 @@ using System.Linq;
 using IP_Web.Domain.Student.ServiceLayer.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
+using IP_Web.Domain.Helper.ToruCard;
+using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -29,7 +31,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                                                     , "六、系所名稱：係指【學校系、所、學位學程】之名稱。"
                                                     , "七、學制班別：係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班、不分學制】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
                                                     , "八、合作學校國家(地區)區域別：係指學校辦理國際及兩岸學術交流【合作學校國別(地區)區域別】，包括【東協；南亞；大陸地區；港澳；其他亞洲地區；北美洲；中南美洲；歐洲；非洲】之國家，詳細國家之區域別，請參閱後附表。"
-													, "九、雙聯合作案件數：係指統計期間內仍有合約效益之學校與國外及兩岸大學「建立跨國學位合作(雙聯學制) 」之外國學校數"
+                                                    , "九、雙聯合作案件數：係指統計期間內仍有合約效益之學校與國外及兩岸大學「建立跨國學位合作(雙聯學制) 」之外國學校數"
                                                     , "十、資料來源：資料由【教育部高教司大學校院校務資料庫】之「學6.雙聯學制學生人數統計表」、【教育部技職司技專校院校務資料庫】之「表4-12.雙聯學制學生人數統計表」提供，每年3月及10月統計前一學期資料。"
                         };
             return arStats_Items;
@@ -79,9 +81,9 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     AddCondition(x => x.ISCED_NAME.StartsWith(parameters.IscedId));
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
                     AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
-				if (parameters.AreaNation != null && parameters.AreaNation.Length > 0)
-					AddCondition(x => parameters.AreaNation.Contains(x.AREA_ID));
-				if (!string.IsNullOrEmpty(parameters.DepartmentName))
+                if (parameters.AreaNation != null && parameters.AreaNation.Length > 0)
+                    AddCondition(x => parameters.AreaNation.Contains(x.AREA_ID));
+                if (!string.IsNullOrEmpty(parameters.DepartmentName))
                 {
                     AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
                     /// 模糊比對，待修正，需計算字符編輯距離，才能得出最正確結果
@@ -108,6 +110,37 @@ namespace IP_Web.Domain.Student.ServiceLayer
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.AREA_ID).ThenBy(x => x.SORTING_CODE);
             return _FilterResult;
+        }
+
+        public CardModel GetTourCard(string Card, string Parameter)
+        {
+            IEnumerable<SirdJointDualDegreeCaseViewModel> FilterCard = FilterExecuting(Parameter, false);
+
+            SirdJointDualDegreeCaseCardModel card = new SirdJointDualDegreeCaseCardModel();
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
+            else
+            {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card.CardList = (from filterdata in FilterCard
+                                     group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, filterdata.SEMESTER } into TourCard
+                                     select new SirdJointDualDegreeCaseCardModel()
+                                     {
+                                         Year = TourCard.Key.YEAR,
+                                         Semester = TourCard.Key.SEMESTER == 1 ? "上" : "下",
+                                         Total = TourCard.Sum(x => x.COUNT),
+                                         Definition = "",
+                                     }).OrderBy(x => x.Year).OrderBy(x => x.Semester).ToList<CardModel>();
+                    card.IsCombine = true;
+                }
+                card.CurrentPeriod = Year.ToString();
+            }
+            return card;
         }
     }
 }

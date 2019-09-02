@@ -25,7 +25,6 @@ namespace IP_Web.DataAccess.Repository.DbContextScope
     /// </summary>
     public class DbContextCollection : IDbContextCollection
     {
-        private Dictionary<Type, DbContext> _initializedDbContexts;
         private Dictionary<DbContext, DbContextTransaction> _transactions;
         private IsolationLevel? _isolationLevel;
         private readonly IDbContextFactory _dbContextFactory;
@@ -33,14 +32,14 @@ namespace IP_Web.DataAccess.Repository.DbContextScope
         private bool _completed;
         private bool _readOnly;
 
-        internal Dictionary<Type, DbContext> InitializedDbContexts { get { return _initializedDbContexts; } }
+        internal Dictionary<Type, DbContext> InitializedDbContexts { get; }
 
         public DbContextCollection(bool readOnly = false, IsolationLevel? isolationLevel = null, IDbContextFactory dbContextFactory = null)
         {
             _disposed = false;
             _completed = false;
 
-            _initializedDbContexts = new Dictionary<Type, DbContext>();
+            InitializedDbContexts = new Dictionary<Type, DbContext>();
             _transactions = new Dictionary<DbContext, DbContextTransaction>();
 
             _readOnly = readOnly;
@@ -55,7 +54,7 @@ namespace IP_Web.DataAccess.Repository.DbContextScope
 
             var requestedType = typeof(TDbContext);
 
-            if (!_initializedDbContexts.ContainsKey(requestedType))
+            if (!InitializedDbContexts.ContainsKey(requestedType))
             {
                 // First time we've been asked for this particular DbContext type.
                 // Create one, cache it and start its database transaction if needed.
@@ -63,7 +62,7 @@ namespace IP_Web.DataAccess.Repository.DbContextScope
                     ? _dbContextFactory.CreateDbContext<TDbContext>()
                     : Activator.CreateInstance<TDbContext>();
 
-                _initializedDbContexts.Add(requestedType, dbContext);
+                InitializedDbContexts.Add(requestedType, dbContext);
 
                 if (_readOnly)
                 {
@@ -77,7 +76,7 @@ namespace IP_Web.DataAccess.Repository.DbContextScope
                 }
             }
 
-            return _initializedDbContexts[requestedType] as TDbContext;
+            return InitializedDbContexts[requestedType] as TDbContext;
         }
 
         public int Commit()
@@ -107,7 +106,7 @@ namespace IP_Web.DataAccess.Repository.DbContextScope
 
             var c = 0;
 
-            foreach (var dbContext in _initializedDbContexts.Values)
+            foreach (var dbContext in InitializedDbContexts.Values)
             {
                 try
                 {
@@ -159,7 +158,7 @@ namespace IP_Web.DataAccess.Repository.DbContextScope
 
             var c = 0;
 
-            foreach (var dbContext in _initializedDbContexts.Values)
+            foreach (var dbContext in InitializedDbContexts.Values)
             {
                 try
                 {
@@ -200,7 +199,7 @@ namespace IP_Web.DataAccess.Repository.DbContextScope
 
             ExceptionDispatchInfo lastError = null;
 
-            foreach (var dbContext in _initializedDbContexts.Values)
+            foreach (var dbContext in InitializedDbContexts.Values)
             {
                 // There's no need to explicitly rollback changes in a DbContext as
                 // DbContext doesn't save any changes until its SaveChanges() method is called.
@@ -252,7 +251,7 @@ namespace IP_Web.DataAccess.Repository.DbContextScope
                 }
             }
 
-            foreach (var dbContext in _initializedDbContexts.Values)
+            foreach (var dbContext in InitializedDbContexts.Values)
             {
                 try
                 {
@@ -264,7 +263,7 @@ namespace IP_Web.DataAccess.Repository.DbContextScope
                 }
             }
 
-            _initializedDbContexts.Clear();
+            InitializedDbContexts.Clear();
             _disposed = true;
         }
 

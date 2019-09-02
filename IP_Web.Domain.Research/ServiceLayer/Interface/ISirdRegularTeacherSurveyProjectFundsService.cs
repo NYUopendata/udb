@@ -3,7 +3,7 @@ using IP_Web.Domain.Research.ServiceLayer.ViewModel;
 
 namespace IP_Web.Domain.Research.ServiceLayer.Interface
 {
-    public interface ISirdRegularTeacherSurveyProjectFundsService : IReadOnlyReportService<SirdRegularTeacherSurveyProjectFundsViewModel>
+    public interface ISirdRegularTeacherSurveyProjectFundsService : IReadOnlyReportService<SirdRegularTeacherSurveyProjectFundsViewModel>, IReportTourCard
     {
     }
 }
