@@ -7,6 +7,8 @@ using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Helper.PageParameter;
+using System.Collections.Generic;
+using IP_Web.Domain.Helper.ToruCard;
 
 namespace OpenData.Controllers
 {
@@ -20,6 +22,7 @@ namespace OpenData.Controllers
         private readonly IUniversitybyEduSystemService UniversitybyEduSystem = new UniversitybyEduSystemService();
         private readonly IStatUniversityRegistrationRateService UniversityRegistrationRate = new StatUniversityRegistrationRateService();
         private readonly IUniversitybyISCEDService UniversitybyISCED = new UniversitybyISCEDService();
+        private readonly ISirdParticipationService SirdParticipation = new SirdParticipationService();
         private readonly IndexViewModel BrowseView = new IndexViewModel();
 
         /// <summary>
@@ -71,10 +74,8 @@ namespace OpenData.Controllers
             {
                 GetFinUniversitybyISCEDList = UniversitybyISCED.GetUniversitybyISCEDList(ClassId)
             };
-			
 
-
-			return View(UniversitybyISCEDViewModel);
+            return View(UniversitybyISCEDViewModel);
         }
 
         /// <summary>
@@ -85,14 +86,13 @@ namespace OpenData.Controllers
         public ActionResult FindUniversityByArea(string City_id, string City_name)
         {
             UniversityByAreaViewModel UniversityByAreaList = new UniversityByAreaViewModel
-            {				
+            {
                 UniversityList = Area.GetUniversityListByCityId(City_id)
             };
-			UniversityByAreaList.CITY_ID = City_id;
-			UniversityByAreaList.CITY_NAME = City_name;
+            UniversityByAreaList.CITY_ID = City_id;
+            UniversityByAreaList.CITY_NAME = City_name;
 
-
-			return View(UniversityByAreaList);
+            return View(UniversityByAreaList);
         }
 
         /// <summary>
@@ -102,16 +102,14 @@ namespace OpenData.Controllers
         /// <returns></returns>
         public ActionResult FindUniversityByEduSystem(string HEIP_SYSTEM_ID, string HEIP_SYSTEM_NAME)
         {
-
             UniversitybyEduSystemViewModel UniversityByEduSystemViewModel = new UniversitybyEduSystemViewModel
             {
                 GetUniversitybyEduSystemList = UniversitybyEduSystem.GetUniversitybyEduSystemList(HEIP_SYSTEM_ID)
             };
-			UniversityByEduSystemViewModel.HEIP_SYSTEM_ID = HEIP_SYSTEM_ID;
-			UniversityByEduSystemViewModel.HEIP_SYSTEM_NAME = HEIP_SYSTEM_NAME;
+            UniversityByEduSystemViewModel.HEIP_SYSTEM_ID = HEIP_SYSTEM_ID;
+            UniversityByEduSystemViewModel.HEIP_SYSTEM_NAME = HEIP_SYSTEM_NAME;
 
-
-			return View(UniversityByEduSystemViewModel);
+            return View(UniversityByEduSystemViewModel);
         }
 
         /// <summary>
@@ -133,6 +131,7 @@ namespace OpenData.Controllers
                 EduSystemId = HEIP_SYSTEM_ID,
                 EduSystemName = HEIP_SYSTEM_NAME
             };
+            //List<CardModel> CardList = new List<CardModel>();
 
             return View(Parameter);
         }

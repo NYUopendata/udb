@@ -8,7 +8,8 @@ using Microsoft.Owin.Security.Cookies;
 using Owin;
 using System;
 
-[assembly: OwinStartupAttribute(typeof(OpenData.Startup))]
+[assembly: OwinStartup(typeof(OpenData.Startup))]
+
 namespace OpenData
 {
     public partial class Startup
@@ -27,7 +28,6 @@ namespace OpenData
             //app.UseExternalSignInCookie(DefaultAuthenticationTypes.ExternalCookie);
             //app.UseCookieAuthentication(new CookieAuthenticationOptions
             //{
-
             //    AuthenticationType = DefaultAuthenticationTypes.ApplicationCookie,
             //    LoginPath = new PathString("/AcCount/Login"),
             //    LogoutPath = new PathString("/AcCount/Logout"),
