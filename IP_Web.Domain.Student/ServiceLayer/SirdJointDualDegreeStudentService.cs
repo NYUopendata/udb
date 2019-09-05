@@ -8,6 +8,8 @@ using System.Linq;
 using IP_Web.Domain.Student.ServiceLayer.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
+using IP_Web.Domain.Helper.ToruCard;
+using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -31,7 +33,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                                                     , "八、合作學校國家(地區)區域別："
                                                     ,"1.	雙聯學制：係指國內各大學校院透過與國外大學建立學術合作關係簽訂合作合約，並符合「大學辦理國外學歷採認辦法」之相關規定者，且於二校當地修習學分數，累計須各達獲頒學位所需總學分數之1/3以上，同時符合「大學辦理國外學歷採認辦法」第6條修讀期間之規定，並由二校各頒或共頒合乎各校所遵行之教育法令之學位。"
                                                     ,"2.	合作學校國家(地區)區域別：係指學校與國外大學建立學術合作關係簽訂合作合約辦理雙聯學制之【合作學校國家(地區)區域別】，包括【東協；南亞；大陸地區；港澳；其他亞洲地區；北美洲；中南美洲；歐洲；非洲】之國家，詳細國家之區域別，請參閱後附表。"
-													, "九、修讀雙聯學制之本國學生、外國學生人數：係指修讀雙聯學制之【本國學生、外國學生】之【男、女】人數。"
+                                                    , "九、修讀雙聯學制之本國學生、外國學生人數：係指修讀雙聯學制之【本國學生、外國學生】之【男、女】人數。"
 													//, "十、在學學生數(日間)(107.12新增)："
 													//,"1.	係指學校當學年度(3月15日、10月15日)具備正式學籍之各日間學制在學學生總人數，包括本國籍學生、僑生、外國學生(含雙聯學制學生)、大陸地區來臺就讀之學位生等；但不包括選讀生、休退學生、學分班、交換生(非學位生)、保留入學資格或無學籍學生等。"
 													//,"2.  配合教育部統計處「學科標準分類」第5次修正作業，本欄數據修正為107.12新增公布。"
@@ -90,9 +92,9 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     AddCondition(x => x.ISCED_NAME.StartsWith(parameters.IscedId));
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
                     AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
-				if (parameters.AreaNation != null && parameters.AreaNation.Length > 0)
-					AddCondition(x => parameters.AreaNation.Contains(x.AREA_ID));
-				if (!string.IsNullOrEmpty(parameters.DepartmentName))
+                if (parameters.AreaNation != null && parameters.AreaNation.Length > 0)
+                    AddCondition(x => parameters.AreaNation.Contains(x.AREA_ID));
+                if (!string.IsNullOrEmpty(parameters.DepartmentName))
                 {
                     AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
                     /// 模糊比對，待修正，需計算字符編輯距離，才能得出最正確結果
@@ -119,6 +121,38 @@ namespace IP_Web.Domain.Student.ServiceLayer
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.AREA_ID);
             return _FilterResult;
+        }
+
+        public CardModel GetTourCard(string Card, string Parameter)
+        {
+            IEnumerable<SirdJointDualDegreeStudentViewModel> FilterCard = FilterExecuting(Parameter, false);
+
+            SirdJointDualDegreeStudentCardModel card = new SirdJointDualDegreeStudentCardModel();
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
+            else
+            {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card.CardList = (from filterdata in FilterCard
+                                     group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, filterdata.SEMESTER } into TourCard
+                                     select new SirdJointDualDegreeStudentCardModel()
+                                     {
+                                         Year = TourCard.Key.YEAR,
+                                         Semester = TourCard.Key.SEMESTER == 1 ? "上" : "下",
+                                         NativeTotalCount = TourCard.Sum(x => x.L_SubTotal),
+                                         ForeignTotalCount = TourCard.Sum(x => x.F_SubTotal),
+                                         Definition = "",
+                                     }).OrderBy(x => x.Year).OrderBy(x => x.Semester).ToList<CardModel>();
+                    card.IsCombine = true;
+                }
+                card.CurrentPeriod = Year.ToString();
+            }
+            return card;
         }
     }
 }

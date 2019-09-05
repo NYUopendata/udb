@@ -1,6 +1,5 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Finance.ServiceLayer;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
@@ -12,12 +11,8 @@ namespace OpenData.Controllers.Report.Finance
 {
     public class AccountingFinanceUrlController : ReportBaseController<AccountingFinanceUrlViewModel>
     {
-        // GET: StatUniversityRegistrationRateStatistics
-
-        private IAccountingFinanceUrlService FinanceUrl;
-
-        public AccountingFinanceUrlController()
-             : base(new ReadOnlyAppReportService<AccountingFinanceUrlViewModel>(new AccountingFinanceUrlService()))
+        public AccountingFinanceUrlController(IAccountingFinanceUrlService accountingFinanceUrlService)
+             : base(new ReadOnlyAppReportService<AccountingFinanceUrlViewModel>(accountingFinanceUrlService))
         {
         }
 
@@ -30,7 +25,7 @@ namespace OpenData.Controllers.Report.Finance
 
         public override string RptType => "財務類";
 
-        public override string CardForm => string.Empty;
+        public override string CardForm => "_PartialAccountingFinanceUrlCard";
 
         public override IEnumerable<AccountingFinanceUrlViewModel> FilterExecuting(string Parameter)
         {

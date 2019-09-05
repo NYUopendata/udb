@@ -1,20 +1,20 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.School.ServiceLayer;
 using IP_Web.Domain.School.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Service.Report;
+using IP_Web.Domain.School.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.School
 {
     public class SirdGraduateEarnController : ReportBaseController<SirdGraduateEarnViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdGraduateEarnController()
-           : base(new ReadOnlyAppReportService<SirdGraduateEarnViewModel>(new SirdGraduateEarnService()))
+        public SirdGraduateEarnController(ISirdGraduateEarnService sirdGraduateEarnService)
+           : base(new ReadOnlyAppReportService<SirdGraduateEarnViewModel>(sirdGraduateEarnService))
         {
         }
 
@@ -27,7 +27,7 @@ namespace OpenData.Controllers.Report.School
 
         public override string RptType => "校務類";
 
-        public override string CardForm => string.Empty;
+        public override string CardForm => "_PartialSirdGraduateEarnCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {

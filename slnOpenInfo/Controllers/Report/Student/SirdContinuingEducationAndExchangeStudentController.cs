@@ -1,19 +1,19 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Student.ServiceLayer;
 using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Service.Report;
+using IP_Web.Domain.Student.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class SirdContinuingEducationAndExchangeStudentController : ReportBaseController<SirdContinuingEducationAndExchangeStudentViewModel>
     {
-        public SirdContinuingEducationAndExchangeStudentController()
-              : base(new ReadOnlyAppReportService<SirdContinuingEducationAndExchangeStudentViewModel>(new SirdContinuingEducationAndExchangeStudentService()))
+        public SirdContinuingEducationAndExchangeStudentController(ISirdContinuingEducationAndExchangeStudentService sirdContinuingEducationAndExchangeStudentService)
+              : base(new ReadOnlyAppReportService<SirdContinuingEducationAndExchangeStudentViewModel>(sirdContinuingEducationAndExchangeStudentService))
         {
         }
 
@@ -45,9 +45,9 @@ namespace OpenData.Controllers.Report.Student
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetCurrentUniversityList();
             ViewBag.heipEduSystemList = new SelectList(heipEduSystemList.ToList(), "HEIP_EDU_SYSTEM", "HEIP_EDU_SYSTEM_NAME");
-			ViewBag.AreaNationList = SystemComboBoxList.GetAreaNationList();
+            ViewBag.AreaNationList = SystemComboBoxList.GetAreaNationList();
 
-			FormModel.Entity = new SirdContinuingEducationAndExchangeStudentViewModel();
+            FormModel.Entity = new SirdContinuingEducationAndExchangeStudentViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;

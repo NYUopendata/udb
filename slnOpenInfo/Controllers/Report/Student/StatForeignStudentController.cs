@@ -7,14 +7,15 @@ using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Service.Report;
+using IP_Web.Domain.Student.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class StatForeignStudentController : ReportBaseController<StatForeignStudentViewModel>
     {
         // GET: StatForeignStudentStatistics
-        public StatForeignStudentController()
-            : base(new ReadOnlyAppReportService<StatForeignStudentViewModel>(new StatForeignStudentService()))
+        public StatForeignStudentController(IStatForeignStudentService statForeignStudentService)
+            : base(new ReadOnlyAppReportService<StatForeignStudentViewModel>(statForeignStudentService))
         {
         }
 

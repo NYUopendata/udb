@@ -29,6 +29,7 @@ namespace OpenData
             AreaRegistration.RegisterAllAreas();
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
+            UnityConfig.RegisterComponents();
             //WebApiConfig.Register(GlobalConfiguration.Configuration);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
 
@@ -51,9 +52,9 @@ namespace OpenData
             //加到全域的filter中
             GlobalFilters.Filters.Add(handleError);
 
-			//CSRF防範
-			AntiForgeryConfig.AdditionalDataProvider = new CSRFHelper();
-		}
+            //CSRF防範
+            AntiForgeryConfig.AdditionalDataProvider = new CSRFHelper();
+        }
 
         //public class ReportBaseViewEngine : RazorViewEngine
         //{

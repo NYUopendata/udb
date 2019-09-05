@@ -137,6 +137,7 @@
     <Compile Include="ServiceLayer\StatUniversityRegularTeacherYearRatioService.cs" />
     <Compile Include="ServiceLayer\StatUniversityTeacherStudentRatioService.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdEmplotmentCounselorCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\SirdUniversityFullTeacherLvUpAndRateCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdUniversityOutsideTeacherAndRateCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdUniversityUnqualifiedAcadDirectorCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatForeignTeacherCardModel.cs" />

@@ -1,19 +1,19 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Student.ServiceLayer;
 using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Service.Report;
+using IP_Web.Domain.Student.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class StudbUniversityStudentSchoolAttendanceRateController : ReportBaseController<StudbUniversityStudentSchoolAttendanceRateViewModel>
     {
-        public StudbUniversityStudentSchoolAttendanceRateController()
-              : base(new ReadOnlyAppReportService<StudbUniversityStudentSchoolAttendanceRateViewModel>(new StudbUniversityStudentSchoolAttendanceRateService()))
+        public StudbUniversityStudentSchoolAttendanceRateController(IStudbUniversityStudentSchoolAttendanceRateService studbUniversityStudentSchoolAttendanceRateService)
+              : base(new ReadOnlyAppReportService<StudbUniversityStudentSchoolAttendanceRateViewModel>(studbUniversityStudentSchoolAttendanceRateService))
         {
         }
 
@@ -26,7 +26,7 @@ namespace OpenData.Controllers.Report.Student
 
         public override string RptType => "學生類";
 
-        public override string CardForm => string.Empty;
+        public override string CardForm => "_PartialStudbUniversityStudentSchoolAttendanceRateCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {

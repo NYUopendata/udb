@@ -1,19 +1,19 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.School.ServiceLayer;
 using IP_Web.Domain.School.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System;
 using IP_Web.Service.Report;
+using IP_Web.Domain.School.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.School
 {
     public class StatSchoolBuildingsAndAreaController : ReportBaseController<StatSchoolBuildingsAndAreaViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public StatSchoolBuildingsAndAreaController()
-           : base(new ReadOnlyAppReportService<StatSchoolBuildingsAndAreaViewModel>(new StatSchoolBuildingsAndAreaService()))
+        public StatSchoolBuildingsAndAreaController(IStatSchoolBuildingsAndAreaService statSchoolBuildingsAndAreaService)
+           : base(new ReadOnlyAppReportService<StatSchoolBuildingsAndAreaViewModel>(statSchoolBuildingsAndAreaService))
         {
         }
 
@@ -26,7 +26,7 @@ namespace OpenData.Controllers.Report.School
 
         public override string RptType => "校務類";
 
-        public override string CardForm => throw new NotImplementedException();
+        public override string CardForm => "_PartialStatSchoolBuildingsAndAreaCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {

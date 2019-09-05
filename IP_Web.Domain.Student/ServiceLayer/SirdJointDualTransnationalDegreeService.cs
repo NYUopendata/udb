@@ -122,14 +122,14 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     card.IsCombine = false;
                 else
                 {
-                    card.CardList = (from filterdata in FilterCard
-                                     group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY } into TourCard
-                                     select new SirdJointDualTransnationalDegreeCardModel()
-                                     {
-                                         Year = TourCard.Key.YEAR,
-                                         Total = TourCard.Sum(x => x.COOPERATION_SCHOOL),
-                                         Definition = "",
-                                     }).OrderBy(x => x.Year).ToList<CardModel>();
+                    card = (from filterdata in FilterCard
+                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY } into TourCard
+                            select new SirdJointDualTransnationalDegreeCardModel()
+                            {
+                                Year = TourCard.Key.YEAR,
+                                Total = TourCard.Sum(x => x.COOPERATION_SCHOOL),
+                                Definition = "",
+                            }).OrderBy(x => x.Year).SingleOrDefault();
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();

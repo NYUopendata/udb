@@ -1,20 +1,20 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.School.ServiceLayer;
 using IP_Web.Domain.School.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
 using System.Web.Mvc;
 using System.Linq;
+using IP_Web.Domain.School.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.School
 {
     public class SirdCoursesAndRatioController : ReportBaseController<SirdCoursesAndRatioViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdCoursesAndRatioController()
-            : base(new ReadOnlyAppReportService<SirdCoursesAndRatioViewModel>(new SirdCoursesAndRatioService()))
+        public SirdCoursesAndRatioController(ISirdCoursesAndRatioService sirdCoursesAndRatioService)
+            : base(new ReadOnlyAppReportService<SirdCoursesAndRatioViewModel>(sirdCoursesAndRatioService))
         {
         }
 
@@ -27,30 +27,30 @@ namespace OpenData.Controllers.Report.School
 
         public override string RptType => "校務類";
 
-        public override string CardForm => string.Empty;
+        public override string CardForm => "_PartialSirdCoursesAndRatioCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
-			///Check
-			///
-			//var PeriodList = ContextManager.GetObjectSet(new SYS_RPT_MST(), "RPT_MST")
-			//    .Where(x => x.ACTIVE.Equals("Y") && x.YEAR.Equals("106")).Select(c => new { c.YEAR }).Distinct().AsNoTracking().ToList();
+            ///Check
+            ///
+            //var PeriodList = ContextManager.GetObjectSet(new SYS_RPT_MST(), "RPT_MST")
+            //    .Where(x => x.ACTIVE.Equals("Y") && x.YEAR.Equals("106")).Select(c => new { c.YEAR }).Distinct().AsNoTracking().ToList();
 
-			var heipEduSystemList = DropDownList.GetHeipEduSystemUnderBachelorOfDayList().Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
+            var heipEduSystemList = DropDownList.GetHeipEduSystemUnderBachelorOfDayList().Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
 
-			//.Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList()
-			// .Where(x => !x.HEIP_EDU_SYSTEM.Contains("T") && !x.HEIP_EDU_SYSTEM.Contains("M") && !x.HEIP_EDU_SYSTEM.Contains("D"));
+            //.Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList()
+            // .Where(x => !x.HEIP_EDU_SYSTEM.Contains("T") && !x.HEIP_EDU_SYSTEM.Contains("M") && !x.HEIP_EDU_SYSTEM.Contains("D"));
 
-			//ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "DATA_ID", "DATA_NAME");
-			ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
+            //ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "DATA_ID", "DATA_NAME");
+            ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetCurrentUniversityList();
-			ViewBag.heipEduSystemList = new SelectList(heipEduSystemList.ToList(), "HEIP_EDU_SYSTEM", "HEIP_EDU_SYSTEM_NAME");
+            ViewBag.heipEduSystemList = new SelectList(heipEduSystemList.ToList(), "HEIP_EDU_SYSTEM", "HEIP_EDU_SYSTEM_NAME");
 
-			ViewBag.semesterList = DropDownList.GetSemesterList();
+            ViewBag.semesterList = DropDownList.GetSemesterList();
 
-			FormModel.Entity = new SirdCoursesAndRatioViewModel();
+            FormModel.Entity = new SirdCoursesAndRatioViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;

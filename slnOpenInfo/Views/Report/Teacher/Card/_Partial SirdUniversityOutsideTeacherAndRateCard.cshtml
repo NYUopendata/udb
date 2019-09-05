@@ -1,31 +1,31 @@
 ﻿@using IP_Web.Domain.Teacher.ServiceLayer.ToruCard;
 @model SirdUniversityOutsideTeacherAndRateCardModel
-    <div class="card h-100">
-        <div class="card-body">
-            <h2 class="card-title">
-                @if (Model != null)
-                {
-                    <strong> 編制外專任教師數及其比率</strong>
-                    <br />
-                    <span style="font-size:24px"> 無相關數據</span>
-                }
-                else
-                {
-                    <strong> 編制外專任教師數及其比率</strong>
-                    <br />
-                    <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Ratio) %</span>
-                }
-            </h2>
-            @*<p align="justify">
-                    <strong>說明：</strong>
-                    <br />
-                    日間生師比：係指【日間學制學生】占【日間學制專任教師】之比率。
-                </p>*@
-        </div>
-        @if (Model != null)
-        {
-            <div class="card-footer">
-                <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
-            </div>
-        }
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
+            @if (Model.IsEmpty)
+            {
+                <strong> 編制外專任教師數及其比率</strong>
+                <br />
+                <span style="font-size:24px"> 無相關數據</span>
+            }
+            else
+            {
+                <strong> @string.Format("{0}學年編制外專任教師數及其比率", Model.CurrentPeriod)</strong>
+                <br />
+                <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Ratio) %</span>
+            }
+        </h2>
+        @*<p align="justify">
+                <strong>說明：</strong>
+                <br />
+                日間生師比：係指【日間學制學生】占【日間學制專任教師】之比率。
+            </p>*@
     </div>
+    @if (Model != null)
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>

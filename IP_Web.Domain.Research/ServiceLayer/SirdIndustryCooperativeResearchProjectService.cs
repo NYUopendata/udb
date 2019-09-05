@@ -14,7 +14,7 @@ using System.Web;
 namespace IP_Web.Domain.Research.ServiceLayer
 {
     public class SirdIndustryCooperativeResearchProjectService : ReadOnlyReportService<SirdIndustryCooperativeResearchProjectViewModel, OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW>
-        , ISirdIndustryCooperativeResearchProjectReportViewService
+        , ISirdIndustryCooperativeResearchProjectService
     {
         public SirdIndustryCooperativeResearchProjectService() : base(new SirdIndustryCooperativeResearchProject())
         {

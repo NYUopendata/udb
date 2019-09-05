@@ -129,18 +129,18 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     card.IsCombine = false;
                 else
                 {
-                    card.CardList = (from filterdata in FilterCard
-                                     group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY } into TourCard
-                                     select new StatForeignGraduateStudentCardModel()
-                                     {
-                                         Year = TourCard.Key.YEAR,
-                                         OutlandTotal = TourCard.Sum(x => x.D_5_COUNT),
-                                         ForeignTotal = TourCard.Sum(x => int.Parse(x.D_8_COUNT)),
-                                         ChinaTotal = TourCard.Sum(x => int.Parse(x.D_17_COUNT)),
-                                         OverseasTotal = TourCard.Sum(x => int.Parse(x.D_11_COUNT)),
-                                         HKTotal = TourCard.Sum(x => int.Parse(x.D_14_COUNT)),
-                                         Definition = "",
-                                     }).OrderBy(x => x.Year).ToList<CardModel>();
+                    card = (from filterdata in FilterCard
+                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY } into TourCard
+                            select new StatForeignGraduateStudentCardModel()
+                            {
+                                Year = TourCard.Key.YEAR,
+                                OutlandTotal = TourCard.Sum(x => x.D_5_COUNT),
+                                ForeignTotal = TourCard.Sum(x => int.Parse(x.D_8_COUNT)),
+                                ChinaTotal = TourCard.Sum(x => int.Parse(x.D_17_COUNT)),
+                                OverseasTotal = TourCard.Sum(x => int.Parse(x.D_11_COUNT)),
+                                HKTotal = TourCard.Sum(x => int.Parse(x.D_14_COUNT)),
+                                Definition = "",
+                            }).OrderBy(x => x.Year).SingleOrDefault();
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();

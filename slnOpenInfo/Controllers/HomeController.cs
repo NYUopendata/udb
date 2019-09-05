@@ -13,15 +13,21 @@ namespace OpenData.Controllers
 {
     public class HomeController : Controller
     {
-		private readonly ISysNoticeService SysNotic = new SysNoticeService();
+        private readonly ISysNoticeService _sysNotice;
 
-		public ActionResult Notice()
+        public HomeController(
+            ISysNoticeService sysNoticeService)
         {
-            //公告,日期最大放上面			
-			SysNoticeViewModel SysNoticeViewModel = new SysNoticeViewModel();
-			SysNoticeViewModel.SysNoticeList= SysNotic.GetSysNoticeList();
+            _sysNotice = sysNoticeService;
+        }
 
-			return View(SysNoticeViewModel);
+        public ActionResult Notice()
+        {
+            //公告,日期最大放上面
+            SysNoticeViewModel SysNoticeViewModel = new SysNoticeViewModel();
+            SysNoticeViewModel.SysNoticeList = _sysNotice.GetSysNoticeList();
+
+            return View(SysNoticeViewModel);
         }
 
         //取得公告內容
@@ -36,9 +42,9 @@ namespace OpenData.Controllers
                 //HTTP 400.0 Bad Request
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
-			SysNoticeViewModel sysNoticeViewModel = new SysNoticeViewModel();
-			sysNoticeViewModel.SysNoticeKeyList = SysNotic.GetSysNoticeList(sNotice_Key);
-			
+            SysNoticeViewModel sysNoticeViewModel = new SysNoticeViewModel();
+            sysNoticeViewModel.SysNoticeKeyList = _sysNotice.GetSysNoticeList(sNotice_Key);
+
             return View(sysNoticeViewModel);
         }
 

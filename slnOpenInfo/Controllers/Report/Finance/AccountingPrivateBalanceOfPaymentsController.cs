@@ -1,18 +1,18 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Finance.ServiceLayer;
 using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
+using IP_Web.Domain.Finance.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.Finance
 {
     public class AccountingPrivateBalanceOfPaymentsController : ReportBaseController<AccountingPrivateBalanceOfPaymentsViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public AccountingPrivateBalanceOfPaymentsController()
-             : base(new ReadOnlyAppReportService<AccountingPrivateBalanceOfPaymentsViewModel>(new AccountingPrivateBalanceOfPaymentsService()))
+        public AccountingPrivateBalanceOfPaymentsController(IAccountingPrivateBalanceOfPaymentsService accountingPrivateBalanceOfPaymentsService)
+             : base(new ReadOnlyAppReportService<AccountingPrivateBalanceOfPaymentsViewModel>(accountingPrivateBalanceOfPaymentsService))
         {
         }
 
@@ -25,7 +25,7 @@ namespace OpenData.Controllers.Report.Finance
 
         public override string RptType => "財務類";
 
-        public override string CardForm => string.Empty;
+        public override string CardForm => "_PartialAccountingPrivateBalanceOfPaymentsCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {

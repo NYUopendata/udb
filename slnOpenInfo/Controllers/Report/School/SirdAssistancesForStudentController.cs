@@ -1,18 +1,18 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.School.ServiceLayer;
 using IP_Web.Domain.School.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
+using IP_Web.Domain.School.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.School
 {
     public class SirdAssistancesForStudentController : ReportBaseController<SirdAssistancesForStudentViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdAssistancesForStudentController()
-          : base(new ReadOnlyAppReportService<SirdAssistancesForStudentViewModel>(new SirdAssistancesForStudentService()))
+        public SirdAssistancesForStudentController(ISirdAssistancesForStudentService sirdAssistancesForStudentService)
+          : base(new ReadOnlyAppReportService<SirdAssistancesForStudentViewModel>(sirdAssistancesForStudentService))
         {
         }
 
@@ -25,7 +25,7 @@ namespace OpenData.Controllers.Report.School
 
         public override string RptType => "校務類";
 
-        public override string CardForm => string.Empty;
+        public override string CardForm => "_PartialSirdAssistancesForStudentCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {

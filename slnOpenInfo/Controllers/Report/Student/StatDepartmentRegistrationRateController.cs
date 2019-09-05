@@ -1,20 +1,20 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Student.ServiceLayer;
 using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Service.Report;
+using IP_Web.Domain.Student.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class StatDepartmentRegistrationRateController : ReportBaseController<StatDepartmentRegistrationRateViewModel>
     {
         // GET: StatDepartmentRegistrationRateStatistics
-        public StatDepartmentRegistrationRateController()
-         : base(new ReadOnlyAppReportService<StatDepartmentRegistrationRateViewModel>(new StatDepartmentRegistrationRateService()))
+        public StatDepartmentRegistrationRateController(IStatDepartmentRegistrationRateService statDepartmentRegistrationRateService)
+         : base(new ReadOnlyAppReportService<StatDepartmentRegistrationRateViewModel>(statDepartmentRegistrationRateService))
         {
         }
 

@@ -10,13 +10,14 @@ using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using System.Web;
+using IP_Web.Domain.Student.OpenData.Interface;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
     public class StatStudentService : ReadOnlyReportService<StatStudentViewModel, OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW>
         , IStatStudentService
     {
-        public StatStudentService() : base(new StatStudent())
+        public StatStudentService(IStatStudent statStudent) : base(statStudent)
         {
         }
 

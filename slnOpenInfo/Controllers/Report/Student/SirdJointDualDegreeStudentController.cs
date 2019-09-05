@@ -1,19 +1,19 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Student.ServiceLayer;
 using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Service.Report;
+using IP_Web.Domain.Student.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class SirdJointDualDegreeStudentController : ReportBaseController<SirdJointDualDegreeStudentViewModel>
     {
-        public SirdJointDualDegreeStudentController()
-            : base(new ReadOnlyAppReportService<SirdJointDualDegreeStudentViewModel>(new SirdJointDualDegreeStudentService()))
+        public SirdJointDualDegreeStudentController(ISirdJointDualDegreeStudentService sirdJointDualDegreeStudentService)
+            : base(new ReadOnlyAppReportService<SirdJointDualDegreeStudentViewModel>(sirdJointDualDegreeStudentService))
         {
         }
 
@@ -26,7 +26,7 @@ namespace OpenData.Controllers.Report.Student
 
         public override string RptType => "學生類";
 
-        public override string CardForm => string.Empty;
+        public override string CardForm => "_PartialSirdJointDualDegreeStudentCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {
@@ -51,7 +51,7 @@ namespace OpenData.Controllers.Report.Student
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetCurrentUniversityList();
-			ViewBag.AreaNationList = SystemComboBoxList.GetAreaNationList();
+            ViewBag.AreaNationList = SystemComboBoxList.GetAreaNationList();
 
             ViewBag.heipEduSystemList = new SelectList(heipEduSystemList.ToList(), "HEIP_EDU_SYSTEM", "HEIP_EDU_SYSTEM_NAME");
             //ViewBag.genderList = new SelectList(genderList.ToList(), "DATA_ID", "DATA_NAME");

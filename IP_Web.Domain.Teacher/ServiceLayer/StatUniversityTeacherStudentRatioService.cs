@@ -100,14 +100,14 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                     card.IsCombine = false;
                 else
                 {
-                    card.CardList = (from filterdata in FilterCard
-                                     group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY } into TourCard
-                                     select new StatUniversityTeacherStudentRatioCardModel()
-                                     {
-                                         Year = TourCard.Key.YEAR,
-                                         Ratio = TourCard.Sum(x => x.RATIO),
-                                         Definition = "",
-                                     }).OrderBy(x => x.Year).ToList<CardModel>();
+                    card = (from filterdata in FilterCard
+                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY } into TourCard
+                            select new StatUniversityTeacherStudentRatioCardModel()
+                            {
+                                Year = TourCard.Key.YEAR,
+                                Ratio = TourCard.Sum(x => x.RATIO),
+                                Definition = "",
+                            }).OrderBy(x => x.Year).SingleOrDefault();
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();

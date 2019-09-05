@@ -7,12 +7,12 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Student.ServiceLayer.ToruCard
 {
-    public class SirdParticipationCardModel : CardModel
+    public class SirdJointDualDegreeStudentCardModel : CardModel
     {
         public int Year;
-        public int Competition;
-        public int Thesis;
-        public int InternationalConference;
+        public string Semester;
+        public int NativeTotalCount;
+        public int ForeignTotalCount;
         public string Definition;
     }
 }

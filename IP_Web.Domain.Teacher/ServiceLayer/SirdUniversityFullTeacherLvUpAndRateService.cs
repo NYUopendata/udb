@@ -8,6 +8,8 @@ using IP_Web.Domain.Teacher.ServiceLayer.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 using IP_Web.Domain.Service.Report;
+using IP_Web.Domain.Helper.ToruCard;
+using IP_Web.Domain.Teacher.ServiceLayer.ToruCard;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
@@ -41,7 +43,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                                                       ,"2.	專任教師申請升等之人數：係指符合前揭定義之學校專任教師【申請各等級教師升等審查】人數。"
                                                       ,"八、專任教師通過升等之各職級人數：係指學校專任教師通過並獲教育部核發【教授；副教授；助理教授】證書之各等級升等人數。"
                                                       ,"九、專任教師通過升等比率(%)：係指學校【通過升等專任教師人數】占【申請升等之專任教師人數】之比率，計算後之數值超過100％者，將以100呈現。"
-													  ,"十、資料來源：資料由【教育部高教司大學校院校務資料庫】之「教3.專任教師通過升等明細表」、【教育部技職司技專校院校務資料庫】之「表1-5.教師升等資料表」提供，每年10月統計前一學年度資料。"
+                                                      ,"十、資料來源：資料由【教育部高教司大學校院校務資料庫】之「教3.專任教師通過升等明細表」、【教育部技職司技專校院校務資料庫】之「表1-5.教師升等資料表」提供，每年10月統計前一學年度資料。"
                         };
             return arStats_Items;
         }
@@ -117,6 +119,37 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
+        }
+
+        public CardModel GetTourCard(string Card, string Parameter)
+        {
+            IEnumerable<SirdUniversityFullTeacherLvUpAndRateViewModel> FilterCard = FilterExecuting(Parameter, false);
+
+            SirdUniversityFullTeacherLvUpAndRateCardModel card = new SirdUniversityFullTeacherLvUpAndRateCardModel();
+            if (FilterCard.Count().Equals(0))
+                card.IsEmpty = true;
+            else
+            {
+                int Year = FilterCard.Max(x => x.YEAR);
+                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
+                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+                    card.IsCombine = false;
+                else
+                {
+                    card = (from filterdata in FilterCard
+                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY } into TourCard
+                            select new SirdUniversityFullTeacherLvUpAndRateCardModel()
+                            {
+                                Year = TourCard.Key.YEAR,
+                                Application = TourCard.Sum(x => x.D_7_COUNT),
+                                Permit = TourCard.Sum(x => x.D_11_COUNT),
+                                Definition = "",
+                            }).OrderBy(x => x.Year).SingleOrDefault();
+                    card.IsCombine = true;
+                }
+                card.CurrentPeriod = Year.ToString();
+            }
+            return card;
         }
     }
 }

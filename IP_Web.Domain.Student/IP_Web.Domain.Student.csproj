@@ -204,8 +204,9 @@
     <Compile Include="ServiceLayer\StatUniversitySuspendStudentService.cs" />
     <Compile Include="ServiceLayer\StudbUniversityStudentSchoolAttendanceRateService.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdJointDualDegreeCaseCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\SirdJointDualDegreeStudentCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdJointDualTransnationalDegreeCardModel.cs" />
-    <Compile Include="ServiceLayer\ToruCard\SirdParticipationCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\SirdUniversityParticipationCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdProlongedStudyStudentCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdStudySituationInterscholasticCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatForeignGraduateStudentCardModel.cs" />
@@ -218,6 +219,7 @@
     <Compile Include="ServiceLayer\ToruCard\StatForeignStudentCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatGraduateStudentCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatStudentCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\StatStudentForeignCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatStudentOverseasHKCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatSuspendStudentCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatSystemRegistrationRateCardModel.cs" />

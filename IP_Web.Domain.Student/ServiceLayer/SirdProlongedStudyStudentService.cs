@@ -141,14 +141,14 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     card.IsCombine = false;
                 else
                 {
-                    card.CardList = (from filterdata in FilterCard
-                                     group filterdata by new { filterdata.Year, filterdata.UNIVERSITY_KEY } into TourCard
-                                     select new SirdProlongedStudyStudentCardModel()
-                                     {
-                                         Year = TourCard.Key.Year,
-                                         Total = TourCard.Sum(x => x.Factor_count.GetValueOrDefault()),
-                                         Definition = "",
-                                     }).OrderBy(x => x.Year).ToList<CardModel>();
+                    card = (from filterdata in FilterCard
+                            group filterdata by new { filterdata.Year, filterdata.UNIVERSITY_KEY } into TourCard
+                            select new SirdProlongedStudyStudentCardModel()
+                            {
+                                Year = TourCard.Key.Year,
+                                Total = TourCard.Sum(x => x.Factor_count.GetValueOrDefault()),
+                                Definition = "",
+                            }).OrderBy(x => x.Year).SingleOrDefault();
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();

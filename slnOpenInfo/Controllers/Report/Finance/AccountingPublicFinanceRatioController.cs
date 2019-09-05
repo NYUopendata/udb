@@ -1,18 +1,18 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Finance.ServiceLayer;
 using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
+using IP_Web.Domain.Finance.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.Finance
 {
     public class AccountingPublicFinanceRatioController : ReportBaseController<AccountingPublicFinanceRatioViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public AccountingPublicFinanceRatioController()
-             : base(new ReadOnlyAppReportService<AccountingPublicFinanceRatioViewModel>(new AccountingPublicFinanceRatioService()))
+        public AccountingPublicFinanceRatioController(IAccountingPublicFinanceRatioService accountingPublicFinanceRatioService)
+             : base(new ReadOnlyAppReportService<AccountingPublicFinanceRatioViewModel>(accountingPublicFinanceRatioService))
         {
         }
 
@@ -25,7 +25,7 @@ namespace OpenData.Controllers.Report.Finance
 
         public override string RptType => "財務類";
 
-        public override string CardForm => string.Empty;
+        public override string CardForm => "_PartialAccountingPublicFinanceRatioCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {

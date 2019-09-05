@@ -1,18 +1,18 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Research.ServiceLayer;
 using IP_Web.Domain.Research.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
+using IP_Web.Domain.Research.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.Research
 {
     public class SirdIntellectualPropertyUseController : ReportBaseController<SirdIntellectualPropertyUseViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdIntellectualPropertyUseController()
-            : base(new ReadOnlyAppReportService<SirdIntellectualPropertyUseViewModel>(new SirdIntellectualPropertyUseService()))
+        public SirdIntellectualPropertyUseController(ISirdIntellectualPropertyUseService sirdIntellectualPropertyUseService)
+            : base(new ReadOnlyAppReportService<SirdIntellectualPropertyUseViewModel>(sirdIntellectualPropertyUseService))
         {
         }
 
@@ -25,7 +25,7 @@ namespace OpenData.Controllers.Report.Research
 
         public override string RptType => "研究類";
 
-        public override string CardForm => string.Empty;
+        public override string CardForm => "_PartialSirdIntellectualPropertyUseCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {

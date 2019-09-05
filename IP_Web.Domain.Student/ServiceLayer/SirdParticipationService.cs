@@ -106,37 +106,5 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.SORTING_CODE);
             return _FilterResult;
         }
-
-        public CardModel GetTourCard(string Card, string Parameter)
-        {
-            IEnumerable<SirdParticipationViewModel> FilterCard = FilterExecuting(Parameter, false);
-
-            SirdParticipationCardModel card = new SirdParticipationCardModel();
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card.CardList = (from filterdata in FilterCard
-                                     group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY } into TourCard
-                                     select new SirdParticipationCardModel()
-                                     {
-                                         Year = TourCard.Key.YEAR,
-                                         Competition = TourCard.Sum(x => x.D_6_COUNT),
-                                         Thesis = TourCard.Sum(x => x.D_8_COUNT),
-                                         InternationalConference = TourCard.Sum(x => x.D_9_COUNT),
-                                         Definition = "",
-                                     }).OrderBy(x => x.Year).ToList<CardModel>();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-            }
-            return card;
-        }
     }
 }

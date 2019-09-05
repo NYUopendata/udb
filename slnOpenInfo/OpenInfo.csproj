@@ -177,6 +177,9 @@
     <Reference Include="System.Net.Http.Formatting, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.7\lib\net45\System.Net.Http.Formatting.dll</HintPath>
     </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.2\lib\netstandard2.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Security" />
     <Reference Include="System.Security.AccessControl, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
@@ -247,6 +250,15 @@
       <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
     </Reference>
     <Reference Include="System.Xml.Linq" />
+    <Reference Include="Unity.Abstractions, Version=5.11.1.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.5.11.1\lib\net46\Unity.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Container, Version=5.11.1.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.5.11.1\lib\net46\Unity.Container.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Mvc5, Version=1.4.0.0, Culture=neutral, PublicKeyToken=43da31bc42a85347, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.Mvc5.1.4.0\lib\net45\Unity.Mvc5.dll</HintPath>
+    </Reference>
     <Reference Include="WebGrease, Version=1.6.5135.21930, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
     </Reference>
@@ -267,6 +279,7 @@
     <Compile Include="App_Start\ReportCacheConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\StartupAuth.cs" />
+    <Compile Include="App_Start\UnityConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Areas\Backend\BackendAreaRegistration.cs" />
     <Compile Include="Areas\Backend\Controllers\HomeController.cs" />
@@ -426,6 +439,7 @@
     <Compile Include="Models\CustomResult\ExportResult.cs" />
     <Compile Include="Models\IdentityModels.cs" />
     <Compile Include="Models\MenuModel\CreateMenuModel.cs" />
+    <Compile Include="Models\StatCardViewModel.cs" />
     <Compile Include="Models\UserExtended.cs" />
     <Compile Include="Models\ViewEngine\ReportBaseViewEngine.cs" />
     <Compile Include="Models\ViewModel\AreaNationViewModel.cs" />
@@ -2270,7 +2284,7 @@
     <Content Include="Views\Report\Student\Card\_PartialSirdStudySituationInterscholasticCard.cshtml" />
     <Content Include="Views\Report\Student\Card\_PartialSirdJointDualDegreeCaseCard.cshtml" />
     <Content Include="Views\Report\Student\Card\_PartialSirdJointDualTransnationalDegreeCard.cshtml" />
-    <Content Include="Views\Report\Student\Card\_PartialSirdParticipationCard.cshtml" />
+    <Content Include="Views\Report\Student\Card\_PartialSirdUniversityParticipationCard.cshtml" />
     <Content Include="Views\Report\Student\Card\_PartialStudbUniversityStudentSchoolAttendanceRateCard.cshtml" />
     <Content Include="Views\Report\Teacher\Card\_Partial SirdUniversityOutsideTeacherAndRateCard.cshtml" />
     <Content Include="Views\Report\Teacher\Card\_PartialSirdUniversityUnqualifiedAcadDirectorCard.cshtml" />
@@ -2278,7 +2292,7 @@
     <Content Include="Views\Report\Research\Card\_PartialSirdPatentAndAuthorizedCountRatioCard.cshtml" />
     <Content Include="Views\Report\Research\Card\_PartialSirdIntellectualPropertyUseCard.cshtml" />
     <Content Include="Views\Report\Research\Card\_PartialSirdRegularTeacherSurveyProjectFundsCard.cshtml" />
-    <Content Include="Views\Report\School\Card\_Partial SirdSchoolFeesChargesStandardsCard.cshtml" />
+    <Content Include="Views\Report\School\Card\_PartialSirdSchoolFeesChargesStandardsCard.cshtml" />
     <Content Include="Views\Report\School\Card\_PartialSirdAssistancesForStudentCard.cshtml" />
     <Content Include="Views\Report\School\Card\_PartialSirdRequiredElectiveSubjectEarnCard.cshtml" />
     <Content Include="Views\Report\School\Card\_PartialSirdGraduateEarnCard.cshtml" />
@@ -2291,6 +2305,9 @@
     <Content Include="Views\Report\Finance\Card\_PartialAccountingPrivateCurrentExpenditureCard.cshtml" />
     <Content Include="Views\Report\Finance\Card\_PartialAccountingPrivateCapitalExpendituresCard.cshtml" />
     <Content Include="Views\Report\Finance\Card\_PartialAccountingPrivateBalanceOfPaymentsCard.cshtml" />
+    <Content Include="Views\Report\Student\Card\_PartialSirdJointDualDegreeStudentCard.cshtml" />
+    <Content Include="Views\Report\Student\Card\_PartialStatStudentForeignCard.cshtml" />
+    <Content Include="Views\Report\Teacher\Card\_PartialSirdUniversityFullTeacherLvUpAndRateCard.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

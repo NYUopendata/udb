@@ -6,13 +6,14 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
 using System.Web.Mvc;
+using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
     public class SirdUniversityUnqualifiedAcadDirectorController : ReportBaseController<SirdUniversityUnqualifiedAcadDirectorViewModel>
     {
-        public SirdUniversityUnqualifiedAcadDirectorController()
-            : base(new ReadOnlyAppReportService<SirdUniversityUnqualifiedAcadDirectorViewModel>(new SirdUniversityUnqualifiedAcadDirectorService()))
+        public SirdUniversityUnqualifiedAcadDirectorController(ISirdUniversityUnqualifiedAcadDirectorService sirdUniversityUnqualifiedAcadDirectorService)
+            : base(new ReadOnlyAppReportService<SirdUniversityUnqualifiedAcadDirectorViewModel>(sirdUniversityUnqualifiedAcadDirectorService))
         {
         }
 
@@ -25,10 +26,10 @@ namespace OpenData.Controllers.Report.Teahcer
 
         public override string RptType => "教職類";
 
-        public override string CardForm => string.Empty;
+        public override string CardForm => "_PartialSirdUniversityUnqualifiedAcadDirectorCard";
 
-		[ValidateAntiForgeryToken]
-		public override Result Initial(FormDataRequest Parameter)
+        [ValidateAntiForgeryToken]
+        public override Result Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
             ///Check

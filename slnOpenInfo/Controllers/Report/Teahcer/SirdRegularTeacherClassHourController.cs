@@ -1,17 +1,17 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Teacher.ServiceLayer;
 using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
 using System.Web.Mvc;
+using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
     public class SirdRegularTeacherClassHourController : ReportBaseController<SirdRegularTeacherClassHourViewModel>
     {
-        public SirdRegularTeacherClassHourController() : base(new ReadOnlyAppReportService<SirdRegularTeacherClassHourViewModel>(new SirdRegularTeacherClassHourService()))
+        public SirdRegularTeacherClassHourController(ISirdRegularTeacherClassHourService sirdRegularTeacherClassHourService) : base(new ReadOnlyAppReportService<SirdRegularTeacherClassHourViewModel>(sirdRegularTeacherClassHourService))
         {
         }
 
@@ -26,8 +26,8 @@ namespace OpenData.Controllers.Report.Teahcer
 
         public override string CardForm => string.Empty;
 
-		[ValidateAntiForgeryToken]
-		public override Result Initial(FormDataRequest Parameter)
+        [ValidateAntiForgeryToken]
+        public override Result Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
             ///Check

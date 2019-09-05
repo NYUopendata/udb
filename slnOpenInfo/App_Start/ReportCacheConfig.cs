@@ -22,8 +22,8 @@ namespace OpenData.App_Start
                 string message = "開始預載";
                 Log.WriteLogFile(message, HttpContext.Current.Server.MapPath("~/Log"));
 
-                StatStudentService Student = new StatStudentService();
-                Student.FilterExecuting(string.Empty, false);
+                //StatStudentService Student = new StatStudentService();
+                //Student.FilterExecuting(string.Empty, false);
                 StatUniversityStudentService UniversityStudent = new StatUniversityStudentService();
                 UniversityStudent.FilterExecuting(string.Empty, false);
                 StatGraduateStudentService GraduateStudent = new StatGraduateStudentService();

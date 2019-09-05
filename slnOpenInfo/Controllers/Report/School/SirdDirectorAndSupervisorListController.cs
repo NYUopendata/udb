@@ -1,18 +1,18 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.School.ServiceLayer;
 using IP_Web.Domain.School.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
+using IP_Web.Domain.School.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.School
 {
     public class SirdDirectorAndSupervisorListController : ReportBaseController<SirdDirectorAndSupervisorListViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdDirectorAndSupervisorListController()
-            : base(new ReadOnlyAppReportService<SirdDirectorAndSupervisorListViewModel>(new SirdDirectorAndSupervisorListService()))
+        public SirdDirectorAndSupervisorListController(ISirdDirectorAndSupervisorListService sirdDirectorAndSupervisorListService)
+            : base(new ReadOnlyAppReportService<SirdDirectorAndSupervisorListViewModel>(sirdDirectorAndSupervisorListService))
         {
         }
 
@@ -43,9 +43,9 @@ namespace OpenData.Controllers.Report.School
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetPrivateCurrentUniversityList();
-			ViewBag.TypeList = DropDownList.GetTypeList();
+            ViewBag.TypeList = DropDownList.GetTypeList();
 
-			FormModel.Entity = new SirdDirectorAndSupervisorListViewModel();
+            FormModel.Entity = new SirdDirectorAndSupervisorListViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;

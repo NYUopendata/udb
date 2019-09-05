@@ -1,18 +1,18 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.School.ServiceLayer;
 using IP_Web.Domain.School.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
+using IP_Web.Domain.School.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.School
 {
     public class MoeTuitionsFeesWavierController : ReportBaseController<MoeTuitionsFeesWavierViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public MoeTuitionsFeesWavierController()
-              : base(new ReadOnlyAppReportService<MoeTuitionsFeesWavierViewModel>(new MoeTuitionsFeesWavierService()))
+        public MoeTuitionsFeesWavierController(IMoeTuitionsFeesWavierService moeTuitionsFeesWavierService)
+              : base(new ReadOnlyAppReportService<MoeTuitionsFeesWavierViewModel>(moeTuitionsFeesWavierService))
         {
         }
 
@@ -25,7 +25,7 @@ namespace OpenData.Controllers.Report.School
 
         public override string RptType => "校務類";
 
-        public override string CardForm => string.Empty;
+        public override string CardForm => "_PartialMoeTuitionsFeesWavierCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {

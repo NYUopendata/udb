@@ -1,18 +1,18 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Research.ServiceLayer;
 using IP_Web.Domain.Research.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
+using IP_Web.Domain.Research.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.Research
 {
     public class SirdRegularTeacherSurveyProjectFundsController : ReportBaseController<SirdRegularTeacherSurveyProjectFundsViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdRegularTeacherSurveyProjectFundsController()
-               : base(new ReadOnlyAppReportService<SirdRegularTeacherSurveyProjectFundsViewModel>(new SirdRegularTeacherSurveyProjectFundsService()))
+        public SirdRegularTeacherSurveyProjectFundsController(ISirdRegularTeacherSurveyProjectFundsService sirdRegularTeacherSurveyProjectFundsService)
+               : base(new ReadOnlyAppReportService<SirdRegularTeacherSurveyProjectFundsViewModel>(sirdRegularTeacherSurveyProjectFundsService))
         {
         }
 
@@ -25,7 +25,7 @@ namespace OpenData.Controllers.Report.Research
 
         public override string RptType => "研究類";
 
-        public override string CardForm => string.Empty;
+        public override string CardForm => "_PartialSirdRegularTeacherSurveyProjectFundsCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {

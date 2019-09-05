@@ -1,18 +1,18 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Research.ServiceLayer;
 using IP_Web.Domain.Research.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
+using IP_Web.Domain.Research.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.Research
 {
     public class SirdIndustryCooperativeResearchProjectRatioController : ReportBaseController<SirdIndustryCooperativeResearchProjectRatioViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdIndustryCooperativeResearchProjectRatioController()
-             : base(new ReadOnlyAppReportService<SirdIndustryCooperativeResearchProjectRatioViewModel>(new SirdIndustryCooperativeResearchProjectRatioService()))
+        public SirdIndustryCooperativeResearchProjectRatioController(ISirdIndustryCooperativeResearchProjectRatioService sirdIndustryCooperativeResearchProjectRatioService)
+             : base(new ReadOnlyAppReportService<SirdIndustryCooperativeResearchProjectRatioViewModel>(sirdIndustryCooperativeResearchProjectRatioService))
         {
         }
 
@@ -25,7 +25,7 @@ namespace OpenData.Controllers.Report.Research
 
         public override string RptType => "研究類";
 
-        public override string CardForm => string.Empty;
+        public override string CardForm => "_PartialSirdIndustryCooperativeResearchProjectRatioCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {

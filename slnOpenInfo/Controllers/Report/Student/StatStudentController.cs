@@ -1,19 +1,20 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Student.ServiceLayer;
 using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Service.Report;
+using IP_Web.Domain.Student.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class StatStudentController : ReportBaseController<StatStudentViewModel>
     {
-        public StatStudentController()
-            : base(new ReadOnlyAppReportService<StatStudentViewModel>(new StatStudentService()))
+        public StatStudentController(IStatStudentService statStudentService)
+            : base(new ReadOnlyAppReportService<StatStudentViewModel>(statStudentService))
         {
         }
 
@@ -43,9 +44,9 @@ namespace OpenData.Controllers.Report.Student
             ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
-			var temp = DropDownList.GetCurrentUniversityList().ToList();
+            var temp = DropDownList.GetCurrentUniversityList().ToList();
 
-			ViewBag.universityList = DropDownList.GetCurrentUniversityList();
+            ViewBag.universityList = DropDownList.GetCurrentUniversityList();
             ViewBag.heipEduSystemList = new SelectList(heipEduSystemList.ToList(), "HEIP_EDU_SYSTEM", "HEIP_EDU_SYSTEM_NAME");
 
             FormModel.Entity = new StatStudentViewModel();

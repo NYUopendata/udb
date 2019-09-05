@@ -1,19 +1,20 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Teacher.ServiceLayer;
 using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
 using System.Web.Mvc;
+using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
     public class MoeUniversityOutsideRegularTeacherPayAndRateController : ReportBaseController<MoeUniversityOutsideRegularTeacherPayAndRateViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public MoeUniversityOutsideRegularTeacherPayAndRateController()
-            : base(new ReadOnlyAppReportService<MoeUniversityOutsideRegularTeacherPayAndRateViewModel>(new MoeUniversityOutsideRegularTeacherPayAndRateService()))
+        public MoeUniversityOutsideRegularTeacherPayAndRateController(IMoeUniversityOutsideRegularTeacherPayAndRateService
+            moeUniversityOutsideRegularTeacherPayAndRateService)
+            : base(new ReadOnlyAppReportService<MoeUniversityOutsideRegularTeacherPayAndRateViewModel>(moeUniversityOutsideRegularTeacherPayAndRateService))
         {
         }
 
@@ -26,10 +27,10 @@ namespace OpenData.Controllers.Report.Teahcer
 
         public override string RptType => "教職類";
 
-        public override string CardForm => string.Empty;
+        public override string CardForm => "_Partial SirdUniversityOutsideTeacherAndRateCard";
 
-		[ValidateAntiForgeryToken]
-		public override Result Initial(FormDataRequest Parameter)
+        [ValidateAntiForgeryToken]
+        public override Result Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
             ///Check

@@ -128,14 +128,14 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                     card.IsCombine = false;
                 else
                 {
-                    card.CardList = (from filterdata in FilterCard
-                                     group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY } into TourCard
-                                     select new StatForeignTeacherCardModel()
-                                     {
-                                         Year = TourCard.Key.YEAR,
-                                         Total = TourCard.Sum(x => x.D_5_COUNT),
-                                         Definition = "",
-                                     }).OrderBy(x => x.Year).ToList<CardModel>();
+                    card = (from filterdata in FilterCard
+                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY } into TourCard
+                            select new StatForeignTeacherCardModel()
+                            {
+                                Year = TourCard.Key.YEAR,
+                                Total = TourCard.Sum(x => x.D_5_COUNT),
+                                Definition = "",
+                            }).OrderBy(x => x.Year).SingleOrDefault();
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();

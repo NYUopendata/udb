@@ -7,13 +7,14 @@ using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Service.Report;
+using IP_Web.Domain.Student.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class SirdUniversityParticipationController : ReportBaseController<SirdUniversityParticipationViewModel>
     {
-        public SirdUniversityParticipationController()
-            : base(new ReadOnlyAppReportService<SirdUniversityParticipationViewModel>(new SirdUniversityParticipationService()))
+        public SirdUniversityParticipationController(ISirdUniversityParticipationService sirdUniversityParticipationService)
+            : base(new ReadOnlyAppReportService<SirdUniversityParticipationViewModel>(sirdUniversityParticipationService))
         {
         }
 
@@ -26,7 +27,7 @@ namespace OpenData.Controllers.Report.Student
 
         public override string RptType => "學生類";
 
-        public override string CardForm => string.Empty;
+        public override string CardForm => "_PartialSirdUniversityParticipationCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {

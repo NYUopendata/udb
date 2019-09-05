@@ -3,7 +3,7 @@
 <div class="card h-100">
     <div class="card-body">
         <h2 class="card-title">
-            @if (Model != null)
+            @if (Model.IsEmpty)
             {
                 <strong>日間生師比</strong>
                 <br />
@@ -11,7 +11,7 @@
             }
             else
             {
-                <strong>日間生師比</strong>
+                <strong>@string.Format("{0}學年日間生師比", Model.CurrentPeriod) </strong>
                 <br />
                 <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Ratio) %</span>
             }

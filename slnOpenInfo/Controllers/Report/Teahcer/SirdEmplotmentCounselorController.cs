@@ -1,18 +1,18 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Teacher.ServiceLayer;
 using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
 using System.Web.Mvc;
+using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
     public class SirdEmplotmentCounselorController : ReportBaseController<SirdEmplotmentCounselorViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdEmplotmentCounselorController() : base(new ReadOnlyAppReportService<SirdEmplotmentCounselorViewModel>(new SirdEmplotmentCounselorService()))
+        public SirdEmplotmentCounselorController(ISirdEmplotmentCounselorService sirdEmplotmentCounselorService) : base(new ReadOnlyAppReportService<SirdEmplotmentCounselorViewModel>(sirdEmplotmentCounselorService))
         {
         }
 
@@ -27,8 +27,8 @@ namespace OpenData.Controllers.Report.Teahcer
 
         public override string CardForm => "_PartialSirdEmplotmentCounselorCard";
 
-		[ValidateAntiForgeryToken]
-		public override Result Initial(FormDataRequest Parameter)
+        [ValidateAntiForgeryToken]
+        public override Result Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
             ///Check

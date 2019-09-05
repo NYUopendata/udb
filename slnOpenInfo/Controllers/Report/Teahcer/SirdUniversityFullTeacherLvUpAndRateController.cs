@@ -1,18 +1,18 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Teacher.ServiceLayer;
 using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
 using System.Web.Mvc;
+using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
     public class SirdUniversityFullTeacherLvUpAndRateController : ReportBaseController<SirdUniversityFullTeacherLvUpAndRateViewModel>
     {
-        public SirdUniversityFullTeacherLvUpAndRateController()
-            : base(new ReadOnlyAppReportService<SirdUniversityFullTeacherLvUpAndRateViewModel>(new SirdUniversityFullTeacherLvUpAndRateService()))
+        public SirdUniversityFullTeacherLvUpAndRateController(ISirdUniversityFullTeacherLvUpAndRateService sirdUniversityFullTeacherLvUpAndRateService)
+            : base(new ReadOnlyAppReportService<SirdUniversityFullTeacherLvUpAndRateViewModel>(sirdUniversityFullTeacherLvUpAndRateService))
         {
         }
 
@@ -25,10 +25,10 @@ namespace OpenData.Controllers.Report.Teahcer
 
         public override string RptType => "教職類";
 
-        public override string CardForm => string.Empty;
+        public override string CardForm => "_PartialSirdUniversityFullTeacherLvUpAndRateCard";
 
-		[ValidateAntiForgeryToken]
-		public override Result Initial(FormDataRequest Parameter)
+        [ValidateAntiForgeryToken]
+        public override Result Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
             ///Check

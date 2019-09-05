@@ -1,18 +1,18 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Finance.ServiceLayer;
 using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
+using IP_Web.Domain.Finance.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.Finance
 {
     public class AccountingTuitionsFeesIncomeController : ReportBaseController<AccountingTuitionsFeesIncomeViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public AccountingTuitionsFeesIncomeController()
-           : base(new ReadOnlyAppReportService<AccountingTuitionsFeesIncomeViewModel>(new AccountingTuitionsFeesIncomeService()))
+        public AccountingTuitionsFeesIncomeController(IAccountingTuitionsFeesIncomeService accountingTuitionsFeesIncomeService)
+           : base(new ReadOnlyAppReportService<AccountingTuitionsFeesIncomeViewModel>(accountingTuitionsFeesIncomeService))
         {
         }
 

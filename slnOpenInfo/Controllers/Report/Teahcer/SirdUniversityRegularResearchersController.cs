@@ -1,11 +1,11 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Teacher.ServiceLayer;
 using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
 using System.Web.Mvc;
+using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 
 //建構Test
 
@@ -14,8 +14,8 @@ namespace OpenData.Controllers.Report.Teahcer
     public class SirdUniversityRegularResearchersController : ReportBaseController<SirdUniversityRegularResearchersViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdUniversityRegularResearchersController()
-             : base(new ReadOnlyAppReportService<SirdUniversityRegularResearchersViewModel>(new SirdUniversityRegularResearchersService()))
+        public SirdUniversityRegularResearchersController(ISirdUniversityRegularResearchersService sirdUniversityRegularResearchersService)
+             : base(new ReadOnlyAppReportService<SirdUniversityRegularResearchersViewModel>(sirdUniversityRegularResearchersService))
         {
         }
 
@@ -30,8 +30,8 @@ namespace OpenData.Controllers.Report.Teahcer
 
         public override string CardForm => string.Empty;
 
-		[ValidateAntiForgeryToken]
-		public override Result Initial(FormDataRequest Parameter)
+        [ValidateAntiForgeryToken]
+        public override Result Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
             ///Check

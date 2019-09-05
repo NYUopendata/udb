@@ -1,18 +1,18 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.School.ServiceLayer;
 using IP_Web.Domain.School.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
+using IP_Web.Domain.School.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.School
 {
     public class SirdTuitionTollCollegeController : ReportBaseController<SirdTuitionTollCollegeViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdTuitionTollCollegeController()
-              : base(new ReadOnlyAppReportService<SirdTuitionTollCollegeViewModel>(new SirdTuitionTollCollegeService()))
+        public SirdTuitionTollCollegeController(ISirdTuitionTollCollegeService sirdTuitionTollCollegeService)
+              : base(new ReadOnlyAppReportService<SirdTuitionTollCollegeViewModel>(sirdTuitionTollCollegeService))
         {
         }
 

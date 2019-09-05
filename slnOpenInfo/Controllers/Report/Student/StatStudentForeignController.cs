@@ -1,20 +1,20 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Student.ServiceLayer;
 using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Service.Report;
+using IP_Web.Domain.Student.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class StatStudentForeignController : ReportBaseController<StatStudentForeignViewModel>
     {
         // GET: StatForeignStudentStatistics
-        public StatStudentForeignController()
-            : base(new ReadOnlyAppReportService<StatStudentForeignViewModel>(new StatStudentForeignService()))
+        public StatStudentForeignController(IStatStudentForeignService statStudentForeignService)
+            : base(new ReadOnlyAppReportService<StatStudentForeignViewModel>(statStudentForeignService))
         {
         }
 
@@ -27,7 +27,7 @@ namespace OpenData.Controllers.Report.Student
 
         public override string RptType => "學生類";
 
-        public override string CardForm => string.Empty;
+        public override string CardForm => "_PartialStatStudentForeignCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {

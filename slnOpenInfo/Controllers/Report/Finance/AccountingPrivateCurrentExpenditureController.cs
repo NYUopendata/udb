@@ -1,18 +1,18 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Finance.ServiceLayer;
 using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
+using IP_Web.Domain.Finance.ServiceLayer.Interface;
 
 namespace OpenData.Controllers.Report.Finance
 {
     public class AccountingPrivateCurrentExpenditureController : ReportBaseController<AccountingPrivateCurrentExpenditureViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public AccountingPrivateCurrentExpenditureController()
-            : base(new ReadOnlyAppReportService<AccountingPrivateCurrentExpenditureViewModel>(new AccountingPrivateCurrentExpenditureService()))
+        public AccountingPrivateCurrentExpenditureController(IAccountingPrivateCurrentExpenditureService accountingPrivateCurrentExpenditureService)
+            : base(new ReadOnlyAppReportService<AccountingPrivateCurrentExpenditureViewModel>(accountingPrivateCurrentExpenditureService))
         {
         }
 
@@ -24,7 +24,7 @@ namespace OpenData.Controllers.Report.Finance
         public override string FilterForm => "_PartialAccountingPrivateCurrentExpenditureFilter";
 
         public override string RptType => "財務類";
-        public override string CardForm => string.Empty;
+        public override string CardForm => "_PartialAccountingPrivateCurrentExpenditureCard";
 
         public override Result Initial(FormDataRequest Parameter)
         {

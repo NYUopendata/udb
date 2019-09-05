@@ -126,15 +126,15 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     card.IsCombine = false;
                 else
                 {
-                    card.CardList = (from filterdata in FilterCard
-                                     group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, filterdata.SEMESTER } into TourCard
-                                     select new StatStudentOverseasHKCardModel()
-                                     {
-                                         Year = TourCard.Key.YEAR,
-                                         OverseasTotal = TourCard.Sum(x => x.D_5_COUNT),
-                                         HKTotal = TourCard.Sum(x => x.D_9_COUNT),
-                                         Definition = "",
-                                     }).OrderBy(x => x.Year).ToList<CardModel>();
+                    card = (from filterdata in FilterCard
+                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, filterdata.SEMESTER } into TourCard
+                            select new StatStudentOverseasHKCardModel()
+                            {
+                                Year = TourCard.Key.YEAR,
+                                OverseasTotal = TourCard.Sum(x => x.D_5_COUNT),
+                                HKTotal = TourCard.Sum(x => x.D_9_COUNT),
+                                Definition = "",
+                            }).OrderBy(x => x.Year).SingleOrDefault();
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
