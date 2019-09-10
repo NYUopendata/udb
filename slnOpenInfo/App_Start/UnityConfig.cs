@@ -16,10 +16,18 @@ using IP_Web.Service.ReportBase;
 using IP_Web.Service.ReportBase.Interface;
 using IP_Web.Service.System;
 using IP_Web.Service.System.Interface;
+using Microsoft.AspNet.Identity;
+using Microsoft.AspNet.Identity.EntityFramework;
+using Microsoft.Owin.Security;
+using OpenData.Areas.Backend.Controllers.Account;
 using OpenData.Controllers.Report.Finance;
+using OpenData.Models;
+using System.Data.Entity;
+using System.Web;
 using System.Web.Mvc;
 using Unity;
 using Unity.Injection;
+using Unity.Lifetime;
 using Unity.Mvc5;
 
 namespace OpenData
@@ -33,6 +41,15 @@ namespace OpenData
             // it is NOT necessary to register your controllers
 
             // e.g. container.RegisterType<ITestService, TestService>();
+
+            //container.RegisterType<IUserStore<HeipUser>, HeipUserStore>();
+            container.RegisterType<DbContext, ApplicationDbContext>(new HierarchicalLifetimeManager());
+            container.RegisterType<UserManager<HeipUser>>(new HierarchicalLifetimeManager());
+            container.RegisterType<IUserStore<HeipUser>, UserStore<HeipUser>>(new HierarchicalLifetimeManager());
+            //container.RegisterType<HeipSignInManager>();
+            //container.RegisterType<HeipUserManager>();
+            container.RegisterType<AccountController>(new InjectionConstructor());
+
             container.RegisterType<ISysNoticeService, SysNoticeService>();
             container.RegisterType<IUniversityMtlService, UniversityMtlService>();
             container.RegisterSingleton<IStatIscedService, StatIscedService>();

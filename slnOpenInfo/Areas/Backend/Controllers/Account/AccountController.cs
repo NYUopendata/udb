@@ -62,7 +62,7 @@ namespace OpenData.Areas.Backend.Controllers.Account
 
         public AccountController(HeipUserManager userManager, HeipSignInManager signInManager)
         {
-            UserManager = userManager;
+            _userManager = userManager;
             _signInManager = signInManager;
         }
 
