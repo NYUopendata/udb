@@ -8,6 +8,7 @@ using OpenData.Controllers.ReportBase;
 using IP_Web.DataAccess.Heip;
 using IP_Web.ReportBase;
 using IP_Web.Domain.Helper.Result;
+using IP_Web.Service.System.PageParameter;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
@@ -103,5 +104,12 @@ namespace OpenData.Areas.Backend.Controllers.System
                 InitialResult.Success = true;
             return InitialResult;
         }
-    }
+
+		public ActionResult Filter(AccoutingWebParameterRequest Parameters)
+		{
+			AccountingWebService accountingWebService = new AccountingWebService();
+			var query =accountingWebService.Filter(Parameters);
+			return View(query);
+		}
+	}
 }

@@ -94,7 +94,7 @@ namespace ExportExcel
 			//製作假的HttpContext
 			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
-			StatStudentService service = new StatStudentService();
+			//StatStudentService service = new StatStudentService();
 
 			//new StatUniversityStudentService();
 			//var FilterData = new StatUniversityStudentService().FilterExecuting("").ToList();

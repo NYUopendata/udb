@@ -10,6 +10,8 @@ using IP_Web.Domain.Helper.Result.Interface;
 using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Service.Report;
 using IP_Web.DataAccess.IP;
+using IP_Web.Service.System.PageParameter;
+using IP_Web.Domain.Helper.PageParameter;
 
 namespace IP_Web.Service.System
 {
@@ -51,11 +53,13 @@ namespace IP_Web.Service.System
 			return result;
 		}
 
+				
+
 		//public IResult AddAccountingWebUniversity(AccountingWebViewModel obj)
 		//{
 		//	AccountingWebViewModel accountingWebViewModel = new AccountingWebViewModel();
 		//	AccountingWebService accountingWebService = new AccountingWebService();
-		
+
 
 
 
@@ -136,5 +140,17 @@ namespace IP_Web.Service.System
             result.Success = true;
             return result;
         }
-    }
+
+		public IEnumerable<AccountingWebViewModel> Filter(AccoutingWebParameterRequest parameters)
+		{
+			var query = GetAll();
+			if (parameters.UNIVERSITY_NAME != null)
+				query.Where(x => x.UNIVERSITY_NAME.Contains(parameters.UNIVERSITY_NAME));
+			if (parameters.UNIVERSITY_ID != null)
+				query.Where(x => x.UNIVERSITY_ID.Contains(parameters.UNIVERSITY_ID));
+
+			return query;
+		}
+
+	}
 }

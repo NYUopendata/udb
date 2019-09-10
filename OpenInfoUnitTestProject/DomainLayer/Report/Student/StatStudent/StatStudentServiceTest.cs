@@ -11,6 +11,7 @@ using IP_Web.Service.System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Newtonsoft.Json;
 using OpenData.Models.ComBoBoxList;
+using IP_Web.Domain.Student.OpenData.Interface;
 
 namespace OpenInfoUnitTestProject.DomainLayer.Report.Student.StatStudent
 {
