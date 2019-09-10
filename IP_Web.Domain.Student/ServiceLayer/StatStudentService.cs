@@ -3,6 +3,7 @@ using IP_Web.Domain.Student.OpenData;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Student.ServiceLayer.ViewModel;
+using IP_Web.Domain.Helper.Stat;
 using System.Collections.Generic;
 using System.Linq;
 using IP_Web.Domain.Student.ServiceLayer.PageParameter;
@@ -11,6 +12,8 @@ using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using System.Web;
 using IP_Web.Domain.Student.OpenData.Interface;
+using System;
+using IP_Web.Domain.Entities.StatCard;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -95,8 +98,9 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public CardModel GetTourCard(string Card, string Parameter)
         {
-            IEnumerable<StatStudentViewModel> FilterCard = FilterExecuting(Parameter, false);
             StatStudentCardModel card = new StatStudentCardModel();
+            IEnumerable<StatStudentViewModel> FilterCard = FilterExecuting(Parameter, false);
+            card.UnitOfMeasurement = "人";
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -107,19 +111,22 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     card.IsCombine = false;
                 else
                 {
-                    card = (from filterdata in FilterCard
-                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                            select new StatStudentCardModel()
-                            {
-                                Year = TourCard.Key.YEAR,
-                                Total = TourCard.Sum(x => x.D_6_COUNT),
-                                Definition = "",
-                            }).SingleOrDefault();
+                    card.Total = FilterCard.GroupBy(filterdata => new { filterdata.YEAR, filterdata.UNIVERSITY_KEY }).Select(tour => new StatStudentViewModel { D_6_COUNT = tour.Sum(x => x.D_6_COUNT) }).SingleOrDefault().D_6_COUNT;
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
             }
+            card.HaveStatData = true;
             return card;
+        }
+
+        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<StatStudentViewModel> source)
+        {
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .Select(m => new OpenDataSampleData { Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, Total = m.Sum(x => x.D_6_COUNT) })
+                .ToList().OrderBy(p => p.Total);
+            return sumList;
         }
     }
 }

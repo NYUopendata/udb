@@ -12,7 +12,8 @@ namespace OpenData.Controllers.Report.Teahcer
     public class SirdUniversityRegularTeacherClassHourController : ReportBaseController<SirdUniversityRegularTeacherClassHourViewModel>
     {
         public SirdUniversityRegularTeacherClassHourController(ISirdUniversityRegularTeacherClassHourService sirdUniversityRegularTeacherClassHourService)
-             : base(new ReadOnlyAppReportService<SirdUniversityRegularTeacherClassHourViewModel>(sirdUniversityRegularTeacherClassHourService))
+             : base(new ReadOnlyAppReportService<SirdUniversityRegularTeacherClassHourViewModel>(sirdUniversityRegularTeacherClassHourService)
+                    , new StatCardAppService<SirdUniversityRegularTeacherClassHourViewModel>(sirdUniversityRegularTeacherClassHourService))
         {
         }
 

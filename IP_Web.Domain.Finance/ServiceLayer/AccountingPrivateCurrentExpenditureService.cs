@@ -10,6 +10,7 @@ using System.Web;
 using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Finance.ServiceLayer.ToruCard;
+using IP_Web.Domain.Entities.StatCard;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
@@ -34,7 +35,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                                                     , "六、資料來源：資料由【教育部會計處】提供，以學校每年報送之決算資料為基礎公告。"
                                                     , "七、備註："
                                                     ,"1.本表之各項金額數據以新臺幣「千元」為統計單位。"
-                                                    ,"2.	105學年度決算尚未備查者：中國文化大學、明道大學。106學年度決算尚未備查者：中國文化大學、明道大學、亞太學校財團法人亞太創意技術學院。"
+                                                    ,"2.	105學年度決算尚未備查者：明道大學。106學年度決算尚未備查者：明道大學、亞太學校財團法人亞太創意技術學院。"
                         };
             return arStats_Items;
         }
@@ -117,7 +118,21 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                 }
                 card.CurrentPeriod = Year.ToString();
             }
+            card.HaveStatData = true;
             return card;
+        }
+
+        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<AccountingPrivateCurrentExpenditureViewModel> source)
+        {
+            var sumList = source
+                .Where(x => x.BUILD_TYPE_ID.Equals("Private"))
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
+                {
+                    Year = m.Key.YEAR,
+                    ObjectId = m.Key.UNIVERSITY_KEY,
+                    Total = m.Sum(x => double.Parse(x.TOTAL.ToString()))
+                }).ToList().OrderBy(p => p.Total);
+            return sumList;
         }
     }
 }

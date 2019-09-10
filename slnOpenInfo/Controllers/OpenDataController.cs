@@ -163,6 +163,7 @@ namespace OpenData.Controllers
                 new StatCard{ ReportType="Student",BuildType="All",ReportName="StatSuspendStudent",StatCardType=new string[]{"University","Department", "EduSystem" } },
                 new StatCard{ ReportType="Student",BuildType="All",ReportName="StatDropOutStudent",StatCardType=new string[]{"University","Department", "EduSystem" } },
                 new StatCard{ ReportType="Student",BuildType="All",ReportName="SirdUniversityParticipation",StatCardType=new string[]{"University", "EduSystem" } },
+                new StatCard{ ReportType="Student",BuildType="All",ReportName="StudbUniversityStudentSchoolAttendanceRate",StatCardType=new string[]{"University", "EduSystem" } },
 
                 new StatCard{ ReportType="Teacher",BuildType="All",ReportName="StatRegularTeacher",StatCardType=new string[]{"University", "Department" } },
                 new StatCard{ ReportType="Teacher",BuildType="All",ReportName="StatPartTimeTeacher",StatCardType=new string[]{"University", "Department" } },
@@ -184,7 +185,6 @@ namespace OpenData.Controllers
                 new StatCard{ ReportType="School",BuildType="All",ReportName="SirdGraduateEarn",StatCardType=new string[]{"University" , "Department", "EduSystem" } },
                 new StatCard{ ReportType="School",BuildType="All",ReportName="StatLibary",StatCardType=new string[]{"University" } },
                 new StatCard{ ReportType="School",BuildType="All",ReportName="StatSchoolBuildingsAndArea",StatCardType=new string[]{"University" } },
-                new StatCard{ ReportType="School",BuildType="All",ReportName="SirdRegularTeacherSurveyProjectFunds",StatCardType=new string[]{"University" } },
                 new StatCard{ ReportType="School",BuildType="All",ReportName="StatAccommodationStatus",StatCardType=new string[]{"University" } },
                 new StatCard{ ReportType="School",BuildType="All",ReportName="SirdAssistancesForStudent",StatCardType=new string[]{"University" } },
                 new StatCard{ ReportType="School",BuildType="All",ReportName="SirdAssistancesForStudentResource",StatCardType=new string[]{"University" } },
@@ -193,15 +193,14 @@ namespace OpenData.Controllers
                 new StatCard{ ReportType="Finance",BuildType="Public",ReportName="AccountingCashFlowsStatement",StatCardType=new string[]{"University"} },
                 new StatCard{ ReportType="Finance",BuildType="Public",ReportName="AccountingTuitionsFeesIncome",StatCardType=new string[]{"University" } },
                 new StatCard{ ReportType="Finance",BuildType="Public",ReportName="AccountingBalanceSheet",StatCardType=new string[]{"University" } },
-                new StatCard{ ReportType="Finance",BuildType="Public",ReportName="SirdRegularTeacherSurveyProjectFunds",StatCardType=new string[]{"University" } },
-                //new StatCard{ ReportType="Finance",ReportName="AccountingFinanceUrl",StatCardType=new string[]{"University" } },
-                new StatCard{ ReportType="Finance",BuildType="Public",ReportName="AccountingPublicFinanceRatio",StatCardType=new string[]{"University" } },
+                new StatCard{ ReportType="Finance",ReportName="AccountingFinanceUrl",StatCardType=new string[]{"University" } },
                 new StatCard{ ReportType="Finance",BuildType="Private",ReportName="AccountingPrivateCashFlowsStatement",StatCardType=new string[]{"University" } },
                 new StatCard{ ReportType="Finance",BuildType="Private",ReportName="AccountingPrivateTuitionsFeesIncome",StatCardType=new string[]{"University" } },
                 new StatCard{ ReportType="Finance",BuildType="Private",ReportName="AccountingPrivateBalanceSheet",StatCardType=new string[]{"University" } },
                 new StatCard{ ReportType="Finance",BuildType="Private",ReportName="AccountingPrivateIncome",StatCardType=new string[]{"University" } },
                 new StatCard{ ReportType="Finance",BuildType="Private",ReportName="AccountingPrivateCurrentExpenditure",StatCardType=new string[]{"University" } },
                 new StatCard{ ReportType="Finance",BuildType="Private",ReportName="AccountingPrivateCapitalExpenditures",StatCardType=new string[]{"University" } },
+                new StatCard{ ReportType="Finance",BuildType="Public",ReportName="AccountingPublicFinanceRatio",StatCardType=new string[]{"University" } },
                 new StatCard{ ReportType="Finance",BuildType="Private",ReportName="AccountingPrivateBalanceOfPayments",StatCardType=new string[]{"University" } },
             };
             TourParameterRequest Parameter = new TourParameterRequest

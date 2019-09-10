@@ -14,20 +14,26 @@
             {
                 <strong>@string.Format("{0}學年大陸學位生數", Model.CurrentPeriod) </strong>
                 <br />
-                if (Model.IsCombine)
-                {
-                    foreach (StatChinaStudentCardModel data in Model.CardList)
-                    {
-                        <span style="font-size:24px">@string.Format("總計：{0}人", data.Total.ToString())</span><br />
-                    }
-                }
+
             }
         </h2>
+        @if (Model.IsCombine)
+        {
+            foreach (StatChinaStudentCardModel data in Model.CardList)
+            {
+                <span style="font-size:24px">@string.Format("總計：{0}人", data.Total.ToString())</span>
+                <br />
+            }
+            if (Model.HaveStatData)
+            {
+                @Html.Partial("_PartialStatCard", Model.AnalysisList);
+            }
+        }
         @*<p align="justify">
-            <strong> 說明：</strong>
-            <br />
-            @Model.Definition
-        </p>*@
+                <strong> 說明：</strong>
+                <br />
+                @Model.Definition
+            </p>*@
     </div>
     @if (Model.IsEmpty.Equals(false))
     {

@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using IP_Web.Domain.Helper.PageParameter;
+using IP_Web.Domain.Entities.StatCard;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
@@ -128,7 +129,21 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                 }
                 card.CurrentPeriod = Year.ToString();
             }
+            card.HaveStatData = true;
             return card;
+        }
+
+        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<AccountingCashFlowsStatementViewModel> source)
+        {
+            var sumList = source
+                .Where(x => x.BUILD_TYPE_ID.Equals("Public"))
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
+                {
+                    Year = m.Key.YEAR,
+                    ObjectId = m.Key.UNIVERSITY_KEY,
+                    Total = m.Sum(x => double.Parse(x.AVAILABLE_FUNDS.ToString()))
+                }).ToList().OrderBy(p => p.Total);
+            return sumList;
         }
     }
 }

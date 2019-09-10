@@ -3,7 +3,7 @@ using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 
 namespace IP_Web.Domain.Student.ServiceLayer.Interface
 {
-    public interface ISirdStudySituationMinorService : IReadOnlyReportService<SirdStudySituationMinorViewModel>, IReportTourCard
+    public interface ISirdStudySituationMinorService : IReadOnlyReportService<SirdStudySituationMinorViewModel>, IReportTourCard<SirdStudySituationMinorViewModel>
     {
     }
 }

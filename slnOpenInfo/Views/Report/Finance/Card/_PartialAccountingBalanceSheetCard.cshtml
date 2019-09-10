@@ -14,12 +14,18 @@
             {
                 <strong>@string.Format("{0}年負債占總資產比率", Model.CurrentPeriod) </strong>
                 <br />
-                if (Model.IsCombine)
-                {
-                    <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.DebtsRatio.ToString()) %</span>
-                }
+
             }
         </h2>
+        @if (Model.IsCombine)
+        {
+            <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.DebtsRatio.ToString()) %</span>
+            <br />
+            if (Model.HaveStatData)
+            {
+                @Html.Partial("_PartialStatCard", Model.AnalysisList);
+            }
+        }
         <p align="justify">
             <strong>計算方式：</strong>
             <br />

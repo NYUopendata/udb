@@ -12,7 +12,7 @@ namespace OpenData.Controllers.Report.School
     {
         // GET: StatUniversityRegistrationRateStatistics
         public StatLibaryController(IStatLibaryService statLibaryService)
-             : base(new ReadOnlyAppReportService<StatLibaryViewModel>(statLibaryService))
+             : base(new ReadOnlyAppReportService<StatLibaryViewModel>(statLibaryService), new StatCardAppService<StatLibaryViewModel>(statLibaryService))
         {
         }
 

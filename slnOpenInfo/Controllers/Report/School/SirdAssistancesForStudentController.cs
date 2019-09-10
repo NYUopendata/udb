@@ -12,7 +12,8 @@ namespace OpenData.Controllers.Report.School
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdAssistancesForStudentController(ISirdAssistancesForStudentService sirdAssistancesForStudentService)
-          : base(new ReadOnlyAppReportService<SirdAssistancesForStudentViewModel>(sirdAssistancesForStudentService))
+          : base(new ReadOnlyAppReportService<SirdAssistancesForStudentViewModel>(sirdAssistancesForStudentService)
+                , new StatCardAppService<SirdAssistancesForStudentViewModel>(sirdAssistancesForStudentService))
         {
         }
 

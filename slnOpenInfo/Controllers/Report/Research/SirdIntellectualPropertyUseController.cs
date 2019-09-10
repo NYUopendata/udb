@@ -12,7 +12,8 @@ namespace OpenData.Controllers.Report.Research
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdIntellectualPropertyUseController(ISirdIntellectualPropertyUseService sirdIntellectualPropertyUseService)
-            : base(new ReadOnlyAppReportService<SirdIntellectualPropertyUseViewModel>(sirdIntellectualPropertyUseService))
+            : base(new ReadOnlyAppReportService<SirdIntellectualPropertyUseViewModel>(sirdIntellectualPropertyUseService)
+                   , new StatCardAppService<SirdIntellectualPropertyUseViewModel>(sirdIntellectualPropertyUseService))
         {
         }
 

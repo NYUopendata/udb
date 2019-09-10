@@ -1,38 +1,43 @@
 ﻿@using IP_Web.Domain.School.ServiceLayer.ToruCard;
 @model SirdAssistancesForStudentCardModel
-    <div class="card h-100">
-        <div class="card-body">
-            <h2 class="card-title">
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
 
-                @if (Model.IsEmpty)
-                {
-                    <strong>獲弱勢學生助學計畫補助之受惠學生人數</strong>
-                    <br />
-                    <span style="font-size:24px"> 無相關數據</span>
-                }
-                else
-                {
-                    <strong>@string.Format("{0}學年獲弱勢學生助學計畫補助之受惠學生人數", Model.CurrentPeriod) </strong>
-                    <br />
-                    if (Model.IsCombine)
-                    {
-                        <span style="font-size:24px">受惠人數：@String.Format("{0:#,##0.#####}", Model.beneficiary) 人</span>
-                        <br />
-                        <span style="font-size:24px">每千名學生獲弱勢學生助學計畫補助之受惠學生人數比率：@String.Format("{0:#,##0.#####}", Model.Ratio) %</span>
-                    }
+            @if (Model.IsEmpty)
+            {
+                <strong>獲弱勢學生助學計畫補助之受惠學生人數</strong>
+                <br />
+                <span style="font-size:24px"> 無相關數據</span>
+            }
+            else
+            {
+                <strong>@string.Format("{0}學年獲弱勢學生助學計畫補助之受惠學生人數", Model.CurrentPeriod) </strong>
+                <br />
 
-                }
-            </h2>
-            @*<p align="justify">
-                    <strong>說明：</strong>
-                    <br />
-                    @Model.Definition
-                </p>*@
-        </div>
-        @if (Model.IsEmpty.Equals(false))
+            }
+        </h2>
+        @if (Model.IsCombine)
         {
-            <div class="card-footer">
-                <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
-            </div>
+            <span style="font-size:24px">受惠人數：@String.Format("{0:#,##0.#####}", Model.beneficiary) 人</span>
+            <br />
+            <span style="font-size:24px">每千名學生獲弱勢學生助學計畫補助之受惠學生人數比率：@String.Format("{0:#,##0.#####}", Model.Ratio) %</span>
+            <br />
+            if (Model.HaveStatData)
+            {
+                @Html.Partial("_PartialStatCard", Model.AnalysisList);
+            }
         }
+        @*<p align="justify">
+                <strong>說明：</strong>
+                <br />
+                @Model.Definition
+            </p>*@
     </div>
+    @if (Model.IsEmpty.Equals(false))
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>

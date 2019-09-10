@@ -1,0 +1,41 @@
+﻿@using IP_Web.Domain.Entities.StatStatisticalAnalysis.Interface
+@model  IEnumerable<IStatDataAnalysis>
+
+@foreach (var item in Model)
+{
+    if (item.Name.Equals("成長率"))
+    {
+        if (item.StatisticalAnalysis > 0)
+        {
+            <span style="font-size:24px;color:red">@item.Name：@item.StatisticalAnalysis  @item.UnitOfMeasurement</span>
+            <br />
+        }
+        else
+        {
+            <span style="font-size:24px;color:green">@item.Name：@item.StatisticalAnalysis @item.UnitOfMeasurement</span>
+            <br />
+        }
+    }
+    else
+    {
+        <span style="font-size:24px;">@item.Name：@item.StatisticalAnalysis  @item.UnitOfMeasurement</span>
+        <br />
+    }
+}
+@*@
+    <span style="font-size:24px">百分比等級：@Model.Percentage %</span>
+    <br />
+    <span style="font-size:24px">全國排名：@Model.Ranking 名</span>
+    <br />
+    <span style="font-size:24px">全國平均數：@Model.Average </span>
+    <br />
+    <span style="font-size:24px">第一四分位數：@Model.FirstQuartile.ToString()</span>
+    <br />
+    <span style="font-size:24px">中位數：@Model.Median.ToString()</span>
+    <br />
+    <span style="font-size:24px">第三四分位數：@Model.ThirdQuartile.ToString()</span>
+    <br />
+    <span style="font-size:24px">四分位距：@Model.IQR.ToString()</span>
+    <br />
+    <span style="font-size:24px">四分位差：@Model.QD </span>
+    <br />*@

@@ -12,7 +12,8 @@ namespace OpenData.Controllers.Report.Research
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdIndustryCooperativeResearchProjectRatioController(ISirdIndustryCooperativeResearchProjectRatioService sirdIndustryCooperativeResearchProjectRatioService)
-             : base(new ReadOnlyAppReportService<SirdIndustryCooperativeResearchProjectRatioViewModel>(sirdIndustryCooperativeResearchProjectRatioService))
+             : base(new ReadOnlyAppReportService<SirdIndustryCooperativeResearchProjectRatioViewModel>(sirdIndustryCooperativeResearchProjectRatioService)
+                   , new StatCardAppService<SirdIndustryCooperativeResearchProjectRatioViewModel>(sirdIndustryCooperativeResearchProjectRatioService))
         {
         }
 

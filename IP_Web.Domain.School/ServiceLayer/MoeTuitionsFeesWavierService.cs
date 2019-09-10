@@ -10,6 +10,7 @@ using System.Linq;
 using System.Web;
 using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.School.ServiceLayer.ToruCard;
+using IP_Web.Domain.Entities.StatCard;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
@@ -100,7 +101,19 @@ namespace IP_Web.Domain.School.ServiceLayer
                 }
                 card.CurrentPeriod = Year.ToString();
             }
+            card.HaveStatData = true;
             return card;
+        }
+
+        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<MoeTuitionsFeesWavierViewModel> source)
+        {
+            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
+            {
+                Year = m.Key.YEAR,
+                ObjectId = m.Key.UNIVERSITY_KEY,
+                Total = m.Sum(x => m.FirstOrDefault().D_6_COUNT + m.FirstOrDefault().D_7_COUNT + m.FirstOrDefault().D_8_COUNT + m.FirstOrDefault().D_9_COUNT + m.FirstOrDefault().D_10_COUNT)
+            }).ToList().OrderBy(p => p.Total);
+            return sumList;
         }
     }
 }

@@ -14,7 +14,8 @@ namespace OpenData.Controllers.Report.School
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdRequiredElectiveSubjectEarnController(ISirdRequiredElectiveSubjectEarnService sirdRequiredElectiveSubjectEarnService)
-            : base(new ReadOnlyAppReportService<SirdRequiredElectiveSubjectEarnViewModel>(sirdRequiredElectiveSubjectEarnService))
+            : base(new ReadOnlyAppReportService<SirdRequiredElectiveSubjectEarnViewModel>(sirdRequiredElectiveSubjectEarnService)
+                  , new StatCardAppService<SirdRequiredElectiveSubjectEarnViewModel>(sirdRequiredElectiveSubjectEarnService))
         {
         }
 

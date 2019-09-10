@@ -1,0 +1,136 @@
+﻿using IP_Web.Domain.Entities.StatCard.Interface;
+using IP_Web.Domain.Entities.StatStatisticalAnalysis;
+using IP_Web.Domain.Entities.StatStatisticalAnalysis.Interface;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace IP_Web.Domain.Entities.StatCard
+{
+    public class OpenDataStatCard : IOpenDataStatCard
+    {
+        private int _currentYear { get; set; }
+        public int CurrentYear => _currentYear;
+        private bool _IsEmpty { get; set; }
+        public bool HaveTargetData => _IsEmpty;
+        public string CurrentObjectId => _currentObjectId;
+        private string _currentObjectId { get; set; }
+        public OpenDataStatCardType CardType => _cardType;
+        private OpenDataStatCardType _cardType { get; set; }
+        private readonly IEnumerable<OpenDataSampleData> _originSouce;
+        public Dictionary<string, double> CurrentYearSource => _currentYearSource;
+        private Dictionary<string, double> _currentYearSource { get; set; }
+        public Dictionary<string, double> LastYearSource => _lastYearSource;
+        private Dictionary<string, double> _lastYearSource { get; set; }
+        public IEnumerable<double> NumberList => _numberList;
+        private IEnumerable<double> _numberList { get; set; }
+
+        public List<IStatDataAnalysis> AnalysisList;
+
+        public OpenDataStatCard(IEnumerable<OpenDataSampleData> originSouce, OpenDataStatCardType cardType, string currentObjectId)
+        {
+            _originSouce = originSouce;
+            _cardType = cardType;
+            _currentObjectId = currentObjectId;
+            Initial();
+        }
+
+        private void Initial()
+        {
+            AnalysisList = new List<IStatDataAnalysis>();
+            _currentYear = _originSouce.Max(x => x.Year);
+            _IsEmpty = _originSouce.Any(x => x.ObjectId.Equals(_currentObjectId));
+            CreateCurrentYearSource();
+            CreateLastYearSource();
+        }
+
+        public void CreateCurrentYearSource()
+        {
+            _currentYearSource = _originSouce
+                .Where(x => x.Year.Equals(_currentYear))
+                .GroupBy(x => new { x.ObjectId })
+                .Select(sum => new { sum.Key.ObjectId, Total = sum.Sum(x => x.Total) })
+                .ToDictionary(x => x.ObjectId, x => x.Total);
+        }
+
+        public void CreateLastYearSource()
+        {
+            _lastYearSource = _originSouce
+                .Where(x => x.Year.Equals(_currentYear - 1))
+                .GroupBy(x => new { x.ObjectId })
+                .Select(sum => new { sum.Key.ObjectId, Total = sum.Sum(x => x.Total) })
+                .ToDictionary(x => x.ObjectId, x => x.Total);
+        }
+
+        public void AddAverage(string UnitOfMeasurement)
+        {
+            IStatDataAnalysis average = new Sum(CurrentYearSource)
+            {
+                UnitOfMeasurement = UnitOfMeasurement
+            };
+            AnalysisList.Add(average);
+        }
+
+        public void AddSum(string UnitOfMeasurement)
+        {
+            Dictionary<string, double> Source = CurrentYearSource.Where(x => x.Key.Contains(_currentObjectId)).ToDictionary(x => x.Key, x => x.Value);
+            IStatDataAnalysis sum = new Sum(Source)
+            {
+                UnitOfMeasurement = UnitOfMeasurement
+            };
+            AnalysisList.Add(sum);
+        }
+
+        public void AddMedian()
+        {
+            AnalysisList.Add(new Median(CurrentYearSource));
+        }
+
+        public void AddFirstQuartile()
+        {
+            AnalysisList.Add(new FirstQuartile(CurrentYearSource));
+        }
+
+        public void AddThirdQuartile()
+        {
+            AnalysisList.Add(new ThirdQuartile(CurrentYearSource));
+        }
+
+        public void AddIQR()
+        {
+            AnalysisList.Add(new IQR(CurrentYearSource));
+        }
+
+        public void AddQD()
+        {
+            AnalysisList.Add(new QD(CurrentYearSource));
+        }
+
+        public void AddGrowthRate()
+        {
+            Dictionary<string, double> currentSource = CurrentYearSource.Where(x => x.Key.Contains(_currentObjectId)).ToDictionary(x => x.Key, x => x.Value);
+            Dictionary<string, double> lastYearSource = LastYearSource.Where(x => x.Key.Contains(_currentObjectId)).ToDictionary(x => x.Key, x => x.Value);
+            Dictionary<string, double> lastYearSum = new Dictionary<string, double>
+            {
+                { "成長率", lastYearSource.Values.Sum() }
+            };
+
+            GrowthRate growthRate = new GrowthRate(currentSource, lastYearSum, CurrentObjectId);
+            AnalysisList.Add(growthRate);
+        }
+
+        public void AddRanking()
+        {
+            AnalysisList.Add(new Rank(CurrentYearSource, CurrentObjectId));
+        }
+
+        public void AddPercentage()
+        {
+            AnalysisList.Add(new Percentage(CurrentYearSource, CurrentObjectId));
+        }
+    }
+}

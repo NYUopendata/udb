@@ -10,6 +10,7 @@ using System.Linq;
 using System.Web;
 using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.School.ServiceLayer.ToruCard;
+using IP_Web.Domain.Entities.StatCard;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
@@ -109,6 +110,11 @@ namespace IP_Web.Domain.School.ServiceLayer
                 card.CurrentPeriod = Year.ToString();
             }
             return card;
+        }
+
+        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdSchoolFeesChargesStandardsViewModel> source)
+        {
+            throw new System.NotImplementedException();
         }
     }
 }

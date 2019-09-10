@@ -63,6 +63,26 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class1.cs" />
+    <Compile Include="Entities\StatCard\Interface\IOpenDataSampleData.cs" />
+    <Compile Include="Entities\StatCard\Interface\IOpenDataStatCard.cs" />
+    <Compile Include="Entities\StatCard\Interface\ISampleData.cs" />
+    <Compile Include="Entities\StatCard\Interface\ISataCard.cs" />
+    <Compile Include="Entities\StatCard\OpenDataSampleData.cs" />
+    <Compile Include="Entities\StatCard\StatCard.cs" />
+    <Compile Include="Entities\StatStatisticalAnalysis\Average.cs" />
+    <Compile Include="Entities\StatStatisticalAnalysis\FirstQuartile.cs" />
+    <Compile Include="Entities\StatStatisticalAnalysis\GrowthRate.cs" />
+    <Compile Include="Entities\StatStatisticalAnalysis\Interface\IStatDataAnalysis.cs" />
+    <Compile Include="Entities\StatCard\SampleData.cs" />
+    <Compile Include="Entities\StatCard\OpenDataStatCard.cs" />
+    <Compile Include="Entities\StatStatisticalAnalysis\IQR.cs" />
+    <Compile Include="Entities\StatStatisticalAnalysis\Median.cs" />
+    <Compile Include="Entities\StatStatisticalAnalysis\Percentage.cs" />
+    <Compile Include="Entities\StatStatisticalAnalysis\QD.cs" />
+    <Compile Include="Entities\StatStatisticalAnalysis\Rank.cs" />
+    <Compile Include="Entities\StatStatisticalAnalysis\StatDataAnalysis.cs" />
+    <Compile Include="Entities\StatStatisticalAnalysis\Sum.cs" />
+    <Compile Include="Entities\StatStatisticalAnalysis\ThirdQuartile.cs" />
     <Compile Include="Form\FormInfo\EditFormInfo.cs" />
     <Compile Include="Form\FormMode.cs" />
     <Compile Include="Form\FormModel\EditFormModel.cs" />
@@ -108,6 +128,8 @@
     <Compile Include="Helper\PageParameter\ParameterRequest.cs" />
     <Compile Include="Helper\PageParameter\ParameterTranslate.cs" />
     <Compile Include="Helper\PageParameter\TourParameterRequest.cs" />
+    <Compile Include="Helper\Stat\LINQExtension.cs" />
+    <Compile Include="Helper\ToruCard\Interface\ICardModel.cs" />
     <Compile Include="Helper\Validation\RegularExpressPattern.cs" />
     <Compile Include="Helper\Result\Interface\IResult.cs" />
     <Compile Include="Helper\Result\FormResult.cs" />

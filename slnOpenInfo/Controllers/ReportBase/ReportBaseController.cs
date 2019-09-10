@@ -18,6 +18,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Web.Mvc;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.ReportBase
 {
@@ -69,10 +70,9 @@ namespace OpenData.Controllers.ReportBase
         /// </summary>
         public FormModel<TViewModel> FormModel { get; set; }
 
-        protected IReadOnlyAppService<TViewModel> ReadOnlyAppReportService;
-        protected IReportBaseSetting ReportBaseSetting;
+        public IReadOnlyAppService<TViewModel> ReadOnlyAppReportService;
         protected IReportExport ReportExport;
-        protected IReportTourCard ReportTourCard;
+        protected IStatCardAppService<TViewModel> _statCardAppService;
 
         /// <summary>
         /// 執行結果
@@ -91,7 +91,24 @@ namespace OpenData.Controllers.ReportBase
         {
             ReadOnlyAppReportService = _ReadOnlyAppReportService;
             ReportExport = _ReadOnlyAppReportService as IReportExport;
-            ReportTourCard = _ReadOnlyAppReportService as IReportTourCard;
+            FormModel = new FormModel<TViewModel>();
+            result = new Result(true);
+            FormModel.ControllerName = ControllerName;
+            FormModel.DisplayForm = DisplayForm;
+            FormModel.FilterForm = FilterForm;
+            FormModel.FormName = FormName;
+            FormModel.RptType = RptType;
+        }
+
+        /// <summary>
+        /// 建構子
+        /// </summary>
+        /// <param name="service"></param>
+        public ReportBaseController(IReadOnlyAppService<TViewModel> _ReadOnlyAppReportService, IStatCardAppService<TViewModel> statCardAppService)
+        {
+            ReadOnlyAppReportService = _ReadOnlyAppReportService;
+            _statCardAppService = statCardAppService;
+            ReportExport = _ReadOnlyAppReportService as IReportExport;
             FormModel = new FormModel<TViewModel>();
             result = new Result(true);
             FormModel.ControllerName = ControllerName;
@@ -158,7 +175,7 @@ namespace OpenData.Controllers.ReportBase
                 Param.PageNumber = 1;
             if (Param.PageSize.Equals(0))
                 Param.PageSize = 10;
-            CardModel card = ReportTourCard.GetTourCard(Card, Parameter);
+            CardModel card = _statCardAppService.GetTourCard(Card, Parameter);
             List<string> Period = new List<string> { card.CurrentPeriod };
             Param.Year = Period.ToArray();
             string jsonParameter = JsonConvert.SerializeObject(Param);

@@ -12,7 +12,8 @@ namespace OpenData.Controllers.Report.Finance
     {
         // GET: StatUniversityRegistrationRateStatistics
         public AccountingTuitionsFeesIncomeController(IAccountingTuitionsFeesIncomeService accountingTuitionsFeesIncomeService)
-           : base(new ReadOnlyAppReportService<AccountingTuitionsFeesIncomeViewModel>(accountingTuitionsFeesIncomeService))
+           : base(new ReadOnlyAppReportService<AccountingTuitionsFeesIncomeViewModel>(accountingTuitionsFeesIncomeService)
+                 , new StatCardAppService<AccountingTuitionsFeesIncomeViewModel>(accountingTuitionsFeesIncomeService))
         {
         }
 

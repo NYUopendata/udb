@@ -13,9 +13,9 @@ namespace OpenData.Controllers.Report.Finance
     public class AccountingPrivateFinanceUrlController : ReportBaseController<AccountingFinanceUrlViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        private IAccountingFinanceUrlService FinanceUrl;
+        private IAccountingPrivateFinanceUrlService FinanceUrl;
 
-        public AccountingPrivateFinanceUrlController(IAccountingFinanceUrlService accountingFinanceUrlService)
+        public AccountingPrivateFinanceUrlController(IAccountingPrivateFinanceUrlService accountingFinanceUrlService)
             : base(new ReadOnlyAppReportService<AccountingFinanceUrlViewModel>(accountingFinanceUrlService))
         {
             FinanceUrl = accountingFinanceUrlService;

@@ -13,7 +13,8 @@ namespace OpenData.Controllers.Report.Student
     public class SirdJointDualDegreeCaseController : ReportBaseController<SirdJointDualDegreeCaseViewModel>
     {
         public SirdJointDualDegreeCaseController(ISirdJointDualDegreeCaseService sirdJointDualDegreeCaseService)
-           : base(new ReadOnlyAppReportService<SirdJointDualDegreeCaseViewModel>(sirdJointDualDegreeCaseService))
+           : base(new ReadOnlyAppReportService<SirdJointDualDegreeCaseViewModel>(sirdJointDualDegreeCaseService)
+                   , new StatCardAppService<SirdJointDualDegreeCaseViewModel>(sirdJointDualDegreeCaseService))
         {
         }
 

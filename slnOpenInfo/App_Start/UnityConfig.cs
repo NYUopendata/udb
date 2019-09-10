@@ -12,6 +12,8 @@ using IP_Web.Domain.Student.ServiceLayer;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Teacher.ServiceLayer;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
+using IP_Web.Service.ReportBase;
+using IP_Web.Service.ReportBase.Interface;
 using IP_Web.Service.System;
 using IP_Web.Service.System.Interface;
 using OpenData.Controllers.Report.Finance;
@@ -39,6 +41,8 @@ namespace OpenData
             container.RegisterSingleton<IUniversitybyEduSystemService, UniversitybyEduSystemService>();
             container.RegisterType<IStatUniversityRegistrationRateService, StatUniversityRegistrationRateService>();
             container.RegisterSingleton<IUniversitybyISCEDService, UniversitybyISCEDService>();
+            container.RegisterType<IReportOperatorService, ReportOperatorService>(TypeLifetime.Scoped);
+            container.RegisterType<IReportDisplayService, ReportDisplayService>(TypeLifetime.Scoped);
 
             #region 學生類
 
@@ -150,19 +154,19 @@ namespace OpenData
 
             #region 私立財務
 
-            container.RegisterType<IAccountingCashFlowsStatementService, AccountingPrivateCashFlowsStatementService>("PrivateCashFlowsStatement");
-            container.RegisterType<AccountingPrivateCashFlowsStatementController>(new InjectionConstructor(container.Resolve<IAccountingCashFlowsStatementService>("PrivateCashFlowsStatement")));
+            container.RegisterType<IAccountingPrivateCashFlowsStatementService, AccountingPrivateCashFlowsStatementService>();
+            //container.RegisterType<AccountingPrivateCashFlowsStatementController>(new InjectionConstructor(container.Resolve<IAccountingCashFlowsStatementService>("PrivateCashFlowsStatement")));
 
-            container.RegisterType<IAccountingBalanceSheetService, AccountingPrivateBalanceSheetService>("PrivateBalanceOfPayments");
-            container.RegisterType<AccountingPrivateBalanceSheetController>(new InjectionConstructor(container.Resolve<IAccountingBalanceSheetService>("PrivateBalanceOfPayments")));
+            container.RegisterType<IAccountingPrivateBalanceSheetService, AccountingPrivateBalanceSheetService>();
+            //container.RegisterType<AccountingPrivateBalanceSheetController>(new InjectionConstructor(container.Resolve<IAccountingBalanceSheetService>("PrivateBalanceOfPayments")));
 
-            container.RegisterType<IAccountingTuitionsFeesIncomeService, AccountingPrivateTuitionsFeesIncomeService>("PrivateTuitionsFeesIncome");
-            container.RegisterType<AccountingPrivateTuitionsFeesIncomeController>(new InjectionConstructor(container.Resolve<IAccountingTuitionsFeesIncomeService>("PrivateTuitionsFeesIncome")));
+            container.RegisterType<IAccountingPrivateTuitionsFeesIncomeService, AccountingPrivateTuitionsFeesIncomeService>();
+            //container.RegisterType<AccountingPrivateTuitionsFeesIncomeController>(new InjectionConstructor(container.Resolve<IAccountingTuitionsFeesIncomeService>("PrivateTuitionsFeesIncome")));
 
-            container.RegisterType<IAccountingFinanceUrlService, AccountingPrivateFinanceUrlService>("PrivateFinanceUrl");
-            container.RegisterType<AccountingPrivateFinanceUrlController>(new InjectionConstructor(container.Resolve<IAccountingFinanceUrlService>("PrivateFinanceUrl")));
+            container.RegisterType<IAccountingPrivateFinanceUrlService, AccountingPrivateFinanceUrlService>();
+            //container.RegisterType<AccountingPrivateFinanceUrlController>(new InjectionConstructor(container.Resolve<IAccountingFinanceUrlService>("PrivateFinanceUrl")));
 
-            container.RegisterType<IAccountingPrivateFinanceRatioService, AccountingPrivateFinanceRatioService>("PrivateFinanceRatio");
+            container.RegisterType<IAccountingPrivateFinanceRatioService, AccountingPrivateFinanceRatioService>();
 
             container.RegisterType<IAccountingPrivateIncomeService, AccountingPrivateIncomeService>();
 

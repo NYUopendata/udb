@@ -14,7 +14,8 @@ namespace OpenData.Controllers.Report.Student
     {
         // GET: StatForeignStudentStatistics
         public SirdStudySituationInterscholasticController(ISirdStudySituationInterscholasticService sirdStudySituationInterscholasticService)
-           : base(new ReadOnlyAppReportService<SirdStudySituationInterscholasticViewModel>(sirdStudySituationInterscholasticService))
+           : base(new ReadOnlyAppReportService<SirdStudySituationInterscholasticViewModel>(sirdStudySituationInterscholasticService)
+                 , new StatCardAppService<SirdStudySituationInterscholasticViewModel>(sirdStudySituationInterscholasticService))
         {
         }
 

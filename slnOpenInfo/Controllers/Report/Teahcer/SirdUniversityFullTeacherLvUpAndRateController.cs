@@ -12,7 +12,8 @@ namespace OpenData.Controllers.Report.Teahcer
     public class SirdUniversityFullTeacherLvUpAndRateController : ReportBaseController<SirdUniversityFullTeacherLvUpAndRateViewModel>
     {
         public SirdUniversityFullTeacherLvUpAndRateController(ISirdUniversityFullTeacherLvUpAndRateService sirdUniversityFullTeacherLvUpAndRateService)
-            : base(new ReadOnlyAppReportService<SirdUniversityFullTeacherLvUpAndRateViewModel>(sirdUniversityFullTeacherLvUpAndRateService))
+            : base(new ReadOnlyAppReportService<SirdUniversityFullTeacherLvUpAndRateViewModel>(sirdUniversityFullTeacherLvUpAndRateService)
+                  , new StatCardAppService<SirdUniversityFullTeacherLvUpAndRateViewModel>(sirdUniversityFullTeacherLvUpAndRateService))
         {
         }
 

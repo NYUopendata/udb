@@ -27,7 +27,7 @@ namespace OpenData.Controllers.Report.Teahcer
 
         public override string RptType => "教職類";
 
-        public override string CardForm => "_Partial SirdUniversityOutsideTeacherAndRateCard";
+        public override string CardForm => "_PartialSirdUniversityOutsideTeacherAndRateCard";
 
         [ValidateAntiForgeryToken]
         public override Result Initial(FormDataRequest Parameter)

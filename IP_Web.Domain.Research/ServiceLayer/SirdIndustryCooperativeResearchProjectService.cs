@@ -10,6 +10,7 @@ using IP_Web.Domain.Research.ServiceLayer.ViewModel;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using IP_Web.Domain.Entities.StatCard;
 
 namespace IP_Web.Domain.Research.ServiceLayer
 {
@@ -120,7 +121,19 @@ namespace IP_Web.Domain.Research.ServiceLayer
                 }
                 card.CurrentPeriod = Year.ToString();
             }
+            card.HaveStatData = true;
             return card;
+        }
+
+        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdIndustryCooperativeResearchProjectViewModel> source)
+        {
+            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
+            {
+                Year = m.Key.YEAR,
+                ObjectId = m.Key.UNIVERSITY_KEY,
+                Total = m.Sum(x => double.Parse(x.D_6_COUNT.ToString()))
+            }).ToList().OrderBy(p => p.Total);
+            return sumList;
         }
     }
 }

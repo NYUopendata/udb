@@ -12,7 +12,8 @@ namespace OpenData.Controllers.Report.Teahcer
     public class StatUniversityTeacherStudentRatioController : ReportBaseController<StatUniversityTeacherStudentRatioViewModel>
     {
         public StatUniversityTeacherStudentRatioController(IStatUniversityTeacherStudentRatioService statUniversityTeacherStudentRatioService)
-            : base(new ReadOnlyAppReportService<StatUniversityTeacherStudentRatioViewModel>(statUniversityTeacherStudentRatioService))
+            : base(new ReadOnlyAppReportService<StatUniversityTeacherStudentRatioViewModel>(statUniversityTeacherStudentRatioService)
+                   , new StatCardAppService<StatUniversityTeacherStudentRatioViewModel>(statUniversityTeacherStudentRatioService))
         {
         }
 

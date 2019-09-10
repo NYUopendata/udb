@@ -13,7 +13,8 @@ namespace OpenData.Controllers.Report.Student
     public class StudbUniversityStudentSchoolAttendanceRateController : ReportBaseController<StudbUniversityStudentSchoolAttendanceRateViewModel>
     {
         public StudbUniversityStudentSchoolAttendanceRateController(IStudbUniversityStudentSchoolAttendanceRateService studbUniversityStudentSchoolAttendanceRateService)
-              : base(new ReadOnlyAppReportService<StudbUniversityStudentSchoolAttendanceRateViewModel>(studbUniversityStudentSchoolAttendanceRateService))
+              : base(new ReadOnlyAppReportService<StudbUniversityStudentSchoolAttendanceRateViewModel>(studbUniversityStudentSchoolAttendanceRateService)
+                     , new StatCardAppService<StudbUniversityStudentSchoolAttendanceRateViewModel>(studbUniversityStudentSchoolAttendanceRateService))
         {
         }
 

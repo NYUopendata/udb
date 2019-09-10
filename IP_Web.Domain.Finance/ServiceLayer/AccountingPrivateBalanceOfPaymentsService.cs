@@ -10,6 +10,7 @@ using System.Web;
 using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Finance.ServiceLayer.ToruCard;
+using IP_Web.Domain.Entities.StatCard;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
@@ -33,7 +34,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                                                       , "八、累積餘絀：凡學校截至本期止累積之賸餘或累積之短絀，與會計政策變動及前期錯誤更正累積影響數等屬之。(108首次新增)"
                                                       , "九、備註："
                                                       ,"1.本表之各項金額數據以新臺幣「千元」為統計單位。"
-                                                      ,"2.	105學年度決算尚未備查者：中國文化大學、明道大學。106學年度決算尚未備查者：中國文化大學、明道大學、亞太學校財團法人亞太創意技術學院。"
+                                                      ,"2.	105學年度決算尚未備查者：明道大學。106學年度決算尚未備查者：明道大學、亞太學校財團法人亞太創意技術學院。"
                                                       , "十、資料來源：資料由【教育部會計處】提供，並以學校決算數為主。"
                         };
             return arStats_Items;
@@ -106,6 +107,11 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                 card.CurrentPeriod = Year.ToString();
             }
             return card;
+        }
+
+        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<AccountingPrivateBalanceOfPaymentsViewModel> source)
+        {
+            throw new global::System.NotImplementedException();
         }
     }
 }

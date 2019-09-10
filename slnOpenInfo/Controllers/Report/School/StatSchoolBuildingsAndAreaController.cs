@@ -13,7 +13,8 @@ namespace OpenData.Controllers.Report.School
     {
         // GET: StatUniversityRegistrationRateStatistics
         public StatSchoolBuildingsAndAreaController(IStatSchoolBuildingsAndAreaService statSchoolBuildingsAndAreaService)
-           : base(new ReadOnlyAppReportService<StatSchoolBuildingsAndAreaViewModel>(statSchoolBuildingsAndAreaService))
+           : base(new ReadOnlyAppReportService<StatSchoolBuildingsAndAreaViewModel>(statSchoolBuildingsAndAreaService)
+                 , new StatCardAppService<StatSchoolBuildingsAndAreaViewModel>(statSchoolBuildingsAndAreaService))
         {
         }
 

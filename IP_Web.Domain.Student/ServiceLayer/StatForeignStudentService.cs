@@ -10,6 +10,7 @@ using IP_Web.Domain.Student.ServiceLayer.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using System.Web;
+using IP_Web.Domain.Entities.StatCard;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -138,7 +139,17 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 }
                 card.CurrentPeriod = Year.ToString();
             }
+            card.HaveStatData = true;
             return card;
+        }
+
+        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<StatForeignStudentViewModel> source)
+        {
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .Select(m => new OpenDataSampleData { Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, Total = m.Sum(x => x.D_5_COUNT) })
+                .ToList().OrderBy(p => p.Total);
+            return sumList;
         }
     }
 }

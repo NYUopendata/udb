@@ -14,13 +14,17 @@
             {
                 <strong>@string.Format("{0}年國立學校可用資金", Model.CurrentPeriod) </strong>
                 <br />
-                if (Model.IsCombine)
-                {
-                    <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Math.Round(double.Parse(Model.AvailableFunds.ToString()), MidpointRounding.AwayFromZero))  (千元)</span>
-                }
-
             }
         </h2>
+        @if (Model.IsCombine)
+        {
+            <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Math.Round(double.Parse(Model.AvailableFunds.ToString()), MidpointRounding.AwayFromZero))  (千元)</span>
+            <br />
+            if (Model.HaveStatData)
+            {
+                @Html.Partial("_PartialStatCard", Model.AnalysisList);
+            }
+        }
         <p align="justify">
             <strong>說明：</strong>
             <br />

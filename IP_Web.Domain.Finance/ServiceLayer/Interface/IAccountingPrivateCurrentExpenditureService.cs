@@ -3,7 +3,7 @@ using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 
 namespace IP_Web.Domain.Finance.ServiceLayer.Interface
 {
-    public interface IAccountingPrivateCurrentExpenditureService : IReadOnlyReportService<AccountingPrivateCurrentExpenditureViewModel>, IReportTourCard
+    public interface IAccountingPrivateCurrentExpenditureService : IReadOnlyReportService<AccountingPrivateCurrentExpenditureViewModel>, IReportTourCard<AccountingPrivateCurrentExpenditureViewModel>
     {
     }
 }

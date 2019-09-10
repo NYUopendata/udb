@@ -14,12 +14,18 @@
             {
                 <strong>@string.Format("{0}學年畢業生數", Model.CurrentPeriod) </strong>
                 <br />
-                if (Model.IsCombine)
-                {
-                    <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", double.Parse(Model.Total.ToString())) 人</span>
-                }
+
             }
         </h2>
+        @if (Model.IsCombine)
+        {
+            <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", double.Parse(Model.Total.ToString())) 人</span>
+            <br />
+            if (Model.HaveStatData)
+            {
+                @Html.Partial("_PartialStatCard", Model.AnalysisList);
+            }
+        }
         <p align="justify">
             <strong>說明：</strong>
             <br />

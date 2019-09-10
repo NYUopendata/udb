@@ -11,8 +11,9 @@ namespace OpenData.Controllers.Report.Finance
     public class AccountingPrivateCashFlowsStatementController : ReportBaseController<AccountingCashFlowsStatementViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public AccountingPrivateCashFlowsStatementController(IAccountingCashFlowsStatementService accountingCashFlowsStatementService)
-             : base(new ReadOnlyAppReportService<AccountingCashFlowsStatementViewModel>(accountingCashFlowsStatementService))
+        public AccountingPrivateCashFlowsStatementController(IAccountingPrivateCashFlowsStatementService accountingCashFlowsStatementService)
+             : base(new ReadOnlyAppReportService<AccountingCashFlowsStatementViewModel>(accountingCashFlowsStatementService)
+                   , new StatCardAppService<AccountingCashFlowsStatementViewModel>(accountingCashFlowsStatementService))
         {
         }
 

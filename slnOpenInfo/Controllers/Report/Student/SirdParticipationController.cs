@@ -13,7 +13,8 @@ namespace OpenData.Controllers.Report.Student
     public class SirdParticipationController : ReportBaseController<SirdParticipationViewModel>
     {
         public SirdParticipationController(ISirdParticipationService sirdParticipationService)
-            : base(new ReadOnlyAppReportService<SirdParticipationViewModel>(sirdParticipationService))
+            : base(new ReadOnlyAppReportService<SirdParticipationViewModel>(sirdParticipationService)
+                  , new StatCardAppService<SirdParticipationViewModel>(sirdParticipationService))
         {
         }
 

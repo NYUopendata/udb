@@ -1,6 +1,4 @@
-﻿
-@using OpenData.Models.PageParameter
-@using OpenData.Models.CardModel.Finance
+﻿@using IP_Web.Domain.Finance.ServiceLayer.ToruCard
 @model AccountingFinanceUrlCardModel
 <div class="card h-100">
     <div class="card-body">
@@ -18,14 +16,12 @@
                 <span style="font-size:24px"><a href="@Model.Url" target="_blank">@Model.Url</a></span>
                 @*@String.Format("{0:#,##0.#####}", double.Parse(Model.DebtsRatio.ToString())) <span>%</span>*@
             }
-
         </h2>
         <p align="justify">
             <strong>財務報表公告網址：</strong>
             <br />
             係指學校財務報表公告網址。
         </p>
-
     </div>
     @if (Model != null)
     {
@@ -34,7 +30,3 @@
         </div>
     }
 </div>
-
-
-
-

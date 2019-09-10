@@ -2286,7 +2286,7 @@
     <Content Include="Views\Report\Student\Card\_PartialSirdJointDualTransnationalDegreeCard.cshtml" />
     <Content Include="Views\Report\Student\Card\_PartialSirdUniversityParticipationCard.cshtml" />
     <Content Include="Views\Report\Student\Card\_PartialStudbUniversityStudentSchoolAttendanceRateCard.cshtml" />
-    <Content Include="Views\Report\Teacher\Card\_Partial SirdUniversityOutsideTeacherAndRateCard.cshtml" />
+    <Content Include="Views\Report\Teacher\Card\_PartialSirdUniversityOutsideTeacherAndRateCard.cshtml" />
     <Content Include="Views\Report\Teacher\Card\_PartialSirdUniversityUnqualifiedAcadDirectorCard.cshtml" />
     <Content Include="Views\Report\Research\Card\_PartialSirdIndustryCooperativeResearchProjectRatioCard.cshtml" />
     <Content Include="Views\Report\Research\Card\_PartialSirdPatentAndAuthorizedCountRatioCard.cshtml" />
@@ -2308,6 +2308,7 @@
     <Content Include="Views\Report\Student\Card\_PartialSirdJointDualDegreeStudentCard.cshtml" />
     <Content Include="Views\Report\Student\Card\_PartialStatStudentForeignCard.cshtml" />
     <Content Include="Views\Report\Teacher\Card\_PartialSirdUniversityFullTeacherLvUpAndRateCard.cshtml" />
+    <Content Include="Views\Shared\_PartialStatCard.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

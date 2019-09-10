@@ -1,36 +1,40 @@
 ﻿@using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 @model SirdJointDualTransnationalDegreeCardModel
-    <div class="card h-100">
-        <div class="card-body">
-            <h2 class="card-title">
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
 
-                @if (Model.IsEmpty)
-                {
-                    <strong>學校建立跨國學位合作（雙聯學制）之校數</strong>
-                    <br />
-                    <span style="font-size:24px"> 無相關數據 </span>
-                }
-                else
-                {
-                    <strong>@string.Format("{0}學校建立跨國學位合作（雙聯學制）之校數", Model.CurrentPeriod) </strong>
-                    <br />
-                    if (Model.IsCombine)
-                    {
-                        <span style="font-size:24px">總數： @Model.Total 校</span>
-                        <br />
-                    }
-                }
-            </h2>
-            @*<p align="justify">
+            @if (Model.IsEmpty)
+            {
+                <strong>學校建立跨國學位合作（雙聯學制）之校數</strong>
+                <br />
+                <span style="font-size:24px"> 無相關數據 </span>
+            }
+            else
+            {
+                <strong>@string.Format("{0}學校建立跨國學位合作（雙聯學制）之校數", Model.CurrentPeriod) </strong>
+                <br />
+            }
+        </h2>
+        @if (Model.IsCombine)
+        {
+            <span style="font-size:24px">總數： @Model.Total 校</span>
+            <br />
+            if (Model.HaveStatData)
+            {
+                @Html.Partial("_PartialStatCard", Model.AnalysisList);
+            }
+        }
+        @*<p align="justify">
                 <strong> 說明：</strong>
                 <br />
                 @Model.Definition
             </p>*@
-        </div>
-        @if (Model.IsEmpty.Equals(false))
-        {
-            <div class="card-footer">
-                <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
-            </div>
-        }
     </div>
+    @if (Model.IsEmpty.Equals(false))
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>

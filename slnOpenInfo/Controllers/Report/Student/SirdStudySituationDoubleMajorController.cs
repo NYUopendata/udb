@@ -13,7 +13,8 @@ namespace OpenData.Controllers.Report.Student
     public class SirdStudySituationDoubleMajorController : ReportBaseController<SirdStudySituationDoubleMajorViewModel>
     {
         public SirdStudySituationDoubleMajorController(ISirdStudySituationDoubleMajorService sirdStudySituationDoubleMajorService)
-            : base(new ReadOnlyAppReportService<SirdStudySituationDoubleMajorViewModel>(sirdStudySituationDoubleMajorService))
+            : base(new ReadOnlyAppReportService<SirdStudySituationDoubleMajorViewModel>(sirdStudySituationDoubleMajorService)
+                  , new StatCardAppService<SirdStudySituationDoubleMajorViewModel>(sirdStudySituationDoubleMajorService))
         {
         }
 

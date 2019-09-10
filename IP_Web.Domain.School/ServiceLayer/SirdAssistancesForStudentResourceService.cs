@@ -10,6 +10,7 @@ using IP_Web.Domain.School.ServiceLayer.PageParameter;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using IP_Web.Domain.Entities.StatCard;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
@@ -48,7 +49,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-					, "LIFE_SUPPORT", "EMERGENCY_RELIEF", "ACCOMMODATION_OFFER", "WORK_STUDY_GRANT", "GRADUATE" };
+                    , "LIFE_SUPPORT", "EMERGENCY_RELIEF", "ACCOMMODATION_OFFER", "WORK_STUDY_GRANT", "GRADUATE" };
             return columnList;
         }
 
@@ -107,7 +108,19 @@ namespace IP_Web.Domain.School.ServiceLayer
                 }
                 card.CurrentPeriod = Year.ToString();
             }
+            card.HaveStatData = true;
             return card;
+        }
+
+        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdAssistancesForStudentResourceViewModel> source)
+        {
+            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
+            {
+                Year = m.Key.YEAR,
+                ObjectId = m.Key.UNIVERSITY_KEY,
+                Total = m.Sum(x => double.Parse((x.LIFE_SUPPORT + x.EMERGENCY_RELIEF + x.ACCOMMODATION_OFFER + x.WORK_STUDY_GRANT + x.GRADUATE).ToString()))
+            }).ToList().OrderBy(p => p.Total);
+            return sumList;
         }
     }
 }

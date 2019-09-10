@@ -13,14 +13,25 @@
             }
             else
             {
+                if (Model.TwoConsecutiveYearsNotReached)
+                {
+                    <div class="alert alert-danger" role="alert"> <i class="fa fa-exclamation-triangle fa-1x"></i> <span>連續兩年未達六成</span></div>
+                }
+
                 <strong>@string.Format("{0}學年全校新生註冊率", Model.CurrentPeriod) </strong>
                 <br />
-                if (Model.IsCombine)
-                {
-                    <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.RegistrationRate)%</span>
-                }
+
             }
         </h2>
+        @if (Model.IsCombine)
+        {
+            <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.RegistrationRate)%</span>
+            <br />
+            if (Model.HaveStatData)
+            {
+                @Html.Partial("_PartialStatCard", Model.AnalysisList);
+            }
+        }
         <p align="justify">
             <strong>說明：</strong>
             <br />係指學校【全校新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)+境外生實際註冊人數／核定招生名額(不含各類外加名額人數、保留入學資格人數)+境外生實際註冊人數】。

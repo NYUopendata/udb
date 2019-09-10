@@ -1,6 +1,5 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Student.ServiceLayer;
 using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
@@ -15,7 +14,8 @@ namespace OpenData.Controllers.Report.Student
     {
         // GET: StatForeignStudentStatistics
         public StatStudentChinaController(IStatStudentChinaService statStudentChinaService)
-             : base(new ReadOnlyAppReportService<StatStudentChinaViewModel>(statStudentChinaService))
+             : base(new ReadOnlyAppReportService<StatStudentChinaViewModel>(statStudentChinaService)
+                   , new StatCardAppService<StatStudentChinaViewModel>(statStudentChinaService))
         {
         }
 

@@ -12,7 +12,8 @@ namespace OpenData.Controllers.Report.Teahcer
     public class StatPartTimeTeacherController : ReportBaseController<StatPartTimeTeacherViewModel>
     {
         public StatPartTimeTeacherController(IStatPartTimeTeacherService statPartTimeTeacherService)
-            : base(new ReadOnlyAppReportService<StatPartTimeTeacherViewModel>(statPartTimeTeacherService))
+            : base(new ReadOnlyAppReportService<StatPartTimeTeacherViewModel>(statPartTimeTeacherService)
+                  , new StatCardAppService<StatPartTimeTeacherViewModel>(statPartTimeTeacherService))
         {
         }
 

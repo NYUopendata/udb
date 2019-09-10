@@ -12,7 +12,8 @@ namespace OpenData.Controllers.Report.School
     {
         // GET: StatUniversityRegistrationRateStatistics
         public MoeTuitionsFeesWavierController(IMoeTuitionsFeesWavierService moeTuitionsFeesWavierService)
-              : base(new ReadOnlyAppReportService<MoeTuitionsFeesWavierViewModel>(moeTuitionsFeesWavierService))
+              : base(new ReadOnlyAppReportService<MoeTuitionsFeesWavierViewModel>(moeTuitionsFeesWavierService)
+                    , new StatCardAppService<MoeTuitionsFeesWavierViewModel>(moeTuitionsFeesWavierService))
         {
         }
 

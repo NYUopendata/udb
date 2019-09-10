@@ -12,7 +12,8 @@ namespace OpenData.Controllers.Report.Teahcer
     public class SirdEmplotmentCounselorController : ReportBaseController<SirdEmplotmentCounselorViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdEmplotmentCounselorController(ISirdEmplotmentCounselorService sirdEmplotmentCounselorService) : base(new ReadOnlyAppReportService<SirdEmplotmentCounselorViewModel>(sirdEmplotmentCounselorService))
+        public SirdEmplotmentCounselorController(ISirdEmplotmentCounselorService sirdEmplotmentCounselorService) : base(new ReadOnlyAppReportService<SirdEmplotmentCounselorViewModel>(sirdEmplotmentCounselorService)
+             , new StatCardAppService<SirdEmplotmentCounselorViewModel>(sirdEmplotmentCounselorService))
         {
         }
 

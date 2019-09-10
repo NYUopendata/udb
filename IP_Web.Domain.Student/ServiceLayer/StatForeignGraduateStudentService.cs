@@ -9,6 +9,7 @@ using IP_Web.Domain.Student.ServiceLayer.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
+using IP_Web.Domain.Entities.StatCard;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -146,6 +147,11 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 card.CurrentPeriod = Year.ToString();
             }
             return card;
+        }
+
+        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<StatForeignGraduateStudentViewModel> source)
+        {
+            throw new System.NotImplementedException();
         }
     }
 }

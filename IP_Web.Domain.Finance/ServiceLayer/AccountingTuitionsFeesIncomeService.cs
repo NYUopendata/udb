@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using IP_Web.Domain.Helper.PageParameter;
+using IP_Web.Domain.Entities.StatCard;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
@@ -47,7 +48,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-					, "TUITION_INCOME", "TOTAL_INCOME", "INCOME_PERCENT" };
+                    , "TUITION_INCOME", "TOTAL_INCOME", "INCOME_PERCENT" };
             return columnList;
         }
 
@@ -108,8 +109,21 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                 }
                 card.CurrentPeriod = Year.ToString();
             }
-
+            card.HaveStatData = true;
             return card;
+        }
+
+        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<AccountingTuitionsFeesIncomeViewModel> source)
+        {
+            var sumList = source
+                .Where(x => x.BUILD_TYPE_ID.Equals("Public"))
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
+                {
+                    Year = m.Key.YEAR,
+                    ObjectId = m.Key.UNIVERSITY_KEY,
+                    Total = m.Sum(x => double.Parse(x.INCOME_PERCENT.ToString()))
+                }).ToList().OrderBy(p => p.Total);
+            return sumList;
         }
     }
 }

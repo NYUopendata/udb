@@ -13,7 +13,8 @@ namespace OpenData.Controllers.Report.Student
     public class StatSystemRegistrationRateController : ReportBaseController<StatSystemRegistrationRateViewModel>
     {
         public StatSystemRegistrationRateController(IStatSystemRegistrationRateService statSystemRegistrationRateService)
-          : base(new ReadOnlyAppReportService<StatSystemRegistrationRateViewModel>(statSystemRegistrationRateService))
+          : base(new ReadOnlyAppReportService<StatSystemRegistrationRateViewModel>(statSystemRegistrationRateService)
+                 , new StatCardAppService<StatSystemRegistrationRateViewModel>(statSystemRegistrationRateService))
         {
         }
 

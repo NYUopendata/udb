@@ -13,7 +13,8 @@ namespace OpenData.Controllers.Report.Student
     public class StatDropOutStudentController : ReportBaseController<StatDropOutStudentViewModel>
     {
         public StatDropOutStudentController(IStatDropOutStudentService statDropOutStudentService)
-           : base(new ReadOnlyAppReportService<StatDropOutStudentViewModel>(statDropOutStudentService))
+           : base(new ReadOnlyAppReportService<StatDropOutStudentViewModel>(statDropOutStudentService)
+                 , new StatCardAppService<StatDropOutStudentViewModel>(statDropOutStudentService))
         {
         }
 

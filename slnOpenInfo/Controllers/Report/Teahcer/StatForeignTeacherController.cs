@@ -11,7 +11,9 @@ namespace OpenData.Controllers.Report.Teahcer
 {
     public class StatForeignTeacherController : ReportBaseController<StatForeignTeacherViewModel>
     {
-        public StatForeignTeacherController(IStatForeignTeacherService statForeignTeacherService) : base(new ReadOnlyAppReportService<StatForeignTeacherViewModel>(statForeignTeacherService))
+        public StatForeignTeacherController(IStatForeignTeacherService statForeignTeacherService)
+            : base(new ReadOnlyAppReportService<StatForeignTeacherViewModel>(statForeignTeacherService)
+                   , new StatCardAppService<StatForeignTeacherViewModel>(statForeignTeacherService))
         {
         }
 

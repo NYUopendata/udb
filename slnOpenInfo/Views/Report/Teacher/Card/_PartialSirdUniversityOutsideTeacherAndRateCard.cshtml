@@ -13,9 +13,18 @@
             {
                 <strong> @string.Format("{0}學年編制外專任教師數及其比率", Model.CurrentPeriod)</strong>
                 <br />
-                <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Ratio) %</span>
+
             }
         </h2>
+        <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Ratio) %</span>
+        <br />
+        @if (Model.IsCombine)
+        {
+            if (Model.HaveStatData)
+            {
+                @Html.Partial("_PartialStatCard", Model.AnalysisList);
+            }
+        }
         @*<p align="justify">
                 <strong>說明：</strong>
                 <br />

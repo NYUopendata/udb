@@ -14,7 +14,8 @@ namespace OpenData.Controllers.Report.School
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdGraduateEarnController(ISirdGraduateEarnService sirdGraduateEarnService)
-           : base(new ReadOnlyAppReportService<SirdGraduateEarnViewModel>(sirdGraduateEarnService))
+           : base(new ReadOnlyAppReportService<SirdGraduateEarnViewModel>(sirdGraduateEarnService)
+                  , new StatCardAppService<SirdGraduateEarnViewModel>(sirdGraduateEarnService))
         {
         }
 

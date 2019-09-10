@@ -10,6 +10,7 @@ using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using System.Web;
 using IP_Web.Domain.Service.Report;
+using IP_Web.Domain.Entities.StatCard;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -34,7 +35,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
 													  //,"1.	係指學校當學年度(每年10月15日)具備正式學籍之各日間學制在學學生總人數，包括本國籍學生、僑生、外國學生(含雙聯學制學生)、大陸地區來臺就讀之學位生等；但不包括選讀生、休退學生、學分班、交換生(非學位生)、保留入學資格或無學籍學生等。"
 													  //,"2.  配合教育部統計處「學科標準分類」第5次修正作業，本欄數據修正為107.12新增公布。"
 													  , "八、進修交流國家(地區)區域別 ：係指本國學生出國進修、交流之【對方學校(機構)之國家區域別】，包括【東協；南亞；大陸地區；港澳；其他亞洲地區；北美洲；中南美洲；歐洲；非洲】之國家。"
-													  , "九、本國學生出國進修交流「至少1學期(修讀學分)」以上者及「未滿1學期(修讀學分)」者："
+                                                      , "九、本國學生出國進修交流「至少1學期(修讀學分)」以上者及「未滿1學期(修讀學分)」者："
                                                       , "1.本國學生出國進修、交流情形，亦即學生若獲得「行政院科技部補助博士生赴國外研究補助」、「跨國產學合作交流及專業人才培訓計畫補助」、「學海飛颺」、「學海惜珠」或其他計畫經費補助出國進修、交流(包括科學)研習營隊，不包括出國參與競賽交流、進行實習、雙聯學制或海外志工及雙聯學制學生。"
                                                       , "(1) 本國學生出國進修、交流「至少1學期(修讀學分)」以上者：係指學校「日間學制」學生出國進修交流至少1學期以上(包括1學期者)，且修讀學分之【男；女】學生人數。"
                                                       , "(2) 本國學生出國進修、交流「未滿1學期(修讀學分)」者：係指學校「日間學制」學生出國進修交流未滿1學期，且修讀學分之【男；女】學生人數。"
@@ -105,9 +106,9 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
                     AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
-				if (parameters.AreaNation != null && parameters.AreaNation.Length > 0)
-					AddCondition(x => parameters.AreaNation.Contains(x.AREA_ID));
-			}
+                if (parameters.AreaNation != null && parameters.AreaNation.Length > 0)
+                    AddCondition(x => parameters.AreaNation.Contains(x.AREA_ID));
+            }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenBy(x => x.AREA_ID).ThenBy(x => x.SORTING_CODE);
             return _FilterResult;
@@ -116,8 +117,8 @@ namespace IP_Web.Domain.Student.ServiceLayer
         public CardModel GetTourCard(string Card, string Parameter)
         {
             IEnumerable<SirdContinuingEducationAndExchangeStudentViewModel> FilterCard = FilterExecuting(Parameter, false);
-
             SirdContinuingEducationAndExchangeStudentCardModel card = new SirdContinuingEducationAndExchangeStudentCardModel();
+            card.UnitOfMeasurement = "人";
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -143,6 +144,11 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 card.CurrentPeriod = Year.ToString();
             }
             return card;
+        }
+
+        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdContinuingEducationAndExchangeStudentViewModel> source)
+        {
+            throw new System.NotImplementedException();
         }
     }
 }

@@ -12,7 +12,8 @@ namespace OpenData.Controllers.Report.Research
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdRegularTeacherSurveyProjectFundsController(ISirdRegularTeacherSurveyProjectFundsService sirdRegularTeacherSurveyProjectFundsService)
-               : base(new ReadOnlyAppReportService<SirdRegularTeacherSurveyProjectFundsViewModel>(sirdRegularTeacherSurveyProjectFundsService))
+               : base(new ReadOnlyAppReportService<SirdRegularTeacherSurveyProjectFundsViewModel>(sirdRegularTeacherSurveyProjectFundsService)
+                      , new StatCardAppService<SirdRegularTeacherSurveyProjectFundsViewModel>(sirdRegularTeacherSurveyProjectFundsService))
         {
         }
 

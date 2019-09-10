@@ -10,10 +10,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using IP_Web.Domain.Helper.PageParameter;
+using IP_Web.Domain.Entities.StatCard;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
-    public class AccountingPrivateBalanceSheetService : ReadOnlyReportService<AccountingBalanceSheetViewModel, OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW>, IAccountingBalanceSheetService
+    public class AccountingPrivateBalanceSheetService : ReadOnlyReportService<AccountingBalanceSheetViewModel, OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW>, IAccountingPrivateBalanceSheetService
     {
         public AccountingPrivateBalanceSheetService() : base(new AccountingBalanceSheet())
         {
@@ -36,8 +37,8 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                                                     , "(2) 因代管資產非屬學校財產，應付代管資產非屬學校負債，故予以扣除。"
                                                     , "八、備註："
                                                     , "1.  本表之各項金額數據以新臺幣「千元」為統計單位。"
-													,"2.	105學年度決算尚未備查者：中國文化大學、明道大學。106學年度決算尚未備查者：中國文化大學、明道大學、亞太學校財團法人亞太創意技術學院。"
-													, "九、資料來源：資料由【教育部會計處】提供，並以學校決算數為主。"
+                                                    ,"2.	105學年度決算尚未備查者：明道大學。106學年度決算尚未備查者：明道大學、亞太學校財團法人亞太創意技術學院。"
+                                                    , "九、資料來源：資料由【教育部會計處】提供，並以學校決算數為主。"
                     };
             return arStats_Items;
         }
@@ -110,7 +111,21 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                 }
                 card.CurrentPeriod = Year.ToString();
             }
+            card.HaveStatData = true;
             return card;
+        }
+
+        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<AccountingBalanceSheetViewModel> source)
+        {
+            var sumList = source
+                .Where(x => x.BUILD_TYPE_ID.Equals("Private"))
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
+                {
+                    Year = m.Key.YEAR,
+                    ObjectId = m.Key.UNIVERSITY_KEY,
+                    Total = m.Sum(x => double.Parse(x.BALANCE_PERCENT.ToString()))
+                }).ToList().OrderBy(p => p.Total);
+            return sumList;
         }
     }
 }

@@ -1,5 +1,4 @@
 ﻿using IP_Web.Domain.Helper.PageParameter;
-using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.ReportBase;
 using IP_Web.Service.ReportBase.Interface;
@@ -13,15 +12,14 @@ using System.Web;
 
 namespace IP_Web.Service.Report
 {
-    public class ReadOnlyAppReportService<TViewModel> : IReadOnlyAppService<TViewModel>, IReportBaseSetting, IReportExport, IReportTourCard, IReportAuditInfo
+    public class ReadOnlyAppReportService<TViewModel> : IReadOnlyAppService<TViewModel>, IReportBaseSetting, IReportExport, IReportAuditInfo
                 where TViewModel : class
     {
         private IReadOnlyReportService<TViewModel> _ReportService;
         private IReportBaseSetting _ReportBaseSetting;
         private IReportExport _IReportExport;
-        private IReportOperatorService ReportOperator => new ReportOperatorService();
-        private IReportDisplayService ReportDisplay => new ReportDisplayService();
-
+        private IReportOperatorService _ReportOperator;
+        private IReportDisplayService _ReportDisplay;
         public string ServiceName => _ReportBaseSetting.ServiceName;
 
         public string[] ExportSheetHeader(string FormName) => _IReportExport.ExportSheetHeader(ExportSheetFormName);
@@ -30,15 +28,20 @@ namespace IP_Web.Service.Report
 
         public string[] ExportSheetColumn(bool IsAuthenticated) => _IReportExport.ExportSheetColumn(true);
 
-        public string ExportSheetFormName => ReportDisplay.GetReportName(ServiceName);
+        public string ExportSheetFormName => _ReportDisplay.GetReportName(ServiceName);
 
-        public bool IsReportAuditOperator => ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
+        public bool IsReportAuditOperator => _ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
-        public ReadOnlyAppReportService(IReadOnlyReportService<TViewModel> ReportService)
+        public ReadOnlyAppReportService(
+            IReadOnlyReportService<TViewModel> ReportService
+            )
         {
             _ReportService = ReportService;
+            _ReportOperator = new ReportOperatorService();
+            _ReportDisplay = new ReportDisplayService();
             _ReportBaseSetting = ReportService as IReportBaseSetting;
             _IReportExport = ReportService as IReportExport;
+            //statCardService = new StatCardAppService();
         }
 
         public IEnumerable<TViewModel> GetAll(string Parameter)
@@ -52,12 +55,6 @@ namespace IP_Web.Service.Report
             }
             _ReportService.FilterExecuting(Parameter, IsAudit);
             return _ReportService.FilterResult;
-        }
-
-        public CardModel GetTourCard(string Card, string Parameter)
-        {
-            IReportTourCard TourCard = _ReportService as IReportTourCard;
-            return TourCard.GetTourCard(Card, Parameter);
         }
     }
 }

@@ -12,7 +12,8 @@ namespace OpenData.Controllers.Report.Research
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdPatentAndAuthorizedCountRatioController(ISirdPatentAndAuthorizedCountRatioService sirdPatentAndAuthorizedCountRatioService)
-            : base(new ReadOnlyAppReportService<SirdPatentAndAuthorizedCountRatioViewModel>(sirdPatentAndAuthorizedCountRatioService))
+            : base(new ReadOnlyAppReportService<SirdPatentAndAuthorizedCountRatioViewModel>(sirdPatentAndAuthorizedCountRatioService)
+                   , new StatCardAppService<SirdPatentAndAuthorizedCountRatioViewModel>(sirdPatentAndAuthorizedCountRatioService))
         {
         }
 

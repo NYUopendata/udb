@@ -16,7 +16,7 @@ using IP_Web.Service.System;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
-    public class AccountingPrivateFinanceUrlService : ReadOnlyReportService<AccountingFinanceUrlViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>, IAccountingFinanceUrlService
+    public class AccountingPrivateFinanceUrlService : ReadOnlyReportService<AccountingFinanceUrlViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>, IAccountingPrivateFinanceUrlService
     {
         public AccountingPrivateFinanceUrlService() : base(new AccountingFinanceUrl())
         {
@@ -82,13 +82,13 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                     AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-            }           
-			_FilterResult = _FilterResult.OrderBy(x => x.UNIVERSITY_ID);
-			return _FilterResult;
+            }
+            _FilterResult = _FilterResult.OrderBy(x => x.UNIVERSITY_ID);
+            return _FilterResult;
         }
 
         public string GetFinUrlUpdateTime()
-        {            
+        {
             TaiwanCalendar cal = new TaiwanCalendar();
             string sUpdateTime = GetAll().Where(x => x.BUILD_TYPE_ID.Contains("Private")).Max(x => x.TRX_DATE);
 

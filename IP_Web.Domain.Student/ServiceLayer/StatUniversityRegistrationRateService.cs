@@ -10,6 +10,7 @@ using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Student.ServiceLayer.PageParameter;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using System.Web;
+using IP_Web.Domain.Entities.StatCard;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -96,6 +97,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
             else
             {
                 int Year = FilterCard.Max(x => x.YEAR);
+                decimal oldRegistrationRate = FilterCard.Where(x => x.YEAR.Equals(Year - 1)).FirstOrDefault().D_8_COUNT;
                 FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
                 if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
                     card.IsCombine = false;
@@ -108,10 +110,13 @@ namespace IP_Web.Domain.Student.ServiceLayer
                                 RegistrationRate = filterdata.D_8_COUNT,
                                 Definition = "",
                             }).SingleOrDefault();
+                    if (oldRegistrationRate < 60 && card.RegistrationRate < 60)
+                        card.TwoConsecutiveYearsNotReached = true;
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
             }
+            card.HaveStatData = true;
             return card;
         }
 
@@ -120,6 +125,17 @@ namespace IP_Web.Domain.Student.ServiceLayer
             var RegistationRateList = GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
             var CurrentRegistationRate = RegistationRateList.Where(x => x.YEAR.Equals(RegistationRateList.Max(y => y.YEAR))).OrderBy(x => x.UNIVERSITY_ID).ToList();
             return CurrentRegistationRate;
+        }
+
+        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<StatUniversityRegistrationRateViewModel> source)
+        {
+            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
+            {
+                Year = m.Key.YEAR,
+                ObjectId = m.Key.UNIVERSITY_KEY,
+                Total = m.Sum(x => double.Parse(x.D_8_COUNT.ToString()))
+            }).ToList().OrderBy(p => p.Total);
+            return sumList;
         }
     }
 }

@@ -12,7 +12,8 @@ namespace OpenData.Controllers.Report.Finance
     {
         // GET: StatUniversityRegistrationRateStatistics
         public AccountingBalanceSheetController(IAccountingBalanceSheetService accountingBalanceSheetService)
-             : base(new ReadOnlyAppReportService<AccountingBalanceSheetViewModel>(accountingBalanceSheetService))
+             : base(new ReadOnlyAppReportService<AccountingBalanceSheetViewModel>(accountingBalanceSheetService)
+                   , new StatCardAppService<AccountingBalanceSheetViewModel>(accountingBalanceSheetService))
         {
         }
 

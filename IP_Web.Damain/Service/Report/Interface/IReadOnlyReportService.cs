@@ -1,4 +1,5 @@
-﻿using IP_Web.Domain.Helper.ToruCard;
+﻿using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Helper.ToruCard;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -33,9 +34,11 @@ namespace IP_Web.Domain.Service.Interface
         string ExportSheetFormName { get; }
     }
 
-    public interface IReportTourCard
+    public interface IReportTourCard<TViewModel>
     {
         CardModel GetTourCard(string Card, string Parameter);
+
+        IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<TViewModel> source);
     }
 
     public interface IReportAuditInfo
