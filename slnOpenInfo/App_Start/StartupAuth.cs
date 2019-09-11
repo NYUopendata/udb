@@ -21,11 +21,13 @@ namespace OpenData
         public void ConfigureAuth(IAppBuilder app)
         {
             DataProtectionProvider = app.GetDataProtectionProvider();
-            app.CreatePerOwinContext(() => DependencyResolver.Current.GetService<HeipUserManager>());
+
             // 設定資料庫內容、使用者管理員和登入管理員，以針對每個要求使用單一執行個體
-            //app.CreatePerOwinContext(ApplicationDbContext.Create);
-            //app.CreatePerOwinContext(HeipUserManager.Create);
-            //app.CreatePerOwinContext<HeipSignInManager>(HeipSignInManager.Create);
+            app.CreatePerOwinContext(ApplicationDbContext.Create);
+            //app.CreatePerOwinContext(() => DependencyResolver.Current.GetService<HeipSignInManager>());
+            //app.CreatePerOwinContext(() => DependencyResolver.Current.GetService<HeipUserManager>());
+            app.CreatePerOwinContext(HeipUserManager.Create);
+            app.CreatePerOwinContext<HeipSignInManager>(HeipSignInManager.Create);
 
             // 讓應用程式使用 Cookie 儲存已登入使用者的資訊
             // 並使用 Cookie 暫時儲存使用者利用協力廠商登入提供者登入的相關資訊；

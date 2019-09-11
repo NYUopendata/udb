@@ -27,7 +27,7 @@ namespace OpenData.Models
         }
     }
 
-    public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
+    public class ApplicationDbContext : IdentityDbContext<HeipUser>
     {
         public ApplicationDbContext()
             : base("IPEntities", throwIfV1Schema: false)

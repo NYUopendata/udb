@@ -41,12 +41,14 @@ namespace OpenData
             // it is NOT necessary to register your controllers
 
             // e.g. container.RegisterType<ITestService, TestService>();
-
             container.RegisterType<DbContext, ApplicationDbContext>(new HierarchicalLifetimeManager());
+
+            container.RegisterFactory<IAuthenticationManager>(x => HttpContext.Current.GetOwinContext().Authentication);
+            //container.RegisterType<IUserStore<HeipUser>, UserStore<HeipUser>>(new InjectionConstructor(typeof(ApplicationDbContext)));
+            container.RegisterType<IUserStore<HeipUser>, HeipUserStore>();
             container.RegisterType<HeipSignInManager>();
             container.RegisterType<HeipUserManager>();
-            container.RegisterFactory<IAuthenticationManager>(x => HttpContext.Current.GetOwinContext().Authentication);
-            container.RegisterType<IUserStore<HeipUser>, UserStore<HeipUser>>(new InjectionConstructor(typeof(ApplicationDbContext)));
+
             container.RegisterType<ISysNoticeService, SysNoticeService>();
             container.RegisterType<IUniversityMtlService, UniversityMtlService>();
             container.RegisterSingleton<IStatIscedService, StatIscedService>();
