@@ -42,23 +42,11 @@ namespace OpenData
 
             // e.g. container.RegisterType<ITestService, TestService>();
 
-            //container.RegisterType<IUserStore<HeipUser>, HeipUserStore>();
             container.RegisterType<DbContext, ApplicationDbContext>(new HierarchicalLifetimeManager());
             container.RegisterType<HeipSignInManager>();
             container.RegisterType<HeipUserManager>();
-            //container.RegisterType<UserManager<HeipUser>>(new HierarchicalLifetimeManager());
-            //container.RegisterType<IUserStore<HeipUser>, UserStore<HeipUser>>(new HierarchicalLifetimeManager());
-            //container.RegisterType<HeipSignInManager>();
-            //container.RegisterType<HeipUserManager>();
-            //container.RegisterType<IAuthenticationManager>(new InjectionFactory(o => HttpContext.Current.GetOwinContext().Authentication));
             container.RegisterFactory<IAuthenticationManager>(x => HttpContext.Current.GetOwinContext().Authentication);
             container.RegisterType<IUserStore<HeipUser>, UserStore<HeipUser>>(new InjectionConstructor(typeof(ApplicationDbContext)));
-            //container.RegisterType<AccountController>(new InjectionConstructor());
-
-            //container.RegisterFactory<IAuthenticationManager,HttpContext.Current.GetOwinContext().Authentication>();
-            //        container.RegisterType<IAuthenticationManager>(
-            //new InjectionFactory(c => ));
-
             container.RegisterType<ISysNoticeService, SysNoticeService>();
             container.RegisterType<IUniversityMtlService, UniversityMtlService>();
             container.RegisterSingleton<IStatIscedService, StatIscedService>();
