@@ -85,6 +85,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         {
             IEnumerable<SirdAssistancesForStudentResourceViewModel> FilterCard = FilterExecuting(Parameter, false);
             SirdAssistancesForStudentResourceCardModel card = new SirdAssistancesForStudentResourceCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -107,6 +108,7 @@ namespace IP_Web.Domain.School.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "元";
             }
             card.HaveStatData = true;
             return card;

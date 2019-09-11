@@ -95,6 +95,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         {
             IEnumerable<StudbUniversityStudentSchoolAttendanceRateViewModel> FilterCard = FilterExecuting(Parameter, false);
             StudbUniversityStudentSchoolAttendanceRateCardModel card = new StudbUniversityStudentSchoolAttendanceRateCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -116,6 +117,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "%";
             }
             card.HaveStatData = true;
             return card;

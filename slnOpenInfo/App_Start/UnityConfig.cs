@@ -44,11 +44,20 @@ namespace OpenData
 
             //container.RegisterType<IUserStore<HeipUser>, HeipUserStore>();
             container.RegisterType<DbContext, ApplicationDbContext>(new HierarchicalLifetimeManager());
-            container.RegisterType<UserManager<HeipUser>>(new HierarchicalLifetimeManager());
-            container.RegisterType<IUserStore<HeipUser>, UserStore<HeipUser>>(new HierarchicalLifetimeManager());
+            container.RegisterType<HeipSignInManager>();
+            container.RegisterType<HeipUserManager>();
+            //container.RegisterType<UserManager<HeipUser>>(new HierarchicalLifetimeManager());
+            //container.RegisterType<IUserStore<HeipUser>, UserStore<HeipUser>>(new HierarchicalLifetimeManager());
             //container.RegisterType<HeipSignInManager>();
             //container.RegisterType<HeipUserManager>();
-            container.RegisterType<AccountController>(new InjectionConstructor());
+            //container.RegisterType<IAuthenticationManager>(new InjectionFactory(o => HttpContext.Current.GetOwinContext().Authentication));
+            container.RegisterFactory<IAuthenticationManager>(x => HttpContext.Current.GetOwinContext().Authentication);
+            container.RegisterType<IUserStore<HeipUser>, UserStore<HeipUser>>(new InjectionConstructor(typeof(ApplicationDbContext)));
+            //container.RegisterType<AccountController>(new InjectionConstructor());
+
+            //container.RegisterFactory<IAuthenticationManager,HttpContext.Current.GetOwinContext().Authentication>();
+            //        container.RegisterType<IAuthenticationManager>(
+            //new InjectionFactory(c => ));
 
             container.RegisterType<ISysNoticeService, SysNoticeService>();
             container.RegisterType<IUniversityMtlService, UniversityMtlService>();
@@ -191,7 +200,7 @@ namespace OpenData
 
             container.RegisterType<IAccountingPrivateCapitalExpendituresService, AccountingPrivateCapitalExpendituresService>();
 
-            container.RegisterSingleton<IAccountingPrivateFinancialStatusFollowUpService, AccountingPrivateFinancialStatusFollowUpService>();
+            container.RegisterType<IAccountingPrivateFinancialStatusFollowUpService, AccountingPrivateFinancialStatusFollowUpService>();
 
             container.RegisterType<IAccountingPrivateBalanceOfPaymentsService, AccountingPrivateBalanceOfPaymentsService>();
 

@@ -77,7 +77,7 @@
     <Compile Include="Entities\StatCard\OpenDataStatCard.cs" />
     <Compile Include="Entities\StatStatisticalAnalysis\IQR.cs" />
     <Compile Include="Entities\StatStatisticalAnalysis\Median.cs" />
-    <Compile Include="Entities\StatStatisticalAnalysis\Percentage.cs" />
+    <Compile Include="Entities\StatStatisticalAnalysis\PercentileRank.cs" />
     <Compile Include="Entities\StatStatisticalAnalysis\QD.cs" />
     <Compile Include="Entities\StatStatisticalAnalysis\Rank.cs" />
     <Compile Include="Entities\StatStatisticalAnalysis\StatDataAnalysis.cs" />

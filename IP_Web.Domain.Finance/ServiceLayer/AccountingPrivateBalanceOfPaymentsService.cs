@@ -86,6 +86,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         {
             IEnumerable<AccountingPrivateBalanceOfPaymentsViewModel> FilterCard = FilterExecuting(Parameter, false);
             AccountingPrivateBalanceOfPaymentsCardModel card = new AccountingPrivateBalanceOfPaymentsCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -105,6 +106,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "千元";
             }
             return card;
         }

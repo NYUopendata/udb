@@ -116,6 +116,7 @@ namespace IP_Web.Domain.School.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "平方公尺";
             }
             card.HaveStatData = true;
             return card;

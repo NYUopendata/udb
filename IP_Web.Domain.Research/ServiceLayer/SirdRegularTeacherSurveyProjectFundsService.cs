@@ -90,6 +90,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
             IEnumerable<SirdRegularTeacherSurveyProjectFundsViewModel> FilterCard = FilterExecuting(Parameter, false);
 
             SirdRegularTeacherSurveyProjectFundsCardModel card = new SirdRegularTeacherSurveyProjectFundsCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -111,6 +112,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "元";
             }
             card.HaveStatData = true;
             return card;

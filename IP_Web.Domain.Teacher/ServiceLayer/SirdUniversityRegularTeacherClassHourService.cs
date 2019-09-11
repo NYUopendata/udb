@@ -85,6 +85,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         {
             IEnumerable<SirdUniversityRegularTeacherClassHourViewModel> FilterCard = FilterExecuting(Parameter, false);
             UniversityRegularTeacherClassHourCardModel card = new UniversityRegularTeacherClassHourCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -109,6 +110,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "小時";
             }
             return card;
         }

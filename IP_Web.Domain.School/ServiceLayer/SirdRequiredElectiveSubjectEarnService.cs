@@ -98,6 +98,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         {
             IEnumerable<SirdRequiredElectiveSubjectEarnViewModel> FilterCard = FilterExecuting(Parameter, false);
             SirdRequiredElectiveSubjectEarnCardModel card = new SirdRequiredElectiveSubjectEarnCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -115,6 +116,7 @@ namespace IP_Web.Domain.School.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "學分數";
             }
             return card;
         }

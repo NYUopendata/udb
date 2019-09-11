@@ -129,6 +129,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
             IEnumerable<SirdJointDualDegreeStudentViewModel> FilterCard = FilterExecuting(Parameter, false);
 
             SirdJointDualDegreeStudentCardModel card = new SirdJointDualDegreeStudentCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -152,6 +153,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "人";
             }
             return card;
         }

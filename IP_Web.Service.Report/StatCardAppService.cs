@@ -58,16 +58,16 @@ namespace IP_Web.Service.Report
         {
             if (_statCard.HaveTargetData)
             {
-                _statCard.AddSum(Unit);
+                //_statCard.AddSum(Unit);
                 _statCard.AddGrowthRate();
                 _statCard.AddRanking();
-                _statCard.AddPercentage();
+                _statCard.AddPercentileRank();
                 _statCard.AddAverage(Unit);
-                _statCard.AddFirstQuartile();
-                _statCard.AddMedian();
-                _statCard.AddThirdQuartile();
-                _statCard.AddIQR();
-                _statCard.AddQD();
+                _statCard.AddFirstQuartile(Unit);
+                _statCard.AddMedian(Unit);
+                _statCard.AddThirdQuartile(Unit);
+                _statCard.AddIQR(Unit);
+                _statCard.AddQD(Unit);
             }
 
             return _statCard.AnalysisList;

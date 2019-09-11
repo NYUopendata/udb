@@ -111,6 +111,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         {
             IEnumerable<StatStudentForeignViewModel> FilterCard = FilterExecuting(Parameter, false);
             StatStudentForeignCardModel card = new StatStudentForeignCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -132,6 +133,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "人";
             }
             card.HaveStatData = true;
             return card;

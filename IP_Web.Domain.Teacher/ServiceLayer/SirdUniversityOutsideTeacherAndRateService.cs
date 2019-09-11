@@ -95,6 +95,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             IEnumerable<SirdUniversityOutsideTeacherAndRateViewModel> FilterCard = FilterExecuting(Parameter, false);
 
             SirdUniversityOutsideTeacherAndRateCardModel card = new SirdUniversityOutsideTeacherAndRateCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -118,6 +119,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                 card.CurrentPeriod = Year.ToString();
             }
             card.HaveStatData = true;
+            card.UnitOfMeasurement = "%";
             return card;
         }
 

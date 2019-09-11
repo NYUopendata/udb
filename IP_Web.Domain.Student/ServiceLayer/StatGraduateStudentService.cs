@@ -119,6 +119,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         {
             IEnumerable<StatGraduateStudentViewModel> FilterCard = FilterExecuting(Parameter, false);
             StatGraduateStudentCardModel card = new StatGraduateStudentCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -142,6 +143,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 card.CurrentPeriod = Year.ToString();
             }
             card.HaveStatData = true;
+            card.UnitOfMeasurement = "人";
             return card;
         }
 

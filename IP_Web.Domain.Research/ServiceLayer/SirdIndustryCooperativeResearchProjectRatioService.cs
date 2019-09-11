@@ -98,6 +98,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
             IEnumerable<SirdIndustryCooperativeResearchProjectRatioViewModel> FilterCard = FilterExecuting(Parameter, false);
 
             SirdIndustryCooperativeResearchProjectRatioCardModel card = new SirdIndustryCooperativeResearchProjectRatioCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -121,6 +122,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "元";
             }
             return card;
         }

@@ -119,6 +119,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         {
             IEnumerable<StatLibaryViewModel> FilterCard = FilterExecuting(Parameter, false);
             StatLibaryCardModel card = new StatLibaryCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -144,6 +145,7 @@ namespace IP_Web.Domain.School.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "本";
             }
             return card;
         }

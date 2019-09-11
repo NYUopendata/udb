@@ -91,6 +91,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             IEnumerable<SirdUniversityUnqualifiedAcadDirectorViewModel> FilterCard = FilterExecuting(Parameter, false);
 
             SirdUniversityUnqualifiedAcadDirectorCardModel card = new SirdUniversityUnqualifiedAcadDirectorCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -112,6 +113,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "人";
             }
             return card;
         }

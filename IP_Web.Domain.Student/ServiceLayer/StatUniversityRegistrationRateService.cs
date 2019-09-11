@@ -115,6 +115,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "%";
             }
             card.HaveStatData = true;
             return card;

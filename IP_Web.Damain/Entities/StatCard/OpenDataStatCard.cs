@@ -68,7 +68,7 @@ namespace IP_Web.Domain.Entities.StatCard
 
         public void AddAverage(string UnitOfMeasurement)
         {
-            IStatDataAnalysis average = new Sum(CurrentYearSource)
+            IStatDataAnalysis average = new Average(CurrentYearSource)
             {
                 UnitOfMeasurement = UnitOfMeasurement
             };
@@ -85,29 +85,49 @@ namespace IP_Web.Domain.Entities.StatCard
             AnalysisList.Add(sum);
         }
 
-        public void AddMedian()
+        public void AddMedian(string UnitOfMeasurement)
         {
-            AnalysisList.Add(new Median(CurrentYearSource));
+            IStatDataAnalysis median = new Median(CurrentYearSource)
+            {
+                UnitOfMeasurement = UnitOfMeasurement
+            };
+            AnalysisList.Add(median);
         }
 
-        public void AddFirstQuartile()
+        public void AddFirstQuartile(string UnitOfMeasurement)
         {
-            AnalysisList.Add(new FirstQuartile(CurrentYearSource));
+            IStatDataAnalysis firstQuartile = new FirstQuartile(CurrentYearSource)
+            {
+                UnitOfMeasurement = UnitOfMeasurement
+            };
+            AnalysisList.Add(firstQuartile);
         }
 
-        public void AddThirdQuartile()
+        public void AddThirdQuartile(string UnitOfMeasurement)
         {
-            AnalysisList.Add(new ThirdQuartile(CurrentYearSource));
+            IStatDataAnalysis thirdQuartile = new ThirdQuartile(CurrentYearSource)
+            {
+                UnitOfMeasurement = UnitOfMeasurement
+            };
+            AnalysisList.Add(thirdQuartile);
         }
 
-        public void AddIQR()
+        public void AddIQR(string UnitOfMeasurement)
         {
-            AnalysisList.Add(new IQR(CurrentYearSource));
+            IStatDataAnalysis iqr = new IQR(CurrentYearSource)
+            {
+                UnitOfMeasurement = UnitOfMeasurement
+            };
+            AnalysisList.Add(iqr);
         }
 
-        public void AddQD()
+        public void AddQD(string UnitOfMeasurement)
         {
-            AnalysisList.Add(new QD(CurrentYearSource));
+            IStatDataAnalysis qd = new QD(CurrentYearSource)
+            {
+                UnitOfMeasurement = UnitOfMeasurement
+            };
+            AnalysisList.Add(qd);
         }
 
         public void AddGrowthRate()
@@ -128,9 +148,9 @@ namespace IP_Web.Domain.Entities.StatCard
             AnalysisList.Add(new Rank(CurrentYearSource, CurrentObjectId));
         }
 
-        public void AddPercentage()
+        public void AddPercentileRank()
         {
-            AnalysisList.Add(new Percentage(CurrentYearSource, CurrentObjectId));
+            AnalysisList.Add(new PercentileRank(CurrentYearSource, CurrentObjectId));
         }
     }
 }

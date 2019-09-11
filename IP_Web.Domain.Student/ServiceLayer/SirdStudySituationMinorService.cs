@@ -111,6 +111,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         {
             IEnumerable<SirdStudySituationMinorViewModel> FilterCard = FilterExecuting(Parameter, false);
             SirdStudySituationMinorCardModel card = new SirdStudySituationMinorCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -133,6 +134,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "人";
             }
             return card;
         }

@@ -121,6 +121,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         {
             IEnumerable<StatDepartmentRegistrationRateViewModel> FilterCard = FilterExecuting(Parameter, false);
             StatDepartmentRegistrationRateCardModel card = new StatDepartmentRegistrationRateCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -141,6 +142,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "%";
             }
             return card;
         }

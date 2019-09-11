@@ -113,6 +113,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
             IEnumerable<SirdJointDualTransnationalDegreeViewModel> FilterCard = FilterExecuting(Parameter, false);
 
             SirdJointDualTransnationalDegreeCardModel card = new SirdJointDualTransnationalDegreeCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -134,6 +135,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "校";
             }
             card.HaveStatData = true;
             return card;

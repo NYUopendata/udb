@@ -84,6 +84,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         {
             IEnumerable<MoeTuitionsFeesWavierViewModel> FilterCard = FilterExecuting(Parameter, false);
             MoeTuitionsFeesWavierCardModel card = new MoeTuitionsFeesWavierCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -100,6 +101,7 @@ namespace IP_Web.Domain.School.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "人";
             }
             card.HaveStatData = true;
             return card;

@@ -100,6 +100,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         {
             IEnumerable<AccountingPrivateIncomeViewModel> FilterCard = FilterExecuting(Parameter, false);
             AccountingPrivateIncomeCardModel card = new AccountingPrivateIncomeCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -116,6 +117,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "千元";
             }
             card.HaveStatData = true;
             return card;

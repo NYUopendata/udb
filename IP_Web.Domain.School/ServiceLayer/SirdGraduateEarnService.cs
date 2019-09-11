@@ -100,6 +100,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         {
             IEnumerable<SirdGraduateEarnViewModel> FilterCard = FilterExecuting(Parameter, false);
             SirdGraduateEarnCardModel card = new SirdGraduateEarnCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -120,6 +121,7 @@ namespace IP_Web.Domain.School.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "學分數";
             }
             return card;
         }

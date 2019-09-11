@@ -94,6 +94,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
             IEnumerable<SirdIntellectualPropertyUseViewModel> FilterCard = FilterExecuting(Parameter, false);
 
             SirdIntellectualPropertyUseCardModel card = new SirdIntellectualPropertyUseCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -116,6 +117,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "元";
             }
             return card;
         }

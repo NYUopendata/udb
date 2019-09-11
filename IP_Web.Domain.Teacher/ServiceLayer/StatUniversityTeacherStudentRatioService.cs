@@ -91,6 +91,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             IEnumerable<StatUniversityTeacherStudentRatioViewModel> FilterCard = FilterExecuting(Parameter, false);
 
             StatUniversityTeacherStudentRatioCardModel card = new StatUniversityTeacherStudentRatioCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -112,6 +113,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "%";
             }
             card.HaveStatData = true;
             return card;

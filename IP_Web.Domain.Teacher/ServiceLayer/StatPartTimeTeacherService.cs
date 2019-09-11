@@ -117,6 +117,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         {
             IEnumerable<StatPartTimeTeacherViewModel> FilterCard = FilterExecuting(Parameter, false);
             StatPartTimeTeacherCardModel card = new StatPartTimeTeacherCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -138,6 +139,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "人";
             }
             card.HaveStatData = true;
             return card;

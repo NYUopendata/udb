@@ -127,6 +127,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             IEnumerable<SirdUniversityFullTeacherLvUpAndRateViewModel> FilterCard = FilterExecuting(Parameter, false);
 
             SirdUniversityFullTeacherLvUpAndRateCardModel card = new SirdUniversityFullTeacherLvUpAndRateCardModel();
+
             if (FilterCard.Count().Equals(0))
                 card.IsEmpty = true;
             else
@@ -149,6 +150,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                     card.IsCombine = true;
                 }
                 card.CurrentPeriod = Year.ToString();
+                card.UnitOfMeasurement = "人";
             }
             return card;
         }

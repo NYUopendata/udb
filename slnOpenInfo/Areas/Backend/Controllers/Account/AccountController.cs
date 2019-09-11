@@ -20,50 +20,53 @@ namespace OpenData.Areas.Backend.Controllers.Account
 
         private HeipUserManager _userManager;
 
-        public HeipSignInManager SignInManager
-        {
-            get
-            {
-                return _signInManager ?? HttpContext.GetOwinContext().Get<HeipSignInManager>();
-            }
-            private set { _signInManager = value; }
-        }
+        private IAuthenticationManager _authenticationManager;
 
-        public HeipUserManager UserManager
-        {
-            get
-            {
-                return _userManager ?? HttpContext.GetOwinContext().GetUserManager<HeipUserManager>();
-            }
-            private set
-            {
-                _userManager = value;
-            }
-        }
+        //public HeipSignInManager SignInManager
+        //{
+        //    get
+        //    {
+        //        return _signInManager ?? HttpContext.GetOwinContext().Get<HeipSignInManager>();
+        //    }
+        //    private set { _signInManager = value; }
+        //}
 
-        private IAuthenticationManager AuthenticationManager
-        {
-            get
-            {
-                return HttpContext.GetOwinContext().Authentication;
-            }
-        }
+        //public HeipUserManager UserManager
+        //{
+        //    get
+        //    {
+        //        return _userManager ?? HttpContext.GetOwinContext().GetUserManager<HeipUserManager>();
+        //    }
+        //    private set
+        //    {
+        //        _userManager = value;
+        //    }
+        //}
 
-        public static partial class Constants
-        {
-            public class Security
-            {
-            }
-        }
+        //private IAuthenticationManager AuthenticationManager
+        //{
+        //    get
+        //    {
+        //        return HttpContext.GetOwinContext().Authentication;
+        //    }
+        //}
+
+        //public static partial class Constants
+        //{
+        //    public class Security
+        //    {
+        //    }
+        //}
 
         public AccountController()
         {
         }
 
-        public AccountController(HeipUserManager userManager, HeipSignInManager signInManager)
+        public AccountController(HeipUserManager userManager, HeipSignInManager signInManager, IAuthenticationManager authenticationManager)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _authenticationManager = authenticationManager;
         }
 
         // GET: /Account/Login
@@ -77,12 +80,12 @@ namespace OpenData.Areas.Backend.Controllers.Account
 
         private async Task SignInAsync(HeipUser user, bool isPersistent)
         {
-            AuthenticationManager.SignOut(DefaultAuthenticationTypes.ExternalCookie);
-            var identity = await UserManager.CreateIdentityAsync(user, DefaultAuthenticationTypes.ApplicationCookie);
+            _authenticationManager.SignOut(DefaultAuthenticationTypes.ExternalCookie);
+            var identity = await _userManager.CreateIdentityAsync(user, DefaultAuthenticationTypes.ApplicationCookie);
             identity.AddClaim(new Claim(ClaimTypes.GroupSid, user.GROUP_ID)); //This is what I added
             //identity.AddClaim(new Claim(ClaimTypes.Role, user.GROUP_NAME)); //This is what I added
             identity.AddClaim(new Claim(ClaimTypes.PrimarySid, user.USER_KEY));
-            AuthenticationManager.SignIn(new AuthenticationProperties() { IsPersistent = isPersistent }, identity);
+            _authenticationManager.SignIn(new AuthenticationProperties() { IsPersistent = isPersistent }, identity);
         }
 
         //

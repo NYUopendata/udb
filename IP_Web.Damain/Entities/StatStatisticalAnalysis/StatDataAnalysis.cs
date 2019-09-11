@@ -101,10 +101,12 @@ namespace IP_Web.Domain.Entities.StatStatisticalAnalysis
 
         public static int CalculateRank(Dictionary<string, double> numberList, string currentObjectId)
         {
-            int rank;
+            int rank = 0;
             if (string.IsNullOrEmpty(currentObjectId) || numberList.Count().Equals(0))
                 throw new Exception();
-            rank = numberList.OrderByDescending(x => x.Value).Select((t, i) => new { t.Key, t.Value, rowNumber = i + 1 }).Where(x => x.Key.Equals(currentObjectId)).FirstOrDefault().rowNumber;
+            if (numberList.Any(x => x.Key.Equals(currentObjectId)))
+                rank = numberList.OrderByDescending(x => x.Value).Select((t, i) => new { t.Key, t.Value, rowNumber = i + 1 }).Where(x => x.Key.Equals(currentObjectId)).FirstOrDefault().rowNumber;
+
             return rank;
         }
 
