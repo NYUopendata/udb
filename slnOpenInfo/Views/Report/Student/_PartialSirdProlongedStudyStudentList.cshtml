@@ -12,7 +12,7 @@
     {
         <h3 class="panel-title">@Model.FormName</h3>
     }*@
-
+<link href="~/Content/ReportTable.css" rel="stylesheet" />
 
 
 @section ResultheadingContent
@@ -45,16 +45,16 @@
                     <th class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.University_Kind)
                     </th>
-                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="style_universityType" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.University_Type)
                     </th>
-                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="style_universityName" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.University_Name)
                     </th>
-                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="style_DepName" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.Department_Name)
                     </th>
-                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="style_systemName" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.System_Name)
                     </th>
                     <th class="text-center" rowspan="2" style="vertical-align:middle">

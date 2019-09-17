@@ -41,23 +41,26 @@
                     <th class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="style_universityType" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th  class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>                  
-                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="style_systemName" class="text-center" rowspan="2" style="vertical-align:middle">
+                 
                         @Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)
                     </th>                  
                 </tr>
             
                 <tr>
                     <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_5_COUNT)
+                        前一學年度錄取</br>1年級在學學生人數(A)
+                        @*@Html.DisplayNameFor(model => model.Entity.D_5_COUNT)*@
                     </th>
                     <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_6_COUNT)
+                        當學年度</br>2年級在學學生數(B)
+                        @*@Html.DisplayNameFor(model => model.Entity.D_6_COUNT)*@
                     </th>
                     <th class="text-center" style="vertical-align:middle">
                         前一學年度學生就學穩定率(%)<br />(C)(C=B/A)
