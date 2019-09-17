@@ -1282,3 +1282,25 @@ font-size:21px !important;
 #custom-bootstrap-menu.navbar-default .navbar-toggle:focus .icon-bar {
 	background-color: #00b68e;
 }
+
+
+/*報表欄寬*/
+
+#style_universityType {
+    width: 120px;
+}
+
+/*#style_buildName {
+    width: 10px;
+}*/
+
+#style_universityName {
+    width: 120px;
+}
+#style_depName {
+    width: 80px;
+}
+
+#style_systemName {
+    width: 120px;
+}
