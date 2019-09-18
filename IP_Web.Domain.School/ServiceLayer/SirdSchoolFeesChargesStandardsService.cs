@@ -87,34 +87,38 @@ namespace IP_Web.Domain.School.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
-        {
-            IEnumerable<SirdSchoolFeesChargesStandardsViewModel> FilterCard = FilterExecuting(Parameter, false);
-            SirdSchoolFeesChargesStandardsCardModel card = new SirdSchoolFeesChargesStandardsCardModel();
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => int.Parse(x.YEAR));
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card.Year = FilterCard.FirstOrDefault().YEAR;
-                    card.Tuition = FilterCard.FirstOrDefault().D_5_COUNT;
-                    card.MiscellaneousCharge = FilterCard.FirstOrDefault().D_6_COUNT;
-                    card.Definition = "";
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-            }
-            return card;
-        }
+        //public CardModel GetTourCard(string Card, string Parameter)
+        //{
+        //    IEnumerable<SirdSchoolFeesChargesStandardsViewModel> FilterCard = FilterExecuting(Parameter, false);
+        //    SirdSchoolFeesChargesStandardsCardModel card = new SirdSchoolFeesChargesStandardsCardModel();
+        //    if (FilterCard.Count().Equals(0))
+        //        card.HaveTargetData = true;
+        //    else
+        //    {
+        //        int Year = FilterCard.Max(x => int.Parse(x.YEAR));
+        //        FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
+        //        if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+        //            card.IsCombine = false;
+        //        else
+        //        {
+        //            card.Year = FilterCard.FirstOrDefault().YEAR;
+        //            card.Tuition = FilterCard.FirstOrDefault().D_5_COUNT;
+        //            card.MiscellaneousCharge = FilterCard.FirstOrDefault().D_6_COUNT;
+        //            card.Definition = "";
+        //            card.IsCombine = true;
+        //        }
+        //        card.CurrentPeriod = Year.ToString();
+        //    }
+        //    return card;
+        //}
 
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdSchoolFeesChargesStandardsViewModel> source)
+        public CardModel BuildSampleData(IEnumerable<SirdSchoolFeesChargesStandardsViewModel> source, string objectId)
         {
-            throw new System.NotImplementedException();
+            SirdSchoolFeesChargesStandardsCardModel card = new SirdSchoolFeesChargesStandardsCardModel();
+            //if (source.Count().Equals(0))
+            card.HaveTargetData = true;
+            card.UnitOfMeasurement = "人";
+            return card;
         }
     }
 }

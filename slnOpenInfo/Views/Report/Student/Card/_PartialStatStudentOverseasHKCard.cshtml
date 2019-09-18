@@ -4,32 +4,39 @@
     <div class="card-body">
         <h2 class="card-title">
 
-            @if (Model.IsEmpty)
+            @if (!Model.HaveTargetData)
             {
-                <strong>僑生、港澳生數</strong>
+                <strong>@Model.ReportName</strong>
                 <br />
                 <span style="font-size:24px"> 無相關數據 </span>
             }
             else
             {
-                <strong>@string.Format("{0}學年僑生、港澳生數", Model.CurrentPeriod) </strong>
+                <strong>@Model.CardTitle </strong>
                 <br />
-                if (Model.IsCombine)
-                {
-                    <span style="font-size:24px">僑生：@String.Format("{0:#,##0.#####}", Model.OverseasTotal)人</span>
-                    <br />
-                    <span style="font-size:24px">港澳生：@String.Format("{0:#,##0.#####}", Model.HKTotal)人</span>
-                    <br />
-                }
             }
         </h2>
-        @*<p align="justify">
-            <strong> 說明：</strong>
-            <br />
-            @Model.Definition
-        </p>*@
+        @foreach (var item in Model.StatCardList)
+        {
+            if (Model.IsMutiTarget)
+            {
+
+                <span style="font-size:24px">    @item.TargetName：@String.Format("{0:#,##0.#####}", item.CardInfo.Total)人</span>
+                @Html.Partial("_PartialStatCard", item.AnalysisList);
+            }
+            else
+            {
+                @Html.Partial("_PartialStatCard", item.AnalysisList);
+            }
+
+        }
+        <p align="justify">
+                <strong> 說明：</strong>
+                <br />
+                @Model.Definition
+            </p>
     </div>
-    @if (Model.IsEmpty.Equals(false))
+    @if (Model.HaveTargetData)
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

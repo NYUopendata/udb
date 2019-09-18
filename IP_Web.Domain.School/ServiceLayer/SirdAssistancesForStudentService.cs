@@ -87,41 +87,24 @@ namespace IP_Web.Domain.School.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
-        {
-            IEnumerable<SirdAssistancesForStudentViewModel> FilterCard = FilterExecuting(Parameter, false);
-            SirdAssistancesForStudentCardModel card = new SirdAssistancesForStudentCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card.Year = FilterCard.FirstOrDefault().YEAR;
-                    card.beneficiary = FilterCard.FirstOrDefault().VULNERABLE_TOTAL;
-                    card.Ratio = FilterCard.FirstOrDefault().VULNERABLE_FINANCIAL_AD_RATE;
-                    card.Definition = "";
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "人";
-            }
-            card.HaveStatData = true;
-            return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdAssistancesForStudentViewModel> source)
+        public CardModel BuildSampleData(IEnumerable<SirdAssistancesForStudentViewModel> source, string objectId)
         {
             var sumList = source
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
-                .Select(m => new OpenDataSampleData { Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, Total = m.Sum(x => x.VULNERABLE_TOTAL) })
-                .ToList().OrderBy(p => p.Total);
-            return sumList;
+                .SelectMany(m => new List<OpenDataSampleData>()
+                {
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "beneficiary",Total=m.Sum(x => x.VULNERABLE_TOTAL) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Ratio",Total=m.Sum(x => double.Parse(x.VULNERABLE_FINANCIAL_AD_RATE.ToString())) },
+                }).ToList();
+            SirdAssistancesForStudentCardModel card = new SirdAssistancesForStudentCardModel(sumList, objectId);
+            card.ReportName = "獲弱勢學生助學計畫補助之受惠學生人數";
+            card.UnitOfMeasurement = "人";
+            if (card.HaveTargetData)
+            {
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("beneficiary")), objectId, "受惠人數");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Ratio")), objectId, "每千名學生獲弱勢學生助學計畫補助之受惠學生人數比率");
+            }
+            return card;
         }
     }
 }

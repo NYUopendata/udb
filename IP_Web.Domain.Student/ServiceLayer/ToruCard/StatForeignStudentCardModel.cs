@@ -2,22 +2,16 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using IP_Web.Domain.Entities.StatCard.Interface;
 using IP_Web.Domain.Helper.ToruCard;
+
 namespace IP_Web.Domain.Student.ServiceLayer.ToruCard
 {
     public class StatForeignStudentCardModel : CardModel
     {
-        /// <summary>
-        /// 年度
-        /// </summary>
-        public int Year { get; set; }
-        /// <summary>
-        /// 加總數
-        /// </summary>
-        public int Total { get; set; }
-        /// <summary>
-        /// 定義
-        /// </summary>
-        public string Definition { get; set; }
+        public StatForeignStudentCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId) : base(origenalSampleSource, objectId)
+        {
+            Definition = @"係指學校當學年度具備正式學籍之【外國學生、僑生、港澳生、大陸地區來臺】就讀之學位生人數。";
+        }
     }
 }

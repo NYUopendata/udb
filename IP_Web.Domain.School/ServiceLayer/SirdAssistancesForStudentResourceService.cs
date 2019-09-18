@@ -81,40 +81,7 @@ namespace IP_Web.Domain.School.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
-        {
-            IEnumerable<SirdAssistancesForStudentResourceViewModel> FilterCard = FilterExecuting(Parameter, false);
-            SirdAssistancesForStudentResourceCardModel card = new SirdAssistancesForStudentResourceCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card = (from filterdata in FilterCard
-                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                            select new SirdAssistancesForStudentResourceCardModel()
-                            {
-                                Year = TourCard.Key.YEAR,
-                                Total = TourCard.Sum(x => x.LIFE_SUPPORT) + TourCard.Sum(x => x.EMERGENCY_RELIEF)
-                             + TourCard.Sum(x => x.ACCOMMODATION_OFFER) + TourCard.Sum(x => x.WORK_STUDY_GRANT) + TourCard.Sum(x => x.GRADUATE),
-                                Definition = "",
-                            }).SingleOrDefault();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "元";
-            }
-            card.HaveStatData = true;
-            return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdAssistancesForStudentResourceViewModel> source)
+        public CardModel BuildSampleData(IEnumerable<SirdAssistancesForStudentResourceViewModel> source, string objectId)
         {
             var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
             {
@@ -122,7 +89,12 @@ namespace IP_Web.Domain.School.ServiceLayer
                 ObjectId = m.Key.UNIVERSITY_KEY,
                 Total = m.Sum(x => double.Parse((x.LIFE_SUPPORT + x.EMERGENCY_RELIEF + x.ACCOMMODATION_OFFER + x.WORK_STUDY_GRANT + x.GRADUATE).ToString()))
             }).ToList().OrderBy(p => p.Total);
-            return sumList;
+            SirdAssistancesForStudentResourceCardModel card = new SirdAssistancesForStudentResourceCardModel(sumList, objectId);
+            card.ReportName = "學校自籌助學措施之金額";
+            card.UnitOfMeasurement = "元";
+            if (card.HaveTargetData)
+                card.AddSampleData(sumList, objectId);
+            return card;
         }
     }
 }

@@ -114,46 +114,18 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
-        {
-            IEnumerable<StatForeignTeacherViewModel> FilterCard = FilterExecuting(Parameter, false);
-
-            StatForeignTeacherCardModel card = new StatForeignTeacherCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card = (from filterdata in FilterCard
-                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY } into TourCard
-                            select new StatForeignTeacherCardModel()
-                            {
-                                Year = TourCard.Key.YEAR,
-                                Total = TourCard.Sum(x => x.D_5_COUNT),
-                                Definition = "",
-                            }).OrderBy(x => x.Year).SingleOrDefault();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "人";
-            }
-            card.HaveStatData = true;
-            return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<StatForeignTeacherViewModel> source)
+        public CardModel BuildSampleData(IEnumerable<StatForeignTeacherViewModel> source, string objectId)
         {
             var sumList = source
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .Select(m => new OpenDataSampleData { Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, Total = m.Sum(x => x.D_5_COUNT) })
                 .ToList().OrderBy(p => p.Total);
-            return sumList;
+            StatForeignTeacherCardModel card = new StatForeignTeacherCardModel(sumList, objectId);
+            card.ReportName = "外籍專任教師數";
+            card.UnitOfMeasurement = "人";
+            if (card.HaveTargetData)
+                card.AddSampleData(sumList, objectId);
+            return card;
         }
     }
 }

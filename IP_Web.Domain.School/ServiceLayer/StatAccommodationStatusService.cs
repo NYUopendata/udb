@@ -92,40 +92,29 @@ namespace IP_Web.Domain.School.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<StatAccommodationStatusViewModel> source, string objectId)
         {
-            IEnumerable<StatAccommodationStatusViewModel> FilterCard = FilterExecuting(Parameter, false);
-            StatAccommodationStatusCardModel card = new StatAccommodationStatusCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY, x.COUNTY_NAME })
+                .Select(m => new OpenDataSampleData
                 {
-                    card.CardList = (from filterdata in FilterCard
-                                     select new StatAccommodationStatusCardModel()
-                                     {
-                                         Year = filterdata.YEAR,
-                                         CountyName = filterdata.COUNTY_NAME,
-                                         AccommodationRate = filterdata.RESIDENCE_PERCENT,
-                                         Definition = "",
-                                     }).ToList<CardModel>();
-                    card.IsCombine = true;
+                    Year = m.Key.YEAR,
+                    ObjectId = m.Key.UNIVERSITY_KEY,
+                    ItemType = m.Key.COUNTY_NAME,
+                    Total = m.Sum(x => double.Parse(x.RESIDENCE_PERCENT.ToString()))
+                }).ToList();
+            string[] cityList = sumList.Where(x => x.ObjectId.Equals(objectId)).Select(x => x.ItemType).Distinct().ToArray();
+            StatAccommodationStatusCardModel card = new StatAccommodationStatusCardModel(sumList, objectId);
+            card.ReportName = "學校提供一年級學生住宿之比率";
+            card.UnitOfMeasurement = "%";
+            if (card.HaveTargetData)
+            {
+                foreach (var city in cityList)
+                {
+                    card.AddSampleData(sumList.Where(x => x.ItemType.Equals(city)), objectId, city);
                 }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "%";
             }
             return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<StatAccommodationStatusViewModel> source)
-        {
-            throw new System.NotImplementedException();
         }
     }
 }

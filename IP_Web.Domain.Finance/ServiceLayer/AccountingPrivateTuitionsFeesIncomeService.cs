@@ -81,40 +81,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
-        {
-            IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterCard = FilterExecuting(Parameter, false);
-
-            AccountingTuitionsFeesIncomeCardModel card = new AccountingTuitionsFeesIncomeCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { university_id = x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card = (from filterdata in FilterCard
-                            select new AccountingTuitionsFeesIncomeCardModel()
-                            {
-                                Year = filterdata.YEAR,
-                                TuitionsRatio = filterdata.INCOME_PERCENT,
-                                Definition = "",
-                            }).SingleOrDefault();
-
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "千元";
-            }
-            card.HaveStatData = true;
-            return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<AccountingTuitionsFeesIncomeViewModel> source)
+        public CardModel BuildSampleData(IEnumerable<AccountingTuitionsFeesIncomeViewModel> source, string objectId)
         {
             var sumList = source
                 .Where(x => x.BUILD_TYPE_ID.Equals("Private"))
@@ -124,7 +91,12 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                     ObjectId = m.Key.UNIVERSITY_KEY,
                     Total = m.Sum(x => double.Parse(x.INCOME_PERCENT.ToString()))
                 }).ToList().OrderBy(p => p.Total);
-            return sumList;
+            AccountingTuitionsFeesIncomeCardModel card = new AccountingTuitionsFeesIncomeCardModel(sumList, objectId);
+            card.ReportName = "學雜費收入占總收入之比率";
+            card.UnitOfMeasurement = "%";
+            if (card.HaveTargetData)
+                card.AddSampleData(sumList, objectId);
+            return card;
         }
     }
 }

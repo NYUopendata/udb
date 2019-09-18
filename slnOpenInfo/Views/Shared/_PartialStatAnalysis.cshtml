@@ -1,0 +1,24 @@
+﻿@using IP_Web.Domain.Entities.StatStatisticalAnalysis.Interface
+@model  IEnumerable<IStatDataAnalysis>
+
+@foreach (var item in Model)
+{
+    if (item.Name.Equals("成長率"))
+    {
+        if (item.StatisticalAnalysis > 0)
+        {
+            <span style="font-size:24px;color:red">@item.Name：@item.StatisticalAnalysis  </span>
+            <br />
+        }
+        else
+        {
+            <span style="font-size:24px;color:green">@item.Name：@item.StatisticalAnalysis </span>
+            <br />
+        }
+    }
+    else
+    {
+        <span style="font-size:24px;">@item.Name：@item.StatisticalAnalysis  </span>
+        <br />
+    }
+}

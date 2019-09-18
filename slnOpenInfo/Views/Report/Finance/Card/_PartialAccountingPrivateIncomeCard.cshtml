@@ -4,35 +4,31 @@
     <div class="card-body">
         <h2 class="card-title">
 
-            @if (Model.IsEmpty)
+            @if (!Model.HaveTargetData)
             {
-                <strong>各項收入</strong>
+                <strong>@Model.ReportName</strong>
                 <br />
                 <span style="font-size:24px"> 無相關數據</span>
             }
             else
             {
-                <strong>@string.Format("{0}年各項收入", Model.CurrentPeriod) </strong>
+                <strong>@Model.CardTitle </strong>
                 <br />
 
             }
         </h2>
-        @if (Model.IsCombine)
+        @foreach (var item in Model.StatCardList)
         {
-            <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Total.ToString()) (千元)</span>
-            <br />
-            if (Model.HaveStatData)
-            {
-                @Html.Partial("_PartialStatCard", Model.AnalysisList);
-            }
+            @Html.Partial("_PartialStatCard", item.AnalysisList);
         }
-        @*<p align="justify">
-                <strong>說明：</strong>
-                <br />
-                係指學校短期內可自由運用之資金，依國立大學校務基金管理及監督辦法第10條第2項規定，可用資金指現金(含銀行存款)加上短期可變現資產及扣除短期須償還負債之合計數。
-            </p>*@
+        <p align="justify">
+            <strong>說明：</strong>
+            <br />
+            @Model.Definition
+            <br />
+        </p>
     </div>
-    @if (Model.IsEmpty.Equals(false))
+    @if (Model.HaveTargetData)
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

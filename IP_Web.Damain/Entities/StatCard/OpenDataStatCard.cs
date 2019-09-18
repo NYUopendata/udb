@@ -15,13 +15,16 @@ namespace IP_Web.Domain.Entities.StatCard
     {
         private int _currentYear { get; set; }
         public int CurrentYear => _currentYear;
-        private bool _IsEmpty { get; set; }
-        public bool HaveTargetData => _IsEmpty;
+        private bool _haveTargetData { get; set; }
+        public bool HaveTargetData => _haveTargetData;
         public string CurrentObjectId => _currentObjectId;
         private string _currentObjectId { get; set; }
+
+        public string TargetName => _targetName;
+        private string _targetName { get; set; }
         public OpenDataStatCardType CardType => _cardType;
         private OpenDataStatCardType _cardType { get; set; }
-        private readonly IEnumerable<OpenDataSampleData> _originSouce;
+        private readonly IEnumerable<IOpenDataSampleData> _originSouce;
         public Dictionary<string, double> CurrentYearSource => _currentYearSource;
         private Dictionary<string, double> _currentYearSource { get; set; }
         public Dictionary<string, double> LastYearSource => _lastYearSource;
@@ -29,9 +32,30 @@ namespace IP_Web.Domain.Entities.StatCard
         public IEnumerable<double> NumberList => _numberList;
         private IEnumerable<double> _numberList { get; set; }
 
+        public StatCardInfo CardInfo => cardInfo;
+
+        private StatCardInfo cardInfo { get; set; }
+
         public List<IStatDataAnalysis> AnalysisList;
 
-        public OpenDataStatCard(IEnumerable<OpenDataSampleData> originSouce, OpenDataStatCardType cardType, string currentObjectId)
+        public OpenDataStatCard(IEnumerable<IOpenDataSampleData> originSouce, string currentObjectId)
+        {
+            cardInfo = new StatCardInfo();
+            _originSouce = originSouce;
+            //_cardType = cardType;
+            _currentObjectId = currentObjectId;
+            Initial();
+        }
+
+        public OpenDataStatCard(IEnumerable<IOpenDataSampleData> originSouce, string currentObjectId, string targetName)
+        {
+            _originSouce = originSouce;
+            _targetName = targetName;
+            _currentObjectId = currentObjectId;
+            Initial();
+        }
+
+        public OpenDataStatCard(IEnumerable<IOpenDataSampleData> originSouce, OpenDataStatCardType cardType, string currentObjectId)
         {
             _originSouce = originSouce;
             _cardType = cardType;
@@ -39,11 +63,21 @@ namespace IP_Web.Domain.Entities.StatCard
             Initial();
         }
 
+        public OpenDataStatCard(IEnumerable<IOpenDataSampleData> originSouce, OpenDataStatCardType cardType, string currentObjectId, string targetName)
+        {
+            _originSouce = originSouce;
+            _targetName = targetName;
+            _cardType = cardType;
+            _currentObjectId = currentObjectId;
+            Initial();
+        }
+
         private void Initial()
         {
+            cardInfo = new StatCardInfo();
             AnalysisList = new List<IStatDataAnalysis>();
             _currentYear = _originSouce.Max(x => x.Year);
-            _IsEmpty = _originSouce.Any(x => x.ObjectId.Equals(_currentObjectId));
+            _haveTargetData = _originSouce.Any(x => x.ObjectId.Equals(_currentObjectId));
             CreateCurrentYearSource();
             CreateLastYearSource();
         }
@@ -53,7 +87,7 @@ namespace IP_Web.Domain.Entities.StatCard
             _currentYearSource = _originSouce
                 .Where(x => x.Year.Equals(_currentYear))
                 .GroupBy(x => new { x.ObjectId })
-                .Select(sum => new { sum.Key.ObjectId, Total = sum.Sum(x => x.Total) })
+                .Select(sum => new { sum.Key.ObjectId, Total = sum.Sum(x => x.Total) }).OrderBy(x => x.Total)
                 .ToDictionary(x => x.ObjectId, x => x.Total);
         }
 
@@ -62,7 +96,7 @@ namespace IP_Web.Domain.Entities.StatCard
             _lastYearSource = _originSouce
                 .Where(x => x.Year.Equals(_currentYear - 1))
                 .GroupBy(x => new { x.ObjectId })
-                .Select(sum => new { sum.Key.ObjectId, Total = sum.Sum(x => x.Total) })
+                .Select(sum => new { sum.Key.ObjectId, Total = sum.Sum(x => x.Total) }).OrderBy(x => x.Total)
                 .ToDictionary(x => x.ObjectId, x => x.Total);
         }
 
@@ -82,6 +116,7 @@ namespace IP_Web.Domain.Entities.StatCard
             {
                 UnitOfMeasurement = UnitOfMeasurement
             };
+            cardInfo.Total = sum.StatisticalAnalysis;
             AnalysisList.Add(sum);
         }
 

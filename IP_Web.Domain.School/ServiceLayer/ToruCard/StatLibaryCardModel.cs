@@ -1,4 +1,5 @@
-﻿using IP_Web.Domain.Helper.ToruCard;
+﻿using IP_Web.Domain.Entities.StatCard.Interface;
+using IP_Web.Domain.Helper.ToruCard;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,17 +10,9 @@ namespace IP_Web.Domain.School.ServiceLayer.ToruCard
 {
     public class StatLibaryCardModel : CardModel
     {
-        public int Year;
-        public int Total;
-        public int Philosophy;
-        public int Religion;
-        public int NaturalScience;
-        public int AppliedScience;
-        public int SocialScience;
-        public int GeographyAndHistory;
-        public int LanguageLiterature;
-        public int Art;
-        public int ForeignLanguage;
-        public string Definition;
+        public StatLibaryCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId) : base(origenalSampleSource, objectId)
+        {
+            Definition = @"";
+        }
     }
 }

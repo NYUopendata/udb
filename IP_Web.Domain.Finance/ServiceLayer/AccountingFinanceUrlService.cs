@@ -75,18 +75,18 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
             }
-           // _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
-			_FilterResult = _FilterResult.OrderBy(x => x.UNIVERSITY_ID);
-			return _FilterResult;
+            // _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
+            _FilterResult = _FilterResult.OrderBy(x => x.UNIVERSITY_ID);
+            return _FilterResult;
         }
 
         public string GetFinUrlUpdateTime()
-        {           
+        {
             TaiwanCalendar cal = new TaiwanCalendar();
-            string sUpdateTime = GetAll().Where(x=>x.BUILD_TYPE_ID.Contains("Public")).Max(x => x.TRX_DATE);
+            string sUpdateTime = GetAll().Where(x => x.BUILD_TYPE_ID.Contains("Public")).Max(x => x.TRX_DATE);
 
             DateTime datetime = DateTime.Parse(sUpdateTime);
-            sUpdateTime = (String.Format(" {0}年{1}月{2}日", cal.GetYear(datetime), datetime.Month, datetime.Day));
+            sUpdateTime = $"{cal.GetYear(datetime)}年{datetime.Month}月{datetime.Day}日";
 
             return sUpdateTime;
         }

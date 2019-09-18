@@ -4,27 +4,21 @@
     <div class="card-body">
         <h2 class="card-title">
 
-            @if (Model.IsEmpty)
+            @if (!Model.HaveTargetData)
             {
-                <strong>畢業生數</strong>
+                <strong>@Model.ReportName</strong>
                 <br />
                 <span style="font-size:24px"> 無相關數據</span>
             }
             else
             {
-                <strong>@string.Format("{0}學年畢業生數", Model.CurrentPeriod) </strong>
+                <strong>@Model.CardTitle </strong>
                 <br />
-
             }
         </h2>
-        @if (Model.IsCombine)
+        @foreach (var item in Model.StatCardList)
         {
-            <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", double.Parse(Model.Total.ToString())) 人</span>
-            <br />
-            if (Model.HaveStatData)
-            {
-                @Html.Partial("_PartialStatCard", Model.AnalysisList);
-            }
+            @Html.Partial("_PartialStatCard", item.AnalysisList);
         }
         <p align="justify">
             <strong>說明：</strong>
@@ -32,7 +26,7 @@
             係指學校前一學年度畢業學生人數，包括原住民畢業生、畢業僑生等。例如106學年度統計105學年度畢業生數
         </p>
     </div>
-    @if (Model.IsEmpty.Equals(false))
+    @if (Model.HaveTargetData)
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

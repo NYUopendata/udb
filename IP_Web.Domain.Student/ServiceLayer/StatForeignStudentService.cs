@@ -11,6 +11,7 @@ using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using System.Web;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Interface;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -113,45 +114,18 @@ namespace IP_Web.Domain.Student.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
-        {
-            IEnumerable<StatForeignStudentViewModel> FilterCard = FilterExecuting(Parameter, false);
-            StatForeignStudentCardModel card = new StatForeignStudentCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card = (from filterdata in FilterCard
-                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                            select new StatForeignStudentCardModel()
-                            {
-                                Year = TourCard.Key.YEAR,
-                                Total = TourCard.Sum(x => x.D_5_COUNT),
-                                Definition = "",
-                            }).SingleOrDefault();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "人";
-            }
-            card.HaveStatData = true;
-            return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<StatForeignStudentViewModel> source)
+        public CardModel BuildSampleData(IEnumerable<StatForeignStudentViewModel> source, string objectId)
         {
             var sumList = source
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .Select(m => new OpenDataSampleData { Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, Total = m.Sum(x => x.D_5_COUNT) })
                 .ToList().OrderBy(p => p.Total);
-            return sumList;
+            StatForeignStudentCardModel card = new StatForeignStudentCardModel(sumList, objectId);
+            card.ReportName = "境外學位生數";
+            card.UnitOfMeasurement = "人";
+            if (card.HaveTargetData)
+                card.AddSampleData(sumList, objectId);
+            return card;
         }
     }
 }

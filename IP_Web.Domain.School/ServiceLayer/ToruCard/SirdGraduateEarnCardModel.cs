@@ -1,4 +1,5 @@
-﻿using IP_Web.Domain.Helper.ToruCard;
+﻿using IP_Web.Domain.Entities.StatCard.Interface;
+using IP_Web.Domain.Helper.ToruCard;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,12 +10,9 @@ namespace IP_Web.Domain.School.ServiceLayer.ToruCard
 {
     public class SirdGraduateEarnCardModel : CardModel
     {
-        public int Year;
-        public decimal Profession;
-        public decimal Common;
-        public decimal Practice;
-        public decimal Other;
-        public decimal Total;
-        public string Definition;
+        public SirdGraduateEarnCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId) : base(origenalSampleSource, objectId)
+        {
+            Definition = @"";
+        }
     }
 }

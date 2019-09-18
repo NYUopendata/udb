@@ -17,10 +17,15 @@ namespace IP_Web.Service.Report
 {
     public class StatCardAppService<TViewModel> : IStatCardAppService<TViewModel>
     {
+        private bool _haveTargetData { get; set; }
+        public bool HaveTargetData => _haveTargetData;
+        public string CurrentObjectId => _currentObjectId;
+        private string _currentObjectId { get; set; }
         private IReadOnlyReportService<TViewModel> _reportService;
         private IReportTourCard<TViewModel> _reportTourCard;
         private OpenDataStatCardType _cardType;
-        private OpenDataStatCard _statCard;
+
+        //private OpenDataStatCard _statCard;
         private StatCardParameter _parameter;
 
         public StatCardAppService(IReadOnlyReportService<TViewModel> ReportService)
@@ -29,66 +34,47 @@ namespace IP_Web.Service.Report
             _reportTourCard = _reportService as IReportTourCard<TViewModel>;
         }
 
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<TViewModel> source)
+        public CardModel BuildSampleData(IEnumerable<TViewModel> source, string objectId)
         {
-            return _reportTourCard.BuildSampleData(source);
+            return _reportTourCard.BuildSampleData(source, objectId);
         }
 
         public CardModel GetTourCard(string Card, string Parameter)
         {
-            StatCardParameter parameter = ParameterTranslate.Deserialize<StatCardParameter>(Parameter);
-            IEnumerable<TViewModel> originSource = GetSampleList(parameter);
-            CardModel card = _reportTourCard.GetTourCard(Card, Parameter);
-            if (card.HaveStatData)
+            _parameter = ParameterTranslate.Deserialize<StatCardParameter>(Parameter);
+            IEnumerable<TViewModel> originSource = GetSampleList(_parameter);
+            CardModel card = BuildSampleData(originSource, _currentObjectId);
+            if (card.HaveTargetData)
             {
-                IEnumerable<OpenDataSampleData> source = BuildSampleData(originSource);
-                Initial(source, Parameter);
-                card.AnalysisList = GetStatCardData(card.UnitOfMeasurement);
+                foreach (var item in card.StatCardList)
+                {
+                    item.AddSum(card.UnitOfMeasurement);
+                    item.AddGrowthRate();
+                    item.AddRanking();
+                    item.AddPercentileRank();
+                    item.AddAverage(card.UnitOfMeasurement);
+                    item.AddFirstQuartile(card.UnitOfMeasurement);
+                    item.AddMedian(card.UnitOfMeasurement);
+                    item.AddThirdQuartile(card.UnitOfMeasurement);
+                    item.AddIQR(card.UnitOfMeasurement);
+                    item.AddQD(card.UnitOfMeasurement);
+                }
             }
             return card;
         }
 
-        private void Initial(IEnumerable<OpenDataSampleData> _source, string parameter)
-        {
-            _parameter = ParameterTranslate.Deserialize<StatCardParameter>(parameter);
-            _statCard = new OpenDataStatCard(_source, _cardType, _parameter.UniversityKey);
-        }
-
-        private IEnumerable<IStatDataAnalysis> GetStatCardData(string Unit)
-        {
-            if (_statCard.HaveTargetData)
-            {
-                //_statCard.AddSum(Unit);
-                _statCard.AddGrowthRate();
-                _statCard.AddRanking();
-                _statCard.AddPercentileRank();
-                _statCard.AddAverage(Unit);
-                _statCard.AddFirstQuartile(Unit);
-                _statCard.AddMedian(Unit);
-                _statCard.AddThirdQuartile(Unit);
-                _statCard.AddIQR(Unit);
-                _statCard.AddQD(Unit);
-            }
-
-            return _statCard.AnalysisList;
-        }
-
         private IEnumerable<TViewModel> GetSampleList(StatCardParameter parameters)
         {
+            TourParameterRequest filterParam = new TourParameterRequest();
             _cardType = OpenDataStatCardType.University;
-            parameters.UniversityKey = string.Empty;
-            if (parameters.IscedId.Equals("N"))
-            {
-                parameters.IscedId = string.Empty;
-                if (parameters.EduSystemId.Equals("N"))
-                    parameters.EduSystemId = string.Empty;
-                else
-                    _cardType = OpenDataStatCardType.EduSystem;
-            }
-            else
+            _currentObjectId = parameters.UniversityKey;
+            filterParam.IscedId = parameters.IscedId;
+            filterParam.EduSystemId = parameters.EduSystemId;
+            if (!filterParam.IscedId.Equals("N"))
                 _cardType = OpenDataStatCardType.Department;
-
-            string param = ParameterTranslate.Serialize(parameters);
+            if (!filterParam.EduSystemId.Equals("N"))
+                _cardType = OpenDataStatCardType.EduSystem;
+            string param = ParameterTranslate.Serialize(filterParam);
             return _reportService.FilterExecuting(param, false);
         }
     }

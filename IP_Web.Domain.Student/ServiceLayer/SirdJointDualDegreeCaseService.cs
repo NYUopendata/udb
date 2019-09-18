@@ -11,6 +11,8 @@ using System.Web;
 using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Interface;
+using IP_Web.Domain.Student.ServiceLayer.SampleData;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -113,42 +115,25 @@ namespace IP_Web.Domain.Student.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<SirdJointDualDegreeCaseViewModel> source, string objectId)
         {
-            IEnumerable<SirdJointDualDegreeCaseViewModel> FilterCard = FilterExecuting(Parameter, false);
-
-            SirdJointDualDegreeCaseCardModel card = new SirdJointDualDegreeCaseCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY, x.SEMESTER })
+                .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    card.CardList = (from filterdata in FilterCard
-                                     group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, filterdata.SEMESTER } into TourCard
-                                     select new SirdJointDualDegreeCaseCardModel()
-                                     {
-                                         Year = TourCard.Key.YEAR,
-                                         Semester = TourCard.Key.SEMESTER == 1 ? "上" : "下",
-                                         Total = TourCard.Sum(x => x.COUNT),
-                                         Definition = "",
-                                     }).OrderBy(x => x.Year).OrderBy(x => x.Semester).ToList<CardModel>();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-            }
-            card.UnitOfMeasurement = "件";
-            return card;
-        }
+                    new OpenDataSampleData{ Year = m.Key.YEAR,Semester= m.Key.SEMESTER== 1 ? "上" : "下", ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "First",Total=m.Sum(x => x.COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR,Semester= m.Key.SEMESTER== 1 ? "上" : "下", ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Second",Total=m.Sum(x => x.COUNT) },
+                }).ToList();
 
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdJointDualDegreeCaseViewModel> source)
-        {
-            throw new System.NotImplementedException();
+            SirdJointDualDegreeCaseCardModel card = new SirdJointDualDegreeCaseCardModel(sumList, objectId);
+            card.ReportName = "學校雙聯合作案件數";
+            card.UnitOfMeasurement = "件";
+            if (card.HaveTargetData)
+            {
+                card.AddSampleData(sumList.Where(x => x.Semester.Equals("上")), objectId, "上學期");
+                card.AddSampleData(sumList.Where(x => x.Semester.Equals("下")), objectId, "下學期");
+            }
+            return card;
         }
     }
 }

@@ -94,40 +94,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
-        {
-            IEnumerable<SirdIndustryCooperativeResearchProjectViewModel> FilterCard = FilterExecuting(Parameter, false);
-
-            SirdIndustryCooperativeResearchProjectCardModel card = new SirdIndustryCooperativeResearchProjectCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card = (from filterdata in FilterCard
-                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                            select new SirdIndustryCooperativeResearchProjectCardModel()
-                            {
-                                Year = TourCard.Key.YEAR,
-                                Total = TourCard.Sum(x => x.D_6_COUNT),
-                                Definition = "",
-                            }).SingleOrDefault();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "元";
-            }
-            card.HaveStatData = true;
-            return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdIndustryCooperativeResearchProjectViewModel> source)
+        public CardModel BuildSampleData(IEnumerable<SirdIndustryCooperativeResearchProjectViewModel> source, string objectId)
         {
             var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
             {
@@ -135,7 +102,12 @@ namespace IP_Web.Domain.Research.ServiceLayer
                 ObjectId = m.Key.UNIVERSITY_KEY,
                 Total = m.Sum(x => double.Parse(x.D_6_COUNT.ToString()))
             }).ToList().OrderBy(p => p.Total);
-            return sumList;
+            SirdIndustryCooperativeResearchProjectCardModel card = new SirdIndustryCooperativeResearchProjectCardModel(sumList, objectId);
+            card.ReportName = "產學合作計畫經費";
+            card.UnitOfMeasurement = "元";
+            if (card.HaveTargetData)
+                card.AddSampleData(sumList, objectId);
+            return card;
         }
     }
 }

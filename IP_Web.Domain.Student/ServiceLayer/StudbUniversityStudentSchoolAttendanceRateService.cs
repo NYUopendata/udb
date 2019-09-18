@@ -11,6 +11,7 @@ using System.Web;
 using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Interface;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -91,39 +92,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
-        {
-            IEnumerable<StudbUniversityStudentSchoolAttendanceRateViewModel> FilterCard = FilterExecuting(Parameter, false);
-            StudbUniversityStudentSchoolAttendanceRateCardModel card = new StudbUniversityStudentSchoolAttendanceRateCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card = (from filterdata in FilterCard
-                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                            select new StudbUniversityStudentSchoolAttendanceRateCardModel()
-                            {
-                                Year = TourCard.Key.YEAR,
-                                Rate = TourCard.Sum(x => x.D_7_COUNT),
-                                Definition = "",
-                            }).SingleOrDefault();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "%";
-            }
-            card.HaveStatData = true;
-            return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<StudbUniversityStudentSchoolAttendanceRateViewModel> source)
+        public CardModel BuildSampleData(IEnumerable<StudbUniversityStudentSchoolAttendanceRateViewModel> source, string objectId)
         {
             var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
             {
@@ -131,7 +100,12 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 ObjectId = m.Key.UNIVERSITY_KEY,
                 Total = m.Sum(x => double.Parse(x.D_7_COUNT.ToString()))
             }).ToList().OrderBy(p => p.Total);
-            return sumList;
+            StudbUniversityStudentSchoolAttendanceRateCardModel card = new StudbUniversityStudentSchoolAttendanceRateCardModel(sumList, objectId);
+            card.ReportName = "學士班以下就學穩定率";
+            card.UnitOfMeasurement = "%";
+            if (card.HaveTargetData)
+                card.AddSampleData(sumList, objectId);
+            return card;
         }
     }
 }

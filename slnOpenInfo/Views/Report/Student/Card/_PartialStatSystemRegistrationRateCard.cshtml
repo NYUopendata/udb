@@ -5,7 +5,7 @@
     <div class="card-body">
         <h2 class="card-title text-center">
 
-            @if (Model.IsEmpty)
+            @if (!Model.HaveTargetData)
             {
                 <strong>各學制新生註冊率</strong>
                 <br />
@@ -13,7 +13,7 @@
             }
             else
             {
-                <strong>@string.Format("{0}學年各學制新生註冊率", Model.CurrentPeriod) </strong>
+                <strong>@Model.CardTitle </strong>
             }
         </h2>
         @*<p align="justify">
@@ -22,7 +22,7 @@
                 <br />2.	若學校因「增額錄取」因素造成學校實際註冊人數高於核定招生名額，其註冊率超過100%者，將以100%呈現。
             </p>*@
     </div>
-    @if (Model.IsEmpty.Equals(false))
+    @if (Model.HaveTargetData)
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

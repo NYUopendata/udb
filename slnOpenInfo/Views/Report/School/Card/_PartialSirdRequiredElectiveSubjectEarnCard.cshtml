@@ -1,38 +1,35 @@
 ﻿@using IP_Web.Domain.School.ServiceLayer.ToruCard;
 @model SirdRequiredElectiveSubjectEarnCardModel
-    <div class="card h-100">
-        <div class="card-body">
-            <h2 class="card-title">
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
 
-                @if (Model.IsEmpty)
-                {
-                    <strong>日間學士班以下專業必、選修實際開設學分數</strong>
-                    <br />
-                    <span style="font-size:24px"> 無相關數據</span>
-                }
-                else
-                {
-                    <strong>@string.Format("{0}學年日間學士班以下專業必、選修實際開設學分數", Model.CurrentPeriod) </strong>
-                    <br />
-                    if (Model.IsCombine)
-                    {
-                        <span style="font-size:24px">專業必修實際開設學分數：@String.Format("{0:#,##0.#####}", Model.CompulsoryCredits)</span>
-                        <br />
-                        <span style="font-size:24px">專業選修實際開設學分數：@String.Format("{0:#,##0.#####}", Model.ElectiveCredits)</span>
-                    }
-
-                }
-            </h2>
-            @*<p align="justify">
-                    <strong>說明：</strong>
-                    <br />
-                    @Model.Definition
-                </p>*@
-        </div>
-        @if (Model.IsEmpty.Equals(false))
+            @if (!Model.HaveTargetData)
+            {
+                <strong>@Model.ReportName</strong>
+                <br />
+                <span style="font-size:24px"> 無相關數據</span>
+            }
+            else
+            {
+                <strong>@Model.CardTitle </strong>
+                <br />
+            }
+        </h2>
+        @foreach (var item in Model.StatCardList)
         {
-            <div class="card-footer">
-                <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
-            </div>
+            @Html.Partial("_PartialStatCard", item.AnalysisList);
         }
+        <p align="justify">
+            <strong>說明：</strong>
+            <br />
+            @Model.Definition
+        </p>
     </div>
+    @if (Model.HaveTargetData)
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
+    }
+</div>

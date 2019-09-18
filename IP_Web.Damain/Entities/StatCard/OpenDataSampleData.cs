@@ -7,14 +7,12 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Entities.StatCard
 {
-    public struct OpenDataSampleData : IOpenDataSampleData
+    public class OpenDataSampleData : SampleData, IOpenDataSampleData
     {
         public int Year { get; set; }
-        public string BuildType { get; set; }
-        public string ObjectId { get; set; }
-        public string IscedId { get; set; }
-        public string EduSystemId { get; set; }
 
-        public double Total { get; set; }
+        public string Semester { get; set; }
+        public string BuildType { get; set; }
+        public string ItemType { get; set; }
     }
 }

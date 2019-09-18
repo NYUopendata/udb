@@ -115,44 +115,41 @@ namespace IP_Web.Domain.School.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<StatLibaryViewModel> source, string objectId)
         {
-            IEnumerable<StatLibaryViewModel> FilterCard = FilterExecuting(Parameter, false);
-            StatLibaryCardModel card = new StatLibaryCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    card.Year = FilterCard.FirstOrDefault().YEAR;
-                    card.Total = FilterCard.FirstOrDefault().D_5_COUNT;
-                    card.Philosophy = FilterCard.FirstOrDefault().D_6_COUNT;
-                    card.Religion = FilterCard.FirstOrDefault().D_7_COUNT;
-                    card.NaturalScience = FilterCard.FirstOrDefault().D_8_COUNT;
-                    card.AppliedScience = FilterCard.FirstOrDefault().D_9_COUNT;
-                    card.SocialScience = FilterCard.FirstOrDefault().D_10_COUNT;
-                    card.GeographyAndHistory = FilterCard.FirstOrDefault().D_11_COUNT;
-                    card.LanguageLiterature = FilterCard.FirstOrDefault().D_12_COUNT;
-                    card.Art = FilterCard.FirstOrDefault().D_13_COUNT;
-                    card.ForeignLanguage = FilterCard.FirstOrDefault().D_14_COUNT;
-                    card.Definition = "";
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "本";
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Total",Total=m.Sum(x => x.D_5_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Philosophy",Total=m.Sum(x => x.D_6_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Religion",Total=m.Sum(x => x.D_7_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "NaturalScience",Total=m.Sum(x => x.D_8_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "AppliedScience",Total=m.Sum(x => x.D_9_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "SocialScience",Total=m.Sum(x => x.D_10_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "GeographyAndHistory",Total=m.Sum(x => x.D_11_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "LanguageLiterature",Total=m.Sum(x => x.D_12_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Art",Total=m.Sum(x => x.D_13_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "ForeignLanguage",Total=m.Sum(x => x.D_14_COUNT) },
+                }).ToList();
+
+            StatLibaryCardModel card = new StatLibaryCardModel(sumList, objectId);
+            card.ReportName = "圖書館統計";
+            card.UnitOfMeasurement = "本";
+            if (card.HaveTargetData)
+            {
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "總類");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Philosophy")), objectId, "哲學類");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Religion")), objectId, "宗教類");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("NaturalScience")), objectId, "自然科學類");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AppliedScience")), objectId, "應用科學類");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("SocialScience")), objectId, "社會科學類");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("GeographyAndHistory")), objectId, "史地類");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("LanguageLiterature")), objectId, "語言文學類");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Art")), objectId, "藝術類");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("ForeignLanguage")), objectId, "外文紙本圖書");
             }
             return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<StatLibaryViewModel> source)
-        {
-            throw new System.NotImplementedException();
         }
     }
 }

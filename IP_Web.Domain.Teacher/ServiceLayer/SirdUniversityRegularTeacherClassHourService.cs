@@ -11,6 +11,9 @@ using IP_Web.Domain.Teacher.ServiceLayer.ToruCard;
 using System.Web;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Teacher.ServiceLayer.SampleData;
+using System;
+using System.Linq.Expressions;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
@@ -81,43 +84,31 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<SirdUniversityRegularTeacherClassHourViewModel> source, string objectId)
         {
-            IEnumerable<SirdUniversityRegularTeacherClassHourViewModel> FilterCard = FilterExecuting(Parameter, false);
-            UniversityRegularTeacherClassHourCardModel card = new UniversityRegularTeacherClassHourCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    card = (from filterdata in FilterCard
-                            select new UniversityRegularTeacherClassHourCardModel()
-                            {
-                                Year = filterdata.YEAR,
-                                Professor = filterdata.D_5_COUNT,
-                                AssociateProfessor = filterdata.D_6_COUNT,
-                                AssistantProfessor = filterdata.D_7_COUNT,
-                                Lecturer = filterdata.D_8_COUNT,
-                                Other = filterdata.D_9_COUNT,
-                                Definition = "",
-                            }).SingleOrDefault();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "小時";
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Professor",Total=m.Sum(x => double.Parse(x.D_5_COUNT.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "AssociateProfessor",Total=m.Sum(x => double.Parse(x.D_6_COUNT.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "AssistantProfessor",Total=m.Sum(x => double.Parse(x.D_7_COUNT.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Lecturer",Total=m.Sum(x => double.Parse(x.D_8_COUNT.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Other",Total=m.Sum(x => double.Parse(x.D_9_COUNT.ToString())) },
+                }).ToList();
+
+            UniversityRegularTeacherClassHourCardModel card = new UniversityRegularTeacherClassHourCardModel(sumList, objectId);
+            card.ReportName = "專任教師平均每週授課時數";
+            card.UnitOfMeasurement = "小時";
+            if (card.HaveTargetData)
+            {
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Professor")), objectId, "教授");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AssociateProfessor")), objectId, "副教授");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AssistantProfessor")), objectId, "助理教授");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Lecturer")), objectId, "講師");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Other")), objectId, "其他教師");
             }
             return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdUniversityRegularTeacherClassHourViewModel> source)
-        {
-            throw new System.NotImplementedException();
         }
     }
 }

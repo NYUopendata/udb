@@ -95,42 +95,29 @@ namespace IP_Web.Domain.Research.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> source, string objectId)
         {
-            IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> FilterCard = FilterExecuting(Parameter, false);
-
-            SirdPatentAndAuthorizedCountRatioCardModel card = new SirdPatentAndAuthorizedCountRatioCardModel();
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    card = (from filterdata in FilterCard
-                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                            select new SirdPatentAndAuthorizedCountRatioCardModel()
-                            {
-                                Year = TourCard.Key.YEAR,
-                                Roc = TourCard.Sum(x => x.Roc_Total),
-                                US = TourCard.Sum(x => x.Us_Total),
-                                Other = TourCard.Sum(x => x.Other_Total),
-                                Authorized = TourCard.Sum(x => x.Authorised_Total),
-                                Definition = "",
-                            }).SingleOrDefault();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Roc",Total=m.Sum(x => x.Roc_Total) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "US",Total=m.Sum(x => x.Us_Total) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Other",Total=m.Sum(x => x.Other_Total) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Authorized",Total=m.Sum(x => x.Authorised_Total) },
+                }).ToList();
+
+            SirdPatentAndAuthorizedCountRatioCardModel card = new SirdPatentAndAuthorizedCountRatioCardModel(sumList, objectId);
+            card.ReportName = "學校申請專利、新品種及授權件數";
+            card.UnitOfMeasurement = "件數";
+            if (card.HaveTargetData)
+            {
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Roc")), objectId, "中華民國有實體審查");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("US")), objectId, "美國專利公告數");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Other")), objectId, "其他國家有實體審查");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Authorized")), objectId, "已授權");
             }
             return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> source)
-        {
-            throw new System.NotImplementedException();
         }
     }
 }

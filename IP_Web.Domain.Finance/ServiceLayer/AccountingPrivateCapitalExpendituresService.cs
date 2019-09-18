@@ -83,34 +83,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
-        {
-            IEnumerable<AccountingPrivateCapitalExpendituresViewModel> FilterCard = FilterExecuting(Parameter, false);
-            AccountingPrivateCapitalExpendituresCardModel card = new AccountingPrivateCapitalExpendituresCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card.Year = FilterCard.FirstOrDefault().YEAR;
-                    card.Total = FilterCard.FirstOrDefault().TOTAL;
-                    card.Definition = "";
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "千元";
-            }
-            card.HaveStatData = true;
-            return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<AccountingPrivateCapitalExpendituresViewModel> source)
+        public CardModel BuildSampleData(IEnumerable<AccountingPrivateCapitalExpendituresViewModel> source, string objectId)
         {
             var sumList = source
                 .Where(x => x.BUILD_TYPE_ID.Equals("Private"))
@@ -120,7 +93,12 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                     ObjectId = m.Key.UNIVERSITY_KEY,
                     Total = m.Sum(x => double.Parse(x.TOTAL.ToString()))
                 }).ToList().OrderBy(p => p.Total);
-            return sumList;
+            AccountingPrivateCapitalExpendituresCardModel card = new AccountingPrivateCapitalExpendituresCardModel(sumList, objectId);
+            card.ReportName = "各項資本支出情形";
+            card.UnitOfMeasurement = "千元";
+            if (card.HaveTargetData)
+                card.AddSampleData(sumList, objectId);
+            return card;
         }
     }
 }

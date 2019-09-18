@@ -91,36 +91,28 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<AccountingPublicFinanceRatioViewModel> source, string objectId)
         {
-            IEnumerable<AccountingPublicFinanceRatioViewModel> FilterCard = FilterExecuting(Parameter, false);
-            AccountingPublicFinanceRatioCardModel card = new AccountingPublicFinanceRatioCardModel();
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    card.Year = FilterCard.FirstOrDefault().YEAR;
-                    card.TotalRevenueRatio = FilterCard.FirstOrDefault().TOTALINCOME_RATE;
-                    card.DebtRatio = FilterCard.FirstOrDefault().DEBTS_RATE;
-                    card.QuickRatio = FilterCard.FirstOrDefault().QUICK_RATE;
-                    card.CashFlowRatio = FilterCard.FirstOrDefault().CASHFLOW_RATE;
-                    card.Definition = "";
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "TotalRevenueRatio",Total=m.Sum(x => double.Parse(x.TOTALINCOME_RATE.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "DebtRatio",Total=m.Sum(x => double.Parse(x.DEBTS_RATE.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "QuickRatio",Total=m.Sum(x => double.Parse(x.QUICK_RATE.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "CashFlowRatio",Total=m.Sum(x => double.Parse(x.CASHFLOW_RATE.ToString())) },
+                }).ToList();
+            AccountingPublicFinanceRatioCardModel card = new AccountingPublicFinanceRatioCardModel(sumList, objectId);
+            card.ReportName = "財務相關比率";
+            card.UnitOfMeasurement = "%";
+            if (card.HaveTargetData)
+            {
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("TotalRevenueRatio")), objectId, "學雜費收入占總收入比率");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("DebtRatio")), objectId, "負債占總資產比率");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("QuickRatio")), objectId, "速動比率");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("CashFlowRatio")), objectId, "營運活動淨現金流量占流動負債比率");
             }
             return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<AccountingPublicFinanceRatioViewModel> source)
-        {
-            throw new global::System.NotImplementedException();
         }
     }
 }

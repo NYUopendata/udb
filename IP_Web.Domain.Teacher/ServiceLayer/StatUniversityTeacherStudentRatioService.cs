@@ -86,40 +86,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
-        {
-            IEnumerable<StatUniversityTeacherStudentRatioViewModel> FilterCard = FilterExecuting(Parameter, false);
-
-            StatUniversityTeacherStudentRatioCardModel card = new StatUniversityTeacherStudentRatioCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card = (from filterdata in FilterCard
-                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY } into TourCard
-                            select new StatUniversityTeacherStudentRatioCardModel()
-                            {
-                                Year = TourCard.Key.YEAR,
-                                Ratio = TourCard.Sum(x => x.RATIO),
-                                Definition = "",
-                            }).OrderBy(x => x.Year).SingleOrDefault();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "%";
-            }
-            card.HaveStatData = true;
-            return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<StatUniversityTeacherStudentRatioViewModel> source)
+        public CardModel BuildSampleData(IEnumerable<StatUniversityTeacherStudentRatioViewModel> source, string objectId)
         {
             var sumList = source
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
@@ -129,7 +96,12 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                     ObjectId = m.Key.UNIVERSITY_KEY,
                     Total = m.Sum(x => double.Parse(x.RATIO.ToString()))
                 }).ToList().OrderBy(p => p.Total);
-            return sumList;
+            StatUniversityTeacherStudentRatioCardModel card = new StatUniversityTeacherStudentRatioCardModel(sumList, objectId);
+            card.ReportName = "日間生師比";
+            card.UnitOfMeasurement = "%";
+            if (card.HaveTargetData)
+                card.AddSampleData(sumList, objectId);
+            return card;
         }
     }
 }

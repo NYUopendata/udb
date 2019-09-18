@@ -97,37 +97,41 @@ namespace IP_Web.Domain.School.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
-        {
-            IEnumerable<SirdCoursesAndRatioViewModel> FilterCard = FilterExecuting(Parameter, false);
-            SirdCoursesAndRatioCardModel card = new SirdCoursesAndRatioCardModel();
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card = (from filterdata in FilterCard
-                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                            select new SirdCoursesAndRatioCardModel()
-                            {
-                                Year = TourCard.Key.YEAR,
-                                CourseTotalCount = TourCard.Sum(x => x.D_7_COUNT),
-                                Definition = "",
-                            }).SingleOrDefault();
-                }
-                card.CurrentPeriod = Year.ToString();
-            }
-            return card;
-        }
+        //public CardModel GetTourCard(string Card, string Parameter)
+        //{
+        //    IEnumerable<SirdCoursesAndRatioViewModel> FilterCard = FilterExecuting(Parameter, false);
+        //    SirdCoursesAndRatioCardModel card = new SirdCoursesAndRatioCardModel();
+        //    if (FilterCard.Count().Equals(0))
+        //        card.HaveTargetData = true;
+        //    else
+        //    {
+        //        int Year = FilterCard.Max(x => x.YEAR);
+        //        FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
+        //        if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
+        //            card.IsCombine = false;
+        //        else
+        //        {
+        //            card = (from filterdata in FilterCard
+        //                    group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
+        //                    select new SirdCoursesAndRatioCardModel()
+        //                    {
+        //                        Year = TourCard.Key.YEAR,
+        //                        CourseTotalCount = TourCard.Sum(x => x.D_7_COUNT),
+        //                        Definition = "",
+        //                    }).SingleOrDefault();
+        //        }
+        //        card.CurrentPeriod = Year.ToString();
+        //    }
+        //    return card;
+        //}
 
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdCoursesAndRatioViewModel> source)
+        public CardModel BuildSampleData(IEnumerable<SirdCoursesAndRatioViewModel> source, string objectId)
         {
-            throw new System.NotImplementedException();
+            SirdCoursesAndRatioCardModel card = new SirdCoursesAndRatioCardModel();
+            //if (source.Count().Equals(0))
+            card.HaveTargetData = true;
+            card.UnitOfMeasurement = "人";
+            return card;
         }
     }
 }

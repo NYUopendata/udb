@@ -4,38 +4,31 @@
     <div class="card-body">
         <h2 class="card-title">
 
-            @if (Model.IsEmpty)
+            @if (!Model.HaveTargetData)
             {
-                <strong>日間學士班以下畢業學分結構</strong>
+                <strong>@Model.ReportName</strong>
                 <br />
                 <span style="font-size:24px"> 無相關數據</span>
             }
             else
             {
-                <strong>@string.Format("{0}學年日間學士班以下畢業學分結構", Model.CurrentPeriod) </strong>
+                <strong>@Model.CardTitle </strong>
                 <br />
-                if (Model.IsCombine)
-                {
-                    <span style="font-size:24px">畢業專業學分數：@String.Format("{0:#,##0.#####}", Model.Profession)</span>
-                    <br />
-                    <span style="font-size:24px">畢業通識/共同學分數：@String.Format("{0:#,##0.#####}", Model.Common)</span>
-                    <br />
-                    <span style="font-size:24px">畢業實習學分數：@String.Format("{0:#,##0.#####}", Model.Practice)</span>
-                    <br />
-                    <span style="font-size:24px">畢業其他畢業學分數：@String.Format("{0:#,##0.#####}", Model.Other)</span>
-                    <br />
-                    <span style="font-size:24px">畢業總學分數：@String.Format("{0:#,##0.#####}", Model.Total)</span>
-                }
 
             }
         </h2>
-        @*<p align="justify">
-                <strong>說明：</strong>
-                <br />
-                @Model.Definition
-            </p>*@
+        @foreach (var item in Model.StatCardList)
+        {
+            @Html.Partial("_PartialStatCard", item.AnalysisList);
+        }
+        <p align="justify">
+            <strong>說明：</strong>
+            <br />
+            @Model.Definition
+            <br />
+        </p>
     </div>
-    @if (Model.IsEmpty.Equals(false))
+    @if (Model.HaveTargetData)
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

@@ -1,19 +1,16 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Student.OpenData;
-using IP_Web.Domain.Service.Report;
-using IP_Web.Domain.Student.ServiceLayer.Interface;
-using IP_Web.Domain.Student.ServiceLayer.ViewModel;
-using IP_Web.Domain.Helper.Stat;
-using System.Collections.Generic;
-using System.Linq;
-using IP_Web.Domain.Student.ServiceLayer.PageParameter;
+using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Interface;
 using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Helper.ToruCard;
-using IP_Web.Domain.Student.ServiceLayer.ToruCard;
-using System.Web;
+using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Student.OpenData.Interface;
-using System;
-using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Student.ServiceLayer.Interface;
+using IP_Web.Domain.Student.ServiceLayer.PageParameter;
+using IP_Web.Domain.Student.ServiceLayer.ToruCard;
+using IP_Web.Domain.Student.ServiceLayer.ViewModel;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -63,6 +60,8 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
+        private readonly IOpenDataStatCard openDataStatCard;
+
         public override IEnumerable<StatStudentViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             if (IsAudit)
@@ -96,37 +95,25 @@ namespace IP_Web.Domain.Student.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<StatStudentViewModel> source, string objectId)
         {
-            StatStudentCardModel card = new StatStudentCardModel();
-            IEnumerable<StatStudentViewModel> FilterCard = FilterExecuting(Parameter, false);
-            card.UnitOfMeasurement = "人";
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card.Total = FilterCard.GroupBy(filterdata => new { filterdata.YEAR, filterdata.UNIVERSITY_KEY }).Select(tour => new StatStudentViewModel { D_6_COUNT = tour.Sum(x => x.D_6_COUNT) }).SingleOrDefault().D_6_COUNT;
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-            }
-            card.HaveStatData = true;
-            return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<StatStudentViewModel> source)
-        {
+            ///Create OrignalSampleSource
             var sumList = source
-                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
-                .Select(m => new OpenDataSampleData { Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, Total = m.Sum(x => x.D_6_COUNT) })
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY, x.ISCED_ID, x.HEIP_SYSTEM_ID })
+                .Select(m => new OpenDataSampleData
+                {
+                    Year = m.Key.YEAR,
+                    ObjectId = m.Key.UNIVERSITY_KEY,
+                    Total = m.Sum(x => x.D_6_COUNT)
+                })
                 .ToList().OrderBy(p => p.Total);
-            return sumList;
+
+            StatStudentCardModel card = new StatStudentCardModel(sumList, objectId);
+            card.ReportName = "在學學生數";
+            card.UnitOfMeasurement = "人";
+            if (card.HaveTargetData)
+                card.AddSampleData(sumList, objectId);
+            return card;
         }
     }
 }

@@ -154,6 +154,10 @@
     <Compile Include="Service\Interface\IFormValidation.cs" />
     <Compile Include="Service\Interface\IMemoryReadOnlyService.cs" />
     <Compile Include="Service\Interface\IReadOnlyAppService.cs" />
+    <Compile Include="Service\Interface\IReportAuditInfo.cs" />
+    <Compile Include="Service\Interface\IReportBaseSetting.cs" />
+    <Compile Include="Service\Interface\IReportExport.cs" />
+    <Compile Include="Service\Interface\IReportTourCard.cs" />
     <Compile Include="Service\Report\Interface\IReadOnlyReportService.cs" />
     <Compile Include="Service\Interface\IReadOnlyService.cs" />
     <Compile Include="Service\Interface\IService.cs" />

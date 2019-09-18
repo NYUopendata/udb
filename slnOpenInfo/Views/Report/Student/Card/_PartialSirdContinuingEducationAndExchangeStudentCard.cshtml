@@ -4,39 +4,30 @@
     <div class="card-body">
         <h2 class="card-title">
 
-            @if (Model.IsEmpty)
+            @if (!Model.HaveTargetData)
             {
-                <strong>日間學制本國學生出國進修交流人數</strong>
+                <strong>@Model.ReportName</strong>
                 <br />
                 <span style="font-size:24px"> 無相關數據</span>
             }
             else
             {
-                <strong>@string.Format("{0}學年日間學制本國學生出國進修交流人數", Model.CurrentPeriod) </strong>
-                if (Model.IsCombine)
-                {
-                    foreach (SirdContinuingEducationAndExchangeStudentCardModel data in Model.CardList)
-                    {
-                        <br />
-                        <span style="font-size:24px"> @string.Format("{0}學期:", data.Semester)</span>
-                        <br />
-                        <span style="font-size:20px">@string.Format("至少1學期(修讀學分)以上：{0}人", string.Format("{0:#,##0.#####}", double.Parse(data.ExpiredTerm.ToString()))) </span>
-                        <br />
-                        <span style="font-size:20px">@string.Format("未滿1學期(修讀學分)：{0}人", string.Format("{0:#,##0.#####}", double.Parse(data.UnexpiredTerm.ToString()))) </span>
-                    }
-
-                }
+                <strong>@Model.CardTitle </strong>
+                <br />
             }
         </h2>
+        @foreach (var item in Model.StatCardList)
+        {
+            @Html.Partial("_PartialStatCard", item.AnalysisList);
+        }
         <p align="justify">
             <strong>說明：</strong>
             <br />
-            本國學生出國進修、交流情形，包括學生若經行政院科技部補助博士生赴國外研究補助、跨國產學合作交流及專業人才培訓計畫補助、學海飛颺
-            、學海惜珠或其他計畫經費補助出國進修、交流(包括科學)研習營隊，但不包括學生出國參與競賽交流、進行實習、雙聯學制或海外志工等
-            ，資料將以出國進修、交流至少1學期修讀學分者及未滿1學期且修讀學分者呈現。
+            @Model.Definition
+            <br />
         </p>
     </div>
-    @if (Model.IsEmpty.Equals(false))
+    @if (Model.HaveTargetData)
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

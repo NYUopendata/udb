@@ -5,34 +5,29 @@
     <div class="card-body">
         <h2 class="card-title">
 
-            @if (Model.IsEmpty)
+            @if (!Model.HaveTargetData)
             {
-                <strong>學士班以下就學穩定率</strong>
+                <strong>@Model.ReportName</strong>
                 <br />
                 <span style="font-size:24px"> 無相關數據</span>
             }
             else
             {
-                <strong>@string.Format("{0}學士班以下就學穩定率", Model.CurrentPeriod) </strong>
+                <strong>@Model.CardTitle </strong>
                 <br />
 
             }
         </h2>
-        @if (Model.IsCombine)
+        @foreach (var item in Model.StatCardList)
         {
-            <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Rate)%</span>
-            <br />
-            if (Model.HaveStatData)
-            {
-                @Html.Partial("_PartialStatCard", Model.AnalysisList);
-            }
+            @Html.Partial("_PartialStatCard", item.AnalysisList);
         }
         <p align="justify">
-            @*<strong>說明：</strong>
-                <br />係指學校【全校新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)+境外生實際註冊人數／核定招生名額(不含各類外加名額人數、保留入學資格人數)+境外生實際註冊人數】。*@
+            <strong>說明：</strong>
+            @Model.Definition
         </p>
     </div>
-    @if (Model.IsEmpty.Equals(false))
+    @if (Model.HaveTargetData)
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

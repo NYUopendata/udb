@@ -5,9 +5,9 @@
 
         <h2 class="card-title">
 
-            @if (Model.IsEmpty)
+            @if (!Model.HaveTargetData)
             {
-                <strong>在學學生數</strong>
+                <strong>@Model.ReportName</strong>
                 <br />
                 <span style="font-size:24px"> 無相關數據</span>
             }
@@ -17,28 +17,22 @@
                     {
                         <div class="alert alert-danger" role="alert"> <i class="fa fa-exclamation-triangle fa-1x"></i> <span>低於3000人</span></div>
                     }*@
-                <strong>@string.Format("{0}學年在學學生數", Model.CurrentPeriod) </strong>
+                <strong>@Model.CardTitle </strong>
                 <br />
             }
         </h2>
-        @if (Model.IsCombine)
+        @foreach (var item in Model.StatCardList)
         {
-            <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", double.Parse(Model.Total.ToString())) 人</span>
-            <br />
-            if (Model.HaveStatData)
-            {
-                @Html.Partial("_PartialStatCard", Model.AnalysisList);
-            }
+            @Html.Partial("_PartialStatCard", item.AnalysisList);
         }
         <p align="justify">
             <strong>說明：</strong>
             <br />
-            @*@Model.Definition*@
-            係指學校當學年度(10月15日)具備正式學籍之在學學生人數，包括本國籍學生、僑生、外國學生(含雙聯學制學生)
-            、大陸地區來臺就讀之學位生等；但不包括選讀生、休退學生、學分班、交換生(非學位生)、保留入學資格或無學籍學生等。
+            @Model.Definition
             <br />
+        </p>
     </div>
-    @if (!Model.IsEmpty)
+    @if (Model.HaveTargetData)
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

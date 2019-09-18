@@ -4,35 +4,29 @@
     <div class="card-body">
         <h2 class="card-title">
 
-            @if (Model.IsEmpty)
+            @if (!Model.HaveTargetData)
             {
-                <strong>兼任教師數</strong>
+                <strong>@Model.ReportName</strong>
                 <br />
                 <span style="font-size:24px"> 無相關數據</span>
             }
             else
             {
-                <strong>@string.Format("{0}學年兼任教師數", Model.CurrentPeriod) </strong>
+                <strong>@Model.CardTitle </strong>
                 <br />
             }
         </h2>
-        @if (Model.IsCombine)
+        @foreach (var item in Model.StatCardList)
         {
-            <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Total)人</span>
-            <br />
-            if (Model.HaveStatData)
-            {
-                @Html.Partial("_PartialStatCard", Model.AnalysisList);
-            }
+            @Html.Partial("_PartialStatCard", item.AnalysisList);
         }
         <p align="justify">
             <strong>說明：</strong>
             <br />
-            @*@Model.Definition*@
-            係指學校依據「教師法」、「教育人員任用條例」、「專科以上學校兼任教師聘任辦法」、「大學聘任專業技術人員擔任教學辦法」或「專科學校專業及技術教師遴聘辦法」等相關規定，並依學校程序完成聘任之兼任教師、兼任專業技術人員或兼任專業及技術教師等。
+            @Model.Definition
         </p>
     </div>
-    @if (Model.IsEmpty.Equals(false))
+    @if (Model.HaveTargetData)
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

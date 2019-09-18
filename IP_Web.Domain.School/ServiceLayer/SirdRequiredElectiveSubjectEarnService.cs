@@ -94,36 +94,25 @@ namespace IP_Web.Domain.School.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<SirdRequiredElectiveSubjectEarnViewModel> source, string objectId)
         {
-            IEnumerable<SirdRequiredElectiveSubjectEarnViewModel> FilterCard = FilterExecuting(Parameter, false);
-            SirdRequiredElectiveSubjectEarnCardModel card = new SirdRequiredElectiveSubjectEarnCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    card.Year = FilterCard.FirstOrDefault().YEAR;
-                    card.CompulsoryCredits = FilterCard.FirstOrDefault().COMPULSORY_CREDITS;
-                    card.ElectiveCredits = FilterCard.FirstOrDefault().ELECTIVE_CREDITS;
-                    card.Definition = "";
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "學分數";
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "CompulsoryCredits",Total=m.Sum(x => double.Parse(x.COMPULSORY_CREDITS.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "ElectiveCredits",Total=m.Sum(x => double.Parse(x.ELECTIVE_CREDITS.ToString())) },
+                }).ToList();
+
+            SirdRequiredElectiveSubjectEarnCardModel card = new SirdRequiredElectiveSubjectEarnCardModel(sumList, objectId);
+            card.ReportName = "日間學士班以下專業必、選修實際開設學分數";
+            card.UnitOfMeasurement = "學分數";
+            if (card.HaveTargetData)
+            {
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("CompulsoryCredits")), objectId, "專業必修實際開設學分數");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("ElectiveCredits")), objectId, "專業選修實際開設學分數");
             }
             return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdRequiredElectiveSubjectEarnViewModel> source)
-        {
-            throw new System.NotImplementedException();
         }
     }
 }

@@ -85,39 +85,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
-        {
-            IEnumerable<AccountingBalanceSheetViewModel> FilterCard = FilterExecuting(Parameter, false);
-            AccountingBalanceSheetCardModel card = new AccountingBalanceSheetCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { university_id = x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card = (from filterdata in FilterCard
-                            select new AccountingBalanceSheetCardModel()
-                            {
-                                Year = filterdata.YEAR,
-                                DebtsRatio = filterdata.BALANCE_PERCENT,
-                                Definition = "",
-                            }).SingleOrDefault();
-
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "千元";
-            }
-            card.HaveStatData = true;
-            return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<AccountingBalanceSheetViewModel> source)
+        public CardModel BuildSampleData(IEnumerable<AccountingBalanceSheetViewModel> source, string objectId)
         {
             var sumList = source
                 .Where(x => x.BUILD_TYPE_ID.Equals("Private"))
@@ -127,7 +95,12 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                     ObjectId = m.Key.UNIVERSITY_KEY,
                     Total = m.Sum(x => double.Parse(x.BALANCE_PERCENT.ToString()))
                 }).ToList().OrderBy(p => p.Total);
-            return sumList;
+            AccountingBalanceSheetCardModel card = new AccountingBalanceSheetCardModel(sumList, objectId);
+            card.ReportName = "負債占總資產比率";
+            card.UnitOfMeasurement = "%";
+            if (card.HaveTargetData)
+                card.AddSampleData(sumList, objectId);
+            return card;
         }
     }
 }

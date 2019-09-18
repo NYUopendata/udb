@@ -93,43 +93,26 @@ namespace IP_Web.Domain.Research.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<SirdIndustryCooperativeResearchProjectRatioViewModel> source, string objectId)
         {
-            IEnumerable<SirdIndustryCooperativeResearchProjectRatioViewModel> FilterCard = FilterExecuting(Parameter, false);
-
-            SirdIndustryCooperativeResearchProjectRatioCardModel card = new SirdIndustryCooperativeResearchProjectRatioCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    card = (from filterdata in FilterCard
-                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                            select new SirdIndustryCooperativeResearchProjectRatioCardModel()
-                            {
-                                Year = TourCard.Key.YEAR,
-                                TotalFunding = TourCard.Sum(x => x.TOTAL_FUNDS),
-                                ProjectFunding = TourCard.Sum(x => x.SUBTTOTAL),
-                                Ratio = TourCard.Sum(x => x.FUNDS_RATIO),
-                                Definition = "",
-                            }).SingleOrDefault();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "元";
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Total",Total=m.Sum(x =>double.Parse( x.TOTAL_FUNDS.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Project",Total=m.Sum(x => double.Parse( x.SUBTTOTAL.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Ratio",Total=m.Sum(x => double.Parse( x.FUNDS_RATIO.ToString())) },
+                }).ToList();
+            SirdIndustryCooperativeResearchProjectRatioCardModel card = new SirdIndustryCooperativeResearchProjectRatioCardModel(sumList, objectId);
+            card.ReportName = "學校承接各單位資助計畫經費";
+            card.UnitOfMeasurement = "元";
+            if (card.HaveTargetData)
+            {
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "全校總經費");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Project")), objectId, "學校承接計畫經費");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Ratio")), objectId, "承接計畫總經費佔全校總經費比率");
             }
             return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdIndustryCooperativeResearchProjectRatioViewModel> source)
-        {
-            throw new System.NotImplementedException();
         }
     }
 }

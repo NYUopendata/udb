@@ -12,6 +12,7 @@ using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Student.ServiceLayer.SampleData;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -86,43 +87,26 @@ namespace IP_Web.Domain.Student.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<SirdUniversityParticipationViewModel> source, string objectId)
         {
-            IEnumerable<SirdUniversityParticipationViewModel> FilterCard = FilterExecuting(Parameter, false);
-
-            SirdUniversityParticipationCardModel card = new SirdUniversityParticipationCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    card = (from filterdata in FilterCard
-                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY } into TourCard
-                            select new SirdUniversityParticipationCardModel()
-                            {
-                                Year = TourCard.Key.YEAR,
-                                Competition = TourCard.Sum(x => x.D_6_COUNT),
-                                Thesis = TourCard.Sum(x => x.D_8_COUNT),
-                                InternationalConference = TourCard.Sum(x => x.D_9_COUNT),
-                                Definition = "",
-                            }).OrderBy(x => x.Year).SingleOrDefault();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "人次";
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Competition",Total=m.Sum(x => x.D_6_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Thesis",Total=m.Sum(x => x.D_8_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "InternationalConference",Total=m.Sum(x => x.D_9_COUNT) },
+                }).ToList();
+            SirdUniversityParticipationCardModel card = new SirdUniversityParticipationCardModel(sumList, objectId);
+            card.ReportName = "在學學生參與競賽、論文出版等成效";
+            card.UnitOfMeasurement = "人次";
+            if (card.HaveTargetData)
+            {
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Competition")), objectId, "參與競賽獲獎人次");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Thesis")), objectId, "學生論文出版及展演活動人次");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("InternationalConference")), objectId, "在學學生出席國際會議人次");
             }
             return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdUniversityParticipationViewModel> source)
-        {
-            throw new NotImplementedException();
         }
     }
 }

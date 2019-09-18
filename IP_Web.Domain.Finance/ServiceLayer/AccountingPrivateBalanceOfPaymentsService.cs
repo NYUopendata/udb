@@ -82,38 +82,24 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<AccountingPrivateBalanceOfPaymentsViewModel> source, string objectId)
         {
-            IEnumerable<AccountingPrivateBalanceOfPaymentsViewModel> FilterCard = FilterExecuting(Parameter, false);
-            AccountingPrivateBalanceOfPaymentsCardModel card = new AccountingPrivateBalanceOfPaymentsCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    card.Year = FilterCard.FirstOrDefault().YEAR;
-                    card.Income = FilterCard.FirstOrDefault().INCOME;
-                    card.Expenditure = FilterCard.FirstOrDefault().EXPENDITURE;
-                    card.Surplus = FilterCard.FirstOrDefault().SURPLUS_OR_DEFICIT;
-                    card.AccumulatedSurplus = FilterCard.FirstOrDefault().ACCUMULATION_SURPLUS_OR_DEFICIT;
-                    card.Definition = "";
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "千元";
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Surplus",Total=m.Sum(x => double.Parse(x.SURPLUS_OR_DEFICIT.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "AccumulatedSurplus",Total=m.Sum(x => double.Parse(x.ACCUMULATION_SURPLUS_OR_DEFICIT.ToString())) },
+                }).ToList();
+            AccountingPrivateBalanceOfPaymentsCardModel card = new AccountingPrivateBalanceOfPaymentsCardModel(sumList, objectId);
+            card.ReportName = "收支餘絀情形";
+            card.UnitOfMeasurement = "千元";
+            if (card.HaveTargetData)
+            {
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Surplus")), objectId, "本期餘絀");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AccumulatedSurplus")), objectId, "累積餘絀");
             }
             return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<AccountingPrivateBalanceOfPaymentsViewModel> source)
-        {
-            throw new global::System.NotImplementedException();
         }
     }
 }

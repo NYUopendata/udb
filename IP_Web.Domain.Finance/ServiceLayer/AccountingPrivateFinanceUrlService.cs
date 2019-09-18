@@ -93,7 +93,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             string sUpdateTime = GetAll().Where(x => x.BUILD_TYPE_ID.Contains("Private")).Max(x => x.TRX_DATE);
 
             DateTime datetime = DateTime.Parse(sUpdateTime);
-            sUpdateTime = (String.Format(" {0}年{1}月{2}日", cal.GetYear(datetime), datetime.Month, datetime.Day));
+            sUpdateTime = $"{cal.GetYear(datetime)}年{ datetime.Month}月{datetime.Day}日";
 
             return sUpdateTime;
         }

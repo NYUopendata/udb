@@ -89,42 +89,25 @@ namespace IP_Web.Domain.Research.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<SirdIntellectualPropertyUseViewModel> source, string objectId)
         {
-            IEnumerable<SirdIntellectualPropertyUseViewModel> FilterCard = FilterExecuting(Parameter, false);
-
-            SirdIntellectualPropertyUseCardModel card = new SirdIntellectualPropertyUseCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    card = (from filterdata in FilterCard
-                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                            select new SirdIntellectualPropertyUseCardModel()
-                            {
-                                Year = TourCard.Key.YEAR,
-                                ShouldPay = TourCard.Sum(x => x.Tech_Dollar + x.Economic_Dollar + x.Research_Total + x.Other_Total),
-                                NoNeedToPay = TourCard.Sum(x => x.Non_Total),
-                                Definition = "",
-                            }).SingleOrDefault();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "元";
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "ShouldPay",Total=m.Sum(x => double.Parse((x.Tech_Dollar+x.Economic_Dollar +x.Research_Total + x.Other_Total).ToString()) )},
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "NoNeedToPay",Total=m.Sum(x => double.Parse(x.Non_Total.ToString())) },
+                }).ToList();
+
+            SirdIntellectualPropertyUseCardModel card = new SirdIntellectualPropertyUseCardModel(sumList, objectId);
+            card.ReportName = "學校各種智慧財產權衍生運用總金額";
+            card.UnitOfMeasurement = "元";
+            if (card.HaveTargetData)
+            {
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("ShouldPay")), objectId, "須繳交科發基金之金額");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("NoNeedToPay")), objectId, "不須繳交科發基金之金額");
             }
             return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdIntellectualPropertyUseViewModel> source)
-        {
-            throw new System.NotImplementedException();
         }
     }
 }

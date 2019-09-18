@@ -2,25 +2,16 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using IP_Web.Domain.Entities.StatCard.Interface;
 using IP_Web.Domain.Helper.ToruCard;
 
 namespace IP_Web.Domain.Finance.ServiceLayer.ToruCard
 {
     public class AccountingBalanceSheetCardModel : CardModel
     {
-        /// <summary>
-        /// 年度
-        /// </summary>
-        public int Year { get; set; }
-
-        /// <summary>
-        /// 負債佔資產比率
-        /// </summary>
-        public decimal DebtsRatio { get; set; }
-
-        /// <summary>
-        /// 定義
-        /// </summary>
-        public string Definition { get; set; }
+        public AccountingBalanceSheetCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId) : base(origenalSampleSource, objectId)
+        {
+            Definition = @"係指學校【（負債總額－應付代管資產）／（資產總額－代管資產淨額）】之比率，其比率愈高，學校的財務結構愈不安全，因此其比率愈小愈好。";
+        }
     }
 }

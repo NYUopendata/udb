@@ -10,23 +10,22 @@ using IP_Web.Domain.Student.OpenData;
 using IP_Web.Domain.Student.OpenData.Interface;
 using IP_Web.Domain.Student.ServiceLayer;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
+using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using IP_Web.Domain.Teacher.ServiceLayer;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
+using IP_Web.Service.Report;
+using IP_Web.Service.Report.Interface;
 using IP_Web.Service.ReportBase;
 using IP_Web.Service.ReportBase.Interface;
 using IP_Web.Service.System;
 using IP_Web.Service.System.Interface;
 using Microsoft.AspNet.Identity;
-using Microsoft.AspNet.Identity.EntityFramework;
 using Microsoft.Owin.Security;
-using OpenData.Areas.Backend.Controllers.Account;
-using OpenData.Controllers.Report.Finance;
 using OpenData.Models;
 using System.Data.Entity;
 using System.Web;
 using System.Web.Mvc;
 using Unity;
-using Unity.Injection;
 using Unity.Lifetime;
 using Unity.Mvc5;
 
@@ -69,12 +68,21 @@ namespace OpenData
             //    t.GetInterfaces().Any(i =>
             //        i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IQueryHandler<,>))),
             //WithMappings.FromAllInterfaces);
+
+            container.RegisterType(typeof(IReadOnlyAppService<>), typeof(ReadOnlyAppReportService<>), TypeLifetime.Scoped);
+            container.RegisterType(typeof(IStatCardAppService<>), typeof(StatCardAppService<>), TypeLifetime.Scoped);
             container.RegisterType(typeof(IReadOnlyReportService<>), typeof(ReadOnlyReportService<>), TypeLifetime.Scoped);
 
             container.RegisterType<IStatStudent, StatStudent>(TypeLifetime.Scoped);
             container.RegisterType<IStatStudentService, StatStudentService>(TypeLifetime.Scoped);
+            container.RegisterType(typeof(IReadOnlyAppService<StatStudentViewModel>), typeof(ReadOnlyAppReportService<StatStudentViewModel>));
+
+            container.RegisterType(typeof(IReadOnlyReportService<StatStudentViewModel>), typeof(StatStudentService));
 
             container.RegisterType<IStatUniversityStudentService, StatUniversityStudentService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatUniversityStudentViewModel>), typeof(ReadOnlyAppReportService<StatUniversityStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatUniversityStudentViewModel>), typeof(StatUniversityStudentService));
+
             container.RegisterType<IStatGraduateStudentService, StatGraduateStudentService>();
             container.RegisterType<IStatUniversityGraduateStudentService, StatUniversityGraduateStudentService>();
             container.RegisterType<IStatStudentForeignService, StatStudentForeignService>();

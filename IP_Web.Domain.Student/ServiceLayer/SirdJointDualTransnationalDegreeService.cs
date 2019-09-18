@@ -11,6 +11,7 @@ using System.Web;
 using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Interface;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -108,46 +109,18 @@ namespace IP_Web.Domain.Student.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
-        {
-            IEnumerable<SirdJointDualTransnationalDegreeViewModel> FilterCard = FilterExecuting(Parameter, false);
-
-            SirdJointDualTransnationalDegreeCardModel card = new SirdJointDualTransnationalDegreeCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card = (from filterdata in FilterCard
-                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY } into TourCard
-                            select new SirdJointDualTransnationalDegreeCardModel()
-                            {
-                                Year = TourCard.Key.YEAR,
-                                Total = TourCard.Sum(x => x.COOPERATION_SCHOOL),
-                                Definition = "",
-                            }).OrderBy(x => x.Year).SingleOrDefault();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "校";
-            }
-            card.HaveStatData = true;
-            return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdJointDualTransnationalDegreeViewModel> source)
+        public CardModel BuildSampleData(IEnumerable<SirdJointDualTransnationalDegreeViewModel> source, string objectId)
         {
             var sumList = source
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .Select(m => new OpenDataSampleData { Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, Total = m.Sum(x => x.COOPERATION_SCHOOL) })
                 .ToList().OrderBy(p => p.Total);
-            return sumList;
+            SirdJointDualTransnationalDegreeCardModel card = new SirdJointDualTransnationalDegreeCardModel(sumList, objectId);
+            card.ReportName = "學校建立跨國學位合作（雙聯學制）之校數";
+            card.UnitOfMeasurement = "校";
+            if (card.HaveTargetData)
+                card.AddSampleData(sumList, objectId);
+            return card;
         }
     }
 }

@@ -14,11 +14,8 @@ namespace IP_Web.Domain.Helper.ToruCard.Interface
         string ControllerName { get; set; }
         string ActionName { get; set; }
         string ParameterRequest { get; set; }
-        bool IsEmpty { get; set; }
-        bool IsCombine { get; set; }
+        bool HaveTargetData { get; set; }
         bool HaveStatData { get; set; }
-
         string UnitOfMeasurement { get; set; }
-        IEnumerable<IStatDataAnalysis> AnalysisList { get; set; }
     }
 }

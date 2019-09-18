@@ -4,32 +4,29 @@
     <div class="card-body">
         <h2 class="card-title">
 
-            @if (Model.IsEmpty)
+            @if (!Model.HaveTargetData)
             {
-                <strong>學校各種智慧財產權衍生運用總金額</strong>
+                <strong>@Model.ReportName</strong>
                 <br />
                 <span style="font-size:24px"> 無相關數據</span>
             }
             else
             {
-                <strong>@string.Format("{0}年學校各種智慧財產權衍生運用總金額", Model.CurrentPeriod) </strong>
+                <strong>@Model.CardTitle </strong>
                 <br />
-                if (Model.IsCombine)
-                {
-                    <span style="font-size:24px">須繳交科發基金之金額	：@String.Format("{0:#,##0.#####}", Model.ShouldPay)元</span>
-                    <br />
-                    <span style="font-size:24px">不須繳交科發基金之金額	：@String.Format("{0:#,##0.#####}", Model.NoNeedToPay)元</span>
-                    <br />
-                }
             }
         </h2>
-        @*<p align="justify">
-                <strong>說明：</strong>
-                <br />
-                @Model.Definition
-            </p>*@
+        @foreach (var item in Model.StatCardList)
+        {
+            @Html.Partial("_PartialStatCard", item.AnalysisList);
+        }
+        <p align="justify">
+            <strong>說明：</strong>
+            <br />
+            @Model.Definition
+        </p>
     </div>
-    @if (Model.IsEmpty.Equals(false))
+    @if (Model.HaveTargetData)
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

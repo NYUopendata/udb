@@ -1,4 +1,5 @@
-﻿using IP_Web.Domain.Helper.ToruCard;
+﻿using IP_Web.Domain.Entities.StatCard.Interface;
+using IP_Web.Domain.Helper.ToruCard;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,11 +10,9 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ToruCard
 {
     public class AccountingPrivateBalanceOfPaymentsCardModel : CardModel
     {
-        public int Year;
-        public decimal Income;
-        public decimal Expenditure;
-        public decimal Surplus;
-        public string AccumulatedSurplus;
-        public string Definition;
+        public AccountingPrivateBalanceOfPaymentsCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId) : base(origenalSampleSource, objectId)
+        {
+            Definition = @"";
+        }
     }
 }

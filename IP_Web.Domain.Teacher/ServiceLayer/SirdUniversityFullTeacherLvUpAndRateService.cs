@@ -10,6 +10,7 @@ using System.Web;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Teacher.ServiceLayer.ToruCard;
+using IP_Web.Domain.Teacher.ServiceLayer.SampleData;
 using IP_Web.Domain.Entities.StatCard;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
@@ -122,42 +123,25 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<SirdUniversityFullTeacherLvUpAndRateViewModel> source, string objectId)
         {
-            IEnumerable<SirdUniversityFullTeacherLvUpAndRateViewModel> FilterCard = FilterExecuting(Parameter, false);
+            var sumList = source
+            .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+            .SelectMany(m => new List<OpenDataSampleData>()
+            {
+                new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Application",Total=m.Sum(x => x.D_7_COUNT) },
+                new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Permit",Total=m.Sum(x => x.D_11_COUNT) },
+            }).ToList();
 
             SirdUniversityFullTeacherLvUpAndRateCardModel card = new SirdUniversityFullTeacherLvUpAndRateCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
+            card.ReportName = "專任教師升等通過人數";
+            card.UnitOfMeasurement = "人";
+            if (card.HaveTargetData)
             {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card = (from filterdata in FilterCard
-                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY } into TourCard
-                            select new SirdUniversityFullTeacherLvUpAndRateCardModel()
-                            {
-                                Year = TourCard.Key.YEAR,
-                                Application = TourCard.Sum(x => x.D_7_COUNT),
-                                Permit = TourCard.Sum(x => x.D_11_COUNT),
-                                Definition = "",
-                            }).OrderBy(x => x.Year).SingleOrDefault();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "人";
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Application")), objectId, "申請人數");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Permit")), objectId, "通過人數");
             }
             return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdUniversityFullTeacherLvUpAndRateViewModel> source)
-        {
-            throw new System.NotImplementedException();
         }
     }
 }

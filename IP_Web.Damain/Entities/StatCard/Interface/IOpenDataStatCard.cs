@@ -15,6 +15,8 @@ namespace IP_Web.Domain.Entities.StatCard.Interface
     {
         int CurrentYear { get; }
 
+        string TargetName { get; }
+
         OpenDataStatCardType CardType { get; }
 
         bool HaveTargetData { get; }

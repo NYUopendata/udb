@@ -185,7 +185,7 @@ namespace OpenData.Controllers.ReportBase
                 card.ActionName = "TourFilter";
                 card.ParameterRequest = jsonParameter;
             }
-            return PartialView(CardForm, card);
+            return PartialView("_PartialStatCard", card);
         }
 
         public ActionResult TourFilter(string Parameter)

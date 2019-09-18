@@ -2,27 +2,16 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using IP_Web.Domain.Entities.StatCard.Interface;
 using IP_Web.Domain.Helper.ToruCard;
+
 namespace IP_Web.Domain.School.ServiceLayer.ToruCard
 {
     public class StatAccommodationStatusCardModel : CardModel
     {
-        /// <summary>
-        /// 年度
-        /// </summary>
-        public int Year { get; set; }
-
-        /// <summary>
-        /// 縣市名稱
-        /// </summary>
-        public string CountyName { get; set; }
-        /// <summary>
-        /// 加總數
-        /// </summary>
-        public decimal AccommodationRate { get; set; }
-        /// <summary>
-        /// 定義
-        /// </summary>
-        public string Definition { get; set; }
+        public StatAccommodationStatusCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId) : base(origenalSampleSource, objectId)
+        {
+            Definition = @"係指學校提供一年級學生實際住宿之比率，其計算為【一年級學生實際住宿人數】除以【一年級學生實際住宿人數+一年級學生校外租屋人數】。";
+        }
     }
 }

@@ -4,37 +4,30 @@
     <div class="card-body">
         <h2 class="card-title">
             <strong></strong>
-            @if (Model.IsEmpty)
+            @if (!Model.HaveTargetData)
             {
-                <strong>輔導人員數</strong>
+                <strong>@Model.ReportName</strong>
                 <br />
                 <span style="font-size:24px"> 無相關數據</span>
             }
             else
             {
-                <strong>@string.Format("{0}學年輔導人員數", Model.CurrentPeriod) </strong>
-                if (Model.IsCombine)
-                {
-                    <br />
-                    <span style="font-size:24px">輔導人員數總計：@String.Format("{0:#,##0.#####}", Model.Total)人</span>
-                    <br />
-                    <span style="font-size:24px">就業輔導人員數總計：@String.Format("{0:#,##0.#####}", Model.JobTotal)人</span>
-                }
+                <strong>@Model.CardTitle </strong>
+                <br />
             }
         </h2>
+        @foreach (var item in Model.StatCardList)
+        {
+            @Html.Partial("_PartialStatCard", item.AnalysisList);
+        }
         <p align="justify">
-            <strong>輔導人員數：</strong>
+            <strong>說明：</strong>
             <br />
-            @*@Model.Definition*@
-            係指學校聘任「具專業證照」之【專任；兼任】輔導人員(以「員額」統計)，其工作內容主要以輔助、引導、扶助、幫助學生為主。
-        </p>
-        <p align="justify">
-            <strong>就業輔導人員數：</strong>
+            @Model.Definition
             <br />
-            係指學校聘任「具專業證照」擔任就業輔導室(組)或生涯發展室(組)…等單位之就業輔導人員(以「員額」統計)。
         </p>
     </div>
-    @if (Model.IsEmpty.Equals(false))
+    @if (Model.HaveTargetData)
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

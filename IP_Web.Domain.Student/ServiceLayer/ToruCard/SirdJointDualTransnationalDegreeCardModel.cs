@@ -1,4 +1,5 @@
-﻿using IP_Web.Domain.Helper.ToruCard;
+﻿using IP_Web.Domain.Entities.StatCard.Interface;
+using IP_Web.Domain.Helper.ToruCard;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,16 +10,16 @@ namespace IP_Web.Domain.Student.ServiceLayer.ToruCard
 {
     public class SirdJointDualTransnationalDegreeCardModel : CardModel
     {
-        /// <summary>
-        /// 年度
-        /// </summary>
-        public int Year;
+        public SirdJointDualTransnationalDegreeCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId) : base(origenalSampleSource, objectId)
+        {
+            Definition = @" ";
+        }
 
-        public int Total;
+        ///// <summary>
+        ///// 年度
+        ///// </summary>
+        //public int Year;
 
-        /// <summary>
-        /// 定義
-        /// </summary>
-        public string Definition;
+        //public int Total;
     }
 }

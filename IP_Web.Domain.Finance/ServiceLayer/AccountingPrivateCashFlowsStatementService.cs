@@ -98,40 +98,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
-        {
-            IEnumerable<AccountingCashFlowsStatementViewModel> FilterCard = FilterExecuting(Parameter, false);
-            PrivateAccountingCashFlowsStatementCardModel card = new PrivateAccountingCashFlowsStatementCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { university_id = x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card = (from filterdata in FilterCard
-                            where filterdata.YEAR.Equals(FilterCard.Max(x => x.YEAR))
-                            select new PrivateAccountingCashFlowsStatementCardModel()
-                            {
-                                Year = filterdata.YEAR,
-                                AvailableFunds = filterdata.AVAILABLE_FUNDS,
-                                Definition = "",
-                            }).SingleOrDefault();
-
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "千元";
-            }
-            card.HaveStatData = true;
-            return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<AccountingCashFlowsStatementViewModel> source)
+        public CardModel BuildSampleData(IEnumerable<AccountingCashFlowsStatementViewModel> source, string objectId)
         {
             var sumList = source
                 .Where(x => x.BUILD_TYPE_ID.Equals("Private"))
@@ -141,7 +108,12 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                     ObjectId = m.Key.UNIVERSITY_KEY,
                     Total = m.Sum(x => double.Parse(x.AVAILABLE_FUNDS.ToString()))
                 }).ToList().OrderBy(p => p.Total);
-            return sumList;
+            PrivateAccountingCashFlowsStatementCardModel card = new PrivateAccountingCashFlowsStatementCardModel(sumList, objectId);
+            card.ReportName = "私立學校可用資金";
+            card.UnitOfMeasurement = "千元";
+            if (card.HaveTargetData)
+                card.AddSampleData(sumList, objectId);
+            return card;
         }
     }
 }

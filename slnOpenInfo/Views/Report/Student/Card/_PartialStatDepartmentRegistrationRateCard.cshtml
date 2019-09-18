@@ -5,7 +5,7 @@
     <div class="card-body text-center">
         <h2 class="card-title">
 
-            @if (Model.IsEmpty)
+            @if (!Model.HaveTargetData)
             {
                 <strong>各系(所)新生註冊率</strong>
                 <br />
@@ -13,15 +13,15 @@
             }
             else
             {
-                <strong>@string.Format("{0}學年各系(所)新生註冊率", Model.CurrentPeriod) </strong>
+                <strong>@Model.CardTitle </strong>
             }
         </h2>
         <p align="justify">
             <strong>說明：</strong>
-            <br />係指學校各系(所)【新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)／核定招生名額(不含各類外加名額人數、保留入學資格人數)】，同一系(所)，不論分組或分部資料，均合併計算。
+            @Model.Definition
         </p>
     </div>
-    @if (Model.IsEmpty.Equals(false))
+    @if (Model.HaveTargetData)
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

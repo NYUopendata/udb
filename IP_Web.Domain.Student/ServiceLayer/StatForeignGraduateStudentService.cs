@@ -1,15 +1,16 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Student.OpenData;
+using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Helper.PageParameter;
+using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Service.Report;
+using IP_Web.Domain.Student.OpenData;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
+using IP_Web.Domain.Student.ServiceLayer.PageParameter;
+using IP_Web.Domain.Student.ServiceLayer.SampleData;
+using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using System.Collections.Generic;
 using System.Linq;
-using IP_Web.Domain.Student.ServiceLayer.PageParameter;
-using IP_Web.Domain.Helper.PageParameter;
-using IP_Web.Domain.Helper.ToruCard;
-using IP_Web.Domain.Student.ServiceLayer.ToruCard;
-using IP_Web.Domain.Entities.StatCard;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -116,44 +117,30 @@ namespace IP_Web.Domain.Student.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<StatForeignGraduateStudentViewModel> source, string objectId)
         {
-            IEnumerable<StatForeignGraduateStudentViewModel> FilterCard = FilterExecuting(Parameter, false);
-            StatForeignGraduateStudentCardModel card = new StatForeignGraduateStudentCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    card = (from filterdata in FilterCard
-                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY } into TourCard
-                            select new StatForeignGraduateStudentCardModel()
-                            {
-                                Year = TourCard.Key.YEAR,
-                                OutlandTotal = TourCard.Sum(x => x.D_5_COUNT),
-                                ForeignTotal = TourCard.Sum(x => int.Parse(x.D_8_COUNT)),
-                                ChinaTotal = TourCard.Sum(x => int.Parse(x.D_17_COUNT)),
-                                OverseasTotal = TourCard.Sum(x => int.Parse(x.D_11_COUNT)),
-                                HKTotal = TourCard.Sum(x => int.Parse(x.D_14_COUNT)),
-                                Definition = "",
-                            }).OrderBy(x => x.Year).SingleOrDefault();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "人";
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Outland",Total=m.Sum(x => x.D_5_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Foreign",Total=m.Sum(x => double.Parse(x.D_8_COUNT.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "China",Total=m.Sum(x => double.Parse(x.D_17_COUNT.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Overseas",Total=m.Sum(x =>double.Parse( x.D_11_COUNT.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "HK",Total=m.Sum(x => double.Parse(x.D_14_COUNT.ToString())) },
+                }).ToList();
+            StatForeignGraduateStudentCardModel card = new StatForeignGraduateStudentCardModel(sumList, objectId);
+            card.ReportName = "境外畢業生數";
+            card.UnitOfMeasurement = "人";
+            if (card.HaveTargetData)
+            {
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Outland")), objectId, "境外畢業生");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Foreign")), objectId, "畢業外國學生");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Overseas")), objectId, "畢業僑生學生");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("China")), objectId, "畢業大陸地區學生");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("HK")), objectId, "畢業港澳地區學生");
             }
             return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<StatForeignGraduateStudentViewModel> source)
-        {
-            throw new System.NotImplementedException();
         }
     }
 }

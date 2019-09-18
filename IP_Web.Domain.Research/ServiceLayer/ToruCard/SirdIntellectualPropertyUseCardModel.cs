@@ -1,4 +1,5 @@
-﻿using IP_Web.Domain.Helper.ToruCard;
+﻿using IP_Web.Domain.Entities.StatCard.Interface;
+using IP_Web.Domain.Helper.ToruCard;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,9 +10,9 @@ namespace IP_Web.Domain.Research.ServiceLayer.ToruCard
 {
     public class SirdIntellectualPropertyUseCardModel : CardModel
     {
-        public int Year;
-        public decimal ShouldPay;
-        public decimal NoNeedToPay;
-        public string Definition;
+        public SirdIntellectualPropertyUseCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId) : base(origenalSampleSource, objectId)
+        {
+            Definition = @"";
+        }
     }
 }

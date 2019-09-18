@@ -80,34 +80,7 @@ namespace IP_Web.Domain.School.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
-        {
-            IEnumerable<MoeTuitionsFeesWavierViewModel> FilterCard = FilterExecuting(Parameter, false);
-            MoeTuitionsFeesWavierCardModel card = new MoeTuitionsFeesWavierCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card.Year = FilterCard.FirstOrDefault().YEAR;
-                    card.Total = FilterCard.FirstOrDefault().D_6_COUNT + FilterCard.FirstOrDefault().D_7_COUNT + FilterCard.FirstOrDefault().D_8_COUNT + FilterCard.FirstOrDefault().D_9_COUNT + FilterCard.FirstOrDefault().D_10_COUNT;
-                    card.Definition = "";
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "人";
-            }
-            card.HaveStatData = true;
-            return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<MoeTuitionsFeesWavierViewModel> source)
+        public CardModel BuildSampleData(IEnumerable<MoeTuitionsFeesWavierViewModel> source, string objectId)
         {
             var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
             {
@@ -115,7 +88,12 @@ namespace IP_Web.Domain.School.ServiceLayer
                 ObjectId = m.Key.UNIVERSITY_KEY,
                 Total = m.Sum(x => m.FirstOrDefault().D_6_COUNT + m.FirstOrDefault().D_7_COUNT + m.FirstOrDefault().D_8_COUNT + m.FirstOrDefault().D_9_COUNT + m.FirstOrDefault().D_10_COUNT)
             }).ToList().OrderBy(p => p.Total);
-            return sumList;
+            MoeTuitionsFeesWavierCardModel card = new MoeTuitionsFeesWavierCardModel(sumList, objectId);
+            card.ReportName = "學雜費減免人數";
+            card.UnitOfMeasurement = "人";
+            if (card.HaveTargetData)
+                card.AddSampleData(sumList, objectId);
+            return card;
         }
     }
 }

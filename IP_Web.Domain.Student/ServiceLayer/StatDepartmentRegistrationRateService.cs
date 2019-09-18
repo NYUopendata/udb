@@ -11,6 +11,7 @@ using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using System.Web;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Interface;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -117,39 +118,21 @@ namespace IP_Web.Domain.Student.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<StatDepartmentRegistrationRateViewModel> source, string objectId)
         {
-            IEnumerable<StatDepartmentRegistrationRateViewModel> FilterCard = FilterExecuting(Parameter, false);
-            StatDepartmentRegistrationRateCardModel card = new StatDepartmentRegistrationRateCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .Select(m => new OpenDataSampleData
                 {
-                    card = (from filterdata in FilterCard
-                            select new StatDepartmentRegistrationRateCardModel()
-                            {
-                                Year = filterdata.YEAR,
-                                RegistrationRate = filterdata.D_8_COUNT,
-                                Definition = "",
-                            }).FirstOrDefault();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "%";
-            }
-            return card;
-        }
+                    Year = m.Key.YEAR,
+                    ObjectId = m.Key.UNIVERSITY_KEY,
+                    Total = m.Sum(x => x.D_6_COUNT)
+                }).ToList().OrderBy(p => p.Total);
 
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<StatDepartmentRegistrationRateViewModel> source)
-        {
-            throw new System.NotImplementedException();
+            StatDepartmentRegistrationRateCardModel card = new StatDepartmentRegistrationRateCardModel(sumList, objectId);
+            card.ReportName = "各系(所)新生註冊率";
+            card.UnitOfMeasurement = "%";
+            return card;
         }
     }
 }

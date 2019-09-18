@@ -4,39 +4,31 @@
     <div class="card-body">
         <h2 class="card-title">
 
-            @if (Model.IsEmpty)
+            @if (!Model.HaveTargetData)
             {
-                <strong>學校自籌助學措施之金額</strong>
+                <strong>@Model.ReportName</strong>
                 <br />
                 <span style="font-size:24px"> 無相關數據</span>
             }
             else
             {
-                <strong>@string.Format("{0}學年學校自籌助學措施之金額", Model.CurrentPeriod) </strong>
+                <strong>@Model.CardTitle </strong>
                 <br />
 
             }
         </h2>
-        @if (Model.IsCombine)
+        @foreach (var item in Model.StatCardList)
         {
-            <span style="font-size:24px">總計：@String.Format("{0:#,##0.#####}", Model.Total)元</span>
-            <br />
-            if (Model.HaveStatData)
-            {
-                @Html.Partial("_PartialStatCard", Model.AnalysisList);
-            }
+            @Html.Partial("_PartialStatCard", item.AnalysisList);
         }
         <p align="justify">
             <strong>說明：</strong>
             <br />
-            @*@Model.Definition*@
-        </p>
-        <p align="justify">
+            @Model.Definition
             <br />
-            係指學校依教育部「大專校院弱勢學生助學計畫」及校內自訂弱勢學生助學金實施辦法等相關規定辦理，且其補助金額為學校「自籌」之經費；助學項目包括生活助學金、緊急紓困助學金、住宿優惠、工讀助學金、研究生獎助學金等。
         </p>
     </div>
-    @if (Model.IsEmpty.Equals(false))
+    @if (Model.HaveTargetData)
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

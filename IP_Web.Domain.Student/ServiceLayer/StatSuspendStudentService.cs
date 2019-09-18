@@ -11,6 +11,8 @@ using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using System.Web;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Interface;
+using IP_Web.Domain.Student.ServiceLayer.SampleData;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -153,48 +155,27 @@ namespace IP_Web.Domain.Student.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<StatSuspendStudentViewModel> source, string objectId)
         {
-            IEnumerable<StatSuspendStudentViewModel> FilterCard = FilterExecuting(Parameter, false);
-            StatSuspendStudentCardModel card = new StatSuspendStudentCardModel();
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY, x.SEMESTER })
+                .Select(m => new OpenDataSampleData
                 {
-                    card.CardList = (from filterdata in FilterCard
-                                     group filterdata by new { filterdata.YEAR, filterdata.SEMESTER, filterdata.UNIVERSITY_KEY, } into TourCard
-                                     select new StatSuspendStudentCardModel()
-                                     {
-                                         Year = TourCard.Key.YEAR,
-                                         Semester = TourCard.Key.SEMESTER == 1 ? "上" : "下",
-                                         Total = TourCard.Sum(x => x.D_17_COUNT),
-                                         Sick = TourCard.Sum(x => x.D_18_COUNT),
-                                         Economic = TourCard.Sum(x => x.D_19_COUNT),
-                                         Academic = TourCard.Sum(x => x.D_20_COUNT),
-                                         Interest = TourCard.Sum(x => x.D_21_COUNT),
-                                         Work = TourCard.Sum(x => x.D_22_COUNT),
-                                         Pregnancy = TourCard.Sum(x => x.D_23_COUNT),
-                                         MaternityLeave = TourCard.Sum(x => x.D_24_COUNT),
-                                         Other = TourCard.Sum(x => x.D_25_COUNT),
-                                         Definition = "",
-                                     }).OrderBy(x => x.Semester).ToList<CardModel>();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "人";
+                    Year = m.Key.YEAR,
+                    Semester = m.Key.SEMESTER == 1 ? "上" : "下",
+                    ObjectId = m.Key.UNIVERSITY_KEY,
+                    Total = m.Sum(x => x.D_17_COUNT)
+                }).ToList();
+
+            StatSuspendStudentCardModel card = new StatSuspendStudentCardModel(sumList, objectId);
+            card.ReportName = "至學期底總休學人數";
+            card.UnitOfMeasurement = "人";
+            if (card.HaveTargetData)
+            {
+                card.AddSampleData(sumList.Where(x => x.Semester.Equals("上")), objectId, "上學期");
+                card.AddSampleData(sumList.Where(x => x.Semester.Equals("下")), objectId, "下學期");
             }
             return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<StatSuspendStudentViewModel> source)
-        {
-            throw new System.NotImplementedException();
         }
     }
 }

@@ -1,41 +1,54 @@
-﻿@using IP_Web.Domain.Entities.StatStatisticalAnalysis.Interface
-@model  IEnumerable<IStatDataAnalysis>
+﻿@using IP_Web.Domain.Helper.ToruCard;
+@model CardModel
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
 
-@foreach (var item in Model)
-{
-    if (item.Name.Equals("成長率"))
-    {
-        if (item.StatisticalAnalysis > 0)
-        {
-            <span style="font-size:24px;color:red">@item.Name：@item.StatisticalAnalysis  @item.UnitOfMeasurement</span>
-            <br />
-        }
-        else
-        {
-            <span style="font-size:24px;color:green">@item.Name：@item.StatisticalAnalysis @item.UnitOfMeasurement</span>
-            <br />
-        }
-    }
-    else
-    {
-        <span style="font-size:24px;">@item.Name：@item.StatisticalAnalysis  @item.UnitOfMeasurement</span>
+            @if (!Model.HaveTargetData)
+            {
+                <strong>@Model.ReportName</strong>
+                <br />
+                <span style="font-size:24px"> 無相關數據 </span>
+            }
+            else
+            {
+                <strong>@Model.CardTitle </strong>
+                <br />
+            }
+        </h2>
+        <span style="font-size:24px">計量單位：@Model.UnitOfMeasurement</span>
         <br />
+        @foreach (var item in Model.StatCardList)
+        {
+
+            if (Model.IsMutiTarget)
+            {
+                <span style="font-size:24px">    @item.TargetName：@String.Format("{0:#,##0.#####}", item.CardInfo.Total) </span>
+                @Html.Partial("_PartialStatAnalysis", item.AnalysisList);
+            }
+            else
+            {
+                @Html.Partial("_PartialStatAnalysis", item.AnalysisList);
+            }
+
+        }
+        <p align="justify">
+            <strong> 說明：</strong>
+            <br />
+            @Model.Definition
+        </p>
+    </div>
+    @if (Model.HaveTargetData)
+    {
+        <div class="card-footer">
+            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+        </div>
     }
+</div>
+
+@section scripts
+{
+    <script type="text/javascript">
+
+    </script>
 }
-@*@
-    <span style="font-size:24px">百分比等級：@Model.Percentage %</span>
-    <br />
-    <span style="font-size:24px">全國排名：@Model.Ranking 名</span>
-    <br />
-    <span style="font-size:24px">全國平均數：@Model.Average </span>
-    <br />
-    <span style="font-size:24px">第一四分位數：@Model.FirstQuartile.ToString()</span>
-    <br />
-    <span style="font-size:24px">中位數：@Model.Median.ToString()</span>
-    <br />
-    <span style="font-size:24px">第三四分位數：@Model.ThirdQuartile.ToString()</span>
-    <br />
-    <span style="font-size:24px">四分位距：@Model.IQR.ToString()</span>
-    <br />
-    <span style="font-size:24px">四分位差：@Model.QD </span>
-    <br />*@

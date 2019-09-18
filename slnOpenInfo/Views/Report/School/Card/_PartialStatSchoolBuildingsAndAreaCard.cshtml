@@ -4,37 +4,31 @@
     <div class="card-body">
         <h2 class="card-title">
 
-            @if (Model.IsEmpty)
+            @if (!Model.HaveTargetData)
             {
-                <strong>校地面積</strong>
+                <strong>@Model.ReportName</strong>
                 <br />
                 <span style="font-size:24px"> 無相關數據</span>
             }
             else
             {
-                <strong>@string.Format("{0}學年校地面積", Model.CurrentPeriod) </strong>
+                <strong>@Model.CardTitle </strong>
                 <br />
 
             }
         </h2>
-        @if (Model.IsCombine)
+        @foreach (var item in Model.StatCardList)
         {
-            foreach (StatSchoolBuildingsAndAreaCardModel item in Model.CardList)
-            {
-                <span style="font-size:24px">@item.CountyName：  @String.Format("{0:#,##0.#####}", item.Area)平方公尺</span>
-                <br />
-            }
-            if (Model.HaveStatData)
-            {
-                @Html.Partial("_PartialStatCard", Model.AnalysisList);
-            }
+            @Html.Partial("_PartialStatCard", item.AnalysisList);
         }
-        @*<p align="justify">
-                <strong>說明：</strong>
-                <br />係指學校提供一年級學生實際住宿之比率，其計算為【一年級學生實際住宿人數】除以【一年級學生實際住宿人數+一年級學生校外租屋人數】。
-            </p>*@
+        <p align="justify">
+            <strong>說明：</strong>
+            <br />
+            @Model.Definition
+            <br />
+        </p>
     </div>
-    @if (Model.IsEmpty.Equals(false))
+    @if (Model.HaveTargetData)
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

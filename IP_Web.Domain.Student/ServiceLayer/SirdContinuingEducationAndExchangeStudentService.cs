@@ -11,6 +11,8 @@ using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using System.Web;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Interface;
+using IP_Web.Domain.Student.ServiceLayer.SampleData;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -114,41 +116,27 @@ namespace IP_Web.Domain.Student.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<SirdContinuingEducationAndExchangeStudentViewModel> source, string objectId)
         {
-            IEnumerable<SirdContinuingEducationAndExchangeStudentViewModel> FilterCard = FilterExecuting(Parameter, false);
-            SirdContinuingEducationAndExchangeStudentCardModel card = new SirdContinuingEducationAndExchangeStudentCardModel();
-            card.UnitOfMeasurement = "人";
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY, x.SEMESTER })
+                .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    card.CardList = (from filterdata in FilterCard
-                                     group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, filterdata.SEMESTER } into TourCard
-                                     select new SirdContinuingEducationAndExchangeStudentCardModel()
-                                     {
-                                         Year = TourCard.Key.YEAR,
-                                         Semester = TourCard.Key.SEMESTER == 1 ? "上" : "下",
-                                         ExpiredTerm = TourCard.Sum(x => x.D_7_COUNT),
-                                         UnexpiredTerm = TourCard.Sum(x => x.D_10_COUNT),
-                                         Definition = "",
-                                     }).OrderBy(x => x.Year).OrderBy(x => x.Semester).ToList<CardModel>();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
+                    new OpenDataSampleData{ Year = m.Key.YEAR,Semester= m.Key.SEMESTER== 1 ? "上" : "下", ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "ExpiredTerm",Total=m.Sum(x => x.D_7_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR,Semester= m.Key.SEMESTER== 1 ? "上" : "下", ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "UnexpiredTerm",Total=m.Sum(x => x.D_10_COUNT) },
+                }).ToList();
+
+            SirdContinuingEducationAndExchangeStudentCardModel card = new SirdContinuingEducationAndExchangeStudentCardModel(sumList, objectId);
+            card.ReportName = "日間學制本國學生出國進修交流人數";
+            card.UnitOfMeasurement = "人";
+            if (card.HaveTargetData)
+            {
+                card.AddSampleData(sumList.Where(x => x.Semester.Equals("上") && x.ItemType.Equals("ExpiredTerm")), objectId, "上學期至少1學期(修讀學分)以上");
+                card.AddSampleData(sumList.Where(x => x.Semester.Equals("上") && x.ItemType.Equals("UnexpiredTerm")), objectId, "上學期未滿1學期(修讀學分)");
+                card.AddSampleData(sumList.Where(x => x.Semester.Equals("下") && x.ItemType.Equals("ExpiredTerm")), objectId, "下學期至少1學期(修讀學分)以上");
+                card.AddSampleData(sumList.Where(x => x.Semester.Equals("下") && x.ItemType.Equals("UnexpiredTerm")), objectId, "下學期未滿1學期(修讀學分)");
             }
             return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdContinuingEducationAndExchangeStudentViewModel> source)
-        {
-            throw new System.NotImplementedException();
         }
     }
 }

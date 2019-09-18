@@ -11,6 +11,7 @@ using IP_Web.Domain.Student.ServiceLayer.PageParameter;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using System.Web;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Interface;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -88,39 +89,6 @@ namespace IP_Web.Domain.Student.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
-        {
-            IEnumerable<StatUniversityRegistrationRateViewModel> FilterCard = FilterExecuting(Parameter, false);
-            StatUniversityRegistrationRateCardModel card = new StatUniversityRegistrationRateCardModel();
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                decimal oldRegistrationRate = FilterCard.Where(x => x.YEAR.Equals(Year - 1)).FirstOrDefault().D_8_COUNT;
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card = (from filterdata in FilterCard
-                            select new StatUniversityRegistrationRateCardModel()
-                            {
-                                Year = filterdata.YEAR,
-                                RegistrationRate = filterdata.D_8_COUNT,
-                                Definition = "",
-                            }).SingleOrDefault();
-                    if (oldRegistrationRate < 60 && card.RegistrationRate < 60)
-                        card.TwoConsecutiveYearsNotReached = true;
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "%";
-            }
-            card.HaveStatData = true;
-            return card;
-        }
-
         public List<StatUniversityRegistrationRateViewModel> GetRegistationRate()
         {
             var RegistationRateList = GetAllbyMemory(ExportSheetFormName, x => x.ACTIVE.Equals("Y"));
@@ -128,7 +96,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
             return CurrentRegistationRate;
         }
 
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<StatUniversityRegistrationRateViewModel> source)
+        public CardModel BuildSampleData(IEnumerable<StatUniversityRegistrationRateViewModel> source, string objectId)
         {
             var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
             {
@@ -136,7 +104,10 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 ObjectId = m.Key.UNIVERSITY_KEY,
                 Total = m.Sum(x => double.Parse(x.D_8_COUNT.ToString()))
             }).ToList().OrderBy(p => p.Total);
-            return sumList;
+            StatUniversityRegistrationRateCardModel card = new StatUniversityRegistrationRateCardModel(sumList, objectId);
+            card.ReportName = "全校新生註冊率";
+            card.UnitOfMeasurement = "人";
+            return card;
         }
     }
 }

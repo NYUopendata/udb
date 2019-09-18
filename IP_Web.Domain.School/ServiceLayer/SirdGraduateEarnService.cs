@@ -96,39 +96,31 @@ namespace IP_Web.Domain.School.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<SirdGraduateEarnViewModel> source, string objectId)
         {
-            IEnumerable<SirdGraduateEarnViewModel> FilterCard = FilterExecuting(Parameter, false);
-            SirdGraduateEarnCardModel card = new SirdGraduateEarnCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    card.Year = FilterCard.FirstOrDefault().YEAR;
-                    card.Profession = FilterCard.FirstOrDefault().PROFESSION;
-                    card.Common = FilterCard.FirstOrDefault().COMMON;
-                    card.Practice = FilterCard.FirstOrDefault().PRACTICE;
-                    card.Other = FilterCard.FirstOrDefault().OTHER;
-                    card.Total = FilterCard.FirstOrDefault().TOTAL;
-                    card.Definition = "";
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "學分數";
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Profession",Total=m.Sum(x => double.Parse(x.PROFESSION.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Common",Total=m.Sum(x =>  double.Parse(x.COMMON.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Practice",Total=m.Sum(x =>  double.Parse(x.PRACTICE.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Other",Total=m.Sum(x =>  double.Parse(x.OTHER.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Total",Total=m.Sum(x =>  double.Parse(x.TOTAL.ToString())) },
+                }).ToList();
+
+            SirdGraduateEarnCardModel card = new SirdGraduateEarnCardModel(sumList, objectId);
+            card.ReportName = "日間學士班以下畢業學分結構";
+            card.UnitOfMeasurement = "學分數";
+            if (card.HaveTargetData)
+            {
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Profession")), objectId, "畢業專業學分數");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Common")), objectId, "畢業通識/共同學分數");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Practice")), objectId, "畢業實習學分數");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Other")), objectId, "畢業其他畢業學分數");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "畢業總學分數");
             }
             return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdGraduateEarnViewModel> source)
-        {
-            throw new System.NotImplementedException();
         }
     }
 }

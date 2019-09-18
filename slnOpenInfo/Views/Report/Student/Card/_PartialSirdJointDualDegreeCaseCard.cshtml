@@ -4,34 +4,25 @@
     <div class="card-body">
         <h2 class="card-title">
 
-            @if (Model.IsEmpty)
+            @if (!Model.HaveTargetData)
             {
-                <strong>學校雙聯合作案件數</strong>
+                <strong>@Model.ReportName</strong>
                 <br />
                 <span style="font-size:24px"> 無相關數據 </span>
             }
             else
             {
-                <strong>@string.Format("{0}學校雙聯合作案件數", Model.CurrentPeriod) </strong>
+                <strong>@Model.CardTitle </strong>
                 <br />
-                if (Model.IsCombine)
-                {
-                    foreach (SirdJointDualDegreeCaseCardModel data in Model.CardList)
-                    {
-                        <span style="font-size:24px"> @string.Format("{0}學期 總計:{1}", data.Semester,data.Total) 件</span>
-                        <br />
-                    }
-
-                }
             }
         </h2>
-        @*<p align="justify">
+        <p align="justify">
             <strong> 說明：</strong>
             <br />
             @Model.Definition
-        </p>*@
+        </p>
     </div>
-    @if (Model.IsEmpty.Equals(false))
+    @if (Model.HaveTargetData)
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

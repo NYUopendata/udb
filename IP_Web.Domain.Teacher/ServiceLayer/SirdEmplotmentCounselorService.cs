@@ -11,6 +11,7 @@ using System.Web;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Teacher.ServiceLayer.SampleData;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
@@ -88,42 +89,24 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<SirdEmplotmentCounselorViewModel> source, string objectId)
         {
-            IEnumerable<SirdEmplotmentCounselorViewModel> FilterCard = FilterExecuting(Parameter, false);
-
-            SirdEmplotmentCounselorCardModel card = new SirdEmplotmentCounselorCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    card = (from filterdata in FilterCard
-                            group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-                            select new SirdEmplotmentCounselorCardModel()
-                            {
-                                Year = TourCard.Key.YEAR,
-                                Total = TourCard.Sum(x => x.D_5_COUNT) + TourCard.Sum(x => x.D_6_COUNT),
-                                JobTotal = TourCard.Sum(x => x.D_7_COUNT) + TourCard.Sum(x => x.D_8_COUNT),
-                                Definition = "",
-                            }).SingleOrDefault();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "人";
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Total",Total=m.Sum(x => x.D_5_COUNT+x.D_6_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "JobTotal",Total=m.Sum(x => x.D_7_COUNT+x.D_8_COUNT) },
+                }).ToList();
+            SirdEmplotmentCounselorCardModel card = new SirdEmplotmentCounselorCardModel(sumList, objectId);
+            card.ReportName = "輔導人員數";
+            card.UnitOfMeasurement = "人";
+            if (card.HaveTargetData)
+            {
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "輔導人員");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("JobTotal")), objectId, "就業輔導人員");
             }
             return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdEmplotmentCounselorViewModel> source)
-        {
-            throw new System.NotImplementedException();
         }
     }
 }

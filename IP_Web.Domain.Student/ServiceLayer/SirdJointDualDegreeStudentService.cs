@@ -11,6 +11,8 @@ using System.Web;
 using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Interface;
+using IP_Web.Domain.Student.ServiceLayer.SampleData;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -124,43 +126,27 @@ namespace IP_Web.Domain.Student.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<SirdJointDualDegreeStudentViewModel> source, string objectId)
         {
-            IEnumerable<SirdJointDualDegreeStudentViewModel> FilterCard = FilterExecuting(Parameter, false);
-
-            SirdJointDualDegreeStudentCardModel card = new SirdJointDualDegreeStudentCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY, x.SEMESTER })
+                .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    card.CardList = (from filterdata in FilterCard
-                                     group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, filterdata.SEMESTER } into TourCard
-                                     select new SirdJointDualDegreeStudentCardModel()
-                                     {
-                                         Year = TourCard.Key.YEAR,
-                                         Semester = TourCard.Key.SEMESTER == 1 ? "上" : "下",
-                                         NativeTotalCount = TourCard.Sum(x => x.L_SubTotal),
-                                         ForeignTotalCount = TourCard.Sum(x => x.F_SubTotal),
-                                         Definition = "",
-                                     }).OrderBy(x => x.Year).OrderBy(x => x.Semester).ToList<CardModel>();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "人";
+                    new OpenDataSampleData{ Year = m.Key.YEAR,Semester= m.Key.SEMESTER== 1 ? "上" : "下", ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Total",Total=m.Sum(x => x.L_SubTotal) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR,Semester= m.Key.SEMESTER== 1 ? "上" : "下", ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Native",Total=m.Sum(x => x.F_SubTotal) },
+                }).ToList();
+
+            SirdJointDualDegreeStudentCardModel card = new SirdJointDualDegreeStudentCardModel(sumList, objectId);
+            card.ReportName = "日間學制修讀雙聯學制學生數";
+            card.UnitOfMeasurement = "人";
+            if (card.HaveTargetData)
+            {
+                card.AddSampleData(sumList.Where(x => x.Semester.Equals("上") && x.ItemType.Equals("Total")), objectId, "上學期本國學生總數");
+                card.AddSampleData(sumList.Where(x => x.Semester.Equals("上") && x.ItemType.Equals("Native")), objectId, "上學期外國學生總數");
+                card.AddSampleData(sumList.Where(x => x.Semester.Equals("下") && x.ItemType.Equals("Total")), objectId, "下學期本國學生總數");
+                card.AddSampleData(sumList.Where(x => x.Semester.Equals("下") && x.ItemType.Equals("Native")), objectId, "下學期外國學生總數");
             }
             return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdJointDualDegreeStudentViewModel> source)
-        {
-            throw new System.NotImplementedException();
         }
     }
 }

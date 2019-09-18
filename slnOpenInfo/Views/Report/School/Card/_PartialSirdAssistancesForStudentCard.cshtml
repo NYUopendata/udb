@@ -4,37 +4,31 @@
     <div class="card-body">
         <h2 class="card-title">
 
-            @if (Model.IsEmpty)
+            @if (!Model.HaveTargetData)
             {
-                <strong>獲弱勢學生助學計畫補助之受惠學生人數</strong>
+                <strong>@Model.ReportName</strong>
                 <br />
                 <span style="font-size:24px"> 無相關數據</span>
             }
             else
             {
-                <strong>@string.Format("{0}學年獲弱勢學生助學計畫補助之受惠學生人數", Model.CurrentPeriod) </strong>
+                <strong>@Model.CardTitle </strong>
                 <br />
 
             }
         </h2>
-        @if (Model.IsCombine)
+        @foreach (var item in Model.StatCardList)
         {
-            <span style="font-size:24px">受惠人數：@String.Format("{0:#,##0.#####}", Model.beneficiary) 人</span>
-            <br />
-            <span style="font-size:24px">每千名學生獲弱勢學生助學計畫補助之受惠學生人數比率：@String.Format("{0:#,##0.#####}", Model.Ratio) %</span>
-            <br />
-            if (Model.HaveStatData)
-            {
-                @Html.Partial("_PartialStatCard", Model.AnalysisList);
-            }
+            @Html.Partial("_PartialStatCard", item.AnalysisList);
         }
-        @*<p align="justify">
-                <strong>說明：</strong>
-                <br />
-                @Model.Definition
-            </p>*@
+        <p align="justify">
+            <strong>說明：</strong>
+            <br />
+            @Model.Definition
+            <br />
+        </p>
     </div>
-    @if (Model.IsEmpty.Equals(false))
+    @if (Model.HaveTargetData)
     {
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>

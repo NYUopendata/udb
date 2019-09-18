@@ -91,44 +91,18 @@ namespace IP_Web.Domain.School.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
-        {
-            IEnumerable<StatSchoolBuildingsAndAreaViewModel> FilterCard = FilterExecuting(Parameter, false);
-            StatSchoolBuildingsAndAreaCardModel card = new StatSchoolBuildingsAndAreaCardModel();
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
-                {
-                    card.CardList = (from filterdata in FilterCard
-                                     select new StatSchoolBuildingsAndAreaCardModel()
-                                     {
-                                         Year = filterdata.YEAR,
-                                         CountyName = filterdata.CITY,
-                                         Area = filterdata.SCHOOL_SPACE_AREA,
-                                         Definition = "",
-                                     }).ToList<CardModel>();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "平方公尺";
-            }
-            card.HaveStatData = true;
-            return card;
-        }
-
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<StatSchoolBuildingsAndAreaViewModel> source)
+        public CardModel BuildSampleData(IEnumerable<StatSchoolBuildingsAndAreaViewModel> source, string objectId)
         {
             var sumList = source
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .Select(m => new OpenDataSampleData { Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, Total = m.Sum(x => double.Parse(x.SCHOOL_SPACE_AREA.ToString())) })
                 .ToList().OrderBy(p => p.Total);
-            return sumList;
+            StatSchoolBuildingsAndAreaCardModel card = new StatSchoolBuildingsAndAreaCardModel(sumList, objectId);
+            card.ReportName = "校地面積";
+            card.UnitOfMeasurement = "平方公尺";
+            if (card.HaveTargetData)
+                card.AddSampleData(sumList, objectId);
+            return card;
         }
     }
 }

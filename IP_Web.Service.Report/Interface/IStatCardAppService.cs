@@ -1,4 +1,5 @@
-﻿using IP_Web.Domain.Service.Interface;
+﻿using IP_Web.Domain.Helper.ToruCard;
+using IP_Web.Domain.Service.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,5 +10,6 @@ namespace IP_Web.Service.Report.Interface
 {
     public interface IStatCardAppService<TViewModel> : IReportTourCard<TViewModel>
     {
+        CardModel GetTourCard(string Card, string Parameter);
     }
 }

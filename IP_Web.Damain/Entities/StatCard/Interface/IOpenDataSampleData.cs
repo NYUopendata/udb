@@ -10,7 +10,7 @@ namespace IP_Web.Domain.Entities.StatCard.Interface
     {
         int Year { get; set; }
         string BuildType { get; set; }
-        string IscedId { get; set; }
-        string EduSystemId { get; set; }
+        //string IscedId { get; set; }
+        //string EduSystemId { get; set; }
     }
 }

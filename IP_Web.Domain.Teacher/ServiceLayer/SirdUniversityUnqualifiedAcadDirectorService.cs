@@ -86,41 +86,24 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel GetTourCard(string Card, string Parameter)
+        public CardModel BuildSampleData(IEnumerable<SirdUniversityUnqualifiedAcadDirectorViewModel> source, string objectId)
         {
-            IEnumerable<SirdUniversityUnqualifiedAcadDirectorViewModel> FilterCard = FilterExecuting(Parameter, false);
-
-            SirdUniversityUnqualifiedAcadDirectorCardModel card = new SirdUniversityUnqualifiedAcadDirectorCardModel();
-
-            if (FilterCard.Count().Equals(0))
-                card.IsEmpty = true;
-            else
-            {
-                int Year = FilterCard.Max(x => x.YEAR);
-                FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-                if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-                    card.IsCombine = false;
-                else
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .Select(m => new OpenDataSampleData
                 {
-                    card.CardList = (from filterdata in FilterCard
-                                     group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY } into TourCard
-                                     select new SirdUniversityUnqualifiedAcadDirectorCardModel()
-                                     {
-                                         Year = TourCard.Key.YEAR,
-                                         Total = TourCard.Count(),
-                                         Definition = "",
-                                     }).OrderBy(x => x.Year).ToList<CardModel>();
-                    card.IsCombine = true;
-                }
-                card.CurrentPeriod = Year.ToString();
-                card.UnitOfMeasurement = "人";
-            }
-            return card;
-        }
+                    Year = m.Key.YEAR,
+                    ObjectId = m.Key.UNIVERSITY_KEY,
+                    Total = m.Count()
+                })
+                .ToList().OrderBy(p => p.Total);
 
-        public IEnumerable<OpenDataSampleData> BuildSampleData(IEnumerable<SirdUniversityUnqualifiedAcadDirectorViewModel> source)
-        {
-            throw new System.NotImplementedException();
+            SirdUniversityUnqualifiedAcadDirectorCardModel card = new SirdUniversityUnqualifiedAcadDirectorCardModel(sumList, objectId);
+            card.ReportName = "學校學術主管不符合聘任資格統計";
+            card.UnitOfMeasurement = "人";
+            if (card.HaveTargetData)
+                card.AddSampleData(sumList, objectId);
+            return card;
         }
     }
 }
