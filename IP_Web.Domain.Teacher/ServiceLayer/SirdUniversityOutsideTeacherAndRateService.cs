@@ -102,7 +102,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             card.ReportName = "編制外專任教師數及其比率";
             card.UnitOfMeasurement = "%";
             if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId);
+                card.AddSampleData(sumList, objectId, "比率");
             return card;
         }
     }

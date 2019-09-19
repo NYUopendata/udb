@@ -120,9 +120,6 @@
     <Compile Include="ServiceLayer\PageParameter\StatUniversityRegularTeacherParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatUniversityRegularTeacherYearRatioParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatUniversityTeacherStudentRatioParameterRequest.cs" />
-    <Compile Include="ServiceLayer\SampleData\SirdEmplotmentCounselorSampleData.cs" />
-    <Compile Include="ServiceLayer\SampleData\SirdUniversityFullTeacherLvUpAndRateSampleData.cs" />
-    <Compile Include="ServiceLayer\SampleData\UniversityRegularTeacherClassHourSampleData.cs" />
     <Compile Include="ServiceLayer\SirdEmplotmentCounselorService.cs" />
     <Compile Include="ServiceLayer\SirdRegularResearchersService.cs" />
     <Compile Include="ServiceLayer\SirdRegularTeacherClassHourService.cs" />

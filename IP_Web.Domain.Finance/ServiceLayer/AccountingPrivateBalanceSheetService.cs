@@ -99,7 +99,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             card.ReportName = "負債占總資產比率";
             card.UnitOfMeasurement = "%";
             if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId);
+                card.AddSampleData(sumList, objectId, "比率");
             return card;
         }
     }

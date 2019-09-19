@@ -13,6 +13,8 @@ namespace IP_Web.Domain.Entities.StatCard
 {
     public class OpenDataStatCard : IOpenDataStatCard
     {
+        public string StatCardId { get; set; }
+        public string StatCardName { get; set; }
         private int _currentYear { get; set; }
         public int CurrentYear => _currentYear;
         private bool _haveTargetData { get; set; }
@@ -40,7 +42,6 @@ namespace IP_Web.Domain.Entities.StatCard
 
         public OpenDataStatCard(IEnumerable<IOpenDataSampleData> originSouce, string currentObjectId)
         {
-            cardInfo = new StatCardInfo();
             _originSouce = originSouce;
             //_cardType = cardType;
             _currentObjectId = currentObjectId;
@@ -169,13 +170,16 @@ namespace IP_Web.Domain.Entities.StatCard
         {
             Dictionary<string, double> currentSource = CurrentYearSource.Where(x => x.Key.Contains(_currentObjectId)).ToDictionary(x => x.Key, x => x.Value);
             Dictionary<string, double> lastYearSource = LastYearSource.Where(x => x.Key.Contains(_currentObjectId)).ToDictionary(x => x.Key, x => x.Value);
-            Dictionary<string, double> lastYearSum = new Dictionary<string, double>
+            if (lastYearSource.Count() > 0 && currentSource.Count() > 0)
+            {
+                Dictionary<string, double> lastYearSum = new Dictionary<string, double>
             {
                 { "成長率", lastYearSource.Values.Sum() }
             };
 
-            GrowthRate growthRate = new GrowthRate(currentSource, lastYearSum, CurrentObjectId);
-            AnalysisList.Add(growthRate);
+                GrowthRate growthRate = new GrowthRate(currentSource, lastYearSum, CurrentObjectId);
+                AnalysisList.Add(growthRate);
+            }
         }
 
         public void AddRanking()

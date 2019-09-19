@@ -93,7 +93,7 @@ namespace IP_Web.Domain.School.ServiceLayer
             card.ReportName = "學校自籌助學措施之金額";
             card.UnitOfMeasurement = "元";
             if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId);
+                card.AddSampleData(sumList, objectId, "金額");
             return card;
         }
     }

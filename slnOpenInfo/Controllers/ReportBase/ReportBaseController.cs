@@ -19,6 +19,7 @@ using System.IO;
 using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Service.Report.Interface;
+using IP_Web.Domain.Entities.StatStatisticalAnalysis.Interface;
 
 namespace OpenData.Controllers.ReportBase
 {
@@ -179,6 +180,7 @@ namespace OpenData.Controllers.ReportBase
             List<string> Period = new List<string> { card.CurrentPeriod };
             Param.Year = Period.ToArray();
             string jsonParameter = JsonConvert.SerializeObject(Param);
+            TempData["StatDataAnalysis"] = card.StatCardList;
             if (card != null)
             {
                 card.ControllerName = this.ControllerName;
@@ -197,6 +199,11 @@ namespace OpenData.Controllers.ReportBase
             FormModel.PageSize = Param.PageSize;
             FormModel.FilterParameters = Parameter;
             return View("TourReportBasePage", FormModel);
+        }
+
+        public ActionResult AnalysisList(IEnumerable<IStatDataAnalysis> statDataAnalysis)
+        {
+            return PartialView("_PartialStatAnalysis", statDataAnalysis);
         }
 
         [PagingAttribute]

@@ -139,7 +139,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
             card.ReportName = "申請延長修業年限因素之學生人數";
             card.UnitOfMeasurement = "人";
             if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId);
+                card.AddSampleData(sumList, objectId, "學生數");
             return card;
         }
     }

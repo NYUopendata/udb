@@ -151,6 +151,12 @@
             </div>
         </div>
     </article>
+    <div class="modal fade" id="CardModal" role="dialog">
+        <div class="modal-dialog modal-lg" id="CardModalDialog">
+            <div class="modal-content" id='CardModalContent'>
+            </div>
+        </div>
+    </div>
 }
 
 @section scripts
@@ -181,5 +187,49 @@
         })
 		//handlebutton();
         });
+
+            function handlebutton() {
+        $("a[data-modal]").on("click", function (e) {
+            // hide dropdown if any (this is used wehen invoking modal from link in bootstrap dropdown )
+            //$(e.target).closest('.btn-group').children('.dropdown-toggle').dropdown('toggle');
+            e.preventDefault();
+            $("#CardModalDialog").show();
+            $('#CardModalContent').load(this.href, function () {
+                $('#CardModal').modal({
+                    backdrop: true,
+                    keyboard: true,
+                }, 'show');
+                $("#CardModal").on('hidden.bs.modal', function () {
+                    $("#CardModalDialog").removeAttr("style").hide();
+                    //$("#EditFormModalDialog").attr("style", "display:none");
+                });
+                bindForm(this);
+
+            });
+            return false;
+        });
+        }
+        function bindForm(dialog) {
+            $('form', dialog).submit(function () {
+                var test = $(this).serialize();
+                $.ajax({
+                    url: this.action,
+                    type: this.method,
+                    data: $(this).serialize(),
+                    success: function (result) {
+                        if (result.success) {
+                            $('#CardModal').modal('hide');
+                            window.location.href = result.url;
+                            //$('#replacetarget').load(result.url);
+                            //  Load data from the server and place the returned HTML into the matched element
+                        } else {
+                            $('#CardModalContent').html(result);
+                            bindForm(dialog);
+                        }
+                    }
+                });
+                return false;
+            });
+        }
     </script>
 }

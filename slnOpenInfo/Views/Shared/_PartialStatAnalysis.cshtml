@@ -1,24 +1,45 @@
 ﻿@using IP_Web.Domain.Entities.StatStatisticalAnalysis.Interface
-@model  IEnumerable<IStatDataAnalysis>
+@using IP_Web.Domain.Entities.StatCard
+@model OpenDataStatCard
+@*@model  IEnumerable<IStatDataAnalysis>*@
 
-@foreach (var item in Model)
-{
-    if (item.Name.Equals("成長率"))
-    {
-        if (item.StatisticalAnalysis > 0)
-        {
-            <span style="font-size:24px;color:red">@item.Name：@item.StatisticalAnalysis  </span>
-            <br />
-        }
-        else
-        {
-            <span style="font-size:24px;color:green">@item.Name：@item.StatisticalAnalysis </span>
-            <br />
-        }
-    }
-    else
-    {
-        <span style="font-size:24px;">@item.Name：@item.StatisticalAnalysis  </span>
-        <br />
-    }
-}
+<div id='@Model.StatCardId' class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h2 class="modal-title">
+                    <strong>@Model.StatCardName</strong>
+                </h2>
+            </div>
+            <div class="modal-body">
+                @foreach (var item in Model.AnalysisList)
+                {
+                    if (item.Name.Equals("成長率"))
+                    {
+                        if (item.StatisticalAnalysis > 0)
+                        {
+                            <span style="font-size:24px;color:red">@item.Name：@item.StatisticalAnalysis  </span>
+                            <br />
+                        }
+                        else
+                        {
+                            <span style="font-size:24px;color:green">@item.Name：@item.StatisticalAnalysis </span>
+                            <br />
+                        }
+                    }
+                    else
+                    {
+                        <span style="font-size:24px;">@item.Name：@item.StatisticalAnalysis  </span>
+                        <br />
+                    }
+                }
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

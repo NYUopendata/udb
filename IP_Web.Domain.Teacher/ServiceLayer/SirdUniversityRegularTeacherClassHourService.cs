@@ -11,7 +11,6 @@ using IP_Web.Domain.Teacher.ServiceLayer.ToruCard;
 using System.Web;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Entities.StatCard;
-using IP_Web.Domain.Teacher.ServiceLayer.SampleData;
 using System;
 using System.Linq.Expressions;
 

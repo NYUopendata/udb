@@ -6,7 +6,6 @@ using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Student.OpenData;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Student.ServiceLayer.PageParameter;
-using IP_Web.Domain.Student.ServiceLayer.SampleData;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using System.Collections.Generic;

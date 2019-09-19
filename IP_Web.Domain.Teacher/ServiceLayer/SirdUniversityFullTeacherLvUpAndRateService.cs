@@ -10,7 +10,6 @@ using System.Web;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Teacher.ServiceLayer.ToruCard;
-using IP_Web.Domain.Teacher.ServiceLayer.SampleData;
 using IP_Web.Domain.Entities.StatCard;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer

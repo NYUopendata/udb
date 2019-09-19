@@ -11,8 +11,6 @@ using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using System.Web;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Entities.StatCard;
-using IP_Web.Domain.Entities.StatCard.Interface;
-using IP_Web.Domain.Student.ServiceLayer.SampleData;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -126,9 +124,11 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     new OpenDataSampleData{ Year = m.Key.YEAR,Semester= m.Key.SEMESTER== 1 ? "上" : "下", ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "UnexpiredTerm",Total=m.Sum(x => x.D_10_COUNT) },
                 }).ToList();
 
-            SirdContinuingEducationAndExchangeStudentCardModel card = new SirdContinuingEducationAndExchangeStudentCardModel(sumList, objectId);
-            card.ReportName = "日間學制本國學生出國進修交流人數";
-            card.UnitOfMeasurement = "人";
+            SirdContinuingEducationAndExchangeStudentCardModel card = new SirdContinuingEducationAndExchangeStudentCardModel(sumList, objectId)
+            {
+                ReportName = "日間學制本國學生出國進修交流人數",
+                UnitOfMeasurement = "人"
+            };
             if (card.HaveTargetData)
             {
                 card.AddSampleData(sumList.Where(x => x.Semester.Equals("上") && x.ItemType.Equals("ExpiredTerm")), objectId, "上學期至少1學期(修讀學分)以上");

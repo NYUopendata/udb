@@ -88,8 +88,18 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Surplus",Total=m.Sum(x => double.Parse(x.SURPLUS_OR_DEFICIT.ToString())) },
-                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "AccumulatedSurplus",Total=m.Sum(x => double.Parse(x.ACCUMULATION_SURPLUS_OR_DEFICIT.ToString())) },
+                    new OpenDataSampleData{
+                        Year = m.Key.YEAR
+                    , ObjectId = m.Key.UNIVERSITY_KEY
+                    , ItemType = "Surplus"
+                    ,Total=m.Sum(x => double.Parse(x.SURPLUS_OR_DEFICIT.ToString()))
+                    },
+                    new OpenDataSampleData{
+                        Year = m.Key.YEAR
+                    , ObjectId = m.Key.UNIVERSITY_KEY
+                    , ItemType = "AccumulatedSurplus"
+                    ,Total=m.Sum(x => double.Parse(x.ACCUMULATION_SURPLUS_OR_DEFICIT.ToString()=="..."?(0).ToString():x.ACCUMULATION_SURPLUS_OR_DEFICIT.ToString() ))
+                    },
                 }).ToList();
             AccountingPrivateBalanceOfPaymentsCardModel card = new AccountingPrivateBalanceOfPaymentsCardModel(sumList, objectId);
             card.ReportName = "收支餘絀情形";

@@ -119,7 +119,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
             card.ReportName = "學校建立跨國學位合作（雙聯學制）之校數";
             card.UnitOfMeasurement = "校";
             if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId);
+                card.AddSampleData(sumList, objectId, "合作校數");
             return card;
         }
     }

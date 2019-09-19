@@ -11,8 +11,6 @@ using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using System.Web;
 using IP_Web.Domain.Entities.StatCard;
-using IP_Web.Domain.Entities.StatCard.Interface;
-using IP_Web.Domain.Student.ServiceLayer.SampleData;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {

@@ -1,9 +1,15 @@
 ﻿@using IP_Web.Domain.Helper.ToruCard;
+@using IP_Web.Domain.Entities.StatStatisticalAnalysis.Interface
+@using OpenData.Helpers
 @model CardModel
 <div class="card h-100">
     <div class="card-body">
+        <br />
+        @if (!string.IsNullOrEmpty(Model.AlertMessage))
+        {
+        <strong class="alert alert-danger" role="alert"> <i class="fa fa-exclamation-triangle fa-1x"></i> @Model.AlertMessage</strong>
+        }
         <h2 class="card-title">
-
             @if (!Model.HaveTargetData)
             {
                 <strong>@Model.ReportName</strong>
@@ -14,23 +20,61 @@
             {
                 <strong>@Model.CardTitle </strong>
                 <br />
+
+
             }
         </h2>
-        <span style="font-size:24px">計量單位：@Model.UnitOfMeasurement</span>
+
+        <span style="font-size:24px">統計單位：@Model.UnitOfMeasurement</span>
         <br />
+        @{ int i = 1;}
         @foreach (var item in Model.StatCardList)
         {
-
+            item.StatCardId = string.Format("Card{0}{1}", Model.ReportName, i);
+            item.StatCardName = Model.ReportName;
             if (Model.IsMutiTarget)
             {
                 <span style="font-size:24px">    @item.TargetName：@String.Format("{0:#,##0.#####}", item.CardInfo.Total) </span>
-                @Html.Partial("_PartialStatAnalysis", item.AnalysisList);
+                if (item.CardInfo.Total > 0)
+                {
+                    <button type="button" class="glyphicon glyphicon-stats" data-toggle="modal" data-target="#@item.StatCardId" data - targeturl="@Url.Action("AnalysisList", new { AnalysisList = item.AnalysisList })"></button>
+                    @Html.Partial("_PartialStatAnalysis", item);
+                }
+                <br />
             }
             else
             {
-                @Html.Partial("_PartialStatAnalysis", item.AnalysisList);
-            }
+                @*<span style="font-size:24px">    @item.TargetName：@String.Format("{0:#,##0.#####}", item.CardInfo.Total) </span>*@
+                if (item.CardInfo.Total > 0)
+                {
+                    @*<button type="button" class="glyphicon glyphicon-stats" data-toggle="modal" data-target="#@item.StatCardId"></button>*@
 
+                    foreach (var subItem in item.AnalysisList)
+                    {
+                        if (subItem.Name.Equals("成長率"))
+                        {
+                            if (subItem.StatisticalAnalysis > 0)
+                            {
+                                <span style="font-size:24px;color:red">@subItem.Name：@subItem.StatisticalAnalysis  @subItem.UnitOfMeasurement</span>
+                                <br />
+                            }
+                            else
+                            {
+                                <span style="font-size:24px;color:green">@subItem.Name：@subItem.StatisticalAnalysis @subItem.UnitOfMeasurement </span>
+                                <br />
+                            }
+                        }
+                        else
+                        {
+                            <span style="font-size:24px;">@subItem.Name：@subItem.StatisticalAnalysis  </span>
+                            <br />
+                        }
+                    }
+                    @*@Html.Partial("_PartialStatAnalysis", item);*@
+                }
+                <br />
+            }
+            i++;
         }
         <p align="justify">
             <strong> 說明：</strong>
@@ -49,6 +93,5 @@
 @section scripts
 {
     <script type="text/javascript">
-
     </script>
 }

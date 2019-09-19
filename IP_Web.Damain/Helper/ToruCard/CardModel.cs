@@ -29,6 +29,8 @@ namespace IP_Web.Domain.Helper.ToruCard
         public string CurrentObjectId => _currentObjectId;
         private string _currentObjectId { get; set; }
 
+        public string AlertMessage { get; set; }
+
         public string CardTitle
         {
             get
@@ -66,10 +68,10 @@ namespace IP_Web.Domain.Helper.ToruCard
 
         public void AddSampleData(IEnumerable<IOpenDataSampleData> sample, string objectId, string targetName)
         {
-            if (StatCardList.Count > 1)
-                _isMutiTarget = true;
             OpenDataStatCard statCard = new OpenDataStatCard(sample, objectId, targetName);
             StatCardList.Add(statCard);
+            if (StatCardList.Count > 1)
+                _isMutiTarget = true;
         }
     }
 }
