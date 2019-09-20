@@ -262,28 +262,14 @@
                                                         {
                                                             if (PublicReg.BUILD_TYPE == "Public" && PublicReg.UNIVERSITY_TYPE == "Reg")
                                                             {
-                                                                if (PublicReg.UNIVERSITY_CHT_NAME == "國立清華大學")
-                                                                {
-                                                                    <li>
-                                                                        @Html.ActionLink("國立清華大學(合併竹教大)", "StatCardList", "OpenData", new {
-                                                                       CardType = "University",
-                                                                       UNIVERSITY_KEY = PublicReg.UNIVERSITY_KEY,
-                                                                       UNIVERSITY_ID = PublicReg.STAT_UNIVERSITY_ID
-                                                                       , UNIVERSITY_NAME = "國立清華大學(合併竹教大)"
-                                                                   }, new { title = "國立清華大學(合併竹教大)" })
-                                                                    </li>
-                                                                }
-                                                                else
-                                                                {
-                                                                    <li>
-                                                                        @Html.ActionLink(PublicReg.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new {
-                                                                       CardType = "University",
-                                                                       UNIVERSITY_KEY = PublicReg.UNIVERSITY_KEY,
-                                                                       UNIVERSITY_ID = PublicReg.STAT_UNIVERSITY_ID,
-                                                                       UNIVERSITY_NAME = PublicReg.UNIVERSITY_CHT_NAME
-                                                                   }, new { title = PublicReg.UNIVERSITY_CHT_NAME })
-                                                                    </li>
-                                                                }
+                                                                <li>
+                                                                    @Html.ActionLink(PublicReg.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new {
+                                                                   CardType = "University",
+                                                                   UNIVERSITY_KEY = PublicReg.UNIVERSITY_KEY,
+                                                                   UNIVERSITY_ID = PublicReg.STAT_UNIVERSITY_ID,
+                                                                   UNIVERSITY_NAME = PublicReg.UNIVERSITY_CHT_NAME
+                                                               }, new { title = PublicReg.UNIVERSITY_CHT_NAME })
+                                                                </li>
                                                             }
                                                         }
                                                     </ul>
