@@ -6,14 +6,18 @@ using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
 using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
     public class StatUniversityTeacherStudentRatioController : ReportBaseController<StatUniversityTeacherStudentRatioViewModel>
     {
-        public StatUniversityTeacherStudentRatioController(IStatUniversityTeacherStudentRatioService statUniversityTeacherStudentRatioService)
-            : base(new ReadOnlyAppReportService<StatUniversityTeacherStudentRatioViewModel>(statUniversityTeacherStudentRatioService)
-                   , new StatCardAppService<StatUniversityTeacherStudentRatioViewModel>(statUniversityTeacherStudentRatioService))
+        public StatUniversityTeacherStudentRatioController(
+            IStatUniversityTeacherStudentRatioService statUniversityTeacherStudentRatioService
+            , IReadOnlyAppService<StatUniversityTeacherStudentRatioViewModel> readOnlyReportService
+            , IStatCardAppService<StatUniversityTeacherStudentRatioViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

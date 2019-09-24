@@ -1,19 +1,21 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Student.ServiceLayer;
 using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
-using IP_Web.Service.Report;
+using IP_Web.Domain.Student.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class SirdUniversityStudentOutsideSchoolTrainingController : ReportBaseController<SirdUniversityStudentOutsideSchoolTrainingViewModel>
     {
-        public SirdUniversityStudentOutsideSchoolTrainingController()
-             : base(new ReadOnlyAppReportService<SirdUniversityStudentOutsideSchoolTrainingViewModel>(new SirdUniversityStudentOutsideSchoolTrainingService()))
+        public SirdUniversityStudentOutsideSchoolTrainingController(
+            ISirdUniversityStudentOutsideSchoolTrainingService sirdUniversityStudentOutsideSchoolTrainingService
+            , IReadOnlyAppService<SirdUniversityStudentOutsideSchoolTrainingViewModel> readOnlyReportService)
+             : base(readOnlyReportService)
         {
         }
 

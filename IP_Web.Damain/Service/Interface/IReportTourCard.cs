@@ -1,6 +1,4 @@
 ﻿using IP_Web.Domain.Entities.StatCard;
-using IP_Web.Domain.Entities.StatCard.Interface;
-using IP_Web.Domain.Helper.ToruCard;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +11,7 @@ namespace IP_Web.Domain.Service.Interface
     {
         //CardModel GetTourCard(string Card, string Parameter);
 
-        CardModel BuildSampleData(IEnumerable<TViewModel> source, string objectId);
+        StatCardModel BuildSampleData(IEnumerable<TViewModel> source, string objectId);
 
         //CardModel SetCardModel(OpenDataStatCard statCard);
     }

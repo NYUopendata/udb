@@ -1,4 +1,4 @@
-﻿using IP_Web.Domain.Helper.ToruCard;
+﻿using IP_Web.Domain.Entities.StatCard;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.School.ServiceLayer.ToruCard
 {
-    public class SirdCoursesAndRatioCardModel : CardModel
+    public class SirdCoursesAndRatioCardModel : StatCardModel
     {
         public int Year;
         public int CourseTotalCount;

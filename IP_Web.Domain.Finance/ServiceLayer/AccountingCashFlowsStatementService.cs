@@ -1,6 +1,5 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.Finance.OpenData;
-using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.PageParameter;
@@ -11,6 +10,7 @@ using System.Linq;
 using System.Web;
 using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Sample;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
@@ -103,7 +103,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel BuildSampleData(IEnumerable<AccountingCashFlowsStatementViewModel> source, string objectId)
+        public StatCardModel BuildSampleData(IEnumerable<AccountingCashFlowsStatementViewModel> source, string objectId)
         {
             var sumList = source
                 .Where(x => x.BUILD_TYPE_ID.Equals("Public"))

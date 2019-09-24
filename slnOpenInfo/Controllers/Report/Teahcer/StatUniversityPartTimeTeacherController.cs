@@ -3,16 +3,18 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using IP_Web.Service.Report;
 using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
     public class StatUniversityPartTimeTeacherController : ReportBaseController<StatUniversityPartTimeTeacherViewModel>
     {
-        public StatUniversityPartTimeTeacherController(IStatUniversityPartTimeTeacherService statUniversityPartTimeTeacherService)
-            : base(new ReadOnlyAppReportService<StatUniversityPartTimeTeacherViewModel>(statUniversityPartTimeTeacherService))
+        public StatUniversityPartTimeTeacherController(
+            IStatUniversityPartTimeTeacherService statUniversityPartTimeTeacherService
+            , IReadOnlyAppService<StatUniversityPartTimeTeacherViewModel> readOnlyReportService)
+            : base(readOnlyReportService)
         {
         }
 

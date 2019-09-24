@@ -3,17 +3,19 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using IP_Web.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Finance
 {
     public class AccountingPrivateCurrentExpenditureController : ReportBaseController<AccountingPrivateCurrentExpenditureViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public AccountingPrivateCurrentExpenditureController(IAccountingPrivateCurrentExpenditureService accountingPrivateCurrentExpenditureService)
-            : base(new ReadOnlyAppReportService<AccountingPrivateCurrentExpenditureViewModel>(accountingPrivateCurrentExpenditureService)
-                  , new StatCardAppService<AccountingPrivateCurrentExpenditureViewModel>(accountingPrivateCurrentExpenditureService))
+        public AccountingPrivateCurrentExpenditureController(
+            IAccountingPrivateCurrentExpenditureService accountingPrivateCurrentExpenditureService
+          , IReadOnlyAppService<AccountingPrivateCurrentExpenditureViewModel> readOnlyReportService
+            , IStatCardAppService<AccountingPrivateCurrentExpenditureViewModel> statCardAppService) : base(readOnlyReportService, statCardAppService)
         {
         }
 

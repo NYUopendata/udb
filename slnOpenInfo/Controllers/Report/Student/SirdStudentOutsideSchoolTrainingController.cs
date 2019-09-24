@@ -7,13 +7,17 @@ using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Service.Report;
+using IP_Web.Domain.Student.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class SirdStudentOutsideSchoolTrainingController : ReportBaseController<SirdStudentOutsideSchoolTrainingViewModel>
     {
-        public SirdStudentOutsideSchoolTrainingController()
-            : base(new ReadOnlyAppReportService<SirdStudentOutsideSchoolTrainingViewModel>(new SirdStudentOutsideSchoolTrainingService()))
+        public SirdStudentOutsideSchoolTrainingController(
+            ISirdStudentOutsideSchoolTrainingService sirdStudentOutsideSchoolTrainingService
+            , IReadOnlyAppService<SirdStudentOutsideSchoolTrainingViewModel> readOnlyReportService)
+            : base(readOnlyReportService)
         {
         }
 

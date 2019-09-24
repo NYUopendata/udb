@@ -5,14 +5,17 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
 
 namespace OpenData.Controllers.Report.Finance
 {
     public class AccountingPrivateFinancialStatusFollowUpController : ReportBaseController<AccountingPrivateFinancialStatusFollowUpViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public AccountingPrivateFinancialStatusFollowUpController(IAccountingPrivateFinancialStatusFollowUpService accountingPrivateFinancialStatusFollowUpService)
-            : base(new ReadOnlyAppReportService<AccountingPrivateFinancialStatusFollowUpViewModel>(accountingPrivateFinancialStatusFollowUpService))
+        public AccountingPrivateFinancialStatusFollowUpController(
+            IAccountingPrivateFinancialStatusFollowUpService accountingPrivateFinancialStatusFollowUpService
+            , IReadOnlyAppService<AccountingPrivateFinancialStatusFollowUpViewModel> readOnlyReportService)
+            : base(readOnlyReportService)
         {
         }
 

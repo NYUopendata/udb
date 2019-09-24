@@ -3,9 +3,10 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using IP_Web.Service.Report;
 using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 //建構Test
 
@@ -14,9 +15,11 @@ namespace OpenData.Controllers.Report.Teahcer
     public class SirdUniversityOutsideTeacherAndRateController : ReportBaseController<SirdUniversityOutsideTeacherAndRateViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdUniversityOutsideTeacherAndRateController(ISirdUniversityOutsideTeacherAndRateService sirdUniversityOutsideTeacherAndRateService)
-           : base(new ReadOnlyAppReportService<SirdUniversityOutsideTeacherAndRateViewModel>(sirdUniversityOutsideTeacherAndRateService)
-                 , new StatCardAppService<SirdUniversityOutsideTeacherAndRateViewModel>(sirdUniversityOutsideTeacherAndRateService))
+        public SirdUniversityOutsideTeacherAndRateController(
+            ISirdUniversityOutsideTeacherAndRateService sirdUniversityOutsideTeacherAndRateService
+            , IReadOnlyAppService<SirdUniversityOutsideTeacherAndRateViewModel> readOnlyReportService
+            , IStatCardAppService<SirdUniversityOutsideTeacherAndRateViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

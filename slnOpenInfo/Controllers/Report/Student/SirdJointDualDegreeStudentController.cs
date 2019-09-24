@@ -7,13 +7,18 @@ using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Service.Report;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class SirdJointDualDegreeStudentController : ReportBaseController<SirdJointDualDegreeStudentViewModel>
     {
-        public SirdJointDualDegreeStudentController(ISirdJointDualDegreeStudentService sirdJointDualDegreeStudentService)
-            : base(new ReadOnlyAppReportService<SirdJointDualDegreeStudentViewModel>(sirdJointDualDegreeStudentService), new StatCardAppService<SirdJointDualDegreeStudentViewModel>(sirdJointDualDegreeStudentService))
+        public SirdJointDualDegreeStudentController(
+            ISirdJointDualDegreeStudentService sirdJointDualDegreeStudentService
+            , IReadOnlyAppService<SirdJointDualDegreeStudentViewModel> readOnlyReportService
+            , IStatCardAppService<SirdJointDualDegreeStudentViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

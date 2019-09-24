@@ -1,6 +1,5 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.Finance.OpenData;
-using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.PageParameter;
@@ -11,10 +10,11 @@ using System.Linq;
 using System.Web;
 using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Sample;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
-    public class AccountingPrivateTuitionsFeesIncomeService : ReadOnlyReportService<AccountingTuitionsFeesIncomeViewModel, OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW>, IAccountingPrivateTuitionsFeesIncomeService
+    public class AccountingPrivateTuitionsFeesIncomeService : ReadOnlyReportService<AccountingPrivateTuitionsFeesIncomeViewModel, OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW>, IAccountingPrivateTuitionsFeesIncomeService
     {
         public AccountingPrivateTuitionsFeesIncomeService() : base(new AccountingTuitionsFeesIncome())
         {
@@ -54,7 +54,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        public override IEnumerable<AccountingTuitionsFeesIncomeViewModel> FilterExecuting(string Parameter, bool IsAudit)
+        public override IEnumerable<AccountingPrivateTuitionsFeesIncomeViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             if (IsAudit)
                 AddCondition(x => x.ACTIVE.Equals("N"));
@@ -81,7 +81,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel BuildSampleData(IEnumerable<AccountingTuitionsFeesIncomeViewModel> source, string objectId)
+        public StatCardModel BuildSampleData(IEnumerable<AccountingPrivateTuitionsFeesIncomeViewModel> source, string objectId)
         {
             var sumList = source
                 .Where(x => x.BUILD_TYPE_ID.Equals("Private"))

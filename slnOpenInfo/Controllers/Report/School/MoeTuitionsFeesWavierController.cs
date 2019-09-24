@@ -3,17 +3,20 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.School.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using IP_Web.Service.Report;
 using IP_Web.Domain.School.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.School
 {
     public class MoeTuitionsFeesWavierController : ReportBaseController<MoeTuitionsFeesWavierViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public MoeTuitionsFeesWavierController(IMoeTuitionsFeesWavierService moeTuitionsFeesWavierService)
-              : base(new ReadOnlyAppReportService<MoeTuitionsFeesWavierViewModel>(moeTuitionsFeesWavierService)
-                    , new StatCardAppService<MoeTuitionsFeesWavierViewModel>(moeTuitionsFeesWavierService))
+        public MoeTuitionsFeesWavierController(
+            IMoeTuitionsFeesWavierService moeTuitionsFeesWavierService
+            , IReadOnlyAppService<MoeTuitionsFeesWavierViewModel> readOnlyReportService
+            , IStatCardAppService<MoeTuitionsFeesWavierViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

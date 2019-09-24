@@ -1,4 +1,5 @@
-﻿using IP_Web.Domain.Entities.StatCard.Interface;
+﻿using IP_Web.Domain.Entities.StatCard.Sample.Interface;
+using IP_Web.Domain.Entities.StatCard.StatCardItem.Interface;
 using IP_Web.Domain.Entities.StatStatisticalAnalysis;
 using IP_Web.Domain.Entities.StatStatisticalAnalysis.Interface;
 using System;
@@ -9,7 +10,7 @@ using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Domain.Entities.StatCard
+namespace IP_Web.Domain.Entities.StatCard.StatCardItem
 {
     public class OpenDataStatCard : IOpenDataStatCard
     {
@@ -24,8 +25,8 @@ namespace IP_Web.Domain.Entities.StatCard
 
         public string TargetName => _targetName;
         private string _targetName { get; set; }
-        public OpenDataStatCardType CardType => _cardType;
-        private OpenDataStatCardType _cardType { get; set; }
+        public StatCardType CardType => _cardType;
+        private StatCardType _cardType { get; set; }
         private readonly IEnumerable<IOpenDataSampleData> _originSouce;
         public Dictionary<string, double> CurrentYearSource => _currentYearSource;
         private Dictionary<string, double> _currentYearSource { get; set; }
@@ -56,7 +57,7 @@ namespace IP_Web.Domain.Entities.StatCard
             Initial();
         }
 
-        public OpenDataStatCard(IEnumerable<IOpenDataSampleData> originSouce, OpenDataStatCardType cardType, string currentObjectId)
+        public OpenDataStatCard(IEnumerable<IOpenDataSampleData> originSouce, StatCardType cardType, string currentObjectId)
         {
             _originSouce = originSouce;
             _cardType = cardType;
@@ -64,7 +65,7 @@ namespace IP_Web.Domain.Entities.StatCard
             Initial();
         }
 
-        public OpenDataStatCard(IEnumerable<IOpenDataSampleData> originSouce, OpenDataStatCardType cardType, string currentObjectId, string targetName)
+        public OpenDataStatCard(IEnumerable<IOpenDataSampleData> originSouce, StatCardType cardType, string currentObjectId, string targetName)
         {
             _originSouce = originSouce;
             _targetName = targetName;

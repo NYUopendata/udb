@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using IP_Web.Domain.Entities.StatCard.Interface;
-using IP_Web.Domain.Helper.ToruCard;
+using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Sample.Interface;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer.ToruCard
 {
-    public class UniversityRegularTeacherClassHourCardModel : CardModel
+    public class UniversityRegularTeacherClassHourCardModel : StatCardModel
     {
         public UniversityRegularTeacherClassHourCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId) : base(origenalSampleSource, objectId)
         {

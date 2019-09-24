@@ -1,5 +1,5 @@
-﻿using IP_Web.Domain.Entities.StatCard.Interface;
-using IP_Web.Domain.Helper.ToruCard;
+﻿using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Sample.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.School.ServiceLayer.ToruCard
 {
-    public class SirdGraduateEarnCardModel : CardModel
+    public class SirdGraduateEarnCardModel : StatCardModel
     {
         public SirdGraduateEarnCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId) : base(origenalSampleSource, objectId)
         {

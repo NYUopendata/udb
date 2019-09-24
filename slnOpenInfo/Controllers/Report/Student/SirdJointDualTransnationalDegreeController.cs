@@ -5,16 +5,19 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
-using IP_Web.Service.Report;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class SirdJointDualTransnationalDegreeController : ReportBaseController<SirdJointDualTransnationalDegreeViewModel>
     {
-        public SirdJointDualTransnationalDegreeController(ISirdJointDualTransnationalDegreeService sirdJointDualTransnationalDegreeService)
-              : base(new ReadOnlyAppReportService<SirdJointDualTransnationalDegreeViewModel>(sirdJointDualTransnationalDegreeService)
-                    , new StatCardAppService<SirdJointDualTransnationalDegreeViewModel>(sirdJointDualTransnationalDegreeService))
+        public SirdJointDualTransnationalDegreeController(
+            ISirdJointDualTransnationalDegreeService sirdJointDualTransnationalDegreeService
+            , IReadOnlyAppService<SirdJointDualTransnationalDegreeViewModel> readOnlyReportService
+            , IStatCardAppService<SirdJointDualTransnationalDegreeViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

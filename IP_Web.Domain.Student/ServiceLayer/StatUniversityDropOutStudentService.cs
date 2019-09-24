@@ -6,7 +6,6 @@ using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Student.ServiceLayer.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;

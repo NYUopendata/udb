@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using IP_Web.Domain.Entities.StatCard.Interface;
-using IP_Web.Domain.Helper.ToruCard;
+using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Sample.Interface;
 
 namespace IP_Web.Domain.Research.ServiceLayer.ToruCard
 {
-    public class SirdIndustryCooperativeResearchProjectCardModel : CardModel
+    public class SirdIndustryCooperativeResearchProjectCardModel : StatCardModel
     {
         public SirdIndustryCooperativeResearchProjectCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId) : base(origenalSampleSource, objectId)
         {

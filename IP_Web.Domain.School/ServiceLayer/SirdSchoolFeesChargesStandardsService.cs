@@ -8,7 +8,6 @@ using IP_Web.Domain.School.ServiceLayer.PageParameter;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.School.ServiceLayer.ToruCard;
 using IP_Web.Domain.Entities.StatCard;
 
@@ -112,7 +111,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         //    return card;
         //}
 
-        public CardModel BuildSampleData(IEnumerable<SirdSchoolFeesChargesStandardsViewModel> source, string objectId)
+        public StatCardModel BuildSampleData(IEnumerable<SirdSchoolFeesChargesStandardsViewModel> source, string objectId)
         {
             SirdSchoolFeesChargesStandardsCardModel card = new SirdSchoolFeesChargesStandardsCardModel();
             //if (source.Count().Equals(0))

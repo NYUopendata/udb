@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Domain.Entities.StatCard.Interface
+namespace IP_Web.Domain.Entities.StatCard.Sample.Interface
 {
     public interface IOpenDataSampleData : ISampleData
     {

@@ -1,11 +1,11 @@
-﻿using IP_Web.Domain.Entities.StatCard.Interface;
-using IP_Web.Domain.Helper.ToruCard;
+﻿using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Sample.Interface;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace IP_Web.Domain.Student.ServiceLayer.ToruCard
 {
-    public class StatStudentCardModel : CardModel
+    public class StatStudentCardModel : StatCardModel
     {
         public StatStudentCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId) : base(origenalSampleSource, objectId)
         {

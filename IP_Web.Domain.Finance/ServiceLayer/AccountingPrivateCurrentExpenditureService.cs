@@ -8,8 +8,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using IP_Web.Domain.Helper.PageParameter;
-using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Finance.ServiceLayer.ToruCard;
+using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.Entities.StatCard;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
@@ -97,7 +97,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel BuildSampleData(IEnumerable<AccountingPrivateCurrentExpenditureViewModel> source, string objectId)
+        public StatCardModel BuildSampleData(IEnumerable<AccountingPrivateCurrentExpenditureViewModel> source, string objectId)
         {
             var sumList = source
                 .Where(x => x.BUILD_TYPE_ID.Equals("Private"))

@@ -8,9 +8,9 @@ using IP_Web.Domain.Teacher.ServiceLayer.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 using IP_Web.Domain.Service.Report;
-using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Teacher.ServiceLayer.ToruCard;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Sample;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
@@ -86,7 +86,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel BuildSampleData(IEnumerable<SirdUniversityUnqualifiedAcadDirectorViewModel> source, string objectId)
+        public StatCardModel BuildSampleData(IEnumerable<SirdUniversityUnqualifiedAcadDirectorViewModel> source, string objectId)
         {
             var sumList = source
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })

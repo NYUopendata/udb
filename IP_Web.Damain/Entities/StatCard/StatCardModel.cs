@@ -1,22 +1,21 @@
-﻿using IP_Web.Domain.Entities.StatCard;
-using IP_Web.Domain.Entities.StatCard.Interface;
-using IP_Web.Domain.Entities.StatStatisticalAnalysis.Interface;
-using IP_Web.Domain.Helper.ToruCard.Interface;
+﻿using IP_Web.Domain.Entities.StatCard.Interface;
+using IP_Web.Domain.Entities.StatCard.Sample.Interface;
+using IP_Web.Domain.Entities.StatCard.StatCardItem;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace IP_Web.Domain.Helper.ToruCard
+namespace IP_Web.Domain.Entities.StatCard
 {
-    public abstract class CardModel : ICardModel
+    public abstract class StatCardModel : IStatCardModel
     {
-        public CardModel()
+        public StatCardModel()
         {
             StatCardList = new List<OpenDataStatCard>();
         }
 
-        public CardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId)
+        public StatCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId)
         {
             StatCardList = new List<OpenDataStatCard>();
             OrigenalSampleSource = origenalSampleSource;

@@ -7,15 +7,19 @@ using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Service.Report;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class SirdStudySituationInterscholasticController : ReportBaseController<SirdStudySituationInterscholasticViewModel>
     {
         // GET: StatForeignStudentStatistics
-        public SirdStudySituationInterscholasticController(ISirdStudySituationInterscholasticService sirdStudySituationInterscholasticService)
-           : base(new ReadOnlyAppReportService<SirdStudySituationInterscholasticViewModel>(sirdStudySituationInterscholasticService)
-                 , new StatCardAppService<SirdStudySituationInterscholasticViewModel>(sirdStudySituationInterscholasticService))
+        public SirdStudySituationInterscholasticController(
+            ISirdStudySituationInterscholasticService sirdStudySituationInterscholasticService
+            , IReadOnlyAppService<SirdStudySituationInterscholasticViewModel> readOnlyReportService
+            , IStatCardAppService<SirdStudySituationInterscholasticViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

@@ -3,17 +3,20 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using IP_Web.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Finance
 {
     public class AccountingPublicFinanceRatioController : ReportBaseController<AccountingPublicFinanceRatioViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public AccountingPublicFinanceRatioController(IAccountingPublicFinanceRatioService accountingPublicFinanceRatioService)
-             : base(new ReadOnlyAppReportService<AccountingPublicFinanceRatioViewModel>(accountingPublicFinanceRatioService)
-                   , new StatCardAppService<AccountingPublicFinanceRatioViewModel>(accountingPublicFinanceRatioService))
+        public AccountingPublicFinanceRatioController(
+            IAccountingPublicFinanceRatioService accountingPublicFinanceRatioService
+            , IReadOnlyAppService<AccountingPublicFinanceRatioViewModel> readOnlyReportService
+            , IStatCardAppService<AccountingPublicFinanceRatioViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

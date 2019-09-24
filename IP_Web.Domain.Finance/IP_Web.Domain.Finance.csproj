@@ -137,13 +137,16 @@
     <Compile Include="ServiceLayer\ViewModel\AccountingCashFlowsStatementViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\AccountingFinanceUrlViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\AccountingPrivateBalanceOfPaymentsViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\AccountingPrivateBalanceSheetViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\AccountingPrivateCapitalExpendituresViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\AccountingPrivateCashFlowsStatementViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\AccountingPrivateCurrentExpenditureViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\AccountingPrivateFinanceRatioAndMonitoringIndicatorViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\AccountingPrivateFinanceRatioViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\AccountingPrivateFinancialStatusFollowUpViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\AccountingPrivateFinancialStatusViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\AccountingPrivateIncomeViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\AccountingPrivateTuitionsFeesIncomeViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\AccountingPublicFinanceRatioViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\AccountingPublicFinancialStatusFollowUpViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\AccountingPublicFinancialStatusViewModel.cs" />

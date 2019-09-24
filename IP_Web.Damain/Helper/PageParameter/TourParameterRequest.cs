@@ -23,6 +23,8 @@
         /// </summary>
         public string UniversityKey { get; set; }
 
+        public string[] UniversityList { get; set; }
+
         /// <summary>
         /// 統計處學校代碼
         /// </summary>

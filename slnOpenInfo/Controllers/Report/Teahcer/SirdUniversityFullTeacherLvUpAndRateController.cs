@@ -3,17 +3,20 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using IP_Web.Service.Report;
 using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
     public class SirdUniversityFullTeacherLvUpAndRateController : ReportBaseController<SirdUniversityFullTeacherLvUpAndRateViewModel>
     {
-        public SirdUniversityFullTeacherLvUpAndRateController(ISirdUniversityFullTeacherLvUpAndRateService sirdUniversityFullTeacherLvUpAndRateService)
-            : base(new ReadOnlyAppReportService<SirdUniversityFullTeacherLvUpAndRateViewModel>(sirdUniversityFullTeacherLvUpAndRateService)
-                  , new StatCardAppService<SirdUniversityFullTeacherLvUpAndRateViewModel>(sirdUniversityFullTeacherLvUpAndRateService))
+        public SirdUniversityFullTeacherLvUpAndRateController(
+            ISirdUniversityFullTeacherLvUpAndRateService sirdUniversityFullTeacherLvUpAndRateService
+            , IReadOnlyAppService<SirdUniversityFullTeacherLvUpAndRateViewModel> readOnlyReportService
+            , IStatCardAppService<SirdUniversityFullTeacherLvUpAndRateViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

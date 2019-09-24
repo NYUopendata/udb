@@ -3,18 +3,21 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.School.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using IP_Web.Service.Report;
 using System.Web.Mvc;
 using System.Linq;
 using IP_Web.Domain.School.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
 
 namespace OpenData.Controllers.Report.School
 {
     public class SirdCoursesAndRatioController : ReportBaseController<SirdCoursesAndRatioViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdCoursesAndRatioController(ISirdCoursesAndRatioService sirdCoursesAndRatioService)
-            : base(new ReadOnlyAppReportService<SirdCoursesAndRatioViewModel>(sirdCoursesAndRatioService))
+        public SirdCoursesAndRatioController(
+            ISirdCoursesAndRatioService sirdCoursesAndRatioService
+            , IReadOnlyAppService<SirdCoursesAndRatioViewModel> readOnlyReportService
+            )
+            : base(readOnlyReportService)
         {
         }
 

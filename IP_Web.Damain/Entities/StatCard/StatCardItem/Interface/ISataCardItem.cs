@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Domain.Entities.StatCard.Interface
+namespace IP_Web.Domain.Entities.StatCard.StatCardItem.Interface
 {
-    public interface ISataCard
+    public interface ISataCardItem
     {
         string CurrentObjectId { get; }
 

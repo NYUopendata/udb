@@ -1,6 +1,5 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.Finance.OpenData;
-using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.PageParameter;
@@ -10,11 +9,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using IP_Web.Domain.Helper.PageParameter;
+using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.Entities.StatCard;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
-    public class AccountingPrivateCashFlowsStatementService : ReadOnlyReportService<AccountingCashFlowsStatementViewModel, OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW>, IAccountingPrivateCashFlowsStatementService
+    public class AccountingPrivateCashFlowsStatementService : ReadOnlyReportService<AccountingPrivateCashFlowsStatementViewModel, OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW>, IAccountingPrivateCashFlowsStatementService
     {
         public AccountingPrivateCashFlowsStatementService() : base(new AccountingCashFlowsStatement())
         {
@@ -75,7 +75,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        public override IEnumerable<AccountingCashFlowsStatementViewModel> FilterExecuting(string Parameter, bool IsAudit)
+        public override IEnumerable<AccountingPrivateCashFlowsStatementViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             if (IsAudit)
                 AddCondition(x => x.ACTIVE.Equals("N"));
@@ -98,7 +98,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel BuildSampleData(IEnumerable<AccountingCashFlowsStatementViewModel> source, string objectId)
+        public StatCardModel BuildSampleData(IEnumerable<AccountingPrivateCashFlowsStatementViewModel> source, string objectId)
         {
             var sumList = source
                 .Where(x => x.BUILD_TYPE_ID.Equals("Private"))

@@ -8,14 +8,18 @@ using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Service.Report;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class SirdUniversityParticipationController : ReportBaseController<SirdUniversityParticipationViewModel>
     {
-        public SirdUniversityParticipationController(ISirdUniversityParticipationService sirdUniversityParticipationService)
-            : base(new ReadOnlyAppReportService<SirdUniversityParticipationViewModel>(sirdUniversityParticipationService)
-                   , new StatCardAppService<SirdUniversityParticipationViewModel>(sirdUniversityParticipationService))
+        public SirdUniversityParticipationController(
+            ISirdUniversityParticipationService sirdUniversityParticipationService
+            , IReadOnlyAppService<SirdUniversityParticipationViewModel> readOnlyReportService
+            , IStatCardAppService<SirdUniversityParticipationViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

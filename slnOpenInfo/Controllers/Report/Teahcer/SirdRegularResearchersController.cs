@@ -4,9 +4,9 @@ using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System;
-using IP_Web.Service.Report;
 using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
 
 //建構Test
 
@@ -15,7 +15,9 @@ namespace OpenData.Controllers.Report.Teahcer
     public class SirdRegularResearchersController : ReportBaseController<SirdRegularResearchersViewModel>
     {
         // GET: SirdRegularResearchers
-        public SirdRegularResearchersController(ISirdRegularResearchersService sirdRegularResearchersService) : base(new ReadOnlyAppReportService<SirdRegularResearchersViewModel>(sirdRegularResearchersService))
+        public SirdRegularResearchersController(ISirdRegularResearchersService sirdRegularResearchersService
+                        , IReadOnlyAppService<SirdRegularResearchersViewModel> readOnlyReportService
+            ) : base(readOnlyReportService)
         {
         }
 

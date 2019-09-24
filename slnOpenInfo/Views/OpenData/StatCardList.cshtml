@@ -164,50 +164,49 @@
     @{ string Parameter = ParameterTranslate.Serialize(Model.Parameter);}
     <script type="text/javascript">
 
-	$(function () {
-        $.ajaxSetup({ cache: false });
-        $(".partialContents").each(function (index, item) {
-            var url = $(item).data("url");
-            var position = $(item).data("controller");
-            if (url && url.length > 0) {
-                //$(item).load(url);
-                $.ajax({
-                    url: url,
-                    @*url: '@Url.Action("TourCard", "StatForeignGraduateStudent", new { Card = "Parameter", Parameter = Parameter })',*@
-                    type: "GET",
-                    cache: true,
-                    traditional: true,
-                    async: true,
-                    success: function (htmlVal) {//執行成功的話
-                        //置換<div >裡的文字
-                        $(item).html(htmlVal);
-                    }
-                });
-            }
-        })
-		//handlebutton();
+        $(function () {
+            $.ajaxSetup({ cache: false });
+            $(".partialContents").each(function (index, item) {
+                var url = $(item).data("url");
+                var position = $(item).data("controller");
+                if (url && url.length > 0) {
+                    //$(item).load(url);
+                    $.ajax({
+                        url: url,
+                        type: "GET",
+                        cache: true,
+                        traditional: true,
+                        async: true,
+                        success: function (htmlVal) {//執行成功的話
+                            //置換<div >裡的文字
+                            $(item).html(htmlVal);
+                        }
+                    });
+                }
+            })
+            //handlebutton();
         });
 
-            function handlebutton() {
-        $("a[data-modal]").on("click", function (e) {
-            // hide dropdown if any (this is used wehen invoking modal from link in bootstrap dropdown )
-            //$(e.target).closest('.btn-group').children('.dropdown-toggle').dropdown('toggle');
-            e.preventDefault();
-            $("#CardModalDialog").show();
-            $('#CardModalContent').load(this.href, function () {
-                $('#CardModal').modal({
-                    backdrop: true,
-                    keyboard: true,
-                }, 'show');
-                $("#CardModal").on('hidden.bs.modal', function () {
-                    $("#CardModalDialog").removeAttr("style").hide();
-                    //$("#EditFormModalDialog").attr("style", "display:none");
-                });
-                bindForm(this);
+        function handlebutton() {
+            $("a[data-modal]").on("click", function (e) {
+                // hide dropdown if any (this is used wehen invoking modal from link in bootstrap dropdown )
+                //$(e.target).closest('.btn-group').children('.dropdown-toggle').dropdown('toggle');
+                e.preventDefault();
+                $("#CardModalDialog").show();
+                $('#CardModalContent').load(this.href, function () {
+                    $('#CardModal').modal({
+                        backdrop: true,
+                        keyboard: true,
+                    }, 'show');
+                    $("#CardModal").on('hidden.bs.modal', function () {
+                        $("#CardModalDialog").removeAttr("style").hide();
+                        //$("#EditFormModalDialog").attr("style", "display:none");
+                    });
+                    bindForm(this);
 
+                });
+                return false;
             });
-            return false;
-        });
         }
         function bindForm(dialog) {
             $('form', dialog).submit(function () {

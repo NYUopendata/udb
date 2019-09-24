@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Finance.ServiceLayer.Interface
 {
-    public interface IAccountingPrivateCashFlowsStatementService : IReadOnlyReportService<AccountingCashFlowsStatementViewModel>, IReportTourCard<AccountingCashFlowsStatementViewModel>
+    public interface IAccountingPrivateCashFlowsStatementService : IReadOnlyReportService<AccountingPrivateCashFlowsStatementViewModel>, IReportTourCard<AccountingPrivateCashFlowsStatementViewModel>
     {
     }
 }

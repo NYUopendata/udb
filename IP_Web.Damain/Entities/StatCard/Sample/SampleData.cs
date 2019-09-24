@@ -1,6 +1,6 @@
-﻿using IP_Web.Domain.Entities.StatCard.Interface;
+﻿using IP_Web.Domain.Entities.StatCard.Sample.Interface;
 
-namespace IP_Web.Domain.Entities.StatCard
+namespace IP_Web.Domain.Entities.StatCard.Sample
 {
     public abstract class SampleData : ISampleData
     {

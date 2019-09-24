@@ -1,21 +1,23 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Student.ServiceLayer;
 using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
-using IP_Web.Service.Report;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class StatForeignGraduateStudentController : ReportBaseController<StatForeignGraduateStudentViewModel>
     {
-        public StatForeignGraduateStudentController(IStatForeignGraduateStudentService statForeignGraduateStudentService)
-            : base(new ReadOnlyAppReportService<StatForeignGraduateStudentViewModel>(statForeignGraduateStudentService)
-                   , new StatCardAppService<StatForeignGraduateStudentViewModel>(statForeignGraduateStudentService))
+        public StatForeignGraduateStudentController
+            (IStatForeignGraduateStudentService statForeignGraduateStudentService
+            , IReadOnlyAppService<StatForeignGraduateStudentViewModel> readOnlyReportService
+            , IStatCardAppService<StatForeignGraduateStudentViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

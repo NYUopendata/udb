@@ -1,7 +1,6 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.School.OpenData;
 using IP_Web.Domain.Helper.PageParameter;
-using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.School.ServiceLayer.ToruCard;
@@ -11,6 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Sample;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
@@ -81,7 +81,7 @@ namespace IP_Web.Domain.School.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel BuildSampleData(IEnumerable<SirdAssistancesForStudentResourceViewModel> source, string objectId)
+        public StatCardModel BuildSampleData(IEnumerable<SirdAssistancesForStudentResourceViewModel> source, string objectId)
         {
             var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
             {

@@ -1,24 +1,26 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Finance.ServiceLayer;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Collections.Generic;
-using IP_Web.Service.Report;
+using IP_Web.Domain.Service.Interface;
 
 namespace OpenData.Controllers.Report.Finance
 {
     public class AccountingPrivateFinanceUrlController : ReportBaseController<AccountingFinanceUrlViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        private IAccountingPrivateFinanceUrlService FinanceUrl;
+        private IAccountingPrivateFinanceUrlService _accountingFinanceUrlService;
 
-        public AccountingPrivateFinanceUrlController(IAccountingPrivateFinanceUrlService accountingFinanceUrlService)
-            : base(new ReadOnlyAppReportService<AccountingFinanceUrlViewModel>(accountingFinanceUrlService))
+        public AccountingPrivateFinanceUrlController(
+            IAccountingPrivateFinanceUrlService accountingFinanceUrlService
+                        , IReadOnlyAppService<AccountingFinanceUrlViewModel> readOnlyReportService
+            )
+            : base(readOnlyReportService)
         {
-            FinanceUrl = accountingFinanceUrlService;
+            _accountingFinanceUrlService = accountingFinanceUrlService;
         }
 
         // GET: StatStudentStatistics
@@ -34,7 +36,7 @@ namespace OpenData.Controllers.Report.Finance
         public override IEnumerable<AccountingFinanceUrlViewModel> FilterExecuting(string Parameter)
         {
             //取得財4更新時間
-            ViewBag.UpdateTime = FinanceUrl.GetFinUrlUpdateTime();
+            ViewBag.UpdateTime = _accountingFinanceUrlService.GetFinUrlUpdateTime();
             return base.FilterExecuting(Parameter);
         }
 
@@ -46,7 +48,7 @@ namespace OpenData.Controllers.Report.Finance
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetPrivateUniversityList();
-            ViewBag.UpdateTime = FinanceUrl.GetFinUrlUpdateTime();
+            ViewBag.UpdateTime = _accountingFinanceUrlService.GetFinUrlUpdateTime();
 
             FormModel.Entity = new AccountingFinanceUrlViewModel();
             if (InitialResult.InnerResults.Count == 0)

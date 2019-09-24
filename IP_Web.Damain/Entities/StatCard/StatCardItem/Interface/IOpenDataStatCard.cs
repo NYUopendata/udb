@@ -4,20 +4,20 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Domain.Entities.StatCard.Interface
+namespace IP_Web.Domain.Entities.StatCard.StatCardItem.Interface
 {
-    public enum OpenDataStatCardType
+    public enum StatCardType
     {
         University, Department, EduSystem
     }
 
-    public interface IOpenDataStatCard : ISataCard
+    public interface IOpenDataStatCard : ISataCardItem
     {
         int CurrentYear { get; }
 
         string TargetName { get; }
 
-        OpenDataStatCardType CardType { get; }
+        StatCardType CardType { get; }
 
         bool HaveTargetData { get; }
         Dictionary<string, double> CurrentYearSource { get; }

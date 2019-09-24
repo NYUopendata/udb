@@ -5,17 +5,20 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
-using IP_Web.Service.Report;
 using IP_Web.Domain.School.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.School
 {
     public class SirdRequiredElectiveSubjectEarnController : ReportBaseController<SirdRequiredElectiveSubjectEarnViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdRequiredElectiveSubjectEarnController(ISirdRequiredElectiveSubjectEarnService sirdRequiredElectiveSubjectEarnService)
-            : base(new ReadOnlyAppReportService<SirdRequiredElectiveSubjectEarnViewModel>(sirdRequiredElectiveSubjectEarnService)
-                  , new StatCardAppService<SirdRequiredElectiveSubjectEarnViewModel>(sirdRequiredElectiveSubjectEarnService))
+        public SirdRequiredElectiveSubjectEarnController(
+            ISirdRequiredElectiveSubjectEarnService sirdRequiredElectiveSubjectEarnService
+            , IReadOnlyAppService<SirdRequiredElectiveSubjectEarnViewModel> readOnlyReportService
+            , IStatCardAppService<SirdRequiredElectiveSubjectEarnViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

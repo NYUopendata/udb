@@ -5,15 +5,19 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Finance
 {
-    public class AccountingPrivateCashFlowsStatementController : ReportBaseController<AccountingCashFlowsStatementViewModel>
+    public class AccountingPrivateCashFlowsStatementController : ReportBaseController<AccountingPrivateCashFlowsStatementViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public AccountingPrivateCashFlowsStatementController(IAccountingPrivateCashFlowsStatementService accountingCashFlowsStatementService)
-             : base(new ReadOnlyAppReportService<AccountingCashFlowsStatementViewModel>(accountingCashFlowsStatementService)
-                   , new StatCardAppService<AccountingCashFlowsStatementViewModel>(accountingCashFlowsStatementService))
+        public AccountingPrivateCashFlowsStatementController(
+            IAccountingPrivateCashFlowsStatementService accountingCashFlowsStatementService
+          , IReadOnlyAppService<AccountingPrivateCashFlowsStatementViewModel> readOnlyReportService
+            , IStatCardAppService<AccountingPrivateCashFlowsStatementViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 
@@ -45,7 +49,7 @@ namespace OpenData.Controllers.Report.Finance
 
             ViewBag.universityList = DropDownList.GetPrivateUniversityList();
 
-            FormModel.Entity = new AccountingCashFlowsStatementViewModel();
+            FormModel.Entity = new AccountingPrivateCashFlowsStatementViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;

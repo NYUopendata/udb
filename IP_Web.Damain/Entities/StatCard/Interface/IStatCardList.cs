@@ -6,9 +6,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Domain.Helper.ToruCard.Interface
+namespace IP_Web.Domain.Entities.StatCard.Interface
 {
-    public interface ICardModel
+    public interface IStatCardModel
     {
         string CurrentPeriod { get; set; }
         string ControllerName { get; set; }

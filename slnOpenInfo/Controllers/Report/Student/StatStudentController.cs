@@ -6,7 +6,6 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
-using IP_Web.Service.Report;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
 

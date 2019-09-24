@@ -5,15 +5,17 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
-using IP_Web.Service.Report;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class StatUniversityForeignGraduateStudentController : ReportBaseController<StatUniversityForeignGraduateStudentViewModel>
     {
-        public StatUniversityForeignGraduateStudentController(IStatUniversityForeignGraduateStudentService statUniversityForeignGraduateStudentService)
-              : base(new ReadOnlyAppReportService<StatUniversityForeignGraduateStudentViewModel>(statUniversityForeignGraduateStudentService))
+        public StatUniversityForeignGraduateStudentController(
+            IStatUniversityForeignGraduateStudentService statUniversityForeignGraduateStudentService
+            , IReadOnlyAppService<StatUniversityForeignGraduateStudentViewModel> readOnlyReportService)
+              : base(readOnlyReportService)
         {
         }
 

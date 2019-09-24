@@ -3,16 +3,18 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.School.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using IP_Web.Service.Report;
 using IP_Web.Domain.School.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
 
 namespace OpenData.Controllers.Report.School
 {
     public class StatLibaryBookInforMationFundingController : ReportBaseController<StatLibaryBookInforMationFundingViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public StatLibaryBookInforMationFundingController(IStatLibaryBookInforMationFundingService statLibaryBookInforMationFundingService)
-             : base(new ReadOnlyAppReportService<StatLibaryBookInforMationFundingViewModel>(statLibaryBookInforMationFundingService))
+        public StatLibaryBookInforMationFundingController(
+            IStatLibaryBookInforMationFundingService statLibaryBookInforMationFundingService
+            , IReadOnlyAppService<StatLibaryBookInforMationFundingViewModel> readOnlyReportService)
+             : base(readOnlyReportService)
         {
         }
 

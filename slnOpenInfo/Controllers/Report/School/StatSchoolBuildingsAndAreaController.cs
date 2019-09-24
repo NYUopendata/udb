@@ -6,15 +6,19 @@ using OpenData.Models.ComBoBoxList;
 using System;
 using IP_Web.Service.Report;
 using IP_Web.Domain.School.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.School
 {
     public class StatSchoolBuildingsAndAreaController : ReportBaseController<StatSchoolBuildingsAndAreaViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public StatSchoolBuildingsAndAreaController(IStatSchoolBuildingsAndAreaService statSchoolBuildingsAndAreaService)
-           : base(new ReadOnlyAppReportService<StatSchoolBuildingsAndAreaViewModel>(statSchoolBuildingsAndAreaService)
-                 , new StatCardAppService<StatSchoolBuildingsAndAreaViewModel>(statSchoolBuildingsAndAreaService))
+        public StatSchoolBuildingsAndAreaController(
+            IStatSchoolBuildingsAndAreaService statSchoolBuildingsAndAreaService
+            , IReadOnlyAppService<StatSchoolBuildingsAndAreaViewModel> readOnlyReportService
+            , IStatCardAppService<StatSchoolBuildingsAndAreaViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

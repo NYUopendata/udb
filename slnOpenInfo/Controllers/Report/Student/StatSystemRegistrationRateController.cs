@@ -5,16 +5,18 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
-using IP_Web.Service.Report;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class StatSystemRegistrationRateController : ReportBaseController<StatSystemRegistrationRateViewModel>
     {
-        public StatSystemRegistrationRateController(IStatSystemRegistrationRateService statSystemRegistrationRateService)
-          : base(new ReadOnlyAppReportService<StatSystemRegistrationRateViewModel>(statSystemRegistrationRateService)
-                 , new StatCardAppService<StatSystemRegistrationRateViewModel>(statSystemRegistrationRateService))
+        public StatSystemRegistrationRateController(IStatSystemRegistrationRateService statSystemRegistrationRateService
+            , IReadOnlyAppService<StatSystemRegistrationRateViewModel> readOnlyReportService
+            , IStatCardAppService<StatSystemRegistrationRateViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

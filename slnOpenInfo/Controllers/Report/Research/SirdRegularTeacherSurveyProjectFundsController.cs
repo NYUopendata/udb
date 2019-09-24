@@ -5,15 +5,19 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
 using IP_Web.Domain.Research.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Research
 {
     public class SirdRegularTeacherSurveyProjectFundsController : ReportBaseController<SirdRegularTeacherSurveyProjectFundsViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdRegularTeacherSurveyProjectFundsController(ISirdRegularTeacherSurveyProjectFundsService sirdRegularTeacherSurveyProjectFundsService)
-               : base(new ReadOnlyAppReportService<SirdRegularTeacherSurveyProjectFundsViewModel>(sirdRegularTeacherSurveyProjectFundsService)
-                      , new StatCardAppService<SirdRegularTeacherSurveyProjectFundsViewModel>(sirdRegularTeacherSurveyProjectFundsService))
+        public SirdRegularTeacherSurveyProjectFundsController(
+            ISirdRegularTeacherSurveyProjectFundsService sirdRegularTeacherSurveyProjectFundsService
+            , IReadOnlyAppService<SirdRegularTeacherSurveyProjectFundsViewModel> readOnlyReportService
+            , IStatCardAppService<SirdRegularTeacherSurveyProjectFundsViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

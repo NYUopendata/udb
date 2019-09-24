@@ -5,16 +5,19 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
-using IP_Web.Service.Report;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class SirdStudySituationMinorController : ReportBaseController<SirdStudySituationMinorViewModel>
     {
-        public SirdStudySituationMinorController(ISirdStudySituationMinorService sirdStudySituationMinorService)
-                : base(new ReadOnlyAppReportService<SirdStudySituationMinorViewModel>(sirdStudySituationMinorService)
-                       , new StatCardAppService<SirdStudySituationMinorViewModel>(sirdStudySituationMinorService))
+        public SirdStudySituationMinorController(
+            ISirdStudySituationMinorService sirdStudySituationMinorService
+            , IReadOnlyAppService<SirdStudySituationMinorViewModel> readOnlyReportService
+            , IStatCardAppService<SirdStudySituationMinorViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

@@ -3,17 +3,21 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using IP_Web.Service.Report;
 using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
     public class SirdEmplotmentCounselorController : ReportBaseController<SirdEmplotmentCounselorViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdEmplotmentCounselorController(ISirdEmplotmentCounselorService sirdEmplotmentCounselorService) : base(new ReadOnlyAppReportService<SirdEmplotmentCounselorViewModel>(sirdEmplotmentCounselorService)
-             , new StatCardAppService<SirdEmplotmentCounselorViewModel>(sirdEmplotmentCounselorService))
+        public SirdEmplotmentCounselorController(
+            ISirdEmplotmentCounselorService sirdEmplotmentCounselorService
+            , IReadOnlyAppService<SirdEmplotmentCounselorViewModel> readOnlyReportService
+            , IStatCardAppService<SirdEmplotmentCounselorViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

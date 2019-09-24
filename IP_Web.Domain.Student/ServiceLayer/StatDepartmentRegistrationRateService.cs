@@ -12,6 +12,7 @@ using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using System.Web;
 using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Entities.StatCard.Interface;
+using IP_Web.Domain.Entities.StatCard.Sample;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -118,7 +119,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel BuildSampleData(IEnumerable<StatDepartmentRegistrationRateViewModel> source, string objectId)
+        public StatCardModel BuildSampleData(IEnumerable<StatDepartmentRegistrationRateViewModel> source, string objectId)
         {
             var sumList = source
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })

@@ -1,8 +1,7 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.Entities.StatCard;
-using IP_Web.Domain.Entities.StatCard.Interface;
+using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.Helper.PageParameter;
-using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Student.OpenData.Interface;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
@@ -60,8 +59,6 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        private readonly IOpenDataStatCard openDataStatCard;
-
         public override IEnumerable<StatStudentViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             if (IsAudit)
@@ -95,7 +92,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel BuildSampleData(IEnumerable<StatStudentViewModel> source, string objectId)
+        public StatCardModel BuildSampleData(IEnumerable<StatStudentViewModel> source, string objectId)
         {
             ///Create OrignalSampleSource
             var sumList = source

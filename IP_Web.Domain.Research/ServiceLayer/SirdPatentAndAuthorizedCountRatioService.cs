@@ -8,9 +8,9 @@ using IP_Web.Domain.Research.ServiceLayer.ViewModel;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Research.ServiceLayer.ToruCard;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Sample;
 
 namespace IP_Web.Domain.Research.ServiceLayer
 {
@@ -95,7 +95,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel BuildSampleData(IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> source, string objectId)
+        public StatCardModel BuildSampleData(IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> source, string objectId)
         {
             var sumList = source
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })

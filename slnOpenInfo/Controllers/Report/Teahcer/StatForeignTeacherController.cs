@@ -3,17 +3,19 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using IP_Web.Service.Report;
 using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
     public class StatForeignTeacherController : ReportBaseController<StatForeignTeacherViewModel>
     {
-        public StatForeignTeacherController(IStatForeignTeacherService statForeignTeacherService)
-            : base(new ReadOnlyAppReportService<StatForeignTeacherViewModel>(statForeignTeacherService)
-                   , new StatCardAppService<StatForeignTeacherViewModel>(statForeignTeacherService))
+        public StatForeignTeacherController(IStatForeignTeacherService statForeignTeacherService
+            , IReadOnlyAppService<StatForeignTeacherViewModel> readOnlyReportService
+            , IStatCardAppService<StatForeignTeacherViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

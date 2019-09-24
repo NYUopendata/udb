@@ -3,17 +3,20 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Research.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using IP_Web.Service.Report;
 using IP_Web.Domain.Research.ServiceLayer.Interface;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Research
 {
     public class SirdIntellectualPropertyUseController : ReportBaseController<SirdIntellectualPropertyUseViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdIntellectualPropertyUseController(ISirdIntellectualPropertyUseService sirdIntellectualPropertyUseService)
-            : base(new ReadOnlyAppReportService<SirdIntellectualPropertyUseViewModel>(sirdIntellectualPropertyUseService)
-                   , new StatCardAppService<SirdIntellectualPropertyUseViewModel>(sirdIntellectualPropertyUseService))
+        public SirdIntellectualPropertyUseController(
+            ISirdIntellectualPropertyUseService sirdIntellectualPropertyUseService
+            , IReadOnlyAppService<SirdIntellectualPropertyUseViewModel> readOnlyReportService
+            , IStatCardAppService<SirdIntellectualPropertyUseViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

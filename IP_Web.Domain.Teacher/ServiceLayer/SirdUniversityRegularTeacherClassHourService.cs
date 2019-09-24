@@ -4,7 +4,6 @@ using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using System.Collections.Generic;
 using System.Linq;
-using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Teacher.ServiceLayer.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Teacher.ServiceLayer.ToruCard;
@@ -13,6 +12,7 @@ using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Entities.StatCard;
 using System;
 using System.Linq.Expressions;
+using IP_Web.Domain.Entities.StatCard.Sample;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
@@ -83,7 +83,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             return _FilterResult;
         }
 
-        public CardModel BuildSampleData(IEnumerable<SirdUniversityRegularTeacherClassHourViewModel> source, string objectId)
+        public StatCardModel BuildSampleData(IEnumerable<SirdUniversityRegularTeacherClassHourViewModel> source, string objectId)
         {
             var sumList = source
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })

@@ -1,97 +1,96 @@
-﻿@using IP_Web.Domain.Helper.ToruCard;
+﻿@using IP_Web.Domain.Entities.StatCard;
 @using IP_Web.Domain.Entities.StatStatisticalAnalysis.Interface
 @using OpenData.Helpers
-@model CardModel
-<div class="card h-100">
-    <div class="card-body">
-        <br />
-        @if (!string.IsNullOrEmpty(Model.AlertMessage))
-        {
-        <strong class="alert alert-danger" role="alert"> <i class="fa fa-exclamation-triangle fa-1x"></i> @Model.AlertMessage</strong>
-        }
-        <h2 class="card-title">
-            @if (!Model.HaveTargetData)
+@model StatCardModel
+    <div class="card h-100">
+        <div class="card-body">
+            <br />
+            @if (!string.IsNullOrEmpty(Model.AlertMessage))
             {
-                <strong>@Model.ReportName</strong>
-                <br />
-                <span style="font-size:24px"> 無相關數據 </span>
+                <strong class="alert alert-danger" role="alert"> <i class="fa fa-exclamation-triangle fa-1x"></i> @Model.AlertMessage</strong>
             }
-            else
-            {
-                <strong>@Model.CardTitle </strong>
-                <br />
-
-
-            }
-        </h2>
-
-        <span style="font-size:24px">統計單位：@Model.UnitOfMeasurement</span>
-        <br />
-        @{ int i = 1;}
-        @foreach (var item in Model.StatCardList)
-        {
-            item.StatCardId = string.Format("Card{0}{1}", Model.ReportName, i);
-            item.StatCardName = Model.ReportName;
-            if (Model.IsMutiTarget)
-            {
-                <span style="font-size:24px">    @item.TargetName：@String.Format("{0:#,##0.#####}", item.CardInfo.Total) </span>
-                if (item.CardInfo.Total > 0)
+            <h2 class="card-title">
+                @if (!Model.HaveTargetData)
                 {
-                    <button type="button" class="glyphicon glyphicon-stats" data-toggle="modal" data-target="#@item.StatCardId" data - targeturl="@Url.Action("AnalysisList", new { AnalysisList = item.AnalysisList })"></button>
-                    @Html.Partial("_PartialStatAnalysis", item);
+                    <strong>@Model.ReportName</strong>
+                    <br />
+                    <span style="font-size:24px"> 無相關數據 </span>
                 }
-                <br />
-            }
-            else
-            {
-                @*<span style="font-size:24px">    @item.TargetName：@String.Format("{0:#,##0.#####}", item.CardInfo.Total) </span>*@
-                if (item.CardInfo.Total > 0)
+                else
                 {
-                    @*<button type="button" class="glyphicon glyphicon-stats" data-toggle="modal" data-target="#@item.StatCardId"></button>*@
+                    <strong>@Model.CardTitle </strong>
+                    <br />
 
-                    foreach (var subItem in item.AnalysisList)
+                }
+            </h2>
+
+            <span style="font-size:24px">統計單位：@Model.UnitOfMeasurement</span>
+            <br />
+            @{ int i = 1;}
+            @foreach (var item in Model.StatCardList)
+            {
+                item.StatCardId = string.Format("Card{0}{1}", Model.ReportName, i);
+                item.StatCardName = Model.ReportName;
+                if (Model.IsMutiTarget)
+                {
+                    <span style="font-size:24px">    @item.TargetName：@String.Format("{0:#,##0.#####}", item.CardInfo.Total) </span>
+                    if (item.CardInfo.Total > 0)
                     {
-                        if (subItem.Name.Equals("成長率"))
+                        <button type="button" class="glyphicon glyphicon-stats" data-toggle="modal" data-target="#@item.StatCardId" data - targeturl="@Url.Action("AnalysisList", new { AnalysisList = item.AnalysisList })"></button>
+                        @Html.Partial("_PartialStatAnalysis", item);
+                    }
+                    <br />
+                }
+                else
+                {
+                    @*<span style="font-size:24px">    @item.TargetName：@String.Format("{0:#,##0.#####}", item.CardInfo.Total) </span>*@
+                    if (item.CardInfo.Total > 0)
+                    {
+                        @*<button type="button" class="glyphicon glyphicon-stats" data-toggle="modal" data-target="#@item.StatCardId"></button>*@
+
+                        foreach (var subItem in item.AnalysisList)
                         {
-                            if (subItem.StatisticalAnalysis > 0)
+                            if (subItem.Name.Equals("成長率"))
                             {
-                                <span style="font-size:24px;color:red">@subItem.Name：@subItem.StatisticalAnalysis  @subItem.UnitOfMeasurement</span>
-                                <br />
+                                if (subItem.StatisticalAnalysis > 0)
+                                {
+                                    <span style="font-size:24px;color:red">@subItem.Name：@subItem.StatisticalAnalysis  @subItem.UnitOfMeasurement</span>
+                                    <br />
+                                }
+                                else
+                                {
+                                    <span style="font-size:24px;color:green">@subItem.Name：@subItem.StatisticalAnalysis @subItem.UnitOfMeasurement </span>
+                                    <br />
+                                }
                             }
                             else
                             {
-                                <span style="font-size:24px;color:green">@subItem.Name：@subItem.StatisticalAnalysis @subItem.UnitOfMeasurement </span>
+                                <span style="font-size:24px;">@subItem.Name：@subItem.StatisticalAnalysis  </span>
                                 <br />
                             }
                         }
-                        else
-                        {
-                            <span style="font-size:24px;">@subItem.Name：@subItem.StatisticalAnalysis  </span>
-                            <br />
-                        }
+                        @*@Html.Partial("_PartialStatAnalysis", item);*@
                     }
-                    @*@Html.Partial("_PartialStatAnalysis", item);*@
+                    <br />
                 }
-                <br />
+                i++;
             }
-            i++;
-        }
-        <p align="justify">
-            <strong> 說明：</strong>
-            <br />
-            @Model.Definition
-        </p>
-    </div>
-    @if (Model.HaveTargetData)
-    {
-        <div class="card-footer">
-            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+            <p align="justify">
+                <strong> 說明：</strong>
+                <br />
+                @Model.Definition
+            </p>
         </div>
-    }
-</div>
+        @if (Model.HaveTargetData)
+        {
+            <div class="card-footer">
+                <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
+            </div>
+        }
+    </div>
 
-@section scripts
+    @section scripts
 {
-    <script type="text/javascript">
-    </script>
-}
+        <script type="text/javascript">
+        </script>
+    }

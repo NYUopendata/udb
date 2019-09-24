@@ -6,13 +6,17 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Collections.Generic;
 using IP_Web.Service.Report;
+using IP_Web.Domain.Service.Interface;
 
 namespace OpenData.Controllers.Report.Finance
 {
     public class AccountingFinanceUrlController : ReportBaseController<AccountingFinanceUrlViewModel>
     {
-        public AccountingFinanceUrlController(IAccountingFinanceUrlService accountingFinanceUrlService)
-             : base(new ReadOnlyAppReportService<AccountingFinanceUrlViewModel>(accountingFinanceUrlService))
+        public AccountingFinanceUrlController(
+            IAccountingFinanceUrlService accountingFinanceUrlService
+            , IReadOnlyAppService<AccountingFinanceUrlViewModel> readOnlyReportService
+            )
+             : base(readOnlyReportService)
         {
         }
 

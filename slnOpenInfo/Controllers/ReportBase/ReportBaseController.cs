@@ -6,7 +6,6 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.ReportBase.FormModel;
 using IP_Web.ReportBase.Interface;
 using IP_Web.Domain.Helper.PageParameter;
-using IP_Web.Domain.Helper.ToruCard;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.System.ViewModel;
 using Newtonsoft.Json;
@@ -20,6 +19,7 @@ using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Service.Report.Interface;
 using IP_Web.Domain.Entities.StatStatisticalAnalysis.Interface;
+using IP_Web.Domain.Entities.StatCard;
 
 namespace OpenData.Controllers.ReportBase
 {
@@ -176,7 +176,7 @@ namespace OpenData.Controllers.ReportBase
                 Param.PageNumber = 1;
             if (Param.PageSize.Equals(0))
                 Param.PageSize = 10;
-            CardModel card = _statCardAppService.GetTourCard(Card, Parameter);
+            StatCardModel card = _statCardAppService.GetTourCard(Card, Parameter);
             List<string> Period = new List<string> { card.CurrentPeriod };
             Param.Year = Period.ToArray();
             string jsonParameter = JsonConvert.SerializeObject(Param);
@@ -226,7 +226,6 @@ namespace OpenData.Controllers.ReportBase
         }
 
         [HttpPost]
-        //[LogActionFilter(UserID = "Guest", RptName = "123")]
         [LogActionFilter(UserID = "Guest", RptName = "")]
         [Throttle(TimeUnit = TimeUnit.Second, Count = 1)]
         public JsonResult Export(string FileType, string Parameter)
