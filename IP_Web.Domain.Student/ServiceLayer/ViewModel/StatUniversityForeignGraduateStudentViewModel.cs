@@ -60,7 +60,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         /// <summary>
         /// 學制班別
         /// </summary>
-        [Display(Name = "學制班別")]
+        [Display(Name = "學制班別(日間)")]
         public string HEIP_SYSTEM_NAME { get; set; }
 
 

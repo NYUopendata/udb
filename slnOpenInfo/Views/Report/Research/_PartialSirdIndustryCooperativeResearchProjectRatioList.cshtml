@@ -5,6 +5,7 @@
 @using OpenData.Helpers.UI.Pagination
 @using IP_Web.ReportBase.FormModel
 @using IP_Web.Domain.Research.ServiceLayer.ViewModel;
+
 @model FormModel<SirdIndustryCooperativeResearchProjectRatioViewModel>
 
 @*@section FormheadingContent
@@ -52,6 +53,7 @@
                     </th>
                     <th rowspan="2" class="col-sm-1" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.TOTAL_FUNDS)
+                        @*@Html.DisplayWithBreaksFor*@
                     </th>
                     <th class="text-center" colspan="4" style="vertical-align:middle">
                         學校承接計畫經費(單位：元)
@@ -111,7 +113,9 @@
                                     @*@Html.DisplayFor(modelItem => item.D_5_COUNT)*@
                                 </td>
                                 <td class="text-right">
-                                    @string.Format("{0:#,##0.#####}", item.TOTAL_FUNDS)
+                                    全校總經費<br />
+                                    (單位：元)
+                                    @*@string.Format("{0:#,##0.#####}", item.TOTAL_FUNDS)*@
                                     @*@Html.DisplayFor(modelItem => item.D_5_COUNT)*@
                                 </td>
                                 <td class="text-right">
@@ -119,15 +123,21 @@
                                     @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
                                 </td>
                                 <td class="text-right">
-                                    @string.Format("{0:#,##0.#####}", item.GOVERNMENT)
+                                    政府部門<br />
+                                    資助
+                                    @*@string.Format("{0:#,##0.#####}", item.GOVERNMENT)*@
                                     @*@Html.DisplayFor(modelItem => item.D_7_COUNT)*@
                                 </td>
                                 <td class="text-right">
-                                    @string.Format("{0:#,##0.#####}", item.ENTERPRISE)
+                                    企業部門<br />
+                                    資助
+                                    @*@string.Format("{0:#,##0.#####}", item.ENTERPRISE)*@
                                     @*@Html.DisplayFor(modelItem => item.D_8_COUNT)*@
                                 </td>
                                 <td class="text-right">
-                                    @string.Format("{0:#,##0.#####}", item.OTHER)
+                                    其他單位<br />
+                                    資助
+                                    @*@string.Format("{0:#,##0.#####}", item.OTHER)*@
                                     @*@Html.DisplayFor(modelItem => item.D_9_COUNT)*@
                                 </td>
                                 <td class="text-right">
