@@ -53,16 +53,7 @@ namespace IP_Web.Service.Report
             {
                 foreach (var item in card.StatCardList)
                 {
-                    item.AddSum(card.UnitOfMeasurement);
-                    item.AddGrowthRate();
-                    item.AddRanking();
-                    item.AddPercentileRank();
-                    item.AddAverage(card.UnitOfMeasurement);
-                    item.AddFirstQuartile(card.UnitOfMeasurement);
-                    item.AddMedian(card.UnitOfMeasurement);
-                    item.AddThirdQuartile(card.UnitOfMeasurement);
-                    item.AddIQR(card.UnitOfMeasurement);
-                    item.AddQD(card.UnitOfMeasurement);
+                    item.Calculate(card.UnitOfMeasurement);
                 }
             }
             return card;

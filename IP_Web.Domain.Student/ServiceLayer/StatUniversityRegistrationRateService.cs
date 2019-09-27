@@ -107,7 +107,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
             card.UnitOfMeasurement = "%";
             if (card.HaveTargetData)
             {
-                card.AddSampleData(sumList, objectId, "註冊率");
+                card.AddSampleData(sumList, objectId, "註冊率", "%");
                 card.WithdrawalMechanismSpec();
             }
             return card;

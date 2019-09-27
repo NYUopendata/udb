@@ -104,8 +104,8 @@ namespace IP_Web.Domain.Research.ServiceLayer
             card.UnitOfMeasurement = "元";
             if (card.HaveTargetData)
             {
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("ShouldPay")), objectId, "須繳交科發基金之金額");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("NoNeedToPay")), objectId, "不須繳交科發基金之金額");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("ShouldPay")), objectId, "須繳交科發基金之金額", "元");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("NoNeedToPay")), objectId, "不須繳交科發基金之金額", "元");
             }
             return card;
         }

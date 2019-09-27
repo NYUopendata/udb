@@ -101,7 +101,7 @@ namespace IP_Web.Domain.School.ServiceLayer
             card.ReportName = "校地面積";
             card.UnitOfMeasurement = "平方公尺";
             if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId, "面積");
+                card.AddSampleData(sumList, objectId, "面積", "平方公尺");
             return card;
         }
     }

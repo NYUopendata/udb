@@ -102,8 +102,8 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             card.UnitOfMeasurement = "人";
             if (card.HaveTargetData)
             {
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "輔導人員");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("JobTotal")), objectId, "就業輔導人員");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "輔導人員", "人");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("JobTotal")), objectId, "就業輔導人員", "人");
             }
             return card;
         }

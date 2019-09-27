@@ -1,16 +1,16 @@
 ﻿@using IP_Web.Domain.Entities.StatCard.StatCardItem
-@model OpenDataStatCard
+@model OpenDataItem
 @*@model  IEnumerable<IStatDataAnalysis>*@
 
-<div id='@Model.StatCardId' class="modal fade" role="dialog">
+<div id='@Model.Id' class="modal fade" role="dialog">
     <div class="modal-dialog">
 
         <!-- Modal content-->
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <button type="button" class="close" data-dismiss="modal"></button>
                 <h2 class="modal-title">
-                    <strong>@Model.StatCardName</strong>
+                    <strong>@Model.Name</strong>
                 </h2>
             </div>
             <div class="modal-body">
@@ -20,12 +20,12 @@
                     {
                         if (item.StatisticalAnalysis > 0)
                         {
-                            <span style="font-size:24px;color:red">@item.Name：@item.StatisticalAnalysis  </span>
+                            <span style="font-size:24px;">@item.Name ：</span> <span style="font-size:24px;color:red">@item.StatisticalAnalysis  </span>
                             <br />
                         }
                         else
                         {
-                            <span style="font-size:24px;color:green">@item.Name：@item.StatisticalAnalysis </span>
+                            <span style="font-size:24px;">@item.Name ：</span><span style="font-size:24px;color:green">@item.StatisticalAnalysis </span>
                             <br />
                         }
                     }
@@ -37,7 +37,7 @@
                 }
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">關閉</button>
             </div>
         </div>
     </div>

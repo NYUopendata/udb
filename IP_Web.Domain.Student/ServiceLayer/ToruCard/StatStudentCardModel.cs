@@ -1,5 +1,6 @@
 ﻿using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Entities.StatCard.Sample.Interface;
+using IP_Web.Domain.Policy;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -16,8 +17,8 @@ namespace IP_Web.Domain.Student.ServiceLayer.ToruCard
 
         public void WithdrawalMechanismSpec()
         {
-            if (base.StatCardList.FirstOrDefault().CurrentYearSource.Where(x => x.Key.Equals(CurrentObjectId)).Sum(x => x.Value) < 3000)
-                base.AlertMessage = "未達3000人";
+            CloseMechanism mechanism = new CloseMechanism(OrigenalSampleSource, CurrentObjectId);
+            base.AlertMessage = mechanism.TotalStudentCountLessThan3000();
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.StatCardItem.Interface;
 using IP_Web.Domain.Entities.StatStatisticalAnalysis.Interface;
 using System;
 using System.Collections.Generic;
@@ -10,7 +11,8 @@ namespace IP_Web.Domain.Entities.StatCard.Interface
 {
     public interface IStatCardModel
     {
-        string CurrentPeriod { get; set; }
+        StatCardType CardType { get; }
+        int CurrentPeriod { get; set; }
         string ControllerName { get; set; }
         string ActionName { get; set; }
         string ParameterRequest { get; set; }

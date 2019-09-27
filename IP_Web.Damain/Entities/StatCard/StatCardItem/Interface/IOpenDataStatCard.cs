@@ -11,20 +11,14 @@ namespace IP_Web.Domain.Entities.StatCard.StatCardItem.Interface
         University, Department, EduSystem
     }
 
-    public interface IOpenDataStatCard : ISataCardItem
+    public interface IOpenDataCardItem : ISataCardItem, IAnalysisCalculateItem
     {
-        int CurrentYear { get; }
-
-        string TargetName { get; }
-
-        StatCardType CardType { get; }
-
-        bool HaveTargetData { get; }
         Dictionary<string, double> CurrentYearSource { get; }
+
         Dictionary<string, double> LastYearSource { get; }
 
-        void CreateCurrentYearSource();
+        void CreateCurrentYearSource(int year);
 
-        void CreateLastYearSource();
+        void CreateLastYearSource(int year);
     }
 }

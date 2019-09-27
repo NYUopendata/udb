@@ -101,11 +101,11 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             card.UnitOfMeasurement = "小時";
             if (card.HaveTargetData)
             {
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Professor")), objectId, "教授");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AssociateProfessor")), objectId, "副教授");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AssistantProfessor")), objectId, "助理教授");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Lecturer")), objectId, "講師");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Other")), objectId, "其他教師");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Professor")), objectId, "教授", "小時");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AssociateProfessor")), objectId, "副教授", "小時");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AssistantProfessor")), objectId, "助理教授", "小時");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Lecturer")), objectId, "講師", "小時");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Other")), objectId, "其他教師", "小時");
             }
             return card;
         }

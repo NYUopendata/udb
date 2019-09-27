@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Entities.StatCard.Sample.Interface;
+using IP_Web.Domain.Policy;
 
 namespace IP_Web.Domain.Student.ServiceLayer.ToruCard
 {
@@ -16,9 +17,8 @@ namespace IP_Web.Domain.Student.ServiceLayer.ToruCard
 
         public void WithdrawalMechanismSpec()
         {
-            if (base.StatCardList.FirstOrDefault().LastYearSource.Where(x => x.Key.Equals(CurrentObjectId)).FirstOrDefault().Value < 60
-                && base.StatCardList.FirstOrDefault().CurrentYearSource.Where(x => x.Key.Equals(CurrentObjectId)).FirstOrDefault().Value < 60)
-                base.AlertMessage = "連續兩年未達六成";
+            CloseMechanism mechanism = new CloseMechanism(OrigenalSampleSource, CurrentObjectId);
+            base.AlertMessage = mechanism.TwoConsecutiveYearsNotReach60Percent();
         }
 
         ///// <summary>

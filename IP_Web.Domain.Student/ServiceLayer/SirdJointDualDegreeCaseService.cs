@@ -128,8 +128,8 @@ namespace IP_Web.Domain.Student.ServiceLayer
             card.UnitOfMeasurement = "件";
             if (card.HaveTargetData)
             {
-                card.AddSampleData(sumList.Where(x => x.Semester.Equals("上")), objectId, "上學期");
-                card.AddSampleData(sumList.Where(x => x.Semester.Equals("下")), objectId, "下學期");
+                card.AddSampleData(sumList.Where(x => x.Semester.Equals("上")), objectId, "上學期", "件");
+                card.AddSampleData(sumList.Where(x => x.Semester.Equals("下")), objectId, "下學期", "件");
             }
             return card;
         }

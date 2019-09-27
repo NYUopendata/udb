@@ -63,7 +63,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class1.cs" />
+    <Compile Include="Entities\StatCard\Interface\ICardInfo.cs" />
     <Compile Include="Entities\StatCard\Sample\Interface\IOpenDataSampleData.cs" />
+    <Compile Include="Entities\StatCard\StatCardItem\Interface\IAnalysisCalculateItem.cs" />
     <Compile Include="Entities\StatCard\StatCardItem\Interface\IOpenDataStatCard.cs" />
     <Compile Include="Entities\StatCard\Sample\Interface\ISampleData.cs" />
     <Compile Include="Entities\StatCard\StatCardItem\Interface\ISataCardItem.cs" />
@@ -74,7 +76,7 @@
     <Compile Include="Entities\StatStatisticalAnalysis\GrowthRate.cs" />
     <Compile Include="Entities\StatStatisticalAnalysis\Interface\IStatDataAnalysis.cs" />
     <Compile Include="Entities\StatCard\Sample\SampleData.cs" />
-    <Compile Include="Entities\StatCard\StatCardItem\OpenDataStatCard.cs" />
+    <Compile Include="Entities\StatCard\StatCardItem\OpenDataItem.cs" />
     <Compile Include="Entities\StatStatisticalAnalysis\IQR.cs" />
     <Compile Include="Entities\StatStatisticalAnalysis\Median.cs" />
     <Compile Include="Entities\StatStatisticalAnalysis\PercentileRank.cs" />
@@ -143,6 +145,7 @@
     <Compile Include="Helper\Validation\ValidationError.cs" />
     <Compile Include="Helper\Validation\ValidationResult.cs" />
     <Compile Include="Helper\Validation\ValidationRule.cs" />
+    <Compile Include="Policy\CloseMechanism.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repository\Interface\IAsyncRepository.cs" />
     <Compile Include="Repository\Interface\IReadOnlyRepository.cs" />

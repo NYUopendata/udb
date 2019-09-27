@@ -107,11 +107,11 @@ namespace IP_Web.Domain.School.ServiceLayer
             SirdRequiredElectiveSubjectEarnCardModel card = new SirdRequiredElectiveSubjectEarnCardModel(sumList, objectId);
             card.ReportName = "日間學士班以下專業必、選修實際開設學分數";
             card.UnitOfMeasurement = "學分數";
-            if (card.HaveTargetData)
-            {
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("CompulsoryCredits")), objectId, "專業必修實際開設學分數");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("ElectiveCredits")), objectId, "專業選修實際開設學分數");
-            }
+            //if (card.HaveTargetData)
+            //{
+            //    card.AddSampleData(sumList.Where(x => x.ItemType.Equals("CompulsoryCredits")), objectId, "專業必修實際開設學分數");
+            //    card.AddSampleData(sumList.Where(x => x.ItemType.Equals("ElectiveCredits")), objectId, "專業選修實際開設學分數");
+            //}
             return card;
         }
     }

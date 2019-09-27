@@ -133,11 +133,11 @@ namespace IP_Web.Domain.Student.ServiceLayer
             card.UnitOfMeasurement = "人";
             if (card.HaveTargetData)
             {
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Outland")), objectId, "境外畢業生");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Foreign")), objectId, "畢業外國學生");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Overseas")), objectId, "畢業僑生學生");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("China")), objectId, "畢業大陸地區學生");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("HK")), objectId, "畢業港澳地區學生");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Outland")), objectId, "境外畢業生", "人");
+                //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Foreign")), objectId, "畢業外國學生", "人");
+                //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Overseas")), objectId, "畢業僑生學生", "人");
+                //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("China")), objectId, "畢業大陸地區學生", "人");
+                //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("HK")), objectId, "畢業港澳地區學生", "人");
             }
             return card;
         }

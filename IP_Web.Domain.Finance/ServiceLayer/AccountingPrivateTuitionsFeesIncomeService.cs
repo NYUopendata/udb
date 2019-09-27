@@ -95,7 +95,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             card.ReportName = "學雜費收入占總收入之比率";
             card.UnitOfMeasurement = "%";
             if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId, "比率");
+                card.AddSampleData(sumList, objectId, "比率", "%");
             return card;
         }
     }

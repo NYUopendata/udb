@@ -138,16 +138,16 @@ namespace IP_Web.Domain.School.ServiceLayer
             card.UnitOfMeasurement = "本";
             if (card.HaveTargetData)
             {
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "總類");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Philosophy")), objectId, "哲學類");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Religion")), objectId, "宗教類");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("NaturalScience")), objectId, "自然科學類");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AppliedScience")), objectId, "應用科學類");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("SocialScience")), objectId, "社會科學類");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("GeographyAndHistory")), objectId, "史地類");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("LanguageLiterature")), objectId, "語言文學類");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Art")), objectId, "藝術類");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("ForeignLanguage")), objectId, "外文紙本圖書");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "總類", "冊");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Philosophy")), objectId, "哲學類", "冊");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Religion")), objectId, "宗教類", "冊");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("NaturalScience")), objectId, "自然科學類", "冊");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AppliedScience")), objectId, "應用科學類", "冊");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("SocialScience")), objectId, "社會科學類", "冊");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("GeographyAndHistory")), objectId, "史地類", "冊");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("LanguageLiterature")), objectId, "語言文學類", "冊");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Art")), objectId, "藝術類", "冊");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("ForeignLanguage")), objectId, "外文紙本圖書", "冊");
             }
             return card;
         }

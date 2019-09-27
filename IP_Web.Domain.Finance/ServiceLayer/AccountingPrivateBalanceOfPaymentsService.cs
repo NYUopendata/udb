@@ -106,8 +106,8 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             card.UnitOfMeasurement = "千元";
             if (card.HaveTargetData)
             {
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Surplus")), objectId, "本期餘絀");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AccumulatedSurplus")), objectId, "累積餘絀");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Surplus")), objectId, "本期餘絀", "千元");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AccumulatedSurplus")), objectId, "累積餘絀", "千元");
             }
             return card;
         }

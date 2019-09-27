@@ -118,7 +118,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
             card.ReportName = "外國學生數";
             card.UnitOfMeasurement = "人";
             if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId, "學生數");
+                card.AddSampleData(sumList, objectId, "學生數", "人");
             return card;
         }
     }

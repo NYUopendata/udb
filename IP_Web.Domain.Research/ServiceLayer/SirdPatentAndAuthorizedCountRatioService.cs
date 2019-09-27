@@ -112,10 +112,10 @@ namespace IP_Web.Domain.Research.ServiceLayer
             card.UnitOfMeasurement = "件數";
             if (card.HaveTargetData)
             {
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Roc")), objectId, "中華民國有實體審查");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("US")), objectId, "美國專利公告數");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Other")), objectId, "其他國家有實體審查");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Authorized")), objectId, "已授權");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Roc")), objectId, "中華民國有實體審查", "件數");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("US")), objectId, "美國專利公告數", "件數");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Other")), objectId, "其他國家有實體審查", "件數");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Authorized")), objectId, "已授權", "件數");
             }
             return card;
         }

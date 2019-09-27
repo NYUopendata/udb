@@ -117,7 +117,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             card.ReportName = "國立學校可用資金";
             card.UnitOfMeasurement = "千元";
             if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId, "金額");
+                card.AddSampleData(sumList, objectId, "金額", "千元");
             return card;
         }
     }

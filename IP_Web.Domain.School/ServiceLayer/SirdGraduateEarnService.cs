@@ -112,14 +112,14 @@ namespace IP_Web.Domain.School.ServiceLayer
             SirdGraduateEarnCardModel card = new SirdGraduateEarnCardModel(sumList, objectId);
             card.ReportName = "日間學士班以下畢業學分結構";
             card.UnitOfMeasurement = "學分數";
-            if (card.HaveTargetData)
-            {
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Profession")), objectId, "畢業專業學分數");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Common")), objectId, "畢業通識/共同學分數");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Practice")), objectId, "畢業實習學分數");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Other")), objectId, "畢業其他畢業學分數");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "畢業總學分數");
-            }
+            //if (card.HaveTargetData)
+            //{
+            //    card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Profession")), objectId, "畢業專業學分數");
+            //    card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Common")), objectId, "畢業通識/共同學分數");
+            //    card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Practice")), objectId, "畢業實習學分數");
+            //    card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Other")), objectId, "畢業其他畢業學分數");
+            //    card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "畢業總學分數");
+            //}
             return card;
         }
     }

@@ -106,7 +106,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
             card.ReportName = "產學合作計畫經費";
             card.UnitOfMeasurement = "元";
             if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId, "經費");
+                card.AddSampleData(sumList, objectId, "經費", "元");
             return card;
         }
     }

@@ -1,6 +1,7 @@
 ﻿using IP_Web.Domain.Entities.StatCard.Interface;
 using IP_Web.Domain.Entities.StatCard.Sample.Interface;
 using IP_Web.Domain.Entities.StatCard.StatCardItem;
+using IP_Web.Domain.Entities.StatCard.StatCardItem.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,29 +13,28 @@ namespace IP_Web.Domain.Entities.StatCard
     {
         public StatCardModel()
         {
-            StatCardList = new List<OpenDataStatCard>();
+            StatCardList = new List<ISataCardItem>();
         }
 
         public StatCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId)
         {
-            StatCardList = new List<OpenDataStatCard>();
+            StatCardList = new List<ISataCardItem>();
             OrigenalSampleSource = origenalSampleSource;
             _currentObjectId = objectId;
             if (OrigenalSampleSource != null)
                 if (OrigenalSampleSource.Any(x => x.ObjectId.Equals(_currentObjectId))) HaveTargetData = true;
-            CurrentPeriod = OrigenalSampleSource.Max(x => x.Year).ToString();
+            CurrentPeriod = OrigenalSampleSource.Max(x => x.Year);
         }
 
         public string CurrentObjectId => _currentObjectId;
         private string _currentObjectId { get; set; }
-
         public string AlertMessage { get; set; }
 
         public string CardTitle
         {
             get
             {
-                if (string.IsNullOrEmpty(CurrentPeriod) && string.IsNullOrEmpty(ReportName))
+                if (string.IsNullOrEmpty(CurrentPeriod.ToString()) && string.IsNullOrEmpty(ReportName))
                     return "未設定名稱與年度";
                 else
                     return $"{CurrentPeriod}學年{ReportName}";
@@ -43,34 +43,59 @@ namespace IP_Web.Domain.Entities.StatCard
 
         public string Definition { get; set; }
         public string ReportName { get; set; }
-        public string CurrentPeriod { get; set; }
+        public int CurrentPeriod { get; set; }
         public string ControllerName { get; set; }
         public string ActionName { get; set; }
         public string ParameterRequest { get; set; }
         public bool HaveTargetData { get; set; }
-
-        private bool _isMutiTarget { get; set; }
-        public bool IsMutiTarget => _isMutiTarget;
+        private bool _isMutiItem { get; set; }
+        public bool IsMutiItem => _isMutiItem;
         public string UnitOfMeasurement { get; set; }
+        public StatCardType CardType => _cardType;
+        private StatCardType _cardType { get; set; }
 
         public bool HaveStatData { get; set; }
 
-        public List<OpenDataStatCard> StatCardList { get; set; }
+        public List<ISataCardItem> StatCardList { get; set; }
 
         public IEnumerable<IOpenDataSampleData> OrigenalSampleSource { get; set; }
 
         public void AddSampleData(IEnumerable<IOpenDataSampleData> sample, string objectId)
         {
-            OpenDataStatCard statCard = new OpenDataStatCard(sample, objectId);
-            StatCardList.Add(statCard);
-        }
-
-        public void AddSampleData(IEnumerable<IOpenDataSampleData> sample, string objectId, string targetName)
-        {
-            OpenDataStatCard statCard = new OpenDataStatCard(sample, objectId, targetName);
+            OpenDataItem statCard = new OpenDataItem(sample, objectId);
+            statCard.CreateCurrentYearSource(this.CurrentPeriod);
+            statCard.CreateLastYearSource(this.CurrentPeriod);
             StatCardList.Add(statCard);
             if (StatCardList.Count > 1)
-                _isMutiTarget = true;
+                _isMutiItem = true;
+        }
+
+        public void AddSampleData(IEnumerable<IOpenDataSampleData> sample, string objectId, string itemName)
+        {
+            OpenDataItem statCard = new OpenDataItem(sample, objectId, itemName);
+            statCard.CreateCurrentYearSource(this.CurrentPeriod);
+            statCard.CreateLastYearSource(this.CurrentPeriod);
+            StatCardList.Add(statCard);
+            if (StatCardList.Count > 1)
+                _isMutiItem = true;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        /// <param name="sample">樣本數據</param>
+        /// <param name="objectId">樣本數據Primary Key</param>
+        /// <param name="itemName">項目名稱</param>
+        /// <param name="unitOfMeasurement">單位</param>
+        public void AddSampleData(IEnumerable<IOpenDataSampleData> sample, string objectId, string itemName, string unitOfMeasurement)
+        {
+            OpenDataItem statCard = new OpenDataItem(sample, objectId, itemName);
+            statCard.UnitOfMeasurement = unitOfMeasurement;
+            statCard.CreateCurrentYearSource(this.CurrentPeriod);
+            statCard.CreateLastYearSource(this.CurrentPeriod);
+            StatCardList.Add(statCard);
+            if (StatCardList.Count > 1)
+                _isMutiItem = true;
         }
     }
 }

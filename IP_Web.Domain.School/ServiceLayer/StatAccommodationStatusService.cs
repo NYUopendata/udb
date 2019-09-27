@@ -111,7 +111,7 @@ namespace IP_Web.Domain.School.ServiceLayer
             {
                 foreach (var city in cityList)
                 {
-                    card.AddSampleData(sumList.Where(x => x.ItemType.Equals(city)), objectId, city);
+                    card.AddSampleData(sumList.Where(x => x.ItemType.Equals(city)), objectId, city, "%");
                 }
             }
             return card;

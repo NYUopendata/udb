@@ -127,8 +127,8 @@ namespace IP_Web.Domain.Student.ServiceLayer
             card.UnitOfMeasurement = "人";
             if (card.HaveTargetData)
             {
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Overseas")), objectId, "僑生");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("HK")), objectId, "港澳生");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Overseas")), objectId, "僑生", "人");
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("HK")), objectId, "港澳生", "人");
             }
 
             return card;
