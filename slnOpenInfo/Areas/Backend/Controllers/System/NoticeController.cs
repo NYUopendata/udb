@@ -8,6 +8,7 @@ using IP_Web.ReportBase.DataRequest;
 using OpenData.Controllers.ReportBase;
 using IP_Web.Domain.Helper.Result;
 using IP_Web.ReportBase;
+using IP_Web.Service.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
@@ -15,13 +16,8 @@ namespace OpenData.Areas.Backend.Controllers.System
     public class NoticeController : EditBaseController<SysNoticeViewModel, SYS_B_NOTICE, ISysNotice>
     {
         // GET: Notice
-        public NoticeController()
-            : this(new SysNoticeService())
-        {
-        }
-
-        public NoticeController(SysNoticeService service)
-            : base(service)
+        public NoticeController(ISysNoticeService sysNoticeService)
+            : base(sysNoticeService)
         {
         }
 

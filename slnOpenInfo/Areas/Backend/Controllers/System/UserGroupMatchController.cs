@@ -13,19 +13,16 @@ using OpenData.Controllers.ReportBase;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase;
 using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.System.Interface;
+using IP_Web.Service.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
     [Authorize]
-    public class UserGroupMatchController : DetailBaseController<SysUserGroupMatchViewModel, SYS_B_USER_GROUP_MATCH, SysUserGroupMatch>
+    public class UserGroupMatchController : DetailBaseController<SysUserGroupMatchViewModel, SYS_B_USER_GROUP_MATCH, ISysUserGroupMatch>
     {
-        public UserGroupMatchController()
-            : this(new SysUserGroupMatchService(), new SysUserGroupMatch())
-        {
-        }
-
-        public UserGroupMatchController(SysUserGroupMatchService service, SysUserGroupMatch entity)
-            : base(service, entity)
+        public UserGroupMatchController(ISysUserGroupMatchService sysUserGroupMatchService)
+            : base(sysUserGroupMatchService)
         {
         }
 

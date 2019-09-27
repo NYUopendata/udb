@@ -177,7 +177,7 @@ namespace OpenData.Controllers.ReportBase
             if (Param.PageSize.Equals(0))
                 Param.PageSize = 10;
             StatCardModel card = _statCardAppService.GetTourCard(Card, Parameter);
-            List<string> Period = new List<string> { card.CurrentPeriod };
+            List<string> Period = new List<string> { card.CurrentPeriod.ToString() };
             Param.Year = Period.ToArray();
             string jsonParameter = JsonConvert.SerializeObject(Param);
             TempData["StatDataAnalysis"] = card.StatCardList;

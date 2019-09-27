@@ -8,6 +8,7 @@ using OpenData.Controllers.ReportBase;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
 using IP_Web.ReportBase;
+using IP_Web.Service.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
@@ -15,13 +16,8 @@ namespace OpenData.Areas.Backend.Controllers.System
     public class UserGroupController : MasterBaseController<SysUserGroupViewModel, SYS_B_USER_GROUP, ISysUserGroup>
     {
         // GET: UserGroup
-        public UserGroupController()
-            : this(new SysUserGroupService())
-        {
-        }
-
-        public UserGroupController(SysUserGroupService service)
-            : base(service)
+        public UserGroupController(ISysUserGroupService sysUserGroupService)
+            : base(sysUserGroupService)
         {
         }
 

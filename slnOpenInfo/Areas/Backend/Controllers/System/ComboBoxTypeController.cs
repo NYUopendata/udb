@@ -8,6 +8,7 @@ using System.Web.Mvc;
 using IP_Web.ReportBase.DataRequest;
 using OpenData.Controllers.ReportBase;
 using IP_Web.Domain.Helper.Result;
+using IP_Web.Service.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
@@ -15,13 +16,8 @@ namespace OpenData.Areas.Backend.Controllers.System
     public class ComboBoxTypeController : MasterBaseController<SysComboBoxTypeViewModel, SSYS_COMBOBOX_LIST_TYPE, ISysComboBoxType>
     {
         // GET: ComboBoxType
-        public ComboBoxTypeController()
-            : this(new SysComboBoxTypeService())
-        {
-        }
-
-        public ComboBoxTypeController(SysComboBoxTypeService service)
-            : base(service)
+        public ComboBoxTypeController(ISysComboBoxTypeService sysComboBoxTypeService)
+            : base(sysComboBoxTypeService)
         {
         }
 

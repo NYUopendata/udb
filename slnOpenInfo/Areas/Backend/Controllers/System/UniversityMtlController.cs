@@ -8,6 +8,7 @@ using IP_Web.ReportBase.DataRequest;
 using OpenData.Controllers.ReportBase;
 using IP_Web.Domain.Helper.Result;
 using IP_Web.ReportBase;
+using IP_Web.Service.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
@@ -15,13 +16,8 @@ namespace OpenData.Areas.Backend.Controllers.System
     public class UniversityMtlController : EditBaseController<UniversityMtlViewModel, SBRD_UNIVERSITY_MTL, IUniversityMtl>
     {
         // GET: UniversityMtl
-        public UniversityMtlController()
-            : this(new UniversityMtlService())
-        {
-        }
-
-        public UniversityMtlController(UniversityMtlService service)
-            : base(service)
+        public UniversityMtlController(IUniversityMtlService universityMtlService)
+            : base(universityMtlService)
         {
         }
 

@@ -1,85 +1,36 @@
 ﻿using IP_Web.DataAccess.IP;
-using IP_Web.Domain.ReportBase;
 using IP_Web.ReportBase;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Service.ReportBase;
 using IP_Web.Service.ReportBase.ViewModel;
-using IP_Web.Service.System;
 using OpenData.Controllers.ReportBase;
 using System;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Web.Mvc;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Domain.ReportBase.Interface;
+using IP_Web.Service.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 {
     [Authorize]
-    public class ReportOperatorController : DetailBaseController<ReportOperatorViewModel, SBR_REPORT_OPERATOR, ReportOperator>
+    public class ReportOperatorController : DetailBaseController<ReportOperatorViewModel, SBR_REPORT_OPERATOR, IReportOperator>
     {
-        public override string AddNewForm
-        {
-            get
-            {
-                return "_ReportOperatorAddNew";
-            }
-        }
+        public override string AddNewForm => "_ReportOperatorAddNew";
 
-        public override string ControllerName
-        {
-            get
-            {
-                return "ReportOperator";
-            }
-        }
+        public override string ControllerName => "ReportOperator";
 
-        public override string DeleteForm
-        {
-            get
-            {
-                return "_ReportOperatorDelete";
-            }
-        }
+        public override string DeleteForm => "_ReportOperatorDelete";
 
-        public override string DisplayForm
-        {
-            get
-            {
-                return "_ReportOperatorList";
-            }
-        }
+        public override string DisplayForm => "_ReportOperatorList";
 
-        public override string EditForm
-        {
-            get
-            {
-                return "_ReportOperatorEdit";
-            }
-        }
+        public override string EditForm => "_ReportOperatorEdit";
+        public override string FormName => "表冊相關操作者設定";
 
-        public override string FormName
-        {
-            get
-            {
-                return "表冊相關操作者設定";
-            }
-        }
+        public override bool IsDetialEditForm => true;
 
-        public override bool IsDetialEditForm
-        {
-            get
-            {
-                return true;
-            }
-        }
-
-        public override string MasterControllerName
-        {
-            get
-            {
-                return "ReportDisplay";
-            }
-        }
+        public override string MasterControllerName => "ReportDisplay";
 
         public override string FilterForm => throw new NotImplementedException();
 
@@ -87,14 +38,14 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 
         public override string ReturnUrl => Url.Action("Index", MasterControllerName, new { PageSize = 10, PageNumber = 1 });
 
-        public ReportOperatorController()
-            : this(new ReportOperatorService(), new ReportOperator())
-        {
-        }
+        private readonly ISysUserGroupService _sysUserGroupService;
 
-        public ReportOperatorController(ReportOperatorService service, ReportOperator entity)
-            : base(service, entity)
+        public ReportOperatorController(
+            IReportOperatorService reportOperatorService
+            , ISysUserGroupService sysUserGroupService)
+            : base(reportOperatorService)
         {
+            _sysUserGroupService = sysUserGroupService;
         }
 
         public override Result AfterConfirm(ReportOperatorViewModel obj, FormMode mode)
@@ -117,8 +68,7 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
                 FormModel.Entity.REPORT_DISPLAY_KEY = Parameter.MasterPrimaryKey;
             if (BeforeAddorUpdateResult.InnerResults.Count == 0)
                 BeforeAddorUpdateResult.Success = true;
-            SysUserGroupService UserGroup = new SysUserGroupService();
-            ViewBag.UserGroup = new SelectList(UserGroup.Query(x => x.ACTIVE.Equals("Y")), "USER_GROUP_KEY", "USER_GROUP_NAME");
+            ViewBag.UserGroup = new SelectList(_sysUserGroupService.Query(x => x.ACTIVE.Equals("Y")), "USER_GROUP_KEY", "USER_GROUP_NAME");
 
             return BeforeAddorUpdateResult;
         }

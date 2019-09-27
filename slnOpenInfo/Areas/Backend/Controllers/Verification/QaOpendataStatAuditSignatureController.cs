@@ -26,17 +26,24 @@ namespace OpenData.Areas.Backend.Controllers.Verification
     [Authorize]
     public class QaOpendataStatAuditSignatureController : MasterBaseController<QaOpendataStatAuditSignatureViewModel, QA_OPENDATA_STAT_AUDIT_SIGNATURE, IQaOpendataStatAuditSignature>
     {
-        private IQaOpenDataCurrentStatusService QaCurrentStatus => new QaOpenDataCurrentStatusService();
-        private IUniversityMtlService UniversityMtl => new UniversityMtlService();
+        private readonly IQaOpenDataCurrentStatusService _qaOpenDataCurrentStatusService;
+        private readonly IQaOpendataStatAuditSignatureService _qaOpendataStatAuditSignatureService;
+        private readonly IUniversityMtlService _universityMtlService;
+        private readonly ISysFileService _sysFileService;
 
-        public QaOpendataStatAuditSignatureController()
-            : this(new QaOpendataStatAuditSignatureService())
-        {
-        }
+        public QaOpendataStatAuditSignatureController(
+            IQaOpendataStatAuditSignatureService qaOpendataStatAuditSignatureService
+            , IQaOpenDataCurrentStatusService qaOpenDataCurrentStatusService
+             , IUniversityMtlService universityMtlService
+            , ISysFileService sysFileService
 
-        public QaOpendataStatAuditSignatureController(QaOpendataStatAuditSignatureService service)
-            : base(service)
+            )
+            : base(qaOpendataStatAuditSignatureService)
         {
+            _qaOpendataStatAuditSignatureService = qaOpendataStatAuditSignatureService;
+            _sysFileService = sysFileService;
+            _universityMtlService = universityMtlService;
+            _qaOpenDataCurrentStatusService = qaOpenDataCurrentStatusService;
         }
 
         public override string AddNewForm => "QaOpendataStatAuditSignatureAddNew";
@@ -79,17 +86,15 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                     {
                         FileName = CurrentFile.FileName;
                     }
-                    SysFileService SysFile = new SysFileService();
-                    if (SysFile.GetAll(x => x.FILE_NAME.Equals(FileName)).ToList().Count() > 0)
+                    if (_sysFileService.GetAll(x => x.FILE_NAME.Equals(FileName)).ToList().Count() > 0)
                         return Json(new { Success = false, message = "檔案列表中已有相同的檔名" }, JsonRequestBehavior.AllowGet);
-                    if (SysFile.GetAll(x => x.DATA_KEY.Equals(PrimaryKey)).ToList().Count().Equals(3))
+                    if (_sysFileService.GetAll(x => x.DATA_KEY.Equals(PrimaryKey)).ToList().Count().Equals(3))
                         return Json(new { Success = false, message = "上傳檔案僅限3個，請刪除檔案後再上傳" }, JsonRequestBehavior.AllowGet);
                     if (CurrentFile.ContentLength > 2097152)
                         return Json(new { Success = false, message = "上傳檔案容量限制2MB以內" }, JsonRequestBehavior.AllowGet);
-                    if (2097152 - SysFile.GetAll(x => x.DATA_KEY.Equals(PrimaryKey)).ToList().Sum(x => x.FILE_SIZE) < 0)
+                    if (2097152 - _sysFileService.GetAll(x => x.DATA_KEY.Equals(PrimaryKey)).ToList().Sum(x => x.FILE_SIZE) < 0)
                         return Json(new { Success = false, message = "上傳檔案容量限制2MB以內" }, JsonRequestBehavior.AllowGet);
-                    QaOpendataStatAuditSignatureService QaOpendataStatAuditSignature = new QaOpendataStatAuditSignatureService();
-                    QaOpendataStatAuditSignatureViewModel objQaOpendataStatAuditSignature = QaOpendataStatAuditSignature.GetAll(x => x.AUDIT_SIGNATURE_KEY.Equals(PrimaryKey)).FirstOrDefault();
+                    QaOpendataStatAuditSignatureViewModel objQaOpendataStatAuditSignature = _qaOpendataStatAuditSignatureService.GetAll(x => x.AUDIT_SIGNATURE_KEY.Equals(PrimaryKey)).FirstOrDefault();
                     string period = string.Format("{0}{1}", objQaOpendataStatAuditSignature.YEAR, objQaOpendataStatAuditSignature.SEMESTER.ToString().PadLeft(2, '0'));
                     string universityDirectoryName = string.Format("{0}-{1}", objQaOpendataStatAuditSignature.UNIVERSITY_ID, objQaOpendataStatAuditSignature.UNIVERSITY_NAME);
                     string uploadFilePath = Path.Combine(Server.MapPath(string.Format("~/Uploads/{0}/{1}", period, universityDirectoryName)));
@@ -107,7 +112,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                         CurrentFilePath = Path.Combine(uploadFilePath, FileName);
                         CurrentFile.SaveAs(CurrentFilePath);
                     }
-                    AddNewFile(SysFile, QaOpendataStatAuditSignature, objQaOpendataStatAuditSignature, FileName, CurrentFilePath);
+                    AddNewFile(_sysFileService, _qaOpendataStatAuditSignatureService, objQaOpendataStatAuditSignature, FileName, CurrentFilePath);
                 }
                 return Json(new { Success = true, message = string.Format("{0}已上傳成功", FileName) }, JsonRequestBehavior.AllowGet);
             }
@@ -128,8 +133,8 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             //return RedirectToAction("Upload");
         }
 
-        public void AddNewFile(SysFileService SysFile
-            , QaOpendataStatAuditSignatureService QaOpendataStatAuditSignature
+        public void AddNewFile(ISysFileService SysFile
+            , IQaOpendataStatAuditSignatureService QaOpendataStatAuditSignature
             , QaOpendataStatAuditSignatureViewModel objQaOpendataStatAuditSignature
             , string FileName, string FileNamePath)
         {
@@ -199,7 +204,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             List<string> SelectedUniversityList = ContextManager.GetObjectSet(new QA_OPENDATA_STAT_AUDIT_SIGNATURE(), ContextManager.DataAccessIP)
                 .Where(x => x.ACTIVE.Equals("Y"))
                 .Select(x => x.UNIVERSITY_KEY).ToList();
-            var UnSelectedUniversityList = UniversityMtl.GetCurrentUniversityList().Where(x => !SelectedUniversityList.Contains(x.UNIVERSITY_KEY));
+            var UnSelectedUniversityList = _universityMtlService.GetCurrentUniversityList().Where(x => !SelectedUniversityList.Contains(x.UNIVERSITY_KEY));
             ViewBag.comboUniversity = new SelectList(UnSelectedUniversityList, "UNIVERSITY_KEY", "UNIVERSITY_CHT_NAME");
 
             return BeforeAddorUpdateResult;
@@ -230,7 +235,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             if (User.IsUniversity())
             {
                 string UniversityKey = User.GetUserGroupUniversity();
-                result = QaCurrentStatus.GetUniversityAuditCurrentStatus(UniversityKey);
+                result = _qaOpenDataCurrentStatusService.GetUniversityAuditCurrentStatus(UniversityKey);
             }
             return result;
         }

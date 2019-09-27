@@ -8,6 +8,7 @@ using OpenData.Controllers.ReportBase;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
 using IP_Web.ReportBase;
+using IP_Web.Service.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
@@ -15,13 +16,8 @@ namespace OpenData.Areas.Backend.Controllers.System
     public class SystemDetailController : EditBaseController<SysSystemDetailViewModel, SYS_SYSTEM_DET, ISysSystemDetail>
     {
         // GET: SystemDetail
-        public SystemDetailController()
-            : this(new SysSystemDetailService())
-        {
-        }
-
-        public SystemDetailController(SysSystemDetailService service)
-            : base(service)
+        public SystemDetailController(ISysSystemDetailService sysSystemDetailService)
+            : base(sysSystemDetailService)
         {
         }
 

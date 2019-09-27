@@ -10,75 +10,27 @@ using System.Linq.Expressions;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase;
 using IP_Web.Domain.Helper.Result;
+using IP_Web.Service.System.Interface;
+using IP_Web.Domain.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
     [Authorize]
-    public class ComboBoxListController : DetailBaseController<SysComboBoxListViewModel, SSYS_COMBOBOX_LIST, SysComboBoxList>
+    public class ComboBoxListController : DetailBaseController<SysComboBoxListViewModel, SSYS_COMBOBOX_LIST, ISysComboBoxList>
     {
-        public override string AddNewForm
-        {
-            get
-            {
-                return "_ComboBoxAddNew";
-            }
-        }
+        public override string AddNewForm => "_ComboBoxAddNew";
 
-        public override string ControllerName
-        {
-            get
-            {
-                return "ComboBoxList";
-            }
-        }
+        public override string ControllerName => "ComboBoxList";
+        public override string DeleteForm => "_ComboBoxListDelete";
+        public override string DisplayForm => "_ComboBoxList";
 
-        public override string DeleteForm
-        {
-            get
-            {
-                return "_ComboBoxListDelete";
-            }
-        }
+        public override string EditForm => "_ComboBoxListEdit";
 
-        public override string DisplayForm
-        {
-            get
-            {
-                return "_ComboBoxList";
-            }
-        }
+        public override string FormName => "下拉式清單項目設定";
 
-        public override string EditForm
-        {
-            get
-            {
-                return "_ComboBoxListEdit";
-            }
-        }
+        public override bool IsDetialEditForm => true;
 
-        public override string FormName
-        {
-            get
-            {
-                return "下拉式清單項目設定";
-            }
-        }
-
-        public override bool IsDetialEditForm
-        {
-            get
-            {
-                return true;
-            }
-        }
-
-        public override string MasterControllerName
-        {
-            get
-            {
-                return "ComboBoxType";
-            }
-        }
+        public override string MasterControllerName => "ComboBoxType";
 
         public override string FilterForm => throw new NotImplementedException();
 
@@ -86,13 +38,8 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public override string ReturnUrl => throw new NotImplementedException();
 
-        public ComboBoxListController()
-            : this(new SysComboBoxListService(), new SysComboBoxList())
-        {
-        }
-
-        public ComboBoxListController(SysComboBoxListService service, SysComboBoxList entity)
-            : base(service, entity)
+        public ComboBoxListController(ISysComboBoxListService sysComboBoxListService)
+            : base(sysComboBoxListService)
         {
         }
 
@@ -128,6 +75,14 @@ namespace OpenData.Areas.Backend.Controllers.System
             }
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
+            //FormModel.ControllerName = "ComboBoxList";
+            //FormModel.DisplayForm = "_ComboBoxList";
+            //FormModel.AddNewForm = "_ComboBoxAddNew"; ;
+            //FormModel.EditForm = "_ComboBoxListEdit";
+            //FormModel.DeleteForm = "_ComboBoxListDelete";
+            //FormModel.FormName = "下拉式清單項目設定";
+            //FormModel.IsDetialEditForm = true;
+            //FormModel.MasterControllerName = "ComboBoxType";
             return InitialResult;
         }
 

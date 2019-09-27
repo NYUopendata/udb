@@ -15,11 +15,13 @@ using OpenData.Areas.Backend.Models;
 using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Helper.Result.Interface;
 using IP_Web.ReportBase;
+using IP_Web.Service.System.Interface;
+using IP_Web.Domain.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
     [Authorize]
-    public class SysFileController : DetailBaseController<SysFileViewModel, SYS_B_FILE, SysFile>
+    public class SysFileController : DetailBaseController<SysFileViewModel, SYS_B_FILE, ISysFile>
     {
         public override string AddNewForm
         {
@@ -91,13 +93,8 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public override string ReturnUrl => throw new NotImplementedException();
 
-        public SysFileController()
-            : this(new SysFileService(), new SysFile())
-        {
-        }
-
-        public SysFileController(SysFileService service, SysFile entity)
-            : base(service, entity)
+        public SysFileController(ISysFileService sysFileService)
+            : base(sysFileService)
         {
         }
 

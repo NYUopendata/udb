@@ -13,20 +13,23 @@ using IP_Web.ReportBase.DataRequest;
 using OpenData.Models;
 using IP_Web.ReportBase;
 using IP_Web.Domain.Helper.Result;
+using IP_Web.Service.ReportVerification.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
 {
     [Authorize]
     public class QcTeacherExpertiseController : MasterBaseController<QcTeacherExpertiseViewModel, QC_TEACHER_EXPERTISE, IQcTeacherExpertise>
     {
-        public QcTeacherExpertiseController()
-            : this(new QcTeacherExpertiseService())
-        {
-        }
+        private readonly IQcTeacherExpertiseService _qcTeacherExpertiseService;
+        private readonly IQcTExpertiseErrorService _qcTExpertiseErrorService;
 
-        public QcTeacherExpertiseController(QcTeacherExpertiseService service)
-            : base(service)
+        public QcTeacherExpertiseController(
+            IQcTeacherExpertiseService qcTeacherExpertiseService
+            , IQcTExpertiseErrorService qcTExpertiseErrorService)
+            : base(qcTeacherExpertiseService)
         {
+            _qcTExpertiseErrorService = qcTExpertiseErrorService;
+            _qcTeacherExpertiseService = qcTeacherExpertiseService;
         }
 
         public override string AddNewForm
@@ -133,16 +136,14 @@ namespace OpenData.Areas.Backend.Controllers.Verification
 
         public ActionResult AjaxCorrect(string qcTeacherKey, int page)
         {
-            QcTeacherExpertiseService qcTeacherExpertise = new QcTeacherExpertiseService();
-            QcTeacherExpertiseViewModel objTeacherExpertise = qcTeacherExpertise.GetSingle(x => x.QC_TEACHER_KEY.Equals(qcTeacherKey));
+            QcTeacherExpertiseViewModel objTeacherExpertise = _qcTeacherExpertiseService.GetSingle(x => x.QC_TEACHER_KEY.Equals(qcTeacherKey));
             objTeacherExpertise.QC_TEACHER_SERIAL_KEY += 1;
             objTeacherExpertise.CHECK_STATUS = "Y";
             objTeacherExpertise.TRX_MODE = "Modify";
             objTeacherExpertise.TRX_USER_KEY = HttpContext.User.GetUserKey();
             objTeacherExpertise.LOCAL_HOST_IP = Request.UserHostAddress;
             objTeacherExpertise.LOCAL_HOST_NAME = Request.Url.Host;
-            result.InnerResults.Add(qcTeacherExpertise.Update(objTeacherExpertise));
-            QcTExpertiseErrorService qctErrorService = new QcTExpertiseErrorService();
+            result.InnerResults.Add(_qcTeacherExpertiseService.Update(objTeacherExpertise));
             QcTExpertiseErrorViewModel ErrorModel = new QcTExpertiseErrorViewModel();
             ErrorModel.EXPERTISE_ERROR_KEY = ISysSeqService.GetsysKey("SEQ_RPT");
             ErrorModel.EXPERTISE_ERROR_SERIAL_KEY = 1;
@@ -157,7 +158,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             ErrorModel.TRX_USER_SERIAL_KEY = 1;
             ErrorModel.LOCAL_HOST_IP = Request.UserHostAddress;
             ErrorModel.LOCAL_HOST_NAME = Request.Url.Host;
-            result.InnerResults.Add(qctErrorService.Add(ErrorModel));
+            result.InnerResults.Add(_qcTExpertiseErrorService.Add(ErrorModel));
 
             return Json(new { isok = true, Page = page });
         }

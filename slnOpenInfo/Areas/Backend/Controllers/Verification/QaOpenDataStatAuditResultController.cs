@@ -1,5 +1,4 @@
 ﻿using IP_Web.DataAccess.IP;
-using IP_Web.Domain.ReportVerification;
 using IP_Web.Extension.Pagination;
 using IP_Web.ReportBase;
 using IP_Web.ReportBase.DataRequest;
@@ -14,13 +13,14 @@ using System;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Web.Mvc;
+using IP_Web.Domain.ReportVerification.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
 {
     [Authorize]
-    public class QaOpenDataStatAuditResultController : DetailBaseController<QaOpenDataStatAuditResultViewModel, QA_OPENDATA_STAT_AUDIT_RESULT, QaOpenDataStatAuditResult>
+    public class QaOpenDataStatAuditResultController : DetailBaseController<QaOpenDataStatAuditResultViewModel, QA_OPENDATA_STAT_AUDIT_RESULT, IQaOpenDataStatAuditResult>
     {
-        private IQaOpenDataCurrentStatusService QaCurrentStatus => new QaOpenDataCurrentStatusService();
+        private IQaOpenDataCurrentStatusService _qaOpenDataCurrentStatusService;
         public override string AddNewForm => "_QaOpenDataStatAuditResultAddNew";
 
         public override string ControllerName => "QaOpenDataStatAuditResult";
@@ -46,14 +46,13 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             get { return Url.Action("Index", MasterControllerName, new { PageSize = 10, PageNumber = 1 }); }
         }
 
-        public QaOpenDataStatAuditResultController()
-            : this(new QaOpenDataStatAuditResultService(), new QaOpenDataStatAuditResult())
+        public QaOpenDataStatAuditResultController(
+            IQaOpenDataStatAuditResultService qaOpenDataStatAuditResultService,
+            IQaOpenDataCurrentStatusService qaOpenDataCurrentStatusService
+            )
+            : base(qaOpenDataStatAuditResultService)
         {
-        }
-
-        public QaOpenDataStatAuditResultController(QaOpenDataStatAuditResultService service, QaOpenDataStatAuditResult entity)
-            : base(service, entity)
-        {
+            _qaOpenDataCurrentStatusService = qaOpenDataCurrentStatusService;
         }
 
         protected override IResult ServiceAddNewCommit(QaOpenDataStatAuditResultViewModel obj)
@@ -63,7 +62,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             if (User.IsUniversity())
             {
                 string UniversityKey = User.GetUserGroupUniversity();
-                addRestult = QaCurrentStatus.GetUniversityAuditCurrentStatus(UniversityKey);
+                addRestult = _qaOpenDataCurrentStatusService.GetUniversityAuditCurrentStatus(UniversityKey);
                 if (addRestult.Success)
                     base.RedirectToMasterForm = true;
             }

@@ -8,71 +8,30 @@ using OpenData.Controllers.ReportBase;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase;
 using IP_Web.Domain.Helper.Result;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 {
     [Authorize]
     public class ReportGroupController : EditBaseController<ReportGroupViewModel, SBR_REPORT_GROUP, IReportGroup>
     {
-        public override string ControllerName
-        {
-            get
-            {
-                return "ReportGroup";
-            }
-        }
+        public override string ControllerName => "ReportGroup";
 
-        public override string FormName
-        {
-            get
-            {
-                return "表冊群組設定";
-            }
-        }
+        public override string FormName => "表冊群組設定";
+        public override string DisplayForm => "_ReportGroupList";
 
-        public override string DisplayForm
-        {
-            get
-            {
-                return "_ReportGroupList";
-            }
-        }
+        public override string AddNewForm => "ReportGroupAddNew";
 
-        public override string AddNewForm
-        {
-            get
-            {
-                return "ReportGroupAddNew";
-            }
-        }
+        public override string EditForm => "_ReportGroupEdit";
 
-        public override string EditForm
-        {
-            get
-            {
-                return "_ReportGroupEdit";
-            }
-        }
-
-        public override string DeleteForm
-        {
-            get
-            {
-                return "_ReportGroupDelete";
-            }
-        }
+        public override string DeleteForm => "_ReportGroupDelete";
 
         public override string FilterForm => throw new NotImplementedException();
 
         public override string RptType => throw new NotImplementedException();
 
-        public ReportGroupController()
-            : this(new RptGeoupService())
-        {
-        }
-
-        public ReportGroupController(RptGeoupService service)
-            : base(service)
+        public ReportGroupController(IReportGroupService reportGroupService)
+            : base(reportGroupService)
         {
         }
 

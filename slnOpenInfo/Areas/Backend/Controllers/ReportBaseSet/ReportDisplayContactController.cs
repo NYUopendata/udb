@@ -10,75 +10,28 @@ using System;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Web.Mvc;
+using IP_Web.Domain.ReportBase.Interface;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 {
     [Authorize]
-    public class ReportDisplayContactController : DetailBaseController<ReportDisplayContactViewModel, SBR_REPORT_DISPLAY_CONTACT, ReportDisplayContact>
+    public class ReportDisplayContactController : DetailBaseController<ReportDisplayContactViewModel, SBR_REPORT_DISPLAY_CONTACT, IReportDisplayContact>
     {
-        public override string AddNewForm
-        {
-            get
-            {
-                return "_ReportContactAddNew";
-            }
-        }
+        public override string AddNewForm => "_ReportContactAddNew";
 
-        public override string ControllerName
-        {
-            get
-            {
-                return "ReportDisplayContact";
-            }
-        }
+        public override string ControllerName => "ReportDisplayContact";
 
-        public override string DeleteForm
-        {
-            get
-            {
-                return "_ReportContactDelete";
-            }
-        }
+        public override string DeleteForm => "_ReportContactDelete";
+        public override string DisplayForm => "_ReportContactList";
 
-        public override string DisplayForm
-        {
-            get
-            {
-                return "_ReportContactList";
-            }
-        }
+        public override string EditForm => "_ReportContactEdit";
 
-        public override string EditForm
-        {
-            get
-            {
-                return "_ReportContactEdit";
-            }
-        }
+        public override string FormName => "表冊聯絡窗口設定";
 
-        public override string FormName
-        {
-            get
-            {
-                return "表冊聯絡窗口設定";
-            }
-        }
+        public override bool IsDetialEditForm => true;
 
-        public override bool IsDetialEditForm
-        {
-            get
-            {
-                return true;
-            }
-        }
-
-        public override string MasterControllerName
-        {
-            get
-            {
-                return "ReportDisplay";
-            }
-        }
+        public override string MasterControllerName => "ReportDisplay";
 
         public override string FilterForm => throw new NotImplementedException();
 
@@ -86,13 +39,8 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 
         public override string ReturnUrl => Url.Action("Index", MasterControllerName, new { PageSize = 10, PageNumber = 1 });
 
-        public ReportDisplayContactController()
-            : this(new ReportDisplayContactService(), new ReportDisplayContact())
-        {
-        }
-
-        public ReportDisplayContactController(ReportDisplayContactService service, ReportDisplayContact entity)
-            : base(service, entity)
+        public ReportDisplayContactController(IReportDisplayContactService reportDisplayContactService)
+            : base(reportDisplayContactService)
         {
         }
 

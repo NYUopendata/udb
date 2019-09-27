@@ -8,19 +8,15 @@ using OpenData.Controllers.ReportBase;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase;
 using IP_Web.Domain.Helper.Result;
+using IP_Web.Service.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
     [Authorize]
     public class SysStepController : MasterBaseController<SysStepViewModel, SBRM_STEP, ISysStep>
     {
-        public SysStepController()
-            : this(new SysStepService())
-        {
-        }
-
-        public SysStepController(SysStepService service)
-            : base(service)
+        public SysStepController(ISysStepService sysStepService)
+            : base(sysStepService)
         {
         }
 

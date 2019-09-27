@@ -5,7 +5,7 @@ using IP_Web.Service.ReportBase.ViewModel;
 
 namespace IP_Web.Service.ReportBase.Interface
 {
-    public interface IReportDisplayCantactService : IService<ReportDisplayContactViewModel, SBR_REPORT_DISPLAY_CONTACT, IReportDisplayContact>, IServiceLog<ReportDisplayContactViewModel, SBR_REPORT_DISPLAY_CONTACT_LOG>
+    public interface IReportDisplayContactService : IService<ReportDisplayContactViewModel, SBR_REPORT_DISPLAY_CONTACT, IReportDisplayContact>, IServiceLog<ReportDisplayContactViewModel, SBR_REPORT_DISPLAY_CONTACT_LOG>
     {
     }
 }

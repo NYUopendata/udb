@@ -1,9 +1,8 @@
 ﻿using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Helper.Result.Interface;
-using IP_Web.Service.System;
+using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
 using Microsoft.AspNet.Identity;
-using Microsoft.AspNet.Identity.Owin;
 using Microsoft.Owin.Security;
 using OpenData.ActionFilter;
 using OpenData.Models;
@@ -20,50 +19,13 @@ namespace OpenData.Areas.Backend.Controllers.Account
 
         private HeipUserManager _userManager;
 
-        private IAuthenticationManager _authenticationManager;
+        private readonly IAuthenticationManager _authenticationManager;
 
-        //public HeipSignInManager SignInManager
-        //{
-        //    get
-        //    {
-        //        return _signInManager ?? HttpContext.GetOwinContext().Get<HeipSignInManager>();
-        //    }
-        //    private set { _signInManager = value; }
-        //}
+        private readonly ISysUserService _sysUserService;
 
-        //public HeipUserManager UserManager
-        //{
-        //    get
-        //    {
-        //        return _userManager ?? HttpContext.GetOwinContext().GetUserManager<HeipUserManager>();
-        //    }
-        //    private set
-        //    {
-        //        _userManager = value;
-        //    }
-        //}
-
-        //private IAuthenticationManager AuthenticationManager
-        //{
-        //    get
-        //    {
-        //        return HttpContext.GetOwinContext().Authentication;
-        //    }
-        //}
-
-        //public static partial class Constants
-        //{
-        //    public class Security
-        //    {
-        //    }
-        //}
-
-        public AccountController()
+        public AccountController(HeipUserManager userManager, HeipSignInManager signInManager, IAuthenticationManager authenticationManager, ISysUserService sysUserService)
         {
-        }
-
-        public AccountController(HeipUserManager userManager, HeipSignInManager signInManager, IAuthenticationManager authenticationManager)
-        {
+            _sysUserService = sysUserService;
             _userManager = userManager;
             _signInManager = signInManager;
             _authenticationManager = authenticationManager;
@@ -136,8 +98,7 @@ namespace OpenData.Areas.Backend.Controllers.Account
         public ActionResult ChangePassWord()
         {
             string UserKey = User.GetUserKey();
-            SysUserService userService = new SysUserService();
-            SysUserViewModel objuser = userService.GetSingle(x => x.USER_KEY.Equals(UserKey));
+            SysUserViewModel objuser = _sysUserService.GetSingle(x => x.USER_KEY.Equals(UserKey));
             return View("_ChangePassWord", objuser);
         }
 
@@ -147,16 +108,15 @@ namespace OpenData.Areas.Backend.Controllers.Account
         [Authorize]
         public ActionResult ChangePassWord(string UserId, string OldPassword, string NewPassword, string ConfirmPassWord)
         {
-            SysUserService userService = new SysUserService();
-            Result InfoList = userService.ChangePassword(UserId, OldPassword, NewPassword, ConfirmPassWord);
+            Result InfoList = _sysUserService.ChangePassword(UserId, OldPassword, NewPassword, ConfirmPassWord);
             if (InfoList.InnerResults.Count > 0)
             {
                 TempData["Restult"] = InfoList;
                 string messageUrl = Url.Action("_MessageBox", "Account", new { Result = InfoList });
-                return Json(new { success = false, target = string.Format("{0}{1}", "", "replacetarget"), messageUrl = messageUrl });
+                return Json(new { success = false, target = string.Format("{0}{1}", "", "replacetarget"), messageUrl });
             }
             string UserKey = User.GetUserKey();
-            SysUserViewModel Modifyuser = userService.GetSingle(x => x.USER_KEY.Equals(UserKey));
+            SysUserViewModel Modifyuser = _sysUserService.GetSingle(x => x.USER_KEY.Equals(UserKey));
             return View("_ChangePassWord", Modifyuser);
         }
 

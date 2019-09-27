@@ -9,72 +9,48 @@ using IP_Web.DataAccess.Heip;
 using IP_Web.ReportBase;
 using IP_Web.Domain.Helper.Result;
 using IP_Web.Service.System.PageParameter;
+using IP_Web.Service.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
     [Authorize]
     public class AccountingWebController : EditBaseController<AccountingWebViewModel, ACCOUNTING_WEB_ADDRESS, IAccountingWeb>
-    {		
-		// GET: Notice
-		public AccountingWebController()
-            : this(new AccountingWebService())
+    {
+        private readonly IAccountingWebService _accountingWebService;
+
+        // GET: Notice
+        public AccountingWebController(IAccountingWebService accountingWebService)
+            : base(accountingWebService)
         {
+            _accountingWebService = accountingWebService;
         }
 
-        public AccountingWebController(AccountingWebService service)
-            : base(service)
-        {
-        }
+        public override string AddNewForm => "AccountingWebAddNew";
 
-        public override string AddNewForm
-        {
-            get { return "AccountingWebAddNew"; }
-        }
+        public override string ControllerName => "AccountingWeb";
+        public override string DeleteForm => "_AccountingWebDelete";
 
-        public override string ControllerName
-        {
-            get { return "AccountingWeb"; }
-        }
-
-        public override string DeleteForm
-        {
-            get { return "_AccountingWebDelete"; }
-        }
-
-        public override string DisplayForm
-        {
-            get { return "_AccountingWebList"; }
-        }
-
-        public override string EditForm
-        {
-            get { return "_AccountingWebEdit"; }
-        }
-
-        public override string FormName
-        {
-            get { return "會計處網址設定"; }
-        }
-
+        public override string DisplayForm => "_AccountingWebList";
+        public override string EditForm => "_AccountingWebEdit";
+        public override string FormName => "會計處網址設定";
         public override string FilterForm => throw new NotImplementedException();
 
         public override string RptType => throw new NotImplementedException();
 
         public override Result AfterConfirm(AccountingWebViewModel obj, FormMode mode)
         {
-			AccountingWebService accountingWebService = new AccountingWebService();
             Result AfterConfirmResult = new Result();
             ///Check
             switch (mode)
             {
-                case FormMode.AddNew:						
-					foreach (var item in accountingWebService.AddAccountingWebUniversity(obj))
-					{
-						obj.UNIVERSITY_KEY = item.UNIVERSITY_KEY;
-						obj.HAVE_DATA = item.HAVE_DATA;
-						obj.DATA_SOURCE = item.DATA_SOURCE;
-					}
-					break;
+                case FormMode.AddNew:
+                    foreach (var item in _accountingWebService.AddAccountingWebUniversity(obj))
+                    {
+                        obj.UNIVERSITY_KEY = item.UNIVERSITY_KEY;
+                        obj.HAVE_DATA = item.HAVE_DATA;
+                        obj.DATA_SOURCE = item.DATA_SOURCE;
+                    }
+                    break;
 
                 case FormMode.Modify:
                     break;
@@ -105,11 +81,11 @@ namespace OpenData.Areas.Backend.Controllers.System
             return InitialResult;
         }
 
-		public ActionResult Filter(AccoutingWebParameterRequest Parameters)
-		{
-			AccountingWebService accountingWebService = new AccountingWebService();
-			var query =accountingWebService.Filter(Parameters);
-			return View(query);
-		}
-	}
+        public ActionResult Filter(AccoutingWebParameterRequest Parameters)
+        {
+            AccountingWebService accountingWebService = new AccountingWebService();
+            var query = accountingWebService.Filter(Parameters);
+            return View(query);
+        }
+    }
 }

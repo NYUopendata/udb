@@ -8,19 +8,15 @@ using OpenData.Controllers.ReportBase;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
 using IP_Web.ReportBase;
+using IP_Web.Service.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
     [Authorize]
     public class PeriodController : EditBaseController<SysPeriodViewModel, SYS_B_PERIOD, ISysPeriod>
     {
-        public PeriodController()
-            : this(new SysPeriodService())
-        {
-        }
-
-        public PeriodController(SysPeriodService service)
-            : base(service)
+        public PeriodController(ISysPeriodService sysPeriodService)
+            : base(sysPeriodService)
         {
         }
 

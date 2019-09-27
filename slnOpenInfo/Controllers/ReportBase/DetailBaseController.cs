@@ -19,13 +19,14 @@ using IP_Web.ReportBase;
 using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Helper.Result.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.DataAccess.Repository.Interface;
 
 namespace OpenData.Controllers.ReportBase
 {
     [SessionExpireFilter]
     public abstract class DetailBaseController<M, T, E> : Controller, IBaseController<M, T, E>, IFormAction<M>, IFormInfo, IFormMasterDetail, IDetialFormAction
     where T : class
-    where E : RepositoryBase<T>
+        where E : IRepository<T>
     {
         public abstract string AddNewForm { get; }
         public abstract string ControllerName { get; }
@@ -48,14 +49,16 @@ namespace OpenData.Controllers.ReportBase
 
         public FormModel<M> FormModel { get; }
         public ISysSequenceService ISysSeqService;
-        private RepositoryBase<T> EnityData;
+
+        //private RepositoryBase<T> EnityData;
         public IService<M, T, E> Service;
+
         public Result result;
 
-        public DetailBaseController(IService<M, T, E> service, RepositoryBase<T> entity)
+        public DetailBaseController(IService<M, T, E> service)
         {
             Service = service;
-            EnityData = entity;
+            //EnityData = entity;
             FormModel = new FormModel<M>();
             result = new Result(true);
             FormModel.ControllerName = ControllerName;

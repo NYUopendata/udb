@@ -5,7 +5,7 @@ using IP_Web.Service.ReportVerification.ViewModel;
 
 namespace IP_Web.Service.ReportVerification.Interface
 {
-    internal interface IQcTeacherExpertiseService : IService<QcTeacherExpertiseViewModel, QC_TEACHER_EXPERTISE, IQcTeacherExpertise>
+    public interface IQcTeacherExpertiseService : IService<QcTeacherExpertiseViewModel, QC_TEACHER_EXPERTISE, IQcTeacherExpertise>
     {
     }
 }

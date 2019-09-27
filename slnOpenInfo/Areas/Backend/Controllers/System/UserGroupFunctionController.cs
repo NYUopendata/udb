@@ -11,19 +11,15 @@ using IP_Web.ReportBase.DataRequest;
 using OpenData.Controllers.ReportBase;
 using IP_Web.Domain.Helper.Result;
 using IP_Web.ReportBase;
+using IP_Web.Service.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
     [Authorize]
     public class UserGroupFunctionController : EditBaseController<SysUserGroupFunctionViewModel, SYS_B_USER_GROUP_FUNCTION, ISysUserGroupFuction>
     {
-        public UserGroupFunctionController()
-            : this(new SysUserGroupFunctionService())
-        {
-        }
-
-        public UserGroupFunctionController(SysUserGroupFunctionService service)
-            : base(service)
+        public UserGroupFunctionController(ISysUserGroupFunctionService sysUserGroupFunctionService)
+            : base(sysUserGroupFunctionService)
         {
         }
 

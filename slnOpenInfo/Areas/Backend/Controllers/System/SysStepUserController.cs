@@ -13,19 +13,16 @@ using OpenData.Controllers.ReportBase;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase;
 using IP_Web.Domain.Helper.Result;
+using IP_Web.Domain.System.Interface;
+using IP_Web.Service.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
     [Authorize]
-    public class SysStepUserController : DetailBaseController<SysStepUserViewModel, SBRM_STEP_USER, SysStepUser>
+    public class SysStepUserController : DetailBaseController<SysStepUserViewModel, SBRM_STEP_USER, ISysStepUser>
     {
-        public SysStepUserController()
-            : this(new SysStepUserService(), new SysStepUser())
-        {
-        }
-
-        public SysStepUserController(SysStepUserService service, SysStepUser entity)
-            : base(service, entity)
+        public SysStepUserController(ISysStepUserService sysStepUserService)
+            : base(sysStepUserService)
         {
         }
 

@@ -20,14 +20,17 @@ namespace OpenData.Areas.Backend.Controllers.Verification
 {
     public class QaOpenDataStatFormController : MasterBaseController<QaOpenDataStatFormAuditViewModel, QA_OPENDATA_STAT_AUDIT_FORM, IQaOpenDataStatAuditForm>
     {
-        private IQaOpenDataStatFormAuditService QaAuditService;
-        private IQaOpenDataCurrentStatusService QaCurrentStatus => new QaOpenDataCurrentStatusService();
+        private readonly IQaOpenDataStatFormAuditService _qaOpenDataStatFormAuditService;
+        private readonly IQaOpenDataCurrentStatusService _qaOpenDataCurrentStatusService;
 
-        public QaOpenDataStatFormController() : this(new QaOpenDataStatFormAuditService())
+        public QaOpenDataStatFormController(
+            IQaOpenDataStatFormAuditService qaOpenDataStatFormAuditService
+            , IQaOpenDataCurrentStatusService qaOpenDataCurrentStatusService
+
+            ) : base(qaOpenDataStatFormAuditService)
         {
+            _qaOpenDataStatFormAuditService = qaOpenDataStatFormAuditService;
         }
-
-        public QaOpenDataStatFormController(QaOpenDataStatFormAuditService service) : base(service) => QaAuditService = service;
 
         public override string AddNewForm => "QaOpenDataStatFormAddNew";
 
@@ -92,7 +95,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         {
             Result InitialResult = new Result();
             string UniversityKey = User.GetUserGroupUniversity();
-            FormModel.DataList = QaAuditService.GetProcessingAuditForm(User.GetUserKey()).AsPagination(PageIndex, PageSize);
+            FormModel.DataList = _qaOpenDataStatFormAuditService.GetProcessingAuditForm(User.GetUserKey()).AsPagination(PageIndex, PageSize);
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             ViewData["FinishStatus"] = InitialResult.Success;
@@ -102,10 +105,10 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         public ActionResult Preview(FormDataRequest Parameter)
         {
             string UniversityKey = User.GetUserGroupUniversity();
-            List<QaOpenDataStatFormAuditViewModel> previewList = QaAuditService.GetProcessingAuditForm(User.GetUserKey());
+            List<QaOpenDataStatFormAuditViewModel> previewList = _qaOpenDataStatFormAuditService.GetProcessingAuditForm(User.GetUserKey());
             if (User.IsUniversity())
             {
-                result = QaCurrentStatus.GetUniversityAuditCurrentStatus(UniversityKey);
+                result = _qaOpenDataCurrentStatusService.GetUniversityAuditCurrentStatus(UniversityKey);
                 if (result.Success.Equals(false))
                     return PartialView("_MessageBox", result);
             }

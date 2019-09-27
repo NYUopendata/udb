@@ -11,79 +11,32 @@ using IP_Web.DataAccess.Repository.DbContextFactory;
 using System.Data.Entity;
 using IP_Web.ReportBase;
 using IP_Web.Domain.Helper.Result;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 {
     [Authorize]
     public class ReportDisplayController : MasterBaseController<ReportDisplayViewModel, SBR_REPORT_DISPLAY, IReportDisplay>
     {
-        public override string AddNewForm
-        {
-            get
-            {
-                return "ReportDisplayAddNew";
-            }
-        }
+        public override string AddNewForm => "ReportDisplayAddNew";
+        public override string ControllerName => "ReportDisplay";
 
-        public override string ControllerName
-        {
-            get
-            {
-                return "ReportDisplay";
-            }
-        }
+        public override string DeleteForm => "ReportDisplayDelete";
 
-        public override string DeleteForm
-        {
-            get
-            {
-                return "ReportDisplayDelete";
-            }
-        }
+        public override string DisplayForm => "_ReportDisplayList";
 
-        public override string DisplayForm
-        {
-            get
-            {
-                return "_ReportDisplayList";
-            }
-        }
+        public override string EditForm => "ReportDisplayEdit";
 
-        public override string EditForm
-        {
-            get
-            {
-                return "ReportDisplayEdit";
-            }
-        }
-
-        public override string FormName
-        {
-            get
-            {
-                return "表冊設定";
-            }
-        }
+        public override string FormName => "表冊設定";
 
         public override string FilterForm => throw new NotImplementedException();
 
         public override string RptType => throw new NotImplementedException();
 
-        public override bool IsDetialEditForm
-        {
-            get
-            {
-                return true;
-            }
-        }
+        public override bool IsDetialEditForm => true;
 
-        public ReportDisplayController()
-            : this(new ReportDisplayService())
-        {
-        }
-
-        public ReportDisplayController(ReportDisplayService service)
-            : base(service)
+        public ReportDisplayController(IReportDisplayService reportDisplayService)
+            : base(reportDisplayService)
         {
         }
 

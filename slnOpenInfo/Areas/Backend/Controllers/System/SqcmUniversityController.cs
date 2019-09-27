@@ -13,19 +13,16 @@ using System.Web.Mvc;
 using IP_Web.ReportBase;
 using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Helper.Result.Interface;
+using IP_Web.Service.System.Interface;
+using IP_Web.Domain.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
     [Authorize]
-    public class SqcmUniversityController : DetailBaseController<SqcmUniversityViewModel, SQCM_UNIVERSITY, SqcmUniversity>
+    public class SqcmUniversityController : DetailBaseController<SqcmUniversityViewModel, SQCM_UNIVERSITY, ISqcmUniversity>
     {
-        public SqcmUniversityController()
-            : this(new SqcmUniversityService(), new SqcmUniversity())
-        {
-        }
-
-        public SqcmUniversityController(SqcmUniversityService service, SqcmUniversity entity)
-            : base(service, entity)
+        public SqcmUniversityController(ISqcmUniversityService sqcmUniversityService)
+            : base(sqcmUniversityService)
         {
         }
 

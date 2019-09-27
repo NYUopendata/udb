@@ -16,7 +16,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.ReportBase
 {
-    public class ReportDisplayContactService : ServiceBase<ReportDisplayContactViewModel, SBR_REPORT_DISPLAY_CONTACT, ReportDisplayContact, SBR_REPORT_DISPLAY_CONTACT_LOG>, IReportDisplayCantactService
+    public class ReportDisplayContactService : ServiceBase<ReportDisplayContactViewModel, SBR_REPORT_DISPLAY_CONTACT, ReportDisplayContact, SBR_REPORT_DISPLAY_CONTACT_LOG>, IReportDisplayContactService
     {
         public ReportDisplayContactService()
             : this(new ReportDisplayContact(), new ReportDisplayContactLog())

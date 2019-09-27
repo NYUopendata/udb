@@ -1,6 +1,5 @@
 ﻿using OpenData.Controllers.ReportBase;
 using IP_Web.DataAccess.IP;
-using IP_Web.Domain.ReportVerification;
 using IP_Web.Service.ReportVerification;
 using IP_Web.Service.ReportVerification.ViewModel;
 using System;
@@ -14,20 +13,24 @@ using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase;
 using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Helper.Result.Interface;
+using IP_Web.Service.ReportVerification.Interface;
+using IP_Web.Domain.ReportVerification.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
 {
     [Authorize]
-    public class QcTExpertiseErrorController : DetailBaseController<QcTExpertiseErrorViewModel, QCT_EXPERTISE_ERROR, QcTExpertiseError>
+    public class QcTExpertiseErrorController : DetailBaseController<QcTExpertiseErrorViewModel, QCT_EXPERTISE_ERROR, IQcTExpertiseError>
     {
-        public QcTExpertiseErrorController()
-            : this(new QcTExpertiseErrorService(), new QcTExpertiseError())
-        {
-        }
+        private readonly IQcTExpertiseErrorService _qcTExpertiseErrorService;
+        private readonly IQcTeacherExpertiseService _qcTeacherExpertiseService;
 
-        public QcTExpertiseErrorController(QcTExpertiseErrorService service, QcTExpertiseError entity)
-            : base(service, entity)
+        public QcTExpertiseErrorController(
+            IQcTExpertiseErrorService qcTExpertiseErrorService
+            , IQcTeacherExpertiseService qcTeacherExpertiseService)
+            : base(qcTExpertiseErrorService)
         {
+            _qcTExpertiseErrorService = qcTExpertiseErrorService;
+            _qcTeacherExpertiseService = qcTeacherExpertiseService;
         }
 
         public override string AddNewForm
@@ -104,17 +107,15 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         {
             IResult result = new Result();
             result.InnerResults.Add(Service.Add(SetSystemValue(obj, FormMode.AddNew)));
-            QcTeacherExpertiseService qcTeacherExpertise = new QcTeacherExpertiseService();
-            QcTeacherExpertiseViewModel objTeacherExpertise = qcTeacherExpertise.GetSingle(x => x.TEACHER_KEY.Equals(obj.TEACHER_KEY));
+            QcTeacherExpertiseViewModel objTeacherExpertise = _qcTeacherExpertiseService.GetSingle(x => x.TEACHER_KEY.Equals(obj.TEACHER_KEY));
             objTeacherExpertise.QC_TEACHER_SERIAL_KEY += 1;
             objTeacherExpertise.CHECK_STATUS = "Y";
             objTeacherExpertise.TRX_MODE = "Modify";
             objTeacherExpertise.TRX_USER_KEY = HttpContext.User.GetUserKey();
             objTeacherExpertise.LOCAL_HOST_IP = Request.UserHostAddress;
             objTeacherExpertise.LOCAL_HOST_NAME = Request.Url.Host;
-            result.InnerResults.Add(qcTeacherExpertise.Update(objTeacherExpertise));
+            result.InnerResults.Add(_qcTeacherExpertiseService.Update(objTeacherExpertise));
             return result;
-            //return base.ServiceCommit(obj);
         }
 
         protected override IResult ServiceDeleteCommit(QcTExpertiseErrorViewModel obj)
@@ -123,15 +124,14 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             result.InnerResults.Add(Service.Delete(obj));
             if (Service.GetAll(x => x.TEACHER_KEY.Equals(obj.TEACHER_KEY)).Count() == 0)
             {
-                QcTeacherExpertiseService qcTeacherExpertise = new QcTeacherExpertiseService();
-                QcTeacherExpertiseViewModel objTeacherExpertise = qcTeacherExpertise.GetSingle(x => x.TEACHER_KEY.Equals(obj.TEACHER_KEY));
+                QcTeacherExpertiseViewModel objTeacherExpertise = _qcTeacherExpertiseService.GetSingle(x => x.TEACHER_KEY.Equals(obj.TEACHER_KEY));
                 objTeacherExpertise.QC_TEACHER_SERIAL_KEY += 1;
                 objTeacherExpertise.CHECK_STATUS = "N";
                 objTeacherExpertise.TRX_MODE = "Modify";
                 objTeacherExpertise.TRX_USER_KEY = HttpContext.User.GetUserKey();
                 objTeacherExpertise.LOCAL_HOST_IP = Request.UserHostAddress;
                 objTeacherExpertise.LOCAL_HOST_NAME = Request.Url.Host;
-                result.InnerResults.Add(qcTeacherExpertise.Update(objTeacherExpertise));
+                result.InnerResults.Add(_qcTeacherExpertiseService.Update(objTeacherExpertise));
             }
             return result;
         }

@@ -2,9 +2,7 @@
 using IP_Web.Service.System.ViewModel;
 using System;
 using System.Web.Mvc;
-using IP_Web.Service.System;
 using IP_Web.DataAccess.IP;
-using IP_Web.Extension;
 using OpenData.Controllers.ReportBase;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
@@ -17,14 +15,13 @@ namespace OpenData.Areas.Backend.Controllers.System
     [Authorize]
     public class UserController : EditBaseController<SysUserViewModel, SYS_B_USER, ISysUser>
     {
-        public UserController()
-            : this(new SysUserService())
-        {
-        }
+        private readonly IPasswordGenerator _passwordGenerator;
+        private readonly ISysUserService _sysUserService;
 
-        public UserController(SysUserService service)
-            : base(service)
+        public UserController(ISysUserService sysUserService, IPasswordGenerator passwordGenerator) : base(sysUserService)
         {
+            _sysUserService = sysUserService;
+            _passwordGenerator = passwordGenerator;
         }
 
         public override string AddNewForm
@@ -61,8 +58,6 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public override string RptType => throw new NotImplementedException();
 
-        private IPasswordGenerator password => new PasswordGenerator();
-
         public override Result AfterConfirm(SysUserViewModel obj, FormMode mode)
         {
             Result AfterConfirmResult = new Result();
@@ -70,11 +65,11 @@ namespace OpenData.Areas.Backend.Controllers.System
             switch (mode)
             {
                 case FormMode.AddNew:
-                    obj.PASSWORD = password.AutoCreatePassword();
+                    obj.PASSWORD = _passwordGenerator.AutoCreatePassword();
                     break;
 
                 case FormMode.Modify:
-                    obj.PASSWORD = password.EncryptPassWordSha256(obj.PWD);
+                    obj.PASSWORD = _passwordGenerator.EncryptPassWordSha256(obj.PWD);
                     break;
             }
 
@@ -105,8 +100,7 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public ActionResult SendMail(string UserId)
         {
-            ISysUserService User = Service as ISysUserService;
-            result = User.SendPasswordMail(UserId);
+            result = _sysUserService.SendPasswordMail(UserId);
             if (result != null || result.InnerResults.Count > 0)
             {
                 TempData["Restult"] = result;
@@ -118,8 +112,7 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public ActionResult SendAlarmNotify(string UserId)
         {
-            ISysUserService User = Service as ISysUserService;
-            result = User.SendAlarmNotify(UserId);
+            result = _sysUserService.SendAlarmNotify(UserId);
             if (result != null || result.InnerResults.Count > 0)
             {
                 TempData["Restult"] = result;

@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.System.Interface
 {
-    public interface ISysSystemDetailServicecs : IService<SysSystemDetailViewModel, SYS_SYSTEM_DET, ISysSystemDetail>
+    public interface ISysSystemDetailService : IService<SysSystemDetailViewModel, SYS_SYSTEM_DET, ISysSystemDetail>
     {
     }
 }

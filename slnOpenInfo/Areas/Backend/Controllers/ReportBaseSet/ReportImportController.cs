@@ -3,56 +3,33 @@ using IP_Web.Service.ReportBase.ViewModel;
 using System;
 using System.Web.Mvc;
 using IP_Web.Domain.ReportBase.Interface;
-using IP_Web.Service.ReportBase;
 using OpenData.Controllers.ReportBase;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
 using IP_Web.ReportBase;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 {
     [Authorize]
     public class ReportImportController : EditBaseController<ReportImportViewModel, SBR_REPORT_IMPORT, IReportImport>
     {
-        public ReportImportController()
-            : this(new ReportImportService())
+        public ReportImportController(IReportImportService reportImportService)
+            : base(reportImportService)
         {
         }
 
-        public ReportImportController(ReportImportService service)
-            : base(service)
-        {
-        }
+        public override string AddNewForm => "ReportImportAddNew";
 
-        public override string AddNewForm
-        {
-            get { return "ReportImportAddNew"; }
-        }
+        public override string ControllerName => "ReportImport";
 
-        public override string ControllerName
-        {
-            get { return "ReportImport"; }
-        }
+        public override string DeleteForm => "_ReportImportDelete";
 
-        public override string DeleteForm
-        {
-            get { return "_ReportImportDelete"; }
-        }
+        public override string DisplayForm => "_ReportImportList";
 
-        public override string DisplayForm
-        {
-            get { return "_ReportImportList"; }
-        }
+        public override string EditForm => "_ReportImportEdit";
 
-        public override string EditForm
-        {
-            get { return "_ReportImportEdit"; }
-        }
-
-        public override string FormName
-        {
-            get { return "表冊匯入格式設定"; }
-        }
+        public override string FormName => "表冊匯入格式設定";
 
         public override string FilterForm => throw new NotImplementedException();
 

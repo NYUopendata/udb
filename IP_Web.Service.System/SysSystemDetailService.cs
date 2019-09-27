@@ -8,7 +8,7 @@ using IP_Web.Service.System.ViewModel;
 
 namespace IP_Web.Service.System
 {
-    public class SysSystemDetailService : ServiceBase<SysSystemDetailViewModel, SYS_SYSTEM_DET, SysSystemDetail, SYS_SYSTEM_DET_LOG>, ISysSystemDetailServicecs
+    public class SysSystemDetailService : ServiceBase<SysSystemDetailViewModel, SYS_SYSTEM_DET, SysSystemDetail, SYS_SYSTEM_DET_LOG>, ISysSystemDetailService
     {
         public SysSystemDetailService()
             : this(new SysSystemDetail(), new SysSystemDetailLog())

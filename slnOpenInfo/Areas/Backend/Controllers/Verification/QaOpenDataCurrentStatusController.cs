@@ -19,14 +19,17 @@ namespace OpenData.Areas.Backend.Controllers.Verification
 {
     public class QaOpenDataCurrentStatusController : MasterBaseController<QaOpenDataCurrentStatusViewModel, QA_OPENDATA_STAT_FORM_CURRENT_STATUS, IQaOpenDataCurrentStatus>
     {
-        public QaOpenDataCurrentStatusController() : this(new QaOpenDataCurrentStatusService())
+        private readonly IQaOpenDataCurrentStatusService _qaOpenDataCurrentStatusService;
+
+        public QaOpenDataCurrentStatusController(IQaOpenDataCurrentStatusService qaOpenDataCurrentStatusService) : base(qaOpenDataCurrentStatusService)
         {
+            _qaOpenDataCurrentStatusService = qaOpenDataCurrentStatusService;
         }
 
-        public QaOpenDataCurrentStatusController(QaOpenDataCurrentStatusService service)
-          : base(service)
-        {
-        }
+        //public QaOpenDataCurrentStatusController(QaOpenDataCurrentStatusService service)
+        //  : base(service)
+        //{
+        //}
 
         public override string AddNewForm => "";
 
@@ -64,8 +67,8 @@ namespace OpenData.Areas.Backend.Controllers.Verification
 
         public ActionResult SendUndoNotify(string UniversityId)
         {
-            IQaOpenDataCurrentStatusService OpenDataCurrentStatus = Service as IQaOpenDataCurrentStatusService;
-            result = OpenDataCurrentStatus.SendUndoReportNotify(UniversityId);
+            //IQaOpenDataCurrentStatusService OpenDataCurrentStatus = Service as IQaOpenDataCurrentStatusService;
+            result = _qaOpenDataCurrentStatusService.SendUndoReportNotify(UniversityId);
             if (result.InnerResults.Any(x => x.Messages.Equals("寄送成功")))
             {
                 AddAuditNotifyTimes(UniversityId);
