@@ -104,11 +104,8 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             AccountingPrivateBalanceOfPaymentsCardModel card = new AccountingPrivateBalanceOfPaymentsCardModel(sumList, objectId);
             card.ReportName = "收支餘絀情形";
             card.UnitOfMeasurement = "千元";
-            if (card.HaveTargetData)
-            {
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Surplus")), objectId, "本期餘絀", "千元");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AccumulatedSurplus")), objectId, "累積餘絀", "千元");
-            }
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Surplus")), objectId, "本期餘絀", "千元");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AccumulatedSurplus")), objectId, "累積餘絀", "千元");
             return card;
         }
     }

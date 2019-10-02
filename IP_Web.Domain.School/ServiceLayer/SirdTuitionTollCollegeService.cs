@@ -8,6 +8,9 @@ using IP_Web.Domain.School.ServiceLayer.PageParameter;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.School.ServiceLayer.ToruCard;
+using IP_Web.Domain.Entities.StatCard.Sample;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
@@ -91,6 +94,22 @@ namespace IP_Web.Domain.School.ServiceLayer
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
+        }
+
+        public StatCardModel BuildSampleData(IEnumerable<SirdTuitionTollCollegeViewModel> source, string objectId)
+        {
+            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
+            {
+                Year = m.Key.YEAR,
+                ObjectId = m.Key.UNIVERSITY_KEY,
+                //Total = m.Sum(x => m.FirstOrDefault().D_5_COUNT)
+                //card.MiscellaneousCharge = FilterCard.FirstOrDefault().D_6_COUNT;
+            }).ToList().OrderBy(p => p.Total);
+
+            SirdSchoolFeesChargesStandardsCardModel card = new SirdSchoolFeesChargesStandardsCardModel();
+            card.ReportName = "日間學士班以下學費、雜費收費基準";
+            card.UnitOfMeasurement = "";
+            return card;
         }
     }
 }

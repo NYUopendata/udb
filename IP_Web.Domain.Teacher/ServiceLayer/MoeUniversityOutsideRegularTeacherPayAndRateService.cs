@@ -7,6 +7,9 @@ using System.Linq;
 using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Teacher.ServiceLayer.PageParameter;
+using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Sample;
+using IP_Web.Domain.Teacher.ServiceLayer.ToruCard;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
@@ -30,7 +33,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                                                       , "(1)	以「本薪及學術研究加給」組成方式：本薪最低一級及學術研究加給(實際支給總額除以支給人數)之合計月支數額。"
                                                       , "(2)	以「定額」方式：實際支給總額除以支給人數。"
                                                       , "2.與公立學校支給數額相較之比率：係指學校編制外各職級教師【平均支給數額】占【公立學校支給數額】之比率，計算後之數值超過100％者，將以100呈現，其中「公立學校」支給數額，簡述如下："
-													  , "(1)	係依公立大專校院編制內各職級教師【教授；副教授；助理教授；講師(聘書職級)】本薪最低一級及學術研究加給之合計月支數額為基準。"
+                                                      , "(1)	係依公立大專校院編制內各職級教師【教授；副教授；助理教授；講師(聘書職級)】本薪最低一級及學術研究加給之合計月支數額為基準。"
                                                       , "(2)	依教育部107年2月1日臺教人(四)字第1070018216號函轉行政院核定之各職級教師本薪及學術研究加給支給標準：教授100,165元；副教授80,670元；助理教授70,780元；講師58,135元。"
                                                       , "3.	本表不包括支給下列人員之薪資情形：公立學校教職員退休再任有給職務且支領薪資低於法定基本工資、客座講座教授、依科技部補助計畫及支給標準聘任人員或其他非屬一般薪資範圍(如生活津貼)。"
                                                       , "七、資料來源：資料由【教育部人事處】、【教育部高教司】、【教育部技職司】提供，並以每年10月15日為統計基準日。"
@@ -87,6 +90,20 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
+        }
+
+        public StatCardModel BuildSampleData(IEnumerable<MoeUniversityOutsideRegularTeacherPayAndRateViewModel> source, string objectId)
+        {
+            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                          .Select(m => new OpenDataSampleData
+                          {
+                              Year = m.Key.YEAR,
+                              ObjectId = m.Key.UNIVERSITY_KEY,
+                              Total = 0
+                          }).ToList().OrderBy(p => p.Total);
+            MoeUniversityOutsideRegularTeacherPayAndRateCardModel card = new MoeUniversityOutsideRegularTeacherPayAndRateCardModel(sumList, objectId);
+            card.ReportName = " 公私立大專校院編制外專任教師平均支給數額與公立學校支給數額比較表";
+            return card;
         }
     }
 }

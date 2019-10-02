@@ -31,10 +31,10 @@ namespace OpenData.App_Start
                 StatUniversityGraduateStudentService UniversityGraduateStudent = new StatUniversityGraduateStudentService();
                 UniversityGraduateStudent.FilterExecuting(string.Empty, false);
 
-                StatForeignStudentService ForeignStudent = new StatForeignStudentService();
+                StatOutlandStudentService ForeignStudent = new StatOutlandStudentService();
                 ForeignStudent.FilterExecuting(string.Empty, false);
 
-                StatStudentForeignService StudentForeign = new StatStudentForeignService();
+                StatForeignStudentService StudentForeign = new StatForeignStudentService();
                 StudentForeign.FilterExecuting(string.Empty, false);
                 StatStudentOverseasHKService StudentOverseasHK = new StatStudentOverseasHKService();
                 StudentOverseasHK.FilterExecuting(string.Empty, false);

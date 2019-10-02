@@ -137,13 +137,10 @@ namespace IP_Web.Domain.Student.ServiceLayer
             SirdJointDualDegreeStudentCardModel card = new SirdJointDualDegreeStudentCardModel(sumList, objectId);
             card.ReportName = "日間學制修讀雙聯學制學生數";
             card.UnitOfMeasurement = "人";
-            if (card.HaveTargetData)
-            {
-                card.AddSampleData(sumList.Where(x => x.Semester.Equals("上") && x.ItemType.Equals("Total")), objectId, "上學期本國學生總數", "人");
-                card.AddSampleData(sumList.Where(x => x.Semester.Equals("上") && x.ItemType.Equals("Native")), objectId, "上學期外國學生總數", "人");
-                card.AddSampleData(sumList.Where(x => x.Semester.Equals("下") && x.ItemType.Equals("Total")), objectId, "下學期本國學生總數", "人");
-                card.AddSampleData(sumList.Where(x => x.Semester.Equals("下") && x.ItemType.Equals("Native")), objectId, "下學期外國學生總數", "人");
-            }
+            card.AddSampleData(sumList.Where(x => x.Semester.Equals("上") && x.ItemType.Equals("Total")), objectId, "上學期本國學生總數", "人");
+            card.AddSampleData(sumList.Where(x => x.Semester.Equals("上") && x.ItemType.Equals("Native")), objectId, "上學期外國學生總數", "人");
+            card.AddSampleData(sumList.Where(x => x.Semester.Equals("下") && x.ItemType.Equals("Total")), objectId, "下學期本國學生總數", "人");
+            card.AddSampleData(sumList.Where(x => x.Semester.Equals("下") && x.ItemType.Equals("Native")), objectId, "下學期外國學生總數", "人");
             return card;
         }
     }

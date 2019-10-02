@@ -108,12 +108,8 @@ namespace IP_Web.Domain.Student.ServiceLayer
             StatStudentCardModel card = new StatStudentCardModel(sumList, objectId);
             card.ReportName = "在學學生數";
             card.UnitOfMeasurement = "人";
-            if (card.HaveTargetData)
-            {
-                card.AddSampleData(sumList, objectId, "學生數", "人");
-                card.WithdrawalMechanismSpec();
-            }
-
+            card.AddSampleData(sumList, objectId, "學生數", "人");
+            card.WithdrawalMechanismSpec();
             return card;
         }
     }

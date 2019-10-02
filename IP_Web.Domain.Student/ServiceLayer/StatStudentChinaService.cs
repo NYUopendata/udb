@@ -65,7 +65,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 AddCondition(x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                StatStudentForeignParameterRequest parameters = ParameterTranslate.Deserialize<StatStudentForeignParameterRequest>(Parameter);
+                StatForeignStudentParameterRequest parameters = ParameterTranslate.Deserialize<StatForeignStudentParameterRequest>(Parameter);
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
@@ -116,8 +116,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
             StatChinaStudentCardModel card = new StatChinaStudentCardModel(sumList, objectId);
             card.ReportName = "大陸學位生數";
             card.UnitOfMeasurement = "人";
-            if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId, "學生數", "人");
+            card.AddSampleData(sumList, objectId, "學生數", "人");
             return card;
         }
     }

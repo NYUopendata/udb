@@ -100,13 +100,12 @@ namespace IP_Web.Domain.Research.ServiceLayer
             {
                 Year = m.Key.YEAR,
                 ObjectId = m.Key.UNIVERSITY_KEY,
-                Total = m.Sum(x => double.Parse(x.D_6_COUNT.ToString()))
+                Total = m.Sum(x => double.Parse(x.D_10_COUNT.ToString()))
             }).ToList().OrderBy(p => p.Total);
             SirdIndustryCooperativeResearchProjectCardModel card = new SirdIndustryCooperativeResearchProjectCardModel(sumList, objectId);
             card.ReportName = "產學合作計畫經費";
             card.UnitOfMeasurement = "元";
-            if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId, "經費", "元");
+            card.AddSampleData(sumList, objectId, "專任教師每師平均承接產學合作計畫經費", "元");
             return card;
         }
     }

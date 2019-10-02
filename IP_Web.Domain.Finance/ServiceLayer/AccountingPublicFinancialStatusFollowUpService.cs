@@ -8,6 +8,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using IP_Web.Domain.Helper.PageParameter;
+using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Sample;
+using IP_Web.Domain.Finance.ServiceLayer.ToruCard;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
@@ -55,9 +58,9 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","AUDIT_RANGE"
-					, "NONE", "IMPROVE", "REVISE", "RECOVER", "INQUIRY"
-						, "OTHER", "RESULT", "COMMENT"
-				};
+                    , "NONE", "IMPROVE", "REVISE", "RECOVER", "INQUIRY"
+                        , "OTHER", "RESULT", "COMMENT"
+                };
             return columnList;
         }
 
@@ -87,6 +90,23 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
+        }
+
+        public StatCardModel BuildSampleData(IEnumerable<AccountingPublicFinancialStatusFollowUpViewModel> source, string objectId)
+        {
+            var sumList = source
+                         .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                         .Select(m => new OpenDataSampleData
+                         {
+                             Year = m.Key.YEAR,
+                             ObjectId = m.Key.UNIVERSITY_KEY,
+                             Total = m.Count()
+                         })
+                         .ToList().OrderBy(p => p.Total);
+            AccountingPublicFinancialStatusFollowUpCardModel card = new AccountingPublicFinancialStatusFollowUpCardModel(sumList, objectId);
+            card.ReportName = "查核國立各校財務狀況結果及追蹤辦理情形";
+            //card.UnitOfMeasurement = "%";
+            return card;
         }
     }
 }

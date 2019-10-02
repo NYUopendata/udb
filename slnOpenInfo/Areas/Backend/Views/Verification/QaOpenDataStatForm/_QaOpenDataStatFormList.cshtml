@@ -82,13 +82,11 @@
                     @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
                     {
 
-
                         @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "AddNew", "AddNew", Model.ControllerName
 , routeValues: new FormDataRequest { MasterPrimaryKey = Model.MasterPrimaryKey, PageSize = Model.PageSize, PageNumber = Model.PageNumber }
 , htmlAttributes: new { @class = "btn btn-primary" })
 
                     }
-
                 </div>
             </th>
             @*<th>
@@ -100,8 +98,8 @@
         @{IPagination paging = (IPagination)Model.DataList; int seq = 1;}
         @foreach (var item in Model.DataList.ToList())
         {
-            string Class, checkStatus,Section = string.Empty;
-            if(item.AuditResult != null &&item.AuditResult.Count>0)
+            string Class, checkStatus, Section = string.Empty;
+            if (item.AuditResult != null && item.AuditResult.Count > 0)
             {
                 Class = "success";
                 checkStatus = "已檢核";
@@ -111,7 +109,7 @@
                 Class = "danger";
                 checkStatus = "未檢核";
             }
-            switch(item.SECTION)
+            switch (item.SECTION)
             {
                 case "First":
                     Section = "第一階段";
@@ -147,7 +145,6 @@
                             @Html.DisplayFor(modelItem => item.AuditResult.FirstOrDefault().Comment)
                         }
                     }
-
                 </td>
                 <td>
                     @foreach (var itemList in item.ReportContact.Select(x => x.REPORT_SOURCE).Distinct())
@@ -157,25 +154,39 @@
                 </td>
                 <td>
                     @foreach (var itemList in item.ReportContact)
-        {
+                    {
                         <p>聯絡人:@Html.DisplayFor(modelItem => itemList.CONTACT)</p>
                         <p>聯絡電話：@Html.DisplayFor(modelItem => itemList.CONTACT_PHONE)</p>
                     }
                     @Html.DisplayFor(modelItem => item.REPORT_CONTACT)
                 </td>
 
-
                 <td>
-                    @Html.NoEncodeActionLink("<span class='fa fa-eye'>檢核</span>", "Edit", "Edit", Model.ControllerName
-    , routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-    , htmlAttributes: new { @class = "btn btn-default" })
+                    <div class="row align-middle" style="margin-top:20px;">
+                        <div class="col-sm-12">
+                            @Html.NoEncodeActionLink("<span class='fa fa-eye'>開始檢核</span>", "Edit", "Edit", Model.ControllerName
+                           , routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
+                           , htmlAttributes: new { @class = "btn btn-default" })
+                        </div>
+                    </div>
                     @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
                     {
-                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete", Model.ControllerName
-         , routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-         , htmlAttributes: new { @class = "btn btn-danger" })
+                        <div class="row" style="margin-top:20px;">
+                            <div class="col-sm-4">
+                                @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-ok-sign'>作業完成</span>", "Close", "Close", Model.ControllerName
+                                 , routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
+                                 , htmlAttributes: new { @class = "btn btn-success" })
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top:20px;">
+                            <div class="col-sm-4">
+                                @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'>刪除作業</span>", "Delete", "Delete"
+                               , Model.ControllerName, routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
+                               , htmlAttributes: new { @class = "btn btn-danger" })
+                            </div>
+                        </div>
                     }
-                    </td>
+                </td>
             </tr>
             seq++;
         }

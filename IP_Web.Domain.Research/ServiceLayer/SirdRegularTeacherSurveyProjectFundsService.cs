@@ -87,17 +87,17 @@ namespace IP_Web.Domain.Research.ServiceLayer
 
         public StatCardModel BuildSampleData(IEnumerable<SirdRegularTeacherSurveyProjectFundsViewModel> source, string objectId)
         {
-            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
-            {
-                Year = m.Key.YEAR,
-                ObjectId = m.Key.UNIVERSITY_KEY,
-                Total = m.Sum(x => double.Parse(x.Detials_Total.ToString()))
+            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .SelectMany(m => new List<OpenDataSampleData>()
+                {
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Geo",Total=m.Sum(x => double.Parse((x.Geo_Each_Teacher).ToString()) )},
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Self",Total=m.Sum(x => double.Parse((x.S_Each_Teacher).ToString()) )},
             }).ToList().OrderBy(p => p.Total);
             SirdRegularTeacherSurveyProjectFundsCardModel card = new SirdRegularTeacherSurveyProjectFundsCardModel(sumList, objectId);
             card.ReportName = "專任教師獲資助學術研究計畫經費";
             card.UnitOfMeasurement = "元";
-            if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId, "經費", "元");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Geo")), objectId, "每師承接政府、企業及其他部門資助學術研究計畫經費", "元");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Self")), objectId, "每師承接學校自籌補助學術研究計畫經費", "元");
             return card;
         }
     }

@@ -1,7 +1,5 @@
 ﻿using IP_Web.Domain.Entities.StatCard;
-using IP_Web.Domain.Entities.StatCard.Interface;
 using IP_Web.Domain.Entities.StatCard.StatCardItem.Interface;
-using IP_Web.Domain.Entities.StatStatisticalAnalysis.Interface;
 using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
@@ -47,19 +45,20 @@ namespace IP_Web.Service.Report
         public StatCardModel GetTourCard(string Card, string Parameter)
         {
             _parameter = ParameterTranslate.Deserialize<StatCardParameter>(Parameter);
-            IEnumerable<TViewModel> originSource = GetSampleList(_parameter);
+            IEnumerable<TViewModel> originSource = BuildPopulation(_parameter);
             StatCardModel card = BuildSampleData(originSource, _currentObjectId);
-            if (card.HaveTargetData)
+            card.ParameterRequest = CombineFilterParameterByJson(Parameter, card.CurrentPeriod);
+            //if (card.HaveTargetData)
+            //{
+            foreach (var item in card.SampleList)
             {
-                foreach (var item in card.StatCardList)
-                {
-                    item.Calculate(card.UnitOfMeasurement);
-                }
+                item.Calculate();
             }
+            //}
             return card;
         }
 
-        private IEnumerable<TViewModel> GetSampleList(StatCardParameter parameters)
+        private IEnumerable<TViewModel> BuildPopulation(StatCardParameter parameters)
         {
             TourParameterRequest filterParam = new TourParameterRequest();
             _cardType = StatCardType.University;
@@ -74,7 +73,22 @@ namespace IP_Web.Service.Report
             if (!filterParam.AreaId.Equals("N"))
                 filterParam.UniversityList = _area.GetUniversityListByCityId(filterParam.AreaId).Select(x => x.UNIVERSITY_KEY).ToArray();
             string param = ParameterTranslate.Serialize(filterParam);
-            return _reportService.FilterExecuting(param, false);
+            if ((parameters.AuditStatus ?? "N").Equals("Y"))
+                return _reportService.FilterExecuting(param, true);
+            else
+                return _reportService.FilterExecuting(param, false);
+        }
+
+        public string CombineFilterParameterByJson(string Parameter, int currentPeriod)
+        {
+            TourParameterRequest Param = ParameterTranslate.Deserialize<TourParameterRequest>(Parameter);
+            if (Param.PageNumber.Equals(0))
+                Param.PageNumber = 1;
+            if (Param.PageSize.Equals(0))
+                Param.PageSize = 10;
+            List<string> Period = new List<string> { currentPeriod.ToString() };
+            Param.Year = Period.ToArray();
+            return ParameterTranslate.Serialize(Param);
         }
     }
 }

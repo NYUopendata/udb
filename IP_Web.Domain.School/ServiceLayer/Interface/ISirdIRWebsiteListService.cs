@@ -3,7 +3,7 @@ using IP_Web.Domain.School.ServiceLayer.ViewModel;
 
 namespace IP_Web.Domain.School.ServiceLayer.Interface
 {
-    public interface ISirdIRWebsiteListService : IReadOnlyReportService<SirdIRWebsiteListViewModel>
+    public interface ISirdIRWebsiteListService : IReadOnlyReportService<SirdIRWebsiteListViewModel>, IReportTourCard<SirdIRWebsiteListViewModel>
     {
     }
 }

@@ -15,6 +15,7 @@ using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Web.Mvc;
+using IP_Web.Domain.Helper.Result.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
 {
@@ -113,6 +114,17 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                     return PartialView("_MessageBox", result);
             }
             return View("_QaOpenDataStatFormPreview", previewList);
+        }
+
+        public ActionResult Close(FormDataRequest Parameter)
+        {
+            QaOpenDataStatFormAuditViewModel targetObject = _qaOpenDataStatFormAuditService.GetSingle(x => x.QA_OPENDATA_STAT_KEY.Equals(Parameter.PrimaryKey));
+            targetObject.CHECK_STATUS = "Finished";
+            targetObject.TRX_MODE = FormMode.Modify.ToString();
+            targetObject.LOCAL_HOST_IP = Request.UserHostAddress;
+            targetObject.LOCAL_HOST_NAME = Request.Url.Host;
+            IResult result = _qaOpenDataStatFormAuditService.Update(targetObject);
+            return RedirectToAction("Index", Parameter.PageNumber);
         }
     }
 }

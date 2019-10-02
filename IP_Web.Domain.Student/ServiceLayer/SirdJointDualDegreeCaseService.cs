@@ -120,17 +120,17 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {
                     new OpenDataSampleData{ Year = m.Key.YEAR,Semester= m.Key.SEMESTER== 1 ? "上" : "下", ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "First",Total=m.Sum(x => x.COUNT) },
-                    new OpenDataSampleData{ Year = m.Key.YEAR,Semester= m.Key.SEMESTER== 1 ? "上" : "下", ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Second",Total=m.Sum(x => x.COUNT) },
+                    //new OpenDataSampleData{ Year = m.Key.YEAR,Semester= m.Key.SEMESTER== 1 ? "上" : "下", ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Second",Total=m.Sum(x => x.COUNT) },
                 }).ToList();
 
             SirdJointDualDegreeCaseCardModel card = new SirdJointDualDegreeCaseCardModel(sumList, objectId);
             card.ReportName = "學校雙聯合作案件數";
             card.UnitOfMeasurement = "件";
-            if (card.HaveTargetData)
-            {
-                card.AddSampleData(sumList.Where(x => x.Semester.Equals("上")), objectId, "上學期", "件");
-                card.AddSampleData(sumList.Where(x => x.Semester.Equals("下")), objectId, "下學期", "件");
-            }
+            //if (card.HaveTargetData)
+            //{
+            card.AddSampleData(sumList.Where(x => x.Semester.Equals("上")), objectId, "上學期", "件");
+            card.AddSampleData(sumList.Where(x => x.Semester.Equals("下")), objectId, "下學期", "件");
+            //}
             return card;
         }
     }

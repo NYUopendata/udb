@@ -38,6 +38,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         public string ISCED_NAME { get; set; }
         [Display(Name = "學制班別")]
         public string HEIP_SYSTEM_NAME { get; set; }
+        //外國學生人數
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "小計")]
@@ -52,7 +53,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         public int D_7_COUNT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0}")]
-        [Display(Name = "日間學制境外學位生比例")]
+        [Display(Name = "外國學生人數之在學比率(%)")]
         public decimal D_8_COUNT { get; set; }
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

@@ -172,22 +172,16 @@ namespace OpenData.Controllers.ReportBase
         public ActionResult TourCard(string Card, string Parameter)
         {
             TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            if (Param.PageNumber.Equals(0))
-                Param.PageNumber = 1;
-            if (Param.PageSize.Equals(0))
-                Param.PageSize = 10;
             StatCardModel card = _statCardAppService.GetTourCard(Card, Parameter);
-            List<string> Period = new List<string> { card.CurrentPeriod.ToString() };
-            Param.Year = Period.ToArray();
-            string jsonParameter = JsonConvert.SerializeObject(Param);
-            TempData["StatDataAnalysis"] = card.StatCardList;
             if (card != null)
             {
                 card.ControllerName = this.ControllerName;
                 card.ActionName = "TourFilter";
-                card.ParameterRequest = jsonParameter;
             }
-            return PartialView("_PartialStatCard", card);
+            if (Param.AuditStatus != null && Param.AuditStatus.Equals("Y"))
+                return PartialView("_PartialAuditStatCard", card);
+            else
+                return PartialView("_PartialStatCard", card);
         }
 
         public ActionResult TourFilter(string Parameter)
@@ -199,11 +193,6 @@ namespace OpenData.Controllers.ReportBase
             FormModel.PageSize = Param.PageSize;
             FormModel.FilterParameters = Parameter;
             return View("TourReportBasePage", FormModel);
-        }
-
-        public ActionResult AnalysisList(IEnumerable<IStatDataAnalysis> statDataAnalysis)
-        {
-            return PartialView("_PartialStatAnalysis", statDataAnalysis);
         }
 
         [PagingAttribute]

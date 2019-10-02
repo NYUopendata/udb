@@ -121,34 +121,36 @@ namespace IP_Web.Domain.School.ServiceLayer
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Total",Total=m.Sum(x => x.D_5_COUNT) },
-                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Philosophy",Total=m.Sum(x => x.D_6_COUNT) },
-                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Religion",Total=m.Sum(x => x.D_7_COUNT) },
-                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "NaturalScience",Total=m.Sum(x => x.D_8_COUNT) },
-                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "AppliedScience",Total=m.Sum(x => x.D_9_COUNT) },
-                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "SocialScience",Total=m.Sum(x => x.D_10_COUNT) },
-                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "GeographyAndHistory",Total=m.Sum(x => x.D_11_COUNT) },
-                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "LanguageLiterature",Total=m.Sum(x => x.D_12_COUNT) },
-                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Art",Total=m.Sum(x => x.D_13_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Chinese",Total=m.Sum(x => x.D_5_COUNT+x.D_6_COUNT+x.D_7_COUNT+x.D_8_COUNT+x.D_9_COUNT+x.D_10_COUNT+ x.D_11_COUNT+x.D_12_COUNT+x.D_13_COUNT+x.D_14_COUNT) },
+                    //new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Philosophy",Total=m.Sum(x => x.D_6_COUNT) },
+                    //new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Religion",Total=m.Sum(x => x.D_7_COUNT) },
+                    //new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "NaturalScience",Total=m.Sum(x => x.D_8_COUNT) },
+                    //new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "AppliedScience",Total=m.Sum(x => x.D_9_COUNT) },
+                    //new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "SocialScience",Total=m.Sum(x => x.D_10_COUNT) },
+                    //new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "GeographyAndHistory",Total=m.Sum(x => x.D_11_COUNT) },
+                    //new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "LanguageLiterature",Total=m.Sum(x => x.D_12_COUNT) },
+                    //new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Art",Total=m.Sum(x => x.D_13_COUNT) },
                     new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "ForeignLanguage",Total=m.Sum(x => x.D_14_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Person-time",Total=m.Sum(x => x.D_25_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Book-time",Total=m.Sum(x => x.D_26_COUNT) },
                 }).ToList();
 
             StatLibaryCardModel card = new StatLibaryCardModel(sumList, objectId);
             card.ReportName = "圖書館統計";
-            card.UnitOfMeasurement = "本";
-            if (card.HaveTargetData)
-            {
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "總類", "冊");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Philosophy")), objectId, "哲學類", "冊");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Religion")), objectId, "宗教類", "冊");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("NaturalScience")), objectId, "自然科學類", "冊");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AppliedScience")), objectId, "應用科學類", "冊");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("SocialScience")), objectId, "社會科學類", "冊");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("GeographyAndHistory")), objectId, "史地類", "冊");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("LanguageLiterature")), objectId, "語言文學類", "冊");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Art")), objectId, "藝術類", "冊");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("ForeignLanguage")), objectId, "外文紙本圖書", "冊");
-            }
+            card.UnitOfMeasurement = "冊";
+            //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "總類", "冊");
+            //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Philosophy")), objectId, "哲學類", "冊");
+            //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Religion")), objectId, "宗教類", "冊");
+            //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("NaturalScience")), objectId, "自然科學類", "冊");
+            //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AppliedScience")), objectId, "應用科學類", "冊");
+            //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("SocialScience")), objectId, "社會科學類", "冊");
+            //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("GeographyAndHistory")), objectId, "史地類", "冊");
+            //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("LanguageLiterature")), objectId, "語言文學類", "冊");
+            //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Art")), objectId, "藝術類", "冊");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Chinese")), objectId, "中文紙本圖書", "冊");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("ForeignLanguage")), objectId, "外文紙本圖書", "冊");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Person-time")), objectId, "借閱人次", "人次");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Book-time")), objectId, "借閱冊次", "冊次");
             return card;
         }
     }

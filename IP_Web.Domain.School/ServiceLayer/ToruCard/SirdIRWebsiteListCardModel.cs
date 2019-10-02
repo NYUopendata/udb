@@ -6,11 +6,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Domain.Student.ServiceLayer.ToruCard
+namespace IP_Web.Domain.School.ServiceLayer.ToruCard
 {
-    public class StatStudentForeignCardModel : StatCardModel
+    public class SirdIRWebsiteListCardModel : StatCardModel
     {
-        public StatStudentForeignCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId) : base(origenalSampleSource, objectId)
+        public SirdIRWebsiteListCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId) : base(origenalSampleSource, objectId)
         {
             Definition = @"";
         }

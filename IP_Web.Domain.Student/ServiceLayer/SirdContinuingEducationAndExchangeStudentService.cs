@@ -129,13 +129,10 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 ReportName = "日間學制本國學生出國進修交流人數",
                 UnitOfMeasurement = "人"
             };
-            if (card.HaveTargetData)
-            {
-                card.AddSampleData(sumList.Where(x => x.Semester.Equals("上") && x.ItemType.Equals("ExpiredTerm")), objectId, "上學期至少1學期(修讀學分)以上", "人");
-                card.AddSampleData(sumList.Where(x => x.Semester.Equals("上") && x.ItemType.Equals("UnexpiredTerm")), objectId, "上學期未滿1學期(修讀學分)", "人");
-                card.AddSampleData(sumList.Where(x => x.Semester.Equals("下") && x.ItemType.Equals("ExpiredTerm")), objectId, "下學期至少1學期(修讀學分)以上", "人");
-                card.AddSampleData(sumList.Where(x => x.Semester.Equals("下") && x.ItemType.Equals("UnexpiredTerm")), objectId, "下學期未滿1學期(修讀學分)", "人");
-            }
+            card.AddSampleData(sumList.Where(x => x.Semester.Equals("上") && x.ItemType.Equals("ExpiredTerm")), objectId, "上學期至少1學期(修讀學分)以上", "人");
+            card.AddSampleData(sumList.Where(x => x.Semester.Equals("上") && x.ItemType.Equals("UnexpiredTerm")), objectId, "上學期未滿1學期(修讀學分)", "人");
+            card.AddSampleData(sumList.Where(x => x.Semester.Equals("下") && x.ItemType.Equals("ExpiredTerm")), objectId, "下學期至少1學期(修讀學分)以上", "人");
+            card.AddSampleData(sumList.Where(x => x.Semester.Equals("下") && x.ItemType.Equals("UnexpiredTerm")), objectId, "下學期未滿1學期(修讀學分)", "人");
             return card;
         }
     }

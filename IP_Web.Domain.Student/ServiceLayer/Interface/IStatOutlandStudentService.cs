@@ -3,7 +3,7 @@ using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 
 namespace IP_Web.Domain.Student.ServiceLayer.Interface
 {
-    public interface IStatStudentForeignService : IReadOnlyReportService<StatStudentForeignViewModel>, IReportTourCard<StatStudentForeignViewModel>
+    public interface IStatOutlandStudentService : IReadOnlyReportService<StatOutlandStudentViewModel>, IReportTourCard<StatOutlandStudentViewModel>
     {
     }
 }

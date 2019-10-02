@@ -37,7 +37,7 @@ namespace IP_Web.Service.ReportBase
             {
                 var query = (from ReportDisplay in db.SBR_REPORT_DISPLAY.Where(whereCondition)
                              join ReportGroup in db.SBR_REPORT_GROUP on ReportDisplay.REPORT_GROUP_KEY equals ReportGroup.REPORT_GROUP_KEY
-                             where ReportDisplay.ACTIVE.Equals("Y")//&& QaForm.CHECK_STATUS.Equals("N")
+                             where ReportDisplay.ACTIVE.Equals("Y") && ReportGroup.GROUP_TYPE.Equals("OpenData")
                              orderby ReportGroup.RPT_SEQ, ReportDisplay.REPORT_SEQ
                              select new ReportDisplayViewModel()
                              {
@@ -80,17 +80,15 @@ namespace IP_Web.Service.ReportBase
 
         public string GetReportName(string ControllerName)
         {
-			bool result =GetAll().Any(x => x.REPORT_ID.Equals(ControllerName) && x.DISPLAY_ON_OPENDATA.Equals("Current"));
-			if (result)
-			{
-				return GetAll().Where(x => x.REPORT_ID.Equals(ControllerName) && x.DISPLAY_ON_OPENDATA.Equals("Current")).SingleOrDefault().REPORT_NAME;
-			}
-			else
-			{
-				return GetAll().Where(x => x.REPORT_ID.Equals(ControllerName)).SingleOrDefault().REPORT_NAME;
-			}
-
-            
+            bool result = GetAll().Any(x => x.REPORT_ID.Equals(ControllerName) && x.DISPLAY_ON_OPENDATA.Equals("Current"));
+            if (result)
+            {
+                return GetAll().Where(x => x.REPORT_ID.Equals(ControllerName) && x.DISPLAY_ON_OPENDATA.Equals("Current")).SingleOrDefault().REPORT_NAME;
+            }
+            else
+            {
+                return GetAll().Where(x => x.REPORT_ID.Equals(ControllerName)).SingleOrDefault().REPORT_NAME;
+            }
         }
     }
 }

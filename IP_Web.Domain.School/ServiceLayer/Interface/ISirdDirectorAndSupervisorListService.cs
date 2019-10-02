@@ -3,7 +3,7 @@ using IP_Web.Domain.School.ServiceLayer.ViewModel;
 
 namespace IP_Web.Domain.School.ServiceLayer.Interface
 {
-    public interface ISirdDirectorAndSupervisorListService : IReadOnlyReportService<SirdDirectorAndSupervisorListViewModel>
+    public interface ISirdDirectorAndSupervisorListService : IReadOnlyReportService<SirdDirectorAndSupervisorListViewModel>, IReportTourCard<SirdDirectorAndSupervisorListViewModel>
     {
     }
 }

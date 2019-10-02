@@ -121,8 +121,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             StatRegularTeacherCardModel card = new StatRegularTeacherCardModel(sumList, objectId);
             card.ReportName = "專任教師數";
             card.UnitOfMeasurement = "人";
-            if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId, "教師數", "人");
+            card.AddSampleData(sumList, objectId, "教師數", "人");
             return card;
         }
     }

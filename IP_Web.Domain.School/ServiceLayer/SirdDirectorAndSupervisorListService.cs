@@ -8,6 +8,9 @@ using IP_Web.Domain.School.ServiceLayer.PageParameter;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Sample;
+using IP_Web.Domain.School.ServiceLayer.ToruCard;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
@@ -84,11 +87,30 @@ namespace IP_Web.Domain.School.ServiceLayer
                     AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-				if (parameters.TypeList != null && parameters.TypeList.Length > 0)
-					AddCondition(x => parameters.TypeList.Contains(x.D_6_COUNT));
+                if (parameters.TypeList != null && parameters.TypeList.Length > 0)
+                    AddCondition(x => parameters.TypeList.Contains(x.D_6_COUNT));
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
+        }
+
+        public StatCardModel BuildSampleData(IEnumerable<SirdDirectorAndSupervisorListViewModel> source, string objectId)
+        {
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .Select(m => new OpenDataSampleData
+                {
+                    Year = int.Parse(m.Key.YEAR),
+                    ObjectId = m.Key.UNIVERSITY_KEY,
+                    Total = m.Count()
+                })
+                .ToList().OrderBy(p => p.Total);
+
+            SirdDirectorAndSupervisorListCardModel card = new SirdDirectorAndSupervisorListCardModel(sumList, objectId);
+            card.ReportName = "私立學校法人之董事、監察人名單";
+            card.UnitOfMeasurement = "人";
+            //card.AddSampleData(sumList, objectId, "人數", "人");
+            return card;
         }
     }
 }

@@ -91,8 +91,7 @@ namespace IP_Web.Domain.School.ServiceLayer
             MoeTuitionsFeesWavierCardModel card = new MoeTuitionsFeesWavierCardModel(sumList, objectId);
             card.ReportName = "學雜費減免人數";
             card.UnitOfMeasurement = "人";
-            if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId, "人數", "人");
+            card.AddSampleData(sumList, objectId, "人數", "人");
             return card;
         }
     }

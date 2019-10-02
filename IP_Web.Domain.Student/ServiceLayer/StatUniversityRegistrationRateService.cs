@@ -105,11 +105,8 @@ namespace IP_Web.Domain.Student.ServiceLayer
             StatUniversityRegistrationRateCardModel card = new StatUniversityRegistrationRateCardModel(sumList, objectId);
             card.ReportName = "全校新生註冊率";
             card.UnitOfMeasurement = "%";
-            if (card.HaveTargetData)
-            {
-                card.AddSampleData(sumList, objectId, "註冊率", "%");
-                card.WithdrawalMechanismSpec();
-            }
+            card.AddSampleData(sumList, objectId, "註冊率", "%");
+            card.WithdrawalMechanismSpec();
             return card;
         }
     }

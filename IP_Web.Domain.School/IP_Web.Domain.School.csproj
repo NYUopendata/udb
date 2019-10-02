@@ -126,12 +126,16 @@
     <Compile Include="ServiceLayer\ToruCard\SirdAssistancesForStudentCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdAssistancesForStudentResourceCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdCoursesAndRatioCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\SirdDirectorAndSupervisorListCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdGraduateEarnCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\SirdIRWebsiteListCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdRequiredElectiveSubjectEarnCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdSchoolFeesChargesStandardsCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\SirdTuitionTollCollegeCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatAccommodationStatusCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatLibaryCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatSchoolBuildingsAndAreaCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\StatStudentDormitoryCardModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\MoeTuitionsFeesWavierViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdAssistancesForStudentResourceViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdAssistancesForStudentViewModel.cs" />

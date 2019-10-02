@@ -117,14 +117,23 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public StatCardModel BuildSampleData(IEnumerable<StatGraduateStudentViewModel> source, string objectId)
         {
-            var sumList = source
-                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
-                .Select(m => new OpenDataSampleData { Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, Total = m.Sum(x => x.D_6_COUNT) }).ToList().OrderBy(p => p.Total);
+            //var sumList = source
+            //    .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+            //    .Select(m => new OpenDataSampleData { Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, Total = m.Sum(x => x.D_6_COUNT) }).ToList().OrderBy(p => p.Total);
+            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .SelectMany(m => new List<OpenDataSampleData>()
+                {
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Total",Total=m.Sum(x => x.D_6_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "DoubleMajor",Total=m.Sum(x => x.D_9_COUNT=="..."?0:int.Parse(x.D_9_COUNT)) },
+                                        new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Minor",Total=m.Sum(x => x.D_12_COUNT=="..."?0:int.Parse(x.D_12_COUNT)) },
+                }).ToList();
+
             StatGraduateStudentCardModel card = new StatGraduateStudentCardModel(sumList, objectId);
             card.ReportName = "畢業生數";
             card.UnitOfMeasurement = "人";
-            if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId, "學生數", "人");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "學生數", "人");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("DoubleMajor")), objectId, "取得輔系資格", "人");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Minor")), objectId, "取得雙主修資格", "人");
             return card;
         }
     }

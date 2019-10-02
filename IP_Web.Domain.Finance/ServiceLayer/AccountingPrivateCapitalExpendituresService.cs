@@ -96,8 +96,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             AccountingPrivateCapitalExpendituresCardModel card = new AccountingPrivateCapitalExpendituresCardModel(sumList, objectId);
             card.ReportName = "各項資本支出情形";
             card.UnitOfMeasurement = "千元";
-            if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId, "金額", "千元");
+            card.AddSampleData(sumList, objectId, "金額", "千元");
             return card;
         }
     }

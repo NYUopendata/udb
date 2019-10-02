@@ -125,12 +125,8 @@ namespace IP_Web.Domain.Student.ServiceLayer
             StatStudentOverseasHKCardModel card = new StatStudentOverseasHKCardModel(sumList, objectId);
             card.ReportName = "僑生、港澳生數";
             card.UnitOfMeasurement = "人";
-            if (card.HaveTargetData)
-            {
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Overseas")), objectId, "僑生", "人");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("HK")), objectId, "港澳生", "人");
-            }
-
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Overseas")), objectId, "僑生", "人");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("HK")), objectId, "港澳生", "人");
             return card;
         }
     }

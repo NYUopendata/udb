@@ -87,5 +87,8 @@ namespace ImportExcel.OpenDataInputModel
 
         [Display(Name = "人數")]
         public int COUNT;
+
+        [Display(Name = "就學辦法")]
+        public string ADMISSION;
     }
 }

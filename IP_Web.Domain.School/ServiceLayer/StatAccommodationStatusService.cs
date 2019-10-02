@@ -107,13 +107,8 @@ namespace IP_Web.Domain.School.ServiceLayer
             StatAccommodationStatusCardModel card = new StatAccommodationStatusCardModel(sumList, objectId);
             card.ReportName = "學校提供一年級學生住宿之比率";
             card.UnitOfMeasurement = "%";
-            if (card.HaveTargetData)
-            {
-                foreach (var city in cityList)
-                {
-                    card.AddSampleData(sumList.Where(x => x.ItemType.Equals(city)), objectId, city, "%");
-                }
-            }
+            foreach (var city in cityList)
+                card.AddSampleData(sumList.Where(x => x.ItemType.Equals(city)), objectId, city, "%");
             return card;
         }
     }

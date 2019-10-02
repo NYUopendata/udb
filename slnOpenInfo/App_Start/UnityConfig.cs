@@ -145,13 +145,13 @@ namespace OpenData
             container.RegisterType(typeof(IReadOnlyAppService<StatUniversityGraduateStudentViewModel>), typeof(ReadOnlyAppReportService<StatUniversityGraduateStudentViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatUniversityGraduateStudentViewModel>), typeof(StatUniversityGraduateStudentService));
 
-            container.RegisterType<IStatStudentForeignService, StatStudentForeignService>();
-            container.RegisterType(typeof(IReadOnlyAppService<StatStudentForeignViewModel>), typeof(ReadOnlyAppReportService<StatStudentForeignViewModel>));
-            container.RegisterType(typeof(IReadOnlyReportService<StatStudentForeignViewModel>), typeof(StatStudentForeignService));
-
             container.RegisterType<IStatForeignStudentService, StatForeignStudentService>();
             container.RegisterType(typeof(IReadOnlyAppService<StatForeignStudentViewModel>), typeof(ReadOnlyAppReportService<StatForeignStudentViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatForeignStudentViewModel>), typeof(StatForeignStudentService));
+
+            container.RegisterType<IStatOutlandStudentService, StatOutlandStudentService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatOutlandStudentViewModel>), typeof(ReadOnlyAppReportService<StatOutlandStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatOutlandStudentViewModel>), typeof(StatOutlandStudentService));
 
             container.RegisterType<IStatStudentOverseasHKService, StatStudentOverseasHKService>();
             container.RegisterType(typeof(IReadOnlyAppService<StatStudentOverseasHKViewModel>), typeof(ReadOnlyAppReportService<StatStudentOverseasHKViewModel>));

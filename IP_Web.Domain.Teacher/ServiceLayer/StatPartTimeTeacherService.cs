@@ -122,8 +122,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             StatPartTimeTeacherCardModel card = new StatPartTimeTeacherCardModel(sumList, objectId);
             card.ReportName = "兼任教師數";
             card.UnitOfMeasurement = "人";
-            if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId, "教師數", "人");
+            card.AddSampleData(sumList, objectId, "教師數", "人");
             return card;
         }
     }

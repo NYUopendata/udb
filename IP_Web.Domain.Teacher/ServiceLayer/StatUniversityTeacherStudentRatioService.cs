@@ -99,8 +99,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             StatUniversityTeacherStudentRatioCardModel card = new StatUniversityTeacherStudentRatioCardModel(sumList, objectId);
             card.ReportName = "日間生師比";
             card.UnitOfMeasurement = "%";
-            if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId, "比率", "%");
+            card.AddSampleData(sumList, objectId, "比率", "%");
             return card;
         }
     }

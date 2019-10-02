@@ -13,6 +13,9 @@ using System.Globalization;
 using System.Linq;
 using System.Web;
 using IP_Web.Service.System;
+using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Finance.ServiceLayer.ToruCard;
+using IP_Web.Domain.Entities.StatCard.Sample;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
@@ -96,6 +99,25 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             sUpdateTime = $"{cal.GetYear(datetime)}年{ datetime.Month}月{datetime.Day}日";
 
             return sUpdateTime;
+        }
+
+        public StatCardModel BuildSampleData(IEnumerable<AccountingFinanceUrlViewModel> source, string objectId)
+        {
+            var sumList = source
+                                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                                 .Select(m => new OpenDataSampleData
+                                 {
+                                     Year = m.Key.YEAR,
+                                     ObjectId = m.Key.UNIVERSITY_KEY,
+                                     Total = m.Count()
+                                 })
+                                 .ToList().OrderBy(p => p.Total);
+
+            AccountingFinanceUrlCardModel card = new AccountingFinanceUrlCardModel(sumList, objectId);
+            card.ReportName = "私立學校院財務公告網址";
+            //card.UnitOfMeasurement = "人";
+            //card.AddSampleData(sumList, objectId, "人數", "人");
+            return card;
         }
     }
 }

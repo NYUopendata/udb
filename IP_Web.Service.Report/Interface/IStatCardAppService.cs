@@ -11,5 +11,7 @@ namespace IP_Web.Service.Report.Interface
     public interface IStatCardAppService<TViewModel> : IReportTourCard<TViewModel>
     {
         StatCardModel GetTourCard(string Card, string Parameter);
+
+        //string CombineFilterParameterByJson();
     }
 }

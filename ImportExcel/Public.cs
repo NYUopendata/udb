@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ImportExcel.OpenDataInputModel;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Data;
@@ -60,6 +61,20 @@ WHERE  SD.SCHOOL_SYSTEM='{0}'", Detid);
             if (dt.Rows.Count > 0)
                 key = dt.Rows[0]["SYSTEM_DET_KEY"].ToString().Trim();
             return key;
+        }
+
+        public static StatEduSystem GetStatSchoolSystembyID(string Detid)
+        {
+            StatEduSystem eduSystem = new StatEduSystem();
+            string SQL = string.Format(@"SELECT * FROM SYS_SYSTEM_DET SD
+WHERE  SD.SCHOOL_SYSTEM='{0}'", Detid);
+            DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
+            if (dt.Rows.Count > 0)
+            {
+                eduSystem.Dns = dt.Rows[0]["DNS"].ToString().Trim();
+                eduSystem.Level = dt.Rows[0]["LV"].ToString().Trim();
+            }
+            return eduSystem;
         }
 
         public static string GetSchoolSystembyDataBaseCode(string DataBaseCode)

@@ -8,19 +8,19 @@ namespace IP_Web.Domain.Entities.StatCard.StatCardItem.Interface
 {
     public interface IAnalysisCalculateItem
     {
-        void AddSum(string UnitOfMeasurement);
+        void AddSum();
 
-        void AddAverage(string UnitOfMeasurement);
+        void AddAverage();
 
-        void AddMedian(string UnitOfMeasurement);
+        void AddMedian();
 
-        void AddFirstQuartile(string UnitOfMeasurement);
+        void AddFirstQuartile();
 
-        void AddThirdQuartile(string UnitOfMeasurement);
+        void AddThirdQuartile();
 
-        void AddIQR(string UnitOfMeasurement);
+        void AddIQR();
 
-        void AddQD(string UnitOfMeasurement);
+        void AddQD();
 
         void AddGrowthRate();
 

@@ -93,15 +93,17 @@ namespace IP_Web.Domain.School.ServiceLayer
 
         public StatCardModel BuildSampleData(IEnumerable<StatSchoolBuildingsAndAreaViewModel> source, string objectId)
         {
-            var sumList = source
-                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
-                .Select(m => new OpenDataSampleData { Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, Total = m.Sum(x => double.Parse(x.SCHOOL_SPACE_AREA.ToString())) })
-                .ToList().OrderBy(p => p.Total);
+            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .SelectMany(m => new List<OpenDataSampleData>()
+                {
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "TotalSpace",Total=m.Sum(x => double.Parse(x.SCHOOL_SPACE_AREA.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "FloorSpace",Total=m.Sum(x => double.Parse(x.DORM_FLOOR_AREA.ToString())) },
+                }).ToList().OrderBy(p => p.Total);
             StatSchoolBuildingsAndAreaCardModel card = new StatSchoolBuildingsAndAreaCardModel(sumList, objectId);
             card.ReportName = "校地面積";
             card.UnitOfMeasurement = "平方公尺";
-            if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId, "面積", "平方公尺");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("TotalSpace")), objectId, "校地面積", "平方公尺");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("FloorSpace")), objectId, "校舍總樓地板面積", "平方公尺");
             return card;
         }
     }

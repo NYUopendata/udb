@@ -10,6 +10,7 @@ using System.Linq;
 using System.Web;
 using IP_Web.Domain.School.ServiceLayer.ToruCard;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Sample;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
@@ -96,40 +97,17 @@ namespace IP_Web.Domain.School.ServiceLayer
             return _FilterResult;
         }
 
-        //public CardModel GetTourCard(string Card, string Parameter)
-        //{
-        //    IEnumerable<SirdCoursesAndRatioViewModel> FilterCard = FilterExecuting(Parameter, false);
-        //    SirdCoursesAndRatioCardModel card = new SirdCoursesAndRatioCardModel();
-        //    if (FilterCard.Count().Equals(0))
-        //        card.HaveTargetData = true;
-        //    else
-        //    {
-        //        int Year = FilterCard.Max(x => x.YEAR);
-        //        FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-        //        if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-        //            card.IsCombine = false;
-        //        else
-        //        {
-        //            card = (from filterdata in FilterCard
-        //                    group filterdata by new { filterdata.YEAR, filterdata.UNIVERSITY_KEY, } into TourCard
-        //                    select new SirdCoursesAndRatioCardModel()
-        //                    {
-        //                        Year = TourCard.Key.YEAR,
-        //                        CourseTotalCount = TourCard.Sum(x => x.D_7_COUNT),
-        //                        Definition = "",
-        //                    }).SingleOrDefault();
-        //        }
-        //        card.CurrentPeriod = Year.ToString();
-        //    }
-        //    return card;
-        //}
-
         public StatCardModel BuildSampleData(IEnumerable<SirdCoursesAndRatioViewModel> source, string objectId)
         {
+            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .SelectMany(m => new List<OpenDataSampleData>()
+                {
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Sumary",Total=m.Sum(x => double.Parse(x.D_7_COUNT.ToString())) },
+                }).ToList();
+
             SirdCoursesAndRatioCardModel card = new SirdCoursesAndRatioCardModel();
-            //if (source.Count().Equals(0))
-            card.HaveTargetData = true;
-            card.UnitOfMeasurement = "人";
+            card.ReportName = "日間學士班以下學校課程授課人及其比率";
+            card.UnitOfMeasurement = "課程數";
             return card;
         }
     }

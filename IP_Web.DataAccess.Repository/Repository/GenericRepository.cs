@@ -154,5 +154,4 @@ namespace IP_Web.DataAccess.Repository.Repository
     //        return _context.Set<TEntity>().Find(id);
     //    }
     //}
-
 }

@@ -100,11 +100,8 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             SirdEmplotmentCounselorCardModel card = new SirdEmplotmentCounselorCardModel(sumList, objectId);
             card.ReportName = "輔導人員數";
             card.UnitOfMeasurement = "人";
-            if (card.HaveTargetData)
-            {
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "輔導人員", "人");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("JobTotal")), objectId, "就業輔導人員", "人");
-            }
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "輔導人員", "人");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("JobTotal")), objectId, "就業輔導人員", "人");
             return card;
         }
     }

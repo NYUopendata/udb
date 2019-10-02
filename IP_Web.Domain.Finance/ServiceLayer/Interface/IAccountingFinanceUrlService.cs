@@ -3,7 +3,7 @@ using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 
 namespace IP_Web.Domain.Finance.ServiceLayer.Interface
 {
-    public interface IAccountingFinanceUrlService : IReadOnlyReportService<AccountingFinanceUrlViewModel>
+    public interface IAccountingFinanceUrlService : IReadOnlyReportService<AccountingFinanceUrlViewModel>, IReportTourCard<AccountingFinanceUrlViewModel>
     {
         string GetFinUrlUpdateTime();
     }

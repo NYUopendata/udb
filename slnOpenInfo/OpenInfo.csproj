@@ -376,8 +376,8 @@
     <Compile Include="Controllers\Report\Student\StatUniversityForeignGraduateStudentController.cs" />
     <Compile Include="Controllers\Report\Student\StatStudentOverseasHKController.cs" />
     <Compile Include="Controllers\Report\Student\StatStudentChinaController.cs" />
-    <Compile Include="Controllers\Report\Student\StatStudentForeignController.cs" />
     <Compile Include="Controllers\Report\Student\StatForeignStudentController.cs" />
+    <Compile Include="Controllers\Report\Student\StatOutlandStudentController.cs" />
     <Compile Include="Controllers\Report\Student\StatUniversityGraduateStudentController.cs" />
     <Compile Include="Controllers\Report\Student\StatGraduateStudentController.cs" />
     <Compile Include="Controllers\Report\Student\StatStudentController.cs" />
@@ -2281,7 +2281,7 @@
     <Content Include="Views\Shared\_OpenDataShortLayout.cshtml" />
     <Content Include="Views\Shared\_PartialStatCard.cshtml" />
     <Content Include="Views\Shared\_PartialStatAnalysis.cshtml" />
-    <Content Include="Views\Report\Student\_PartialSirdCollegeGrandPeopleFilter.cshtml" />
+    <Content Include="Views\Shared\_PartialAuditStatCard.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdCollegeGrandPeopleList.cshtml" />
     <Content Include="Views\Report\Common\_PartialStatisticalUniversity.cshtml" />
     <None Include="Web.Debug.config">
@@ -2470,8 +2470,8 @@
     <Content Include="Views\OpenData\ISCEDDetailedList.cshtml" />
     <Content Include="Views\OpenData\FindUniversityByISCED.cshtml" />
     <Content Include="Views\Shared\_PartialUniversityList.cshtml" />
-    <Content Include="Views\Report\Student\_PartialStatForeignStudentList.cshtml" />
-    <Content Include="Views\Report\Student\_PartialStatForeignStudentFilter.cshtml" />
+    <Content Include="Views\Report\Student\_PartialStatOutlandStudentList.cshtml" />
+    <Content Include="Views\Report\Student\_PartialStatOutlandStudentFilter.cshtml" />
     <Content Include="Views\Report\Student\_PartialStatUniversityRegistrationRateList.cshtml" />
     <Content Include="Views\Report\Student\_PartialStatUniversityRegistrationRateFilter.cshtml" />
     <Content Include="Views\Report\Student\_PartialStatDepartmentRegistrationRateList.cshtml" />
@@ -2550,8 +2550,8 @@
     <Content Include="Views\Report\Research\_PartialSirdPatentAndAuthorizedCountRatioList.cshtml" />
     <Content Include="Views\Report\Research\_PartialSirdRegularTeacherSurveyProjectFundsFilter.cshtml" />
     <Content Include="Views\Report\Research\_PartialSirdRegularTeacherSurveyProjectFundsList.cshtml" />
-    <Content Include="Views\Report\Student\_PartialStatStudentForeignFilter.cshtml" />
-    <Content Include="Views\Report\Student\_PartialStatStudentForeignList.cshtml" />
+    <Content Include="Views\Report\Student\_PartialStatForeignStudentFilter.cshtml" />
+    <Content Include="Views\Report\Student\_PartialStatForeignStudentList.cshtml" />
     <Content Include="Views\Report\Student\_PartialStatStudentOverseasHKFilter.cshtml" />
     <Content Include="Views\Report\Student\_PartialStatStudentOverseasHKList.cshtml" />
     <Content Include="Views\Report\Student\_PartialStatStudentChinaFilter.cshtml" />

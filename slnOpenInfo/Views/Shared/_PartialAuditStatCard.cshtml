@@ -1,0 +1,64 @@
+﻿@using IP_Web.Domain.Entities.StatCard;
+@using OpenData.Helpers
+@using IP_Web.Domain.Entities.StatStatisticalAnalysis.Interface
+@using OpenData.Helpers
+@model StatCardModel
+<div class="card h-100">
+    <div class="card-body">
+        <h2 class="card-title">
+                <strong>@Model.CardTitle </strong>
+                <br />
+        </h2>
+        @{ int i = 1;}
+        <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+            <thead>
+                <tr></tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.SampleList)
+                {
+                    if (string.IsNullOrEmpty(item.CurrentObjectId))
+                    {
+                        <tr>
+                            <td>
+                                <span style="font-size:24px">    @item.Name：@String.Format("{0:#,##0.#####}", item.PopulationInfo.Total)  @item.UnitOfMeasurement </span>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        if (item.HaveTargetObject)
+                        {
+                            <tr>
+                                <td>
+                                    <span style="font-size:24px">無相關數據</span>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            <tr>
+                                <td>
+                                    <span style="font-size:24px">    @item.Name：@String.Format("{0:#,##0.#####}", item.SampleInfo.Total)  @item.UnitOfMeasurement </span>
+                                </td>
+                            </tr>
+                        }
+
+                    }
+                }
+            </tbody>
+        </table>
+
+        <p align="justify">
+            <strong> 說明：</strong>
+            <br />
+            @Model.Definition
+        </p>
+    </div>
+</div>
+
+@section scripts
+{
+    <script type="text/javascript">
+    </script>
+}

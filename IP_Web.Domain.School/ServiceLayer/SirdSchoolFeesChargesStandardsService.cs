@@ -10,6 +10,7 @@ using System.Linq;
 using System.Web;
 using IP_Web.Domain.School.ServiceLayer.ToruCard;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Sample;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
@@ -86,37 +87,19 @@ namespace IP_Web.Domain.School.ServiceLayer
             return _FilterResult;
         }
 
-        //public CardModel GetTourCard(string Card, string Parameter)
-        //{
-        //    IEnumerable<SirdSchoolFeesChargesStandardsViewModel> FilterCard = FilterExecuting(Parameter, false);
-        //    SirdSchoolFeesChargesStandardsCardModel card = new SirdSchoolFeesChargesStandardsCardModel();
-        //    if (FilterCard.Count().Equals(0))
-        //        card.HaveTargetData = true;
-        //    else
-        //    {
-        //        int Year = FilterCard.Max(x => int.Parse(x.YEAR));
-        //        FilterCard = FilterCard.Where(x => x.YEAR.Equals(Year));
-        //        if (FilterCard.Select(x => new { x.UNIVERSITY_ID }).Distinct().Count() > 1)
-        //            card.IsCombine = false;
-        //        else
-        //        {
-        //            card.Year = FilterCard.FirstOrDefault().YEAR;
-        //            card.Tuition = FilterCard.FirstOrDefault().D_5_COUNT;
-        //            card.MiscellaneousCharge = FilterCard.FirstOrDefault().D_6_COUNT;
-        //            card.Definition = "";
-        //            card.IsCombine = true;
-        //        }
-        //        card.CurrentPeriod = Year.ToString();
-        //    }
-        //    return card;
-        //}
-
         public StatCardModel BuildSampleData(IEnumerable<SirdSchoolFeesChargesStandardsViewModel> source, string objectId)
         {
+            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
+            {
+                Year = int.Parse(m.Key.YEAR),
+                ObjectId = m.Key.UNIVERSITY_KEY,
+                //Total = m.Sum(x => m.FirstOrDefault().D_5_COUNT)
+                //card.MiscellaneousCharge = FilterCard.FirstOrDefault().D_6_COUNT;
+            }).ToList().OrderBy(p => p.Total);
+
             SirdSchoolFeesChargesStandardsCardModel card = new SirdSchoolFeesChargesStandardsCardModel();
-            //if (source.Count().Equals(0))
-            card.HaveTargetData = true;
-            card.UnitOfMeasurement = "人";
+            card.ReportName = "日間學士班以下學費、雜費收費基準(以學院統計)";
+            card.UnitOfMeasurement = "";
             return card;
         }
     }

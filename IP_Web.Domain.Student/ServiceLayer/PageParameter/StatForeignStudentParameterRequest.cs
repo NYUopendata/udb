@@ -6,7 +6,7 @@ using System.Web;
 
 namespace IP_Web.Domain.Student.ServiceLayer.PageParameter
 {
-    public class StatStudentForeignParameterRequest : ParameterRequest
+    public class StatForeignStudentParameterRequest : ParameterRequest
     {
         public string[] Year { get; set; }
         public string[] BuildType { get; set; }

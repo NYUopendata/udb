@@ -102,8 +102,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
             StudbUniversityStudentSchoolAttendanceRateCardModel card = new StudbUniversityStudentSchoolAttendanceRateCardModel(sumList, objectId);
             card.ReportName = "學士班以下就學穩定率";
             card.UnitOfMeasurement = "%";
-            if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId, "就學穩定率", "%");
+            card.AddSampleData(sumList, objectId, "就學穩定率", "%");
             return card;
         }
     }

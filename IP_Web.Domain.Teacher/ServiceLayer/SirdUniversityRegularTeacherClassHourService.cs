@@ -99,14 +99,11 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             UniversityRegularTeacherClassHourCardModel card = new UniversityRegularTeacherClassHourCardModel(sumList, objectId);
             card.ReportName = "專任教師平均每週授課時數";
             card.UnitOfMeasurement = "小時";
-            if (card.HaveTargetData)
-            {
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Professor")), objectId, "教授", "小時");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AssociateProfessor")), objectId, "副教授", "小時");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AssistantProfessor")), objectId, "助理教授", "小時");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Lecturer")), objectId, "講師", "小時");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Other")), objectId, "其他教師", "小時");
-            }
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Professor")), objectId, "教授", "小時");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AssociateProfessor")), objectId, "副教授", "小時");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("AssistantProfessor")), objectId, "助理教授", "小時");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Lecturer")), objectId, "講師", "小時");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Other")), objectId, "其他教師", "小時");
             return card;
         }
     }

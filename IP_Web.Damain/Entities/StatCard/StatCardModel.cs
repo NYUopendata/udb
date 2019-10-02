@@ -13,12 +13,12 @@ namespace IP_Web.Domain.Entities.StatCard
     {
         public StatCardModel()
         {
-            StatCardList = new List<ISataCardItem>();
+            _sampleList = new List<ISataCardItem>();
         }
 
         public StatCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId)
         {
-            StatCardList = new List<ISataCardItem>();
+            _sampleList = new List<ISataCardItem>();
             OrigenalSampleSource = origenalSampleSource;
             _currentObjectId = objectId;
             if (OrigenalSampleSource != null)
@@ -53,20 +53,18 @@ namespace IP_Web.Domain.Entities.StatCard
         public string UnitOfMeasurement { get; set; }
         public StatCardType CardType => _cardType;
         private StatCardType _cardType { get; set; }
-
-        public bool HaveStatData { get; set; }
-
-        public List<ISataCardItem> StatCardList { get; set; }
-
+        private List<ISataCardItem> _sampleList { get; set; }
+        public List<ISataCardItem> SampleList => _sampleList;
         public IEnumerable<IOpenDataSampleData> OrigenalSampleSource { get; set; }
+        public bool UnableToSummary { get; set; }
 
         public void AddSampleData(IEnumerable<IOpenDataSampleData> sample, string objectId)
         {
             OpenDataItem statCard = new OpenDataItem(sample, objectId);
             statCard.CreateCurrentYearSource(this.CurrentPeriod);
             statCard.CreateLastYearSource(this.CurrentPeriod);
-            StatCardList.Add(statCard);
-            if (StatCardList.Count > 1)
+            _sampleList.Add(statCard);
+            if (_sampleList.Count > 1)
                 _isMutiItem = true;
         }
 
@@ -75,8 +73,8 @@ namespace IP_Web.Domain.Entities.StatCard
             OpenDataItem statCard = new OpenDataItem(sample, objectId, itemName);
             statCard.CreateCurrentYearSource(this.CurrentPeriod);
             statCard.CreateLastYearSource(this.CurrentPeriod);
-            StatCardList.Add(statCard);
-            if (StatCardList.Count > 1)
+            _sampleList.Add(statCard);
+            if (_sampleList.Count > 1)
                 _isMutiItem = true;
         }
 
@@ -93,8 +91,8 @@ namespace IP_Web.Domain.Entities.StatCard
             statCard.UnitOfMeasurement = unitOfMeasurement;
             statCard.CreateCurrentYearSource(this.CurrentPeriod);
             statCard.CreateLastYearSource(this.CurrentPeriod);
-            StatCardList.Add(statCard);
-            if (StatCardList.Count > 1)
+            _sampleList.Add(statCard);
+            if (_sampleList.Count > 1)
                 _isMutiItem = true;
         }
     }

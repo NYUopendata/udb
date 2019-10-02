@@ -18,12 +18,16 @@ namespace IP_Web.Domain.Entities.StatCard.StatCardItem.Interface
 
         string UnitOfMeasurement { get; set; }
 
-        ICardInfo CardInfo { get; }
+        bool HaveTargetObject { get; set; }
+
+        ICardInfo SampleInfo { get; }
+
+        ICardInfo PopulationInfo { get; }
 
         IEnumerable<double> NumberList { get; }
 
         IEnumerable<IStatDataAnalysis> AnalysisList { get; }
 
-        void Calculate(string param);
+        void Calculate();
     }
 }

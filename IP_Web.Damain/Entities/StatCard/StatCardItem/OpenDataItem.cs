@@ -33,15 +33,26 @@ namespace IP_Web.Domain.Entities.StatCard.StatCardItem
         public IEnumerable<double> NumberList => _numberList;
         private IEnumerable<double> _numberList { get; set; }
 
+        public bool HaveTargetObject { get; set; }
         public string UnitOfMeasurement { get; set; }
 
         //public string UnitOfMeasurement => _unitOfMeasurement;
-        public ICardInfo CardInfo => _cardInfo;
+        public ICardInfo SampleInfo => _sampleInfo;
 
-        private ICardInfo _cardInfo { get; set; }
+        private ICardInfo _sampleInfo { get; set; }
+
+        public ICardInfo PopulationInfo => _populationInfo;
+        private ICardInfo _populationInfo { get; set; }
 
         private List<IStatDataAnalysis> _analysisList { get; set; }
         public IEnumerable<IStatDataAnalysis> AnalysisList => _analysisList;
+
+        public OpenDataItem(IEnumerable<IOpenDataSampleData> originSouce)
+        {
+            _originSouce = originSouce;
+            _currentObjectId = string.Empty;
+            Initial();
+        }
 
         public OpenDataItem(IEnumerable<IOpenDataSampleData> originSouce, string currentObjectId)
         {
@@ -58,19 +69,13 @@ namespace IP_Web.Domain.Entities.StatCard.StatCardItem
             Initial();
         }
 
-        //public OpenDataItem(IEnumerable<IOpenDataSampleData> originSouce, string currentObjectId, string targetName, string unitOfMeasurement)
-        //{
-        //    _originSouce = originSouce;
-        //    _name = targetName;
-        //    _currentObjectId = currentObjectId;
-        //    _unitOfMeasurement = unitOfMeasurement;
-        //    Initial();
-        //}
-
         private void Initial()
         {
-            _cardInfo = new StatCardInfo();
+            _sampleInfo = new StatCardInfo();
+            _populationInfo = new StatCardInfo();
             _analysisList = new List<IStatDataAnalysis>();
+            if (!string.IsNullOrEmpty(_currentObjectId))
+                HaveTargetObject = _originSouce.Any(x => x.ObjectId.Equals(_currentObjectId));
         }
 
         public void CreateCurrentYearSource(int year)
@@ -91,7 +96,7 @@ namespace IP_Web.Domain.Entities.StatCard.StatCardItem
                 .ToDictionary(x => x.ObjectId, x => x.Total);
         }
 
-        public void AddAverage(string UnitOfMeasurement)
+        public void AddAverage()
         {
             IStatDataAnalysis average = new Average(CurrentYearSource)
             {
@@ -100,18 +105,30 @@ namespace IP_Web.Domain.Entities.StatCard.StatCardItem
             _analysisList.Add(average);
         }
 
-        public void AddSum(string UnitOfMeasurement)
+        public void AddSum()
         {
-            Dictionary<string, double> Source = CurrentYearSource.Where(x => x.Key.Contains(_currentObjectId)).ToDictionary(x => x.Key, x => x.Value);
-            IStatDataAnalysis sum = new Sum(Source)
-            {
-                UnitOfMeasurement = UnitOfMeasurement
-            };
-            _cardInfo.Total = sum.StatisticalAnalysis;
-            _analysisList.Add(sum);
+            TargetSampleSum();
+            PopulationSum();
         }
 
-        public void AddMedian(string UnitOfMeasurement)
+        private void TargetSampleSum()
+        {
+            Dictionary<string, double> targetSample = CurrentYearSource.Where(x => x.Key.Contains(_currentObjectId)).ToDictionary(x => x.Key, x => x.Value);
+            IStatDataAnalysis targetSampleSum = new Sum(targetSample);
+            UnitOfMeasurement = UnitOfMeasurement;
+            _sampleInfo.Total = targetSampleSum.StatisticalAnalysis;
+            _analysisList.Add(targetSampleSum);
+        }
+
+        private void PopulationSum()
+        {
+            Dictionary<string, double> targetPopulation = CurrentYearSource.ToDictionary(x => x.Key, x => x.Value);
+            IStatDataAnalysis targetPopulationSum = new Sum(targetPopulation);
+            UnitOfMeasurement = UnitOfMeasurement;
+            _populationInfo.Total = targetPopulationSum.StatisticalAnalysis;
+        }
+
+        public void AddMedian()
         {
             IStatDataAnalysis median = new Median(CurrentYearSource)
             {
@@ -120,7 +137,7 @@ namespace IP_Web.Domain.Entities.StatCard.StatCardItem
             _analysisList.Add(median);
         }
 
-        public void AddFirstQuartile(string UnitOfMeasurement)
+        public void AddFirstQuartile()
         {
             IStatDataAnalysis firstQuartile = new FirstQuartile(CurrentYearSource)
             {
@@ -129,7 +146,7 @@ namespace IP_Web.Domain.Entities.StatCard.StatCardItem
             _analysisList.Add(firstQuartile);
         }
 
-        public void AddThirdQuartile(string UnitOfMeasurement)
+        public void AddThirdQuartile()
         {
             IStatDataAnalysis thirdQuartile = new ThirdQuartile(CurrentYearSource)
             {
@@ -138,7 +155,7 @@ namespace IP_Web.Domain.Entities.StatCard.StatCardItem
             _analysisList.Add(thirdQuartile);
         }
 
-        public void AddIQR(string UnitOfMeasurement)
+        public void AddIQR()
         {
             IStatDataAnalysis iqr = new IQR(CurrentYearSource)
             {
@@ -147,7 +164,7 @@ namespace IP_Web.Domain.Entities.StatCard.StatCardItem
             _analysisList.Add(iqr);
         }
 
-        public void AddQD(string UnitOfMeasurement)
+        public void AddQD()
         {
             IStatDataAnalysis qd = new QD(CurrentYearSource)
             {
@@ -182,9 +199,9 @@ namespace IP_Web.Domain.Entities.StatCard.StatCardItem
             _analysisList.Add(new PercentileRank(CurrentYearSource, CurrentObjectId));
         }
 
-        public void Calculate(string param)
+        public void Calculate()
         {
-            AddSum(param);
+            AddSum();
             ///太過刺激，不公開
             //AddGrowthRate();
             //AddRanking();

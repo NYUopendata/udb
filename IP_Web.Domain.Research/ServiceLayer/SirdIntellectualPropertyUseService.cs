@@ -102,11 +102,8 @@ namespace IP_Web.Domain.Research.ServiceLayer
             SirdIntellectualPropertyUseCardModel card = new SirdIntellectualPropertyUseCardModel(sumList, objectId);
             card.ReportName = "學校各種智慧財產權衍生運用總金額";
             card.UnitOfMeasurement = "元";
-            if (card.HaveTargetData)
-            {
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("ShouldPay")), objectId, "須繳交科發基金之金額", "元");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("NoNeedToPay")), objectId, "不須繳交科發基金之金額", "元");
-            }
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("ShouldPay")), objectId, "須繳交科發基金之金額", "元");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("NoNeedToPay")), objectId, "不須繳交科發基金之金額", "元");
             return card;
         }
     }

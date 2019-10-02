@@ -754,11 +754,7 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
             if (TeacherName.IsChinese())
             {
                 if (TeacherName.Trim().Contains("&#"))
-<<<<<<< HEAD
-                    TeacherName.Replace("'", "''").HtmlDecodeGenerateCorrectWord();
-=======
-                    objTeacher.Name = TeacherName.Replace("'", "''").HtmlDecodeGenerateCorrectChineseWord();
->>>>>>> # <fix>: (FrmRptQueryImport) <fix>
+                    objTeacher.Name = TeacherName.Replace("'", "''").HtmlDecodeGenerateCorrectWord();
                 else
                     objTeacher.Name = TeacherName.Replace("'", "''");
             }
@@ -2318,310 +2314,304 @@ VALUES(N'{0}',N'{1}',N'{2}',N'{3}',N'{4}',N'{5}',N'{6}',N'{7}',N'{8}',N'{9}',N'{
                                 if (!IsValid(colTea.Email))
                                 {
                                     AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_MAIL", "學院主管電子郵件格式");
-
-<<<<<<< HEAD
-                                    //lstsql.Add(InsertImportError(UniversityKey, colTeakey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_MAIL", "學院主管電子郵件格式"));
                                 }
 
                                 ///學院主管姓名亂碼
                                 if (colTea.Name.Contains("?") || colTea.Name.Contains("&#"))
                                 {
                                     AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_STRING", "學院主管姓名亂碼");
-
-                                    //lstsql.Add(InsertImportError(UniversityKey, colTeakey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_STRING", "學院主管姓名亂碼"));
-=======
-                                try
+                                    try
+                                    {
+                                        ///學院主管姓名亂碼
+                                        if (colTea.Name.Contains("?") || colTea.Name.Contains("&#"))
+                                            AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_STRING", "學院主管姓名亂碼");
+                                    }
+                                    catch (Exception ex1)
+                                    {
+                                    }
+                                }
+                                if (colTea.Type == "Teacher")
                                 {
-                                    ///學院主管姓名亂碼
+                                    ///學院聘教師姓名亂碼
                                     if (colTea.Name.Contains("?") || colTea.Name.Contains("&#"))
-                                        AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_STRING", "學院主管姓名亂碼");
+                                    {
+                                        AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_TEACHER", "ERROR_STRING", "學院聘教師姓名亂碼");
+
+                                        //lstsql.Add(InsertImportError(UniversityKey, colTeakey, "SYS_B_COL_TEA", "C_TEACHER", "ERROR_STRING", "學院聘教師姓名亂碼"));
+                                    }
+
+                                    //學院聘教師學術專長亂碼
+                                    if (!string.IsNullOrEmpty(colTea.Expertise) && colTea.Expertise.Contains("?"))
+                                    {
+                                        AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_TEACHER", "ERROR_STRING", "學院聘教師學術專長亂碼");
+
+                                        //lstsql.Add(InsertImportError(UniversityKey, colkey, "SYS_B_COL_TEA", "C_TEACHER", "ERROR_STRING", "學院聘教師學術專長亂碼"));
+                                    }
                                 }
-                                catch (Exception ex1)
+                            }
+                            ///學院無任何學院主管
+                            if (!ColNonmanager)
+                            {
+                                AddErrorMessageRow(UniversityKey, objcol.CollegeKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_COL_M", "學院無任何學院主管");
+
+                                //lstsql.Add(InsertImportError(UniversityKey, colkey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_COL_M", "學院無任何學院主管"));
+                            }
+
+                            #endregion 學院主管與學院聘任教師
+
+                            ///學院無任何學系
+                            if (objcol.DepartmentList.Count == 0)
+                            {
+                                AddErrorMessageRow(UniversityKey, objcol.CollegeKey, "SYS_B_COLLEGE_GROUP", "U_DEPARTMENT", "ERROR_COL_D", "學院無任何學系");
+
+                                //lstsql.Add(InsertImportError(UniversityKey, colkey, "SYS_B_COLLEGE_GROUP", "U_DEPARTMENT", "ERROR_COL_D", "學院無任何學系"));
+                            }
+
+                            #region 學系
+
+                            foreach (Department dep in objcol.DepartmentList.Values)
+                            {
+                                #region 學系基本資料
+                                dep.DepartmentKey = GetKey(DatakeyList);
+
+                                string depkey = string.Empty;
+
+                                AddDepartmentRow(dep, PeriodKey);
+                                AddCollegeGroupRow(objcol, dep, GetKey(DatakeyList));
+
+                                //lstsql.Add(Insertdep(dep, GetKey(DatakeyList), colkey, out depkey));
+                                //lstsql.Add(InsertColtoDep(colkey, depkey));
+                                ///網址格式錯誤
+                                if (!WebSiteIsValid(dep.Web_Address))
                                 {
->>>>>>> # <fix>: (FrmRptQueryImport) <fix>
+                                    AddErrorMessageRow(UniversityKey, dep.DepartmentKey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_WEBSITE", "網址格式錯誤");
+
+                                    //lstsql.Add(InsertImportError(UniversityKey, depkey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_WEBSITE", "網址格式錯誤"));
                                 }
-                            }
-                            if (colTea.Type == "Teacher")
-                            {
-                                ///學院聘教師姓名亂碼
-                                if (colTea.Name.Contains("?") || colTea.Name.Contains("&#"))
+
+                                ///學系電話格式
+                                if (!CheckPhoneNumber(dep.Area_Phone, dep.Phone))
                                 {
-                                    AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_TEACHER", "ERROR_STRING", "學院聘教師姓名亂碼");
+                                    AddErrorMessageRow(UniversityKey, dep.DepartmentKey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_PHONE", "學系電話格式");
 
-                                    //lstsql.Add(InsertImportError(UniversityKey, colTeakey, "SYS_B_COL_TEA", "C_TEACHER", "ERROR_STRING", "學院聘教師姓名亂碼"));
+                                    //lstsql.Add(InsertImportError(UniversityKey, depkey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_PHONE", "學系電話格式"));
                                 }
 
-                                //學院聘教師學術專長亂碼
-                                if (!string.IsNullOrEmpty(colTea.Expertise) && colTea.Expertise.Contains("?"))
+                                ///學系傳真格式
+                                if (!CheckPhoneNumber(dep.Area_Fax, dep.Fax))
                                 {
-                                    AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_TEACHER", "ERROR_STRING", "學院聘教師學術專長亂碼");
+                                    AddErrorMessageRow(UniversityKey, dep.DepartmentKey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_FAX", "學系傳真格式");
 
-                                    //lstsql.Add(InsertImportError(UniversityKey, colkey, "SYS_B_COL_TEA", "C_TEACHER", "ERROR_STRING", "學院聘教師學術專長亂碼"));
+                                    //lstsql.Add(InsertImportError(UniversityKey, depkey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_FAX", "學系傳真格式"));
                                 }
-                            }
-                        }
-                        ///學院無任何學院主管
-                        if (!ColNonmanager)
-                        {
-                            AddErrorMessageRow(UniversityKey, objcol.CollegeKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_COL_M", "學院無任何學院主管");
 
-                            //lstsql.Add(InsertImportError(UniversityKey, colkey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_COL_M", "學院無任何學院主管"));
-                        }
-
-                        #endregion 學院主管與學院聘任教師
-
-                        ///學院無任何學系
-                        if (objcol.DepartmentList.Count == 0)
-                        {
-                            AddErrorMessageRow(UniversityKey, objcol.CollegeKey, "SYS_B_COLLEGE_GROUP", "U_DEPARTMENT", "ERROR_COL_D", "學院無任何學系");
-
-                            //lstsql.Add(InsertImportError(UniversityKey, colkey, "SYS_B_COLLEGE_GROUP", "U_DEPARTMENT", "ERROR_COL_D", "學院無任何學系"));
-                        }
-
-                        #region 學系
-
-                        foreach (Department dep in objcol.DepartmentList.Values)
-                        {
-                            #region 學系基本資料
-                            dep.DepartmentKey = GetKey(DatakeyList);
-
-                            string depkey = string.Empty;
-
-                            AddDepartmentRow(dep, PeriodKey);
-                            AddCollegeGroupRow(objcol, dep, GetKey(DatakeyList));
-
-                            //lstsql.Add(Insertdep(dep, GetKey(DatakeyList), colkey, out depkey));
-                            //lstsql.Add(InsertColtoDep(colkey, depkey));
-                            ///網址格式錯誤
-                            if (!WebSiteIsValid(dep.Web_Address))
-                            {
-                                AddErrorMessageRow(UniversityKey, dep.DepartmentKey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_WEBSITE", "網址格式錯誤");
-
-                                //lstsql.Add(InsertImportError(UniversityKey, depkey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_WEBSITE", "網址格式錯誤"));
-                            }
-
-                            ///學系電話格式
-                            if (!CheckPhoneNumber(dep.Area_Phone, dep.Phone))
-                            {
-                                AddErrorMessageRow(UniversityKey, dep.DepartmentKey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_PHONE", "學系電話格式");
-
-                                //lstsql.Add(InsertImportError(UniversityKey, depkey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_PHONE", "學系電話格式"));
-                            }
-
-                            ///學系傳真格式
-                            if (!CheckPhoneNumber(dep.Area_Fax, dep.Fax))
-                            {
-                                AddErrorMessageRow(UniversityKey, dep.DepartmentKey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_FAX", "學系傳真格式");
-
-                                //lstsql.Add(InsertImportError(UniversityKey, depkey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_FAX", "學系傳真格式"));
-                            }
-
-                            ///學系電子郵件格式
-                            if (!IsValid(dep.Email))
-                            {
-                                AddErrorMessageRow(UniversityKey, dep.DepartmentKey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_MAIL", "學系電子郵件格式");
-
-                                //lstsql.Add(InsertImportError(UniversityKey, depkey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_MAIL", "學系電子郵件格式"));
-                            }
-
-                            //foreach (string RelDep in dep.Realation.Keys)
-                            //{
-                            //    string RelDepname = dep.Realation[RelDep];
-                            //    lstsql.Add(InsertRelation(UniversityKey, depkey, RelDep, RelDepname));
-                            //}
-
-                            #endregion 學系基本資料
-
-                            #region 學系主管及教師
-
-                            bool DepNonmanager = false;
-                            foreach (Teacher tea in dep.TeacherList)
-                            {
-                                tea.TeacherKey = GetKey(DatakeyList);
-                                string TeaKey = string.Empty;
-
-                                AddTeacherRow(tea, PeriodKey);
-                                AddDepartmentTeacherRow(dep, tea, GetKey(DatakeyList));
-
-                                //lstsql.Add(InsertTea(tea, GetKey(DatakeyList), out TeaKey));
-                                //lstsql.Add(insertDettoTea(TeaKey, GetKey(DatakeyList), depkey, tea));
-                                if (tea.Type == "Manager")
+                                ///學系電子郵件格式
+                                if (!IsValid(dep.Email))
                                 {
-                                    DepNonmanager = true;
-                                    ///學系主管電話格式
-                                    if (!CheckPhoneNumber(tea.Area_Phone, tea.Phone))
-                                    {
-                                        AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_PHONE", "學系主管電話格式");
+                                    AddErrorMessageRow(UniversityKey, dep.DepartmentKey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_MAIL", "學系電子郵件格式");
 
-                                        //lstsql.Add(InsertImportError(UniversityKey, TeaKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_PHONE", "學系主管電話格式"));
-                                    }
-
-                                    ///學系主管傳真格式
-                                    if (!CheckPhoneNumber(tea.Area_Fax, tea.Fax))
-                                    {
-                                        AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_FAX", "學系主管傳真格式");
-
-                                        //lstsql.Add(InsertImportError(UniversityKey, TeaKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_FAX", "學系主管傳真格式"));
-                                    }
-
-                                    ///學系主管電子郵件格式
-                                    if (!IsValid(tea.Email))
-                                    {
-                                        AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_MAIL", "學系主管電子郵件格式");
-
-                                        //lstsql.Add(InsertImportError(UniversityKey, TeaKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_MAIL", "學系主管電子郵件格式"));
-                                    }
-
-                                    ///學系主管姓名亂碼
-                                    if (tea.Name.Contains("?") || tea.Name.Contains("&#"))
-                                    {
-                                        AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_STRING", "學系主管姓名亂碼");
-
-                                        //lstsql.Add(InsertImportError(UniversityKey, TeaKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_STRING", "學系主管姓名亂碼"));
-                                    }
+                                    //lstsql.Add(InsertImportError(UniversityKey, depkey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_MAIL", "學系電子郵件格式"));
                                 }
-                                if (tea.Type == "Teacher")
+
+                                //foreach (string RelDep in dep.Realation.Keys)
+                                //{
+                                //    string RelDepname = dep.Realation[RelDep];
+                                //    lstsql.Add(InsertRelation(UniversityKey, depkey, RelDep, RelDepname));
+                                //}
+
+                                #endregion 學系基本資料
+
+                                #region 學系主管及教師
+
+                                bool DepNonmanager = false;
+                                foreach (Teacher tea in dep.TeacherList)
                                 {
-                                    ///學系聘教師姓名亂碼
-                                    if (tea.Name.Contains("?") || tea.Name.Contains("&#"))
+                                    tea.TeacherKey = GetKey(DatakeyList);
+                                    string TeaKey = string.Empty;
+
+                                    AddTeacherRow(tea, PeriodKey);
+                                    AddDepartmentTeacherRow(dep, tea, GetKey(DatakeyList));
+
+                                    //lstsql.Add(InsertTea(tea, GetKey(DatakeyList), out TeaKey));
+                                    //lstsql.Add(insertDettoTea(TeaKey, GetKey(DatakeyList), depkey, tea));
+                                    if (tea.Type == "Manager")
                                     {
-                                        AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_TEACHER", "ERROR_STRING", "學系聘教師姓名亂碼");
+                                        DepNonmanager = true;
+                                        ///學系主管電話格式
+                                        if (!CheckPhoneNumber(tea.Area_Phone, tea.Phone))
+                                        {
+                                            AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_PHONE", "學系主管電話格式");
 
-                                        //lstsql.Add(InsertImportError(UniversityKey, TeaKey, "SYS_B_DEP_TEA", "D_TEACHER", "ERROR_STRING", "學系聘教師姓名亂碼"));
+                                            //lstsql.Add(InsertImportError(UniversityKey, TeaKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_PHONE", "學系主管電話格式"));
+                                        }
+
+                                        ///學系主管傳真格式
+                                        if (!CheckPhoneNumber(tea.Area_Fax, tea.Fax))
+                                        {
+                                            AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_FAX", "學系主管傳真格式");
+
+                                            //lstsql.Add(InsertImportError(UniversityKey, TeaKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_FAX", "學系主管傳真格式"));
+                                        }
+
+                                        ///學系主管電子郵件格式
+                                        if (!IsValid(tea.Email))
+                                        {
+                                            AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_MAIL", "學系主管電子郵件格式");
+
+                                            //lstsql.Add(InsertImportError(UniversityKey, TeaKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_MAIL", "學系主管電子郵件格式"));
+                                        }
+
+                                        ///學系主管姓名亂碼
+                                        if (tea.Name.Contains("?") || tea.Name.Contains("&#"))
+                                        {
+                                            AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_STRING", "學系主管姓名亂碼");
+
+                                            //lstsql.Add(InsertImportError(UniversityKey, TeaKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_STRING", "學系主管姓名亂碼"));
+                                        }
                                     }
-
-                                    ///學系聘教師學術專長亂碼
-                                    if (!string.IsNullOrEmpty(tea.Expertise) && tea.Expertise.Contains("?"))
+                                    if (tea.Type == "Teacher")
                                     {
-                                        AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_TEACHER", "ERROR_STRING", "學系聘教師學術專長亂碼");
+                                        ///學系聘教師姓名亂碼
+                                        if (tea.Name.Contains("?") || tea.Name.Contains("&#"))
+                                        {
+                                            AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_TEACHER", "ERROR_STRING", "學系聘教師姓名亂碼");
 
-                                        //lstsql.Add(InsertImportError(UniversityKey, TeaKey, "SYS_B_DEP_TEA", "D_TEACHER", "ERROR_STRING", "學系聘教師學術專長亂碼"));
+                                            //lstsql.Add(InsertImportError(UniversityKey, TeaKey, "SYS_B_DEP_TEA", "D_TEACHER", "ERROR_STRING", "學系聘教師姓名亂碼"));
+                                        }
+
+                                        ///學系聘教師學術專長亂碼
+                                        if (!string.IsNullOrEmpty(tea.Expertise) && tea.Expertise.Contains("?"))
+                                        {
+                                            AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_TEACHER", "ERROR_STRING", "學系聘教師學術專長亂碼");
+
+                                            //lstsql.Add(InsertImportError(UniversityKey, TeaKey, "SYS_B_DEP_TEA", "D_TEACHER", "ERROR_STRING", "學系聘教師學術專長亂碼"));
+                                        }
+
+                                        //if ( !string.IsNullOrEmpty(tea.Expertise)|| tea.Expertise.Contains("?"))
+                                        //    lstsql.Add(InsertImportError(UniKey, TeaKey, "SYS_B_DEP_TEA", "D_TEACHER", "ERROR_EMPTY", ""));
                                     }
-
-                                    //if ( !string.IsNullOrEmpty(tea.Expertise)|| tea.Expertise.Contains("?"))
-                                    //    lstsql.Add(InsertImportError(UniKey, TeaKey, "SYS_B_DEP_TEA", "D_TEACHER", "ERROR_EMPTY", ""));
                                 }
-                            }
-                            ///學系無任何主管
-                            if (!DepNonmanager && dep.SystemList.Any(x => x.Stop.Equals("Y")))
-                            {
-                                AddErrorMessageRow(UniversityKey, dep.DepartmentKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_DEP_M", "學系無任何主管");
-
-                                //lstsql.Add(InsertImportError(UniversityKey, depkey, "SYS_B_DEPARTMENT", "D_MANAGER", "ERROR_DEP_M", "學系無任何主管"));
-                            }
-
-                            #endregion 學系主管及教師
-
-                            #region 學制
-
-                            foreach (Educationalsystem edu in dep.SystemList)
-                            {
-                                edu.SchoolSystemKey = GetKey(DatakeyList);
-                                AddSchoolSystemRow(dep, edu);
-                                //string dep_det_key = string.Empty;
-                                //lstsql.Add(Insertedu(edu, GetKey(DatakeyList), depkey, out dep_det_key));
-                                if (edu.Stop == "Y")
+                                ///學系無任何主管
+                                if (!DepNonmanager && dep.SystemList.Any(x => x.Stop.Equals("Y")))
                                 {
-                                    ///畢業學分或修業年限為0
-                                    if (edu.Required_Year.Equals(decimal.Zero))
+                                    AddErrorMessageRow(UniversityKey, dep.DepartmentKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_DEP_M", "學系無任何主管");
+
+                                    //lstsql.Add(InsertImportError(UniversityKey, depkey, "SYS_B_DEPARTMENT", "D_MANAGER", "ERROR_DEP_M", "學系無任何主管"));
+                                }
+
+                                #endregion 學系主管及教師
+
+                                #region 學制
+
+                                foreach (Educationalsystem edu in dep.SystemList)
+                                {
+                                    edu.SchoolSystemKey = GetKey(DatakeyList);
+                                    AddSchoolSystemRow(dep, edu);
+                                    //string dep_det_key = string.Empty;
+                                    //lstsql.Add(Insertedu(edu, GetKey(DatakeyList), depkey, out dep_det_key));
+                                    if (edu.Stop == "Y")
                                     {
-                                        AddErrorMessageRow(UniversityKey, edu.SchoolSystemKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0");
+                                        ///畢業學分或修業年限為0
+                                        if (edu.Required_Year.Equals(decimal.Zero))
+                                        {
+                                            AddErrorMessageRow(UniversityKey, edu.SchoolSystemKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0");
 
-                                        //lstsql.Add(InsertImportError(UniversityKey, dep_det_key, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0"));
-                                    }
+                                            //lstsql.Add(InsertImportError(UniversityKey, dep_det_key, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0"));
+                                        }
 
-                                    if (edu.Max_Required_Year.Equals(decimal.Zero))
-                                    {
-                                        AddErrorMessageRow(UniversityKey, edu.SchoolSystemKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0");
+                                        if (edu.Max_Required_Year.Equals(decimal.Zero))
+                                        {
+                                            AddErrorMessageRow(UniversityKey, edu.SchoolSystemKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0");
 
-                                        //lstsql.Add(InsertImportError(UniversityKey, dep_det_key, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0"));
-                                    }
+                                            //lstsql.Add(InsertImportError(UniversityKey, dep_det_key, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0"));
+                                        }
 
-                                    if (edu.Required_Credit.Equals(decimal.Zero))
-                                    {
-                                        AddErrorMessageRow(UniversityKey, edu.SchoolSystemKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0");
+                                        if (edu.Required_Credit.Equals(decimal.Zero))
+                                        {
+                                            AddErrorMessageRow(UniversityKey, edu.SchoolSystemKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0");
 
-                                        //lstsql.Add(InsertImportError(UniversityKey, dep_det_key, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0"));
-                                    }
+                                            //lstsql.Add(InsertImportError(UniversityKey, dep_det_key, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0"));
+                                        }
 
-                                    if (edu.Required_Year == 0)
-                                    {
-                                        AddErrorMessageRow(UniversityKey, edu.SchoolSystemKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0");
+                                        if (edu.Required_Year == 0)
+                                        {
+                                            AddErrorMessageRow(UniversityKey, edu.SchoolSystemKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0");
 
-                                        //lstsql.Add(InsertImportError(UniversityKey, dep_det_key, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0"));
-                                    }
+                                            //lstsql.Add(InsertImportError(UniversityKey, dep_det_key, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0"));
+                                        }
 
-                                    if (edu.Max_Required_Year == 0)
-                                    {
-                                        AddErrorMessageRow(UniversityKey, edu.SchoolSystemKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0");
+                                        if (edu.Max_Required_Year == 0)
+                                        {
+                                            AddErrorMessageRow(UniversityKey, edu.SchoolSystemKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0");
 
-                                        //lstsql.Add(InsertImportError(UniversityKey, dep_det_key, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0"));
-                                    }
+                                            //lstsql.Add(InsertImportError(UniversityKey, dep_det_key, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0"));
+                                        }
 
-                                    if (edu.Required_Credit == 0)
-                                    {
-                                        AddErrorMessageRow(UniversityKey, edu.SchoolSystemKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0");
+                                        if (edu.Required_Credit == 0)
+                                        {
+                                            AddErrorMessageRow(UniversityKey, edu.SchoolSystemKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0");
 
-                                        //lstsql.Add(InsertImportError(UniversityKey, dep_det_key, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0"));
+                                            //lstsql.Add(InsertImportError(UniversityKey, dep_det_key, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0"));
+                                        }
                                     }
                                 }
-                            }
-                            ///學系無任何學制
-                            if (dep.SystemList.Count == 0)
-                            {
-                                AddErrorMessageRow(UniversityKey, dep.DepartmentKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP", "學系無任何學制");
+                                ///學系無任何學制
+                                if (dep.SystemList.Count == 0)
+                                {
+                                    AddErrorMessageRow(UniversityKey, dep.DepartmentKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP", "學系無任何學制");
 
-                                //lstsql.Add(InsertImportError(UniversityKey, depkey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP", "學系無任何學制"));
+                                    //lstsql.Add(InsertImportError(UniversityKey, depkey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP", "學系無任何學制"));
+                                }
+
+                                #endregion 學制
                             }
 
-                            #endregion 學制
+                            #endregion 學系
                         }
 
-                        #endregion 學系
+                        #endregion 學院與學系單位
+
+                        //Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
+
+                        //if (string.IsNullOrEmpty(Error))
+                        //    return true;
+                        //else
+                        //    return false;
                     }
+                    Console.WriteLine(KeyIndex.ToString());
+                    Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertUniversityDataTable);
+                    Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertUniversityDetailDataTable);
+                    Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertUniversityAreaDataTable);
+                    Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertUnitDataTable);
+                    Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertUniversityTeacherDataTable);
+                    Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertCollegeDataTable);
+                    Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertCollegeTeacherDataTable);
+                    Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertCollegeGroupDataTable);
+                    Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertDepartmentDataTable);
+                    Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertDepartmentTeacherDataTable);
+                    Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertSchoolSystemDataTable);
+                    Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertTeacherDataTable);
 
-                    #endregion 學院與學系單位
-
-                    //Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
-
-                    //if (string.IsNullOrEmpty(Error))
-                    //    return true;
-                    //else
-                    //    return false;
+                    #endregion 匯入檢查
+                    string[] ErrorMessageKey, ErrorCollegeKey, ErrorDepartmentKey, ErrorSchoolSystemKey, ErrorTeacherKey;
+                    ErrorMessageKey = IPEntities.GetsysKey("SEQ_RPT", InsertErrorMessageDataTable.Rows.Count);
+                    ErrorCollegeKey = IPEntities.GetsysKey("SEQ_RPT", InsertErrrorCollegeDataTable.Rows.Count);
+                    ErrorDepartmentKey = IPEntities.GetsysKey("SEQ_RPT", InsertErrorDepartmentDataTable.Rows.Count);
+                    ErrorSchoolSystemKey = IPEntities.GetsysKey("SEQ_RPT", InsertErrorSchoolSystemDataTable.Rows.Count);
+                    ErrorTeacherKey = IPEntities.GetsysKey("SEQ_RPT", InsertErrorTeacherDataTable.Rows.Count);
+                    InertKeytoDataTable(InsertErrorMessageDataTable, ErrorMessageKey, "IMPORT_ERROR_KEY");
+                    InertKeytoDataTable(InsertErrrorCollegeDataTable, ErrorCollegeKey, "COLLEGE_KEY");
+                    InertKeytoDataTable(InsertErrorDepartmentDataTable, ErrorDepartmentKey, "DEPARTMENT_KEY");
+                    InertKeytoDataTable(InsertErrorSchoolSystemDataTable, ErrorSchoolSystemKey, "DET_WRONG_KEY");
+                    InertKeytoDataTable(InsertErrorTeacherDataTable, ErrorTeacherKey, "TEACHER_WRONG_KEY");
+                    //Agent_Conn.ActiveucClient.SQLExec(ErrorListSql.ToArray(), out Error);
+                    Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertErrorMessageDataTable);
+                    Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertErrrorCollegeDataTable);
+                    Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertErrorDepartmentDataTable);
+                    Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertErrorSchoolSystemDataTable);
+                    Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertErrorTeacherDataTable);
+                    #endregion
                 }
-                Console.WriteLine(KeyIndex.ToString());
-                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertUniversityDataTable);
-                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertUniversityDetailDataTable);
-                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertUniversityAreaDataTable);
-                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertUnitDataTable);
-                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertUniversityTeacherDataTable);
-                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertCollegeDataTable);
-                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertCollegeTeacherDataTable);
-                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertCollegeGroupDataTable);
-                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertDepartmentDataTable);
-                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertDepartmentTeacherDataTable);
-                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertSchoolSystemDataTable);
-                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertTeacherDataTable);
-
-                #endregion 匯入檢查
-                string[] ErrorMessageKey, ErrorCollegeKey, ErrorDepartmentKey, ErrorSchoolSystemKey, ErrorTeacherKey;
-                ErrorMessageKey = IPEntities.GetsysKey("SEQ_RPT", InsertErrorMessageDataTable.Rows.Count);
-                ErrorCollegeKey = IPEntities.GetsysKey("SEQ_RPT", InsertErrrorCollegeDataTable.Rows.Count);
-                ErrorDepartmentKey = IPEntities.GetsysKey("SEQ_RPT", InsertErrorDepartmentDataTable.Rows.Count);
-                ErrorSchoolSystemKey = IPEntities.GetsysKey("SEQ_RPT", InsertErrorSchoolSystemDataTable.Rows.Count);
-                ErrorTeacherKey = IPEntities.GetsysKey("SEQ_RPT", InsertErrorTeacherDataTable.Rows.Count);
-                InertKeytoDataTable(InsertErrorMessageDataTable, ErrorMessageKey, "IMPORT_ERROR_KEY");
-                InertKeytoDataTable(InsertErrrorCollegeDataTable, ErrorCollegeKey, "COLLEGE_KEY");
-                InertKeytoDataTable(InsertErrorDepartmentDataTable, ErrorDepartmentKey, "DEPARTMENT_KEY");
-                InertKeytoDataTable(InsertErrorSchoolSystemDataTable, ErrorSchoolSystemKey, "DET_WRONG_KEY");
-                InertKeytoDataTable(InsertErrorTeacherDataTable, ErrorTeacherKey, "TEACHER_WRONG_KEY");
-                //Agent_Conn.ActiveucClient.SQLExec(ErrorListSql.ToArray(), out Error);
-                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertErrorMessageDataTable);
-                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertErrrorCollegeDataTable);
-                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertErrorDepartmentDataTable);
-                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertErrorSchoolSystemDataTable);
-                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertErrorTeacherDataTable);
-                #endregion
             }
             catch (Exception ex)
             {

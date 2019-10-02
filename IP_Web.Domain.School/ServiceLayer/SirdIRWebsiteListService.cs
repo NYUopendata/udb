@@ -8,6 +8,9 @@ using IP_Web.Domain.School.ServiceLayer.PageParameter;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.School.ServiceLayer.ToruCard;
+using IP_Web.Domain.Entities.StatCard.Sample;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
@@ -80,6 +83,25 @@ namespace IP_Web.Domain.School.ServiceLayer
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
+        }
+
+        public StatCardModel BuildSampleData(IEnumerable<SirdIRWebsiteListViewModel> source, string objectId)
+        {
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .Select(m => new OpenDataSampleData
+                {
+                    Year = m.Key.YEAR,
+                    ObjectId = m.Key.UNIVERSITY_KEY,
+                    Total = m.Count()
+                })
+                .ToList().OrderBy(p => p.Total);
+
+            SirdIRWebsiteListCardModel card = new SirdIRWebsiteListCardModel(sumList, objectId);
+            card.ReportName = "學校課程、採購及校務資訊公開網址";
+            //card.UnitOfMeasurement = "人";
+            //card.AddSampleData(sumList, objectId, "人數", "人");
+            return card;
         }
     }
 }

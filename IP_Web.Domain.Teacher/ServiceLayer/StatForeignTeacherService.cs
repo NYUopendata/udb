@@ -123,8 +123,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             StatForeignTeacherCardModel card = new StatForeignTeacherCardModel(sumList, objectId);
             card.ReportName = "外籍專任教師數";
             card.UnitOfMeasurement = "人";
-            if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId, "教師數", "人");
+            card.AddSampleData(sumList, objectId, "教師數", "人");
             return card;
         }
     }

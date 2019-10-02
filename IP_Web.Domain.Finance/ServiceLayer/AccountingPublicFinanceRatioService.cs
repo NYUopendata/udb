@@ -105,13 +105,10 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             AccountingPublicFinanceRatioCardModel card = new AccountingPublicFinanceRatioCardModel(sumList, objectId);
             card.ReportName = "財務相關比率";
             card.UnitOfMeasurement = "%";
-            if (card.HaveTargetData)
-            {
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("TotalRevenueRatio")), objectId, "學雜費收入占總收入比率", "%");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("DebtRatio")), objectId, "負債占總資產比率", "%");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("QuickRatio")), objectId, "速動比率", "%");
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals("CashFlowRatio")), objectId, "營運活動淨現金流量占流動負債比率", "%");
-            }
+            //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("TotalRevenueRatio")), objectId, "學雜費收入占總收入比率", "%");
+            //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("DebtRatio")), objectId, "負債占總資產比率", "%");
+            //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("QuickRatio")), objectId, "速動比率", "%");
+            //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("CashFlowRatio")), objectId, "營運活動淨現金流量占流動負債比率", "%");
             return card;
         }
     }

@@ -123,6 +123,8 @@
     <Compile Include="ServiceLayer\PageParameter\AccountingPublicFinancialStatusFollowUpParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\AccountingPublicFinancialStatusParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\AccountingTuitionsFeesIncomeParameterRequest.cs" />
+    <Compile Include="ServiceLayer\ToruCard\AccountingPrivateFinancialStatusFollowUpCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\AccountingPublicFinancialStatusFollowUpCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\AccountingPrivateBalanceOfPaymentsCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\AccountingPrivateCapitalExpendituresCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\AccountingPrivateCurrentExpenditureCardModel.cs" />

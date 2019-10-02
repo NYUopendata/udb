@@ -83,17 +83,19 @@ namespace IP_Web.Domain.School.ServiceLayer
 
         public StatCardModel BuildSampleData(IEnumerable<SirdAssistancesForStudentResourceViewModel> source, string objectId)
         {
-            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
-            {
-                Year = m.Key.YEAR,
-                ObjectId = m.Key.UNIVERSITY_KEY,
-                Total = m.Sum(x => double.Parse((x.LIFE_SUPPORT + x.EMERGENCY_RELIEF + x.ACCOMMODATION_OFFER + x.WORK_STUDY_GRANT + x.GRADUATE).ToString()))
-            }).ToList().OrderBy(p => p.Total);
+            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .SelectMany(m => new List<OpenDataSampleData>()
+                {
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "DisadvantagedStudent",Total=m.Sum(x => double.Parse((x.LIFE_SUPPORT + x.EMERGENCY_RELIEF + x.ACCOMMODATION_OFFER ).ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "PartTime",Total=m.Sum(x => double.Parse((x.WORK_STUDY_GRANT).ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "MasterStudent",Total=m.Sum(x => double.Parse( x.GRADUATE.ToString())) },
+                }).ToList().OrderBy(p => p.Total);
             SirdAssistancesForStudentResourceCardModel card = new SirdAssistancesForStudentResourceCardModel(sumList, objectId);
             card.ReportName = "學校自籌助學措施之金額";
             card.UnitOfMeasurement = "元";
-            if (card.HaveTargetData)
-                card.AddSampleData(sumList, objectId, "金額", "元");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("DisadvantagedStudent")), objectId, "弱勢助學措拖", "元");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("PartTime")), objectId, "工讀助學金", "元");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("MasterStudent")), objectId, "研究生獎學金", "元");
             return card;
         }
     }
