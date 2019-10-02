@@ -87,6 +87,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
+    <Compile Include="HEIP.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>HEIP.edmx</DependentUpon>
+    </Compile>
     <Compile Include="HeipEntities.cs" />
     <Compile Include="JOB4_ForChart10.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
@@ -311,6 +316,9 @@
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_S_SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OPENDATA_S_SIRD_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW.cs">
@@ -1102,13 +1110,8 @@
     <None Include="App.config" />
     <EntityDeploy Include="HEIP.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>HEIP.Designer</LastGenOutput>
+      <LastGenOutput>HEIP.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <None Include="HEIP.Designer">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>HEIP.edmx</DependentUpon>
-    </None>
     <None Include="HEIP.edmx.diagram">
       <DependentUpon>HEIP.edmx</DependentUpon>
     </None>

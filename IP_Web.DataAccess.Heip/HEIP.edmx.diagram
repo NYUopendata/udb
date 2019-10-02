@@ -350,6 +350,7 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW" Width="1.5" PointX="5.375" PointY="59.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_PRIVATE_BOARD_OF_DIRECTORS_INFORMATION_REPORT_VIEW" Width="1.5" PointX="61.375" PointY="17.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO_VIEW" Width="1.5" PointX="63.375" PointY="17.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT_VIEW" Width="1.5" PointX="68.375" PointY="52.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
