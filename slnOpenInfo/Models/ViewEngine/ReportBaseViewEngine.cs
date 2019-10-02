@@ -11,7 +11,8 @@ namespace OpenData.Models.ViewEngine
         private static readonly string[] NewPartialViewFormats =
         {
                 "~/Views/Report//{1}/{0}.cshtml",
-                "~/Views/Report/Shared/{0}.cshtml",
+                "~/Views/Report//{1}/{0}.cshtml",
+                "~/Views/Report/Common/{0}.cshtml",
                 "~/Views/Report/Student//{1}/{0}.cshtml",
                 "~/Views/Report/Student/{0}.cshtml",
                 "~/Views/Report/Student/Card/{0}.cshtml",
