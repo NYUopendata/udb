@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 {
-    public class SirdCollegeGrandPeopleViewModel:BaseViewModel
+    public class SirdCollegeGrandPeopleViewModel:BaseOpenDataViewModel
     {    
 
         [Display(Name = "系所代碼")]

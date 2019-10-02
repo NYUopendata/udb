@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 {
-    public class BaseViewModel
+    public class BaseOpenDataViewModel
     {
         [Display(Name = "學年度")]
         public int YEAR { get; set; }
