@@ -357,6 +357,7 @@
     <Compile Include="Controllers\Report\School\StatLibaryController.cs" />
     <Compile Include="Controllers\Report\School\StatAccommodationStatusController.cs" />
     <Compile Include="Controllers\Report\Student\SirdContinuingEducationAndExchangeStudentController.cs" />
+    <Compile Include="Controllers\Report\Student\SirdCollegeGrandPeopleController.cs" />
     <Compile Include="Controllers\Report\Student\SirdUniversityStudentOutsideSchoolTrainingController.cs" />
     <Compile Include="Controllers\Report\Student\SirdStudentOutsideSchoolTrainingController.cs" />
     <Compile Include="Controllers\Report\Student\SirdParticipationController.cs" />
@@ -2280,6 +2281,9 @@
     <Content Include="Views\Shared\_OpenDataShortLayout.cshtml" />
     <Content Include="Views\Shared\_PartialStatCard.cshtml" />
     <Content Include="Views\Shared\_PartialStatAnalysis.cshtml" />
+    <Content Include="Views\Report\Student\_PartialSirdCollegeGrandPeopleFilter.cshtml" />
+    <Content Include="Views\Report\Student\_PartialSirdCollegeGrandPeopleList.cshtml" />
+    <Content Include="Views\Report\Common\_PartialStatisticalUniversity.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -2448,9 +2452,9 @@
     <Content Include="Views\Home\Introduction.cshtml" />
     <Content Include="Views\Report\ReportCategories.cshtml" />
     <Content Include="Views\Report\DetailReportList.cshtml" />
-    <Content Include="Views\Report\Student\_PartialStudentReportList.cshtml" />
-    <Content Include="Views\Report\School\_PartialSchoolReportList.cshtml" />
-    <Content Include="Views\Report\Research\_PartialResearchReportList.cshtml" />
+    <Content Include="Views\Report\_PartialStudentReportList.cshtml" />
+    <Content Include="Views\Report\_PartialSchoolReportList.cshtml" />
+    <Content Include="Views\Report\_PartialResearchReportList.cshtml" />
     <Content Include="Views\Shared\ReportBasePage.cshtml" />
     <Content Include="Views\Shared\_OpenDataLayout.cshtml" />
     <Content Include="Views\Report\Student\_PartialStatStudentList.cshtml" />
@@ -2620,8 +2624,8 @@
     <Content Include="Views\Report\School\_PartialSirdDirectorAndSupervisorListList.cshtml" />
     <Content Include="Views\Report\School\_PartialSirdIRWebsiteListList.cshtml" />
     <Content Include="Views\Report\School\_PartialSirdIRWebsiteListFilter.cshtml" />
-    <Content Include="Views\Report\Finance\_PartialFinanceReportList.cshtml" />
-    <Content Include="Views\Report\Teacher\_PartialTeacherReportList.cshtml" />
+    <Content Include="Views\Report\_PartialFinanceReportList.cshtml" />
+    <Content Include="Views\Report\_PartialTeacherReportList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -49,6 +49,7 @@
     <Compile Include="Domain\Entities\RptStatStudent.cs" />
     <Compile Include="Domain\Entities\RptStatStudentItem.cs" />
     <Compile Include="OpenData\Interface\ISirdContinuingEducationAndExchangeStudent.cs" />
+    <Compile Include="OpenData\Interface\ISirdCollegeGrandPeople.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityStudentOutsideSchoolTraining.cs" />
     <Compile Include="OpenData\Interface\ISirdStudentOutsideSchoolTraining.cs" />
     <Compile Include="OpenData\Interface\ISirdParticipation.cs" />
@@ -80,6 +81,7 @@
     <Compile Include="OpenData\Interface\IStatUniversityStudent.cs" />
     <Compile Include="OpenData\Interface\IStatUniversitySuspendStudent.cs" />
     <Compile Include="OpenData\SirdContinuingEducationAndExchangeStudent.cs" />
+    <Compile Include="OpenData\SirdCollegeGrandPeople.cs" />
     <Compile Include="OpenData\SirdUniversityParticipation.cs" />
     <Compile Include="OpenData\SirdUniversityStudentOutsideSchoolTraining.cs" />
     <Compile Include="OpenData\SirdStudentOutsideSchoolTraining.cs" />
@@ -111,6 +113,7 @@
     <Compile Include="OpenData\StatUniversityStudent.cs" />
     <Compile Include="OpenData\StatUniversitySuspendStudent.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ServiceLayer\Interface\ISirdCollegeGrandPeopleService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdContinuingEducationAndExchangeStudentService.cs" />
     <Compile Include="ServiceLayer\Interface\IsirdFreshmanSourceService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdJointDualDegreeCaseService.cs" />
@@ -142,7 +145,9 @@
     <Compile Include="ServiceLayer\Interface\IStatUniversitySuspendStudentService.cs" />
     <Compile Include="ServiceLayer\Interface\IStudbUniversityStudentSchoolAttendanceRateService.cs" />
     <Compile Include="ServiceLayer\Interface\StatForeignGraduateStudentService.cs" />
+    <Compile Include="ServiceLayer\PageParameter\OpenDataParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\ForeignStudentParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\SirdCollegeGrandPeopleParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdContinuingEducationAndExchangeStudentParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdFreshmanSourceParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdJointDualDegreeCaseParameterRequest.cs" />
@@ -173,6 +178,7 @@
     <Compile Include="ServiceLayer\PageParameter\StudbUniversityStudentSchoolAttendanceRateParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StudentParameterRequest.cs" />
     <Compile Include="ServiceLayer\SirdContinuingEducationAndExchangeStudentService.cs" />
+    <Compile Include="ServiceLayer\SirdCollegeGrandPeopleService.cs" />
     <Compile Include="ServiceLayer\SirdFreshmanSourceService.cs" />
     <Compile Include="ServiceLayer\SirdJointDualDegreeCaseService.cs" />
     <Compile Include="ServiceLayer\SirdJointDualDegreeStudentService.cs" />
@@ -225,6 +231,8 @@
     <Compile Include="ServiceLayer\ToruCard\StatSystemRegistrationRateCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatUniversityRegistrationRateCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StudbUniversityStudentSchoolAttendanceRateCardModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\BaseViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\SirdCollegeGrandPeopleViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdContinuingEducationAndExchangeStudentViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdFreshmanSourceViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdJointDualDegreeCaseViewModel.cs" />
