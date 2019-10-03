@@ -385,6 +385,7 @@
     <Compile Include="Controllers\Report\Student\StatSystemRegistrationRateController.cs" />
     <Compile Include="Controllers\Report\Student\StatUniversityDropOutStudentController.cs" />
     <Compile Include="Controllers\Report\Student\StatUniversityRegistrationRateController.cs" />
+    <Compile Include="Controllers\Report\Student\StudbChineseDegreeSuspensionStatusController.cs" />
     <Compile Include="Controllers\Report\Student\StudbUniversityStudentSchoolAttendanceRateController.cs" />
     <Compile Include="Controllers\Report\Student\StatUniversityStudentController.cs" />
     <Compile Include="Controllers\Report\Student\StatUniversitySuspendStudentController.cs" />
@@ -2284,6 +2285,9 @@
     <Content Include="Views\Shared\_PartialAuditStatCard.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdCollegeGrandPeopleList.cshtml" />
     <Content Include="Views\Report\Common\_PartialStatisticalUniversity.cshtml" />
+    <Content Include="Views\Report\Student\_PartialStudbChineseDegreeSuspensionStatusList.cshtml" />
+    <Content Include="Views\Report\Student\_PartialSirdCollegeGrandPeopleFilter.cshtml" />
+    <Content Include="Views\Report\Student\_PartialStudbChineseDegreeSuspensionStatusFilter.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

@@ -45,9 +45,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Class1.cs" />
     <Compile Include="Domain\Entities\RptStatStudent.cs" />
     <Compile Include="Domain\Entities\RptStatStudentItem.cs" />
+    <Compile Include="OpenData\Interface\IStatOutlandStudent.cs" />
+    <Compile Include="OpenData\Interface\IStudbChineseDegreeSuspensionStatus.cs" />
     <Compile Include="OpenData\Interface\ISirdContinuingEducationAndExchangeStudent.cs" />
     <Compile Include="OpenData\Interface\ISirdCollegeGrandPeople.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityStudentOutsideSchoolTraining.cs" />
@@ -69,7 +70,6 @@
     <Compile Include="OpenData\Interface\IStatForeignGraduateStudent.cs" />
     <Compile Include="OpenData\Interface\IStatStudentOverseasHK.cs" />
     <Compile Include="OpenData\Interface\IStatStudentChina.cs" />
-    <Compile Include="OpenData\Interface\IStatStudentForeign.cs" />
     <Compile Include="OpenData\Interface\IStatForeignStudent.cs" />
     <Compile Include="OpenData\Interface\IStatUniversityGraduateStudent.cs" />
     <Compile Include="OpenData\Interface\IStatGraduateStudent.cs" />
@@ -96,12 +96,13 @@
     <Compile Include="OpenData\StatDepartmentRegistrationRate.cs" />
     <Compile Include="OpenData\StatDropOutStudent.cs" />
     <Compile Include="OpenData\SirdFreshmanSource.cs" />
+    <Compile Include="OpenData\StatOutlandStudent.cs" />
+    <Compile Include="OpenData\StudbChineseDegreeSuspensionStatus.cs" />
     <Compile Include="OpenData\StudbUniversityStudentSchoolAttendanceRate.cs" />
     <Compile Include="OpenData\StatUniversityForeignGraduateStudent.cs" />
     <Compile Include="OpenData\StatForeignGraduateStudent.cs" />
     <Compile Include="OpenData\StatStudentChina.cs" />
     <Compile Include="OpenData\StatStudentOverseasHK.cs" />
-    <Compile Include="OpenData\StatStudentForeign.cs" />
     <Compile Include="OpenData\StatForeignStudent.cs" />
     <Compile Include="OpenData\StatGraduateStudent.cs" />
     <Compile Include="OpenData\StatStudent.cs" />
@@ -131,8 +132,8 @@
     <Compile Include="ServiceLayer\Interface\IStatDropOutStudentService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatForeignStudentService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatGraduateStudentService.cs" />
+    <Compile Include="ServiceLayer\Interface\IStatOutlandStudentService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatStudentChinaService.cs" />
-    <Compile Include="ServiceLayer\Interface\IStatStudentForeignService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatStudentOverseasHKService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatStudentService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatSuspendStudentService.cs" />
@@ -143,10 +144,13 @@
     <Compile Include="ServiceLayer\Interface\IStatUniversityRegistrationRateService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatUniversityStudentService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatUniversitySuspendStudentService.cs" />
+    <Compile Include="ServiceLayer\Interface\IStudbChineseDegreeSuspensionStatusService.cs" />
     <Compile Include="ServiceLayer\Interface\IStudbUniversityStudentSchoolAttendanceRateService.cs" />
-    <Compile Include="ServiceLayer\Interface\StatForeignGraduateStudentService.cs" />
+    <Compile Include="ServiceLayer\Interface\IStatForeignGraduateStudentService.cs" />
     <Compile Include="ServiceLayer\PageParameter\OpenDataParameterRequest.cs" />
-    <Compile Include="ServiceLayer\PageParameter\ForeignStudentParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\StatForeignStudentParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\StatOutlandStudentParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\StudbChineseDegreeSuspensionStatusParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdCollegeGrandPeopleParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdContinuingEducationAndExchangeStudentParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdFreshmanSourceParameterRequest.cs" />
@@ -166,7 +170,6 @@
     <Compile Include="ServiceLayer\PageParameter\StatForeignGraduateStudentParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatGraduateStudentParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatStudentChinaParameterRequest.cs" />
-    <Compile Include="ServiceLayer\PageParameter\StatStudentForeignParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatStudentOverseasHKParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatSuspendStudentParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatSystemRegistrationRateParameterRequest.cs" />
@@ -196,8 +199,8 @@
     <Compile Include="ServiceLayer\StatForeignGraduateStudentService.cs" />
     <Compile Include="ServiceLayer\StatForeignStudentService.cs" />
     <Compile Include="ServiceLayer\StatGraduateStudentService.cs" />
+    <Compile Include="ServiceLayer\StatOutlandStudentService.cs" />
     <Compile Include="ServiceLayer\StatStudentChinaService.cs" />
-    <Compile Include="ServiceLayer\StatStudentForeignService.cs" />
     <Compile Include="ServiceLayer\StatStudentOverseasHKService.cs" />
     <Compile Include="ServiceLayer\StatStudentService.cs" />
     <Compile Include="ServiceLayer\StatSuspendStudentService.cs" />
@@ -208,6 +211,7 @@
     <Compile Include="ServiceLayer\StatUniversityRegistrationRateService.cs" />
     <Compile Include="ServiceLayer\StatUniversityStudentService.cs" />
     <Compile Include="ServiceLayer\StatUniversitySuspendStudentService.cs" />
+    <Compile Include="ServiceLayer\StudbChineseDegreeSuspensionStatusService.cs" />
     <Compile Include="ServiceLayer\StudbUniversityStudentSchoolAttendanceRateService.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdJointDualDegreeCaseCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdJointDualDegreeStudentCardModel.cs" />
@@ -224,8 +228,8 @@
     <Compile Include="ServiceLayer\ToruCard\StatDropOutStudentCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatForeignStudentCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatGraduateStudentCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\StatOutlandStudentCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatStudentCardModel.cs" />
-    <Compile Include="ServiceLayer\ToruCard\StatStudentForeignCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatStudentOverseasHKCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatSuspendStudentCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatSystemRegistrationRateCardModel.cs" />
@@ -251,8 +255,8 @@
     <Compile Include="ServiceLayer\ViewModel\StatForeignGraduateStudentViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatForeignStudentViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatGraduateStudentViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\StatOutlandStudentViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatStudentChinaViewModel.cs" />
-    <Compile Include="ServiceLayer\ViewModel\StatStudentForeignViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatStudentOverseasHKViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatStudentViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatSuspendStudentViewModel.cs" />
@@ -263,6 +267,7 @@
     <Compile Include="ServiceLayer\ViewModel\StatUniversityRegistrationRateViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatUniversityStudentViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatUniversitySuspendStudentViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\StudbChineseDegreeSuspensionStatusViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StudbUniversityStudentSchoolAttendanceRateViewModel.cs" />
   </ItemGroup>
   <ItemGroup>

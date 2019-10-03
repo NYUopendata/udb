@@ -1,0 +1,175 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
+}
+@using OpenData.Helpers.UI.Pagination
+@using IP_Web.ReportBase.FormModel
+@using IP_Web.Domain.Student.ServiceLayer.ViewModel;
+@model FormModel<StudbChineseDegreeSuspensionStatusViewModel>
+
+
+@section ResultheadingContent
+{
+    <h3 class="panel-title">查詢結果</h3>
+}
+@section FilterDownLoadContent
+{
+    <div class="FilterDownLoad">
+        <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+        <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+        <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>        
+    </div>
+}
+@section ResultBodyContent
+{
+<div class="table-responsive">
+    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+        <thead>
+            <tr role="row">
+                <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.YEAR)
+                </th>
+                <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                </th>
+                <th id="style_universityType" class="text-center" rowspan="2" style="vertical-align:middle" width="80px">
+                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                </th>
+                <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                </th> 
+                <th id="style_systemName" rowspan="2" class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.SYSTEM_NAME)
+                </th>
+                <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    該學年度<br />
+                    至學期底總休學人數
+                </th>
+                <th class="text-center" colspan="3" style="vertical-align:middle">
+                    次學年度第1學期
+                </th>               
+            </tr>          
+            <tr>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.STUDY_IN_ORIGINAL_SCHOOL)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.STUDY_IN_OTHER_SCHOOL)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.NOT_STUDY)
+                </th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.DataList != null)
+            {
+                if (Model.DataList.Count() == 0)
+                {
+            <tr role="row">
+                <td class="text-center" colspan="9">無相關統計資料</td>
+            </tr>
+                }
+                else
+                {
+                    foreach (var item in Model.DataList.ToList())
+                    {
+            <tr role="row">
+                <td class="text-right">
+                    @Html.DisplayFor(modelItem => item.YEAR)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.SYSTEM_NAME)
+                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.TOTAL_SUSPENSION_BY_YEAR)
+                    @*@Html.DisplayFor(modelItem => item.TOTAL_SUSPENSION_BY_YEAR)*@
+                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.STUDY_IN_ORIGINAL_SCHOOL)
+                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.STUDY_IN_OTHER_SCHOOL)
+                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.NOT_STUDY)
+                </td>         
+              
+            </tr>
+                    }
+                }
+            }
+        </tbody>
+    </table>
+</div>
+}
+@section ResultFooterContent
+{
+    @if (Model.DataList != null)
+    {
+        @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageNumber")
+    }
+}
+@section ScriptContent
+{
+
+}
+@section DefinitionContent
+{
+    <h2>統計說明：</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @Html.Partial("_PartialStatisticalUniversity")
+                    
+            <tr>
+                <td><p>學制班別(日間)</p></td>
+                <td><p>係指日間【二專(日間)、五專、學士班(日間)】等學制班別；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。</p></td>
+            </tr>
+            <tr>
+                <td><p>該學年度至學期底總休學人數</p></td>
+                <td>
+                    <p>1.至學期底總休學人數：係指至學期底仍為「休學」之學生人數，亦即包含本學期內新增辦理休學人數及以前學期休學尚未復學之人數。</p>
+                    <p>2.本表無論全學年休學或僅休1個學期（亦即上學期或下學期休學）者，均列計入。</p>
+                </td>
+            </tr>
+            <tr>
+                <td><p>次學年度第1學期原校(仍)在學</p></td>
+                <td>
+                    <p>係指學校「該學年度至學期底總休學人數」(包含以前學年度休學者)為主體，勾稽該校「次學年度在學學生人數」後，其勾稽後狀態為：原校(仍)在學。</p>
+                </td>
+            </tr>
+            <tr>
+                <td><p>次學年度第1學期他校(仍)在學</p></td>
+                <td>
+                    <p>係指學校「該學年度至學期底總休學人數」(包含以前學年度休學者)為主體，勾稽他校「次學年度在學學生」後，其勾稽後狀態為：他校(仍)在學。</p>                       
+                </td>
+            </tr>
+            <tr>
+                <td><p> 次學年度第1學期目前未在學</p></td>
+                <td>
+                    <p>係指學生續休(於次學年度10月15日尚未復學或轉學者)、休學逾期被退學等，非屬原校(仍)在學、他校(仍)在學之狀況者，於次學年度第1學期之狀態列計為「目前未在學」。</p>                       
+                </td>
+            </tr>            
+            <tr>
+                <td><p>資料來源</p></td>
+                <td><p>資料由【大專校院學生基本資料庫】之「大專校院在學學生明細表」、「大專校院休學學生明細表」進行資訊勾稽與計算，並以每年10月15日為統計基準日。</p></td>                       
+            </tr>
+        </tbody>
+    </table>
+}

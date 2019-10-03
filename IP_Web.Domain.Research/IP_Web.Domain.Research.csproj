@@ -46,7 +46,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Class1.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\Interface\ISirdFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityRegularTeacherActivities.cs" />

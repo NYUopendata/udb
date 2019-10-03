@@ -26,11 +26,12 @@ namespace IP_Web.DataAccess.Heip
         public string SYSTEM_ID { get; set; }
         public string SYSTEM_NAME { get; set; }
         public string SYSTEM_TYPE { get; set; }
+        public Nullable<int> SORTING_CODE { get; set; }
         public string UNIVERSITY_TYPE { get; set; }
         public int TOTAL_SUSPENSION_BY_YEAR { get; set; }
-        public int STUDY_IN_ORIGINAL_SCHOOL_ON_FIRST_SEMISTER_OF_NEXT_YEAR { get; set; }
-        public int STUDY_IN_OTHER_SCHOOL_ON_FIRST_SEMISTER_OF_NEXT_YEAR { get; set; }
-        public int NOT_STUDY_ON_FIRST_SEMISTER_OF_NEXT_YEAR { get; set; }
+        public int STUDY_IN_ORIGINAL_SCHOOL { get; set; }
+        public int STUDY_IN_OTHER_SCHOOL { get; set; }
+        public int NOT_STUDY { get; set; }
         public string ACTIVE { get; set; }
         public string DATA_SOURCE { get; set; }
     }

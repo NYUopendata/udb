@@ -45,7 +45,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Class1.cs" />
     <Compile Include="OpenData\Interface\ISirdIRWebsiteList.cs" />
     <Compile Include="OpenData\Interface\ISirdCoursesAndRatio.cs" />
     <Compile Include="OpenData\Interface\ISirdDirectorAndSupervisorList.cs" />
