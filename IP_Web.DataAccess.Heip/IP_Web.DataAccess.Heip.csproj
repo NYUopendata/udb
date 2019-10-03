@@ -318,9 +318,6 @@
     <Compile Include="OPENDATA_S_SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
-    <Compile Include="OPENDATA_S_SIRD_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
     <Compile Include="OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
@@ -343,6 +340,9 @@
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW.cs">
