@@ -64,7 +64,6 @@
     <Compile Include="OpenData\Interface\IStatDepartmentRegistrationRate.cs" />
     <Compile Include="OpenData\Interface\IStatDropOutStudent.cs" />
     <Compile Include="OpenData\Interface\ISirdFreshmanSource.cs" />
-    <Compile Include="OpenData\Interface\IStatOutlandStudent.cs" />
     <Compile Include="OpenData\Interface\IStudbUniversityStudentSchoolAttendanceRate.cs" />
     <Compile Include="OpenData\Interface\SirdUniversityParticipation.cs" />
     <Compile Include="OpenData\Interface\IStatUniversityForeignGraduateStudent.cs" />
@@ -170,7 +169,6 @@
     <Compile Include="ServiceLayer\PageParameter\StatDropOutStudentParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatForeignGraduateStudentParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatGraduateStudentParameterRequest.cs" />
-    <Compile Include="ServiceLayer\PageParameter\StatOutlandStudentParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatStudentChinaParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatStudentOverseasHKParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatSuspendStudentParameterRequest.cs" />
