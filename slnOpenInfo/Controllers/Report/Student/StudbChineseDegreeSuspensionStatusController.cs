@@ -39,7 +39,7 @@ namespace OpenData.Controllers.Report.Student
             var heipEduSystemList = DropDownList.GetHeipEduSystemUnderBachelorOfDayList()
                .Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
              
-            var temp = DropDownList.GetHeipEduSystemUnderBachelorOfDayList().ToList();
+       
             ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
