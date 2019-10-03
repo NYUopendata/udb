@@ -3,9 +3,9 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using IP_Web.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -14,8 +14,9 @@ namespace OpenData.Controllers.Report.Finance
         // GET: StatUniversityRegistrationRateStatistics
         public AccountingPrivateFinancialStatusFollowUpController(
             IAccountingPrivateFinancialStatusFollowUpService accountingPrivateFinancialStatusFollowUpService
-            , IReadOnlyAppService<AccountingPrivateFinancialStatusFollowUpViewModel> readOnlyReportService)
-            : base(readOnlyReportService)
+            , IReadOnlyAppService<AccountingPrivateFinancialStatusFollowUpViewModel> readOnlyReportService
+                        , IStatCardAppService<AccountingPrivateFinancialStatusFollowUpViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

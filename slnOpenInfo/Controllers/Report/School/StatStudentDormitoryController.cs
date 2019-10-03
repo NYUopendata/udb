@@ -5,6 +5,7 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -13,8 +14,9 @@ namespace OpenData.Controllers.Report.School
         // GET: StatUniversityRegistrationRateStatistics
         public StatStudentDormitoryController(
             IStatStudentDormitoryService statStudentDormitoryService
-            , IReadOnlyAppService<StatStudentDormitoryViewModel> readOnlyReportService)
-              : base(readOnlyReportService)
+            , IReadOnlyAppService<StatStudentDormitoryViewModel> readOnlyReportService
+            , IStatCardAppService<StatStudentDormitoryViewModel> statCardAppService)
+              : base(readOnlyReportService, statCardAppService)
         {
         }
 

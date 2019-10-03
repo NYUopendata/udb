@@ -97,7 +97,7 @@ namespace IP_Web.Domain.School.ServiceLayer
                 //card.MiscellaneousCharge = FilterCard.FirstOrDefault().D_6_COUNT;
             }).ToList().OrderBy(p => p.Total);
 
-            SirdSchoolFeesChargesStandardsCardModel card = new SirdSchoolFeesChargesStandardsCardModel();
+            SirdSchoolFeesChargesStandardsCardModel card = new SirdSchoolFeesChargesStandardsCardModel(sumList, objectId);
             card.ReportName = "日間學士班以下學費、雜費收費基準(以學院統計)";
             card.UnitOfMeasurement = "";
             return card;

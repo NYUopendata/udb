@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Finance.ServiceLayer.Interface
 {
-    public interface IAccountingPrivateFinanceUrlService : IReadOnlyReportService<AccountingFinanceUrlViewModel>, IReportTourCard<AccountingFinanceUrlViewModel>
+    public interface IAccountingPrivateFinanceUrlService : IReadOnlyReportService<AccountingPrivateFinanceUrlViewModel>, IReportTourCard<AccountingPrivateFinanceUrlViewModel>
     {
         string GetFinUrlUpdateTime();
     }

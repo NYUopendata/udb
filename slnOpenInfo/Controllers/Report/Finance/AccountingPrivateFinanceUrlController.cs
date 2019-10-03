@@ -6,19 +6,20 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Collections.Generic;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Finance
 {
-    public class AccountingPrivateFinanceUrlController : ReportBaseController<AccountingFinanceUrlViewModel>
+    public class AccountingPrivateFinanceUrlController : ReportBaseController<AccountingPrivateFinanceUrlViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
         private IAccountingPrivateFinanceUrlService _accountingFinanceUrlService;
 
         public AccountingPrivateFinanceUrlController(
             IAccountingPrivateFinanceUrlService accountingFinanceUrlService
-                        , IReadOnlyAppService<AccountingFinanceUrlViewModel> readOnlyReportService
-            )
-            : base(readOnlyReportService)
+                        , IReadOnlyAppService<AccountingPrivateFinanceUrlViewModel> readOnlyReportService
+                        , IStatCardAppService<AccountingPrivateFinanceUrlViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
             _accountingFinanceUrlService = accountingFinanceUrlService;
         }
@@ -33,7 +34,7 @@ namespace OpenData.Controllers.Report.Finance
         public override string RptType => "財務類";
         public override string CardForm => string.Empty;
 
-        public override IEnumerable<AccountingFinanceUrlViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<AccountingPrivateFinanceUrlViewModel> FilterExecuting(string Parameter)
         {
             //取得財4更新時間
             ViewBag.UpdateTime = _accountingFinanceUrlService.GetFinUrlUpdateTime();
@@ -50,7 +51,7 @@ namespace OpenData.Controllers.Report.Finance
             ViewBag.universityList = DropDownList.GetPrivateUniversityList();
             ViewBag.UpdateTime = _accountingFinanceUrlService.GetFinUrlUpdateTime();
 
-            FormModel.Entity = new AccountingFinanceUrlViewModel();
+            FormModel.Entity = new AccountingPrivateFinanceUrlViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;

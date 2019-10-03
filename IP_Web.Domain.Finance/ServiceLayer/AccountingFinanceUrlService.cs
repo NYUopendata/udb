@@ -19,7 +19,7 @@ using IP_Web.Domain.Finance.ServiceLayer.ToruCard;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
-    public class AccountingFinanceUrlService : ReadOnlyReportService<AccountingFinanceUrlViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>
+    public class AccountingFinanceUrlService : ReadOnlyReportService<AccountingPublicFinanceUrlViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>
         , IAccountingFinanceUrlService
     {
         public AccountingFinanceUrlService() : base(new AccountingFinanceUrl())
@@ -59,7 +59,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        public override IEnumerable<AccountingFinanceUrlViewModel> FilterExecuting(string Parameter, bool IsAudit)
+        public override IEnumerable<AccountingPublicFinanceUrlViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             if (IsAudit)
                 AddCondition(x => x.ACTIVE.Equals("N"));
@@ -94,7 +94,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             return sUpdateTime;
         }
 
-        public StatCardModel BuildSampleData(IEnumerable<AccountingFinanceUrlViewModel> source, string objectId)
+        public StatCardModel BuildSampleData(IEnumerable<AccountingPublicFinanceUrlViewModel> source, string objectId)
         {
             var sumList = source
                          .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })

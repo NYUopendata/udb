@@ -18,9 +18,6 @@ using IP_Web.Domain.Teacher.ServiceLayer;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using IP_Web.Service.Report;
-
-using IP_Web.Domain.Service.Report;
-
 using IP_Web.Service.Report.Interface;
 using IP_Web.Service.ReportBase;
 using IP_Web.Service.ReportBase.Interface;
@@ -72,7 +69,7 @@ namespace OpenData
             container.RegisterType<IReportDisplayService, ReportDisplayService>(TypeLifetime.Scoped);
             container.RegisterType<IPasswordGenerator, PasswordGenerator>(TypeLifetime.Scoped);
 
-            #region «á¥x
+            #region ï¿½ï¿½ï¿½x
 
             container.RegisterType<ISysUserService, SysUserService>();
             container.RegisterType<ISysUserGroupService, SysUserGroupService>();
@@ -111,9 +108,9 @@ namespace OpenData
 
             //container.RegisterType(typeof(IService<>), typeof(ServiceBase<QaOpenDataCurrentStatusViewModel, QA_OPENDATA_STAT_FORM_CURRENT_STATUS, QaOpenDataCurrentStatus>), TypeLifetime.Scoped);
 
-            #endregion «á¥x
+            #endregion ï¿½ï¿½ï¿½x
 
-            #region ¾Ç¥ÍÃþ
+            #region ï¿½Ç¥ï¿½ï¿½ï¿½
 
             //        container.RegisterType(
             //AllClasses
@@ -250,10 +247,9 @@ namespace OpenData
             container.RegisterType(typeof(IReadOnlyReportService<StudbChineseDegreeSuspensionStatusViewModel>), typeof(StudbChineseDegreeSuspensionStatusService));
 
 
+            #endregion ï¿½Ç¥ï¿½ï¿½ï¿½
 
-            #endregion ¾Ç¥ÍÃþ
-
-            #region ±ÐÂ¾Ãþ
+            #region ï¿½ï¿½Â¾ï¿½ï¿½
 
             container.RegisterType<IStatRegularTeacherService, StatRegularTeacherService>();
             container.RegisterType(typeof(IReadOnlyAppService<StatRegularTeacherViewModel>), typeof(ReadOnlyAppReportService<StatRegularTeacherViewModel>));
@@ -327,9 +323,9 @@ namespace OpenData
             container.RegisterType(typeof(IReadOnlyAppService<SirdUniversityRegularResearchersViewModel>), typeof(ReadOnlyAppReportService<SirdUniversityRegularResearchersViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityRegularResearchersViewModel>), typeof(SirdUniversityRegularResearchersService));
 
-            #endregion ±ÐÂ¾Ãþ
+            #endregion ï¿½ï¿½Â¾ï¿½ï¿½
 
-            #region ¬ã¨sÃþ
+            #region ï¿½ï¿½ï¿½sï¿½ï¿½
 
             container.RegisterType<ISirdIndustryCooperativeResearchProjectRatioService, SirdIndustryCooperativeResearchProjectRatioService>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdIndustryCooperativeResearchProjectRatioViewModel>), typeof(ReadOnlyAppReportService<SirdIndustryCooperativeResearchProjectRatioViewModel>));
@@ -351,9 +347,9 @@ namespace OpenData
             container.RegisterType(typeof(IReadOnlyAppService<SirdRegularTeacherSurveyProjectFundsViewModel>), typeof(ReadOnlyAppReportService<SirdRegularTeacherSurveyProjectFundsViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdRegularTeacherSurveyProjectFundsViewModel>), typeof(SirdRegularTeacherSurveyProjectFundsService));
 
-            #endregion ¬ã¨sÃþ
+            #endregion ï¿½ï¿½ï¿½sï¿½ï¿½
 
-            #region ®Õ°ÈÃþ
+            #region ï¿½Õ°ï¿½ï¿½ï¿½
 
             container.RegisterType<ISirdSchoolFeesChargesStandardsService, SirdSchoolFeesChargesStandardsService>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdSchoolFeesChargesStandardsViewModel>), typeof(ReadOnlyAppReportService<SirdSchoolFeesChargesStandardsViewModel>));
@@ -415,9 +411,9 @@ namespace OpenData
             container.RegisterType(typeof(IReadOnlyAppService<SirdIRWebsiteListViewModel>), typeof(ReadOnlyAppReportService<SirdIRWebsiteListViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdIRWebsiteListViewModel>), typeof(SirdIRWebsiteListService));
 
-            #endregion ®Õ°ÈÃþ
+            #endregion ï¿½Õ°ï¿½ï¿½ï¿½
 
-            #region °ê¥ß°]°È
+            #region ï¿½ï¿½ï¿½ß°]ï¿½ï¿½
 
             container.RegisterType<IAccountingCashFlowsStatementService, AccountingCashFlowsStatementService>();
             container.RegisterType(typeof(IReadOnlyAppService<AccountingCashFlowsStatementViewModel>), typeof(ReadOnlyAppReportService<AccountingCashFlowsStatementViewModel>));
@@ -432,8 +428,8 @@ namespace OpenData
             container.RegisterType(typeof(IReadOnlyReportService<AccountingBalanceSheetViewModel>), typeof(AccountingBalanceSheetService));
 
             container.RegisterType<IAccountingFinanceUrlService, AccountingFinanceUrlService>();
-            container.RegisterType(typeof(IReadOnlyAppService<AccountingFinanceUrlViewModel>), typeof(ReadOnlyAppReportService<AccountingFinanceUrlViewModel>));
-            container.RegisterType(typeof(IReadOnlyReportService<AccountingFinanceUrlViewModel>), typeof(AccountingFinanceUrlService));
+            container.RegisterType(typeof(IReadOnlyAppService<AccountingPublicFinanceUrlViewModel>), typeof(ReadOnlyAppReportService<AccountingPublicFinanceUrlViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<AccountingPublicFinanceUrlViewModel>), typeof(AccountingFinanceUrlService));
 
             container.RegisterType<IAccountingPublicFinanceRatioService, AccountingPublicFinanceRatioService>();
             container.RegisterType(typeof(IReadOnlyAppService<AccountingPublicFinanceRatioViewModel>), typeof(ReadOnlyAppReportService<AccountingPublicFinanceRatioViewModel>));
@@ -443,9 +439,9 @@ namespace OpenData
             container.RegisterType(typeof(IReadOnlyAppService<AccountingPublicFinancialStatusFollowUpViewModel>), typeof(ReadOnlyAppReportService<AccountingPublicFinancialStatusFollowUpViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<AccountingPublicFinancialStatusFollowUpViewModel>), typeof(AccountingPublicFinancialStatusFollowUpService));
 
-            #endregion °ê¥ß°]°È
+            #endregion ï¿½ï¿½ï¿½ß°]ï¿½ï¿½
 
-            #region ¨p¥ß°]°È
+            #region ï¿½pï¿½ß°]ï¿½ï¿½
 
             container.RegisterType<IAccountingPrivateCashFlowsStatementService, AccountingPrivateCashFlowsStatementService>();
             container.RegisterType(typeof(IReadOnlyAppService<AccountingPrivateCashFlowsStatementViewModel>), typeof(ReadOnlyAppReportService<AccountingPrivateCashFlowsStatementViewModel>));
@@ -465,9 +461,13 @@ namespace OpenData
 
             //container.RegisterType<AccountingPrivateTuitionsFeesIncomeController>(new InjectionConstructor(container.Resolve<IAccountingTuitionsFeesIncomeService>("PrivateTuitionsFeesIncome")));
 
+            container.RegisterType<IAccountingFinanceUrlService, AccountingFinanceUrlService>();
+            container.RegisterType(typeof(IReadOnlyAppService<AccountingPublicFinanceUrlViewModel>), typeof(ReadOnlyAppReportService<AccountingPublicFinanceUrlViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<AccountingPublicFinanceUrlViewModel>), typeof(AccountingFinanceUrlService));
+
             container.RegisterType<IAccountingPrivateFinanceUrlService, AccountingPrivateFinanceUrlService>();
-            container.RegisterType(typeof(IReadOnlyAppService<AccountingFinanceUrlViewModel>), typeof(ReadOnlyAppReportService<AccountingFinanceUrlViewModel>));
-            container.RegisterType(typeof(IReadOnlyReportService<AccountingFinanceUrlViewModel>), typeof(AccountingPrivateFinanceUrlService));
+            container.RegisterType(typeof(IReadOnlyAppService<AccountingPrivateFinanceUrlViewModel>), typeof(ReadOnlyAppReportService<AccountingPrivateFinanceUrlViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<AccountingPrivateFinanceUrlViewModel>), typeof(AccountingPrivateFinanceUrlService));
 
             //container.RegisterType<AccountingPrivateFinanceUrlController>(new InjectionConstructor(container.Resolve<IAccountingFinanceUrlService>("PrivateFinanceUrl")));
 
@@ -499,7 +499,7 @@ namespace OpenData
             container.RegisterType(typeof(IReadOnlyAppService<AccountingPrivateFinanceRatioAndMonitoringIndicatorViewModel>), typeof(ReadOnlyAppReportService<AccountingPrivateFinanceRatioAndMonitoringIndicatorViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<AccountingPrivateFinanceRatioAndMonitoringIndicatorViewModel>), typeof(AccountingPrivateFinanceRatioAndMonitoringIndicatorService));
 
-            #endregion ¨p¥ß°]°È
+            #endregion ï¿½pï¿½ß°]ï¿½ï¿½
 
             DependencyResolver.SetResolver(new UnityDependencyResolver(container));
         }

@@ -6,6 +6,7 @@ using OpenData.Models.ComBoBoxList;
 using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
@@ -14,8 +15,9 @@ namespace OpenData.Controllers.Report.Teahcer
         // GET: StatUniversityRegistrationRateStatistics
         public MoeUniversityOutsideRegularTeacherPayAndRateController(
             IMoeUniversityOutsideRegularTeacherPayAndRateService moeUniversityOutsideRegularTeacherPayAndRateService
-            , IReadOnlyAppService<MoeUniversityOutsideRegularTeacherPayAndRateViewModel> readOnlyReportService)
-            : base(readOnlyReportService)
+            , IReadOnlyAppService<MoeUniversityOutsideRegularTeacherPayAndRateViewModel> readOnlyReportService
+            , IStatCardAppService<MoeUniversityOutsideRegularTeacherPayAndRateViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

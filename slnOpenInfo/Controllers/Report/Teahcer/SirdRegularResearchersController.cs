@@ -7,6 +7,7 @@ using System;
 using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 //建構Test
 
@@ -17,7 +18,7 @@ namespace OpenData.Controllers.Report.Teahcer
         // GET: SirdRegularResearchers
         public SirdRegularResearchersController(ISirdRegularResearchersService sirdRegularResearchersService
                         , IReadOnlyAppService<SirdRegularResearchersViewModel> readOnlyReportService
-            ) : base(readOnlyReportService)
+                        , IStatCardAppService<SirdRegularResearchersViewModel> statCardAppService) : base(readOnlyReportService, statCardAppService)
         {
         }
 

@@ -5,18 +5,18 @@ using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Collections.Generic;
-using IP_Web.Service.Report;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Finance
 {
-    public class AccountingFinanceUrlController : ReportBaseController<AccountingFinanceUrlViewModel>
+    public class AccountingFinanceUrlController : ReportBaseController<AccountingPublicFinanceUrlViewModel>
     {
         public AccountingFinanceUrlController(
             IAccountingFinanceUrlService accountingFinanceUrlService
-            , IReadOnlyAppService<AccountingFinanceUrlViewModel> readOnlyReportService
-            )
-             : base(readOnlyReportService)
+            , IReadOnlyAppService<AccountingPublicFinanceUrlViewModel> readOnlyReportService
+            , IStatCardAppService<AccountingPublicFinanceUrlViewModel> statCardAppService)
+             : base(readOnlyReportService, statCardAppService)
         {
         }
 
@@ -31,7 +31,7 @@ namespace OpenData.Controllers.Report.Finance
 
         public override string CardForm => "_PartialAccountingFinanceUrlCard";
 
-        public override IEnumerable<AccountingFinanceUrlViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<AccountingPublicFinanceUrlViewModel> FilterExecuting(string Parameter)
         {
             //取得財4更新時間
             //ViewBag.UpdateTime = FinanceUrl.GetFinUrlUpdateTime();
@@ -48,7 +48,7 @@ namespace OpenData.Controllers.Report.Finance
             ViewBag.universityList = DropDownList.GetPublicUniversityList();
             //ViewBag.UpdateTime = FinanceUrl.GetFinUrlUpdateTime();
 
-            FormModel.Entity = new AccountingFinanceUrlViewModel();
+            FormModel.Entity = new AccountingPublicFinanceUrlViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;

@@ -6,6 +6,7 @@ using OpenData.Models.ComBoBoxList;
 using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 //建構Test
 
@@ -17,8 +18,9 @@ namespace OpenData.Controllers.Report.Teahcer
         public MoePrivateUniversityInsideRegularTeacherPayAndRateController(
             IMoePrivateUniversityInsideRegularTeacherPayAndRateService moePrivateUniversityInsideRegularTeacherPayAndRateService
             , IReadOnlyAppService<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel> readOnlyReportService
+            , IStatCardAppService<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel> statCardAppService
             )
-            : base(readOnlyReportService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

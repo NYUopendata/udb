@@ -132,11 +132,11 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                 new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Permit",Total=m.Sum(x => x.D_11_COUNT) },
             }).ToList();
 
-            SirdUniversityFullTeacherLvUpAndRateCardModel card = new SirdUniversityFullTeacherLvUpAndRateCardModel();
+            SirdUniversityFullTeacherLvUpAndRateCardModel card = new SirdUniversityFullTeacherLvUpAndRateCardModel(sumList, objectId);
             card.ReportName = "專任教師升等通過人數";
             card.UnitOfMeasurement = "人";
-            //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Application")), objectId, "申請人數", "人");
-            //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Permit")), objectId, "通過人數", "人");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Application")), objectId, "申請人數", "人");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Permit")), objectId, "通過人數", "人");
             return card;
         }
     }

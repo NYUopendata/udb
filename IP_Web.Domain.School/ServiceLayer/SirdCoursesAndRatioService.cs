@@ -105,7 +105,7 @@ namespace IP_Web.Domain.School.ServiceLayer
                     new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Sumary",Total=m.Sum(x => double.Parse(x.D_7_COUNT.ToString())) },
                 }).ToList();
 
-            SirdCoursesAndRatioCardModel card = new SirdCoursesAndRatioCardModel();
+            SirdCoursesAndRatioCardModel card = new SirdCoursesAndRatioCardModel(sumList, objectId);
             card.ReportName = "日間學士班以下學校課程授課人及其比率";
             card.UnitOfMeasurement = "課程數";
             return card;

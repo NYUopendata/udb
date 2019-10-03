@@ -7,6 +7,7 @@ using System.Web.Mvc;
 using System.Linq;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -15,8 +16,9 @@ namespace OpenData.Controllers.Report.School
         // GET: StatUniversityRegistrationRateStatistics
         public SirdSchoolFeesChargesStandardsController(
             ISirdSchoolFeesChargesStandardsService sirdSchoolFeesChargesStandardsService
-            , IReadOnlyAppService<SirdSchoolFeesChargesStandardsViewModel> readOnlyReportService)
-            : base(readOnlyReportService)
+            , IReadOnlyAppService<SirdSchoolFeesChargesStandardsViewModel> readOnlyReportService
+            , IStatCardAppService<SirdSchoolFeesChargesStandardsViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 

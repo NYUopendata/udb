@@ -19,7 +19,7 @@ using IP_Web.Domain.Entities.StatCard.Sample;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
-    public class AccountingPrivateFinanceUrlService : ReadOnlyReportService<AccountingFinanceUrlViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>, IAccountingPrivateFinanceUrlService
+    public class AccountingPrivateFinanceUrlService : ReadOnlyReportService<AccountingPrivateFinanceUrlViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>, IAccountingPrivateFinanceUrlService
     {
         public AccountingPrivateFinanceUrlService() : base(new AccountingFinanceUrl())
         {
@@ -66,7 +66,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        public override IEnumerable<AccountingFinanceUrlViewModel> FilterExecuting(string Parameter, bool IsAudit)
+        public override IEnumerable<AccountingPrivateFinanceUrlViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             if (IsAudit)
                 AddCondition(x => x.ACTIVE.Equals("N"));
@@ -101,7 +101,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             return sUpdateTime;
         }
 
-        public StatCardModel BuildSampleData(IEnumerable<AccountingFinanceUrlViewModel> source, string objectId)
+        public StatCardModel BuildSampleData(IEnumerable<AccountingPrivateFinanceUrlViewModel> source, string objectId)
         {
             var sumList = source
                                  .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })

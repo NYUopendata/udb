@@ -7,6 +7,7 @@ using System.Web.Mvc;
 using System.Linq;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -16,8 +17,8 @@ namespace OpenData.Controllers.Report.School
         public SirdCoursesAndRatioController(
             ISirdCoursesAndRatioService sirdCoursesAndRatioService
             , IReadOnlyAppService<SirdCoursesAndRatioViewModel> readOnlyReportService
-            )
-            : base(readOnlyReportService)
+            , IStatCardAppService<SirdCoursesAndRatioViewModel> statCardAppService)
+            : base(readOnlyReportService, statCardAppService)
         {
         }
 
