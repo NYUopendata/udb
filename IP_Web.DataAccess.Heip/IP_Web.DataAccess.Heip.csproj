@@ -342,6 +342,9 @@
     <Compile Include="OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
+    <Compile Include="OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
     <Compile Include="OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>

@@ -48,6 +48,7 @@
     <Compile Include="Domain\Entities\RptStatStudent.cs" />
     <Compile Include="Domain\Entities\RptStatStudentItem.cs" />
     <Compile Include="OpenData\Interface\IStatOutlandStudent.cs" />
+    <Compile Include="OpenData\Interface\IStudbChineseDegreeDropOutStatus.cs" />
     <Compile Include="OpenData\Interface\IStudbChineseDegreeSuspensionStatus.cs" />
     <Compile Include="OpenData\Interface\ISirdContinuingEducationAndExchangeStudent.cs" />
     <Compile Include="OpenData\Interface\ISirdCollegeGrandPeople.cs" />
@@ -65,7 +66,7 @@
     <Compile Include="OpenData\Interface\IStatDropOutStudent.cs" />
     <Compile Include="OpenData\Interface\ISirdFreshmanSource.cs" />
     <Compile Include="OpenData\Interface\IStudbUniversityStudentSchoolAttendanceRate.cs" />
-    <Compile Include="OpenData\Interface\SirdUniversityParticipation.cs" />
+    <Compile Include="OpenData\Interface\ISirdUniversityParticipation.cs" />
     <Compile Include="OpenData\Interface\IStatUniversityForeignGraduateStudent.cs" />
     <Compile Include="OpenData\Interface\IStatForeignGraduateStudent.cs" />
     <Compile Include="OpenData\Interface\IStatStudentOverseasHK.cs" />
@@ -97,6 +98,7 @@
     <Compile Include="OpenData\StatDropOutStudent.cs" />
     <Compile Include="OpenData\SirdFreshmanSource.cs" />
     <Compile Include="OpenData\StatOutlandStudent.cs" />
+    <Compile Include="OpenData\StudbChineseDegreeDropOutStatus.cs" />
     <Compile Include="OpenData\StudbChineseDegreeSuspensionStatus.cs" />
     <Compile Include="OpenData\StudbUniversityStudentSchoolAttendanceRate.cs" />
     <Compile Include="OpenData\StatUniversityForeignGraduateStudent.cs" />
@@ -144,12 +146,14 @@
     <Compile Include="ServiceLayer\Interface\IStatUniversityRegistrationRateService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatUniversityStudentService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatUniversitySuspendStudentService.cs" />
+    <Compile Include="ServiceLayer\Interface\IStudbChineseDegreeDropOutStatusService.cs" />
     <Compile Include="ServiceLayer\Interface\IStudbChineseDegreeSuspensionStatusService.cs" />
     <Compile Include="ServiceLayer\Interface\IStudbUniversityStudentSchoolAttendanceRateService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatForeignGraduateStudentService.cs" />
     <Compile Include="ServiceLayer\PageParameter\OpenDataParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatForeignStudentParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatOutlandStudentParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\StudbChineseDegreeDropOutStatusParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StudbChineseDegreeSuspensionStatusParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdCollegeGrandPeopleParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdContinuingEducationAndExchangeStudentParameterRequest.cs" />
@@ -211,6 +215,7 @@
     <Compile Include="ServiceLayer\StatUniversityRegistrationRateService.cs" />
     <Compile Include="ServiceLayer\StatUniversityStudentService.cs" />
     <Compile Include="ServiceLayer\StatUniversitySuspendStudentService.cs" />
+    <Compile Include="ServiceLayer\StudbChineseDegreeDropOutStatusService.cs" />
     <Compile Include="ServiceLayer\StudbChineseDegreeSuspensionStatusService.cs" />
     <Compile Include="ServiceLayer\StudbUniversityStudentSchoolAttendanceRateService.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdJointDualDegreeCaseCardModel.cs" />
@@ -267,6 +272,7 @@
     <Compile Include="ServiceLayer\ViewModel\StatUniversityRegistrationRateViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatUniversityStudentViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatUniversitySuspendStudentViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\StudbChineseDegreeDropOutStatusViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StudbChineseDegreeSuspensionStatusViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StudbUniversityStudentSchoolAttendanceRateViewModel.cs" />
   </ItemGroup>

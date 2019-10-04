@@ -246,6 +246,10 @@ namespace OpenData
             container.RegisterType(typeof(IReadOnlyAppService<StudbChineseDegreeSuspensionStatusViewModel>), typeof(ReadOnlyAppReportService<StudbChineseDegreeSuspensionStatusViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StudbChineseDegreeSuspensionStatusViewModel>), typeof(StudbChineseDegreeSuspensionStatusService));
 
+            container.RegisterType<IStudbChineseDegreeDropOutStatusService, StudbChineseDegreeDropOutStatusService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StudbChineseDegreeDropOutStatusViewModel>), typeof(ReadOnlyAppReportService<StudbChineseDegreeDropOutStatusViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StudbChineseDegreeDropOutStatusViewModel>), typeof(StudbChineseDegreeDropOutStatusService));
+
 
             #endregion �ǥ���
 
