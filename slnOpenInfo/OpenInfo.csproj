@@ -2048,6 +2048,8 @@
     <Content Include="Areas\Backend\Views\Account\_ChangePassWord.cshtml" />
     <Content Include="Areas\Backend\Views\Verification\QaOpenDataCurrentStatus\_QaOpenDataCurrentStatusList.cshtml" />
     <Content Include="Areas\Backend\Views\Verification\QaOpenDataCurrentStatus\_QaOpenDataCurrentStatusDetial.cshtml" />
+    <Content Include="Areas\Backend\Views\System\AccountingWeb\_AccountingWebFilter.cshtml" />
+    <Content Include="Areas\Backend\Views\ReportBaseSet\ReportDisplay\_ReportDisplayFilter.cshtml" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Scripts\jquery-3.3.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.3.1.js" />

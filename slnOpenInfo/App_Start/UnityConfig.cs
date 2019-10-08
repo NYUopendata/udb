@@ -39,6 +39,8 @@ using IP_Web.DataAccess.IP;
 using IP_Web.Domain.ReportVerification;
 using IP_Web.Extension.Password.Interface;
 using IP_Web.Extension;
+using IP_Web.Extension.Pagination;
+using IP_Web.Service.System.ViewModel;
 
 namespace OpenData
 {
@@ -105,7 +107,7 @@ namespace OpenData
             container.RegisterType<IQaOpendataStatAuditSignatureService, QaOpendataStatAuditSignatureService>(TypeLifetime.Scoped);
 
             container.RegisterType<IAccountingWebService, AccountingWebService>(TypeLifetime.Scoped);
-
+      
             //container.RegisterType(typeof(IService<>), typeof(ServiceBase<QaOpenDataCurrentStatusViewModel, QA_OPENDATA_STAT_FORM_CURRENT_STATUS, QaOpenDataCurrentStatus>), TypeLifetime.Scoped);
 
             #endregion ���x

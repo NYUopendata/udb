@@ -15,7 +15,7 @@
                 <div class="panel-body">
                     <div class="dataTables_wrapper form-inline dt-bootstrap no-footer">
                         <div class="row margin-bottom">
-                            @RenderSection("bodyHeaderContent",required: false)
+                            @RenderSection("bodyHeaderContent", required: false)
                         </div>
                         <div class="row margin-bottom">
                             <div class="col-sm-12">
@@ -24,19 +24,19 @@
 
                         </div>
                         <div class="row margin-bottom">
-                                @*<div class="col-sm-6">
-                                        <div class="dataTables_info" role="status"></div>
-                                </div>*@
-                                <div class="col-sm-12">
-                                        <div class="dataTables_paginate paging_full_numbers pull-right">
-                                            @RenderSection("footerContent", required: false)
-                                        </div>
+                            @*<div class="col-sm-6">
+                    <div class="dataTables_info" role="status"></div>
+            </div>*@
+                            <div class="col-sm-12">
+                                <div class="dataTables_paginate paging_full_numbers pull-right">
+                                    @RenderSection("footerContent", required: false)
                                 </div>
+                            </div>
                         </div>
-                        <div class="well">
-                                @*<h4>Usage Information</h4>*@
-                                <p></p>
-                        </div>
+                        @*<div class="well">
+        <h4>Usage Information</h4>
+                        <p></p>
+                    </div>*@
                         @*@Html.Partial(Model.DisplayForm, Model)*@
                     </div>
                 </div>

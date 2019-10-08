@@ -60,7 +60,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
 
         public override string FormName => "資訊公開數據核章簽名檔上傳";
 
-        public override string FilterForm => throw new NotImplementedException();
+        public override string FilterForm => string.Empty;
 
         public override string RptType => throw new NotImplementedException();
 

@@ -1,0 +1,33 @@
+﻿@using OpenData.Helpers
+@using OpenData.Helpers.UI.Pagination
+@using IP_Web.ReportBase.FormModel
+@using IP_Web.Service.System.ViewModel
+@using IP_Web.ReportBase.DataRequest
+@using IP_Web.ReportBase.Interface;
+@*@model FormModel<AccountingWebViewModel>*@
+@model IFormDataRequest
+@{
+    Layout = "~/Areas/Backend/Views/Shared/_LayoutGrid.cshtml";
+}
+@section headingContent
+{
+    <h3 class="panel-title"></h3>
+}
+@section bodyContent
+{
+    @*@{ IFormDataRequest DataRequest = (IFormDataRequest)Model; }*@
+    <div>
+        @Html.EditorFor(model => Model.PrimaryKey, new { htmlAttributes = new { @class = "form-control p-2 my-3 w-75", @autocomplete = "off", id = "UniversityName", placeholder = "學校名稱" } })
+        @*<input id="UNIVERSITY_NAME" class="p-2 my-3 w-75" type="text" style="font-size:large" alt="學校名稱"  value="" />*@
+
+     
+    
+        <div>
+            <button type="submit" onclick="AjaxFilter()" @*style="background-color:#F68169;color:white;font-size:1.5rem;padding:0 5rem;"*@>搜尋</button>
+        </div>
+    </div>
+}
+@section ScriptContent
+{
+
+}

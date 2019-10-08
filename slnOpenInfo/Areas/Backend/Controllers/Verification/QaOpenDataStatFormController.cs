@@ -45,7 +45,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
 
         public override string FormName => "資訊公開數據檢核作業";
 
-        public override string FilterForm => throw new NotImplementedException();
+        public override string FilterForm => string.Empty;
 
         public override string RptType => throw new NotImplementedException();
 

@@ -53,7 +53,7 @@ namespace OpenData.Areas.Backend.Controllers.System
             get { return "群組權限功能設定"; }
         }
 
-        public override string FilterForm => throw new NotImplementedException();
+        public override string FilterForm => string.Empty;
 
         public override string RptType => throw new NotImplementedException();
 

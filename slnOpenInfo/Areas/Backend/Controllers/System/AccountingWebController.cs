@@ -10,19 +10,22 @@ using IP_Web.ReportBase;
 using IP_Web.Domain.Helper.Result;
 using IP_Web.Service.System.PageParameter;
 using IP_Web.Service.System.Interface;
+using IP_Web.Extension.Pagination;
+using IP_Web.ReportBase.FormModel;
+using IP_Web.ReportBase.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
     [Authorize]
     public class AccountingWebController : EditBaseController<AccountingWebViewModel, ACCOUNTING_WEB_ADDRESS, IAccountingWeb>
     {
-        private readonly IAccountingWebService _accountingWebService;
+        private readonly IAccountingWebService _accountingWebService;   
 
         // GET: Notice
         public AccountingWebController(IAccountingWebService accountingWebService)
             : base(accountingWebService)
         {
-            _accountingWebService = accountingWebService;
+            _accountingWebService = accountingWebService;       
         }
 
         public override string AddNewForm => "AccountingWebAddNew";
@@ -33,7 +36,7 @@ namespace OpenData.Areas.Backend.Controllers.System
         public override string DisplayForm => "_AccountingWebList";
         public override string EditForm => "_AccountingWebEdit";
         public override string FormName => "會計處網址設定";
-        public override string FilterForm => throw new NotImplementedException();
+        public override string FilterForm => "_AccountingWebFilter";
 
         public override string RptType => throw new NotImplementedException();
 
@@ -76,16 +79,22 @@ namespace OpenData.Areas.Backend.Controllers.System
             Result InitialResult = new Result();
             ///Check
             ///
+            FormModel.ValueList.Add("UniversityName", "");
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;
         }
 
-        public ActionResult Filter(AccoutingWebParameterRequest Parameters)
+        [HttpPost]
+        public ActionResult Filter(string PrimaryKey)
         {
-            AccountingWebService accountingWebService = new AccountingWebService();
-            var query = accountingWebService.Filter(Parameters);
-            return View(query);
+            AccoutingWebParameterRequest Parameter = new AccoutingWebParameterRequest();
+            Parameter.UNIVERSITY_NAME = PrimaryKey;
+            FormModel.DataList = _accountingWebService.Filter(Parameter).AsPagination(1,10);
+            FormModel.PageNumber = 1;
+            FormModel.PageSize = 10;
+               //var query = accountingWebService.Filter(Parameters);
+            return PartialView(DisplayForm, FormModel);
         }
     }
 }

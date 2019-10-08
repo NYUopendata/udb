@@ -26,7 +26,7 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 
         public override string DeleteForm => "_ReportGroupDelete";
 
-        public override string FilterForm => throw new NotImplementedException();
+        public override string FilterForm => string.Empty;
 
         public override string RptType => throw new NotImplementedException();
 

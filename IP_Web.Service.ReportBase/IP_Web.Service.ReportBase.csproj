@@ -51,6 +51,7 @@
     <Compile Include="Interface\IReportGroupService.cs" />
     <Compile Include="Interface\IReportImportService.cs" />
     <Compile Include="Interface\IReportOperatorService.cs" />
+    <Compile Include="PageParameter\ReportDisplayParameters.cs" />
     <Compile Include="ReportDisplayContactService.cs" />
     <Compile Include="ReportDisplayService.cs" />
     <Compile Include="ReportImportService.cs" />

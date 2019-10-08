@@ -80,6 +80,7 @@ namespace OpenData.Controllers.ReportBase
             FormModel.EditForm = EditForm;
             FormModel.DeleteForm = DeleteForm;
             FormModel.FormName = FormName;
+            FormModel.FilterForm  = FilterForm;
             this.ISysSeqService = new SysSequenceService();
         }
 
@@ -112,6 +113,7 @@ namespace OpenData.Controllers.ReportBase
             try
             {
                 FormModel.DataList = Service.GetAll().AsPagination(Parameter.PageNumber, Parameter.PageSize);
+              
             }
             catch (Exception ex)
             {
@@ -250,6 +252,8 @@ namespace OpenData.Controllers.ReportBase
                 return PartialView(DeleteForm, obj);
             }
         }
+
+
 
         public virtual PartialViewResult _MessageBox(IResult Result)
         {

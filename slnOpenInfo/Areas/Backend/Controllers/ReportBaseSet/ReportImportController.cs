@@ -31,7 +31,7 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 
         public override string FormName => "表冊匯入格式設定";
 
-        public override string FilterForm => throw new NotImplementedException();
+        public override string FilterForm => string.Empty;
 
         public override string RptType => throw new NotImplementedException();
 

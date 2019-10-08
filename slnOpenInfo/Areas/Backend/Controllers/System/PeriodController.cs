@@ -50,7 +50,7 @@ namespace OpenData.Areas.Backend.Controllers.System
             get { return "期數設定"; }
         }
 
-        public override string FilterForm => throw new NotImplementedException();
+        public override string FilterForm => string.Empty;
 
         public override string RptType => throw new NotImplementedException();
 

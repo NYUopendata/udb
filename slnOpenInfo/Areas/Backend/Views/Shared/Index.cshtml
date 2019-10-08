@@ -8,14 +8,22 @@
 
 
     @{ IFormDataRequest DataRequest = (IFormDataRequest)Model; }
-    @using (Ajax.BeginForm("Read", new AjaxOptions { HttpMethod = "Post", UpdateTargetId = "replacetarget", InsertionMode = InsertionMode.Replace }))
+    @*@using (Ajax.BeginForm("Filter", new AjaxOptions { HttpMethod = "Post", UpdateTargetId = "replacetarget", InsertionMode = InsertionMode.Replace }))
+        {*@
+    @if (Model.FilterForm!="")
     {
-        @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
-        @Html.HiddenFor(p => DataRequest.PageNumber, new { id = "PageNumber" })
-        <div class="row" id="replacetarget">
-            @Html.Partial(Model.DisplayForm, Model)
-        </div>
+        @Html.Partial(Model.FilterForm, Model)
     }
+
+    @*}*@
+
+
+    @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
+    @Html.HiddenFor(p => DataRequest.PageNumber, new { id = "PageNumber" })
+    <div class="row" id="replacetarget">
+        @Html.Partial(Model.DisplayForm, Model)
+    </div>
+
     <script type="text/javascript">
 
     $(function() {
@@ -106,6 +114,27 @@
         });
     }
 
+            function AjaxFilter() {
+
+                var PrimaryKey = $("#UniversityName").val();
+                 $.ajax({
+            url: '@Url.Action("Filter", Model.ControllerName)',
+            data: {
+                //Filter: 1,
+                PrimaryKey: PrimaryKey
+            },
+            type: "POST",
+            cache: true,
+            traditional: true,
+            async: true,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#replacetarget').html(htmlVal);
+                handlebutton();
+                handledropdown();
+            }
+        });
+            }
     function AjaxPaging(page) {
         page = page.split("&");
         var pageSize = $("#PageSize").val();

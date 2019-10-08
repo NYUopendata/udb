@@ -32,7 +32,7 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public override string MasterControllerName => "ComboBoxType";
 
-        public override string FilterForm => throw new NotImplementedException();
+        public override string FilterForm => string.Empty;
 
         public override string RptType => throw new NotImplementedException();
 

@@ -145,9 +145,9 @@ namespace IP_Web.Service.System
 		{
 			var query = GetAll();
 			if (parameters.UNIVERSITY_NAME != null)
-				query.Where(x => x.UNIVERSITY_NAME.Contains(parameters.UNIVERSITY_NAME));
+                query=query.Where(x => x.UNIVERSITY_NAME.Contains(parameters.UNIVERSITY_NAME));
 			if (parameters.UNIVERSITY_ID != null)
-				query.Where(x => x.UNIVERSITY_ID.Contains(parameters.UNIVERSITY_ID));
+                query=query.Where(x => x.UNIVERSITY_ID.Contains(parameters.UNIVERSITY_ID));
 
 			return query;
 		}

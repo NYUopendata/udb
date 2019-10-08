@@ -53,6 +53,7 @@ namespace OpenData.Controllers.ReportBase
             FormModel.EditForm = EditForm;
             FormModel.DeleteForm = DeleteForm;
             FormModel.FormName = FormName;
+            FormModel.FilterForm = FilterForm;
             FormModel.IsDetialEditForm = IsDetialEditForm;
             this.ISysSeqService = new SysSequenceService();
         }

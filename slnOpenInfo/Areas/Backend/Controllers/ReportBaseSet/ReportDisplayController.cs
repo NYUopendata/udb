@@ -12,12 +12,15 @@ using System.Data.Entity;
 using IP_Web.ReportBase;
 using IP_Web.Domain.Helper.Result;
 using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.Report.PageParameter;
 
 namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 {
     [Authorize]
     public class ReportDisplayController : MasterBaseController<ReportDisplayViewModel, SBR_REPORT_DISPLAY, IReportDisplay>
     {
+        private readonly IReportDisplayService _service;
+
         public override string AddNewForm => "ReportDisplayAddNew";
         public override string ControllerName => "ReportDisplay";
 
@@ -29,7 +32,7 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 
         public override string FormName => "表冊設定";
 
-        public override string FilterForm => throw new NotImplementedException();
+        public override string FilterForm => "_ReportDisplayFilter";
 
         public override string RptType => throw new NotImplementedException();
 
@@ -38,6 +41,7 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
         public ReportDisplayController(IReportDisplayService reportDisplayService)
             : base(reportDisplayService)
         {
+            _service = reportDisplayService;
         }
 
         public override Result AfterConfirm(ReportDisplayViewModel obj, FormMode mode)
@@ -76,5 +80,17 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
                 InitialResult.Success = true;
             return InitialResult;
         }
+
+        //[HttpPost]
+        //public ActionResult Filter(string PrimaryKey)
+        //{
+        //    ReportDisplayParameters Parameter = new ReportDisplayParameters();
+        //    Parameter.ReportName = PrimaryKey;
+        //    FormModel.DataList = _service.Filter(Parameter).AsPagination(1, 10);
+        //    FormModel.PageNumber = 1;
+        //    FormModel.PageSize = 10;
+        //    //var query = accountingWebService.Filter(Parameters);
+        //    return PartialView(DisplayForm, FormModel);
+        //}
     }
 }
