@@ -34,13 +34,10 @@ using System.Web.Mvc;
 using Unity;
 using Unity.Lifetime;
 using Unity.Mvc5;
-using IP_Web.Service.ReportVerification.ViewModel;
-using IP_Web.DataAccess.IP;
-using IP_Web.Domain.ReportVerification;
 using IP_Web.Extension.Password.Interface;
 using IP_Web.Extension;
-using IP_Web.Extension.Pagination;
-using IP_Web.Service.System.ViewModel;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
+using IP_Web.Domain.Entities.ReportDefinition;
 
 namespace OpenData
 {
@@ -129,6 +126,7 @@ namespace OpenData
             container.RegisterType<IStatStudent, StatStudent>(TypeLifetime.Scoped);
 
             container.RegisterType<IStatStudentService, StatStudentService>(TypeLifetime.Scoped);
+            container.RegisterType<StatStudentDefinitionCollection>(TypeLifetime.Scoped);
             container.RegisterType(typeof(IReadOnlyAppService<StatStudentViewModel>), typeof(ReadOnlyAppReportService<StatStudentViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatStudentViewModel>), typeof(StatStudentService));
 
@@ -251,7 +249,6 @@ namespace OpenData
             container.RegisterType<IStudbChineseDegreeDropOutStatusService, StudbChineseDegreeDropOutStatusService>();
             container.RegisterType(typeof(IReadOnlyAppService<StudbChineseDegreeDropOutStatusViewModel>), typeof(ReadOnlyAppReportService<StudbChineseDegreeDropOutStatusViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StudbChineseDegreeDropOutStatusViewModel>), typeof(StudbChineseDegreeDropOutStatusService));
-
 
             #endregion �ǥ���
 

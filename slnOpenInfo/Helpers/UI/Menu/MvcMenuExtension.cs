@@ -65,9 +65,9 @@ namespace OpenData.Helpers.UI.Menu
                 return this;
             }
 
-            public MvcMenu AddRange(List<MenuList> items)
+            public MvcMenu AddRange(IEnumerable<MenuList> items)
             {
-                if (items != null && items.Count > 0)
+                if (items != null && items.Count() > 0)
                     Items.AddRange(items);
                 return this;
             }

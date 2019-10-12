@@ -8,6 +8,7 @@ using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -37,12 +38,12 @@ namespace OpenData.Controllers.Report.Student
 
         public override Result Initial(FormDataRequest Parameter)
         {
+            FormModel.DefinitionCollection = _statStudentService.DefinitionCollection;
             Result InitialResult = new Result();
             ///Check
             ///
             //var PeriodList = ContextManager.GetObjectSet(new SYS_RPT_MST(), "RPT_MST")
             //    .Where(x => x.ACTIVE.Equals("Y") && x.YEAR.Equals("106")).Select(c => new { c.YEAR }).Distinct().AsNoTracking().ToList();
-
             var PeriodList = ReadOnlyAppReportService.GetAll(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
 
             var heipEduSystemList = DropDownList.GetHeipEduSystemAllList().Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();

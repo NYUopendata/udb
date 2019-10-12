@@ -18,7 +18,7 @@ namespace IP_Web.Domain.Entities.StatCard.StatCardItem.Interface
 
         string UnitOfMeasurement { get; set; }
 
-        bool HaveTargetObject { get; set; }
+        bool IsElementIdExist { get; set; }
 
         ICardInfo SampleInfo { get; }
 

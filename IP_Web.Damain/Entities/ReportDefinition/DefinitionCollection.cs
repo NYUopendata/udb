@@ -1,0 +1,55 @@
+﻿using IP_Web.Domain.Entities.Report;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace IP_Web.Domain.Entities.ReportDefinition
+{
+    public interface IDefinitionCollection
+    {
+        Dictionary<string, List<IStatDefinition>> VersionList { get; }
+
+        void AddVersion(string version, List<IStatDefinition> definitionList);
+
+        List<IStatDefinition> GetVersion(string version);
+
+        void ExportDefinition(List<IStatDefinition> definitionList, ref List<string> definition);
+    }
+
+    public class DefinitionCollection : IDefinitionCollection
+    {
+        private Dictionary<string, List<IStatDefinition>> _versionList { get; set; }
+
+        public Dictionary<string, List<IStatDefinition>> VersionList => _versionList;
+
+        public DefinitionCollection()
+        {
+            _versionList = new Dictionary<string, List<IStatDefinition>>();
+        }
+
+        public void AddVersion(string version, List<IStatDefinition> definitionList)
+        {
+            if (!_versionList.Keys.Contains(version))
+                _versionList.Add(version, definitionList);
+        }
+
+        public List<IStatDefinition> GetVersion(string version)
+        {
+            return _versionList.Where(x => x.Key.Equals(version)).SingleOrDefault().Value;
+        }
+
+        public void ExportDefinition(List<IStatDefinition> definitionList, ref List<string> definition)
+        {
+            if (definitionList != null)
+            {
+                foreach (var item in definitionList)
+                {
+                    definition.Add($"{item.Title}{item.Content}");
+                    ExportDefinition(item.DefinitionList, ref definition);
+                }
+            }
+        }
+    }
+}

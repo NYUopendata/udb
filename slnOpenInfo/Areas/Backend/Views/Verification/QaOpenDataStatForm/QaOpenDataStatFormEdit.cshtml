@@ -13,15 +13,15 @@
     @Html.HiddenFor(p => Model.PageSize, new { id = "PageSize" })
     @Html.HiddenFor(p => Model.PageNumber, new { id = "PageNumber" })
     @{
-        TourParameterRequest Param = new TourParameterRequest();
-        Param.UniversityKey = User.GetUserGroupUniversity();
-        Model.DetialPrimaryKey = Param.UniversityKey;
-        Param.PageNumber = 1;
-        Param.PageSize = 10;
-        Param.AuditStatus = "Y";
-        string jsonParameter = JsonConvert.SerializeObject(Param);
-    }
-    <ul class="nav nav-tabs">
+    TourParameterRequest Param = new TourParameterRequest();
+    Param.UniversityKey = User.GetUserGroupUniversity();
+    Model.DetialPrimaryKey = Param.UniversityKey;
+    Param.PageNumber = 1;
+    Param.PageSize = 10;
+    Param.AuditStatus = "Y";
+    string jsonParameter = JsonConvert.SerializeObject(Param);
+}
+            <ul class="nav nav-tabs">
         <li class="active"><a data-toggle="tab" href="#Sum">彙總數據</a></li>
         <li><a data-toggle="tab" href="#Detail">明細資料</a></li>
     </ul>
@@ -49,7 +49,7 @@
                                 @Html.HiddenFor(model => model.Entity.TRX_DATE)
                                 @Html.HiddenFor(model => model.Entity.TRX_USER_KEY)
                                 @Html.HiddenFor(model => model.Entity.TRX_USER_SERIAL_KEY)
-                                @{Html.RenderAction("TourCard", Model.Entity.REPORT_ID, new { Area = "", Parameter = jsonParameter });}
+                                @{Html.RenderAction("TourCard", Model.Entity.REPORT_ID, new {Area="", Parameter = jsonParameter });}
                                 @Html.Action("Index", "QaOpenDataStatAuditResult", new { PrimaryKey = Model.Entity.QA_OPENDATA_STAT_KEY })
                             </div>
                         }

@@ -171,6 +171,7 @@ namespace OpenData.Controllers.ReportBase
 
         public ActionResult TourCard(string Card, string Parameter)
         {
+            Card = "Parameter";
             TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
             StatCardModel card = _statCardAppService.GetTourCard(Card, Parameter);
             if (card != null)

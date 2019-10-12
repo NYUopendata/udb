@@ -6,23 +6,36 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Entities.Report
 {
+    public enum DefinitionNodeType
+    {
+        Root, Sub
+    }
+
     public abstract class StatDefinition : IStatDefinition
     {
         public int Seq { get; set; }
 
-        public string NodeType { get; set; }
+        public DefinitionNodeType NodeType { get; set; }
         public string Title { get; set; }
         public string Content { get; set; }
         public string FaterNode { get; set; }
         protected string _EntityID { get; set; }
-        public string EntityID { get; }
+        public string EntityID { get; set; }
 
         protected List<IStatDefinition> _DefinitionList { get; set; }
-        public List<IStatDefinition> DefinitionList => _DefinitionList;
+
+        public List<IStatDefinition> DefinitionList
+        {
+            get { return _DefinitionList; }
+            set { _DefinitionList = value; }
+        }
+
+        public string Link { get; set; }
 
         public StatDefinition()
         {
-            EntityID = Guid.NewGuid().ToString();
+            EntityID = Title;
+            //EntityID = Guid.NewGuid().ToString();
             _DefinitionList = new List<IStatDefinition>();
         }
     }

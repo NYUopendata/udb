@@ -17,6 +17,8 @@ namespace IP_Web.Domain.Entities.StatCard.Interface
         string ActionName { get; set; }
         string ParameterRequest { get; set; }
         bool HaveTargetData { get; set; }
+
+        bool IsMutiItem { get; }
         bool UnableToSummary { get; set; }
         string UnitOfMeasurement { get; set; }
     }

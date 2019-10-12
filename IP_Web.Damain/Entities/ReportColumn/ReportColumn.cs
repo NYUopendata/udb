@@ -16,7 +16,7 @@ namespace IP_Web.Domain.Entities.Report
         public string ColumnType { get; set; }
         public int ColumnSeq { get; set; }
 
-        private List<ReportDefinition> efinitions = new List<ReportDefinition>();
+        private List<OpenDataDefinition> efinitions = new List<OpenDataDefinition>();
 
         public ValidationResult ValidationResult => throw new NotImplementedException();
 

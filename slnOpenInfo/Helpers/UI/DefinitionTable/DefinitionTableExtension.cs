@@ -1,0 +1,106 @@
+﻿using IP_Web.Domain.Entities.Report;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+
+namespace OpenData.Helpers.UI.DefinitionTable
+{
+    public static class DefinitionTableExtension
+    {
+        public static MvcDefinitionTable DefinitionTable(this HtmlHelper helper)
+        {
+            return new MvcDefinitionTable(helper);
+        }
+
+        public sealed class MvcDefinitionTable
+        {
+            private readonly HtmlHelper Helper;
+            private string Id { get; set; }
+            private string Css { get; set; }
+            private List<IStatDefinition> definitionList;
+
+            public MvcDefinitionTable(HtmlHelper helper)
+            {
+                Helper = helper;
+                definitionList = new List<IStatDefinition>();
+            }
+
+            public MvcDefinitionTable ClientId(string clientId)
+            {
+                Id = clientId;
+                return this;
+            }
+
+            public MvcDefinitionTable CssClass(string clientCss)
+            {
+                Css = clientCss;
+                return this;
+            }
+
+            public MvcDefinitionTable AddRange(IEnumerable<IStatDefinition> items)
+            {
+                if (items != null && items.Count() > 0)
+                    definitionList.AddRange(items);
+                return this;
+            }
+
+            public string Render()
+            {
+                var tableTag = new TagBuilder("table");
+                tableTag.MergeAttribute("id", Id ?? string.Empty);
+                tableTag.MergeAttribute("class", Css ?? string.Empty);
+
+                var theadTag = new TagBuilder("thead");
+                var trTag = new TagBuilder("tr");
+                var thTag = new TagBuilder("th");
+                trTag.InnerHtml += thTag.ToString();
+                trTag.InnerHtml += thTag.ToString();
+                theadTag.InnerHtml += trTag;
+                var tbodyTag = new TagBuilder("tbody");
+                foreach (var item in definitionList.Skip(0))
+                {
+                    var contentRow = new TagBuilder("tr");
+                    var ColumnTitle = new TagBuilder("td");
+                    var ColumnContent = new TagBuilder("td");
+                    ColumnTitle.InnerHtml = $"<p>{item.Title}</p>";
+                    ColumnContent.InnerHtml = $"<p>{item.Content}</p>";
+                    if (item.DefinitionList.Count() == 0)
+                    {
+                        contentRow.InnerHtml += ColumnTitle.ToString();
+                        contentRow.InnerHtml += ColumnContent.ToString();
+                    }
+                    else
+                    {
+                        var SubColumnTitle = new TagBuilder("td");
+                        var SubColumnContent = new TagBuilder("td");
+                        SubColumnTitle.InnerHtml = $"<p>{item.Title}</p>";
+                        SubColumnContent.InnerHtml += WirteSubDefinition(item.DefinitionList);
+                        contentRow.InnerHtml += SubColumnTitle.ToString();
+                        contentRow.InnerHtml += SubColumnContent.ToString();
+                    }
+                    tbodyTag.InnerHtml += contentRow.ToString();
+                }
+                tableTag.InnerHtml += theadTag.ToString();
+                tableTag.InnerHtml += tbodyTag.ToString();
+                return tableTag.ToString();
+            }
+
+            private string WirteSubDefinition(List<IStatDefinition> subItems)
+            {
+                string ColumnContent = string.Empty;
+                foreach (var item in subItems)
+                {
+                    var pTag = new TagBuilder("p");
+                    if (item.DefinitionList.Count > 0)
+                        ColumnContent += WirteSubDefinition(item.DefinitionList);
+                    else
+                        pTag.InnerHtml = item.Content;
+                    ColumnContent += pTag.ToString();
+                }
+                return ColumnContent.ToString();
+            }
+        }
+    }
+}

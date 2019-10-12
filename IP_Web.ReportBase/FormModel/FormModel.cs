@@ -1,4 +1,5 @@
-﻿using IP_Web.Extension.Pagination;
+﻿using IP_Web.Domain.Entities.ReportDefinition;
+using IP_Web.Extension.Pagination;
 using IP_Web.ReportBase.Interface;
 using System.Collections.Generic;
 
@@ -8,7 +9,7 @@ namespace IP_Web.ReportBase.FormModel
     {
         public FormModel()
         {
-            _ValueList = new Dictionary<string, object>();
+            ValueList = new Dictionary<string, object>();
             //FormArgument = new FormInfo();
             //ViewParameter = new FormParameter();
         }
@@ -30,220 +31,41 @@ namespace IP_Web.ReportBase.FormModel
             }
         }
 
-        public T Entity { get; set; }
+        public IDefinitionCollection DefinitionCollection { get; set; }
 
-        //public FormInfo FormArgument { get; set; }
-        //public IFormParameter ViewParameter { get; set; }
-        private string _ControllerName;
+        public T Entity
+        { get; set; }
 
-        private string _FormName;
-        private bool _IsDetialEditForm;
-        private string _EditForm;
-        private string _DisplayForm;
-        private string _FilterForm;
-        private string _DeleteForm;
-        private string _AddNewForm;
-        private string _PrimaryKey;
-        private string _MasterPrimaryKey;
-        private string _DetialPrimaryKey;
-        private int _PageNumber;
-        private int _PageSize;
-        private Dictionary<string, object> _ValueList;
+        public string DeleteForm { get; set; }
 
-        public string DeleteForm
-        {
-            get
-            {
-                return _DeleteForm;
-            }
-            set
-            {
-                _DeleteForm = value;
-            }
-        }
+        public string DisplayForm { get; set; }
 
-        public string DisplayForm
-        {
-            get
-            {
-                return _DisplayForm;
-            }
-            set
-            {
-                _DisplayForm = value;
-            }
-        }
+        public string FilterForm { get; set; }
 
-        public string FilterForm
-        {
-            get
-            {
-                return _FilterForm;
-            }
-            set
-            {
-                _FilterForm = value;
-            }
-        }
+        public string AddNewForm { get; set; }
 
-        public string AddNewForm
-        {
-            get
-            {
-                return _AddNewForm;
-            }
-            set
-            {
-                _AddNewForm = value;
-            }
-        }
+        public string EditForm { get; set; }
 
-        public string EditForm
-        {
-            get
-            {
-                return _EditForm;
-            }
-            set
-            {
-                _EditForm = value;
-            }
-        }
+        public string FormName { get; set; }
 
-        public string FormName
-        {
-            get
-            {
-                return _FormName;
-            }
-            set
-            {
-                _FormName = value;
-            }
-        }
+        public string ControllerName { get; set; }
 
-        public string ControllerName
-        {
-            get
-            {
-                return _ControllerName;
-            }
-            set
-            {
-                _ControllerName = value;
-            }
-        }
+        public bool IsDetialEditForm { get; set; }
 
-        public bool IsDetialEditForm
-        {
-            get
-            {
-                return _IsDetialEditForm;
-            }
-            set
-            {
-                _IsDetialEditForm = value;
-            }
-        }
+        public string PrimaryKey { get; set; }
 
-        public string PrimaryKey
-        {
-            get
-            {
-                return _PrimaryKey;
-            }
-            set
-            {
-                _PrimaryKey = value;
-            }
-        }
+        public string MasterPrimaryKey { get; set; }
 
-        public string MasterPrimaryKey
-        {
-            get
-            {
-                return _MasterPrimaryKey;
-            }
-            set
-            {
-                _MasterPrimaryKey = value;
-            }
-        }
+        public string DetialPrimaryKey { get; set; }
 
-        public string DetialPrimaryKey
-        {
-            get
-            {
-                return _DetialPrimaryKey;
-            }
-            set
-            {
-                _DetialPrimaryKey = value;
-            }
-        }
+        public int PageNumber { get; set; }
 
-        public int PageNumber
-        {
-            get
-            {
-                return _PageNumber;
-            }
-            set
-            {
-                _PageNumber = value;
-            }
-        }
+        public int PageSize { get; set; }
 
-        public int PageSize
-        {
-            get
-            {
-                return _PageSize;
-            }
-            set
-            {
-                _PageSize = value;
-            }
-        }
+        public Dictionary<string, object> ValueList { get; set; }
 
-        public Dictionary<string, object> ValueList
-        {
-            get
-            {
-                return _ValueList;
-            }
-            set
-            {
-                _ValueList = value;
-            }
-        }
+        public string FilterParameters { get; set; }
 
-        private string _FilterParameters;
-
-        public string FilterParameters
-        {
-            get
-            {
-                return _FilterParameters;
-            }
-            set
-            {
-                _FilterParameters = value;
-            }
-        }
-
-        private string _RptType;
-
-        public string RptType
-        {
-            get
-            {
-                return _RptType;
-            }
-            set
-            {
-                _RptType = value;
-            }
-        }
+        public string RptType { get; set; }
     }
 }

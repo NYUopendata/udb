@@ -80,13 +80,28 @@ namespace OpenData.Areas.Backend.Controllers.Verification
           .Select(x => new { x.RPT_SEQ, x.PERIOD_KEY, PERIOD_NAME = x.YEAR + "-" + x.SEMESTER })
           .OrderBy(x => x.RPT_SEQ).AsNoTracking().ToList();
             ViewBag.ComboPeriod = new SelectList(comboPeriod, "PERIOD_KEY", "PERIOD_NAME");
-
+            string[] displayType = { "Current", "Test" };
             var comboReport = ContextManager.GetObjectSet(new SBR_REPORT_DISPLAY(), ContextManager.DataAccessIP)
-            .Where(x => x.ACTIVE.Equals("Y"))
+            .Where(x => x.ACTIVE.Equals("Y") && displayType.Contains(x.DISPLAY_ON_OPENDATA))
            .Select(x => new
            { x.RPT_SEQ, FORM_KEY = x.REPORT_DISPLAY_KEY, FORM_NAME = x.REPORT_NAME })
            .OrderBy(x => x.RPT_SEQ).AsNoTracking().ToList();
             ViewBag.ComboReport = new SelectList(comboReport, "FORM_KEY", "FORM_NAME");
+
+            Dictionary<string, string> stage = new Dictionary<string, string>
+            {
+                { "First", "第一階段" },
+                { "Second", "第二階段" }
+            };
+            ViewBag.comboStage = new SelectList(stage, "Key", "Value");
+
+            Dictionary<string, string> operationMode = new Dictionary<string, string>
+            {
+                { "Processing", "作業中" },
+                { "Finished", "已完成" }
+            };
+            ViewBag.comboOperationMode = new SelectList(operationMode, "Key", "Value");
+
             if (BeforeAddorUpdateResult.InnerResults.Count == 0)
                 BeforeAddorUpdateResult.Success = true;
             return BeforeAddorUpdateResult;

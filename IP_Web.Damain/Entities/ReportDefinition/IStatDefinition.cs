@@ -10,15 +10,17 @@ namespace IP_Web.Domain.Entities.Report
     {
         int Seq { get; set; }
 
-        string EntityID { get; }
+        string EntityID { get; set; }
 
-        string NodeType { get; set; }
+        DefinitionNodeType NodeType { get; set; }
 
         string FaterNode { get; set; }
 
         string Title { get; set; }
 
         string Content { get; set; }
+
+        string Link { get; set; }
 
         List<IStatDefinition> DefinitionList { get; }
     }

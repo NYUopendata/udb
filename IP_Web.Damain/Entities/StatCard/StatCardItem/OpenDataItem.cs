@@ -33,7 +33,7 @@ namespace IP_Web.Domain.Entities.StatCard.StatCardItem
         public IEnumerable<double> NumberList => _numberList;
         private IEnumerable<double> _numberList { get; set; }
 
-        public bool HaveTargetObject { get; set; }
+        public bool IsElementIdExist { get; set; }
         public string UnitOfMeasurement { get; set; }
 
         //public string UnitOfMeasurement => _unitOfMeasurement;
@@ -75,7 +75,7 @@ namespace IP_Web.Domain.Entities.StatCard.StatCardItem
             _populationInfo = new StatCardInfo();
             _analysisList = new List<IStatDataAnalysis>();
             if (!string.IsNullOrEmpty(_currentObjectId))
-                HaveTargetObject = _originSouce.Any(x => x.ObjectId.Equals(_currentObjectId));
+                IsElementIdExist = _originSouce.Any(x => x.ObjectId.Equals(_currentObjectId));
         }
 
         public void CreateCurrentYearSource(int year)

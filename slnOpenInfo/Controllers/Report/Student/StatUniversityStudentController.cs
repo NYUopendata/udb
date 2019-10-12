@@ -8,6 +8,7 @@ using System.Web.Mvc;
 using IP_Web.Service.Report;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -17,8 +18,10 @@ namespace OpenData.Controllers.Report.Student
 
         public StatUniversityStudentController(
             IStatUniversityStudentService statUniversityStudentService
-            , IReadOnlyAppService<StatUniversityStudentViewModel> readOnlyReportService)
-              : base(readOnlyReportService)
+            , IReadOnlyAppService<StatUniversityStudentViewModel> readOnlyReportService
+                        , IStatCardAppService<StatUniversityStudentViewModel> statCardAppService
+            )
+              : base(readOnlyReportService, statCardAppService)
         {
             _statUniversityStudentService = statUniversityStudentService;
         }

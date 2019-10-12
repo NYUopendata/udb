@@ -431,6 +431,7 @@
     <Compile Include="Helpers\Config\Log.cs" />
     <Compile Include="Helpers\CSRFHelper.cs" />
     <Compile Include="Helpers\ListHelper.cs" />
+    <Compile Include="Helpers\UI\DefinitionTable\DefinitionTableExtension.cs" />
     <Compile Include="Helpers\UI\Editor\HtmlHelperExtensions.cs" />
     <Compile Include="Helpers\UI\Menu\MvcMenuExtension.cs" />
     <Compile Include="Helpers\UI\Pagination\Pager.cs" />

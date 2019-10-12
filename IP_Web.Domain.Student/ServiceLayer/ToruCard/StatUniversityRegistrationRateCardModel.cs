@@ -17,7 +17,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ToruCard
 
         public void WithdrawalMechanismSpec()
         {
-            CloseMechanism mechanism = new CloseMechanism(OrigenalSampleSource, CurrentObjectId);
+            CloseMechanism mechanism = new CloseMechanism(OrigenalPopulation, CurrentObjectId);
             base.AlertMessage = mechanism.TwoConsecutiveYearsNotReach60Percent();
         }
 

@@ -7,6 +7,9 @@ using System.Collections.Generic;
 using System.Linq;
 using IP_Web.Domain.Student.ServiceLayer.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
+using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Student.ServiceLayer.ToruCard;
+using IP_Web.Domain.Entities.StatCard.Sample;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -83,6 +86,33 @@ namespace IP_Web.Domain.Student.ServiceLayer
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.SORTING_CODE);
             return _FilterResult;
+        }
+
+        public StatCardModel BuildSampleData(IEnumerable<StatUniversityStudentViewModel> source, string objectId)
+        {
+            var sumList = source
+                          .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                          .SelectMany(m => new List<OpenDataSampleData>()
+                          {
+                                                  new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Total",Total=m.Sum(x => x.D_6_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Male",Total=m.Sum(x => x.D_7_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Female",Total=m.Sum(x => x.D_8_COUNT) },
+                          })
+                          .ToList().OrderBy(p => p.Total);
+
+            StatStudentCardModel card = new StatStudentCardModel(sumList, objectId);
+            card.ReportName = "在學學生數";
+            card.UnitOfMeasurement = "人";
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "總計", "人");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Male")), objectId, "男生", "人");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Female")), objectId, "女生", "人");
+            //string[] eduSystemList = sumList.Select(x => x.ItemType).Distinct().ToArray();
+            //foreach (string eduSystem in eduSystemList)
+            //{
+            //    card.AddSampleData(sumList.Where(x => x.ItemType.Equals(eduSystem)), objectId, eduSystem, "人");
+            //}
+
+            return card;
         }
     }
 }

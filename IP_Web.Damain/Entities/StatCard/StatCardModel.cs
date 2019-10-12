@@ -16,18 +16,20 @@ namespace IP_Web.Domain.Entities.StatCard
             _sampleList = new List<ISataCardItem>();
         }
 
-        public StatCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId)
+        public StatCardModel(IEnumerable<IOpenDataSampleData> population, string elementId)
         {
             _sampleList = new List<ISataCardItem>();
-            OrigenalSampleSource = origenalSampleSource;
-            _currentObjectId = objectId;
-            if (OrigenalSampleSource != null)
-                if (OrigenalSampleSource.Any(x => x.ObjectId.Equals(_currentObjectId))) HaveTargetData = true;
-            CurrentPeriod = OrigenalSampleSource.Max(x => x.Year);
+            OrigenalPopulation = population;
+            _elementId = elementId;
+            if (population != null && population.Count() > 0)
+            {
+                if (population.Any(x => x.ObjectId.Equals(_elementId))) HaveTargetData = true;
+                CurrentPeriod = OrigenalPopulation.Max(x => x.Year);
+            }
         }
 
-        public string CurrentObjectId => _currentObjectId;
-        private string _currentObjectId { get; set; }
+        public string CurrentObjectId => _elementId;
+        private string _elementId { get; set; }
         public string AlertMessage { get; set; }
 
         public string CardTitle
@@ -55,7 +57,7 @@ namespace IP_Web.Domain.Entities.StatCard
         private StatCardType _cardType { get; set; }
         private List<ISataCardItem> _sampleList { get; set; }
         public List<ISataCardItem> SampleList => _sampleList;
-        public IEnumerable<IOpenDataSampleData> OrigenalSampleSource { get; set; }
+        public IEnumerable<IOpenDataSampleData> OrigenalPopulation { get; set; }
         public bool UnableToSummary { get; set; }
 
         public void AddSampleData(IEnumerable<IOpenDataSampleData> sample, string objectId)

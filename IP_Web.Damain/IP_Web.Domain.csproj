@@ -63,6 +63,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class1.cs" />
+    <Compile Include="Entities\ReportDefinition\EnumerableExtensions.cs" />
+    <Compile Include="Entities\ReportDefinition\OpenDataDefinitionExtensions.cs" />
+    <Compile Include="Entities\ReportDefinition\DefinitionCollection.cs" />
     <Compile Include="Entities\StatCard\Interface\ICardInfo.cs" />
     <Compile Include="Entities\StatCard\Sample\Interface\IOpenDataSampleData.cs" />
     <Compile Include="Entities\StatCard\StatCardItem\Interface\IAnalysisCalculateItem.cs" />
@@ -93,7 +96,7 @@
     <Compile Include="Entities\Functions\Function.cs" />
     <Compile Include="Entities\PeriodOrder\Period.cs" />
     <Compile Include="Entities\ReportDefinition\IStatDefinition.cs" />
-    <Compile Include="Entities\ReportDefinition\ReportDefinition.cs" />
+    <Compile Include="Entities\ReportDefinition\OpenDataDefinition.cs" />
     <Compile Include="Entities\ReportDefinition\StatDefinition.cs" />
     <Compile Include="Entities\Report\ReportColumnSetting.cs" />
     <Compile Include="Entities\Report\ReportData.cs" />
