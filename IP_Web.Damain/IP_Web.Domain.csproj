@@ -64,7 +64,7 @@
   <ItemGroup>
     <Compile Include="Class1.cs" />
     <Compile Include="Entities\ReportDefinition\EnumerableExtensions.cs" />
-    <Compile Include="Entities\ReportDefinition\OpenDataDefinitionExtensions.cs" />
+    <Compile Include="Entities\ReportDefinition\DefinitionExtensions.cs" />
     <Compile Include="Entities\ReportDefinition\DefinitionCollection.cs" />
     <Compile Include="Entities\StatCard\Interface\ICardInfo.cs" />
     <Compile Include="Entities\StatCard\Sample\Interface\IOpenDataSampleData.cs" />
