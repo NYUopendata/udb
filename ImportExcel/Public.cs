@@ -77,6 +77,20 @@ WHERE  SD.SCHOOL_SYSTEM='{0}'", Detid);
             return eduSystem;
         }
 
+        public static StatEduSystem GetStatSchoolSystembyName(string DetName)
+        {
+            StatEduSystem eduSystem = new StatEduSystem();
+            string SQL = string.Format(@"SELECT * FROM SYS_SYSTEM_DET SD
+WHERE  SD.SYSTEM_NAME='{0}'", DetName);
+            DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
+            if (dt.Rows.Count > 0)
+            {
+                eduSystem.Dns = dt.Rows[0]["DNS"].ToString().Trim();
+                eduSystem.Level = dt.Rows[0]["LV"].ToString().Trim();
+            }
+            return eduSystem;
+        }
+
         public static string GetSchoolSystembyDataBaseCode(string DataBaseCode)
         {
             string key = string.Empty;

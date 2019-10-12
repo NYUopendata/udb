@@ -136,7 +136,7 @@ namespace ImportExcel.OpenData
                         break;
                     string cellValue = dataFormatter.FormatCellValue(cell).Trim();
                     string HeaderValue = iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim();
-                    SirdImportFormatby108(HeaderValue, cellValue, ref objRequirement);
+                    SirdImportFormatbyHedb108(HeaderValue, cellValue, ref objRequirement);
                 }
 
                 #endregion Cell填值
@@ -172,8 +172,8 @@ namespace ImportExcel.OpenData
                     dr["RPT_MST_KEY"] = data.RPT_MST_KEY;
                     dr["DATA_SOURCE"] = data.DATA_SOURCE;
                     dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
-                    dr["DEPARTMENT_ID"] = data.DEPARTMENT_ID;
-                    dr["DEPARTMENT_NAME"] = data.DEPARTMENT_NAME;
+                    dr["DEPARTMENT_ID"] = data.DEPARTMENT_ID == null ? "-" : data.DEPARTMENT_ID; ;
+                    dr["DEPARTMENT_NAME"] = data.DEPARTMENT_NAME == null ? "-" : data.DEPARTMENT_NAME; ;
                     dr["LEVEL"] = data.LEVEL == null ? "-" : data.LEVEL;
                     dr["DNS"] = data.DNS == null ? "-" : data.DNS; ;
                     dr["NATION"] = data.NATION == null ? "-" : data.NATION;
@@ -522,7 +522,7 @@ namespace ImportExcel.OpenData
 
         public string status { get; set; }
 
-        public void SirdImportFormatby108(string headerValue, string cellValue, ref STAT_FOREIGN_STUDENT_STATISTICS objRequirement)
+        public void SirdImportFormatbyHedb108(string headerValue, string cellValue, ref STAT_FOREIGN_STUDENT_STATISTICS objRequirement)
         {
             //string status = "-";
             if (headerValue == "學年度")
@@ -546,6 +546,14 @@ namespace ImportExcel.OpenData
                 objRequirement.DNS = eduSystem.Dns;
                 objRequirement.LEVEL = eduSystem.Level;
             }
+
+            if (headerValue.Trim() == "學制名稱")
+            {
+                StatEduSystem eduSystem = Public.GetStatSchoolSystembyName(cellValue.ToString());
+                objRequirement.DNS = eduSystem.Dns;
+                objRequirement.LEVEL = eduSystem.Level;
+            }
+
             if (headerValue.Trim() == "身份類別")
             {
                 switch (cellValue)
@@ -560,6 +568,14 @@ namespace ImportExcel.OpenData
 
                     case "港澳生":
                         status = "Hk";
+                        break;
+
+                    case "外國學生":
+                        status = "Foreign";
+                        break;
+
+                    case "外國學生(雙聯學制)":
+                        status = "Foreign";
                         break;
                 }
                 //objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = status });
@@ -589,6 +605,31 @@ namespace ImportExcel.OpenData
                     COUNT = int.Parse(cellValue.ToString())
                 });
             }
+
+            if (headerValue.Trim() == "畢業生人數-男")
+            {
+                objRequirement.DetialStudentList.Add(new StatStudent
+                {
+                    STUDENT_STATUS = status,
+                    ADMISSION = "-",
+                    GRADE = StudentStatus,
+                    GENDER = Public.Gender.Male.ToString(),
+                    COUNT = int.Parse(cellValue.ToString())
+                });
+            }
+
+            if (headerValue.Trim() == "畢業生人數-女")
+            {
+                objRequirement.DetialStudentList.Add(new StatStudent
+                {
+                    STUDENT_STATUS = status,
+                    ADMISSION = "-",
+                    GRADE = StudentStatus,
+                    GENDER = Public.Gender.Male.ToString(),
+                    COUNT = int.Parse(cellValue.ToString())
+                });
+            }
+
             //依就學辦法來臺男	依就學辦法來臺女	依一般升學管道就學者男	依一般升學管道就學者女	境外專班外國畢業學生人數男	境外專班外國畢業學生人數女	在臺雙聯學制外國畢業學生人數男	在臺雙聯學制外國畢業學生人數女
             if (headerValue.Trim() == "依就學辦法來臺男")
             {
