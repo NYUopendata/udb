@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using IP_Web.Domain.Entities.ReportDefinition;
+using IP_Web.Domain.Entities.ReportDefinition.Interface;
 using IP_Web.Domain.Helper.MemoryCache;
 using IP_Web.Domain.Repository.Interface;
 using IP_Web.Domain.Service.Interface;
@@ -43,7 +45,7 @@ namespace IP_Web.Domain.Service.Report
         }
     }
 
-    public abstract class ReadOnlyReportService<TViewModel, TEntity> : IReadOnlyService<TViewModel, TEntity>, IReadOnlyReportService<TViewModel>, IReportBaseSetting, IReportExport, IReportAuditInfo
+    public abstract class ReadOnlyReportService<TViewModel, TEntity> : IReadOnlyService<TViewModel, TEntity>, IReadOnlyReportService<TViewModel>, IReportBaseSetting, IReportExport, IReportAuditInfo, IReportDefinitionCollection
     where TEntity : class
     {
         public IReadOnlyRepository<TEntity> Repository { get; }
@@ -59,7 +61,19 @@ namespace IP_Web.Domain.Service.Report
 
         public abstract string ExportSheetFormName { get; }
 
-        public abstract string[] ExportStatisticalDefinition(bool IsAuthenticated);
+        public IDefinitionCollection DefinitionCollection { get; }
+
+        public virtual string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        {
+            string version = string.Empty;
+            List<string> definitions = new List<string>();
+            version = "Current";
+            if (IsAuthenticated)
+                if (DefinitionCollection.VersionList.Keys.Contains("Test"))
+                    version = "Test";
+            DefinitionCollection.ExportDefinition(DefinitionCollection.GetVersion(version), ref definitions);
+            return definitions.ToArray();
+        }
 
         public abstract string[] ExportSheetColumn(bool IsAuthenticated);
 
@@ -72,6 +86,18 @@ namespace IP_Web.Domain.Service.Report
                 cfg.CreateMap<TViewModel, TEntity>();
             });
             Repository = repository;
+        }
+
+        public ReadOnlyReportService(IReadOnlyRepository<TEntity> repository, IDefinitionCollection definitionCollection)
+        {
+            Mapper.Initialize(cfg =>
+            {
+                cfg.CreateMissingTypeMaps = true;
+                cfg.CreateMap<TEntity, TViewModel>();
+                cfg.CreateMap<TViewModel, TEntity>();
+            });
+            Repository = repository;
+            DefinitionCollection = definitionCollection;
         }
 
         public IEnumerable<TViewModel> AddCondition(Expression<Func<TViewModel, bool>> Column)

@@ -63,6 +63,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class1.cs" />
+    <Compile Include="Entities\ReportColumn\Interface\IReportColumn.cs" />
     <Compile Include="Entities\ReportDefinition\EnumerableExtensions.cs" />
     <Compile Include="Entities\ReportDefinition\DefinitionExtensions.cs" />
     <Compile Include="Entities\ReportDefinition\DefinitionCollection.cs" />

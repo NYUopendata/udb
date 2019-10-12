@@ -1,5 +1,4 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Entities.ReportDefinition;
 using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.Helper.PageParameter;
@@ -18,21 +17,11 @@ namespace IP_Web.Domain.Student.ServiceLayer
     public class StatStudentService : ReadOnlyReportService<StatStudentViewModel, OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW>
         , IStatStudentService
     {
-        public IDefinitionCollection DefinitionCollection { get; }
-
         public StatStudentService(
             IStatStudent statStudent
             , StatStudentDefinitionCollection StatStudentDefinitionCollection
-            ) : base(statStudent)
+            ) : base(statStudent, StatStudentDefinitionCollection)
         {
-            DefinitionCollection = StatStudentDefinitionCollection;
-        }
-
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-        {
-            List<string> definitions = new List<string>();
-            DefinitionCollection.ExportDefinition(DefinitionCollection.GetVersion("Current"), ref definitions);
-            return definitions.ToArray();
         }
 
         public override string[] ExportSheetHeader(string FormName)
