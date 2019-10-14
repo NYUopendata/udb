@@ -24,7 +24,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdIndustryCooperativeResearchProjectRatioViewModel>), typeof(ReadOnlyAppReportService<SirdIndustryCooperativeResearchProjectRatioViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdIndustryCooperativeResearchProjectRatioViewModel>), typeof(SirdIndustryCooperativeResearchProjectRatioService));
 
+            container.RegisterType<ISirdIndustryCooperativeResearchProject, SirdIndustryCooperativeResearchProject>();
             container.RegisterType<ISirdIndustryCooperativeResearchProjectService, SirdIndustryCooperativeResearchProjectService>();
+            container.RegisterType<SirdIndustryCooperativeResearchProjectDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdIndustryCooperativeResearchProjectViewModel>), typeof(ReadOnlyAppReportService<SirdIndustryCooperativeResearchProjectViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdIndustryCooperativeResearchProjectViewModel>), typeof(SirdIndustryCooperativeResearchProjectService));
 
