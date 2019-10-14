@@ -133,6 +133,7 @@
     <Compile Include="ServiceLayer\StatDefinition\SirdEmplotmentCounselorDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdRegularTeacherClassHourDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdUniversityFullTeacherLvUpAndRateDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\SirdUniversityOutsideTeacherAndRateDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdUniversityRegularTeacherClassHourDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatForeignTeacherDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatPartTimeDefinitionCollection.cs" />
