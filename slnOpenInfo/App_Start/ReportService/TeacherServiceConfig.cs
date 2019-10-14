@@ -56,14 +56,19 @@ namespace OpenData.App_Start.ReportService
 
             container.RegisterType<ISirdRegularTeacherClassHour, SirdRegularTeacherClassHour>();
             container.RegisterType<ISirdRegularTeacherClassHourService, SirdRegularTeacherClassHourService>();
+            container.RegisterType<SirdRegularTeacherClassHourDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdRegularTeacherClassHourViewModel>), typeof(ReadOnlyAppReportService<SirdRegularTeacherClassHourViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdRegularTeacherClassHourViewModel>), typeof(SirdRegularTeacherClassHourService));
 
+            container.RegisterType<ISirdUniversityRegularTeacherClassHour, SirdUniversityRegularTeacherClassHour>();
             container.RegisterType<ISirdUniversityRegularTeacherClassHourService, SirdUniversityRegularTeacherClassHourService>();
+            container.RegisterType<SirdUniversityRegularTeacherClassHourDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdUniversityRegularTeacherClassHourViewModel>), typeof(ReadOnlyAppReportService<SirdUniversityRegularTeacherClassHourViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityRegularTeacherClassHourViewModel>), typeof(SirdUniversityRegularTeacherClassHourService));
 
+            container.RegisterType<IStatUniversityTeacherStudentRatio, StatUniversityTeacherStudentRatio>();
             container.RegisterType<IStatUniversityTeacherStudentRatioService, StatUniversityTeacherStudentRatioService>();
+            container.RegisterType<StatUniversityTeacherStudentRatioDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<StatUniversityTeacherStudentRatioViewModel>), typeof(ReadOnlyAppReportService<StatUniversityTeacherStudentRatioViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatUniversityTeacherStudentRatioViewModel>), typeof(StatUniversityTeacherStudentRatioService));
 
