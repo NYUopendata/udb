@@ -102,6 +102,7 @@
     <Compile Include="ServiceLayer\SirdRegularTeacherSurveyProjectFundsService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityFullTeacherAndForeignExpertAcadExchangeService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityRegularTeacherActivitiesService.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\SirdIndustryCooperativeResearchProjectRatioDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdIndustryCooperativeResearchProjectCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdIndustryCooperativeResearchProjectRatioCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdIntellectualPropertyUseCardModel.cs" />
@@ -141,6 +142,7 @@
       <Version>6.2.0</Version>
     </PackageReference>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

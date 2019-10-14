@@ -1,5 +1,8 @@
-﻿using IP_Web.Domain.Research.ServiceLayer;
+﻿using IP_Web.Domain.Research.OpenData;
+using IP_Web.Domain.Research.OpenData.Interface;
+using IP_Web.Domain.Research.ServiceLayer;
 using IP_Web.Domain.Research.ServiceLayer.Interface;
+using IP_Web.Domain.Research.ServiceLayer.StatDefinition;
 using IP_Web.Domain.Research.ServiceLayer.ViewModel;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report;
@@ -15,7 +18,9 @@ namespace OpenData.App_Start.ReportService
     {
         public static void RegisterService(IUnityContainer container)
         {
+            container.RegisterType<ISirdIndustryCooperativeResearchProjectRatio, SirdIndustryCooperativeResearchProjectRatio>();
             container.RegisterType<ISirdIndustryCooperativeResearchProjectRatioService, SirdIndustryCooperativeResearchProjectRatioService>();
+            container.RegisterType<SirdIndustryCooperativeResearchProjectRatioDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdIndustryCooperativeResearchProjectRatioViewModel>), typeof(ReadOnlyAppReportService<SirdIndustryCooperativeResearchProjectRatioViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdIndustryCooperativeResearchProjectRatioViewModel>), typeof(SirdIndustryCooperativeResearchProjectRatioService));
 
