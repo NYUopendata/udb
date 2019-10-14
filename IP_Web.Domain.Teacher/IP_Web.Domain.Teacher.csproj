@@ -129,6 +129,7 @@
     <Compile Include="ServiceLayer\SirdUniversityUnqualifiedAcadDirectorService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityRegularTeacherClassHourService.cs" />
     <Compile Include="ServiceLayer\StatDefinition\MoePrivateUniversityInsideRegularTeacherPayAndRateDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\MoeUniversityOutsideRegularTeacherPayAndRateDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdEmplotmentCounselorDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdRegularTeacherClassHourDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdUniversityFullTeacherLvUpAndRateDefinitionCollection.cs" />

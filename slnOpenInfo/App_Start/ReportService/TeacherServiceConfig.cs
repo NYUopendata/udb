@@ -96,7 +96,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel>), typeof(ReadOnlyAppReportService<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel>), typeof(MoePrivateUniversityInsideRegularTeacherPayAndRateService));
 
+            container.RegisterType<IMoeUniversityOutsideRegularTeacherPayAndRate, MoeUniversityOutsideRegularTeacherPayAndRate>();
             container.RegisterType<IMoeUniversityOutsideRegularTeacherPayAndRateService, MoeUniversityOutsideRegularTeacherPayAndRateService>();
+            container.RegisterType<MoeUniversityOutsideRegularTeacherPayAndRateDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<MoeUniversityOutsideRegularTeacherPayAndRateViewModel>), typeof(ReadOnlyAppReportService<MoeUniversityOutsideRegularTeacherPayAndRateViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<MoeUniversityOutsideRegularTeacherPayAndRateViewModel>), typeof(MoeUniversityOutsideRegularTeacherPayAndRateService));
 
