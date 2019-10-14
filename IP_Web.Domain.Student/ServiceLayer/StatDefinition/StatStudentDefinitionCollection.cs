@@ -22,7 +22,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition() { Title = "學校名稱：", Seq = 4, NodeType = DefinitionNodeType.Root, Content = "係指【學校校名】。" },
                 new OpenDataDefinition() { Title = "系所名稱：", Seq = 5, NodeType = DefinitionNodeType.Root, Content = "係指【學校系、所、學位學程】之名稱。" },
                 new OpenDataDefinition()
-                .BuildRootNode(6, DefinitionNodeType.Root, "學制班別：", "係指【學年度】為篩選條件。")
+                .BuildRootNode(6, DefinitionNodeType.Root, "學制班別：", "")
                 .AddSubDefinition(7, DefinitionNodeType.Sub, "1.	係指【二專(日間)、二專(進修)、五專(含七)、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班、附設進院、附設進專】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。")
                 .AddSubDefinition(8, DefinitionNodeType.Sub, "2.	本表「五專(含七)」包括五專及七年一貫制，其中「七年一貫」係指：")
                 .AddSelectedSubDefinition("學制班別：-8", 9, DefinitionNodeType.Sub, "(1)	藝術大學藝術類科「七年一貫」學制之前3年(後四年歸屬為「大學四年制」)。")
