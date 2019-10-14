@@ -1,5 +1,4 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Teacher.OpenData;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using System.Collections.Generic;
