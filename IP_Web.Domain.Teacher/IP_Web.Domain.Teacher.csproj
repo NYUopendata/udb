@@ -128,6 +128,7 @@
     <Compile Include="ServiceLayer\SirdUniversityRegularResearchersService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityUnqualifiedAcadDirectorService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityRegularTeacherClassHourService.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\StatForeignTeacherDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatPartTimeDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatRegularTeacherDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatUniversityPartTimeTeacherDefinitionCollection.cs" />

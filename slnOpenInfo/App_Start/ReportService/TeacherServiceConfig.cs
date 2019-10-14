@@ -42,7 +42,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<StatUniversityPartTimeTeacherViewModel>), typeof(ReadOnlyAppReportService<StatUniversityPartTimeTeacherViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatUniversityPartTimeTeacherViewModel>), typeof(StatUniversityPartTimeTeacherService));
 
+            container.RegisterType<IStatForeignTeacher, StatForeignTeacher>();
             container.RegisterType<IStatForeignTeacherService, StatForeignTeacherService>();
+            container.RegisterType<StatForeignTeacherDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<StatForeignTeacherViewModel>), typeof(ReadOnlyAppReportService<StatForeignTeacherViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatForeignTeacherViewModel>), typeof(StatForeignTeacherService));
 
