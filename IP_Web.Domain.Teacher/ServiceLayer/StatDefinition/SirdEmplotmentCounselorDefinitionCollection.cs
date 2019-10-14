@@ -16,10 +16,10 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
             {
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
                 new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"學年度",OpenDataShardDefinition.AcademicYearDescription),
-                new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"學期",OpenDataShardDefinition.SemesterDescription),
-                new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription),
-                new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
-                new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
+                new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"學期",OpenDataShardDefinition.SemesterDescription),
+                new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription),
+                new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
+                new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
                 new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root,"輔導人員數：","")
                 .AddSubDefinition(7,DefinitionNodeType.Sub,"1.	輔導人員：係指學校聘任「具專業證照」之【專任；兼任】輔導人員(以「員額」統計)，其工作內容主要以輔助、引導、扶助、幫助學生為主，其中：")
                 .AddSelectedSubDefinition("輔導人員數：-7",8,DefinitionNodeType.Sub,"(1) 輔導人員具專業證照：係指經國家考試合格，取得諮商輔導、心理及社工等相關專業證照者(例如心理師證照、社工師證照…等)。")
