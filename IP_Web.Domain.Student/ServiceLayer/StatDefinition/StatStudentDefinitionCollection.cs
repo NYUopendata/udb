@@ -1,5 +1,4 @@
-﻿using DefinitionExtensionMethods;
-using IP_Web.Domain.Entities.Report;
+﻿using IP_Web.Domain.Entities.Report;
 using IP_Web.Domain.Entities.ReportDefinition;
 using System;
 using System.Collections.Generic;
