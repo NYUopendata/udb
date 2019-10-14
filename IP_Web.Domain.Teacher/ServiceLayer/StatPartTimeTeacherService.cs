@@ -11,12 +11,15 @@ using System.Web;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Entities.StatCard.Sample;
+using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
     public class StatPartTimeTeacherService : ReadOnlyReportService<StatPartTimeTeacherViewModel, OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW>, IStatPartTimeTeacherService
     {
-        public StatPartTimeTeacherService() : base(new StatPartTimeTeacher())
+        public StatPartTimeTeacherService(
+            StatPartTimeDefinitionCollection statPartTimeDefinitionCollection
+            ) : base(new StatPartTimeTeacher(), statPartTimeDefinitionCollection)
         {
         }
 
