@@ -84,7 +84,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdUniversityFullTeacherLvUpAndRateViewModel>), typeof(ReadOnlyAppReportService<SirdUniversityFullTeacherLvUpAndRateViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityFullTeacherLvUpAndRateViewModel>), typeof(SirdUniversityFullTeacherLvUpAndRateService));
 
+            container.RegisterType<ISirdEmplotmentCounselor, SirdEmplotmentCounselor>();
             container.RegisterType<ISirdEmplotmentCounselorService, SirdEmplotmentCounselorService>();
+            container.RegisterType<SirdEmplotmentCounselorDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdEmplotmentCounselorViewModel>), typeof(ReadOnlyAppReportService<SirdEmplotmentCounselorViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdEmplotmentCounselorViewModel>), typeof(SirdEmplotmentCounselorService));
 
