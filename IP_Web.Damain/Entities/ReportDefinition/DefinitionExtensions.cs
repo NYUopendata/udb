@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DefinitionExtensionMethods
+namespace IP_Web.Domain.Entities.ReportDefinition
 {
     public static class DefinitionExtensions
     {
