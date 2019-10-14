@@ -1,19 +1,5 @@
-using IP_Web.Domain.Finance.ServiceLayer;
-using IP_Web.Domain.Finance.ServiceLayer.Interface;
-using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
-using IP_Web.Domain.Research.ServiceLayer;
-using IP_Web.Domain.Research.ServiceLayer.Interface;
-using IP_Web.Domain.Research.ServiceLayer.ViewModel;
-using IP_Web.Domain.School.ServiceLayer;
-using IP_Web.Domain.School.ServiceLayer.Interface;
-using IP_Web.Domain.School.ServiceLayer.ViewModel;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Domain.Service.Report;
-using IP_Web.Domain.Student.OpenData;
-using IP_Web.Domain.Student.OpenData.Interface;
-using IP_Web.Domain.Student.ServiceLayer;
-using IP_Web.Domain.Student.ServiceLayer.Interface;
-using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using IP_Web.Service.Report;
 using IP_Web.Service.Report.Interface;
 using IP_Web.Service.ReportBase;
@@ -33,7 +19,6 @@ using Unity.Lifetime;
 using Unity.Mvc5;
 using IP_Web.Extension.Password.Interface;
 using IP_Web.Extension;
-using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 using OpenData.App_Start.ReportService;
 
 namespace OpenData
@@ -59,7 +44,6 @@ namespace OpenData
             container.RegisterSingleton<IAreaSchoolService, AreaSchoolService>();
             container.RegisterSingleton<IEduSystemService, EduSystemService>();
             container.RegisterSingleton<IUniversitybyEduSystemService, UniversitybyEduSystemService>();
-            container.RegisterType<IStatUniversityRegistrationRateService, StatUniversityRegistrationRateService>();
             container.RegisterSingleton<IUniversitybyISCEDService, UniversitybyISCEDService>();
             container.RegisterType<IReportOperatorService, ReportOperatorService>(TypeLifetime.Scoped);
             container.RegisterType<IReportDisplayService, ReportDisplayService>(TypeLifetime.Scoped);

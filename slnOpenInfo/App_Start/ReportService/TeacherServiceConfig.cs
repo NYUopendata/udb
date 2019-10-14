@@ -18,7 +18,9 @@ namespace OpenData.App_Start.ReportService
     {
         public static void RegisterService(IUnityContainer container)
         {
+            container.RegisterType<IStatRegularTeacher, StatRegularTeacher>();
             container.RegisterType<IStatRegularTeacherService, StatRegularTeacherService>();
+            container.RegisterType<StatRegularTeacherDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<StatRegularTeacherViewModel>), typeof(ReadOnlyAppReportService<StatRegularTeacherViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatRegularTeacherViewModel>), typeof(StatRegularTeacherService));
 
@@ -32,7 +34,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<StatPartTimeTeacherViewModel>), typeof(ReadOnlyAppReportService<StatPartTimeTeacherViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatPartTimeTeacherViewModel>), typeof(StatPartTimeTeacherService));
 
+            container.RegisterType<IStatUniversityPartTimeTeacher, StatUniversityPartTimeTeacher>();
             container.RegisterType<IStatUniversityPartTimeTeacherService, StatUniversityPartTimeTeacherService>();
+            container.RegisterType<StatUniversityPartTimeTeacherDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<StatUniversityPartTimeTeacherViewModel>), typeof(ReadOnlyAppReportService<StatUniversityPartTimeTeacherViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatUniversityPartTimeTeacherViewModel>), typeof(StatUniversityPartTimeTeacherService));
 
