@@ -15,7 +15,8 @@ namespace IP_Web.Domain.Entities.ReportDefinition
 
         public static string UnitNameDescription => "係指【學校院、系、所、學位學程、行政單位部門、處、室、各中心】之名稱。";
         public static string DepartmentNameDescription => "係指【學校系、所、學位學程】之名稱。";
-
+        public static string CollegeDescription => "係指學校經教育部核定之【學院名稱】。";
+        
         public static string EduSystemDescription => "係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班、附設進院、附設進專】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。";
     }
 }
