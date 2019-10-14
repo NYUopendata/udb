@@ -7,12 +7,15 @@ using System.Linq;
 using IP_Web.Domain.Teacher.ServiceLayer.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Service.Report;
+using IP_Web.Domain.Teacher.OpenData.Interface;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
     public class SirdRegularTeacherClassHourService : ReadOnlyReportService<SirdRegularTeacherClassHourViewModel, OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW>, ISirdRegularTeacherClassHourService
     {
-        public SirdRegularTeacherClassHourService() : base(new SirdRegularTeacherClassHour())
+        public SirdRegularTeacherClassHourService(
+            ISirdRegularTeacherClassHour sirdRegularTeacherClassHour
+            ) : base(sirdRegularTeacherClassHour)
         {
         }
 
