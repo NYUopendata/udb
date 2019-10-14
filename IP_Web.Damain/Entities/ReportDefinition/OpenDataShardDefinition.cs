@@ -1,0 +1,21 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace IP_Web.Domain.Entities.ReportDefinition
+{
+    public class OpenDataShardDefinition
+    {
+        public static string AcademicYearDescription => "係指【學年度】為篩選條件。";
+        public static string BuildTypeDescription => "係指【公立、私立】大學校院等分類。";
+        public static string UniversityTypeDescription => "係指【一般大學、技專校院、宗教研修學院】等。";
+        public static string UniversityNameDescription => "係指【學校校名】。";
+
+        public static string UnitNameDescription => "係指【學校院、系、所、學位學程、行政單位部門、處、室、各中心】之名稱。";
+        public static string DepartmentNameDescription => "係指【學校系、所、學位學程】之名稱。";
+
+        public static string EduSystemDescription => "係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班、附設進院、附設進專】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。";
+    }
+}

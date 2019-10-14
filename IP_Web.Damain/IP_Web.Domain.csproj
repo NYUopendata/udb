@@ -68,6 +68,7 @@
     <Compile Include="Entities\ReportDefinition\DefinitionExtensions.cs" />
     <Compile Include="Entities\ReportDefinition\DefinitionCollection.cs" />
     <Compile Include="Entities\ReportDefinition\interface\IReportDefinitionCollection.cs" />
+    <Compile Include="Entities\ReportDefinition\OpenDataShardDefinition.cs" />
     <Compile Include="Entities\StatCard\Interface\ICardInfo.cs" />
     <Compile Include="Entities\StatCard\Sample\Interface\IOpenDataSampleData.cs" />
     <Compile Include="Entities\StatCard\StatCardItem\Interface\IAnalysisCalculateItem.cs" />
