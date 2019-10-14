@@ -1,0 +1,79 @@
+﻿using IP_Web.Domain.School.ServiceLayer;
+using IP_Web.Domain.School.ServiceLayer.Interface;
+using IP_Web.Domain.School.ServiceLayer.ViewModel;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using Unity;
+
+namespace OpenData.App_Start.ReportService
+{
+    public class SchoolServiceConfig
+    {
+        public static void RegisterService(IUnityContainer container)
+        {
+            container.RegisterType<ISirdSchoolFeesChargesStandardsService, SirdSchoolFeesChargesStandardsService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdSchoolFeesChargesStandardsViewModel>), typeof(ReadOnlyAppReportService<SirdSchoolFeesChargesStandardsViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdSchoolFeesChargesStandardsViewModel>), typeof(SirdSchoolFeesChargesStandardsService));
+
+            container.RegisterType<ISirdTuitionTollCollegeService, SirdTuitionTollCollegeService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdTuitionTollCollegeViewModel>), typeof(ReadOnlyAppReportService<SirdTuitionTollCollegeViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdTuitionTollCollegeViewModel>), typeof(SirdTuitionTollCollegeService));
+
+            container.RegisterType<ISirdRequiredElectiveSubjectEarnService, SirdRequiredElectiveSubjectEarnService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdRequiredElectiveSubjectEarnViewModel>), typeof(ReadOnlyAppReportService<SirdRequiredElectiveSubjectEarnViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdRequiredElectiveSubjectEarnViewModel>), typeof(SirdRequiredElectiveSubjectEarnService));
+
+            container.RegisterType<ISirdGraduateEarnService, SirdGraduateEarnService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdGraduateEarnViewModel>), typeof(ReadOnlyAppReportService<SirdGraduateEarnViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdGraduateEarnViewModel>), typeof(SirdGraduateEarnService));
+
+            container.RegisterType<ISirdCoursesAndRatioService, SirdCoursesAndRatioService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdCoursesAndRatioViewModel>), typeof(ReadOnlyAppReportService<SirdCoursesAndRatioViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdCoursesAndRatioViewModel>), typeof(SirdCoursesAndRatioService));
+
+            container.RegisterType<IStatLibaryService, StatLibaryService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatLibaryViewModel>), typeof(ReadOnlyAppReportService<StatLibaryViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatLibaryViewModel>), typeof(StatLibaryService));
+
+            container.RegisterType<IStatLibaryBookInforMationFundingService, StatLibaryBookInforMationFundingService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatLibaryBookInforMationFundingViewModel>), typeof(ReadOnlyAppReportService<StatLibaryBookInforMationFundingViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatLibaryBookInforMationFundingViewModel>), typeof(StatLibaryBookInforMationFundingService));
+
+            container.RegisterType<IStatSchoolBuildingsAndAreaService, StatSchoolBuildingsAndAreaService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatSchoolBuildingsAndAreaViewModel>), typeof(ReadOnlyAppReportService<StatSchoolBuildingsAndAreaViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatSchoolBuildingsAndAreaViewModel>), typeof(StatSchoolBuildingsAndAreaService));
+
+            container.RegisterType<IStatStudentDormitoryService, StatStudentDormitoryService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatStudentDormitoryViewModel>), typeof(ReadOnlyAppReportService<StatStudentDormitoryViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatStudentDormitoryViewModel>), typeof(StatStudentDormitoryService));
+
+            container.RegisterType<IStatAccommodationStatusService, StatAccommodationStatusService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatAccommodationStatusViewModel>), typeof(ReadOnlyAppReportService<StatAccommodationStatusViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatAccommodationStatusViewModel>), typeof(StatAccommodationStatusService));
+
+            container.RegisterType<ISirdAssistancesForStudentService, SirdAssistancesForStudentService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdAssistancesForStudentViewModel>), typeof(ReadOnlyAppReportService<SirdAssistancesForStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdAssistancesForStudentViewModel>), typeof(SirdAssistancesForStudentService));
+
+            container.RegisterType<ISirdAssistancesForStudentResourceService, SirdAssistancesForStudentResourceService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdAssistancesForStudentResourceViewModel>), typeof(ReadOnlyAppReportService<SirdAssistancesForStudentResourceViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdAssistancesForStudentResourceViewModel>), typeof(SirdAssistancesForStudentResourceService));
+
+            container.RegisterType<IMoeTuitionsFeesWavierService, MoeTuitionsFeesWavierService>();
+            container.RegisterType(typeof(IReadOnlyAppService<MoeTuitionsFeesWavierViewModel>), typeof(ReadOnlyAppReportService<MoeTuitionsFeesWavierViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<MoeTuitionsFeesWavierViewModel>), typeof(MoeTuitionsFeesWavierService));
+
+            container.RegisterType<ISirdDirectorAndSupervisorListService, SirdDirectorAndSupervisorListService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdDirectorAndSupervisorListViewModel>), typeof(ReadOnlyAppReportService<SirdDirectorAndSupervisorListViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdDirectorAndSupervisorListViewModel>), typeof(SirdDirectorAndSupervisorListService));
+
+            container.RegisterType<ISirdIRWebsiteListService, SirdIRWebsiteListService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdIRWebsiteListViewModel>), typeof(ReadOnlyAppReportService<SirdIRWebsiteListViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdIRWebsiteListViewModel>), typeof(SirdIRWebsiteListService));
+        }
+    }
+}

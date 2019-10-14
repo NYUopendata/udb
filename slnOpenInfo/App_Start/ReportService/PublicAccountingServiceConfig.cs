@@ -1,0 +1,43 @@
+﻿using IP_Web.Domain.Finance.ServiceLayer;
+using IP_Web.Domain.Finance.ServiceLayer.Interface;
+using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.Report;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using Unity;
+
+namespace OpenData.App_Start.ReportService
+{
+    public class PublicAccountingServiceConfig
+    {
+        public static void RegisterService(IUnityContainer container)
+        {
+            container.RegisterType<IAccountingCashFlowsStatementService, AccountingCashFlowsStatementService>();
+            container.RegisterType(typeof(IReadOnlyAppService<AccountingCashFlowsStatementViewModel>), typeof(ReadOnlyAppReportService<AccountingCashFlowsStatementViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<AccountingCashFlowsStatementViewModel>), typeof(AccountingCashFlowsStatementService));
+
+            container.RegisterType<IAccountingTuitionsFeesIncomeService, AccountingTuitionsFeesIncomeService>();
+            container.RegisterType(typeof(IReadOnlyAppService<AccountingTuitionsFeesIncomeViewModel>), typeof(ReadOnlyAppReportService<AccountingTuitionsFeesIncomeViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<AccountingTuitionsFeesIncomeViewModel>), typeof(AccountingTuitionsFeesIncomeService));
+
+            container.RegisterType<IAccountingBalanceSheetService, AccountingBalanceSheetService>();
+            container.RegisterType(typeof(IReadOnlyAppService<AccountingBalanceSheetViewModel>), typeof(ReadOnlyAppReportService<AccountingBalanceSheetViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<AccountingBalanceSheetViewModel>), typeof(AccountingBalanceSheetService));
+
+            container.RegisterType<IAccountingFinanceUrlService, AccountingFinanceUrlService>();
+            container.RegisterType(typeof(IReadOnlyAppService<AccountingPublicFinanceUrlViewModel>), typeof(ReadOnlyAppReportService<AccountingPublicFinanceUrlViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<AccountingPublicFinanceUrlViewModel>), typeof(AccountingFinanceUrlService));
+
+            container.RegisterType<IAccountingPublicFinanceRatioService, AccountingPublicFinanceRatioService>();
+            container.RegisterType(typeof(IReadOnlyAppService<AccountingPublicFinanceRatioViewModel>), typeof(ReadOnlyAppReportService<AccountingPublicFinanceRatioViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<AccountingPublicFinanceRatioViewModel>), typeof(AccountingPublicFinanceRatioService));
+
+            container.RegisterType<IAccountingPublicFinancialStatusFollowUpService, AccountingPublicFinancialStatusFollowUpService>();
+            container.RegisterType(typeof(IReadOnlyAppService<AccountingPublicFinancialStatusFollowUpViewModel>), typeof(ReadOnlyAppReportService<AccountingPublicFinancialStatusFollowUpViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<AccountingPublicFinancialStatusFollowUpViewModel>), typeof(AccountingPublicFinancialStatusFollowUpService));
+        }
+    }
+}

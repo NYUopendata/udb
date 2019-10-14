@@ -1,0 +1,149 @@
+﻿using IP_Web.Domain.Service.Interface;
+using IP_Web.Domain.Student.OpenData;
+using IP_Web.Domain.Student.OpenData.Interface;
+using IP_Web.Domain.Student.ServiceLayer;
+using IP_Web.Domain.Student.ServiceLayer.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
+using IP_Web.Domain.Student.ServiceLayer.ViewModel;
+using IP_Web.Service.Report;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using Unity;
+
+namespace OpenData.App_Start.ReportService
+{
+    public class StudentServiceConfig
+    {
+        public static void RegisterService(IUnityContainer container)
+        {
+            container.RegisterType<IStatStudent, StatStudent>(TypeLifetime.Scoped);
+
+            container.RegisterType<IStatStudentService, StatStudentService>(TypeLifetime.Scoped);
+            container.RegisterType<StatStudentDefinitionCollection>(TypeLifetime.Scoped);
+            container.RegisterType(typeof(IReadOnlyAppService<StatStudentViewModel>), typeof(ReadOnlyAppReportService<StatStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatStudentViewModel>), typeof(StatStudentService));
+
+            container.RegisterType<IStatUniversityStudentService, StatUniversityStudentService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatUniversityStudentViewModel>), typeof(ReadOnlyAppReportService<StatUniversityStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatUniversityStudentViewModel>), typeof(StatUniversityStudentService));
+
+            container.RegisterType<IStatGraduateStudentService, StatGraduateStudentService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatGraduateStudentViewModel>), typeof(ReadOnlyAppReportService<StatGraduateStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatGraduateStudentViewModel>), typeof(StatGraduateStudentService));
+
+            container.RegisterType<IStatUniversityGraduateStudentService, StatUniversityGraduateStudentService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatUniversityGraduateStudentViewModel>), typeof(ReadOnlyAppReportService<StatUniversityGraduateStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatUniversityGraduateStudentViewModel>), typeof(StatUniversityGraduateStudentService));
+
+            container.RegisterType<IStatForeignStudentService, StatForeignStudentService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatForeignStudentViewModel>), typeof(ReadOnlyAppReportService<StatForeignStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatForeignStudentViewModel>), typeof(StatForeignStudentService));
+
+            container.RegisterType<IStatOutlandStudentService, StatOutlandStudentService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatOutlandStudentViewModel>), typeof(ReadOnlyAppReportService<StatOutlandStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatOutlandStudentViewModel>), typeof(StatOutlandStudentService));
+
+            container.RegisterType<IStatStudentOverseasHKService, StatStudentOverseasHKService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatStudentOverseasHKViewModel>), typeof(ReadOnlyAppReportService<StatStudentOverseasHKViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatStudentOverseasHKViewModel>), typeof(StatStudentOverseasHKService));
+
+            container.RegisterType<IStatStudentChinaService, StatStudentChinaService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatStudentChinaViewModel>), typeof(ReadOnlyAppReportService<StatStudentChinaViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatStudentChinaViewModel>), typeof(StatStudentChinaService));
+
+            container.RegisterType<IStatForeignGraduateStudentService, StatForeignGraduateStudentService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatForeignGraduateStudentViewModel>), typeof(ReadOnlyAppReportService<StatForeignGraduateStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatForeignGraduateStudentViewModel>), typeof(StatForeignGraduateStudentService));
+
+            container.RegisterType<IStatUniversityForeignGraduateStudentService, StatUniversityForeignGraduateStudentService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatUniversityForeignGraduateStudentViewModel>), typeof(ReadOnlyAppReportService<StatUniversityForeignGraduateStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatUniversityForeignGraduateStudentViewModel>), typeof(StatUniversityForeignGraduateStudentService));
+
+            container.RegisterType<ISirdProlongedStudyStudentService, SirdProlongedStudyStudentService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdProlongedStudyStudentViewModel>), typeof(ReadOnlyAppReportService<SirdProlongedStudyStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdProlongedStudyStudentViewModel>), typeof(SirdProlongedStudyStudentService));
+
+            container.RegisterType<ISirdContinuingEducationAndExchangeStudentService, SirdContinuingEducationAndExchangeStudentService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdContinuingEducationAndExchangeStudentViewModel>), typeof(ReadOnlyAppReportService<SirdContinuingEducationAndExchangeStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdContinuingEducationAndExchangeStudentViewModel>), typeof(SirdContinuingEducationAndExchangeStudentService));
+
+            container.RegisterType<ISirdStudySituationInterscholasticService, SirdStudySituationInterscholasticService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdStudySituationInterscholasticViewModel>), typeof(ReadOnlyAppReportService<SirdStudySituationInterscholasticViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdStudySituationInterscholasticViewModel>), typeof(SirdStudySituationInterscholasticService));
+
+            container.RegisterType<ISirdStudySituationMinorService, SirdStudySituationMinorService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdStudySituationMinorViewModel>), typeof(ReadOnlyAppReportService<SirdStudySituationMinorViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdStudySituationMinorViewModel>), typeof(SirdStudySituationMinorService));
+
+            container.RegisterType<ISirdStudySituationDoubleMajorService, SirdStudySituationDoubleMajorService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdStudySituationDoubleMajorViewModel>), typeof(ReadOnlyAppReportService<SirdStudySituationDoubleMajorViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdStudySituationDoubleMajorViewModel>), typeof(SirdStudySituationDoubleMajorService));
+
+            container.RegisterType<ISirdJointDualDegreeCaseService, SirdJointDualDegreeCaseService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdJointDualDegreeCaseViewModel>), typeof(ReadOnlyAppReportService<SirdJointDualDegreeCaseViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdJointDualDegreeCaseViewModel>), typeof(SirdJointDualDegreeCaseService));
+
+            container.RegisterType<ISirdJointDualDegreeStudentService, SirdJointDualDegreeStudentService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdJointDualDegreeStudentViewModel>), typeof(ReadOnlyAppReportService<SirdJointDualDegreeStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdJointDualDegreeStudentViewModel>), typeof(SirdJointDualDegreeStudentService));
+
+            container.RegisterType<ISirdJointDualTransnationalDegreeService, SirdJointDualTransnationalDegreeService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdJointDualTransnationalDegreeViewModel>), typeof(ReadOnlyAppReportService<SirdJointDualTransnationalDegreeViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdJointDualTransnationalDegreeViewModel>), typeof(SirdJointDualTransnationalDegreeService));
+
+            container.RegisterType<IStatDepartmentRegistrationRateService, StatDepartmentRegistrationRateService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatDepartmentRegistrationRateViewModel>), typeof(ReadOnlyAppReportService<StatDepartmentRegistrationRateViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatDepartmentRegistrationRateViewModel>), typeof(StatDepartmentRegistrationRateService));
+
+            container.RegisterType<IStatSystemRegistrationRateService, StatSystemRegistrationRateService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatSystemRegistrationRateViewModel>), typeof(ReadOnlyAppReportService<StatSystemRegistrationRateViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatSystemRegistrationRateViewModel>), typeof(StatSystemRegistrationRateService));
+
+            container.RegisterType<IStatUniversityRegistrationRateService, StatUniversityRegistrationRateService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatUniversityRegistrationRateViewModel>), typeof(ReadOnlyAppReportService<StatUniversityRegistrationRateViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatUniversityRegistrationRateViewModel>), typeof(StatUniversityRegistrationRateService));
+
+            container.RegisterType<IStatSuspendStudentService, StatSuspendStudentService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatSuspendStudentViewModel>), typeof(ReadOnlyAppReportService<StatSuspendStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatSuspendStudentViewModel>), typeof(StatSuspendStudentService));
+
+            container.RegisterType<IStatUniversitySuspendStudentService, StatUniversitySuspendStudentService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatUniversitySuspendStudentViewModel>), typeof(ReadOnlyAppReportService<StatUniversitySuspendStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatUniversitySuspendStudentViewModel>), typeof(StatUniversitySuspendStudentService));
+
+            container.RegisterType<IStatDropOutStudentService, StatDropOutStudentService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatDropOutStudentViewModel>), typeof(ReadOnlyAppReportService<StatDropOutStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatDropOutStudentViewModel>), typeof(StatDropOutStudentService));
+
+            container.RegisterType<IStatUniversityDropOutStudentService, StatUniversityDropOutStudentService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatUniversityDropOutStudentViewModel>), typeof(ReadOnlyAppReportService<StatUniversityDropOutStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatUniversityDropOutStudentViewModel>), typeof(StatUniversityDropOutStudentService));
+
+            container.RegisterType<ISirdParticipationService, SirdParticipationService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdParticipationViewModel>), typeof(ReadOnlyAppReportService<SirdParticipationViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdParticipationViewModel>), typeof(SirdParticipationService));
+
+            container.RegisterType<ISirdUniversityParticipationService, SirdUniversityParticipationService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdUniversityParticipationViewModel>), typeof(ReadOnlyAppReportService<SirdUniversityParticipationViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityParticipationViewModel>), typeof(SirdUniversityParticipationService));
+
+            container.RegisterType<IStudbUniversityStudentSchoolAttendanceRateService, StudbUniversityStudentSchoolAttendanceRateService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StudbUniversityStudentSchoolAttendanceRateViewModel>), typeof(ReadOnlyAppReportService<StudbUniversityStudentSchoolAttendanceRateViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StudbUniversityStudentSchoolAttendanceRateViewModel>), typeof(StudbUniversityStudentSchoolAttendanceRateService));
+
+            container.RegisterType<ISirdCollegeGrandPeopleService, SirdCollegeGrandPeopleService>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdCollegeGrandPeopleViewModel>), typeof(ReadOnlyAppReportService<SirdCollegeGrandPeopleViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdCollegeGrandPeopleViewModel>), typeof(SirdCollegeGrandPeopleService));
+
+            container.RegisterType<IStudbChineseDegreeSuspensionStatusService, StudbChineseDegreeSuspensionStatusService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StudbChineseDegreeSuspensionStatusViewModel>), typeof(ReadOnlyAppReportService<StudbChineseDegreeSuspensionStatusViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StudbChineseDegreeSuspensionStatusViewModel>), typeof(StudbChineseDegreeSuspensionStatusService));
+
+            container.RegisterType<IStudbChineseDegreeDropOutStatusService, StudbChineseDegreeDropOutStatusService>();
+            container.RegisterType(typeof(IReadOnlyAppService<StudbChineseDegreeDropOutStatusViewModel>), typeof(ReadOnlyAppReportService<StudbChineseDegreeDropOutStatusViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StudbChineseDegreeDropOutStatusViewModel>), typeof(StudbChineseDegreeDropOutStatusService));
+        }
+    }
+}
