@@ -48,7 +48,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdCoursesAndRatioViewModel>), typeof(ReadOnlyAppReportService<SirdCoursesAndRatioViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdCoursesAndRatioViewModel>), typeof(SirdCoursesAndRatioService));
 
+            container.RegisterType<IStatLibary, StatLibary>();
             container.RegisterType<IStatLibaryService, StatLibaryService>();
+            container.RegisterType<StatLibaryDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<StatLibaryViewModel>), typeof(ReadOnlyAppReportService<StatLibaryViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatLibaryViewModel>), typeof(StatLibaryService));
 
