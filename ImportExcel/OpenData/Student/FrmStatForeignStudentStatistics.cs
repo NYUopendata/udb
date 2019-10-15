@@ -539,7 +539,11 @@ namespace ImportExcel.OpenData
             if (headerValue.Trim() == "科系名稱")
                 objRequirement.DEPARTMENT_NAME = cellValue.ToString();
             if (headerValue.Trim() == "國別代碼")
-                objRequirement.NATION = cellValue.ToString().PadLeft(3, '0');
+            {
+                //objRequirement.NATION = cellValue.ToString().PadLeft(3, '0');
+                objRequirement.NATION = cellValue.ToString();
+            }
+
             if (headerValue.Trim() == "學制代碼")
             {
                 StatEduSystem eduSystem = Public.GetStatSchoolSystembyID(cellValue.ToString());
@@ -635,7 +639,7 @@ namespace ImportExcel.OpenData
             {
                 objRequirement.DetialStudentList.Add(new StatStudent
                 {
-                    STUDENT_STATUS = "Foreign",
+                    STUDENT_STATUS = status,
                     ADMISSION = "A",
                     GRADE = StudentStatus,
                     GENDER = Public.Gender.Male.ToString(),
@@ -646,7 +650,7 @@ namespace ImportExcel.OpenData
             {
                 objRequirement.DetialStudentList.Add(new StatStudent
                 {
-                    STUDENT_STATUS = "Foreign",
+                    STUDENT_STATUS = status,
                     ADMISSION = "A",
                     GRADE = StudentStatus,
                     GENDER = Public.Gender.Female.ToString(),
@@ -657,7 +661,7 @@ namespace ImportExcel.OpenData
             {
                 objRequirement.DetialStudentList.Add(new StatStudent
                 {
-                    STUDENT_STATUS = "Foreign",
+                    STUDENT_STATUS = status,
                     ADMISSION = "D",
                     GRADE = StudentStatus,
                     GENDER = Public.Gender.Male.ToString(),
@@ -668,7 +672,7 @@ namespace ImportExcel.OpenData
             {
                 objRequirement.DetialStudentList.Add(new StatStudent
                 {
-                    STUDENT_STATUS = "Foreign",
+                    STUDENT_STATUS = status,
                     ADMISSION = "D",
                     GRADE = StudentStatus,
                     GENDER = Public.Gender.Female.ToString(),
@@ -701,7 +705,7 @@ namespace ImportExcel.OpenData
             {
                 objRequirement.DetialStudentList.Add(new StatStudent
                 {
-                    STUDENT_STATUS = "Foreign",
+                    STUDENT_STATUS = status,
                     ADMISSION = "B",
                     GRADE = StudentStatus,
                     GENDER = Public.Gender.Male.ToString(),
@@ -712,7 +716,7 @@ namespace ImportExcel.OpenData
             {
                 objRequirement.DetialStudentList.Add(new StatStudent
                 {
-                    STUDENT_STATUS = "Foreign",
+                    STUDENT_STATUS = status,
                     ADMISSION = "B",
                     GRADE = StudentStatus,
                     GENDER = Public.Gender.Female.ToString(),
