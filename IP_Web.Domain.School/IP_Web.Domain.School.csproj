@@ -124,6 +124,7 @@
     <Compile Include="ServiceLayer\StatDefinition\SirdTuitionTollCollegeDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatLibaryBookInforMationFundingDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatLibaryDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\StatSchoolBuildingsAndAreaDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatLibaryBookInforMationFundingService.cs" />
     <Compile Include="ServiceLayer\StatLibaryService.cs" />
     <Compile Include="ServiceLayer\StatSchoolBuildingsAndAreaService.cs" />

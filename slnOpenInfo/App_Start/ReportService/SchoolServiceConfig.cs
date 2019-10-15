@@ -60,7 +60,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<StatLibaryBookInforMationFundingViewModel>), typeof(ReadOnlyAppReportService<StatLibaryBookInforMationFundingViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatLibaryBookInforMationFundingViewModel>), typeof(StatLibaryBookInforMationFundingService));
 
+            container.RegisterType<IStatSchoolBuildingsAndArea, StatSchoolBuildingsAndArea>();
             container.RegisterType<IStatSchoolBuildingsAndAreaService, StatSchoolBuildingsAndAreaService>();
+            container.RegisterType<StatSchoolBuildingsAndAreaDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<StatSchoolBuildingsAndAreaViewModel>), typeof(ReadOnlyAppReportService<StatSchoolBuildingsAndAreaViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatSchoolBuildingsAndAreaViewModel>), typeof(StatSchoolBuildingsAndAreaService));
 
