@@ -78,11 +78,15 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<StatAccommodationStatusViewModel>), typeof(ReadOnlyAppReportService<StatAccommodationStatusViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatAccommodationStatusViewModel>), typeof(StatAccommodationStatusService));
 
+            container.RegisterType<ISirdAssistancesForStudentResource, SirdAssistancesForStudentResource>();
             container.RegisterType<ISirdAssistancesForStudentService, SirdAssistancesForStudentService>();
+            container.RegisterType<SirdAssistancesForStudentResourceDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdAssistancesForStudentViewModel>), typeof(ReadOnlyAppReportService<SirdAssistancesForStudentViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdAssistancesForStudentViewModel>), typeof(SirdAssistancesForStudentService));
 
+            container.RegisterType<ISirdAssistancesForStudent, SirdAssistancesForStudent>();
             container.RegisterType<ISirdAssistancesForStudentResourceService, SirdAssistancesForStudentResourceService>();
+            container.RegisterType<SirdAssistancesForStudentDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdAssistancesForStudentResourceViewModel>), typeof(ReadOnlyAppReportService<SirdAssistancesForStudentResourceViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdAssistancesForStudentResourceViewModel>), typeof(SirdAssistancesForStudentResourceService));
 
