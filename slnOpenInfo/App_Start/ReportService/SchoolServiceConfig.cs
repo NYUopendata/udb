@@ -42,7 +42,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdGraduateEarnViewModel>), typeof(ReadOnlyAppReportService<SirdGraduateEarnViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdGraduateEarnViewModel>), typeof(SirdGraduateEarnService));
 
+            container.RegisterType<ISirdCoursesAndRatio, SirdCoursesAndRatio>();
             container.RegisterType<ISirdCoursesAndRatioService, SirdCoursesAndRatioService>();
+            container.RegisterType<SirdCoursesAndRatioDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdCoursesAndRatioViewModel>), typeof(ReadOnlyAppReportService<SirdCoursesAndRatioViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdCoursesAndRatioViewModel>), typeof(SirdCoursesAndRatioService));
 

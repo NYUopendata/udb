@@ -11,13 +11,18 @@ using System.Web;
 using IP_Web.Domain.School.ServiceLayer.ToruCard;
 using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Entities.StatCard.Sample;
+using IP_Web.Domain.School.OpenData.Interface;
+using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
     public class SirdCoursesAndRatioService : ReadOnlyReportService<SirdCoursesAndRatioViewModel, OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW>
         , ISirdCoursesAndRatioService
     {
-        public SirdCoursesAndRatioService() : base(new SirdCoursesAndRatio())
+        public SirdCoursesAndRatioService(
+            ISirdCoursesAndRatio sirdCoursesAndRatio
+            , SirdCoursesAndRatioDefinitionCollection sirdCoursesAndRatioDefinitionCollection
+            ) : base(sirdCoursesAndRatio)
         {
         }
 
