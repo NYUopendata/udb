@@ -42,7 +42,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdIntellectualPropertyUseViewModel>), typeof(ReadOnlyAppReportService<SirdIntellectualPropertyUseViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdIntellectualPropertyUseViewModel>), typeof(SirdIntellectualPropertyUseService));
 
+            container.RegisterType<ISirdRegularTeacherSurveyProjectFunds, SirdRegularTeacherSurveyProjectFunds>();
             container.RegisterType<ISirdRegularTeacherSurveyProjectFundsService, SirdRegularTeacherSurveyProjectFundsService>();
+            container.RegisterType<SirdRegularTeacherSurveyProjectFundsDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdRegularTeacherSurveyProjectFundsViewModel>), typeof(ReadOnlyAppReportService<SirdRegularTeacherSurveyProjectFundsViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdRegularTeacherSurveyProjectFundsViewModel>), typeof(SirdRegularTeacherSurveyProjectFundsService));
         }

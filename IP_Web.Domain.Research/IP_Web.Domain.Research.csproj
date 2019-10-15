@@ -106,6 +106,7 @@
     <Compile Include="ServiceLayer\StatDefinition\SirdIndustryCooperativeResearchProjectRatioDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdIntellectualPropertyUseDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdPatentAndAuthorizedCountRatioDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\SirdRegularTeacherSurveyProjectFundsDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdIndustryCooperativeResearchProjectCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdIndustryCooperativeResearchProjectRatioCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdIntellectualPropertyUseCardModel.cs" />
