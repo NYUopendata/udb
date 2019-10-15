@@ -1,5 +1,8 @@
-﻿using IP_Web.Domain.School.ServiceLayer;
+﻿using IP_Web.Domain.School.OpenData;
+using IP_Web.Domain.School.OpenData.Interface;
+using IP_Web.Domain.School.ServiceLayer;
 using IP_Web.Domain.School.ServiceLayer.Interface;
+using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 using IP_Web.Domain.School.ServiceLayer.ViewModel;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report;
@@ -15,7 +18,9 @@ namespace OpenData.App_Start.ReportService
     {
         public static void RegisterService(IUnityContainer container)
         {
+            container.RegisterType<ISirdSchoolFeesChargesStandards, SirdSchoolFeesChargesStandards>();
             container.RegisterType<ISirdSchoolFeesChargesStandardsService, SirdSchoolFeesChargesStandardsService>();
+            container.RegisterType<SirdSchoolFeesChargesStandardsDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdSchoolFeesChargesStandardsViewModel>), typeof(ReadOnlyAppReportService<SirdSchoolFeesChargesStandardsViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdSchoolFeesChargesStandardsViewModel>), typeof(SirdSchoolFeesChargesStandardsService));
 
