@@ -90,7 +90,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdAssistancesForStudentResourceViewModel>), typeof(ReadOnlyAppReportService<SirdAssistancesForStudentResourceViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdAssistancesForStudentResourceViewModel>), typeof(SirdAssistancesForStudentResourceService));
 
+            container.RegisterType<IMoeTuitionsFeesWavier, MoeTuitionsFeesWavier>();
             container.RegisterType<IMoeTuitionsFeesWavierService, MoeTuitionsFeesWavierService>();
+            container.RegisterType<MoeTuitionsFeesWavierDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<MoeTuitionsFeesWavierViewModel>), typeof(ReadOnlyAppReportService<MoeTuitionsFeesWavierViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<MoeTuitionsFeesWavierViewModel>), typeof(MoeTuitionsFeesWavierService));
 
