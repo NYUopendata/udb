@@ -30,7 +30,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdTuitionTollCollegeViewModel>), typeof(ReadOnlyAppReportService<SirdTuitionTollCollegeViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdTuitionTollCollegeViewModel>), typeof(SirdTuitionTollCollegeService));
 
+            container.RegisterType<ISirdRequiredElectiveSubjectEarn, SirdRequiredElectiveSubjectEarn>();
             container.RegisterType<ISirdRequiredElectiveSubjectEarnService, SirdRequiredElectiveSubjectEarnService>();
+            container.RegisterType<SirdRequiredElectiveSubjectEarnDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdRequiredElectiveSubjectEarnViewModel>), typeof(ReadOnlyAppReportService<SirdRequiredElectiveSubjectEarnViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdRequiredElectiveSubjectEarnViewModel>), typeof(SirdRequiredElectiveSubjectEarnService));
 
