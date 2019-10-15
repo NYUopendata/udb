@@ -72,7 +72,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<StatStudentDormitoryViewModel>), typeof(ReadOnlyAppReportService<StatStudentDormitoryViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatStudentDormitoryViewModel>), typeof(StatStudentDormitoryService));
 
+            container.RegisterType<IStatAccommodationStatus, StatAccommodationStatus>();
             container.RegisterType<IStatAccommodationStatusService, StatAccommodationStatusService>();
+            container.RegisterType<StatAccommodationStatusDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<StatAccommodationStatusViewModel>), typeof(ReadOnlyAppReportService<StatAccommodationStatusViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatAccommodationStatusViewModel>), typeof(StatAccommodationStatusService));
 
