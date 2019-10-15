@@ -30,7 +30,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdIndustryCooperativeResearchProjectViewModel>), typeof(ReadOnlyAppReportService<SirdIndustryCooperativeResearchProjectViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdIndustryCooperativeResearchProjectViewModel>), typeof(SirdIndustryCooperativeResearchProjectService));
 
+            container.RegisterType<ISirdPatentAndAuthorizedCountRatio, SirdPatentAndAuthorizedCountRatio>();
             container.RegisterType<ISirdPatentAndAuthorizedCountRatioService, SirdPatentAndAuthorizedCountRatioService>();
+            container.RegisterType<SirdPatentAndAuthorizedCountRatioDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdPatentAndAuthorizedCountRatioViewModel>), typeof(ReadOnlyAppReportService<SirdPatentAndAuthorizedCountRatioViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdPatentAndAuthorizedCountRatioViewModel>), typeof(SirdPatentAndAuthorizedCountRatioService));
 
