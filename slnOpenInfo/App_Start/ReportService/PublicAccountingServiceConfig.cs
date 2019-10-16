@@ -36,7 +36,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<AccountingBalanceSheetViewModel>), typeof(ReadOnlyAppReportService<AccountingBalanceSheetViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<AccountingBalanceSheetViewModel>), typeof(AccountingBalanceSheetService));
 
+            container.RegisterType<IAccountingFinanceUrl, AccountingFinanceUrl>();
             container.RegisterType<IAccountingFinanceUrlService, AccountingFinanceUrlService>();
+            container.RegisterType<AccountingFinanceUrlDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<AccountingPublicFinanceUrlViewModel>), typeof(ReadOnlyAppReportService<AccountingPublicFinanceUrlViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<AccountingPublicFinanceUrlViewModel>), typeof(AccountingFinanceUrlService));
 
