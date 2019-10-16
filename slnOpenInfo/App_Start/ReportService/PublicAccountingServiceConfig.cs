@@ -24,7 +24,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<AccountingCashFlowsStatementViewModel>), typeof(ReadOnlyAppReportService<AccountingCashFlowsStatementViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<AccountingCashFlowsStatementViewModel>), typeof(AccountingCashFlowsStatementService));
 
+            container.RegisterType<IAccountingTuitionsFeesIncome, AccountingTuitionsFeesIncome>();
             container.RegisterType<IAccountingTuitionsFeesIncomeService, AccountingTuitionsFeesIncomeService>();
+            container.RegisterType<AccountingTuitionsFeesIncomeDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<AccountingTuitionsFeesIncomeViewModel>), typeof(ReadOnlyAppReportService<AccountingTuitionsFeesIncomeViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<AccountingTuitionsFeesIncomeViewModel>), typeof(AccountingTuitionsFeesIncomeService));
 

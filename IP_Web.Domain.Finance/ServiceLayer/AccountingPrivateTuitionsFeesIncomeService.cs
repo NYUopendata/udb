@@ -11,12 +11,15 @@ using System.Web;
 using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Entities.StatCard.Sample;
+using IP_Web.Domain.Finance.OpenData.Interface;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
     public class AccountingPrivateTuitionsFeesIncomeService : ReadOnlyReportService<AccountingPrivateTuitionsFeesIncomeViewModel, OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW>, IAccountingPrivateTuitionsFeesIncomeService
     {
-        public AccountingPrivateTuitionsFeesIncomeService() : base(new AccountingTuitionsFeesIncome())
+        public AccountingPrivateTuitionsFeesIncomeService(
+            IAccountingTuitionsFeesIncome accountingTuitionsFeesIncome
+            ) : base(accountingTuitionsFeesIncome)
         {
         }
 
