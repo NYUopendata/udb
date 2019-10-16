@@ -121,6 +121,7 @@
     <Compile Include="ServiceLayer\StatDefinition\SirdAssistancesForStudentDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdAssistancesForStudentResourceDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdCoursesAndRatioDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\SirdDirectorAndSupervisorListDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdGraduateEarnDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdRequiredElectiveSubjectEarnDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdSchoolFeesChargesStandardsDefinitionCollection.cs" />

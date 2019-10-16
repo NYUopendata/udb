@@ -11,33 +11,38 @@ using System.Web;
 using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.School.ServiceLayer.ToruCard;
+using IP_Web.Domain.School.OpenData.Interface;
+using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
     public class SirdDirectorAndSupervisorListService : ReadOnlyReportService<SirdDirectorAndSupervisorListViewModel, OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW>, ISirdDirectorAndSupervisorListService
     {
-        public SirdDirectorAndSupervisorListService() : base(new SirdDirectorAndSupervisorList())
+        public SirdDirectorAndSupervisorListService(
+            ISirdDirectorAndSupervisorList sirdDirectorAndSupervisorList
+            , SirdDirectorAndSupervisorListDefinitionCollection sirdDirectorAndSupervisorListDefinitionCollection
+            ) : base(sirdDirectorAndSupervisorList, sirdDirectorAndSupervisorListDefinitionCollection)
         {
         }
 
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-        {
-            string[] arStats_Items =  { " "
-                                                      , "統計說明"
-                                                      , "一、學年度：係指【學年度】為篩選條件。"
-                                                      , "二、設立別：係指【私立】大學校院等分類。"
-                                                      , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
-                                                      , "四、學校名稱：係指【學校校名】。"
-                                                      ,"五、學校財團法人名稱：係指學校所屬之【財團法人名稱】，即為各法人捐助章程所訂名稱。財團法人名稱：係指依私立學校法第2條、第8條規定設立各級各類私立學校之法人。"
-                                                      ,"六、類別：係指學校【董事、監察人、公益監察人】等類別。董事、監察人、公益監察人名稱：係指依私立學校法第15條、第19條、學校財團法人公益監察人指派辦法。"
-                                                      ,"七、性別：係指學校董事、監察人、公益監察人之【男、女】別。"
-                                                      ,"八、姓名：係指學校之【董事、監察人、公益監察人】之【姓名】。"
-                                                      ,"九、屆數：係指學校之【董事】之屆數。董事之屆數：係指依私立學校法第17條規定，每屆任期為四年所計算之屆數。"
-                                                      ,"十、任期起迄年月日：係指上述身分之【任期起迄年月日】。董事、監察人任期係指：依私立學校法第21條第1項、第23條第2項由法人主管機關核定之任期起迄年月日。公益監察人依學校財團法人公益監察人指派辦法第5條，由法人主管機關指派公益監察人之任期。"
-                                                      ,"十一、資料來源：資料由【教育部高教司大學校院校務資料庫】之「校25.私立學校董事、監察人名單及其任期資訊統計」以及【教育部技職司技專校院校務資料庫】之「表10-2.學校董事會暨財團法人現況明細表」提供，以每年10月15日為統計基準日。"
-                        };
-            return arStats_Items;
-        }
+        //public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        //{
+        //    string[] arStats_Items =  { " "
+        //                                              , "統計說明"
+        //                                              , "一、學年度：係指【學年度】為篩選條件。"
+        //                                              , "二、設立別：係指【私立】大學校院等分類。"
+        //                                              , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
+        //                                              , "四、學校名稱：係指【學校校名】。"
+        //                                              ,"五、學校財團法人名稱：係指學校所屬之【財團法人名稱】，即為各法人捐助章程所訂名稱。財團法人名稱：係指依私立學校法第2條、第8條規定設立各級各類私立學校之法人。"
+        //                                              ,"六、類別：係指學校【董事、監察人、公益監察人】等類別。董事、監察人、公益監察人名稱：係指依私立學校法第15條、第19條、學校財團法人公益監察人指派辦法。"
+        //                                              ,"七、性別：係指學校董事、監察人、公益監察人之【男、女】別。"
+        //                                              ,"八、姓名：係指學校之【董事、監察人、公益監察人】之【姓名】。"
+        //                                              ,"九、屆數：係指學校之【董事】之屆數。董事之屆數：係指依私立學校法第17條規定，每屆任期為四年所計算之屆數。"
+        //                                              ,"十、任期起迄年月日：係指上述身分之【任期起迄年月日】。董事、監察人任期係指：依私立學校法第21條第1項、第23條第2項由法人主管機關核定之任期起迄年月日。公益監察人依學校財團法人公益監察人指派辦法第5條，由法人主管機關指派公益監察人之任期。"
+        //                                              ,"十一、資料來源：資料由【教育部高教司大學校院校務資料庫】之「校25.私立學校董事、監察人名單及其任期資訊統計」以及【教育部技職司技專校院校務資料庫】之「表10-2.學校董事會暨財團法人現況明細表」提供，以每年10月15日為統計基準日。"
+        //                };
+        //    return arStats_Items;
+        //}
 
         public override string[] ExportSheetHeader(string FormName)
         {
