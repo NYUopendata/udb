@@ -11,12 +11,17 @@ using System.Linq;
 using System.Web;
 using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Entities.StatCard.Sample;
+using IP_Web.Domain.Finance.OpenData.Interface;
+using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
     public class AccountingBalanceSheetService : ReadOnlyReportService<AccountingBalanceSheetViewModel, OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW>, IAccountingBalanceSheetService
     {
-        public AccountingBalanceSheetService() : base(new AccountingBalanceSheet())
+        public AccountingBalanceSheetService(
+            IAccountingBalanceSheet accountingBalanceSheet
+            , AccountingBalanceSheetDefinitionCollection accountingBalanceSheetDefinitionCollection
+            ) : base(accountingBalanceSheet, accountingBalanceSheetDefinitionCollection)
         {
         }
 
