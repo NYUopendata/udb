@@ -18,7 +18,7 @@ namespace OpenData.App_Start.ReportService
     {
         public static void RegisterService(IUnityContainer container)
         {
-            container.RegisterType<IAccountingCashFlowsStatement, AccountingCashFlowsStatement>();
+            //container.RegisterType<IAccountingCashFlowsStatement, AccountingCashFlowsStatement>();
             container.RegisterType<IAccountingPrivateCashFlowsStatementService, AccountingPrivateCashFlowsStatementService>();
             container.RegisterType<AccountingPrivateCashFlowsStatementDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<AccountingPrivateCashFlowsStatementViewModel>), typeof(ReadOnlyAppReportService<AccountingPrivateCashFlowsStatementViewModel>));
@@ -27,6 +27,7 @@ namespace OpenData.App_Start.ReportService
             //container.RegisterType<AccountingPrivateCashFlowsStatementController>(new InjectionConstructor(container.Resolve<IAccountingCashFlowsStatementService>("PrivateCashFlowsStatement")));
 
             container.RegisterType<IAccountingPrivateBalanceSheetService, AccountingPrivateBalanceSheetService>();
+            container.RegisterType<AccountingPrivateBalanceSheetDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<AccountingPrivateBalanceSheetViewModel>), typeof(ReadOnlyAppReportService<AccountingPrivateBalanceSheetViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<AccountingPrivateBalanceSheetViewModel>), typeof(AccountingPrivateBalanceSheetService));
 
