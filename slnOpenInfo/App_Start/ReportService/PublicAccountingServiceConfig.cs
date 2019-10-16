@@ -42,7 +42,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<AccountingPublicFinanceUrlViewModel>), typeof(ReadOnlyAppReportService<AccountingPublicFinanceUrlViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<AccountingPublicFinanceUrlViewModel>), typeof(AccountingFinanceUrlService));
 
+            container.RegisterType<IAccountingPublicFinanceRatio, AccountingPublicFinanceRatio>();
             container.RegisterType<IAccountingPublicFinanceRatioService, AccountingPublicFinanceRatioService>();
+            container.RegisterType<AccountingPublicFinanceRatioDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<AccountingPublicFinanceRatioViewModel>), typeof(ReadOnlyAppReportService<AccountingPublicFinanceRatioViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<AccountingPublicFinanceRatioViewModel>), typeof(AccountingPublicFinanceRatioService));
 
