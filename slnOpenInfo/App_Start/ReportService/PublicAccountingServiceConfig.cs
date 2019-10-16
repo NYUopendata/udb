@@ -1,5 +1,8 @@
-﻿using IP_Web.Domain.Finance.ServiceLayer;
+﻿using IP_Web.Domain.Finance.OpenData;
+using IP_Web.Domain.Finance.OpenData.Interface;
+using IP_Web.Domain.Finance.ServiceLayer;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
+using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report;
@@ -15,7 +18,9 @@ namespace OpenData.App_Start.ReportService
     {
         public static void RegisterService(IUnityContainer container)
         {
+            container.RegisterType<IAccountingCashFlowsStatement, AccountingCashFlowsStatement>();
             container.RegisterType<IAccountingCashFlowsStatementService, AccountingCashFlowsStatementService>();
+            container.RegisterType<AccountingCashFlowsStatementDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<AccountingCashFlowsStatementViewModel>), typeof(ReadOnlyAppReportService<AccountingCashFlowsStatementViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<AccountingCashFlowsStatementViewModel>), typeof(AccountingCashFlowsStatementService));
 
