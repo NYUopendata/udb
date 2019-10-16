@@ -21,7 +21,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"財務報表公告網址：","係指學校財務報表公告網址。"),
                 new OpenDataDefinition().BuildRootNode(11, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，並以學校決算數為主。" ),
-                new OpenDataDefinition().BuildRootNode(11, DefinitionNodeType.Root,"資料來源 ：","本表不包括臺北市立大學資訊。" ),
+                new OpenDataDefinition().BuildRootNode(11, DefinitionNodeType.Root,"備註 ：","本表不包括臺北市立大學資訊。" ),
             };
             AddVersion("Current", currentDefinitionList);
         }

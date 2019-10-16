@@ -128,6 +128,7 @@
     <Compile Include="ServiceLayer\StatDefinition\AccountingFinanceUrlDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\AccountingPrivateBalanceSheetDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\AccountingPrivateCashFlowsStatementDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\AccountingPrivateFinanceUrlDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\AccountingPrivateTuitionsFeesIncomeDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\AccountingPublicFinanceRatioDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\AccountingPublicFinancialStatusFollowUpDefinitionCollection.cs" />

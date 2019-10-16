@@ -41,10 +41,12 @@ namespace OpenData.App_Start.ReportService
             //container.RegisterType<AccountingPrivateTuitionsFeesIncomeController>(new InjectionConstructor(container.Resolve<IAccountingTuitionsFeesIncomeService>("PrivateTuitionsFeesIncome")));
 
             container.RegisterType<IAccountingFinanceUrlService, AccountingFinanceUrlService>();
+
             container.RegisterType(typeof(IReadOnlyAppService<AccountingPublicFinanceUrlViewModel>), typeof(ReadOnlyAppReportService<AccountingPublicFinanceUrlViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<AccountingPublicFinanceUrlViewModel>), typeof(AccountingFinanceUrlService));
 
             container.RegisterType<IAccountingPrivateFinanceUrlService, AccountingPrivateFinanceUrlService>();
+            container.RegisterType<AccountingPrivateFinanceUrlDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<AccountingPrivateFinanceUrlViewModel>), typeof(ReadOnlyAppReportService<AccountingPrivateFinanceUrlViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<AccountingPrivateFinanceUrlViewModel>), typeof(AccountingPrivateFinanceUrlService));
 
