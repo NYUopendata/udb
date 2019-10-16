@@ -11,31 +11,36 @@ using System.Web;
 using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.School.ServiceLayer.ToruCard;
 using IP_Web.Domain.Entities.StatCard.Sample;
+using IP_Web.Domain.School.OpenData.Interface;
+using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
     public class SirdIRWebsiteListService : ReadOnlyReportService<SirdIRWebsiteListViewModel, OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VIEW>
         , ISirdIRWebsiteListService
     {
-        public SirdIRWebsiteListService() : base(new SirdIRWebsiteList())
+        public SirdIRWebsiteListService(
+            ISirdIRWebsiteList sirdIRWebsiteList
+            , SirdIRWebsiteListDefinitionCollection sirdIRWebsiteListDefinitionCollection
+            ) : base(sirdIRWebsiteList, sirdIRWebsiteListDefinitionCollection)
         {
         }
 
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-        {
-            string[] arStats_Items =  {" "
-                                                      , "統計說明"
-                                                      , "一、學年度：係指【學年度】為篩選條件。"
-                                                      , "二、設立別：係指【公立、私立】大學校院等分類。"
-                                                      , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
-                                                      , "四、學校名稱：係指【學校校名】。"
-                                                      ,"五、課程資訊公開網址：係指學校【課程資訊公開】之網址。"
-                                                      ,"六、採購案件公告網址：係指學校【採購案件公告】之網址。"
-                                                      ,"七、學校資訊公開網址：係指學校【校務資訊公開】之網址。"
-                                                      ,"八、資料來源：資料由【教育部高教司大學校院校務資料庫】之「校26.學校課程、採購及校務資訊公開網址」、【教育部技職司技專校院校務資料庫】之「表13-1.學校基本資料表」提供，以每年10月15日為統計基準日。"
-                        };
-            return arStats_Items;
-        }
+        //public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        //{
+        //    string[] arStats_Items =  {" "
+        //                                              , "統計說明"
+        //                                              , "一、學年度：係指【學年度】為篩選條件。"
+        //                                              , "二、設立別：係指【公立、私立】大學校院等分類。"
+        //                                              , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
+        //                                              , "四、學校名稱：係指【學校校名】。"
+        //                                              ,"五、課程資訊公開網址：係指學校【課程資訊公開】之網址。"
+        //                                              ,"六、採購案件公告網址：係指學校【採購案件公告】之網址。"
+        //                                              ,"七、學校資訊公開網址：係指學校【校務資訊公開】之網址。"
+        //                                              ,"八、資料來源：資料由【教育部高教司大學校院校務資料庫】之「校26.學校課程、採購及校務資訊公開網址」、【教育部技職司技專校院校務資料庫】之「表13-1.學校基本資料表」提供，以每年10月15日為統計基準日。"
+        //                };
+        //    return arStats_Items;
+        //}
 
         public override string[] ExportSheetHeader(string FormName)
         {

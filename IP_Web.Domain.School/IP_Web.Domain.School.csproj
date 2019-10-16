@@ -123,6 +123,7 @@
     <Compile Include="ServiceLayer\StatDefinition\SirdCoursesAndRatioDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdDirectorAndSupervisorListDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdGraduateEarnDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\SirdIRWebsiteListDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdRequiredElectiveSubjectEarnDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdSchoolFeesChargesStandardsDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdTuitionTollCollegeDefinitionCollection.cs" />
