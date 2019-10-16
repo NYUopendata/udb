@@ -34,6 +34,7 @@ namespace OpenData.App_Start.ReportService
             //container.RegisterType<AccountingPrivateBalanceSheetController>(new InjectionConstructor(container.Resolve<IAccountingBalanceSheetService>("PrivateBalanceOfPayments")));
 
             container.RegisterType<IAccountingPrivateTuitionsFeesIncomeService, AccountingPrivateTuitionsFeesIncomeService>();
+            container.RegisterType<AccountingPrivateTuitionsFeesIncomeDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<AccountingPrivateTuitionsFeesIncomeViewModel>), typeof(ReadOnlyAppReportService<AccountingPrivateTuitionsFeesIncomeViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<AccountingPrivateTuitionsFeesIncomeViewModel>), typeof(AccountingPrivateTuitionsFeesIncomeService));
 
