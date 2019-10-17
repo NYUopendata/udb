@@ -75,7 +75,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<AccountingPrivateCapitalExpendituresViewModel>), typeof(ReadOnlyAppReportService<AccountingPrivateCapitalExpendituresViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<AccountingPrivateCapitalExpendituresViewModel>), typeof(AccountingPrivateCapitalExpendituresService));
 
+            container.RegisterType<IAccountingPrivateFinancialStatusFollowUp, AccountingPrivateFinancialStatusFollowUp>();
             container.RegisterType<IAccountingPrivateFinancialStatusFollowUpService, AccountingPrivateFinancialStatusFollowUpService>();
+            container.RegisterType<AccountingPrivateFinancialStatusFollowUpDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<AccountingPrivateFinancialStatusFollowUpViewModel>), typeof(ReadOnlyAppReportService<AccountingPrivateFinancialStatusFollowUpViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<AccountingPrivateFinancialStatusFollowUpViewModel>), typeof(AccountingPrivateFinancialStatusFollowUpService));
 
