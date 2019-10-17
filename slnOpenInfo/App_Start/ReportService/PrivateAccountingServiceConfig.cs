@@ -58,6 +58,7 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyReportService<AccountingPrivateFinanceRatioViewModel>), typeof(AccountingPrivateFinanceRatioService));
 
             container.RegisterType<IAccountingPrivateIncomeService, AccountingPrivateIncomeService>();
+            container.RegisterType<AccountingPrivateIncomeDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<AccountingPrivateIncomeViewModel>), typeof(ReadOnlyAppReportService<AccountingPrivateIncomeViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<AccountingPrivateIncomeViewModel>), typeof(AccountingPrivateIncomeService));
 
