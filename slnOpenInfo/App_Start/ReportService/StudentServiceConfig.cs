@@ -102,7 +102,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdStudySituationMinorViewModel>), typeof(ReadOnlyAppReportService<SirdStudySituationMinorViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdStudySituationMinorViewModel>), typeof(SirdStudySituationMinorService));
 
+            container.RegisterType<ISirdStudySituationDoubleMajor, SirdStudySituationDoubleMajor>();
             container.RegisterType<ISirdStudySituationDoubleMajorService, SirdStudySituationDoubleMajorService>();
+            container.RegisterType<SirdStudySituationDoubleMajorDefinitionCollection>(TypeLifetime.Scoped);
             container.RegisterType(typeof(IReadOnlyAppService<SirdStudySituationDoubleMajorViewModel>), typeof(ReadOnlyAppReportService<SirdStudySituationDoubleMajorViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdStudySituationDoubleMajorViewModel>), typeof(SirdStudySituationDoubleMajorService));
 
