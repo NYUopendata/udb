@@ -199,6 +199,7 @@
     <Compile Include="ServiceLayer\SirdUniversityParticipationService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityStudentOutsideSchoolTrainingService.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdCollegeGrandPeopleDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\SirdContinuingEducationAndExchangeStudentDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdProlongedStudyStudentDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatForeignGraduateStudentDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatForeignStudentDefinitionCollection.cs" />
