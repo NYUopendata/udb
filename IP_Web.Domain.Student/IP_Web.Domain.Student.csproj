@@ -202,6 +202,7 @@
     <Compile Include="ServiceLayer\StatDefinition\StatForeignStudentDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatGraduateStudentDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatOutlandStudentDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\StatStudentChinaDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatStudentDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatStudentOverseasHKDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatUniversityGraduateStudentDefinitionCollection.cs" />
