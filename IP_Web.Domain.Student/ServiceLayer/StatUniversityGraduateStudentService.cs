@@ -7,33 +7,38 @@ using System.Collections.Generic;
 using System.Linq;
 using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Student.ServiceLayer.PageParameter;
+using IP_Web.Domain.Student.OpenData.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
     public class StatUniversityGraduateStudentService : ReadOnlyReportService<StatUniversityGraduateStudentViewModel, OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW>, IStatUniversityGraduateStudentService
     {
-        public StatUniversityGraduateStudentService() : base(new StatUniversityGraduateStudent())
+        public StatUniversityGraduateStudentService(
+            IStatUniversityGraduateStudent statUniversityGraduateStudent
+        , StatUniversityGraduateStudentDefinitionCollection statUniversityGraduateStudentDefinitionCollection
+            ) : base(statUniversityGraduateStudent, statUniversityGraduateStudentDefinitionCollection)
         {
         }
 
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-        {
-            string[] arStats_Items =  {" "
-                                                      , "統計說明"
-                                                      , "一、學年度[歷史資料]：係指【學年度】為篩選條件。"
-                                                      , "二、設立別：係指【公立、私立】大學校院等分類。"
-                                                      , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
-                                                      , "四、學校名稱：係指【學校校名】。"
-                                                      , "五、學制班別：係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班、附設進院、附設進專】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
-                                                      , "六、畢業生數："
-                                                      ,"1.	係指前一學年度之畢業學生【男、女】總人數，亦即畢業於學校之正式學籍本國學生(含原住民)、外國學生、大陸地區來臺就讀學生、僑生、港澳生等畢業生人數。"
-                                                      ,"2.	本表105學年度畢業生數不包括「附設進修專校及附設進修學院」人數，惟自106學年度起將增列「附設進修專校及附設進修學院」等二類學制班別之畢業生人數(不含國立臺北商業大學附設空中進修學院及國立臺中科技大學附設空中進修學院)。"
-                                                      ,"七、畢業生取得輔系資格人數(107.12公布)：係指畢業生依據學校修讀輔系辦法等相關教務章則規定，完成修讀輔系資格條件，並於學位證書加註輔系名稱(資格)之男、女生人數。"
-                                                      ,"八、畢業生取得雙主修資格人數(107.12公布)：係指畢業生依據學校修讀雙主修辦法等相關教務章則規定，完成修讀雙主修資格條件，並於學位證書加註雙主修名稱(資格)之男、女生人數。"
-                                                      , "九、資料來源：資料由【教育部高教司大學校院校務資料庫】之「學20-1.畢業總學生人數表」、【教育部技職司技專校院校務資料庫】之「表4-1.畢業人數資料表」產出，並由【教育部統計處】彙整提供，並以每年10月統計前一學年度畢業生資訊。"
-                        };
-            return arStats_Items;
-        }
+        //public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        //{
+        //    string[] arStats_Items =  {" "
+        //                                              , "統計說明"
+        //                                              , "一、學年度[歷史資料]：係指【學年度】為篩選條件。"
+        //                                              , "二、設立別：係指【公立、私立】大學校院等分類。"
+        //                                              , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
+        //                                              , "四、學校名稱：係指【學校校名】。"
+        //                                              , "五、學制班別：係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班、附設進院、附設進專】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
+        //                                              , "六、畢業生數："
+        //                                              ,"1.	係指前一學年度之畢業學生【男、女】總人數，亦即畢業於學校之正式學籍本國學生(含原住民)、外國學生、大陸地區來臺就讀學生、僑生、港澳生等畢業生人數。"
+        //                                              ,"2.	本表105學年度畢業生數不包括「附設進修專校及附設進修學院」人數，惟自106學年度起將增列「附設進修專校及附設進修學院」等二類學制班別之畢業生人數(不含國立臺北商業大學附設空中進修學院及國立臺中科技大學附設空中進修學院)。"
+        //                                              ,"七、畢業生取得輔系資格人數(107.12公布)：係指畢業生依據學校修讀輔系辦法等相關教務章則規定，完成修讀輔系資格條件，並於學位證書加註輔系名稱(資格)之男、女生人數。"
+        //                                              ,"八、畢業生取得雙主修資格人數(107.12公布)：係指畢業生依據學校修讀雙主修辦法等相關教務章則規定，完成修讀雙主修資格條件，並於學位證書加註雙主修名稱(資格)之男、女生人數。"
+        //                                              , "九、資料來源：資料由【教育部高教司大學校院校務資料庫】之「學20-1.畢業總學生人數表」、【教育部技職司技專校院校務資料庫】之「表4-1.畢業人數資料表」產出，並由【教育部統計處】彙整提供，並以每年10月統計前一學年度畢業生資訊。"
+        //                };
+        //    return arStats_Items;
+        //}
 
         public override string[] ExportSheetHeader(string FormName)
         {
