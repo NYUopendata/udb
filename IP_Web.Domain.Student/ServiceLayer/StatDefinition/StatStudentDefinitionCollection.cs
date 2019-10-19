@@ -14,12 +14,12 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
         {
             List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
             {
-                new OpenDataDefinition() { Title = "統計說明", Seq = 0, NodeType = DefinitionNodeType.Root },
-                new OpenDataDefinition() { Title = "學年度：", Seq = 1, NodeType = DefinitionNodeType.Root, Content = "係指【學年度】為篩選條件。" },
-                new OpenDataDefinition() { Title = "設立別：", Seq = 2, NodeType = DefinitionNodeType.Root, Content = "係指【公立、私立】大學校院等分類。" },
-                new OpenDataDefinition() { Title = "學校類別：", Seq = 3, NodeType = DefinitionNodeType.Root, Content = "係指【一般大學、技專校院、宗教研修學院】等。" },
-                new OpenDataDefinition() { Title = "學校名稱：", Seq = 4, NodeType = DefinitionNodeType.Root, Content = "係指【學校校名】。" },
-                new OpenDataDefinition() { Title = "系所名稱：", Seq = 5, NodeType = DefinitionNodeType.Root, Content = "係指【學校系、所、學位學程】之名稱。" },
+                new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
+                new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Sub,"學年度：",OpenDataShardDefinition.AcademicYearDescription),
+                new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription),
+                new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
+                new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root,"學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
+                new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"系所名稱：","係指【學校系、所、學位學程】之名稱。"),
                 new OpenDataDefinition()
                 .BuildRootNode(6, DefinitionNodeType.Root, "學制班別：", "")
                 .AddSubDefinition(7, DefinitionNodeType.Sub, "1.	係指【二專(日間)、二專(進修)、五專(含七)、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班、附設進院、附設進專】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。")
