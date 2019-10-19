@@ -11,29 +11,33 @@ using System.Web;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Entities.StatCard.Sample;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
     public class SirdJointDualTransnationalDegreeService : ReadOnlyReportService<SirdJointDualTransnationalDegreeViewModel, OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW>, ISirdJointDualTransnationalDegreeService
     {
-        public SirdJointDualTransnationalDegreeService() : base(new SirdJointDualTransnationalDegree())
+        public SirdJointDualTransnationalDegreeService(
+            ISirdJointDualTransnationalDegree sirdJointDualTransnationalDegree
+        , SirdJointDualTransnationalDegreeDefinitionCollection sirdJointDualTransnationalDegreeDefinitionCollection
+            ) : base(sirdJointDualTransnationalDegree, sirdJointDualTransnationalDegreeDefinitionCollection)
         {
         }
 
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-        {
-            string[] arStats_Items =  {" "
-                                                    , "統計說明"
-                                                    , "一、學年度[歷史資料]：係指【學年度】為篩選條件。"
-                                                    , "二、設立別：係指【公立、私立】大學校院等分類。"
-                                                    , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
-                                                    , "四、學校名稱：係指【學校校名】。"
-                                                    , "五、合作學校國家(地區)區域別：係指學校辦理國際及兩岸學術交流之【合作學校國家(地區)區域別】，包括【東協；南亞；大陸地區；港澳；其他亞洲地區；北美洲；中南美洲；歐洲；非洲】等。詳細國家之區域別，請參閱後附表。"
-                                                    , "六、建立跨國學位合作(雙聯學制)學校數：係指統計期間內仍有合約效益之學校與國外及兩岸大學「建立跨國學位合作(雙聯學制) 」之外國學校數。"
-                                                    , "七、資料來源：資料由【教育部高教司大學校院校務資料庫】之「研8.學校辦理國際及兩岸學術交流活動統計表」、【教育部技職司技專校院校務資料庫】之「表4-12.雙聯學制學生人數統計表、表6-3.學校辦理國內及國際合作與交流資料表」提供，每年10月統計前一學年度資料。"
-                        };
-            return arStats_Items;
-        }
+        //public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        //{
+        //    string[] arStats_Items =  {" "
+        //                                            , "統計說明"
+        //                                            , "一、學年度[歷史資料]：係指【學年度】為篩選條件。"
+        //                                            , "二、設立別：係指【公立、私立】大學校院等分類。"
+        //                                            , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
+        //                                            , "四、學校名稱：係指【學校校名】。"
+        //                                            , "五、合作學校國家(地區)區域別：係指學校辦理國際及兩岸學術交流之【合作學校國家(地區)區域別】，包括【東協；南亞；大陸地區；港澳；其他亞洲地區；北美洲；中南美洲；歐洲；非洲】等。詳細國家之區域別，請參閱後附表。"
+        //                                            , "六、建立跨國學位合作(雙聯學制)學校數：係指統計期間內仍有合約效益之學校與國外及兩岸大學「建立跨國學位合作(雙聯學制) 」之外國學校數。"
+        //                                            , "七、資料來源：資料由【教育部高教司大學校院校務資料庫】之「研8.學校辦理國際及兩岸學術交流活動統計表」、【教育部技職司技專校院校務資料庫】之「表4-12.雙聯學制學生人數統計表、表6-3.學校辦理國內及國際合作與交流資料表」提供，每年10月統計前一學年度資料。"
+        //                };
+        //    return arStats_Items;
+        //}
 
         public override string[] ExportSheetHeader(string FormName)
         {
