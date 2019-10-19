@@ -25,7 +25,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSelectedSubDefinition("學制班別：-7",8,DefinitionNodeType.Sub,"(1)	藝術大學藝術類科「七年一貫」學制之前3年(後四年歸屬為「大學四年制」)。")
                 .AddSelectedSubDefinition("學制班別：-7",9,DefinitionNodeType.Sub,"(2)	技專校院「七年一貫」學制之前5年(後二年歸屬為「二技」)。")
                 ,
-                new OpenDataDefinition().BuildRootNode(10,DefinitionNodeType.Root,"六、在學學生數：","")
+                new OpenDataDefinition().BuildRootNode(10,DefinitionNodeType.Root,"在學學生數：","")
                 .AddSubDefinition(11,DefinitionNodeType.Sub,"1.	係指學校當學年度(10月15日)具備正式學籍之在學學生【男、女】總人數，包括本國籍學生、僑生、外國學生(含雙聯學制學生)、大陸地區來臺就讀之學位生等；但不包括選讀生、休退學生、學分班、交換生(非學位生)、保留入學資格或無學籍學生等。")
                 .AddSubDefinition(12,DefinitionNodeType.Sub,"2.	本表106學年度在學學生數不包括「附設進修專校及附設進修學院」人數，若須查詢請見網址：http://stats.moe.gov.tw/files/ebook/higher/106/106_highera-temp.xls。自107學年度起將增列「附設進修專校及附設進修學院」等二類學制班別之在學學生人數(不含國立臺北商業大學附設空中進修學院及國立臺中科技大學附設空中進修學院)。"),
                 new OpenDataDefinition().BuildRootNode(13,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學1.正式學籍在學學生人數統計表」、【教育部技職司技專校院校務資料庫】之「表4-2 各年級實際在學學生人數」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。"),
