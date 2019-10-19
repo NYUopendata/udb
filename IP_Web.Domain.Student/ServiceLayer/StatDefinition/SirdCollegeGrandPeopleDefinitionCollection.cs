@@ -1,5 +1,4 @@
-﻿using DefinitionExtensionMethods;
-using IP_Web.Domain.Entities.Report;
+﻿using IP_Web.Domain.Entities.Report;
 using IP_Web.Domain.Entities.ReportDefinition;
 using System;
 using System.Collections.Generic;
@@ -33,8 +32,6 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                    .BuildRootNode(14, DefinitionNodeType.Root, "畢業總人數：", "係指前一學年度之畢業學生【男、女】總人數，亦即畢業於學校之正式學籍本國學生(含原住民)、外國學生、大陸地區來臺就讀學生、僑生、港澳生等畢業生人數。"),
                 new OpenDataDefinition()
                    .BuildRootNode(14, DefinitionNodeType.Root, "備註：", "不含國立臺北商業大學附設空中進修學院及國立臺中科技大學附設空中進修學院之數據。"),
-
-
                          };
             AddVersion("Current", currentDefinitionList);
         }

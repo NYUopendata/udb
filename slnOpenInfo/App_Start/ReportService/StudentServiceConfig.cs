@@ -19,7 +19,6 @@ namespace OpenData.App_Start.ReportService
         public static void RegisterService(IUnityContainer container)
         {
             container.RegisterType<IStatStudent, StatStudent>(TypeLifetime.Scoped);
-
             container.RegisterType<IStatStudentService, StatStudentService>(TypeLifetime.Scoped);
             container.RegisterType<StatStudentDefinitionCollection>(TypeLifetime.Scoped);
             container.RegisterType(typeof(IReadOnlyAppService<StatStudentViewModel>), typeof(ReadOnlyAppReportService<StatStudentViewModel>));
@@ -133,7 +132,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<StudbUniversityStudentSchoolAttendanceRateViewModel>), typeof(ReadOnlyAppReportService<StudbUniversityStudentSchoolAttendanceRateViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StudbUniversityStudentSchoolAttendanceRateViewModel>), typeof(StudbUniversityStudentSchoolAttendanceRateService));
 
+            container.RegisterType<ISirdCollegeGrandPeople, SirdCollegeGrandPeople>();
             container.RegisterType<ISirdCollegeGrandPeopleService, SirdCollegeGrandPeopleService>();
+            container.RegisterType<SirdCollegeGrandPeopleDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdCollegeGrandPeopleViewModel>), typeof(ReadOnlyAppReportService<SirdCollegeGrandPeopleViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdCollegeGrandPeopleViewModel>), typeof(SirdCollegeGrandPeopleService));
 

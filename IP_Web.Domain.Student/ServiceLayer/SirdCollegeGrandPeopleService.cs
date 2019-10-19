@@ -8,13 +8,18 @@ using System.Linq;
 using IP_Web.Domain.Student.ServiceLayer.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
+using IP_Web.Domain.Student.OpenData.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
     public class SirdCollegeGrandPeopleService : ReadOnlyReportService<SirdCollegeGrandPeopleViewModel, OPENDATA_S_SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO_VIEW>
         , ISirdCollegeGrandPeopleService
     {
-        public SirdCollegeGrandPeopleService() : base(new SirdCollegeGrandPeople())
+        public SirdCollegeGrandPeopleService(
+            ISirdCollegeGrandPeople sirdCollegeGrandPeople
+        , SirdCollegeGrandPeopleDefinitionCollection sirdCollegeGrandPeopleDefinitionCollection
+            ) : base(sirdCollegeGrandPeople, sirdCollegeGrandPeopleDefinitionCollection)
         {
         }
 
@@ -44,12 +49,11 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 "學籍分組",
                 "畢業授予學位-中文名稱","畢業授予學位-英文名稱-全稱","畢業授予學位-英文名稱-簡稱",
                 "畢業總人數-小計",  "畢業總人數-男",  "畢業總人數-女",
-
             };
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
-        {          
+        {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","COLLEGE_NAME","ISCED_NAME","SYSTEM_NAME",
                 "DEPARTMENT_GROUP","DEGREE_CHINESE_NAME","DEGREE_ENGLISH_NAME","DEGREE_ENGLISH_SHORT_NAME","GRADUATION_TOTAL_COUNT","GRADUATION_MALE_COUNT","GRADUATION_FEMALE_COUNT"
             };
