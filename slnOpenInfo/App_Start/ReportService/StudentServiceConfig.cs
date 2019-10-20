@@ -180,7 +180,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdUniversityParticipationViewModel>), typeof(ReadOnlyAppReportService<SirdUniversityParticipationViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityParticipationViewModel>), typeof(SirdUniversityParticipationService));
 
+            container.RegisterType<IStudbUniversityStudentSchoolAttendanceRate, StudbUniversityStudentSchoolAttendanceRate>();
             container.RegisterType<IStudbUniversityStudentSchoolAttendanceRateService, StudbUniversityStudentSchoolAttendanceRateService>();
+            container.RegisterType<StudbUniversityStudentSchoolAttendanceRateDefinitionCollection>(TypeLifetime.Scoped);
             container.RegisterType(typeof(IReadOnlyAppService<StudbUniversityStudentSchoolAttendanceRateViewModel>), typeof(ReadOnlyAppReportService<StudbUniversityStudentSchoolAttendanceRateViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StudbUniversityStudentSchoolAttendanceRateViewModel>), typeof(StudbUniversityStudentSchoolAttendanceRateService));
 
