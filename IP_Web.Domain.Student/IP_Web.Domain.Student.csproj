@@ -208,6 +208,7 @@
     <Compile Include="ServiceLayer\StatDefinition\SirdStudySituationDoubleMajorDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdStudySituationInterscholasticDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdStudySituationMinorDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\SirdUniversityParticipationDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatDepartmentRegistrationRateDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatDropOutStudentDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatForeignGraduateStudentDefinitionCollection.cs" />
