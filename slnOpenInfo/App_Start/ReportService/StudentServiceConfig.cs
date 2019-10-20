@@ -138,7 +138,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<StatSystemRegistrationRateViewModel>), typeof(ReadOnlyAppReportService<StatSystemRegistrationRateViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatSystemRegistrationRateViewModel>), typeof(StatSystemRegistrationRateService));
 
+            container.RegisterType<IStatUniversityRegistrationRate, StatUniversityRegistrationRate>();
             container.RegisterType<IStatUniversityRegistrationRateService, StatUniversityRegistrationRateService>();
+            container.RegisterType<StatUniversityRegistrationRateDefinitionCollection>(TypeLifetime.Scoped);
             container.RegisterType(typeof(IReadOnlyAppService<StatUniversityRegistrationRateViewModel>), typeof(ReadOnlyAppReportService<StatUniversityRegistrationRateViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatUniversityRegistrationRateViewModel>), typeof(StatUniversityRegistrationRateService));
 
