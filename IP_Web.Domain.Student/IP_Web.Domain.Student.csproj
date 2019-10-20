@@ -203,6 +203,7 @@
     <Compile Include="ServiceLayer\StatDefinition\SirdJointDualDegreeCaseDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdJointDualDegreeStudentDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdJointDualTransnationalDegreeDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\SirdParticipationDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdProlongedStudyStudentDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdStudySituationDoubleMajorDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdStudySituationInterscholasticDefinitionCollection.cs" />

@@ -168,7 +168,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<StatUniversityDropOutStudentViewModel>), typeof(ReadOnlyAppReportService<StatUniversityDropOutStudentViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatUniversityDropOutStudentViewModel>), typeof(StatUniversityDropOutStudentService));
 
+            container.RegisterType<ISirdParticipation, SirdParticipation>();
             container.RegisterType<ISirdParticipationService, SirdParticipationService>();
+            container.RegisterType<SirdParticipationDefinitionCollection>(TypeLifetime.Scoped);
             container.RegisterType(typeof(IReadOnlyAppService<SirdParticipationViewModel>), typeof(ReadOnlyAppReportService<SirdParticipationViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdParticipationViewModel>), typeof(SirdParticipationService));
 
