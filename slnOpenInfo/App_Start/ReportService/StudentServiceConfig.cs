@@ -192,7 +192,9 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdCollegeGrandPeopleViewModel>), typeof(ReadOnlyAppReportService<SirdCollegeGrandPeopleViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdCollegeGrandPeopleViewModel>), typeof(SirdCollegeGrandPeopleService));
 
+            container.RegisterType<IStudbChineseDegreeSuspensionStatus, StudbChineseDegreeSuspensionStatus>();
             container.RegisterType<IStudbChineseDegreeSuspensionStatusService, StudbChineseDegreeSuspensionStatusService>();
+            container.RegisterType<StudbChineseDegreeSuspensionStatusDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<StudbChineseDegreeSuspensionStatusViewModel>), typeof(ReadOnlyAppReportService<StudbChineseDegreeSuspensionStatusViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StudbChineseDegreeSuspensionStatusViewModel>), typeof(StudbChineseDegreeSuspensionStatusService));
 

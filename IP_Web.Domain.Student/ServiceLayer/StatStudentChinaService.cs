@@ -1,5 +1,4 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Student.OpenData;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Student.ServiceLayer.ViewModel;

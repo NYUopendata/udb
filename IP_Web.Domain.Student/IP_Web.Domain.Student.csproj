@@ -226,6 +226,7 @@
     <Compile Include="ServiceLayer\StatDefinition\StatUniversityRegistrationRateDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatUniversityStudentDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatUniversitySuspendStudentDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\StudbChineseDegreeSuspensionStatusDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StudbUniversityStudentSchoolAttendanceRateDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDepartmentRegistrationRateService.cs" />
     <Compile Include="ServiceLayer\StatDropOutStudentService.cs" />
