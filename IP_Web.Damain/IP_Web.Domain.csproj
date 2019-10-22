@@ -198,6 +198,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Entities\EduOrganize\" />
     <Folder Include="Entities\Notice\" />
   </ItemGroup>
   <ItemGroup>
