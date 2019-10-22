@@ -39,13 +39,13 @@ namespace OpenData
                 LoginPath = new PathString("/Backend/Account/Login"),
                 //CookieHttpOnly = false,
                 //SlidingExpiration = true,
-                ExpireTimeSpan = TimeSpan.FromMinutes(60),
+                ExpireTimeSpan = TimeSpan.FromMinutes(20),
                 Provider = new CookieAuthenticationProvider
                 {
                     // 讓應用程式在使用者登入時驗證安全性戳記。
                     // 這是您變更密碼或將外部登入新增至帳戶時所使用的安全性功能。
                     OnValidateIdentity = SecurityStampValidator.OnValidateIdentity<HeipUserManager, HeipUser>(
-                        validateInterval: TimeSpan.FromMinutes(60),
+                        validateInterval: TimeSpan.FromMinutes(20),
                         regenerateIdentity: (manager, user) => user.GenerateUserIdentityAsync(manager))
                 }
             });
