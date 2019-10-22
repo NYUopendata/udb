@@ -37,8 +37,8 @@ namespace OpenData
                 AuthenticationMode = AuthenticationMode.Active,
                 AuthenticationType = DefaultAuthenticationTypes.ApplicationCookie,
                 LoginPath = new PathString("/Backend/Account/Login"),
-                //CookieHttpOnly = false,
-                //SlidingExpiration = true,
+                CookieHttpOnly = true,
+                SlidingExpiration = true,
                 ExpireTimeSpan = TimeSpan.FromMinutes(20),
                 Provider = new CookieAuthenticationProvider
                 {
