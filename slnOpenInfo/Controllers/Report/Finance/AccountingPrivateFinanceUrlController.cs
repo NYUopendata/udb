@@ -7,6 +7,8 @@ using OpenData.Models.ComBoBoxList;
 using System.Collections.Generic;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
+using IP_Web.ReportBase.FormModel.Report.Interface;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -17,21 +19,20 @@ namespace OpenData.Controllers.Report.Finance
 
         public AccountingPrivateFinanceUrlController(
             IAccountingPrivateFinanceUrlService accountingFinanceUrlService
-                        , IReadOnlyAppService<AccountingPrivateFinanceUrlViewModel> readOnlyReportService
-                        , IStatCardAppService<AccountingPrivateFinanceUrlViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IReadOnlyAppService<AccountingPrivateFinanceUrlViewModel> readOnlyReportService
+            , IStatCardAppService<AccountingPrivateFinanceUrlViewModel> statCardAppService
+            , IReadOnlyReportModel<AccountingPrivateFinanceUrlViewModel> formModel
+            , AccountingFinanceUrlDefinitionCollection accountingFinanceUrlDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
             _accountingFinanceUrlService = accountingFinanceUrlService;
+            FormModel.ControllerName = "AccountingPrivateFinanceUrl";
+            FormModel.DisplayForm = "_PartialAccountingPrivateFinanceUrlList";
+            FormModel.FilterForm = "_PartialAccountingPrivateFinanceUrlFilter";
+            FormModel.RptType = "財務類";
+            FormModel.DefinitionCollection = accountingFinanceUrlDefinitionCollection;
         }
 
-        // GET: StatStudentStatistics
-        public override string ControllerName => "AccountingPrivateFinanceUrl";
-
-        public override string DisplayForm => "_PartialAccountingPrivateFinanceUrlList";
-
-        public override string FilterForm => "_PartialAccountingPrivateFinanceUrlFilter";
-
-        public override string RptType => "財務類";
         public override string CardForm => string.Empty;
 
         public override IEnumerable<AccountingPrivateFinanceUrlViewModel> FilterExecuting(string Parameter)

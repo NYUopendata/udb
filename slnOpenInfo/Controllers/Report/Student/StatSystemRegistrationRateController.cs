@@ -8,26 +8,27 @@ using System.Web.Mvc;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class StatSystemRegistrationRateController : ReportBaseController<StatSystemRegistrationRateViewModel>
     {
-        public StatSystemRegistrationRateController(IStatSystemRegistrationRateService statSystemRegistrationRateService
+        public StatSystemRegistrationRateController(
+            IStatSystemRegistrationRateService statSystemRegistrationRateService
             , IReadOnlyAppService<StatSystemRegistrationRateViewModel> readOnlyReportService
-            , IStatCardAppService<StatSystemRegistrationRateViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<StatSystemRegistrationRateViewModel> statCardAppService
+            , IReadOnlyReportModel<StatSystemRegistrationRateViewModel> formModel
+            , StatSystemRegistrationRateDefinitionCollection statSystemRegistrationRateDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "StatSystemRegistrationRate";
+            FormModel.DisplayForm = "_PartialStatSystemRegistrationRateList";
+            FormModel.FilterForm = "_PartialStatSystemRegistrationRateFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = statSystemRegistrationRateDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "StatSystemRegistrationRate";
-
-        public override string DisplayForm => "_PartialStatSystemRegistrationRateList";
-
-        public override string FilterForm => "_PartialStatSystemRegistrationRateFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => "_PartialStatSystemRegistrationRateCard";
 

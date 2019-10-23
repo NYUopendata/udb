@@ -7,6 +7,8 @@ using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
@@ -16,19 +18,17 @@ namespace OpenData.Controllers.Report.Teahcer
         public MoeUniversityOutsideRegularTeacherPayAndRateController(
             IMoeUniversityOutsideRegularTeacherPayAndRateService moeUniversityOutsideRegularTeacherPayAndRateService
             , IReadOnlyAppService<MoeUniversityOutsideRegularTeacherPayAndRateViewModel> readOnlyReportService
-            , IStatCardAppService<MoeUniversityOutsideRegularTeacherPayAndRateViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<MoeUniversityOutsideRegularTeacherPayAndRateViewModel> statCardAppService
+            , IReadOnlyReportModel<MoeUniversityOutsideRegularTeacherPayAndRateViewModel> formModel
+            , MoeUniversityOutsideRegularTeacherPayAndRateDefinitionCollection moeUniversityOutsideRegularTeacherPayAndRateDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "MoeUniversityOutsideRegularTeacherPayAndRate";
+            FormModel.DisplayForm = "_PartialMoeUniversityOutsideRegularTeacherPayAndRateList";
+            FormModel.FilterForm = "_PartialMoeUniversityOutsideRegularTeacherPayAndRateFilter";
+            FormModel.RptType = "教職類";
+            FormModel.DefinitionCollection = moeUniversityOutsideRegularTeacherPayAndRateDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "MoeUniversityOutsideRegularTeacherPayAndRate";
-
-        public override string DisplayForm => "_PartialMoeUniversityOutsideRegularTeacherPayAndRateList";
-
-        public override string FilterForm => "_PartialMoeUniversityOutsideRegularTeacherPayAndRateFilter";
-
-        public override string RptType => "教職類";
 
         public override string CardForm => "_PartialSirdUniversityOutsideTeacherAndRateCard";
 

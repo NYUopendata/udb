@@ -7,6 +7,8 @@ using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -14,19 +16,17 @@ namespace OpenData.Controllers.Report.Student
     {
         public StatUniversityForeignGraduateStudentController(
             IStatUniversityForeignGraduateStudentService statUniversityForeignGraduateStudentService
-            , IReadOnlyAppService<StatUniversityForeignGraduateStudentViewModel> readOnlyReportService)
-              : base(readOnlyReportService)
+            , IReadOnlyAppService<StatUniversityForeignGraduateStudentViewModel> readOnlyReportService
+            , IReadOnlyReportModel<StatUniversityForeignGraduateStudentViewModel> formModel
+            , StatUniversityForeignGraduateStudentDefinitionCollection statUniversityForeignGraduateStudentDefinitionCollection
+            ) : base(readOnlyReportService, formModel)
         {
+            FormModel.ControllerName = "StatUniversityForeignGraduateStudent";
+            FormModel.DisplayForm = "_PartialStatUniversityForeignGraduateStudentList";
+            FormModel.FilterForm = "_PartialStatUniversityForeignGraduateStudentFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = statUniversityForeignGraduateStudentDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "StatUniversityForeignGraduateStudent";
-
-        public override string DisplayForm => "_PartialStatUniversityForeignGraduateStudentList";
-
-        public override string FilterForm => "_PartialStatUniversityForeignGraduateStudentFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => string.Empty;
 

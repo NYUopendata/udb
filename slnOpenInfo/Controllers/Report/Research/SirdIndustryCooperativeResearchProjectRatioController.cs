@@ -6,6 +6,8 @@ using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.Research.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Research.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Research
 {
@@ -15,19 +17,17 @@ namespace OpenData.Controllers.Report.Research
         public SirdIndustryCooperativeResearchProjectRatioController(
             ISirdIndustryCooperativeResearchProjectRatioService sirdIndustryCooperativeResearchProjectRatioService
             , IReadOnlyAppService<SirdIndustryCooperativeResearchProjectRatioViewModel> readOnlyReportService
-            , IStatCardAppService<SirdIndustryCooperativeResearchProjectRatioViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdIndustryCooperativeResearchProjectRatioViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdIndustryCooperativeResearchProjectRatioViewModel> formModel
+            , SirdIndustryCooperativeResearchProjectRatioDefinitionCollection sirdIndustryCooperativeResearchProjectRatioDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdIndustryCooperativeResearchProjectRatio";
+            FormModel.DisplayForm = "_PartialSirdIndustryCooperativeResearchProjectRatioList";
+            FormModel.FilterForm = "_PartialSirdIndustryCooperativeResearchProjectRatioFilter";
+            FormModel.RptType = "研究類";
+            FormModel.DefinitionCollection = sirdIndustryCooperativeResearchProjectRatioDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdIndustryCooperativeResearchProjectRatio";
-
-        public override string DisplayForm => "_PartialSirdIndustryCooperativeResearchProjectRatioList";
-
-        public override string FilterForm => "_PartialSirdIndustryCooperativeResearchProjectRatioFilter";
-
-        public override string RptType => "研究類";
 
         public override string CardForm => "_PartialSirdIndustryCooperativeResearchProjectRatioCard";
 

@@ -3,7 +3,6 @@ using IP_Web.Extension.Pagination;
 using IP_Web.ReportBase.ActionFilter;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.ReportBase.FormModel;
 using IP_Web.ReportBase.Interface;
 using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Service.Interface;
@@ -18,38 +17,19 @@ using System.IO;
 using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Service.Report.Interface;
-using IP_Web.Domain.Entities.StatStatisticalAnalysis.Interface;
 using IP_Web.Domain.Entities.StatCard;
+using IP_Web.ReportBase.FormModel.Report.Interface;
 
 namespace OpenData.Controllers.ReportBase
 {
-    public abstract class ReportBaseController<TViewModel> : Controller, IBaseController<TViewModel>, IReportFormAction<TViewModel>, IFilterFormInfo
+    public abstract class ReportBaseController<TViewModel> : Controller, IBaseController<TViewModel>, IReportFormAction<TViewModel>
+        //, IFilterFormInfo
             where TViewModel : class
     {
-        /// <summary>
-        /// 控制器名稱
-        /// </summary>
-        public abstract string ControllerName { get; }
-
-        /// <summary>
-        /// 顯示頁面
-        /// </summary>
-        public abstract string DisplayForm { get; }
-
-        /// <summary>
-        /// 查詢條件介面
-        /// </summary>
-        public abstract string FilterForm { get; }
-
         /// <summary>
         /// 統計卡片
         /// </summary>
         public abstract string CardForm { get; }
-
-        /// <summary>
-        /// 表冊種類
-        /// </summary>
-        public abstract string RptType { get; }
 
         /// <summary>
         /// 功能名稱
@@ -69,7 +49,7 @@ namespace OpenData.Controllers.ReportBase
         /// <summary>
         /// 頁面Model
         /// </summary>
-        public FormModel<TViewModel> FormModel { get; set; }
+        public IReadOnlyReportModel<TViewModel> FormModel { get; set; }
 
         public IReadOnlyAppService<TViewModel> ReadOnlyAppReportService;
         protected IReportExport ReportExport;
@@ -88,35 +68,27 @@ namespace OpenData.Controllers.ReportBase
         /// 建構子
         /// </summary>
         /// <param name="service"></param>
-        public ReportBaseController(IReadOnlyAppService<TViewModel> _ReadOnlyAppReportService)
+        public ReportBaseController(IReadOnlyAppService<TViewModel> _ReadOnlyAppReportService, IReadOnlyReportModel<TViewModel> formModel)
         {
             ReadOnlyAppReportService = _ReadOnlyAppReportService;
             ReportExport = _ReadOnlyAppReportService as IReportExport;
-            FormModel = new FormModel<TViewModel>();
+            FormModel = formModel;
             result = new Result(true);
-            FormModel.ControllerName = ControllerName;
-            FormModel.DisplayForm = DisplayForm;
-            FormModel.FilterForm = FilterForm;
             FormModel.FormName = FormName;
-            FormModel.RptType = RptType;
         }
 
         /// <summary>
         /// 建構子
         /// </summary>
         /// <param name="service"></param>
-        public ReportBaseController(IReadOnlyAppService<TViewModel> _ReadOnlyAppReportService, IStatCardAppService<TViewModel> statCardAppService)
+        public ReportBaseController(IReadOnlyAppService<TViewModel> _ReadOnlyAppReportService, IStatCardAppService<TViewModel> statCardAppService, IReadOnlyReportModel<TViewModel> formModel)
         {
             ReadOnlyAppReportService = _ReadOnlyAppReportService;
             _statCardAppService = statCardAppService;
             ReportExport = _ReadOnlyAppReportService as IReportExport;
-            FormModel = new FormModel<TViewModel>();
+            FormModel = formModel;
             result = new Result(true);
-            FormModel.ControllerName = ControllerName;
-            FormModel.DisplayForm = DisplayForm;
-            FormModel.FilterForm = FilterForm;
             FormModel.FormName = FormName;
-            FormModel.RptType = RptType;
         }
 
         public virtual IPagination<TViewModel> FilterExecuted(string Parameter)
@@ -176,7 +148,7 @@ namespace OpenData.Controllers.ReportBase
             StatCardModel card = _statCardAppService.GetTourCard(Card, Parameter);
             if (card != null)
             {
-                card.ControllerName = this.ControllerName;
+                card.ControllerName = ControllerContext.RouteData.Values["controller"].ToString(); ;
                 card.ActionName = "TourFilter";
             }
             if (Param.AuditStatus != null && Param.AuditStatus.Equals("Y"))

@@ -7,6 +7,8 @@ using IP_Web.Service.Report;
 using IP_Web.Domain.Research.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Research.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Research
 {
@@ -16,19 +18,17 @@ namespace OpenData.Controllers.Report.Research
         public SirdIndustryCooperativeResearchProjectController(
             ISirdIndustryCooperativeResearchProjectService sirdIndustryCooperativeResearchProjectService
             , IReadOnlyAppService<SirdIndustryCooperativeResearchProjectViewModel> readOnlyReportService
-            , IStatCardAppService<SirdIndustryCooperativeResearchProjectViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdIndustryCooperativeResearchProjectViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdIndustryCooperativeResearchProjectViewModel> formModel
+            , SirdIndustryCooperativeResearchProjectDefinitionCollection sirdIndustryCooperativeResearchProjectDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdIndustryCooperativeResearchProject";
+            FormModel.DisplayForm = "_PartialSirdIndustryCooperativeResearchProjectList";
+            FormModel.FilterForm = "_PartialSirdIndustryCooperativeResearchProjectFilter";
+            FormModel.RptType = "研究類";
+            FormModel.DefinitionCollection = sirdIndustryCooperativeResearchProjectDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdIndustryCooperativeResearchProject";
-
-        public override string DisplayForm => "_PartialSirdIndustryCooperativeResearchProjectList";
-
-        public override string FilterForm => "_PartialSirdIndustryCooperativeResearchProjectFilter";
-
-        public override string RptType => "研究類";
 
         public override string CardForm => "_PartialSirdIndustryCooperativeResearchProjectCard";
 

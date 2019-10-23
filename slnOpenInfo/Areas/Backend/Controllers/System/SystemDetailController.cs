@@ -19,41 +19,18 @@ namespace OpenData.Areas.Backend.Controllers.System
         public SystemDetailController(ISysSystemDetailService sysSystemDetailService)
             : base(sysSystemDetailService)
         {
+            this.FormName = "整合學制設定";
+            this.ControllerName = "SystemDetail";
+            this.DisplayForm = "_SystemDetailList";
+            this.FilterForm = "";
+            this.RptType = "";
         }
 
-        public override string AddNewForm
-        {
-            get { return "SystemDetailAddNew"; }
-        }
+        public override string AddNewForm => "SystemDetailAddNew";
 
-        public override string ControllerName
-        {
-            get { return "SystemDetail"; }
-        }
+        public override string DeleteForm => "_SystemDetailDelete";
 
-        public override string DeleteForm
-        {
-            get { return "_SystemDetailDelete"; }
-        }
-
-        public override string DisplayForm
-        {
-            get { return "_SystemDetailList"; }
-        }
-
-        public override string EditForm
-        {
-            get { return "_SystemDetailEdit"; }
-        }
-
-        public override string FormName
-        {
-            get { return "整合學制設定"; }
-        }
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
+        public override string EditForm => "_SystemDetailEdit";
 
         public override Result AfterConfirm(SysSystemDetailViewModel obj, FormMode mode)
         {

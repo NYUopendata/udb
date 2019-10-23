@@ -2,16 +2,9 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
-@model FormModel<AccountingPrivateFinancialStatusFollowUpViewModel>
-
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
-
-
+@model ReadOnlyReportModel<AccountingPrivateFinancialStatusFollowUpViewModel>
 
 @section ResultheadingContent
 {
@@ -24,111 +17,104 @@
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
         @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-        <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
 }
 @section ResultBodyContent
 {
-<div class="table-responsive">
-    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
-        <thead>
-            <tr role="row">
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
-                    @*@Html.DisplayNameFor(model => model.Entity.YEAR)*@
-                    查核年度
-                </th>
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
-                </th>
-                <th id="style_universityType" class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
-                </th>
-                <th id="style_universityName" class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
-                </th>
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
-                    @*@Html.DisplayNameFor(model => model.Entity.D_5_COUNT)*@
-                    受查範圍(學年度)
-                </th>
-                <th class="text-center" colspan="2" style="vertical-align:middle">
-                    會計師查核學校財務報表及經費支出狀況結果及追蹤辦理情形
-                </th>
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
-                    本部持續追蹤改善結果說明
-                </th>
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
-                    備註
-                </th> 
-                
-            </tr>
+    <div class="table-responsive">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+            <thead>
+                <tr role="row">
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        @*@Html.DisplayNameFor(model => model.Entity.YEAR)*@
+                        查核年度
+                    </th>
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+                    <th id="style_universityType" class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                    </th>
+                    <th id="style_universityName" class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                    </th>
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        @*@Html.DisplayNameFor(model => model.Entity.D_5_COUNT)*@
+                        受查範圍(學年度)
+                    </th>
+                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                        會計師查核學校財務報表及經費支出狀況結果及追蹤辦理情形
+                    </th>
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        本部持續追蹤改善結果說明
+                    </th>
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        備註
+                    </th>
+                </tr>
 
-            <tr>
-                <th class="text-center"  style="vertical-align:middle">
-                    未發現重大異常情形
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    須持續追蹤改善(交易循環；建議改進事項、更正事項、收回事項、其他事項；件)
-                </th>
-                    
-                
-            </tr>                    
-        </thead>
-        <tbody>
-            @if (Model.DataList != null)
-            {
-                if (Model.DataList.Count() == 0)
+                <tr>
+                    <th class="text-center" style="vertical-align:middle">
+                        未發現重大異常情形
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        須持續追蹤改善(交易循環；建議改進事項、更正事項、收回事項、其他事項；件)
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.DataList != null)
                 {
-                    <tr role="row">
-                        <td class="text-center" colspan="9">查無相關統計資料</td>
-                    </tr>
-                }
-                else
-                {
-                    foreach (var item in Model.DataList.ToList())
+                    if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.YEAR)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.AUDIT_RANGE)
-                            </td>
-                         
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.NO_ABNORMALITIES)
-                            </td>
-
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.CONTINUOUS_TRACKING)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.IMPROVED_RESULTS_DESCRIPTION)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.COMMENT)
-                            </td>
-                      
+                            <td class="text-center" colspan="9">查無相關統計資料</td>
                         </tr>
                     }
+                    else
+                    {
+                        foreach (var item in Model.DataList.ToList())
+                        {
+                            <tr role="row">
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.AUDIT_RANGE)
+                                </td>
+
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.NO_ABNORMALITIES)
+                                </td>
+
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.CONTINUOUS_TRACKING)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.IMPROVED_RESULTS_DESCRIPTION)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.COMMENT)
+                                </td>
+                            </tr>
+                        }
+                    }
+
                 }
-
-            }
-        </tbody>
-
-
-    </table>
-</div>
-
+            </tbody>
+        </table>
+    </div>
 
 }
 @section ResultFooterContent
@@ -200,15 +186,13 @@
                     <p>2.	本部持續追蹤改善結果說明：本部預計每半年定期更新後續追蹤改善結果。</p>
                     <p>3.	本表資料為教育部委託會計師抽查私立各校財務狀況之結果。</p>
                 </td>
-            </tr>  
+            </tr>
             <tr>
                 <td><p>資料來源</p></td>
                 <td>
                     <p>資料由【教育部會計處】提供，以會計師每年抽查私立各校財務狀況之執行協議程序報告書為基礎，且以高等教育司、技術及職業教育司每年追蹤各私校就會計師抽查其財務狀況結果之改善情形為基礎公告。</p>
                 </td>
             </tr>
-
-                 
         </tbody>
     </table>
 

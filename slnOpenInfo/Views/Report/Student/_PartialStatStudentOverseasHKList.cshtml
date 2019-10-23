@@ -1,19 +1,16 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 
-@model FormModel<StatStudentOverseasHKViewModel>
+@model ReadOnlyReportModel<StatStudentOverseasHKViewModel>
 
 @*@section FormheadingContent
     {
         <h3 class="panel-title">@Model.FormName</h3>
     }*@
-
-
 
 @section ResultheadingContent
 {
@@ -51,7 +48,7 @@
                     <th class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.ISCED_NAME)
                     </th>
-                    <th  id="style_systemName"  class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="style_systemName" class="text-center" rowspan="2" style="vertical-align:middle">
                         @*@Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)*@
                         學制班別(日間)
                     </th>
@@ -92,8 +89,6 @@
                         女
                         @*@Html.DisplayNameFor(model => model.Entity.D_8_COUNT)*@
                     </th>
-
-
                 </tr>
             </thead>
             <tbody>
@@ -158,15 +153,12 @@
                                     @String.Format("{0:#,##0.#####}", item.D_8_COUNT)
                                     @*@Html.DisplayFor(modelItem => item.D_8_COUNT)*@
                                 </td>
-
                             </tr>
                         }
                     }
 
                 }
             </tbody>
-
-
         </table>
     </div>
 }
@@ -221,14 +213,12 @@
                 <td><p>僑生</p></td>
                 <td>
                     <p>係指符合「僑生回國就學及輔導辦法」或依國內一般升學管道入學，並具正式學籍之僑生【男、女】數，不包括國立臺灣師範大學僑生先修部人數。</p>
-
                 </td>
             </tr>
             <tr>
                 <td><p>港澳生</p></td>
                 <td>
                     <p>係指依「香港澳門居民來臺就學辦法」或依國內一般升學管道入學，並具正式學籍之港澳學生【男、女】數，不包括國立臺灣師範大學僑生先修部人數。</p>
-
                 </td>
             </tr>
             <tr>
@@ -241,6 +231,5 @@
             </tr>
         </tbody>
     </table>
-
 
 }

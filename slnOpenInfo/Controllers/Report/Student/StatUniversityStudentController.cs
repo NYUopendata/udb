@@ -9,6 +9,8 @@ using IP_Web.Service.Report;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -19,21 +21,18 @@ namespace OpenData.Controllers.Report.Student
         public StatUniversityStudentController(
             IStatUniversityStudentService statUniversityStudentService
             , IReadOnlyAppService<StatUniversityStudentViewModel> readOnlyReportService
-                        , IStatCardAppService<StatUniversityStudentViewModel> statCardAppService
-            )
-              : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<StatUniversityStudentViewModel> statCardAppService
+            , IReadOnlyReportModel<StatUniversityStudentViewModel> formModel
+            , StatUniversityStudentDefinitionCollection statUniversityStudentDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
             _statUniversityStudentService = statUniversityStudentService;
+            FormModel.ControllerName = "StatUniversityStudent";
+            FormModel.DisplayForm = "_PartialStatUniversityStudentList";
+            FormModel.FilterForm = "_PartialStatUniversityStudentFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = statUniversityStudentDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "StatUniversityStudent";
-
-        public override string DisplayForm => "_PartialStatUniversityStudentList";
-
-        public override string FilterForm => "_PartialStatUniversityStudentFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => string.Empty;
 

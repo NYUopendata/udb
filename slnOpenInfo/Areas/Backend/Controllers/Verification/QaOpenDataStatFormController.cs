@@ -31,25 +31,31 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             ) : base(qaOpenDataStatFormAuditService)
         {
             _qaOpenDataStatFormAuditService = qaOpenDataStatFormAuditService;
+            this.FormName = "資訊公開數據檢核作業";
+            this.ControllerName = "QaOpenDataStatForm";
+            this.DisplayForm = "_QaOpenDataStatFormList";
+            this.FilterForm = string.Empty;
+            this.RptType = string.Empty;
         }
 
         public override string AddNewForm => "QaOpenDataStatFormAddNew";
 
-        public override string ControllerName => "QaOpenDataStatForm";
-
         public override string DeleteForm => "QaOpenDataStatFormDelete";
-
-        public override string DisplayForm => "_QaOpenDataStatFormList";
 
         public override string EditForm => "QaOpenDataStatFormEdit";
 
-        public override string FormName => "資訊公開數據檢核作業";
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
-
         public override bool IsDetialEditForm => false;
+
+        public override Result Initial(FormDataRequest Parameter)
+        {
+            Result InitialResult = new Result();
+            string UniversityKey = User.GetUserGroupUniversity();
+            FormModel.DataList = _qaOpenDataStatFormAuditService.GetProcessingAuditForm(User.GetUserKey()).AsPagination(PageIndex, PageSize);
+            if (InitialResult.InnerResults.Count == 0)
+                InitialResult.Success = true;
+            ViewData["FinishStatus"] = InitialResult.Success;
+            return InitialResult;
+        }
 
         public override Result AfterConfirm(QaOpenDataStatFormAuditViewModel obj, FormMode mode)
         {
@@ -105,17 +111,6 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             if (BeforeAddorUpdateResult.InnerResults.Count == 0)
                 BeforeAddorUpdateResult.Success = true;
             return BeforeAddorUpdateResult;
-        }
-
-        public override Result Initial(FormDataRequest Parameter)
-        {
-            Result InitialResult = new Result();
-            string UniversityKey = User.GetUserGroupUniversity();
-            FormModel.DataList = _qaOpenDataStatFormAuditService.GetProcessingAuditForm(User.GetUserKey()).AsPagination(PageIndex, PageSize);
-            if (InitialResult.InnerResults.Count == 0)
-                InitialResult.Success = true;
-            ViewData["FinishStatus"] = InitialResult.Success;
-            return InitialResult;
         }
 
         public ActionResult Preview(FormDataRequest Parameter)

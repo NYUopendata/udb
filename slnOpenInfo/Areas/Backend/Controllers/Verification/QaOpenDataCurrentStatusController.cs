@@ -24,28 +24,18 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         public QaOpenDataCurrentStatusController(IQaOpenDataCurrentStatusService qaOpenDataCurrentStatusService) : base(qaOpenDataCurrentStatusService)
         {
             _qaOpenDataCurrentStatusService = qaOpenDataCurrentStatusService;
+            this.FormName = "資訊公開數據檢核作業進度一覽";
+            this.ControllerName = "QaOpenDataCurrentStatus";
+            this.DisplayForm = "_QaOpenDataCurrentStatusList";
+            this.FilterForm = "";
+            this.RptType = "Verification";
         }
-
-        //public QaOpenDataCurrentStatusController(QaOpenDataCurrentStatusService service)
-        //  : base(service)
-        //{
-        //}
 
         public override string AddNewForm => "";
 
-        public override string ControllerName => "QaOpenDataCurrentStatus";
-
         public override string DeleteForm => "";
 
-        public override string DisplayForm => "_QaOpenDataCurrentStatusList";
-
         public override string EditForm => "_QaOpenDataCurrentStatusDetial";
-
-        public override string FormName => "資訊公開數據檢核作業進度一覽";
-
-        public override string FilterForm => "";
-
-        public override string RptType => "Verification";
 
         public override bool IsDetialEditForm => false;
 

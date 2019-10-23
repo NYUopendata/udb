@@ -6,6 +6,8 @@ using OpenData.Models.ComBoBoxList;
 using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
@@ -13,19 +15,17 @@ namespace OpenData.Controllers.Report.Teahcer
     {
         public StatUniversityRegularTeacherController(
             IStatUniversityRegularTeacherService statUniversityRegularTeacherService
-            , IReadOnlyAppService<StatUniversityRegularTeacherViewModel> readOnlyReportService)
-             : base(readOnlyReportService)
+            , IReadOnlyAppService<StatUniversityRegularTeacherViewModel> readOnlyReportService
+            , IReadOnlyReportModel<StatUniversityRegularTeacherViewModel> formModel
+            , StatUniversityRegularTeacherDefinitionCollection statUniversityRegularTeacherDefinitionCollection
+            ) : base(readOnlyReportService, formModel)
         {
+            FormModel.ControllerName = "StatUniversityRegularTeacher";
+            FormModel.DisplayForm = "_PartialStatUniversityRegularTeacherList";
+            FormModel.FilterForm = "_PartialStatUniversityRegularTeacherFilter";
+            FormModel.RptType = "教職類";
+            FormModel.DefinitionCollection = statUniversityRegularTeacherDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "StatUniversityRegularTeacher";
-
-        public override string DisplayForm => "_PartialStatUniversityRegularTeacherList";
-
-        public override string FilterForm => "_PartialStatUniversityRegularTeacherFilter";
-
-        public override string RptType => "教職類";
 
         public override string CardForm => string.Empty;
 

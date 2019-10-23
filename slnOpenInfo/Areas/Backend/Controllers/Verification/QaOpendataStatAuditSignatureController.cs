@@ -44,25 +44,20 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             _sysFileService = sysFileService;
             _universityMtlService = universityMtlService;
             _qaOpenDataCurrentStatusService = qaOpenDataCurrentStatusService;
+            this.FormName = "資訊公開數據核章簽名檔上傳";
+            this.ControllerName = "QaOpendataStatAuditSignature";
+            this.DisplayForm = "_QaOpendataStatAuditSignatureList";
+            this.FilterForm = "";
+            this.RptType = "Verification";
         }
 
         public override string AddNewForm => "QaOpendataStatAuditSignatureAddNew";
 
-        public override string ControllerName => "QaOpendataStatAuditSignature";
-
         public override string DeleteForm => "QaOpendataStatAuditSignatureDelete";
-
-        public override string DisplayForm => "_QaOpendataStatAuditSignatureList";
 
         public override string EditForm => "QaOpendataStatAuditSignatureEdit";
 
         public override bool IsDetialEditForm => true;
-
-        public override string FormName => "資訊公開數據核章簽名檔上傳";
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
 
         [HttpPost]
         public ActionResult FileUpload()

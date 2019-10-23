@@ -20,28 +20,20 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
     public class ReportDisplayController : MasterBaseController<ReportDisplayViewModel, SBR_REPORT_DISPLAY, IReportDisplay>
     {
         private readonly IReportDisplayService _service;
-
         public override string AddNewForm => "ReportDisplayAddNew";
-        public override string ControllerName => "ReportDisplay";
-
         public override string DeleteForm => "ReportDisplayDelete";
-
-        public override string DisplayForm => "_ReportDisplayList";
-
         public override string EditForm => "ReportDisplayEdit";
-
-        public override string FormName => "表冊設定";
-
-        public override string FilterForm => "_ReportDisplayFilter";
-
-        public override string RptType => throw new NotImplementedException();
-
         public override bool IsDetialEditForm => true;
 
         public ReportDisplayController(IReportDisplayService reportDisplayService)
-            : base(reportDisplayService)
+        : base(reportDisplayService)
         {
             _service = reportDisplayService;
+            this.FormName = "表冊設定";
+            this.ControllerName = "ReportDisplay";
+            this.DisplayForm = "_ReportDisplayList";
+            this.FilterForm = "_ReportDisplayFilter";
+            this.RptType = "ReportDisplay";
         }
 
         public override Result AfterConfirm(ReportDisplayViewModel obj, FormMode mode)

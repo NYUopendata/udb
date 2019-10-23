@@ -2,16 +2,14 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Student.ServiceLayer.ViewModel;
-@model FormModel<StatSystemRegistrationRateViewModel>
+@model ReadOnlyReportModel<StatSystemRegistrationRateViewModel>
 
 @*@section FormheadingContent
     {
         <h3 class="panel-title">@Model.FormName</h3>
     }*@
-
-
 
 @section ResultheadingContent
 {
@@ -49,7 +47,7 @@
                     <th rowspan="2" class="text-center" style="vertical-align:middle;width:60px">
                         @Html.DisplayNameFor(model => model.Entity.DNS_NAME)
                     </th>
-                    <th  id="style_systemName" rowspan="2" class="text-center" style="vertical-align:middle;width:120px">
+                    <th id="style_systemName" rowspan="2" class="text-center" style="vertical-align:middle;width:120px">
                         @Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)
                     </th>
                     <th colspan="6" class="text-center" style="vertical-align:middle">
@@ -83,8 +81,6 @@
                         新生註冊率(%)<br />
                         E=〔(C+D)/(A-B+D)〕*100%
                     </th>
-
-
 
                     <th class="text-center" style="vertical-align:middle;width:120px">
                         各學制招生<br />
@@ -155,11 +151,8 @@
 
                 }
             </tbody>
-
-
         </table>
     </div>
-
 
 }
 @section ResultFooterContent
@@ -241,7 +234,6 @@
                     <p>(3)	港澳生：係指依「香港澳門居民來臺就學辦法」入學並具正式學籍之港澳學生。</p>
                     <p>(4) 大陸地區來臺學生：係指依「大陸地區人民來臺就讀專科以上學校辦法」入學並具正式學籍之大陸地區學生。</p>
                     <p>2.	本欄資訊自107學年起新增公布「境外學生之實際註冊人數」，但不包括以「一般升學管道」就學之境外學生(外國學生、僑生、港澳生、大陸地區學生)，因其名額屬「總量內新生招生名額」者。</p>
-
                 </td>
             </tr>
 
@@ -267,7 +259,6 @@
                     <p> 1.	本表104學年度前以【各校日間部各學制之系科所】為公開對象；105學年度起將調整為【各校各學制之系科所】及【各校各學制】為公開對象。</p>
                     <p> 2.	103學年度技專校院部分系科所開放高中生申請入學，系統分別計算2種註冊率，1為不含高中生申請入學，2僅含高中生申請入學；104學年度起將不再呈現僅含高中生申請入學之註冊率；105學年度技專校院增納「附設進修學院」及「附設進修專校」註冊情形。</p>
                     <p>3.	本表自107學年度起各學制班別新生註冊率納入實際註冊之境外新生人數進行統計計算。</p>
-
                 </td>
             </tr>
             <tr>
@@ -277,8 +268,4 @@
         </tbody>
     </table>
 
-
-
 }
-
-

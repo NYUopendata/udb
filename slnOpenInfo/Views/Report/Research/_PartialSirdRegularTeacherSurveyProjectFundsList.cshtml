@@ -1,18 +1,10 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Research.ServiceLayer.ViewModel;
-@model FormModel<SirdRegularTeacherSurveyProjectFundsViewModel>
-
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
-
-
+@model ReadOnlyReportModel<SirdRegularTeacherSurveyProjectFundsViewModel>
 
 @section ResultheadingContent
 {
@@ -155,8 +147,6 @@
 
                 }
             </tbody>
-
-
         </table>
     </div>
 }
@@ -228,7 +218,6 @@
                 </td>
             </tr>
 
-
             <tr>
                 <td><p>專任教師每師平均-承接政府、企業及其他部門資助學術研究計畫經費</p></td>
                 <td>
@@ -256,8 +245,6 @@
             </tr>
         </tbody>
     </table>
-
-
 
 }
 

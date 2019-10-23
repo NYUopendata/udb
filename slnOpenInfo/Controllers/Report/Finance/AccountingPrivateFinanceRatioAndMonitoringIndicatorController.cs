@@ -6,6 +6,8 @@ using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -14,20 +16,17 @@ namespace OpenData.Controllers.Report.Finance
         // GET: StatUniversityRegistrationRateStatistics
         public AccountingPrivateFinanceRatioAndMonitoringIndicatorController(
             IAccountingPrivateFinanceRatioAndMonitoringIndicatorService accountingPrivateFinanceRatioAndMonitoringIndicatorService
-                      , IReadOnlyAppService<AccountingPrivateFinanceRatioAndMonitoringIndicatorViewModel> readOnlyReportService
-            )
-            : base(readOnlyReportService)
+            , IReadOnlyAppService<AccountingPrivateFinanceRatioAndMonitoringIndicatorViewModel> readOnlyReportService
+            , IReadOnlyReportModel<AccountingPrivateFinanceRatioAndMonitoringIndicatorViewModel> formModel
+            , AccountingPrivateFinanceRatioAndMonitoringIndicatorDefinitionCollection accountingPrivateFinanceRatioAndMonitoringIndicatorDefinitionCollection
+            ) : base(readOnlyReportService, formModel)
         {
+            FormModel.ControllerName = "AccountingPrivateFinanceRatioAndMonitoringIndicator";
+            FormModel.DisplayForm = "_PartialAccountingPrivateFinanceRatioAndMonitoringIndicatorList";
+            FormModel.FilterForm = "_PartialAccountingPrivateFinanceRatioAndMonitoringIndicatorFilter";
+            FormModel.RptType = "財務類";
+            FormModel.DefinitionCollection = accountingPrivateFinanceRatioAndMonitoringIndicatorDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "AccountingPrivateFinanceRatioAndMonitoringIndicator";
-
-        public override string DisplayForm => "_PartialAccountingPrivateFinanceRatioAndMonitoringIndicatorList";
-
-        public override string FilterForm => "_PartialAccountingPrivateFinanceRatioAndMonitoringIndicatorFilter";
-
-        public override string RptType => "財務類";
 
         public override string CardForm => string.Empty;
 

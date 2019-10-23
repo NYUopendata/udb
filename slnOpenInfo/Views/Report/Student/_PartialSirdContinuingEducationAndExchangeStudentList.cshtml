@@ -1,18 +1,15 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Student.ServiceLayer.ViewModel;
-@model FormModel<SirdContinuingEducationAndExchangeStudentViewModel>
+@model ReadOnlyReportModel<SirdContinuingEducationAndExchangeStudentViewModel>
 
 @*@section FormheadingContent
     {
         <h3 class="panel-title">@Model.FormName</h3>
     }*@
-
-
 
 @section ResultheadingContent
 {
@@ -47,10 +44,10 @@
                     <th id="style_universityType" class="text-center" rowspan="3" style="vertical-align:middle" width="80">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="style_universityName" class="text-center" rowspan="3" style="vertical-align:middle"  width="120">
+                    <th id="style_universityName" class="text-center" rowspan="3" style="vertical-align:middle" width="120">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="style_depName" class="text-center" rowspan="3" style="vertical-align:middle"  width="120">
+                    <th id="style_depName" class="text-center" rowspan="3" style="vertical-align:middle" width="120">
                         @Html.DisplayNameFor(model => model.Entity.ISCED_NAME)
                     </th>
                     <th id="style_systemName" class="text-center" rowspan="3" style="vertical-align:middle">
@@ -91,7 +88,6 @@
                         @Html.DisplayNameFor(model => model.Entity.D_9_COUNT)
                     </th>
 
-
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_10_COUNT) @*小計model有錯位*@
                     </th>
@@ -102,7 +98,6 @@
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_9_COUNT)
                     </th>
-
                 </tr>
             </thead>
             <tbody>
@@ -265,9 +260,4 @@
         </tbody>
     </table>
 
-
-
-
 }
-
-

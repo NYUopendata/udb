@@ -7,6 +7,8 @@ using IP_Web.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -17,18 +19,16 @@ namespace OpenData.Controllers.Report.Finance
             IAccountingPrivateIncomeService accountingPrivateIncomeService
             , IReadOnlyAppService<AccountingPrivateIncomeViewModel> readOnlyReportService
             , IStatCardAppService<AccountingPrivateIncomeViewModel> statCardAppService
-            ) : base(readOnlyReportService, statCardAppService)
+            , IReadOnlyReportModel<AccountingPrivateIncomeViewModel> formModel
+            , AccountingPrivateIncomeDefinitionCollection accountingPrivateIncomeDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "AccountingPrivateIncome";
+            FormModel.DisplayForm = "_PartialAccountingPrivateIncomeList";
+            FormModel.FilterForm = "_PartialAccountingPrivateIncomeFilter";
+            FormModel.RptType = "財務類";
+            FormModel.DefinitionCollection = accountingPrivateIncomeDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "AccountingPrivateIncome";
-
-        public override string DisplayForm => "_PartialAccountingPrivateIncomeList";
-
-        public override string FilterForm => "_PartialAccountingPrivateIncomeFilter";
-
-        public override string RptType => "財務類";
 
         public override string CardForm => "_PartialAccountingPrivateIncomeCard";
 

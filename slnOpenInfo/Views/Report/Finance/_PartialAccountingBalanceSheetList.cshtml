@@ -2,16 +2,9 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
-@model FormModel<AccountingBalanceSheetViewModel>
-
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
-
-
+@model ReadOnlyReportModel<AccountingBalanceSheetViewModel>
 
 @section ResultheadingContent
 {
@@ -59,7 +52,6 @@
                         負債占總資產比率(%)<br />
                         (扣除代管資產及應付代管資產)
                     </th>
-
                 </tr>
             </thead>
             <tbody>
@@ -103,11 +95,8 @@
 
                 }
             </tbody>
-
-
         </table>
     </div>
-
 
 }
 @section ResultFooterContent
@@ -181,7 +170,5 @@
             </tr>
         </tbody>
     </table>
-
-
 
 }

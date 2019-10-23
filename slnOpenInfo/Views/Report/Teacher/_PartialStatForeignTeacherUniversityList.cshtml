@@ -2,16 +2,9 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
-@model FormModel<StatForeignTeacherUniversityViewModel>
-
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
-
-
+@model ReadOnlyReportModel<StatForeignTeacherUniversityViewModel>
 
 @section ResultheadingContent
 {
@@ -38,7 +31,7 @@
                     <th class="text-center" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id ="style_universityType" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="style_universityType" class="text-center" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
                     <th class="text-center" rowspan="3" style="vertical-align:middle">
@@ -48,7 +41,6 @@
                     <th class="text-center " colspan="13" style="vertical-align:middle">
                         外籍專任教師
                     </th>
-
                 </tr>
                 <tr>
                     <th class="text-center" colspan="3" style="vertical-align:middle">教師總數</th>
@@ -112,7 +104,6 @@
                         女
                         @*@Html.DisplayNameFor(model => model.Entity.D_17_COUNT)*@
                     </th>
-
                 </tr>
             </thead>
             <tbody>
@@ -181,14 +172,12 @@
                                 <td class="text-right">
                                     @String.Format("{0:#,##0}", item.D_17_COUNT)
                                 </td>
-
                             </tr>
                         }
                     }
 
                 }
             </tbody>
-
         </table>
     </div>
 }
@@ -248,7 +237,6 @@
         </tbody>
     </table>
 
-
 }
 @section ScriptContent
 {
@@ -305,7 +293,6 @@
                 $('.progress-bar').width(e.loaded + 100 + '%');
             };
             xhr.send(null);*@
-
 
         }
     </script>

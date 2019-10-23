@@ -17,16 +17,6 @@ namespace OpenData.Controllers.ReportBase
         , IReportFormAction<TViewModel>, IEditFormAction<TViewModel>, IEditFormInfo
          where TEntity : class
     {
-        public override string ControllerName => throw new NotImplementedException();
-
-        public override string DisplayForm => throw new NotImplementedException();
-
-        public override string FilterForm => throw new NotImplementedException();
-
-        public override string RptType => throw new NotImplementedException();
-
-        public override string FormName => throw new NotImplementedException();
-
         public override string[] SheetHeader => throw new NotImplementedException();
 
         public override string[] SheetColumn => throw new NotImplementedException();

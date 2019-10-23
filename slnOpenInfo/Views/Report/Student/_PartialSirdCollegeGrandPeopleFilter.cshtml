@@ -1,11 +1,10 @@
-﻿@using IP_Web.ReportBase.FormModel
-@using IP_Web.Domain.Student.ServiceLayer.ViewModel;
-
+﻿@using IP_Web.Domain.Student.ServiceLayer.ViewModel;
+@using IP_Web.ReportBase.FormModel.Report
 @{
     Layout = "~/Views/Shared/_LayoutFormFilter.cshtml";
 }
 
-@model FormModel<SirdCollegeGrandPeopleViewModel>
+@model ReadOnlyReportModel<SirdCollegeGrandPeopleViewModel>
 
 @section FormheadingContent
 {

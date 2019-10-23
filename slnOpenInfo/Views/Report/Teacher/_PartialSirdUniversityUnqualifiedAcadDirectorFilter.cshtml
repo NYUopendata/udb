@@ -1,11 +1,9 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_LayoutFormFilter.cshtml";
 }
-@using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
-@model FormModel<SirdUniversityUnqualifiedAcadDirectorViewModel>
+@model ReadOnlyReportModel<SirdUniversityUnqualifiedAcadDirectorViewModel>
 
 @section FormheadingContent
 {
@@ -55,7 +53,6 @@
             </div>
         </div>
 
-
         <hr />
         <div class="form-group">
             <div class="col-sm-10 pull-right">
@@ -66,7 +63,6 @@
             </div>
         </div>
     </div>
-
 
 }
 

@@ -1,18 +1,15 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Student.ServiceLayer.ViewModel;
-@model FormModel<StatSuspendStudentViewModel>
+@model ReadOnlyReportModel<StatSuspendStudentViewModel>
 
 @*@section FormheadingContent
     {
         <h3 class="panel-title">@Model.FormName</h3>
     }*@
-
-
 
 @section ResultheadingContent
 {
@@ -53,7 +50,7 @@
                     <th class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.ISCED_NAME)
                     </th>
-                    <th  id="style_systemName" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="style_systemName" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)
                     </th>
                     <th class="text-center" rowspan="2" style="vertical-align:middle">
@@ -69,8 +66,6 @@
                     <th class="text-center" colspan="15" style="vertical-align:middle">
                         至學期底總休學人數
                     </th>
-
-
                 </tr>
                 @*小計	男	女*@
                 <tr>
@@ -118,7 +113,6 @@
                         @Html.DisplayNameFor(model => model.Entity.D_31_COUNT)
                     </th>
 
-
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_16_COUNT)
                     </th>
@@ -164,11 +158,6 @@
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_37_COUNT)
                     </th>
-
-
-
-
-
 
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_25_COUNT)
@@ -333,10 +322,7 @@
                     }
 
                 }
-
             </tbody>
-
-
         </table>
     </div>
 }
@@ -420,7 +406,6 @@
                     <p>(12)	因家人傷病因素：係指因家人傷病，照顧家人而辦理休學者。（107年3月開始增蒐）</p>
                     <p>(13)	因考試訓練因素：係指因準備研究所、公職、就業、證照考試或參加職業訓練而辦理休學者。(107年3月開始增蒐)</p>
                     <p>(14)	其他：係指非屬上述原因者歸之。</p>
-
                 </td>
             </tr>
             <tr>
@@ -436,7 +421,6 @@
                     <p>1.	使用者如欲引用本表數據逕行計算各校各學制休學比率時，若該學制之在學人數甚少或有下列情形，可能造成休學比率失真，應予注意：</p>
                     <p>(1)	休學人數無法區分休學時間點，若學生於當年10月15日前辦理休學者，因學生數不包含當年10月15日前之休學生，可能產生休學人數高於在學學生人數的情形，例如某校日間部二專共有4位學生，其中3人於10月15日前休學(即8月1日至10月14日休學)，依定義學生數計為1人，第1學期內新增休學人數計為3人。</p>
                     <p>(2)	學校部分學制已不招新生，累至當學年學生數為0，惟仍殘留當學期新增或以前年度休學尚未復學之學生，若學生復學後，該校可能以現有學制之相關科系所讓學生以隨班附讀方式上課，故可能產生無學生數，卻有休學人數的情況。</p>
-
                 </td>
             </tr>
             <tr>
@@ -445,9 +429,5 @@
             </tr>
         </tbody>
     </table>
-
-
-
-
 
 }

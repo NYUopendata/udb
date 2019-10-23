@@ -8,6 +8,8 @@ using System.Web.Mvc;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -16,19 +18,17 @@ namespace OpenData.Controllers.Report.Student
         public StatForeignGraduateStudentController
             (IStatForeignGraduateStudentService statForeignGraduateStudentService
             , IReadOnlyAppService<StatForeignGraduateStudentViewModel> readOnlyReportService
-            , IStatCardAppService<StatForeignGraduateStudentViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<StatForeignGraduateStudentViewModel> statCardAppService
+            , IReadOnlyReportModel<StatForeignGraduateStudentViewModel> formModel
+            , StatForeignGraduateStudentDefinitionCollection statForeignGraduateStudentDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "StatForeignGraduateStudent";
+            FormModel.DisplayForm = "_PartialStatForeignGraduateStudentList";
+            FormModel.FilterForm = "_PartialStatForeignGraduateStudentFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = statForeignGraduateStudentDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "StatForeignGraduateStudent";
-
-        public override string DisplayForm => "_PartialStatForeignGraduateStudentList";
-
-        public override string FilterForm => "_PartialStatForeignGraduateStudentFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => "_PartialStatForeignGraduateStudentCard";
 

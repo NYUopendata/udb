@@ -7,6 +7,8 @@ using OpenData.Models.ComBoBoxList;
 using System.Web.Mvc;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
@@ -15,19 +17,17 @@ namespace OpenData.Controllers.Report.Teahcer
         public SirdUniversityUnqualifiedAcadDirectorController(
             ISirdUniversityUnqualifiedAcadDirectorService sirdUniversityUnqualifiedAcadDirectorService
             , IReadOnlyAppService<SirdUniversityUnqualifiedAcadDirectorViewModel> readOnlyReportService
-            , IStatCardAppService<SirdUniversityUnqualifiedAcadDirectorViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdUniversityUnqualifiedAcadDirectorViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdUniversityUnqualifiedAcadDirectorViewModel> formModel
+            , SirdUniversityUnqualifiedAcadDirectorDefinitionCollection sirdUniversityUnqualifiedAcadDirectorDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdUniversityUnqualifiedAcadDirector";
+            FormModel.DisplayForm = "_PartialSirdUniversityUnqualifiedAcadDirectorList";
+            FormModel.FilterForm = "_PartialSirdUniversityUnqualifiedAcadDirectorFilter";
+            FormModel.RptType = "教職類";
+            FormModel.DefinitionCollection = sirdUniversityUnqualifiedAcadDirectorDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdUniversityUnqualifiedAcadDirector";
-
-        public override string DisplayForm => "_PartialSirdUniversityUnqualifiedAcadDirectorList";
-
-        public override string FilterForm => "_PartialSirdUniversityUnqualifiedAcadDirectorFilter";
-
-        public override string RptType => "教職類";
 
         public override string CardForm => "_PartialSirdUniversityUnqualifiedAcadDirectorCard";
 

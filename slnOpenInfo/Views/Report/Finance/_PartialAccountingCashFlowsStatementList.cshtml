@@ -1,19 +1,10 @@
-﻿
-
-@{
+﻿@{
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
-@model FormModel<AccountingCashFlowsStatementViewModel>
-
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
-
-
+@model ReadOnlyReportModel<AccountingCashFlowsStatementViewModel>
 
 @section ResultheadingContent
 {
@@ -62,7 +53,6 @@
                     <th class="text-center" colspan="5" style="vertical-align:middle">
                         國立學校本年度現金增減情形(單位：千元)
                     </th>
-
                 </tr>
                 <tr>
                     <th class="text-center" style="vertical-align:middle">
@@ -134,7 +124,6 @@
                                     @Html.DisplayFor(modelItem => item.REMITTANCE_SPREAD)
                                 </td>
 
-
                                 <td class="text-right">
                                     @String.Format("{0:#,##0}", item.TOTAL)
                                 </td>
@@ -144,8 +133,6 @@
 
                 }
             </tbody>
-
-
         </table>
     </div>
 }
@@ -233,7 +220,6 @@
                     <p>
                         ＝可用資金（D＝A＋B－C）
                     </p>
-
                 </td>
             </tr>
             <tr>
@@ -276,10 +262,7 @@
                 <td><p>資料來源</p></td>
                 <td><p>資料由【教育部會計處】提供，並以學校決算數為主。</p></td>
             </tr>
-
         </tbody>
     </table>
-
-
 
 }

@@ -21,33 +21,34 @@ using IP_Web.Domain.Helper.MemoryCache;
 
 namespace OpenData.Controllers.ReportBase
 {
-    public abstract class FilterBaseController<M, T, E> : Controller, IBaseController<M, T, E>, IReportFormAction<M>, IFilterFormInfo
+    public abstract class FilterBaseController<M, T, E> : Controller, IBaseController<M, T, E>, IReportFormAction<M>
+        , IFilterFormInfo
             where T : class
     {
         /// <summary>
         /// 控制器名稱
         /// </summary>
-        public abstract string ControllerName { get; }
+        public string ControllerName { get; set; }
 
         /// <summary>
         /// 顯示頁面
         /// </summary>
-        public abstract string DisplayForm { get; }
+        public string DisplayForm { get; set; }
 
         /// <summary>
         /// 查詢條件介面
         /// </summary>
-        public abstract string FilterForm { get; }
+        public string FilterForm { get; set; }
 
         /// <summary>
         /// 表冊種類
         /// </summary>
-        public abstract string RptType { get; }
+        public string RptType { get; set; }
 
         /// <summary>
         /// 功能名稱
         /// </summary>
-        public abstract string FormName { get; }
+        public string FormName { get; set; }
 
         /// <summary>
         /// 匯出檔案表頭

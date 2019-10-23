@@ -5,6 +5,8 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -13,19 +15,17 @@ namespace OpenData.Controllers.Report.School
         // GET: StatUniversityRegistrationRateStatistics
         public StatLibaryBookInforMationFundingController(
             IStatLibaryBookInforMationFundingService statLibaryBookInforMationFundingService
-            , IReadOnlyAppService<StatLibaryBookInforMationFundingViewModel> readOnlyReportService)
-             : base(readOnlyReportService)
+            , IReadOnlyAppService<StatLibaryBookInforMationFundingViewModel> readOnlyReportService
+            , IReadOnlyReportModel<StatLibaryBookInforMationFundingViewModel> formModel
+            , StatLibaryBookInforMationFundingDefinitionCollection statLibaryBookInforMationFundingDefinitionCollection
+            ) : base(readOnlyReportService, formModel)
         {
+            FormModel.ControllerName = "StatLibaryBookInforMationFunding";
+            FormModel.DisplayForm = "_PartialStatLibaryBookInforMationFundingList";
+            FormModel.FilterForm = "_PartialStatLibaryBookInforMationFundingFilter";
+            FormModel.RptType = "校務類";
+            FormModel.DefinitionCollection = statLibaryBookInforMationFundingDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "StatLibaryBookInforMationFunding";
-
-        public override string DisplayForm => "_PartialStatLibaryBookInforMationFundingList";
-
-        public override string FilterForm => "_PartialStatLibaryBookInforMationFundingFilter";
-
-        public override string RptType => "校務類";
 
         public override string CardForm => string.Empty;
 

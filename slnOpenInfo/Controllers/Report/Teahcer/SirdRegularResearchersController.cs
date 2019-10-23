@@ -8,6 +8,7 @@ using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
 
 //建構Test
 
@@ -16,20 +17,19 @@ namespace OpenData.Controllers.Report.Teahcer
     public class SirdRegularResearchersController : ReportBaseController<SirdRegularResearchersViewModel>
     {
         // GET: SirdRegularResearchers
-        public SirdRegularResearchersController(ISirdRegularResearchersService sirdRegularResearchersService
-                        , IReadOnlyAppService<SirdRegularResearchersViewModel> readOnlyReportService
-                        , IStatCardAppService<SirdRegularResearchersViewModel> statCardAppService) : base(readOnlyReportService, statCardAppService)
+        public SirdRegularResearchersController(
+            ISirdRegularResearchersService sirdRegularResearchersService
+            , IReadOnlyAppService<SirdRegularResearchersViewModel> readOnlyReportService
+            , IStatCardAppService<SirdRegularResearchersViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdRegularResearchersViewModel> formModel
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdRegularResearchers";
+            FormModel.DisplayForm = "_PartialSirdRegularResearchersList";
+            FormModel.FilterForm = "_PartialSirdRegularResearchersFilter";
+            FormModel.RptType = "教職類";
+            //FormModel.DefinitionCollection = ;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdRegularResearchers";
-
-        public override string DisplayForm => "_PartialSirdRegularResearchersList";
-
-        public override string FilterForm => "_PartialSirdRegularResearchersFilter";
-
-        public override string RptType => "教職類";
 
         public override string CardForm => throw new NotImplementedException();
 

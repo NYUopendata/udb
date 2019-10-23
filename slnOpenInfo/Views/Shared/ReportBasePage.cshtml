@@ -1,5 +1,7 @@
-﻿@using IP_Web.ReportBase.Interface
-@model IFormInfo
+﻿@using IP_Web.ReportBase.FormModel.Report.Interface
+@using IP_Web.ReportBase.Interface
+@using OpenData.Helpers.UI.DefinitionTable
+@model IReadOnlyReportInfo
 @{
     Layout = "~/Views/Shared/_OpenDataShortLayout.cshtml";
     ViewBag.Title = Model.FormName;
@@ -11,7 +13,7 @@
 }
 
 @*<link href="~/Content/BootstrapCrad.css" rel="stylesheet">*@
-}
+    }
 @section MainContent
 {
     @{ IFormDataRequest DataRequest = (IFormDataRequest)Model; }
@@ -39,16 +41,22 @@
             @Html.Partial(Model.FilterForm, Model)
         }
     </div>
-
-    @*@using (Ajax.BeginForm("Read", new AjaxOptions { HttpMethod = "Post", UpdateTargetId = "replacetarget", InsertionMode = InsertionMode.Replace }))
-        {*@
     @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
     @Html.HiddenFor(p => DataRequest.PageNumber, new { id = "PageNumber" })
     <div class="row" id="replacetarget">
-        @*@Html.Partial(string .Format("~/Views/ReportBase/{0}/{1}.cshtml",Model.ControllerName, Model.DisplayForm), Model)*@
         @Html.Partial(Model.DisplayForm, Model)
     </div>
-    @*}*@
+    <div class="row well">
+        <h4>表冊定義</h4>
+        <h2>統計說明：</h2>
+        @if (Model.DefinitionCollection != null)
+        {
+            @MvcHtmlString.Create(Html.DefinitionTable()
+              .CssClass("table")
+              .AddRange(Model.DefinitionCollection.GetVersion("Current"))
+              .Render())
+        }
+    </div>
 }
 
 @section scripts
@@ -75,11 +83,11 @@
                 $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
                 $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
                 $('#PageSize').val($(this).data('value'));
-                event.preventDefault(); 
+                event.preventDefault();
                     AjaxPageSize();
                 }
         });
-        $(".pagination a").on("click", function (event) {            
+        $(".pagination a").on("click", function (event) {
             event.preventDefault(); /* prevent form submiting here */
             var pageindex = $(this).attr("value");
             if (isNaN(pageindex)) {
@@ -87,7 +95,7 @@
             } else {
                 AjaxPaging("&" + pageindex);
             }
-           
+
         });
     }
 

@@ -6,6 +6,8 @@ using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -15,18 +17,18 @@ namespace OpenData.Controllers.Report.Finance
         public AccountingPrivateCurrentExpenditureController(
             IAccountingPrivateCurrentExpenditureService accountingPrivateCurrentExpenditureService
           , IReadOnlyAppService<AccountingPrivateCurrentExpenditureViewModel> readOnlyReportService
-            , IStatCardAppService<AccountingPrivateCurrentExpenditureViewModel> statCardAppService) : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<AccountingPrivateCurrentExpenditureViewModel> statCardAppService
+            , IReadOnlyReportModel<AccountingPrivateCurrentExpenditureViewModel> formModel
+            , AccountingPrivateCurrentExpenditureDefinitionCollection accountingPrivateCurrentExpenditureDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "AccountingPrivateCurrentExpenditure";
+            FormModel.DisplayForm = "_PartialAccountingPrivateCurrentExpenditureList";
+            FormModel.FilterForm = "_PartialAccountingPrivateCurrentExpenditureFilter";
+            FormModel.RptType = "財務類";
+            FormModel.DefinitionCollection = accountingPrivateCurrentExpenditureDefinitionCollection;
         }
 
-        // GET: StatStudentStatistics
-        public override string ControllerName => "AccountingPrivateCurrentExpenditure";
-
-        public override string DisplayForm => "_PartialAccountingPrivateCurrentExpenditureList";
-
-        public override string FilterForm => "_PartialAccountingPrivateCurrentExpenditureFilter";
-
-        public override string RptType => "財務類";
         public override string CardForm => "_PartialAccountingPrivateCurrentExpenditureCard";
 
         public override Result Initial(FormDataRequest Parameter)

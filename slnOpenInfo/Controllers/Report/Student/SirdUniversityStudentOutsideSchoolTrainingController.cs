@@ -7,6 +7,8 @@ using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
+using IP_Web.ReportBase.FormModel.Report.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -14,19 +16,17 @@ namespace OpenData.Controllers.Report.Student
     {
         public SirdUniversityStudentOutsideSchoolTrainingController(
             ISirdUniversityStudentOutsideSchoolTrainingService sirdUniversityStudentOutsideSchoolTrainingService
-            , IReadOnlyAppService<SirdUniversityStudentOutsideSchoolTrainingViewModel> readOnlyReportService)
-             : base(readOnlyReportService)
+            , IReadOnlyAppService<SirdUniversityStudentOutsideSchoolTrainingViewModel> readOnlyReportService
+            , IReadOnlyReportModel<SirdUniversityStudentOutsideSchoolTrainingViewModel> formModel
+            , SirdUniversityStudentOutsideSchoolTrainingDefinitionCollection sirdUniversityStudentOutsideSchoolTrainingDefinitionCollection
+            ) : base(readOnlyReportService, formModel)
         {
+            FormModel.ControllerName = "SirdUniversityStudentOutsideSchoolTraining";
+            FormModel.DisplayForm = "_PartialSirdUniversityStudentOutsideSchoolTrainingList";
+            FormModel.FilterForm = "_PartialSirdUniversityStudentOutsideSchoolTrainingFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = sirdUniversityStudentOutsideSchoolTrainingDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdUniversityStudentOutsideSchoolTraining";
-
-        public override string DisplayForm => "_PartialSirdUniversityStudentOutsideSchoolTrainingList";
-
-        public override string FilterForm => "_PartialSirdUniversityStudentOutsideSchoolTrainingFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => string.Empty;
 

@@ -8,6 +8,8 @@ using System.Linq;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -17,19 +19,17 @@ namespace OpenData.Controllers.Report.School
         public SirdSchoolFeesChargesStandardsController(
             ISirdSchoolFeesChargesStandardsService sirdSchoolFeesChargesStandardsService
             , IReadOnlyAppService<SirdSchoolFeesChargesStandardsViewModel> readOnlyReportService
-            , IStatCardAppService<SirdSchoolFeesChargesStandardsViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdSchoolFeesChargesStandardsViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdSchoolFeesChargesStandardsViewModel> formModel
+            , SirdSchoolFeesChargesStandardsDefinitionCollection sirdSchoolFeesChargesStandardsDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdSchoolFeesChargesStandards";
+            FormModel.DisplayForm = "_PartialSirdSchoolFeesChargesStandardsList";
+            FormModel.FilterForm = "_PartialSirdSchoolFeesChargesStandardsFilter";
+            FormModel.RptType = "校務類";
+            FormModel.DefinitionCollection = sirdSchoolFeesChargesStandardsDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdSchoolFeesChargesStandards";
-
-        public override string DisplayForm => "_PartialSirdSchoolFeesChargesStandardsList";
-
-        public override string FilterForm => "_PartialSirdSchoolFeesChargesStandardsFilter";
-
-        public override string RptType => "校務類";
 
         public override string CardForm => string.Empty;
 

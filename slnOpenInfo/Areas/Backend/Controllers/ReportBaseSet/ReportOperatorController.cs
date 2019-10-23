@@ -17,36 +17,29 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
     [Authorize]
     public class ReportOperatorController : DetailBaseController<ReportOperatorViewModel, SBR_REPORT_OPERATOR, IReportOperator>
     {
-        public override string AddNewForm => "_ReportOperatorAddNew";
+        private readonly ISysUserGroupService _sysUserGroupService;
 
-        public override string ControllerName => "ReportOperator";
+        public ReportOperatorController(IReportOperatorService reportOperatorService, ISysUserGroupService sysUserGroupService) : base(reportOperatorService)
+        {
+            _sysUserGroupService = sysUserGroupService;
+            this.FormName = "表冊相關操作者設定";
+            this.ControllerName = "ReportOperator";
+            this.DisplayForm = "_ReportOperatorList";
+            this.FilterForm = "";
+            this.RptType = "";
+        }
+
+        public override string AddNewForm => "_ReportOperatorAddNew";
 
         public override string DeleteForm => "_ReportOperatorDelete";
 
-        public override string DisplayForm => "_ReportOperatorList";
-
         public override string EditForm => "_ReportOperatorEdit";
-        public override string FormName => "表冊相關操作者設定";
 
         public override bool IsDetialEditForm => true;
 
         public override string MasterControllerName => "ReportDisplay";
 
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
-
         public override string ReturnUrl => Url.Action("Index", MasterControllerName, new { PageSize = 10, PageNumber = 1 });
-
-        private readonly ISysUserGroupService _sysUserGroupService;
-
-        public ReportOperatorController(
-            IReportOperatorService reportOperatorService
-            , ISysUserGroupService sysUserGroupService)
-            : base(reportOperatorService)
-        {
-            _sysUserGroupService = sysUserGroupService;
-        }
 
         public override Result AfterConfirm(ReportOperatorViewModel obj, FormMode mode)
         {

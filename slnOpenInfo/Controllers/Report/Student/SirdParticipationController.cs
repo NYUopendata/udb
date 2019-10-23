@@ -8,6 +8,8 @@ using System.Web.Mvc;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -16,19 +18,17 @@ namespace OpenData.Controllers.Report.Student
         public SirdParticipationController(
             ISirdParticipationService sirdParticipationService
             , IReadOnlyAppService<SirdParticipationViewModel> readOnlyReportService
-            , IStatCardAppService<SirdParticipationViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdParticipationViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdParticipationViewModel> formModel
+            , SirdParticipationDefinitionCollection sirdParticipationDefinitionCollection)
+            : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdParticipation";
+            FormModel.DisplayForm = "_PartialSirdParticipationList";
+            FormModel.FilterForm = "_PartialSirdParticipationFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = sirdParticipationDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdParticipation";
-
-        public override string DisplayForm => "_PartialSirdParticipationList";
-
-        public override string FilterForm => "_PartialSirdParticipationFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => string.Empty;
 

@@ -8,6 +8,8 @@ using System.Web.Mvc;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -17,19 +19,17 @@ namespace OpenData.Controllers.Report.School
         public SirdRequiredElectiveSubjectEarnController(
             ISirdRequiredElectiveSubjectEarnService sirdRequiredElectiveSubjectEarnService
             , IReadOnlyAppService<SirdRequiredElectiveSubjectEarnViewModel> readOnlyReportService
-            , IStatCardAppService<SirdRequiredElectiveSubjectEarnViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdRequiredElectiveSubjectEarnViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdRequiredElectiveSubjectEarnViewModel> formModel
+            , SirdRequiredElectiveSubjectEarnDefinitionCollection sirdRequiredElectiveSubjectEarnDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdRequiredElectiveSubjectEarn";
+            FormModel.DisplayForm = "_PartialSirdRequiredElectiveSubjectEarnList";
+            FormModel.FilterForm = "_PartialSirdRequiredElectiveSubjectEarnFilter";
+            FormModel.RptType = "校務類";
+            FormModel.DefinitionCollection = sirdRequiredElectiveSubjectEarnDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdRequiredElectiveSubjectEarn";
-
-        public override string DisplayForm => "_PartialSirdRequiredElectiveSubjectEarnList";
-
-        public override string FilterForm => "_PartialSirdRequiredElectiveSubjectEarnFilter";
-
-        public override string RptType => "校務類";
 
         public override string CardForm => "_PartialSirdRequiredElectiveSubjectEarnCard";
 

@@ -7,6 +7,7 @@ using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
 using IP_Web.Domain.Research.OpenData.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
 
 namespace OpenData.Controllers.Report.Research
 {
@@ -15,19 +16,17 @@ namespace OpenData.Controllers.Report.Research
         // GET: StatUniversityRegistrationRateStatistics
         public SirdInternationalAndCorssStraitSeminarController(
             ISirdInternationalAndCorssStraitSeminar SirdInternationalAndCorssStraitSeminar
-            , IReadOnlyAppService<SirdInternationalAndCorssStraitSeminarViewModel> readOnlyReportService)
-              : base(readOnlyReportService)
+            , IReadOnlyAppService<SirdInternationalAndCorssStraitSeminarViewModel> readOnlyReportService
+            , IReadOnlyReportModel<SirdInternationalAndCorssStraitSeminarViewModel> formModel
+            //, SirdInternationalAndCorssStraitSeminarDefinitionCollection sirdInternationalAndCorssStraitSeminarDefinitionCollection
+            ) : base(readOnlyReportService, formModel)
         {
+            FormModel.ControllerName = "SirdInternationalAndCorssStraitSeminar";
+            FormModel.DisplayForm = "_PartialSirdInternationalAndCorssStraitSeminarList";
+            FormModel.FilterForm = "_PartialSirdInternationalAndCorssStraitSeminarFilter";
+            FormModel.RptType = "研究類";
+            //FormModel.DefinitionCollection = ;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdInternationalAndCorssStraitSeminar";
-
-        public override string DisplayForm => "_PartialSirdInternationalAndCorssStraitSeminarList";
-
-        public override string FilterForm => "_PartialSirdInternationalAndCorssStraitSeminarFilter";
-
-        public override string RptType => "研究類";
 
         public override string CardForm => string.Empty;
 

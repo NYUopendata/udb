@@ -21,38 +21,30 @@ namespace OpenData.Areas.Backend.Controllers.Verification
     public class QaOpenDataStatAuditResultController : DetailBaseController<QaOpenDataStatAuditResultViewModel, QA_OPENDATA_STAT_AUDIT_RESULT, IQaOpenDataStatAuditResult>
     {
         private IQaOpenDataCurrentStatusService _qaOpenDataCurrentStatusService;
-        public override string AddNewForm => "_QaOpenDataStatAuditResultAddNew";
 
-        public override string ControllerName => "QaOpenDataStatAuditResult";
+        public QaOpenDataStatAuditResultController(IQaOpenDataStatAuditResultService qaOpenDataStatAuditResultService, IQaOpenDataCurrentStatusService qaOpenDataCurrentStatusService) : base(qaOpenDataStatAuditResultService)
+        {
+            _qaOpenDataCurrentStatusService = qaOpenDataCurrentStatusService;
+            this.FormName = "資訊公開數據檢核結果";
+            this.ControllerName = "QaOpenDataStatAuditResult";
+            this.DisplayForm = "_QaOpenDataStatAuditResultList";
+            this.FilterForm = "";
+            this.RptType = "";
+        }
+
+        public override string AddNewForm => "_QaOpenDataStatAuditResultAddNew";
 
         public override string DeleteForm => "_QaOpenDataStatAuditResultDelete";
 
-        public override string DisplayForm => "_QaOpenDataStatAuditResultList";
-
         public override string EditForm => "_QaOpenDataStatAuditResultEdit";
-
-        public override string FormName => "資訊公開數據檢核結果";
 
         public override bool IsDetialEditForm => true;
 
         public override string MasterControllerName => "QaOpenDataStatForm";
 
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
-
         public override string ReturnUrl
         {
             get { return Url.Action("Index", MasterControllerName, new { PageSize = 10, PageNumber = 1 }); }
-        }
-
-        public QaOpenDataStatAuditResultController(
-            IQaOpenDataStatAuditResultService qaOpenDataStatAuditResultService,
-            IQaOpenDataCurrentStatusService qaOpenDataCurrentStatusService
-            )
-            : base(qaOpenDataStatAuditResultService)
-        {
-            _qaOpenDataCurrentStatusService = qaOpenDataCurrentStatusService;
         }
 
         protected override IResult ServiceAddNewCommit(QaOpenDataStatAuditResultViewModel obj)

@@ -1,10 +1,9 @@
 ﻿@{
     Layout = "~/Views/Shared/_LayoutFormFilter.cshtml";
 }
-@using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
-@model FormModel<AccountingPrivateFinancialStatusFollowUpViewModel>
+@model ReadOnlyReportModel<AccountingPrivateFinancialStatusFollowUpViewModel>
 
 @section FormheadingContent
 {
@@ -24,8 +23,6 @@
                     <option value="105">105</option>
                     <option value="106">106</option>
                     <option value="107">107</option>
-
-
                 </select>
             </div>
         </div>
@@ -61,7 +58,6 @@
             </div>
         </div>
     </div>
-
 
 }
 
@@ -134,5 +130,3 @@
     }
     </script>
 }
-
-

@@ -15,25 +15,20 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
     [Authorize]
     public class ReportGroupController : EditBaseController<ReportGroupViewModel, SBR_REPORT_GROUP, IReportGroup>
     {
-        public override string ControllerName => "ReportGroup";
-
-        public override string FormName => "表冊群組設定";
-        public override string DisplayForm => "_ReportGroupList";
+        public ReportGroupController(IReportGroupService reportGroupService) : base(reportGroupService)
+        {
+            this.FormName = "表冊群組設定";
+            this.ControllerName = "ReportGroup";
+            this.DisplayForm = "_ReportGroupList";
+            this.FilterForm = "";
+            this.RptType = "";
+        }
 
         public override string AddNewForm => "ReportGroupAddNew";
 
         public override string EditForm => "_ReportGroupEdit";
 
         public override string DeleteForm => "_ReportGroupDelete";
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
-
-        public ReportGroupController(IReportGroupService reportGroupService)
-            : base(reportGroupService)
-        {
-        }
 
         public override Result Initial(FormDataRequest Parameter)
         {

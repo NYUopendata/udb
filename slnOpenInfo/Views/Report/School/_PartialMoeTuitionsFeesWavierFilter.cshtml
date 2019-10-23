@@ -1,10 +1,9 @@
 ﻿@{
     Layout = "~/Views/Shared/_LayoutFormFilter.cshtml";
 }
-@using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.School.ServiceLayer.ViewModel;
-@model FormModel<MoeTuitionsFeesWavierViewModel>
+@model ReadOnlyReportModel<MoeTuitionsFeesWavierViewModel>
 
 @section FormheadingContent
 {

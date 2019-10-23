@@ -7,6 +7,8 @@ using IP_Web.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -18,20 +20,18 @@ namespace OpenData.Controllers.Report.Finance
         public AccountingCashFlowsStatementController(
             IAccountingCashFlowsStatementService accountingCashFlowsStatementService
             , IReadOnlyAppService<AccountingCashFlowsStatementViewModel> readOnlyReportService
-            , IStatCardAppService<AccountingCashFlowsStatementViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<AccountingCashFlowsStatementViewModel> statCardAppService
+            , IReadOnlyReportModel<AccountingCashFlowsStatementViewModel> formModel
+            , AccountingCashFlowsStatementDefinitionCollection accountingCashFlowsStatementDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
             _accountingCashFlowsStatementService = accountingCashFlowsStatementService;
+            FormModel.ControllerName = "AccountingCashFlowsStatement";
+            FormModel.DisplayForm = "_PartialAccountingCashFlowsStatementList";
+            FormModel.FilterForm = "_PartialAccountingCashFlowsStatementFilter";
+            FormModel.RptType = "財務類";
+            FormModel.DefinitionCollection = accountingCashFlowsStatementDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "AccountingCashFlowsStatement";
-
-        public override string DisplayForm => "_PartialAccountingCashFlowsStatementList";
-
-        public override string FilterForm => "_PartialAccountingCashFlowsStatementFilter";
-
-        public override string RptType => "財務類";
 
         public override string CardForm => "_PartialAccountingCashFlowsStatementCard";
 

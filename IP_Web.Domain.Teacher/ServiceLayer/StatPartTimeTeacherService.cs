@@ -19,7 +19,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
     {
         public StatPartTimeTeacherService(
             IStatPartTimeTeacher statPartTimeTeacher
-            , StatPartTimeDefinitionCollection statPartTimeDefinitionCollection
+            , StatPartTimeTeacherDefinitionCollection statPartTimeDefinitionCollection
             ) : base(statPartTimeTeacher, statPartTimeDefinitionCollection)
         {
         }

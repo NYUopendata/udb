@@ -2,14 +2,9 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
-@model FormModel<AccountingPrivateFinanceRatioViewModel>
-
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
+@model ReadOnlyReportModel<AccountingPrivateFinanceRatioViewModel>
 
 @{
     //以符合無障礙sWCAG 使用 id &headers
@@ -41,7 +36,6 @@
     string sWCAG_Value = "Value";
 }
 
-
 @section ResultheadingContent
 {
     <h3 class="panel-title">查詢結果</h3>
@@ -67,13 +61,13 @@
                         @*@Html.DisplayNameFor(model => model.Entity.YEAR)*@
                         學年度
                     </th>
-                    <th class="text-center" rowspan="4"  style="vertical-align:middle">
+                    <th class="text-center" rowspan="4" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-    @*
-        <th class="text-center" style="vertical-align:middle">
-            @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
-        </th>*@
+                    @*
+                        <th class="text-center" style="vertical-align:middle">
+                            @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                        </th>*@
                     <th id="style_universityType" headers="@sWCAG_Schtype" class="text-center" rowspan="4" style="vertical-align:middle">
 
                         學校類別
@@ -81,10 +75,7 @@
 
                     <th id="style_universityName" headers="@sWCAG_Sch" class="text-center" rowspan="4" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
-                        
                     </th>
-
-
 
                     <th @sWCAG_Finance class="text-center" colspan="13" style="vertical-align:middle">
                         @*@Html.DisplayNameFor(model => model.Entity.D_5_COUNT)*@
@@ -128,7 +119,6 @@
                     <th headers="@sWCAG_Finance @sWCAG_Other" id="@sWCAG_Debt_Index" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.DEBT_INDEX) @*舉債指數*@
                     </th>
-
                 </tr>
                 <tr>
                     <th headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Acc_Profit_Loss" class="text-center" style="vertical-align:middle">
@@ -167,9 +157,7 @@
                     <th headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Debt_Chg_Rate" class="text-center" style="vertical-align:middle">
                         數值
                     </th>
-
                 </tr>
-
             </thead>
             <tbody>
                 @if (Model.DataList != null)
@@ -189,9 +177,9 @@
                                     @Html.DisplayFor(modelItem => item.YEAR)
                                 </td>
                                 <td class="text-left">
-                                        @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                                    </td>
-                                
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+
                                 <td headers="@sWCAG_Schtype" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
                                 </td>
@@ -213,7 +201,6 @@
                                 <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Acc_Profit_Loss @sWCAG_Value" class="text-right">
                                     @Html.DisplayFor(modelItem => item.ASSET_EFFICIENCY)
                                 </td>
-
 
                                 <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Tuitions_Income @sWCAG_Light" style="vertical-align:middle;text-align:center">
                                     <font color="@Html.DisplayFor(modelItem => item.TUITION_INCOME_LIGHT)">●</font>
@@ -246,21 +233,15 @@
                                 <td headers="@sWCAG_Finance @sWCAG_Fin_Structure @sWCAG_Debt_Chg_Rate @sWCAG_Value" class="text-right">
                                     @Html.DisplayFor(modelItem => item.DEBT_INDEX)
                                 </td>
-
-
                             </tr>
-
 
                         }
                     }
 
                 }
             </tbody>
-
-
         </table>
     </div>
-
 
 }
 @section ResultFooterContent
@@ -276,7 +257,6 @@
 }
 @section DefinitionContent
 {
-
 
     <h2>統計說明：</h2>
     <table class="table">
@@ -382,6 +362,5 @@
             </tr>
         </tbody>
     </table>
-
 
 }

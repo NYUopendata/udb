@@ -6,6 +6,8 @@ using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -15,19 +17,17 @@ namespace OpenData.Controllers.Report.Finance
         public AccountingPrivateBalanceOfPaymentsController(
             IAccountingPrivateBalanceOfPaymentsService accountingPrivateBalanceOfPaymentsService
             , IReadOnlyAppService<AccountingPrivateBalanceOfPaymentsViewModel> readOnlyReportService
-            , IStatCardAppService<AccountingPrivateBalanceOfPaymentsViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<AccountingPrivateBalanceOfPaymentsViewModel> statCardAppService
+            , IReadOnlyReportModel<AccountingPrivateBalanceOfPaymentsViewModel> formModel
+            , AccountingPrivateBalanceOfPaymentsDefinitionCollection accountingPrivateBalanceOfPaymentsDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "AccountingPrivateBalanceOfPayments";
+            FormModel.DisplayForm = "_PartialAccountingPrivateBalanceOfPaymentsList";
+            FormModel.FilterForm = "_PartialAccountingPrivateBalanceOfPaymentsFilter";
+            FormModel.RptType = "財務類";
+            FormModel.DefinitionCollection = accountingPrivateBalanceOfPaymentsDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "AccountingPrivateBalanceOfPayments";
-
-        public override string DisplayForm => "_PartialAccountingPrivateBalanceOfPaymentsList";
-
-        public override string FilterForm => "_PartialAccountingPrivateBalanceOfPaymentsFilter";
-
-        public override string RptType => "財務類";
 
         public override string CardForm => "_PartialAccountingPrivateBalanceOfPaymentsCard";
 

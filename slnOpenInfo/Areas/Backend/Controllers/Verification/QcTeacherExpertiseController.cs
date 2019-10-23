@@ -30,49 +30,20 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         {
             _qcTExpertiseErrorService = qcTExpertiseErrorService;
             _qcTeacherExpertiseService = qcTeacherExpertiseService;
+            FormName = "教師學術專長檢核";
+            ControllerName = "QcTeacherExpertise";
+            DisplayForm = "_QcTeacherExpertiseList";
+            FilterForm = string.Empty;
+            RptType = string.Empty;
         }
 
-        public override string AddNewForm
-        {
-            get { return "QcTeacherExpertiseAddNew"; }
-        }
+        public override string AddNewForm => "QcTeacherExpertiseAddNew";
 
-        public override string ControllerName
-        {
-            get { return "QcTeacherExpertise"; }
-        }
+        public override string DeleteForm => "QcTeacherExpertiseDelete";
 
-        public override string DeleteForm
-        {
-            get { return "QcTeacherExpertiseDelete"; }
-        }
+        public override string EditForm => "QcTeacherExpertiseEdit";
 
-        public override string DisplayForm
-        {
-            get { return "_QcTeacherExpertiseList"; }
-        }
-
-        public override string EditForm
-        {
-            get { return "QcTeacherExpertiseEdit"; }
-        }
-
-        public override string FormName
-        {
-            get
-            {
-                return "教師學術專長檢核";
-            }
-        }
-
-        public override bool IsDetialEditForm
-        {
-            get { return false; }
-        }
-
-        public override string FilterForm => throw new NotImplementedException();
-
-        public override string RptType => throw new NotImplementedException();
+        public override bool IsDetialEditForm => false;
 
         public override Result AfterConfirm(QcTeacherExpertiseViewModel obj, FormMode mode)
         {

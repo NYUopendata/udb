@@ -3,10 +3,11 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using IP_Web.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -16,19 +17,17 @@ namespace OpenData.Controllers.Report.Finance
         public AccountingPublicFinancialStatusFollowUpController(
             IAccountingPublicFinancialStatusFollowUpService accountingPublicFinancialStatusFollowUpService
             , IReadOnlyAppService<AccountingPublicFinancialStatusFollowUpViewModel> readOnlyReportService
-            , IStatCardAppService<AccountingPublicFinancialStatusFollowUpViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<AccountingPublicFinancialStatusFollowUpViewModel> statCardAppService
+            , IReadOnlyReportModel<AccountingPublicFinancialStatusFollowUpViewModel> formModel
+            , AccountingPublicFinancialStatusFollowUpDefinitionCollection accountingPublicFinancialStatusFollowUpDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "AccountingPublicFinancialStatusFollowUp";
+            FormModel.DisplayForm = "_PartialAccountingPublicFinancialStatusFollowUpList";
+            FormModel.FilterForm = "_PartialAccountingPublicFinancialStatusFollowUpFilter";
+            FormModel.RptType = "財務類";
+            FormModel.DefinitionCollection = accountingPublicFinancialStatusFollowUpDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "AccountingPublicFinancialStatusFollowUp";
-
-        public override string DisplayForm => "_PartialAccountingPublicFinancialStatusFollowUpList";
-
-        public override string FilterForm => "_PartialAccountingPublicFinancialStatusFollowUpFilter";
-
-        public override string RptType => "財務類";
 
         public override string CardForm => string.Empty;
 

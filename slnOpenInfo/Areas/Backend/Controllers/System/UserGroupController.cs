@@ -1,6 +1,5 @@
 ﻿using IP_Web.DataAccess.IP;
 using IP_Web.Domain.System.Interface;
-using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
 using System;
 using System.Web.Mvc;
@@ -19,67 +18,20 @@ namespace OpenData.Areas.Backend.Controllers.System
         public UserGroupController(ISysUserGroupService sysUserGroupService)
             : base(sysUserGroupService)
         {
+            this.FormName = "使用者群組設定";
+            this.ControllerName = "UserGroup";
+            this.DisplayForm = "_UserGroupList";
+            this.FilterForm = string.Empty;
+            this.RptType = string.Empty;
         }
 
-        public override string AddNewForm
-        {
-            get
-            {
-                return "UserGroupAddNew";
-            }
-        }
+        public override string AddNewForm => "UserGroupAddNew";
 
-        public override string ControllerName
-        {
-            get
-            {
-                return "UserGroup";
-            }
-        }
+        public override string DeleteForm => "UserGroupDelete";
 
-        public override string DeleteForm
-        {
-            get
-            {
-                return "UserGroupDelete";
-            }
-        }
+        public override string EditForm => "UserGroupEdit";
 
-        public override string DisplayForm
-        {
-            get
-            {
-                return "_UserGroupList";
-            }
-        }
-
-        public override string EditForm
-        {
-            get
-            {
-                return "UserGroupEdit";
-            }
-        }
-
-        public override string FormName
-        {
-            get
-            {
-                return "使用者群組設定";
-            }
-        }
-
-        public override bool IsDetialEditForm
-        {
-            get
-            {
-                return false;
-            }
-        }
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
+        public override bool IsDetialEditForm => false;
 
         public override Result AfterConfirm(SysUserGroupViewModel obj, FormMode mode)
         {

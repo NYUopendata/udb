@@ -8,6 +8,8 @@ using System.Web.Mvc;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -17,19 +19,17 @@ namespace OpenData.Controllers.Report.School
         public SirdGraduateEarnController(
             ISirdGraduateEarnService sirdGraduateEarnService
             , IReadOnlyAppService<SirdGraduateEarnViewModel> readOnlyReportService
-            , IStatCardAppService<SirdGraduateEarnViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdGraduateEarnViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdGraduateEarnViewModel> formModel
+            , SirdGraduateEarnDefinitionCollection sirdGraduateEarnDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdGraduateEarn";
+            FormModel.DisplayForm = $"_Partial{FormModel.ControllerName }List";
+            FormModel.FilterForm = $"_Partial{FormModel.FilterForm}Filter";
+            FormModel.RptType = "校務類";
+            FormModel.DefinitionCollection = sirdGraduateEarnDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdGraduateEarn";
-
-        public override string DisplayForm => $"_Partial{ControllerName }List";
-
-        public override string FilterForm => $"_Partial{ControllerName}Filter";
-
-        public override string RptType => "校務類";
 
         public override string CardForm => "_PartialSirdGraduateEarnCard";
 

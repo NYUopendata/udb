@@ -12,36 +12,32 @@ using IP_Web.ReportBase;
 using IP_Web.Domain.Helper.Result;
 using IP_Web.Service.System.Interface;
 using IP_Web.Domain.System.Interface;
+using IP_Web.Domain.Service.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
     [Authorize]
     public class ComboBoxListController : DetailBaseController<SysComboBoxListViewModel, SSYS_COMBOBOX_LIST, ISysComboBoxList>
     {
-        public override string AddNewForm => "_ComboBoxAddNew";
+        public ComboBoxListController(IService<SysComboBoxListViewModel, SSYS_COMBOBOX_LIST, ISysComboBoxList> service) : base(service)
+        {
+            this.FormName = "下拉式清單項目設定";
+            this.ControllerName = "ComboBoxList";
+            this.DisplayForm = "_ComboBoxList";
+            this.FilterForm = "";
+            this.RptType = "Verification";
+        }
 
-        public override string ControllerName => "ComboBoxList";
+        public override string AddNewForm => "_ComboBoxAddNew";
         public override string DeleteForm => "_ComboBoxListDelete";
-        public override string DisplayForm => "_ComboBoxList";
 
         public override string EditForm => "_ComboBoxListEdit";
-
-        public override string FormName => "下拉式清單項目設定";
 
         public override bool IsDetialEditForm => true;
 
         public override string MasterControllerName => "ComboBoxType";
 
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
-
         public override string ReturnUrl => throw new NotImplementedException();
-
-        public ComboBoxListController(ISysComboBoxListService sysComboBoxListService)
-            : base(sysComboBoxListService)
-        {
-        }
 
         public override Result AfterConfirm(SysComboBoxListViewModel obj, FormMode mode)
         {

@@ -8,27 +8,30 @@ using System.Web.Mvc;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class SirdContinuingEducationAndExchangeStudentController : ReportBaseController<SirdContinuingEducationAndExchangeStudentViewModel>
     {
+        private readonly ISirdContinuingEducationAndExchangeStudentService _sirdContinuingEducationAndExchangeStudentService;
+
         public SirdContinuingEducationAndExchangeStudentController(
             ISirdContinuingEducationAndExchangeStudentService sirdContinuingEducationAndExchangeStudentService
             , IReadOnlyAppService<SirdContinuingEducationAndExchangeStudentViewModel> readOnlyReportService
-            , IStatCardAppService<SirdContinuingEducationAndExchangeStudentViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdContinuingEducationAndExchangeStudentViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdContinuingEducationAndExchangeStudentViewModel> formModel
+            , SirdContinuingEducationAndExchangeStudentDefinitionCollection sirdContinuingEducationAndExchangeStudentDefinition
+            )
+            : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdContinuingEducationAndExchangeStudent";
+            FormModel.DisplayForm = "_PartialSirdContinuingEducationAndExchangeStudentList";
+            FormModel.FilterForm = "_PartialSirdContinuingEducationAndExchangeStudentFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = sirdContinuingEducationAndExchangeStudentDefinition;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdContinuingEducationAndExchangeStudent";
-
-        public override string DisplayForm => "_PartialSirdContinuingEducationAndExchangeStudentList";
-
-        public override string FilterForm => "_PartialSirdContinuingEducationAndExchangeStudentFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => "_PartialSirdContinuingEducationAndExchangeStudentCard";
 

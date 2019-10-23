@@ -1,8 +1,9 @@
-﻿@using IP_Web.ReportBase.Interface
+﻿@using IP_Web.ReportBase.FormModel.Report.Interface
+@using IP_Web.ReportBase.Interface
 @using IP_Web.Domain.Helper.PageParameter;
 @using IP_Web.DataAccess.Heip;
 @using Newtonsoft.Json;
-@model IFormInfo
+@model IReadOnlyReportInfo
 @{
     Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
     ViewBag.Title = Model.FormName;

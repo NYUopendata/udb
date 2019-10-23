@@ -23,80 +23,22 @@ namespace OpenData.Areas.Backend.Controllers.System
     [Authorize]
     public class SysFileController : DetailBaseController<SysFileViewModel, SYS_B_FILE, ISysFile>
     {
-        public override string AddNewForm
+        public SysFileController(ISysFileService sysFileService) : base(sysFileService)
         {
-            get
-            {
-                return "_SysFileNew";
-            }
+            this.FormName = "檔案上傳清單";
+            this.ControllerName = "SysFile";
+            this.DisplayForm = "_SysFileList";
+            this.FilterForm = "";
+            this.RptType = "";
         }
 
-        public override string ControllerName
-        {
-            get
-            {
-                return "SysFile";
-            }
-        }
-
-        public override string DeleteForm
-        {
-            get
-            {
-                return "_SysFileDelete";
-            }
-        }
-
-        public override string DisplayForm
-        {
-            get
-            {
-                return "_SysFileList";
-            }
-        }
-
-        public override string EditForm
-        {
-            get
-            {
-                return "_SysFileEdit";
-            }
-        }
-
-        public override string FormName
-        {
-            get
-            {
-                return "檔案上傳清單";
-            }
-        }
-
-        public override bool IsDetialEditForm
-        {
-            get
-            {
-                return true;
-            }
-        }
-
-        public override string MasterControllerName
-        {
-            get
-            {
-                return "ComboBoxType";
-            }
-        }
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
+        public override string AddNewForm => "_SysFileNew";
+        public override string DeleteForm => "_SysFileDelete";
+        public override string EditForm => "_SysFileEdit";
+        public override bool IsDetialEditForm => true;
+        public override string MasterControllerName => "ComboBoxType";
 
         public override string ReturnUrl => throw new NotImplementedException();
-
-        public SysFileController(ISysFileService sysFileService)
-            : base(sysFileService)
-        {
-        }
 
         protected override IResult ServiceDeleteCommit(SysFileViewModel obj)
         {

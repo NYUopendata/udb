@@ -8,6 +8,8 @@ using System.Web.Mvc;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -16,19 +18,19 @@ namespace OpenData.Controllers.Report.Student
         public SirdJointDualTransnationalDegreeController(
             ISirdJointDualTransnationalDegreeService sirdJointDualTransnationalDegreeService
             , IReadOnlyAppService<SirdJointDualTransnationalDegreeViewModel> readOnlyReportService
-            , IStatCardAppService<SirdJointDualTransnationalDegreeViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdJointDualTransnationalDegreeViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdJointDualTransnationalDegreeViewModel> formModel
+            , SirdJointDualTransnationalDegreeDefinitionCollection sirdJointDualTransnationalDegreeDefinitionCollection
+
+            )
+            : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdJointDualTransnationalDegree";
+            FormModel.DisplayForm = "_PartialSirdJointDualTransnationalDegreeList";
+            FormModel.FilterForm = "_PartialSirdJointDualTransnationalDegreeFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = sirdJointDualTransnationalDegreeDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdJointDualTransnationalDegree";
-
-        public override string DisplayForm => "_PartialSirdJointDualTransnationalDegreeList";
-
-        public override string FilterForm => "_PartialSirdJointDualTransnationalDegreeFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => "_PartialSirdJointDualTransnationalDegreeCard";
 

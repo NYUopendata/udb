@@ -1,19 +1,11 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Research.ServiceLayer.ViewModel;
 
-@model FormModel<SirdIndustryCooperativeResearchProjectRatioViewModel>
-
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
-
-
+@model ReadOnlyReportModel<SirdIndustryCooperativeResearchProjectRatioViewModel>
 
 @section ResultheadingContent
 {
@@ -154,8 +146,6 @@
 
                 }
             </tbody>
-
-
         </table>
     </div>
 }
@@ -259,7 +249,6 @@
             </tr>
         </tbody>
     </table>
-
 
 }
 

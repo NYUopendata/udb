@@ -2,17 +2,15 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 
-@model FormModel<StatUniversityRegistrationRateViewModel>
+@model ReadOnlyReportModel<StatUniversityRegistrationRateViewModel>
 
 @*@section FormheadingContent
     {
         <h3 class="panel-title">@Model.FormName</h3>
     }*@
-
-
 
 @section ResultheadingContent
 {
@@ -119,18 +117,15 @@
                                     @*@Html.DisplayFor(modelItem => item.D_7_COUNT)*@
                                 </td>
 
-
                                 <td class="text-right">
                                     @String.Format("{0:#,##0.#####}", item.D_10_COUNT)
                                     @*@Html.DisplayFor(modelItem => item.D_10_COUNT)*@
                                 </td>
 
-
                                 <td class="text-right">
                                     @String.Format("{0:#,##0.#####}", item.D_8_COUNT)
 
                                     @*@Html.DisplayFor(modelItem => item.D_8_COUNT)*@
-
                                 </td>
                                 <td class="text-left">
                                     <a href="javascript:return false;" title="全校招生特色說明" data-toggle="popover" data-trigger="hover" data-content="@Html.DisplayFor(modelItem => item.D_9_COUNT)">特色說明</a>
@@ -142,11 +137,8 @@
 
                 }
             </tbody>
-
-
         </table>
     </div>
-
 
 }
 @section ResultFooterContent
@@ -244,10 +236,5 @@
             </tr>
         </tbody>
     </table>
-
-
-
-
-
 
 }

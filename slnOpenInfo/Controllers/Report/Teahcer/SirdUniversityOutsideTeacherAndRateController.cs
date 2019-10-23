@@ -7,6 +7,8 @@ using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
+using IP_Web.ReportBase.FormModel.Report.Interface;
 
 //建構Test
 
@@ -18,19 +20,17 @@ namespace OpenData.Controllers.Report.Teahcer
         public SirdUniversityOutsideTeacherAndRateController(
             ISirdUniversityOutsideTeacherAndRateService sirdUniversityOutsideTeacherAndRateService
             , IReadOnlyAppService<SirdUniversityOutsideTeacherAndRateViewModel> readOnlyReportService
-            , IStatCardAppService<SirdUniversityOutsideTeacherAndRateViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdUniversityOutsideTeacherAndRateViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdUniversityOutsideTeacherAndRateViewModel> formModel
+            , SirdUniversityOutsideTeacherAndRateDefinitionCollection sirdUniversityOutsideTeacherAndRateDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdUniversityOutsideTeacherAndRate";
+            FormModel.DisplayForm = "_PartialSirdUniversityOutsideTeacherAndRateList";
+            FormModel.FilterForm = "_PartialSirdUniversityOutsideTeacherAndRateFilter";
+            FormModel.RptType = "教職類";
+            FormModel.DefinitionCollection = sirdUniversityOutsideTeacherAndRateDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdUniversityOutsideTeacherAndRate";
-
-        public override string DisplayForm => "_PartialSirdUniversityOutsideTeacherAndRateList";
-
-        public override string FilterForm => "_PartialSirdUniversityOutsideTeacherAndRateFilter";
-
-        public override string RptType => "教職類";
 
         public override string CardForm => "_PartialSirdUniversityOutsideTeacherAndRateCard";
 

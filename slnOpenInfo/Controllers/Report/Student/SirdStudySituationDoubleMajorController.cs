@@ -8,6 +8,8 @@ using System.Web.Mvc;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -16,19 +18,18 @@ namespace OpenData.Controllers.Report.Student
         public SirdStudySituationDoubleMajorController(
             ISirdStudySituationDoubleMajorService sirdStudySituationDoubleMajorService
             , IReadOnlyAppService<SirdStudySituationDoubleMajorViewModel> readOnlyReportService
-            , IStatCardAppService<SirdStudySituationDoubleMajorViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdStudySituationDoubleMajorViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdStudySituationDoubleMajorViewModel> formModel
+            , SirdStudySituationDoubleMajorDefinitionCollection sirdStudySituationDoubleMajorDefinitionCollection
+            )
+            : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdStudySituationDoubleMajor";
+            FormModel.DisplayForm = "_PartialSirdStudySituationDoubleMajorList";
+            FormModel.FilterForm = "_PartialSirdStudySituationDoubleMajorFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = sirdStudySituationDoubleMajorDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdStudySituationDoubleMajor";
-
-        public override string DisplayForm => "_PartialSirdStudySituationDoubleMajorList";
-
-        public override string FilterForm => "_PartialSirdStudySituationDoubleMajorFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => "_PartialSirdStudySituationDoubleMajorCard";
 

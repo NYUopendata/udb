@@ -18,31 +18,26 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
     [Authorize]
     public class ReportDisplayContactController : DetailBaseController<ReportDisplayContactViewModel, SBR_REPORT_DISPLAY_CONTACT, IReportDisplayContact>
     {
+        public ReportDisplayContactController(IReportDisplayContactService reportDisplayContactService) : base(reportDisplayContactService)
+        {
+            this.FormName = "表冊聯絡窗口設定";
+            this.ControllerName = "ReportDisplayContact";
+            this.DisplayForm = "_ReportContactList";
+            this.FilterForm = "";
+            this.RptType = "";
+        }
+
         public override string AddNewForm => "_ReportContactAddNew";
 
-        public override string ControllerName => "ReportDisplayContact";
-
         public override string DeleteForm => "_ReportContactDelete";
-        public override string DisplayForm => "_ReportContactList";
 
         public override string EditForm => "_ReportContactEdit";
-
-        public override string FormName => "表冊聯絡窗口設定";
 
         public override bool IsDetialEditForm => true;
 
         public override string MasterControllerName => "ReportDisplay";
 
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
-
         public override string ReturnUrl => Url.Action("Index", MasterControllerName, new { PageSize = 10, PageNumber = 1 });
-
-        public ReportDisplayContactController(IReportDisplayContactService reportDisplayContactService)
-            : base(reportDisplayContactService)
-        {
-        }
 
         public override Result AfterConfirm(ReportDisplayContactViewModel obj, FormMode mode)
         {

@@ -7,6 +7,8 @@ using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
@@ -16,19 +18,17 @@ namespace OpenData.Controllers.Report.Teahcer
         public SirdEmplotmentCounselorController(
             ISirdEmplotmentCounselorService sirdEmplotmentCounselorService
             , IReadOnlyAppService<SirdEmplotmentCounselorViewModel> readOnlyReportService
-            , IStatCardAppService<SirdEmplotmentCounselorViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdEmplotmentCounselorViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdEmplotmentCounselorViewModel> formModel
+            , SirdEmplotmentCounselorDefinitionCollection sirdEmplotmentCounselorDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdEmplotmentCounselor";
+            FormModel.DisplayForm = "_PartialSirdEmplotmentCounselorList";
+            FormModel.FilterForm = "_PartialSirdEmplotmentCounselorFilter";
+            FormModel.RptType = "教職類";
+            FormModel.DefinitionCollection = sirdEmplotmentCounselorDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdEmplotmentCounselor";
-
-        public override string DisplayForm => "_PartialSirdEmplotmentCounselorList";
-
-        public override string FilterForm => "_PartialSirdEmplotmentCounselorFilter";
-
-        public override string RptType => "教職類";
 
         public override string CardForm => "_PartialSirdEmplotmentCounselorCard";
 

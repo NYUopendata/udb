@@ -19,41 +19,18 @@ namespace OpenData.Areas.Backend.Controllers.System
         public UniversityMtlController(IUniversityMtlService universityMtlService)
             : base(universityMtlService)
         {
+            this.FormName = "學校基本資料設定";
+            this.ControllerName = "UniversityMtl";
+            this.DisplayForm = "_UniversityMtlList";
+            this.FilterForm = "";
+            this.RptType = "";
         }
 
-        public override string AddNewForm
-        {
-            get { return "UniversityMtlAddNew"; }
-        }
+        public override string AddNewForm => "UniversityMtlAddNew";
 
-        public override string ControllerName
-        {
-            get { return "UniversityMtl"; }
-        }
+        public override string DeleteForm => "_UniversityMtlDelete";
 
-        public override string DeleteForm
-        {
-            get { return "_UniversityMtlDelete"; }
-        }
-
-        public override string DisplayForm
-        {
-            get { return "_UniversityMtlList"; }
-        }
-
-        public override string EditForm
-        {
-            get { return "_UniversityMtlEdit"; }
-        }
-
-        public override string FormName
-        {
-            get { return "學校基本資料設定"; }
-        }
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
+        public override string EditForm => "_UniversityMtlEdit";
 
         public override Result AfterConfirm(UniversityMtlViewModel obj, FormMode mode)
         {

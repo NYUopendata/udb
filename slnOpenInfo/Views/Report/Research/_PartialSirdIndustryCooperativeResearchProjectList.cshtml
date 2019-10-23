@@ -1,18 +1,10 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Research.ServiceLayer.ViewModel;
-@model FormModel<SirdIndustryCooperativeResearchProjectViewModel>
-
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
-
-
+@model ReadOnlyReportModel<SirdIndustryCooperativeResearchProjectViewModel>
 
 @section ResultheadingContent
 {
@@ -130,8 +122,6 @@
 
                 }
             </tbody>
-
-
         </table>
     </div>
 }
@@ -224,12 +214,8 @@
                     <p>本表之各項金額數據以新臺幣「元」為統計單位。</p>
                 </td>
             </tr>
-
         </tbody>
     </table>
-
-
-
 
 }
 

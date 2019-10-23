@@ -7,6 +7,8 @@ using IP_Web.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -16,19 +18,17 @@ namespace OpenData.Controllers.Report.Finance
         public AccountingPrivateCapitalExpendituresController(
             IAccountingPrivateCapitalExpendituresService accountingPrivateCapitalExpendituresService
             , IReadOnlyAppService<AccountingPrivateCapitalExpendituresViewModel> readOnlyReportService
-            , IStatCardAppService<AccountingPrivateCapitalExpendituresViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<AccountingPrivateCapitalExpendituresViewModel> statCardAppService
+            , IReadOnlyReportModel<AccountingPrivateCapitalExpendituresViewModel> formModel
+            , AccountingPrivateCapitalExpendituresDefinitionCollection accountingPrivateCapitalExpendituresDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "AccountingPrivateCapitalExpenditures";
+            FormModel.DisplayForm = "_PartialAccountingPrivateCapitalExpendituresList";
+            FormModel.FilterForm = "_PartialAccountingPrivateCapitalExpendituresFilter";
+            FormModel.RptType = "財務類";
+            FormModel.DefinitionCollection = accountingPrivateCapitalExpendituresDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "AccountingPrivateCapitalExpenditures";
-
-        public override string DisplayForm => "_PartialAccountingPrivateCapitalExpendituresList";
-
-        public override string FilterForm => "_PartialAccountingPrivateCapitalExpendituresFilter";
-
-        public override string RptType => "財務類";
 
         public override string CardForm => "_PartialAccountingPrivateCapitalExpendituresCard";
 

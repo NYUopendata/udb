@@ -8,6 +8,8 @@ using System.Web.Mvc;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -16,19 +18,19 @@ namespace OpenData.Controllers.Report.Student
         public SirdProlongedStudyStudentController(
             ISirdProlongedStudyStudentService sirdProlongedStudyStudentService
             , IReadOnlyAppService<SirdProlongedStudyStudentViewModel> readOnlyReportService
-            , IStatCardAppService<SirdProlongedStudyStudentViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdProlongedStudyStudentViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdProlongedStudyStudentViewModel> formModel
+            , SirdProlongedStudyStudentDefinitionCollection sirdProlongedStudyStudentDefinitionCollection
+
+            )
+            : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdProlongedStudyStudent";
+            FormModel.DisplayForm = "_PartialSirdProlongedStudyStudentList";
+            FormModel.FilterForm = "_PartialSirdProlongedStudyStudentFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = sirdProlongedStudyStudentDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdProlongedStudyStudent";
-
-        public override string DisplayForm => "_PartialSirdProlongedStudyStudentList";
-
-        public override string FilterForm => "_PartialSirdProlongedStudyStudentFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => "_PartialSirdProlongedStudyStudentCard";
 

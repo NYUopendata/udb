@@ -18,67 +18,17 @@ namespace OpenData.Areas.Backend.Controllers.System
         public SysStepController(ISysStepService sysStepService)
             : base(sysStepService)
         {
+            this.FormName = "站點設定";
+            this.ControllerName = "SysStep";
+            this.DisplayForm = "_SysStepList";
+            this.FilterForm = "_AccountingWebFilter";
+            this.RptType = string.Empty;
         }
 
-        public override string AddNewForm
-        {
-            get
-            {
-                return "SysStepAddNew";
-            }
-        }
-
-        public override string ControllerName
-        {
-            get
-            {
-                return "SysStep";
-            }
-        }
-
-        public override string DeleteForm
-        {
-            get
-            {
-                return "SysStepDelete";
-            }
-        }
-
-        public override string DisplayForm
-        {
-            get
-            {
-                return "_SysStepList";
-            }
-        }
-
-        public override string EditForm
-        {
-            get
-            {
-                return "SysStepEdit";
-            }
-        }
-
-        public override string FormName
-        {
-            get
-            {
-                return "站點設定";
-            }
-        }
-
-        public override bool IsDetialEditForm
-        {
-            get
-            {
-                return false;
-            }
-        }
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
+        public override string AddNewForm => "SysStepAddNew";
+        public override string DeleteForm => "SysStepDelete";
+        public override string EditForm => "SysStepEdit";
+        public override bool IsDetialEditForm => false;
 
         public override Result AfterConfirm(SysStepViewModel obj, FormMode mode)
         {

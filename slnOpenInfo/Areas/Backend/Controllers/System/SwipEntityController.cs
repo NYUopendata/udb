@@ -22,67 +22,29 @@ namespace OpenData.Areas.Backend.Controllers.System
         public SwipEntityController(ISwipEntityService swipEntityService)
             : base(swipEntityService)
         {
+            this.FormName = "學校DIP資料設定";
+            this.ControllerName = "SwipEntity";
+            this.DisplayForm = "_SwipEntityList";
+            this.FilterForm = string.Empty;
+            this.RptType = string.Empty;
         }
 
-        public override string AddNewForm
+        public override string AddNewForm => "SwipEntityAddNew";
+        public override string DeleteForm => "SwipEntityDelete";
+
+        public override string EditForm => "SwipEntityEdit";
+
+        public override bool IsDetialEditForm => false;
+
+        public override Result Initial(FormDataRequest Parameter)
         {
-            get
-            {
-                return "SwipEntityAddNew";
-            }
+            Result InitialResult = new Result();
+            ///Check
+            ///
+            if (InitialResult.InnerResults.Count == 0)
+                InitialResult.Success = true;
+            return InitialResult;
         }
-
-        public override string ControllerName
-        {
-            get
-            {
-                return "SwipEntity";
-            }
-        }
-
-        public override string DeleteForm
-        {
-            get
-            {
-                return "SwipEntityDelete";
-            }
-        }
-
-        public override string DisplayForm
-        {
-            get
-            {
-                return "_SwipEntityList";
-            }
-        }
-
-        public override string EditForm
-        {
-            get
-            {
-                return "SwipEntityEdit";
-            }
-        }
-
-        public override string FormName
-        {
-            get
-            {
-                return "學校DIP資料設定";
-            }
-        }
-
-        public override Boolean IsDetialEditForm
-        {
-            get
-            {
-                return false;
-            }
-        }
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
 
         public override Result AfterConfirm(SwipEntityViewModel obj, FormMode mode)
         {
@@ -118,16 +80,6 @@ namespace OpenData.Areas.Backend.Controllers.System
             if (BeforeAddorUpdateResult.InnerResults.Count == 0)
                 BeforeAddorUpdateResult.Success = true;
             return BeforeAddorUpdateResult;
-        }
-
-        public override Result Initial(FormDataRequest Parameter)
-        {
-            Result InitialResult = new Result();
-            ///Check
-            ///
-            if (InitialResult.InnerResults.Count == 0)
-                InitialResult.Success = true;
-            return InitialResult;
         }
     }
 }

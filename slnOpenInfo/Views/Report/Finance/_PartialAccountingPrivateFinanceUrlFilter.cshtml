@@ -1,13 +1,9 @@
-﻿
-
-
-@{
+﻿@{
     Layout = "~/Views/Shared/_LayoutFormFilter.cshtml";
 }
-@using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
-@model FormModel<AccountingFinanceUrlViewModel>
+@model ReadOnlyReportModel<AccountingPrivateFinanceUrlViewModel>
 
 @section FormheadingContent
 {
@@ -25,7 +21,6 @@
                         <option value="PUBLIC">國立</option>
                         <option value="PRIVATE">私立</option>
                     </select>
-
                 </div>
             </div>
             <hr />*@
@@ -60,7 +55,6 @@
             </div>
         </div>
     </div>
-
 
 }
 
@@ -159,7 +153,3 @@
     }
     </script>
 }
-
-
-
-

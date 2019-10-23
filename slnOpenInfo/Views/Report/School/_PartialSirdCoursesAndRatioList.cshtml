@@ -2,16 +2,9 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.School.ServiceLayer.ViewModel;
-@model FormModel<SirdCoursesAndRatioViewModel>
-
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
-
-
+@model ReadOnlyReportModel<SirdCoursesAndRatioViewModel>
 
 @section ResultheadingContent
 {
@@ -20,131 +13,127 @@
 
 @section FilterDownLoadContent
 {
-<div class="FilterDownLoad">
-    <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-    <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
-    <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-    @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-    <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-    <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})"  title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
-</div>
-    }
+    <div class="FilterDownLoad">
+        <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+        <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+        <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+        @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})"  title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+    </div>
+}
 
 @section ResultBodyContent
 {
-<div class="table-responsive">
-    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
-        <thead>
-            <tr role="row">
+    <div class="table-responsive">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+            <thead>
+                <tr role="row">
 
-                <th class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.YEAR)
-                </th>
-                <th class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.SEMESTER)
-                </th>
-                <th class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
-                </th>
-                <th id="style_universityType" class="text-center"width="10%" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
-                </th>
-                <th id="style_universityName" class="text-center" width="10%" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
-                </th>
+                    <th class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.YEAR)
+                    </th>
+                    <th class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.SEMESTER)
+                    </th>
+                    <th class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+                    <th id="style_universityType" class="text-center" width="10%" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                    </th>
+                    <th id="style_universityName" class="text-center" width="10%" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                    </th>
 
-                <th id="style_systemName" class="text-center" width="11%" rowspan="2" style="vertical-align:middle">
-                    學制班別(日間)
+                    <th id="style_systemName" class="text-center" width="11%" rowspan="2" style="vertical-align:middle">
+                        學制班別(日間)
+                    </th>
+                    <th class="text-center col-sm-1" rowspan="2" style="vertical-align:middle">
+                        科目類別
+                    </th>
+                    <th class="text-center " width="6%" rowspan="2" style="vertical-align:middle">
+                        必選修
+                    </th>
+                    <th class="text-center col-sm-1" rowspan="2" style="vertical-align:middle">
+                        每學期課程開課數
+                    </th>
+                    <th class="text-center " colspan="2" style="vertical-align:middle">
+                        課程數
+                    </th>
+                </tr>
+                @*醫學系	牙醫學系	醫學院	工學院	理農學院	商學院	文法學院	其他
+                    工學類	其他學類	醫護學類	其他*@
 
-                </th>
-                <th class="text-center col-sm-1" rowspan="2" style="vertical-align:middle">
-                    科目類別
-                </th>
-                <th class="text-center " width="6%" rowspan="2" style="vertical-align:middle">
-                    必選修
-                </th>
-                <th class="text-center col-sm-1" rowspan="2" style="vertical-align:middle">
-                    每學期課程開課數
-                </th>
-                <th class="text-center " colspan="2" style="vertical-align:middle">
-                    課程數
-                </th>
-            </tr>
-            @*醫學系	牙醫學系	醫學院	工學院	理農學院	商學院	文法學院	其他	
-                工學類	其他學類	醫護學類	其他*@
-            
-            <tr>
-                <th class="text-center">
-                    上課人數達<br />
-                    100至199人
-                </th>
-                <th class="text-center">
-                    上課人數達<br />
-                    200人以上
-                </th>
-            </tr>
-           
-        </thead>
-        <tbody>
-            @if (Model.DataList != null)
-{
-    if (Model.DataList.Count() == 0)
-    {
-            <tr role="row">
-                <td class="text-center" colspan="11">查無相關統計資料</td>
-            </tr>
-    }
-    else
-    {
-        foreach (var item in Model.DataList.ToList())
-        {
-            <tr role="row">
+                <tr>
+                    <th class="text-center">
+                        上課人數達<br />
+                        100至199人
+                    </th>
+                    <th class="text-center">
+                        上課人數達<br />
+                        200人以上
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.DataList != null)
+                {
+                    if (Model.DataList.Count() == 0)
+                    {
+                        <tr role="row">
+                            <td class="text-center" colspan="11">查無相關統計資料</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.DataList.ToList())
+                        {
+                            <tr role="row">
 
-                <td class="text-right">
-                    @Html.DisplayFor(modelItem => item.YEAR)
-                </td>
-                <td class="text-right">
-                    @Html.DisplayFor(modelItem => item.SEMESTER)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
-                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.SEMESTER)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
+                                </td>
 
-                <td class="text-right">
-                    @Html.DisplayFor(modelItem => item.D_5_COUNT)
-                </td>
-                <td class="text-right">
-                    @Html.DisplayFor(modelItem => item.D_6_COUNT)
-                </td>
-                <td class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.D_7_COUNT)
-                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.D_5_COUNT)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.D_6_COUNT)
+                                </td>
+                                <td class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_7_COUNT)
+                                </td>
 
-                <td class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.D_8_COUNT)
-                </td>
-                <td class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.D_9_COUNT)
-                </td>
+                                <td class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_8_COUNT)
+                                </td>
+                                <td class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_9_COUNT)
+                                </td>
+                            </tr>
+                        }
+                    }
 
-
-            </tr>
-        }
-    }
-
-}
-        </tbody>
-    </table>
-</div>
+                }
+            </tbody>
+        </table>
+    </div>
 }
 @section ResultFooterContent
 {
@@ -210,7 +199,6 @@
                     <p>
                         (3) 共同科目：係指學校為培養學生具備服務學習之精神所安排之服務、勞動課程。
                     </p>
-
                 </td>
             </tr>
             <tr>
@@ -219,7 +207,7 @@
                     <p>係指學校每一學期課程【必修課；選修課】等類型。</p>
                 </td>
             </tr>
-          
+
             <tr>
                 <td><p>每期課程開課數</p></td>
                 <td>
@@ -238,7 +226,7 @@
                 <td>
                     <p>係指學校每一學期開設之課程數中，該課程之實際上課人數達200人以上之課程數。</p>
                 </td>
-            </tr>              
+            </tr>
 
             <tr>
                 <td><p>資料來源</p></td>
@@ -247,11 +235,11 @@
                 </td>
             </tr>
             @*<tr>
-                <td><p>備註</p></td>
-                <td>
-                    <p>本表之各項金額數據以新臺幣「元」為統計單位。</p>
-                </td>
-            </tr>*@
+                    <td><p>備註</p></td>
+                    <td>
+                        <p>本表之各項金額數據以新臺幣「元」為統計單位。</p>
+                    </td>
+                </tr>*@
         </tbody>
     </table>
 }

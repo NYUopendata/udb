@@ -2,17 +2,15 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 
-@model FormModel<StatUniversityStudentViewModel>
+@model ReadOnlyReportModel<StatUniversityStudentViewModel>
 
 @*@section FormheadingContent
     {
         <h3 class="panel-title">@Model.FormName</h3>
     }*@
-
-
 
 @section ResultheadingContent
 {
@@ -41,7 +39,7 @@
                     <th class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th  id="style_universityType" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="style_universityType" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
                     <th class="text-center" rowspan="2" style="vertical-align:middle">
@@ -124,10 +122,7 @@
                     }
 
                 }
-
             </tbody>
-
-
         </table>
     </div>
 }
@@ -181,7 +176,6 @@
                     <p>2.	本表「五專(含七)」包括五專及七年一貫制，其中「七年一貫」係指：</p>
                     <p> (1)	藝術大學藝術類科「七年一貫」學制之前3年(後四年歸屬為「大學四年制」)。 </p>
                     <p> (2)	技專校院「七年一貫」學制之前5年(後二年歸屬為「二技」)。 </p>
-
                 </td>
             </tr>
             <tr>
@@ -189,7 +183,6 @@
                 <td>
                     <p>1.	係指學校當學年度(10月15日)具備正式學籍之在學學生【男、女】總人數，包括本國籍學生、僑生、外國學生(含雙聯學制學生)、大陸地區來臺就讀之學位生等；但不包括選讀生、休退學生、學分班、交換生(非學位生)、保留入學資格或無學籍學生等。</p>
                     <p>2.	本表106學年度在學學生數不包括「附設進修專校及附設進修學院」人數，若須查詢<a href="http://stats.moe.gov.tw/files/ebook/higher/106/106_highera-temp.xls" @*class="text-primary"*@>請點選此處瀏覽</a>。自107學年度起將增列「附設進修專校及附設進修學院」等二類學制班別之在學學生人數(不含國立臺北商業大學附設空中進修學院及國立臺中科技大學附設空中進修學院)。</p>
-
                 </td>
             </tr>
             <tr>
@@ -198,9 +191,5 @@
             </tr>
         </tbody>
     </table>
-
-
-
-
 
 }

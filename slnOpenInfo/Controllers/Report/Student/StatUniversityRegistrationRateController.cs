@@ -8,6 +8,8 @@ using System.Web.Mvc;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -17,19 +19,17 @@ namespace OpenData.Controllers.Report.Student
         public StatUniversityRegistrationRateController(
             IStatUniversityRegistrationRateService statUniversityRegistrationRateService
             , IReadOnlyAppService<StatUniversityRegistrationRateViewModel> readOnlyReportService
-            , IStatCardAppService<StatUniversityRegistrationRateViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<StatUniversityRegistrationRateViewModel> statCardAppService
+            , IReadOnlyReportModel<StatUniversityRegistrationRateViewModel> formModel
+            , StatUniversityRegistrationRateDefinitionCollection statUniversityRegistrationRateDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "StatUniversityRegistrationRate";
+            FormModel.DisplayForm = "_PartialStatUniversityRegistrationRateList";
+            FormModel.FilterForm = "_PartialStatUniversityRegistrationRateFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = statUniversityRegistrationRateDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "StatUniversityRegistrationRate";
-
-        public override string DisplayForm => "_PartialStatUniversityRegistrationRateList";
-
-        public override string FilterForm => "_PartialStatUniversityRegistrationRateFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => "_PartialStatUniversityRegistrationRateCard";
 

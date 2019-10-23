@@ -6,6 +6,8 @@ using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -15,19 +17,17 @@ namespace OpenData.Controllers.Report.School
         public SirdDirectorAndSupervisorListController(
             ISirdDirectorAndSupervisorListService sirdDirectorAndSupervisorListService
             , IReadOnlyAppService<SirdDirectorAndSupervisorListViewModel> readOnlyReportService
-            , IStatCardAppService<SirdDirectorAndSupervisorListViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdDirectorAndSupervisorListViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdDirectorAndSupervisorListViewModel> formModel
+            , SirdDirectorAndSupervisorListDefinitionCollection sirdDirectorAndSupervisorListDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdDirectorAndSupervisorList";
+            FormModel.DisplayForm = "_PartialSirdDirectorAndSupervisorListList";
+            FormModel.FilterForm = "_PartialSirdDirectorAndSupervisorListFilter";
+            FormModel.RptType = "校務類";
+            FormModel.DefinitionCollection = sirdDirectorAndSupervisorListDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdDirectorAndSupervisorList";
-
-        public override string DisplayForm => "_PartialSirdDirectorAndSupervisorListList";
-
-        public override string FilterForm => "_PartialSirdDirectorAndSupervisorListFilter";
-
-        public override string RptType => "校務類";
 
         public override string CardForm => string.Empty;
 

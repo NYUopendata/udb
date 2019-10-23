@@ -2,16 +2,14 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
-@model FormModel<StatUniversityTeacherStudentRatioViewModel>
+@model ReadOnlyReportModel<StatUniversityTeacherStudentRatioViewModel>
 
 @*@section FormheadingContent
     {
         <h3 class="panel-title">@Model.FormName</h3>
     }*@
-
-
 
 @section ResultheadingContent
 {
@@ -46,20 +44,14 @@
                     </th>
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.STUDENT_COUNT)
-
                     </th>
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.TEACHER_COUNT)
-
                     </th>
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.RATIO)
-
                     </th>
-
-
                 </tr>
-
             </thead>
             <tbody>
                 @if (Model.DataList != null)
@@ -99,16 +91,14 @@
                                 </td>
 
                                 <td class="text-right">
-                                    @String.Format("{0:#,##0.##}", item.RATIO)                                
+                                    @String.Format("{0:#,##0.##}", item.RATIO)
                                 </td>
-
                             </tr>
                         }
                     }
 
                 }
             </tbody>
-
         </table>
     </div>
 }
@@ -177,7 +167,6 @@
         </tbody>
     </table>
 
-
 }
 @section ScriptContent
 {
@@ -234,7 +223,6 @@
                 $('.progress-bar').width(e.loaded + 100 + '%');
             };
             xhr.send(null);*@
-
 
         }
     </script>

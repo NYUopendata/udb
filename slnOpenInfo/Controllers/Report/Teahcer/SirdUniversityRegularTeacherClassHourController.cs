@@ -7,6 +7,8 @@ using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
@@ -15,19 +17,17 @@ namespace OpenData.Controllers.Report.Teahcer
         public SirdUniversityRegularTeacherClassHourController(
             ISirdUniversityRegularTeacherClassHourService sirdUniversityRegularTeacherClassHourService
             , IReadOnlyAppService<SirdUniversityRegularTeacherClassHourViewModel> readOnlyReportService
-            , IStatCardAppService<SirdUniversityRegularTeacherClassHourViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdUniversityRegularTeacherClassHourViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdUniversityRegularTeacherClassHourViewModel> formModel
+            , SirdUniversityRegularTeacherClassHourDefinitionCollection sirdUniversityRegularTeacherClassHourDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdUniversityRegularTeacherClassHour";
+            FormModel.DisplayForm = "_PartialSirdUniversityRegularTeacherClassHourList";
+            FormModel.FilterForm = "_PartialSirdUniversityRegularTeacherClassHourFilter";
+            FormModel.RptType = "教職類";
+            FormModel.DefinitionCollection = sirdUniversityRegularTeacherClassHourDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdUniversityRegularTeacherClassHour";
-
-        public override string DisplayForm => "_PartialSirdUniversityRegularTeacherClassHourList";
-
-        public override string FilterForm => "_PartialSirdUniversityRegularTeacherClassHourFilter";
-
-        public override string RptType => "教職類";
 
         public override string CardForm => "_PartialUniversityRegularTeacherClassHourCard";
 

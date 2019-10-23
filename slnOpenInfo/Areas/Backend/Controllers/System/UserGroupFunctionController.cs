@@ -21,41 +21,18 @@ namespace OpenData.Areas.Backend.Controllers.System
         public UserGroupFunctionController(ISysUserGroupFunctionService sysUserGroupFunctionService)
             : base(sysUserGroupFunctionService)
         {
+            this.FormName = "群組權限功能設定";
+            this.ControllerName = "UserGroupFunction";
+            this.DisplayForm = "_UserGroupFunctionList";
+            this.FilterForm = "";
+            this.RptType = "";
         }
 
-        public override string AddNewForm
-        {
-            get { return "UserGroupFunctionAddNew"; }
-        }
+        public override string AddNewForm => "UserGroupFunctionAddNew";
 
-        public override string ControllerName
-        {
-            get { return "UserGroupFunction"; }
-        }
+        public override string DeleteForm => "_UserGroupFunctionDelete";
 
-        public override string DeleteForm
-        {
-            get { return "_UserGroupFunctionDelete"; }
-        }
-
-        public override string DisplayForm
-        {
-            get { return "_UserGroupFunctionList"; }
-        }
-
-        public override string EditForm
-        {
-            get { return "_UserGroupFunctionEdit"; }
-        }
-
-        public override string FormName
-        {
-            get { return "群組權限功能設定"; }
-        }
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
+        public override string EditForm => "_UserGroupFunctionEdit";
 
         public override Result AfterConfirm(SysUserGroupFunctionViewModel obj, FormMode mode)
         {

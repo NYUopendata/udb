@@ -5,10 +5,11 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Linq;
 using System.Web.Mvc;
-using IP_Web.Service.Report;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -17,19 +18,18 @@ namespace OpenData.Controllers.Report.Student
         public SirdJointDualDegreeStudentController(
             ISirdJointDualDegreeStudentService sirdJointDualDegreeStudentService
             , IReadOnlyAppService<SirdJointDualDegreeStudentViewModel> readOnlyReportService
-            , IStatCardAppService<SirdJointDualDegreeStudentViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdJointDualDegreeStudentViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdJointDualDegreeStudentViewModel> formModel
+            , SirdJointDualDegreeStudentDefinitionCollection sirdJointDualDegreeStudentDefinitionCollection
+            )
+            : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdJointDualDegreeStudent";
+            FormModel.DisplayForm = "_PartialSirdJointDualDegreeStudentList";
+            FormModel.FilterForm = "_PartialSirdJointDualDegreeStudentFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = sirdJointDualDegreeStudentDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdJointDualDegreeStudent";
-
-        public override string DisplayForm => "_PartialSirdJointDualDegreeStudentList";
-
-        public override string FilterForm => "_PartialSirdJointDualDegreeStudentFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => "_PartialSirdJointDualDegreeStudentCard";
 

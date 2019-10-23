@@ -6,6 +6,8 @@ using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -15,19 +17,17 @@ namespace OpenData.Controllers.Report.School
         public SirdIRWebsiteListController(
             ISirdIRWebsiteListService sirdIRWebsiteListService
             , IReadOnlyAppService<SirdIRWebsiteListViewModel> readOnlyReportService
-            , IStatCardAppService<SirdIRWebsiteListViewModel> statCardAppService)
-           : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdIRWebsiteListViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdIRWebsiteListViewModel> formModel
+            , SirdIRWebsiteListDefinitionCollection sirdIRWebsiteListDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdIRWebsiteList";
+            FormModel.DisplayForm = "_PartialSirdIRWebsiteListList";
+            FormModel.FilterForm = "_PartialSirdIRWebsiteListFilter";
+            FormModel.RptType = "校務類";
+            FormModel.DefinitionCollection = sirdIRWebsiteListDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdIRWebsiteList";
-
-        public override string DisplayForm => "_PartialSirdIRWebsiteListList";
-
-        public override string FilterForm => "_PartialSirdIRWebsiteListFilter";
-
-        public override string RptType => "校務類";
 
         public override string CardForm => string.Empty;
 

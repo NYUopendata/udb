@@ -3,10 +3,11 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Research.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using IP_Web.Service.Report;
 using IP_Web.Domain.Research.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Research.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Research
 {
@@ -16,19 +17,17 @@ namespace OpenData.Controllers.Report.Research
         public SirdRegularTeacherSurveyProjectFundsController(
             ISirdRegularTeacherSurveyProjectFundsService sirdRegularTeacherSurveyProjectFundsService
             , IReadOnlyAppService<SirdRegularTeacherSurveyProjectFundsViewModel> readOnlyReportService
-            , IStatCardAppService<SirdRegularTeacherSurveyProjectFundsViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdRegularTeacherSurveyProjectFundsViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdRegularTeacherSurveyProjectFundsViewModel> formModel
+            , SirdRegularTeacherSurveyProjectFundsDefinitionCollection sirdRegularTeacherSurveyProjectFundsDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdRegularTeacherSurveyProjectFunds";
+            FormModel.DisplayForm = "_PartialSirdRegularTeacherSurveyProjectFundsList";
+            FormModel.FilterForm = "_PartialSirdRegularTeacherSurveyProjectFundsFilter";
+            FormModel.RptType = "研究類";
+            FormModel.DefinitionCollection = sirdRegularTeacherSurveyProjectFundsDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdRegularTeacherSurveyProjectFunds";
-
-        public override string DisplayForm => "_PartialSirdRegularTeacherSurveyProjectFundsList";
-
-        public override string FilterForm => "_PartialSirdRegularTeacherSurveyProjectFundsFilter";
-
-        public override string RptType => "研究類";
 
         public override string CardForm => "_PartialSirdRegularTeacherSurveyProjectFundsCard";
 

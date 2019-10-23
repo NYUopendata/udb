@@ -7,6 +7,8 @@ using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
@@ -14,19 +16,17 @@ namespace OpenData.Controllers.Report.Teahcer
     {
         public StatForeignTeacherController(IStatForeignTeacherService statForeignTeacherService
             , IReadOnlyAppService<StatForeignTeacherViewModel> readOnlyReportService
-            , IStatCardAppService<StatForeignTeacherViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<StatForeignTeacherViewModel> statCardAppService
+            , IReadOnlyReportModel<StatForeignTeacherViewModel> formModel
+            , StatForeignTeacherDefinitionCollection statForeignTeacherDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "StatForeignTeacher";
+            FormModel.DisplayForm = "_PartialStatForeignTeacherList";
+            FormModel.FilterForm = "_PartialStatForeignTeacherFilter";
+            FormModel.RptType = "教職類";
+            FormModel.DefinitionCollection = statForeignTeacherDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "StatForeignTeacher";
-
-        public override string DisplayForm => "_PartialStatForeignTeacherList";
-
-        public override string FilterForm => "_PartialStatForeignTeacherFilter";
-
-        public override string RptType => "教職類";
 
         public override string CardForm => "_PartialStatForeignTeacherCard";
 

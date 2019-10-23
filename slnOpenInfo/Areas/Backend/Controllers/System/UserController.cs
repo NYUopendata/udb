@@ -22,41 +22,16 @@ namespace OpenData.Areas.Backend.Controllers.System
         {
             _sysUserService = sysUserService;
             _passwordGenerator = passwordGenerator;
+            this.FormName = "使用者資料設定";
+            this.ControllerName = "User";
+            this.DisplayForm = "_UserList";
+            this.FilterForm = "";
+            this.RptType = "";
         }
 
-        public override string AddNewForm
-        {
-            get { return "UserAddNew"; }
-        }
-
-        public override string ControllerName
-        {
-            get { return "User"; }
-        }
-
-        public override string DeleteForm
-        {
-            get { return "_UserDelete"; }
-        }
-
-        public override string DisplayForm
-        {
-            get { return "_UserList"; }
-        }
-
-        public override string EditForm
-        {
-            get { return "_UserEdit"; }
-        }
-
-        public override string FormName
-        {
-            get { return "使用者資料設定"; }
-        }
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
+        public override string AddNewForm => "UserAddNew";
+        public override string DeleteForm => "_UserDelete";
+        public override string EditForm => "_UserEdit";
 
         public override Result AfterConfirm(SysUserViewModel obj, FormMode mode)
         {

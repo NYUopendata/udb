@@ -14,26 +14,20 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
     [Authorize]
     public class ReportImportController : EditBaseController<ReportImportViewModel, SBR_REPORT_IMPORT, IReportImport>
     {
-        public ReportImportController(IReportImportService reportImportService)
-            : base(reportImportService)
+        public ReportImportController(IReportImportService reportImportService) : base(reportImportService)
         {
+            this.FormName = "表冊匯入格式設定";
+            this.ControllerName = "ReportImport";
+            this.DisplayForm = "_ReportImportList";
+            this.FilterForm = "";
+            this.RptType = "";
         }
 
         public override string AddNewForm => "ReportImportAddNew";
 
-        public override string ControllerName => "ReportImport";
-
         public override string DeleteForm => "_ReportImportDelete";
 
-        public override string DisplayForm => "_ReportImportList";
-
         public override string EditForm => "_ReportImportEdit";
-
-        public override string FormName => "表冊匯入格式設定";
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
 
         public override Result AfterConfirm(ReportImportViewModel obj, FormMode mode)
         {

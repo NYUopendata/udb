@@ -8,6 +8,8 @@ using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Service.Report.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -17,22 +19,20 @@ namespace OpenData.Controllers.Report.Student
 
         // GET: StatForeignStudentStatistics
         public StatForeignStudentController(
-                        IStatForeignStudentService statStudentForeignService
-                        , IReadOnlyAppService<StatForeignStudentViewModel> readOnlyReportService
-                        , IStatCardAppService<StatForeignStudentViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            IStatForeignStudentService statStudentForeignService
+            , IReadOnlyAppService<StatForeignStudentViewModel> readOnlyReportService
+            , IStatCardAppService<StatForeignStudentViewModel> statCardAppService
+            , IReadOnlyReportModel<StatForeignStudentViewModel> formModel
+            , StatForeignStudentDefinitionCollection statForeignStudentDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
             _statStudentForeignService = statStudentForeignService;
+            FormModel.ControllerName = "StatForeignStudent";
+            FormModel.DisplayForm = "_PartialStatForeignStudentList";
+            FormModel.FilterForm = "_PartialStatForeignStudentFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = statForeignStudentDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "StatForeignStudent";
-
-        public override string DisplayForm => "_PartialStatForeignStudentList";
-
-        public override string FilterForm => "_PartialStatForeignStudentFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => "_PartialStatForeignStudentCard";
 

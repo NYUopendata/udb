@@ -2,16 +2,9 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.School.ServiceLayer.ViewModel;
-@model FormModel<StatLibaryViewModel>
-
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
-
-
+@model ReadOnlyReportModel<StatLibaryViewModel>
 
 @section ResultheadingContent
 {
@@ -29,7 +22,6 @@
             <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})"  title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
 }
-
 
 @{
     //以符合無障礙sWCAG 使用 id &headers
@@ -205,10 +197,8 @@
                     <th headers="@sWCAG_Lib_newspaper @sWCAG_Lib_newsJournal" id="@sWCAG_Lib_S" style="vertical-align:middle;text-align:center">
                         西文(種)
                     </th>
-
                 </tr>
             </thead>
-
 
             <tbody>
                 @if (Model.DataList != null)
@@ -306,7 +296,6 @@
                                 <td class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.D_27_COUNT)
                                 </td>
-
                             </tr>
                         }
                     }
@@ -410,6 +399,5 @@
             </tr>
         </tbody>
     </table>
-
 
 }

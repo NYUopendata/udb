@@ -6,6 +6,8 @@ using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.Research.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Research.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Research
 {
@@ -15,19 +17,17 @@ namespace OpenData.Controllers.Report.Research
         public SirdIntellectualPropertyUseController(
             ISirdIntellectualPropertyUseService sirdIntellectualPropertyUseService
             , IReadOnlyAppService<SirdIntellectualPropertyUseViewModel> readOnlyReportService
-            , IStatCardAppService<SirdIntellectualPropertyUseViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdIntellectualPropertyUseViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdIntellectualPropertyUseViewModel> formModel
+            , SirdIntellectualPropertyUseDefinitionCollection sirdIntellectualPropertyUseDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdIntellectualPropertyUse";
+            FormModel.DisplayForm = "_PartialSirdIntellectualPropertyUseList";
+            FormModel.FilterForm = "_PartialSirdIntellectualPropertyUseFilter";
+            FormModel.RptType = "研究類";
+            FormModel.DefinitionCollection = sirdIntellectualPropertyUseDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdIntellectualPropertyUse";
-
-        public override string DisplayForm => "_PartialSirdIntellectualPropertyUseList";
-
-        public override string FilterForm => "_PartialSirdIntellectualPropertyUseFilter";
-
-        public override string RptType => "研究類";
 
         public override string CardForm => "_PartialSirdIntellectualPropertyUseCard";
 

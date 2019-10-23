@@ -32,17 +32,17 @@ namespace OpenData.Controllers.ReportBase
             get { return HttpContext.User as IPPrincipal; }
         }
 
-        public abstract string ControllerName { get; }
+        public string ControllerName { get; set; }
 
         /// <summary>
         /// 功能名稱
         /// </summary>
-        public abstract string FormName { get; }
+        public string FormName { get; set; }
 
         /// <summary>
         /// 顯示頁面
         /// </summary>
-        public abstract string DisplayForm { get; }
+        public string DisplayForm { get; set; }
 
         /// <summary>
         /// 新增頁面
@@ -59,8 +59,8 @@ namespace OpenData.Controllers.ReportBase
         /// </summary>
         public abstract string DeleteForm { get; }
 
-        public abstract string FilterForm { get; }
-        public abstract string RptType { get; }
+        public string FilterForm { get; set; }
+        public string RptType { get; set; }
         public FormModel<M> FormModel { get; }
 
         private ISysSequenceService ISysSeqService;
@@ -80,7 +80,7 @@ namespace OpenData.Controllers.ReportBase
             FormModel.EditForm = EditForm;
             FormModel.DeleteForm = DeleteForm;
             FormModel.FormName = FormName;
-            FormModel.FilterForm  = FilterForm;
+            FormModel.FilterForm = FilterForm;
             this.ISysSeqService = new SysSequenceService();
         }
 
@@ -113,7 +113,6 @@ namespace OpenData.Controllers.ReportBase
             try
             {
                 FormModel.DataList = Service.GetAll().AsPagination(Parameter.PageNumber, Parameter.PageSize);
-              
             }
             catch (Exception ex)
             {
@@ -252,8 +251,6 @@ namespace OpenData.Controllers.ReportBase
                 return PartialView(DeleteForm, obj);
             }
         }
-
-
 
         public virtual PartialViewResult _MessageBox(IResult Result)
         {

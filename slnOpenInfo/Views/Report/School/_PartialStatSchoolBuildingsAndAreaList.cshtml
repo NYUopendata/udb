@@ -2,16 +2,9 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.School.ServiceLayer.ViewModel;
-@model FormModel<StatSchoolBuildingsAndAreaViewModel>
-
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
-
-
+@model ReadOnlyReportModel<StatSchoolBuildingsAndAreaViewModel>
 
 @section ResultheadingContent
 {
@@ -77,9 +70,7 @@
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.OTHER_SCHOOL_SPACE)
                     </th>
-
                 </tr>
-
             </thead>
             <tbody>
                 @if (Model.DataList != null)
@@ -132,7 +123,6 @@
                                 <td class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.UNABLE_SCHOOL_SPACE)
                                 </td>
-
                             </tr>
                         }
                     }
@@ -214,6 +204,5 @@
             </tr>
         </tbody>
     </table>
-
 
 }

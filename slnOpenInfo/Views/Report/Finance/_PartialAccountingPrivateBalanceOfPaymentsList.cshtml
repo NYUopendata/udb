@@ -2,16 +2,9 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
-@model FormModel<AccountingPrivateBalanceOfPaymentsViewModel>
-
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
-
-
+@model ReadOnlyReportModel<AccountingPrivateBalanceOfPaymentsViewModel>
 
 @section ResultheadingContent
 {
@@ -64,10 +57,7 @@
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.ACCUMULATION_SURPLUS_OR_DEFICIT)
                     </th>
-
-
                 </tr>
-
             </thead>
             <tbody>
                 @if (Model.DataList != null)
@@ -107,18 +97,14 @@
                                 <td class="text-right">
                                     @Html.DisplayFor(modelItem => item.ACCUMULATION_SURPLUS_OR_DEFICIT)
                                 </td>
-
                             </tr>
                         }
                     }
 
                 }
             </tbody>
-
-
         </table>
     </div>
-
 
 }
 @section ResultFooterContent
@@ -179,14 +165,12 @@
                 <td><p>本期餘絀</p></td>
                 <td>
                     <p>凡學校該學年度賸餘或短絀者屬之。</p>
-
                 </td>
             </tr>
             <tr>
                 <td><p>累積餘絀</p></td>
                 <td>
                     <p>凡學校截至本期止累積之賸餘或累積之短絀，與會計政策變動及前期錯誤更正累積影響數等屬之。(108首次新增)</p>
-
                 </td>
             </tr>
             <tr>
@@ -202,7 +186,5 @@
             </tr>
         </tbody>
     </table>
-
-
 
 }

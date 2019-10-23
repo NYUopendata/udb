@@ -1,5 +1,4 @@
-﻿
-<div class="row">
+﻿<div class="row">
     <div class="col-lg-12">
         <div class="panel-group">
 
@@ -12,11 +11,10 @@
                     <div class="dataTables_wrapper form-inline dt-bootstrap no-footer">
                         <div class="row">
                             <div class="col-sm-6">
-                                        <div class="dataTables_filter pull-left">
-                                            @RenderSection("FilterDownLoadContent", required: false)
-                                         
-                                        </div>
-                                    </div>
+                                <div class="dataTables_filter pull-left">
+                                    @RenderSection("FilterDownLoadContent", required: false)
+                                </div>
+                            </div>
                             <div class="col-sm-6 ">
                                 <div class="dataTables_length pull-right" title="選擇顯示筆數">
                                     @{
@@ -36,7 +34,7 @@
                                             @PageSize
                                             <span class="caret"></span>
                                         </button>
-                                        <ul class="dropdown-menu" aria-labelledby="dropdownMenu1" >
+                                        <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
                                             <li><a href="#" data-value="10">10</a></li>
                                             <li><a href="#" data-value="50 ">50</a></li>
                                             <li><a href="#" data-value="100">100</a></li>
@@ -44,8 +42,6 @@
                                     </div>
                                 </div>
                             </div>
-
-                          
                         </div>
                         <br />
                         <div class="row">
@@ -64,16 +60,16 @@
                             </div>
                         </div>
                         <div class="well">
-                            <h4>表冊定義</h4>
-                            @RenderSection("DefinitionContent", required: false)
-                        </div>
+                                <h4>表冊定義</h4>
+                                @RenderSection("DefinitionContent", required: false)
+                            </div>
                         @*@Html.Partial(Model.DisplayForm, Model)*@
                     </div>
                 </div>
                 @*<div class="panel-footer">
 
-                Html.Pager(Model).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageIndex")
-            </div>*@
+                        Html.Pager(Model).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageIndex")
+                    </div>*@
             </div>
         </div>
     </div>

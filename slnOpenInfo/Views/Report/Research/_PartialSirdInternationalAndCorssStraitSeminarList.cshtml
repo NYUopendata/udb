@@ -1,18 +1,10 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Research.ServiceLayer.ViewModel;
-@model FormModel<SirdInternationalAndCorssStraitSeminarViewModel>
-
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
-
-
+@model ReadOnlyReportModel<SirdInternationalAndCorssStraitSeminarViewModel>
 
 @section ResultheadingContent
 {
@@ -25,110 +17,108 @@
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
         @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-        <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
 }
 @section ResultBodyContent
 {
-<div class="table-responsive">
-    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
-        <thead>
-            <tr role="row valign">
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
-                   @Html.DisplayNameFor(model => model.Entity.YEAR)
-                </th>
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
-                </th>
-                <th id="style_universityType" class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
-                </th>
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
-                </th>
-                <th rowspan="2" class="col-sm-1" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.AREA)
-                </th>
-                
-                <th rowspan="2" class="col-sm-1" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.D_5_COUNT)
-                </th>
+    <div class="table-responsive">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+            <thead>
+                <tr role="row valign">
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.YEAR)
+                    </th>
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+                    <th id="style_universityType" class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                    </th>
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                    </th>
+                    <th rowspan="2" class="col-sm-1" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.AREA)
+                    </th>
 
-                @*<th rowspan="2" class="col-sm-1" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.D_6_COUNT)
-                </th>
-                <th rowspan="2" class="col-sm-1" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.D_7_COUNT)
-                </th>*@
-                <th class="text-center" colspan="2" style="vertical-align:middle">
-                    與國外及兩岸學校進行學術合作交流計畫
-                </th>              
-            </tr>
-            <tr>
-                <th class="text-center">
-                    @Html.DisplayNameFor(model => model.Entity.D_6_COUNT)
-                </th>
-                <th class="text-center">
-                    @Html.DisplayNameFor(model => model.Entity.D_7_COUNT)
-                </th>
-            </tr>
-        </thead>
-        <tbody>
-            @if (Model.DataList != null)
-{
-    if (Model.DataList.Count() == 0)
-    {
-            <tr role="row">
-                <td class="text-center" colspan="9">查無相關統計資料</td>
-            </tr>
-    }
-    else
-    {
-        foreach (var item in Model.DataList.ToList())
-        {
-            <tr role="row">
-                <td class="text-right">
-                    @Html.DisplayFor(modelItem => item.YEAR)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.AREA)
-                </td>
-                <td class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.D_5_COUNT)
-                </td>
+                    <th rowspan="2" class="col-sm-1" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_5_COUNT)
+                    </th>
 
-                @*<td class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.D_6_COUNT)
-                </td>
-                <td class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.D_7_COUNT)
-                </td>*@
-                <td class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.D_6_COUNT)                    
-                </td>
-                <td class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.D_7_COUNT)                   
-                </td>
-            </tr>
-        }
-    }
+                    @*<th rowspan="2" class="col-sm-1" style="vertical-align:middle">
+                            @Html.DisplayNameFor(model => model.Entity.D_6_COUNT)
+                        </th>
+                        <th rowspan="2" class="col-sm-1" style="vertical-align:middle">
+                            @Html.DisplayNameFor(model => model.Entity.D_7_COUNT)
+                        </th>*@
+                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                        與國外及兩岸學校進行學術合作交流計畫
+                    </th>
+                </tr>
+                <tr>
+                    <th class="text-center">
+                        @Html.DisplayNameFor(model => model.Entity.D_6_COUNT)
+                    </th>
+                    <th class="text-center">
+                        @Html.DisplayNameFor(model => model.Entity.D_7_COUNT)
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.DataList != null)
+                {
+                    if (Model.DataList.Count() == 0)
+                    {
+                        <tr role="row">
+                            <td class="text-center" colspan="9">查無相關統計資料</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.DataList.ToList())
+                        {
+                            <tr role="row">
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.AREA)
+                                </td>
+                                <td class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_5_COUNT)
+                                </td>
 
-}
-        </tbody>
+                                @*<td class="text-right">
+                                        @string.Format("{0:#,##0.#####}", item.D_6_COUNT)
+                                    </td>
+                                    <td class="text-right">
+                                        @string.Format("{0:#,##0.#####}", item.D_7_COUNT)
+                                    </td>*@
+                                <td class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_6_COUNT)
+                                </td>
+                                <td class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_7_COUNT)
+                                </td>
+                            </tr>
+                        }
+                    }
 
-
-    </table>
-</div>
+                }
+            </tbody>
+        </table>
+    </div>
 }
 @section ResultFooterContent
 {
@@ -184,7 +174,7 @@
                     <p>係指學校教師參與【共同研究計畫、赴國外使用大型或貴重設施之專題研究計畫、屬國際大型方案計畫或專題計畫之子計畫及國際合作共同研究計畫】等；其「金額」係指計畫總經費。</p>
                 </td>
             </tr>
-           
+
             <tr>
                 <td><p>資料來源</p></td>
                 <td>
@@ -192,12 +182,11 @@
                 </td>
             </tr>
             @*<tr>
-                <td><p>備註</p></td>
-                <td>
-                    <p>本表之各項金額數據以新臺幣「元」為統計單位。</p>
-                </td>
-            </tr>*@
-         
+                    <td><p>備註</p></td>
+                    <td>
+                        <p>本表之各項金額數據以新臺幣「元」為統計單位。</p>
+                    </td>
+                </tr>*@
         </tbody>
     </table>
 }

@@ -6,6 +6,8 @@ using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.Research.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Research.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Research
 {
@@ -15,19 +17,17 @@ namespace OpenData.Controllers.Report.Research
         public SirdPatentAndAuthorizedCountRatioController(
             ISirdPatentAndAuthorizedCountRatioService sirdPatentAndAuthorizedCountRatioService
             , IReadOnlyAppService<SirdPatentAndAuthorizedCountRatioViewModel> readOnlyReportService
-            , IStatCardAppService<SirdPatentAndAuthorizedCountRatioViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdPatentAndAuthorizedCountRatioViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdPatentAndAuthorizedCountRatioViewModel> formModel
+            , SirdPatentAndAuthorizedCountRatioDefinitionCollection sirdPatentAndAuthorizedCountRatioDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdPatentAndAuthorizedCountRatio";
+            FormModel.DisplayForm = "_PartialSirdPatentAndAuthorizedCountRatioList";
+            FormModel.FilterForm = "_PartialSirdPatentAndAuthorizedCountRatioFilter";
+            FormModel.RptType = "研究類";
+            FormModel.DefinitionCollection = sirdPatentAndAuthorizedCountRatioDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdPatentAndAuthorizedCountRatio";
-
-        public override string DisplayForm => "_PartialSirdPatentAndAuthorizedCountRatioList";
-
-        public override string FilterForm => "_PartialSirdPatentAndAuthorizedCountRatioFilter";
-
-        public override string RptType => "研究類";
 
         public override string CardForm => "_PartialSirdPatentAndAuthorizedCountRatioCard";
 

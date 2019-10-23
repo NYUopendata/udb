@@ -6,6 +6,8 @@ using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -15,19 +17,17 @@ namespace OpenData.Controllers.Report.School
         public SirdAssistancesForStudentResourceController(
             ISirdAssistancesForStudentResourceService sirdAssistancesForStudentResourceService
             , IReadOnlyAppService<SirdAssistancesForStudentResourceViewModel> readOnlyReportService
-            , IStatCardAppService<SirdAssistancesForStudentResourceViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdAssistancesForStudentResourceViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdAssistancesForStudentResourceViewModel> formModel
+            , SirdAssistancesForStudentResourceDefinitionCollection sirdAssistancesForStudentResourceDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdAssistancesForStudentResource";
+            FormModel.DisplayForm = "_PartialSirdAssistancesForStudentResourceList";
+            FormModel.FilterForm = "_PartialSirdAssistancesForStudentResourceFilter";
+            FormModel.RptType = "校務類";
+            FormModel.DefinitionCollection = sirdAssistancesForStudentResourceDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdAssistancesForStudentResource";
-
-        public override string DisplayForm => "_PartialSirdAssistancesForStudentResourceList";
-
-        public override string FilterForm => "_PartialSirdAssistancesForStudentResourceFilter";
-
-        public override string RptType => "校務類";
 
         public override string CardForm => "_PartialSirdAssistancesForStudentResourceCard";
 

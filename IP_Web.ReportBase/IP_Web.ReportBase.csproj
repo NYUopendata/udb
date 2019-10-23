@@ -56,6 +56,9 @@
     <Compile Include="ActionFilter\ThrottleAttribute.cs" />
     <Compile Include="FormMode.cs" />
     <Compile Include="DataRequest\FormDataRequest.cs" />
+    <Compile Include="FormModel\Report\Interface\IReadOnlyReportInfo.cs" />
+    <Compile Include="FormModel\Report\Interface\IReadOnlyReportModel.cs" />
+    <Compile Include="FormModel\Report\ReadOnlyReportModel.cs" />
     <Compile Include="IAuthorzation\IIPPrincipal.cs" />
     <Compile Include="Interface\IBaseController.cs" />
     <Compile Include="Interface\IDetialFormAction.cs" />

@@ -6,6 +6,8 @@ using OpenData.Models.ComBoBoxList;
 using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
@@ -13,19 +15,17 @@ namespace OpenData.Controllers.Report.Teahcer
     {
         public StatUniversityRegularTeacherYearRatioController(
             IStatUniversityRegularTeacherYearRatioService statUniversityRegularTeacherYearRatioService
-            , IReadOnlyAppService<StatUniversityRegularTeacherYearRatioViewModel> readOnlyReportService)
-           : base(readOnlyReportService)
+            , IReadOnlyAppService<StatUniversityRegularTeacherYearRatioViewModel> readOnlyReportService
+            , IReadOnlyReportModel<StatUniversityRegularTeacherYearRatioViewModel> formModel
+            , StatUniversityRegularTeacherYearRatioDefinitionCollection statUniversityRegularTeacherYearRatioDefinitionCollection
+            ) : base(readOnlyReportService, formModel)
         {
+            FormModel.ControllerName = "StatUniversityRegularTeacherYearRatio";
+            FormModel.DisplayForm = "_PartialStatUniversityRegularTeacherYearRatioList";
+            FormModel.FilterForm = "_PartialStatUniversityRegularTeacherYearRatioFilter";
+            FormModel.RptType = "教職類";
+            FormModel.DefinitionCollection = statUniversityRegularTeacherYearRatioDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "StatUniversityRegularTeacherYearRatio";
-
-        public override string DisplayForm => "_PartialStatUniversityRegularTeacherYearRatioList";
-
-        public override string FilterForm => "_PartialStatUniversityRegularTeacherYearRatioFilter";
-
-        public override string RptType => "教職類";
 
         public override string CardForm => string.Empty;
 

@@ -9,6 +9,7 @@ using System.Web.Mvc;
 using IP_Web.Service.Report;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -16,19 +17,16 @@ namespace OpenData.Controllers.Report.Student
     {
         public SirdStudentOutsideSchoolTrainingController(
             ISirdStudentOutsideSchoolTrainingService sirdStudentOutsideSchoolTrainingService
-            , IReadOnlyAppService<SirdStudentOutsideSchoolTrainingViewModel> readOnlyReportService)
-            : base(readOnlyReportService)
+            , IReadOnlyAppService<SirdStudentOutsideSchoolTrainingViewModel> readOnlyReportService
+            , IReadOnlyReportModel<SirdStudentOutsideSchoolTrainingViewModel> formModel
+            )
+            : base(readOnlyReportService, formModel)
         {
+            FormModel.ControllerName = "SirdStudentOutsideSchoolTraining";
+            FormModel.DisplayForm = "_PartialSirdStudentOutsideSchoolTrainingList";
+            FormModel.FilterForm = "_PartialSirdStudentOutsideSchoolTrainingFilter";
+            FormModel.RptType = "學生類";
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdStudentOutsideSchoolTraining";
-
-        public override string DisplayForm => "_PartialSirdStudentOutsideSchoolTrainingList";
-
-        public override string FilterForm => "_PartialSirdStudentOutsideSchoolTrainingFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => string.Empty;
 

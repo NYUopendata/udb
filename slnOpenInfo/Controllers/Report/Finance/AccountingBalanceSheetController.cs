@@ -3,10 +3,11 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using IP_Web.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -17,21 +18,19 @@ namespace OpenData.Controllers.Report.Finance
         // GET: StatUniversityRegistrationRateStatistics
         public AccountingBalanceSheetController(
             IAccountingBalanceSheetService accountingBalanceSheetService
-                        , IReadOnlyAppService<AccountingBalanceSheetViewModel> readOnlyReportService
-            , IStatCardAppService<AccountingBalanceSheetViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IReadOnlyAppService<AccountingBalanceSheetViewModel> readOnlyReportService
+            , IStatCardAppService<AccountingBalanceSheetViewModel> statCardAppService
+            , IReadOnlyReportModel<AccountingBalanceSheetViewModel> formModel
+            , AccountingBalanceSheetDefinitionCollection accountingBalanceSheetDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
             _accountingBalanceSheetService = accountingBalanceSheetService;
+            FormModel.ControllerName = "AccountingBalanceSheet";
+            FormModel.DisplayForm = "_PartialAccountingBalanceSheetList";
+            FormModel.FilterForm = "_PartialAccountingBalanceSheetFilter";
+            FormModel.RptType = "財務類";
+            FormModel.DefinitionCollection = accountingBalanceSheetDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "AccountingBalanceSheet";
-
-        public override string DisplayForm => "_PartialAccountingBalanceSheetList";
-
-        public override string FilterForm => "_PartialAccountingBalanceSheetFilter";
-
-        public override string RptType => "財務類";
 
         public override string CardForm => "_PartialAccountingBalanceSheetCard";
 

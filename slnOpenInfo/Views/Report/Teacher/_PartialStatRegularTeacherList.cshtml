@@ -2,16 +2,9 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
-@model FormModel<StatRegularTeacherViewModel>
-
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
-
-
+@model ReadOnlyReportModel<StatRegularTeacherViewModel>
 
 @section ResultheadingContent
 {
@@ -249,7 +242,6 @@
 
                 }
             </tbody>
-
         </table>
     </div>
 }
@@ -320,7 +312,6 @@
         </tbody>
     </table>
 
-
 }
 @section ScriptContent
 {
@@ -377,7 +368,6 @@
                 $('.progress-bar').width(e.loaded + 100 + '%');
             };
             xhr.send(null);*@
-
 
         }
     </script>

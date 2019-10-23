@@ -7,6 +7,8 @@ using IP_Web.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -16,19 +18,18 @@ namespace OpenData.Controllers.Report.Finance
         public AccountingPrivateCashFlowsStatementController(
             IAccountingPrivateCashFlowsStatementService accountingCashFlowsStatementService
           , IReadOnlyAppService<AccountingPrivateCashFlowsStatementViewModel> readOnlyReportService
-            , IStatCardAppService<AccountingPrivateCashFlowsStatementViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<AccountingPrivateCashFlowsStatementViewModel> statCardAppService
+            , IReadOnlyReportModel<AccountingPrivateCashFlowsStatementViewModel> formModel
+            , AccountingPrivateCashFlowsStatementDefinitionCollection accountingPrivateCashFlowsStatementDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "AccountingPrivateCashFlowsStatement";
+            FormModel.DisplayForm = "_PartialAccountingPrivateCashFlowsStatementList";
+            FormModel.FilterForm = "_PartialAccountingPrivateCashFlowsStatementFilter";
+            FormModel.RptType = "財務類";
+            FormModel.DefinitionCollection = accountingPrivateCashFlowsStatementDefinitionCollection;
         }
 
-        // GET: StatStudentStatistics
-        public override string ControllerName => "AccountingPrivateCashFlowsStatement";
-
-        public override string DisplayForm => "_PartialAccountingPrivateCashFlowsStatementList";
-
-        public override string FilterForm => "_PartialAccountingPrivateCashFlowsStatementFilter";
-
-        public override string RptType => "財務類";
         public override string CardForm => "_PartialPrivateAccountingCashFlowsStatementCard";
 
         public override Result Initial(FormDataRequest Parameter)

@@ -11,27 +11,27 @@ namespace IP_Web.ReportBase.Interface
         /// <summary>
         /// 控制器名稱
         /// </summary>
-        string ControllerName { get; }
+        string ControllerName { get; set; }
+
         /// <summary>
         /// 表冊種類
         /// </summary>
-        string RptType { get; }
+        string RptType { get; set; }
+
         /// <summary>
         /// 功能名稱
         /// </summary>
-        string FormName { get; }
+        string FormName { get; set; }
+
         /// <summary>
         /// 顯示頁面
         /// </summary>
-        string DisplayForm { get; }
+        string DisplayForm { get; set; }
+
         /// <summary>
         /// 新增頁面
         /// </summary>
-        /// 
-        string FilterForm { get; }
-
+        ///
+        string FilterForm { get; set; }
     }
-
-
-
 }

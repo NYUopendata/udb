@@ -1,11 +1,11 @@
 ﻿@{
     Layout = "~/Views/Shared/_LayoutFormFilter.cshtml";
 }
-@using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@*@using OpenData.Helpers.UI.Pagination
+    @using IP_Web.ReportBase.FormModel*@
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Student.ServiceLayer.ViewModel;
-
-@model FormModel<StatStudentViewModel>
+@model ReadOnlyReportModel<StatStudentViewModel>
 
 @section FormheadingContent
 {
@@ -76,7 +76,6 @@
         </div>
     </div>
 
-
 }
 
 @section FilterScriptContent
@@ -94,7 +93,6 @@
         //handlebutton();
 
     });
-
 
     $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
 

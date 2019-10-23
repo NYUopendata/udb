@@ -6,6 +6,7 @@ using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.Research.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
 
 namespace OpenData.Controllers.Report.Research
 {
@@ -15,19 +16,17 @@ namespace OpenData.Controllers.Report.Research
         public SirdUniversityFullTeacherAndForeignExpertAcadExchangeController(
             ISirdUniversityFullTeacherAndForeignExpertAcadExchangeService sirdUniversityFullTeacherAndForeignExpertAcadExchangeService
             , IReadOnlyAppService<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel> readOnlyReportService
-            , IStatCardAppService<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel> formModel
+            //, SirdUniversityFullTeacherAndForeignExpertAcadExchangeDefinitionCollection sirdUniversityFullTeacherAndForeignExpertAcadExchangeDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdUniversityFullTeacherAndForeignExpertAcadExchange";
+            FormModel.DisplayForm = "_PartialSirdUniversityFullTeacherAndForeignExpertAcadExchangeList";
+            FormModel.FilterForm = "_PartialSirdUniversityFullTeacherAndForeignExpertAcadExchangeFilter";
+            FormModel.RptType = "研究類";
+            //FormModel.DefinitionCollection = ;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdUniversityFullTeacherAndForeignExpertAcadExchange";
-
-        public override string DisplayForm => "_PartialSirdUniversityFullTeacherAndForeignExpertAcadExchangeList";
-
-        public override string FilterForm => "_PartialSirdUniversityFullTeacherAndForeignExpertAcadExchangeFilter";
-
-        public override string RptType => "研究類";
 
         public override string CardForm => string.Empty;
 

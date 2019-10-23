@@ -8,6 +8,8 @@ using System.Web.Mvc;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -16,19 +18,17 @@ namespace OpenData.Controllers.Report.Student
         public StudbUniversityStudentSchoolAttendanceRateController(
             IStudbUniversityStudentSchoolAttendanceRateService studbUniversityStudentSchoolAttendanceRateService
             , IReadOnlyAppService<StudbUniversityStudentSchoolAttendanceRateViewModel> readOnlyReportService
-            , IStatCardAppService<StudbUniversityStudentSchoolAttendanceRateViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<StudbUniversityStudentSchoolAttendanceRateViewModel> statCardAppService
+            , IReadOnlyReportModel<StudbUniversityStudentSchoolAttendanceRateViewModel> formModel
+            , StudbUniversityStudentSchoolAttendanceRateDefinitionCollection studbUniversityStudentSchoolAttendanceRateDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "StudbUniversityStudentSchoolAttendanceRate";
+            FormModel.DisplayForm = "_PartialStudbUniversityStudentSchoolAttendanceRateList";
+            FormModel.FilterForm = "_PartialStudbUniversityStudentSchoolAttendanceRateFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = studbUniversityStudentSchoolAttendanceRateDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "StudbUniversityStudentSchoolAttendanceRate";
-
-        public override string DisplayForm => "_PartialStudbUniversityStudentSchoolAttendanceRateList";
-
-        public override string FilterForm => "_PartialStudbUniversityStudentSchoolAttendanceRateFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => "_PartialStudbUniversityStudentSchoolAttendanceRateCard";
 

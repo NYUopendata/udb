@@ -24,75 +24,22 @@ namespace OpenData.Areas.Backend.Controllers.System
         public SqcmUniversityController(ISqcmUniversityService sqcmUniversityService)
             : base(sqcmUniversityService)
         {
+            this.FormName = "學校檢測資料設定";
+            this.ControllerName = "SqcmUniversity";
+            this.DisplayForm = "_SqcmUniversityList";
+            this.FilterForm = "";
+            this.RptType = "";
         }
 
-        public override string AddNewForm
-        {
-            get
-            {
-                return "_SqcmUniversityAddNew";
-            }
-        }
+        public override string AddNewForm => "_SqcmUniversityAddNew";
 
-        public override string ControllerName
-        {
-            get
-            {
-                return "SqcmUniversity";
-            }
-        }
+        public override string DeleteForm => "_SqcmUniversityDelete";
 
-        public override string DeleteForm
-        {
-            get
-            {
-                return "_SqcmUniversityDelete";
-            }
-        }
+        public override string EditForm => "_SqcmUniversityEdit";
 
-        public override string DisplayForm
-        {
-            get
-            {
-                return "_SqcmUniversityList";
-            }
-        }
+        public override bool IsDetialEditForm => true;
 
-        public override string EditForm
-        {
-            get
-            {
-                return "_SqcmUniversityEdit";
-            }
-        }
-
-        public override string FormName
-        {
-            get
-            {
-                return "學校檢測資料設定";
-            }
-        }
-
-        public override bool IsDetialEditForm
-        {
-            get
-            {
-                return true;
-            }
-        }
-
-        public override string MasterControllerName
-        {
-            get
-            {
-                return "SqcmUniversity";
-            }
-        }
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => string.Empty;
+        public override string MasterControllerName => "SqcmUniversity";
 
         public override string ReturnUrl => Url.Action("Index", MasterControllerName, new { PageSize = 10, PageNumber = 1 });
 

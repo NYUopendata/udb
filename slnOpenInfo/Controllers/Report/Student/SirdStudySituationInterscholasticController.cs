@@ -9,6 +9,8 @@ using IP_Web.Service.Report;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -18,19 +20,17 @@ namespace OpenData.Controllers.Report.Student
         public SirdStudySituationInterscholasticController(
             ISirdStudySituationInterscholasticService sirdStudySituationInterscholasticService
             , IReadOnlyAppService<SirdStudySituationInterscholasticViewModel> readOnlyReportService
-            , IStatCardAppService<SirdStudySituationInterscholasticViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdStudySituationInterscholasticViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdStudySituationInterscholasticViewModel> formModel
+            , SirdStudySituationInterscholasticDefinitionCollection sirdStudySituationInterscholasticDefinitionCollection)
+            : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdStudySituationInterscholastic";
+            FormModel.DisplayForm = "_PartialSirdStudySituationInterscholasticList";
+            FormModel.FilterForm = "_PartialSirdStudySituationInterscholasticFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = sirdStudySituationInterscholasticDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdStudySituationInterscholastic";
-
-        public override string DisplayForm => "_PartialSirdStudySituationInterscholasticList";
-
-        public override string FilterForm => "_PartialSirdStudySituationInterscholasticFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => "_PartialSirdStudySituationInterscholasticCard";
 

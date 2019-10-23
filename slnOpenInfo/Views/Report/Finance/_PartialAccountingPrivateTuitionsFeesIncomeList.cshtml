@@ -1,20 +1,10 @@
-﻿
-
-
-@{
+﻿@{
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
-@model FormModel<AccountingTuitionsFeesIncomeViewModel>
-
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
-
-
+@model ReadOnlyReportModel<AccountingTuitionsFeesIncomeViewModel>
 
 @section ResultheadingContent
 {
@@ -102,8 +92,6 @@
 
                 }
             </tbody>
-
-
         </table>
     </div>
 }
@@ -150,14 +138,12 @@
                 <td><p>學雜費收入</p></td>
                 <td>
                     <p>係指學校【學雜費收入】，為私立學校決算「收支餘絀表」之「學雜費收入」。</p>
-
                 </td>
             </tr>
             <tr>
                 <td><p>總收入</p></td>
                 <td>
                     <p>係指學校【總收入】，為私立學校決算「收支餘絀表」之「各項收入(經常門)」+「現金收支概況表」之「出售資產現金收入(資本門)」。</p>
-
                 </td>
             </tr>
             <tr>
@@ -169,7 +155,7 @@
             <tr>
                 <td><p>備註</p></td>
                 <td>
-                    <p>1.本表之各項金額數據以新臺幣「千元」為統計單位。</p>              
+                    <p>1.本表之各項金額數據以新臺幣「千元」為統計單位。</p>
                     <p>2.	105學年度決算尚未備查者：明道大學。106學年度決算尚未備查者：明道大學、亞太學校財團法人亞太創意技術學院。</p>
                 </td>
             </tr>
@@ -179,8 +165,5 @@
             </tr>
         </tbody>
     </table>
-
-
-
 
 }

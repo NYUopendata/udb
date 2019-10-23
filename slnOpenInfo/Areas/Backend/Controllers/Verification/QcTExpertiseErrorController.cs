@@ -31,75 +31,18 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         {
             _qcTExpertiseErrorService = qcTExpertiseErrorService;
             _qcTeacherExpertiseService = qcTeacherExpertiseService;
+            this.FormName = "學術專長錯誤項目設定";
+            this.ControllerName = "QcTExpertiseError";
+            this.DisplayForm = "_QcTExpertiseErrorList";
+            this.FilterForm = "";
+            this.RptType = "";
         }
 
-        public override string AddNewForm
-        {
-            get
-            {
-                return "_QcTExpertiseErrorAddNew";
-            }
-        }
-
-        public override string ControllerName
-        {
-            get
-            {
-                return "QcTExpertiseError";
-            }
-        }
-
-        public override string DeleteForm
-        {
-            get
-            {
-                return "_QcTExpertiseErrorDelete";
-            }
-        }
-
-        public override string DisplayForm
-        {
-            get
-            {
-                return "_QcTExpertiseErrorList";
-            }
-        }
-
-        public override string EditForm
-        {
-            get
-            {
-                return "_QcTExpertiseErrorEdit";
-            }
-        }
-
-        public override string FormName
-        {
-            get
-            {
-                return "學術專長錯誤項目設定";
-            }
-        }
-
-        public override bool IsDetialEditForm
-        {
-            get
-            {
-                return true;
-            }
-        }
-
-        public override string MasterControllerName
-        {
-            get
-            {
-                return "QcTeacherExpertise";
-            }
-        }
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
+        public override string AddNewForm => "_QcTExpertiseErrorAddNew";
+        public override string DeleteForm => "_QcTExpertiseErrorDelete";
+        public override string EditForm => "_QcTExpertiseErrorEdit";
+        public override bool IsDetialEditForm => true;
+        public override string MasterControllerName => "QcTeacherExpertise";
 
         public override string ReturnUrl => Url.Action("Index", ControllerName, new { PageSize = 10, PageNumber = 1 });
 

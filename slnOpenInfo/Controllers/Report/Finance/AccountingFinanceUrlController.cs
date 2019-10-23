@@ -7,6 +7,8 @@ using OpenData.Models.ComBoBoxList;
 using System.Collections.Generic;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -15,19 +17,17 @@ namespace OpenData.Controllers.Report.Finance
         public AccountingFinanceUrlController(
             IAccountingFinanceUrlService accountingFinanceUrlService
             , IReadOnlyAppService<AccountingPublicFinanceUrlViewModel> readOnlyReportService
-            , IStatCardAppService<AccountingPublicFinanceUrlViewModel> statCardAppService)
-             : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<AccountingPublicFinanceUrlViewModel> statCardAppService
+            , IReadOnlyReportModel<AccountingPublicFinanceUrlViewModel> formModel
+            , AccountingFinanceUrlDefinitionCollection accountingFinanceUrlDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "AccountingFinanceUrl";
+            FormModel.DisplayForm = "_PartialAccountingFinanceUrlList";
+            FormModel.FilterForm = "_PartialAccountingFinanceUrlFilter";
+            FormModel.RptType = "財務類";
+            FormModel.DefinitionCollection = accountingFinanceUrlDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "AccountingFinanceUrl";
-
-        public override string DisplayForm => "_PartialAccountingFinanceUrlList";
-
-        public override string FilterForm => "_PartialAccountingFinanceUrlFilter";
-
-        public override string RptType => "財務類";
 
         public override string CardForm => "_PartialAccountingFinanceUrlCard";
 

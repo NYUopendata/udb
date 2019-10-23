@@ -1,18 +1,15 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Student.ServiceLayer.ViewModel;
-@model FormModel<SirdJointDualDegreeCaseViewModel>
+@model ReadOnlyReportModel<SirdJointDualDegreeCaseViewModel>
 
 @*@section FormheadingContent
     {
         <h3 class="panel-title">@Model.FormName</h3>
     }*@
-
-
 
 @section ResultheadingContent
 {
@@ -65,7 +62,6 @@
                         件數
                     </th>
                 </tr>
-
             </thead>
             <tbody>
                 @if (Model.DataList != null)
@@ -111,7 +107,6 @@
                                     @String.Format("{0:#,##0}", item.COUNT)
                                     @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
                                 </td>
-
                             </tr>
                         }
                     }
@@ -187,7 +182,5 @@
             </tr>
         </tbody>
     </table>
-
-
 
 }

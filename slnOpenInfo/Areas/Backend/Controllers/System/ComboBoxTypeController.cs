@@ -16,70 +16,22 @@ namespace OpenData.Areas.Backend.Controllers.System
     public class ComboBoxTypeController : MasterBaseController<SysComboBoxTypeViewModel, SSYS_COMBOBOX_LIST_TYPE, ISysComboBoxType>
     {
         // GET: ComboBoxType
-        public ComboBoxTypeController(ISysComboBoxTypeService sysComboBoxTypeService)
-            : base(sysComboBoxTypeService)
+        public ComboBoxTypeController(ISysComboBoxTypeService sysComboBoxTypeService) : base(sysComboBoxTypeService)
         {
+            FormName = "下拉式清單設定";
+            ControllerName = "ComboBoxType";
+            DisplayForm = "_ComboBoxTypeList";
+            FilterForm = string.Empty;
+            RptType = string.Empty;
         }
 
-        public override string AddNewForm
-        {
-            get
-            {
-                return "ComboBoxTypeAddNew";
-            }
-        }
+        public override string AddNewForm => "ComboBoxTypeAddNew";
 
-        public override string ControllerName
-        {
-            get
-            {
-                return "ComboBoxType";
-            }
-        }
+        public override string DeleteForm => "ComboBoxTypeDelete";
 
-        public override string DeleteForm
-        {
-            get
-            {
-                return "ComboBoxTypeDelete";
-            }
-        }
+        public override string EditForm => "ComboBoxTypeEdit";
 
-        public override string DisplayForm
-        {
-            get
-            {
-                return "_ComboBoxTypeList";
-            }
-        }
-
-        public override string EditForm
-        {
-            get
-            {
-                return "ComboBoxTypeEdit";
-            }
-        }
-
-        public override string FormName
-        {
-            get
-            {
-                return "下拉式清單設定";
-            }
-        }
-
-        public override bool IsDetialEditForm
-        {
-            get
-            {
-                return true;
-            }
-        }
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
+        public override bool IsDetialEditForm => true;
 
         public override Result AfterConfirm(SysComboBoxTypeViewModel obj, FormMode mode)
         {

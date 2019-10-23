@@ -1,18 +1,15 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Student.ServiceLayer.ViewModel;
-@model FormModel<SirdJointDualDegreeStudentViewModel>
+@model ReadOnlyReportModel<SirdJointDualDegreeStudentViewModel>
 
 @*@section FormheadingContent
     {
         <h3 class="panel-title">@Model.FormName</h3>
     }*@
-
-
 
 @section ResultheadingContent
 {
@@ -44,7 +41,7 @@
                     <th class="text-center" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th  id="style_universityType" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="style_universityType" class="text-center" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
                     <th class="text-center" rowspan="3" style="vertical-align:middle">
@@ -99,7 +96,6 @@
                         女
                     </th>
                 </tr>
-
             </thead>
             <tbody>
                 @if (Model.DataList != null)
@@ -258,6 +254,5 @@
             </tr>
         </tbody>
     </table>
-
 
 }

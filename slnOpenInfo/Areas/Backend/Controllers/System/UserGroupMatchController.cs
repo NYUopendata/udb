@@ -24,27 +24,22 @@ namespace OpenData.Areas.Backend.Controllers.System
         public UserGroupMatchController(ISysUserGroupMatchService sysUserGroupMatchService)
             : base(sysUserGroupMatchService)
         {
+            this.FormName = "使用者對應使用者群組";
+            this.ControllerName = "UserGroupMatch";
+            this.DisplayForm = "_UserGroupMatchList";
+            this.FilterForm = "";
+            this.RptType = "";
         }
 
         public override string AddNewForm => "_UserGroupMatchAddNew";
 
-        public override string ControllerName => "UserGroupMatch";
-
         public override string DeleteForm => "_UserGroupMatchDelete";
 
-        public override string DisplayForm => "_UserGroupMatchList";
-
         public override string EditForm => "_UserGroupMatchEdit";
-
-        public override string FormName => "使用者對應使用者群組";
 
         public override bool IsDetialEditForm => true;
 
         public override string MasterControllerName => "UserGroup";
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
 
         public override string ReturnUrl => throw new NotImplementedException();
 

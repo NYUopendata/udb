@@ -2,16 +2,9 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
-@model FormModel<AccountingPublicFinanceRatioViewModel>
-
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
-
-
+@model ReadOnlyReportModel<AccountingPublicFinanceRatioViewModel>
 
 @section ResultheadingContent
 {
@@ -24,99 +17,94 @@
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
         @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-        <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
 }
 @section ResultBodyContent
 {
-<div class="table-responsive">
-    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
-        <thead>
-            <tr role="row">
-                <th class="text-center" style="vertical-align:middle">
-                    @*@Html.DisplayNameFor(model => model.Entity.YEAR)*@
-                    年度
-                </th>
-                <th class="text-center" style="vertical-align:middle">
+    <div class="table-responsive">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+            <thead>
+                <tr role="row">
+                    <th class="text-center" style="vertical-align:middle">
+                        @*@Html.DisplayNameFor(model => model.Entity.YEAR)*@
+                        年度
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                <th id="style_universityType" class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    基金名稱
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    <p>學雜費收入占總收入比率(%)</p><br />
-                    <p>(財務結構，註1)</p>
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    <p>負債占總資產比率(%)</p><br />
-                    <p>(財務結構允當性)</p>
-                    
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    <p>速動比率(%)</p><br />
-                    <p> (短期償債能力)</p>
-                   
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                   營運活動淨現金流量占流動負債比率(%)<br />
-                   (指學校營運產生的主要收支現金賸餘，<br />
-                    用以償還流動負債之能力)
-                </th>
-            </tr>
-        </thead>
-        <tbody>
-            @if (Model.DataList != null)
-            {
-                if (Model.DataList.Count() == 0)
+                    <th id="style_universityType" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        基金名稱
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        <p>學雜費收入占總收入比率(%)</p><br />
+                        <p>(財務結構，註1)</p>
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        <p>負債占總資產比率(%)</p><br />
+                        <p>(財務結構允當性)</p>
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        <p>速動比率(%)</p><br />
+                        <p> (短期償債能力)</p>
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        營運活動淨現金流量占流動負債比率(%)<br />
+                        (指學校營運產生的主要收支現金賸餘，<br />
+                        用以償還流動負債之能力)
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.DataList != null)
                 {
-                    <tr role="row">
-                        <td class="text-center" colspan="8">查無相關統計資料</td>
-                    </tr>
-                }
-                else
-                {
-                    foreach (var item in Model.DataList.ToList())
+                    if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.YEAR)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.TOTALINCOME_RATE)
-                            </td>
-                            <td class="text-right">
-                                @String.Format("{0:#,##0.###}", item.DEBTS_RATE)                                
-                            </td>
-                            <td class="text-right">
-                                @String.Format("{0:#,##0.###}", item.QUICK_RATE)                                
-                            </td>
-                            <td class="text-right">
-                                @String.Format("{0:#,##0.###}", item.CASHFLOW_RATE)                               
-                            </td>
+                            <td class="text-center" colspan="8">查無相關統計資料</td>
                         </tr>
                     }
+                    else
+                    {
+                        foreach (var item in Model.DataList.ToList())
+                        {
+                            <tr role="row">
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.TOTALINCOME_RATE)
+                                </td>
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0.###}", item.DEBTS_RATE)
+                                </td>
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0.###}", item.QUICK_RATE)
+                                </td>
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0.###}", item.CASHFLOW_RATE)
+                                </td>
+                            </tr>
+                        }
+                    }
+
                 }
-
-            }
-        </tbody>
-
-
-    </table>
-</div>
-
+            </tbody>
+        </table>
+    </div>
 
 }
 @section ResultFooterContent

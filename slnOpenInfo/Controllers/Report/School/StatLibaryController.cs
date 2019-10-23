@@ -6,6 +6,8 @@ using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -14,19 +16,17 @@ namespace OpenData.Controllers.Report.School
         // GET: StatUniversityRegistrationRateStatistics
         public StatLibaryController(IStatLibaryService statLibaryService
             , IReadOnlyAppService<StatLibaryViewModel> readOnlyReportService
-            , IStatCardAppService<StatLibaryViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<StatLibaryViewModel> statCardAppService
+            , IReadOnlyReportModel<StatLibaryViewModel> formModel
+            , StatLibaryDefinitionCollection statLibaryDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "StatLibary";
+            FormModel.DisplayForm = "_PartialStatLibaryList";
+            FormModel.FilterForm = "_PartialStatLibaryFilter";
+            FormModel.RptType = "校務類";
+            FormModel.DefinitionCollection = statLibaryDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "StatLibary";
-
-        public override string DisplayForm => "_PartialStatLibaryList";
-
-        public override string FilterForm => "_PartialStatLibaryFilter";
-
-        public override string RptType => "校務類";
 
         public override string CardForm => "_PartialStatLibaryCard";
 

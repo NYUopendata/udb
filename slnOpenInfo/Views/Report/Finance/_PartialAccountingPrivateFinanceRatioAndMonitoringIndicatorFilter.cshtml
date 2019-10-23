@@ -1,10 +1,9 @@
 ﻿@{
     Layout = "~/Views/Shared/_LayoutFormFilter.cshtml";
 }
-@using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
-@model FormModel<AccountingPrivateFinanceRatioAndMonitoringIndicatorViewModel>
+@model ReadOnlyReportModel<AccountingPrivateFinanceRatioAndMonitoringIndicatorViewModel>
 
 @section FormheadingContent
 {
@@ -22,7 +21,6 @@
                 <select id="ddlYearList" class="selectpicker" multiple title="請選擇">
                     <option value="105">105</option>
                     <option value="106">106</option>
-
                 </select>
             </div>
         </div>
@@ -58,7 +56,6 @@
             </div>
         </div>
     </div>
-
 
 }
 
@@ -132,5 +129,3 @@
     }
     </script>
 }
-
-

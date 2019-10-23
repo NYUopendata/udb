@@ -16,44 +16,20 @@ namespace OpenData.Areas.Backend.Controllers.System
     [Authorize]
     public class SysFunctionController : EditBaseController<SysFunctionViewModel, SYS_B_FUNCTION, ISysFunction>
     {
-        public SysFunctionController(ISysFunctionService sysFunctionService)
-            : base(sysFunctionService)
+        public SysFunctionController(ISysFunctionService sysFunctionService) : base(sysFunctionService)
         {
+            this.FormName = "功能設定";
+            this.ControllerName = "SysFunction";
+            this.DisplayForm = "_FunctionList";
+            this.FilterForm = "";
+            this.RptType = "";
         }
 
-        public override string AddNewForm
-        {
-            get { return "FunctionAddNew"; }
-        }
+        public override string AddNewForm => "FunctionAddNew";
 
-        public override string ControllerName
-        {
-            get { return "SysFunction"; }
-        }
+        public override string DeleteForm => "_FunctionDelete";
 
-        public override string DeleteForm
-        {
-            get { return "_FunctionDelete"; }
-        }
-
-        public override string DisplayForm
-        {
-            get { return "_FunctionList"; }
-        }
-
-        public override string EditForm
-        {
-            get { return "_FunctionEdit"; }
-        }
-
-        public override string FormName
-        {
-            get { return "功能設定"; }
-        }
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
+        public override string EditForm => "_FunctionEdit";
 
         public override Result AfterConfirm(SysFunctionViewModel obj, FormMode mode)
         {

@@ -7,6 +7,8 @@ using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
@@ -15,19 +17,17 @@ namespace OpenData.Controllers.Report.Teahcer
         public SirdUniversityFullTeacherLvUpAndRateController(
             ISirdUniversityFullTeacherLvUpAndRateService sirdUniversityFullTeacherLvUpAndRateService
             , IReadOnlyAppService<SirdUniversityFullTeacherLvUpAndRateViewModel> readOnlyReportService
-            , IStatCardAppService<SirdUniversityFullTeacherLvUpAndRateViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdUniversityFullTeacherLvUpAndRateViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdUniversityFullTeacherLvUpAndRateViewModel> formModel
+            , SirdUniversityFullTeacherLvUpAndRateDefinitionCollection sirdUniversityFullTeacherLvUpAndRateDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdUniversityFullTeacherLvUpAndRate";
+            FormModel.DisplayForm = "_PartialSirdUniversityFullTeacherLvUpAndRateList";
+            FormModel.FilterForm = "_PartialSirdUniversityFullTeacherLvUpAndRateFilter";
+            FormModel.RptType = "教職類";
+            FormModel.DefinitionCollection = sirdUniversityFullTeacherLvUpAndRateDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdUniversityFullTeacherLvUpAndRate";
-
-        public override string DisplayForm => "_PartialSirdUniversityFullTeacherLvUpAndRateList";
-
-        public override string FilterForm => "_PartialSirdUniversityFullTeacherLvUpAndRateFilter";
-
-        public override string RptType => "教職類";
 
         public override string CardForm => "_PartialSirdUniversityFullTeacherLvUpAndRateCard";
 

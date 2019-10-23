@@ -2,16 +2,9 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
-@model FormModel<AccountingPrivateIncomeViewModel>
-
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
-
-
+@model ReadOnlyReportModel<AccountingPrivateIncomeViewModel>
 
 @section ResultheadingContent
 {
@@ -24,200 +17,194 @@
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
         @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-        <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
 }
 @section ResultBodyContent
 {
-<div class="table-responsive">
-    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
-        <thead>
-            <tr role="row">
-                <th class="text-center" rowspan="3" style="vertical-align:middle">
-                    @*@Html.DisplayNameFor(model => model.Entity.YEAR)*@
-                    學年度
-                </th>
-                <th class="text-center" rowspan="3" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
-                </th>
-                <th id="style_universityType" class="text-center" rowspan="3" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
-                </th>
-                <th id="style_universityName" class="text-center" rowspan="3" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
-                    
-                </th>
-                <th class="text-center" colspan="16" style="vertical-align:middle">
-                    @*@Html.DisplayNameFor(model => model.Entity.D_5_COUNT)*@
-                    各項收入情形(單位：千元)
-                </th>
-                       
-            </tr>
-            <tr>
-                <th class="text-center" colspan="2" style="vertical-align:middle">
-                    學雜費收入
-                </th>
-                <th class="text-center" colspan="2" style="vertical-align:middle">
-                    推廣及產學收入
-                </th>
-                <th class="text-center" colspan="2" style="vertical-align:middle">
-                    補助收入
-                </th>
-                <th class="text-center" colspan="2" style="vertical-align:middle">
-                    受贈收入
-                </th>  
-                <th class="text-center" colspan="2" style="vertical-align:middle">
-                    利息收入
-                </th>     
-                <th class="text-center" colspan="2" style="vertical-align:middle">
-                    投資、基金及附屬機構收益
-                </th>     
-                <th class="text-center" colspan="2" style="vertical-align:middle">
-                    其他收入
-                </th>  
-                <th class="text-center" colspan="2" style="vertical-align:middle">
-                    合計
-                </th>       
-            </tr>
+    <div class="table-responsive">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+            <thead>
+                <tr role="row">
+                    <th class="text-center" rowspan="3" style="vertical-align:middle">
+                        @*@Html.DisplayNameFor(model => model.Entity.YEAR)*@
+                        學年度
+                    </th>
+                    <th class="text-center" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+                    <th id="style_universityType" class="text-center" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                    </th>
+                    <th id="style_universityName" class="text-center" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                    </th>
+                    <th class="text-center" colspan="16" style="vertical-align:middle">
+                        @*@Html.DisplayNameFor(model => model.Entity.D_5_COUNT)*@
+                        各項收入情形(單位：千元)
+                    </th>
+                </tr>
+                <tr>
+                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                        學雜費收入
+                    </th>
+                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                        推廣及產學收入
+                    </th>
+                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                        補助收入
+                    </th>
+                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                        受贈收入
+                    </th>
+                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                        利息收入
+                    </th>
+                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                        投資、基金及附屬機構收益
+                    </th>
+                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                        其他收入
+                    </th>
+                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                        合計
+                    </th>
+                </tr>
 
-            <tr>              
-                <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.TUITION)
-                </th> 
-                <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.TUITION_PERCENT)
-                </th>
-                <th class="text-center"  style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.INDUSTRY)
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.INDUSTRY_PERCENT)
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.GRANTS)
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.GRANTS_PERCENT)
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.RECEIVED)
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.RECEIVED_PERCENT)
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.INTEREST)
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.INTEREST_PERCENT)
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.INVEST)
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.INVEST_PERCENT)
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.OTHER)
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.OTHER_PERCENT)
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.TOTAL)
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.TOTAL_PERCENT)
-                </th>                       
-            </tr>            
-
-        </thead>
-        <tbody>
-            @if (Model.DataList != null)
-            {
-                if (Model.DataList.Count() == 0)
+                <tr>
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.TUITION)
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.TUITION_PERCENT)
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.INDUSTRY)
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.INDUSTRY_PERCENT)
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.GRANTS)
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.GRANTS_PERCENT)
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.RECEIVED)
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.RECEIVED_PERCENT)
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.INTEREST)
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.INTEREST_PERCENT)
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.INVEST)
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.INVEST_PERCENT)
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.OTHER)
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.OTHER_PERCENT)
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.TOTAL)
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.TOTAL_PERCENT)
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.DataList != null)
                 {
-                    <tr role="row">
-                        <td class="text-center" colspan="20">查無相關統計資料</td>
-                    </tr>
-                }
-                else
-                {
-                    foreach (var item in Model.DataList.ToList())
+                    if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.YEAR)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.TUITION)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.TUITION_PERCENT)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.INDUSTRY)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.INDUSTRY_PERCENT)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.GRANTS)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.GRANTS_PERCENT)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.RECEIVED)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.RECEIVED_PERCENT)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.INTEREST)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.INTEREST_PERCENT)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.INVEST)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.INVEST_PERCENT)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.OTHER)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.OTHER_PERCENT)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.TOTAL)
-                            </td>
-                            <td class="text-right">
-                                @Html.DisplayFor(modelItem => item.TOTAL_PERCENT)
-                            </td>
+                            <td class="text-center" colspan="20">查無相關統計資料</td>
                         </tr>
                     }
+                    else
+                    {
+                        foreach (var item in Model.DataList.ToList())
+                        {
+                            <tr role="row">
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.TUITION)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.TUITION_PERCENT)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.INDUSTRY)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.INDUSTRY_PERCENT)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.GRANTS)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.GRANTS_PERCENT)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.RECEIVED)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.RECEIVED_PERCENT)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.INTEREST)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.INTEREST_PERCENT)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.INVEST)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.INVEST_PERCENT)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.OTHER)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.OTHER_PERCENT)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.TOTAL)
+                                </td>
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.TOTAL_PERCENT)
+                                </td>
+                            </tr>
+                        }
+                    }
+
                 }
-
-            }
-        </tbody>
-
-
-    </table>
-</div>
-
+            </tbody>
+        </table>
+    </div>
 
 }
 @section ResultFooterContent

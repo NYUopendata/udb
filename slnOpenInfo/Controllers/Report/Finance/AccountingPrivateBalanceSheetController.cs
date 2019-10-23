@@ -7,27 +7,26 @@ using IP_Web.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Finance
 {
-    public class AccountingPrivateBalanceSheetController : ReportBaseController<AccountingPrivateTuitionsFeesIncomeViewModel>
+    public class AccountingPrivateBalanceSheetController : ReportBaseController<AccountingPrivateBalanceSheetViewModel>
     {
-        // GET: StatUniversityRegistrationRateStatistics
         public AccountingPrivateBalanceSheetController(IAccountingPrivateBalanceSheetService accountingPrivateBalanceSheetService
-            , IReadOnlyAppService<AccountingPrivateTuitionsFeesIncomeViewModel> readOnlyReportService
-            , IStatCardAppService<AccountingPrivateTuitionsFeesIncomeViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IReadOnlyAppService<AccountingPrivateBalanceSheetViewModel> readOnlyReportService
+            , IStatCardAppService<AccountingPrivateBalanceSheetViewModel> statCardAppService
+            , IReadOnlyReportModel<AccountingPrivateBalanceSheetViewModel> formModel
+            , AccountingPrivateBalanceSheetDefinitionCollection AccountingPrivateBalanceSheetDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "AccountingPrivateBalanceSheet";
+            FormModel.DisplayForm = "_PartialAccountingPrivateBalanceSheetList";
+            FormModel.FilterForm = "_PartialAccountingPrivateBalanceSheetFilter";
+            FormModel.RptType = "財務類";
+            FormModel.DefinitionCollection = AccountingPrivateBalanceSheetDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "AccountingPrivateBalanceSheet";
-
-        public override string DisplayForm => "_PartialAccountingPrivateBalanceSheetList";
-
-        public override string FilterForm => "_PartialAccountingPrivateBalanceSheetFilter";
-
-        public override string RptType => "財務類";
 
         public override string CardForm => "_PartialAccountingBalanceSheetCard";
 
@@ -44,7 +43,7 @@ namespace OpenData.Controllers.Report.Finance
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetPrivateUniversityList();
 
-            FormModel.Entity = new AccountingPrivateTuitionsFeesIncomeViewModel();
+            FormModel.Entity = new AccountingPrivateBalanceSheetViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;

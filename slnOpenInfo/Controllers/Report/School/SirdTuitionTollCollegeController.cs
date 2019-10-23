@@ -6,6 +6,8 @@ using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -15,19 +17,17 @@ namespace OpenData.Controllers.Report.School
         public SirdTuitionTollCollegeController(
             ISirdTuitionTollCollegeService sirdTuitionTollCollegeService
             , IReadOnlyAppService<SirdTuitionTollCollegeViewModel> readOnlyReportService
-            , IStatCardAppService<SirdTuitionTollCollegeViewModel> statCardAppService)
-              : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdTuitionTollCollegeViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdTuitionTollCollegeViewModel> formModel
+            , SirdTuitionTollCollegeDefinitionCollection sirdTuitionTollCollegeDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdTuitionTollCollege";
+            FormModel.DisplayForm = "_PartialSirdTuitionTollCollegeList";
+            FormModel.FilterForm = "_PartialSirdTuitionTollCollegeFilter";
+            FormModel.RptType = "校務類";
+            FormModel.DefinitionCollection = sirdTuitionTollCollegeDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdTuitionTollCollege";
-
-        public override string DisplayForm => "_PartialSirdTuitionTollCollegeList";
-
-        public override string FilterForm => "_PartialSirdTuitionTollCollegeFilter";
-
-        public override string RptType => "校務類";
 
         public override string CardForm => string.Empty;
 

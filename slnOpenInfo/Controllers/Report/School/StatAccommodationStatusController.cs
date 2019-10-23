@@ -6,6 +6,8 @@ using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -15,19 +17,17 @@ namespace OpenData.Controllers.Report.School
         public StatAccommodationStatusController(
             IStatAccommodationStatusService statAccommodationStatusService
             , IReadOnlyAppService<StatAccommodationStatusViewModel> readOnlyReportService
-            , IStatCardAppService<StatAccommodationStatusViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<StatAccommodationStatusViewModel> statCardAppService
+            , IReadOnlyReportModel<StatAccommodationStatusViewModel> formModel
+            , StatAccommodationStatusDefinitionCollection statAccommodationStatusDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "StatAccommodationStatus";
+            FormModel.DisplayForm = "_PartialStatAccommodationStatusList";
+            FormModel.FilterForm = "_PartialStatAccommodationStatusFilter";
+            FormModel.RptType = "校務類";
+            FormModel.DefinitionCollection = statAccommodationStatusDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "StatAccommodationStatus";
-
-        public override string DisplayForm => "_PartialStatAccommodationStatusList";
-
-        public override string FilterForm => "_PartialStatAccommodationStatusFilter";
-
-        public override string RptType => "校務類";
 
         public override string CardForm => "_PartialStatAccommodationStatusCard";
 

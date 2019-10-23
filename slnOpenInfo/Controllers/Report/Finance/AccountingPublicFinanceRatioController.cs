@@ -6,6 +6,8 @@ using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -15,19 +17,17 @@ namespace OpenData.Controllers.Report.Finance
         public AccountingPublicFinanceRatioController(
             IAccountingPublicFinanceRatioService accountingPublicFinanceRatioService
             , IReadOnlyAppService<AccountingPublicFinanceRatioViewModel> readOnlyReportService
-            , IStatCardAppService<AccountingPublicFinanceRatioViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<AccountingPublicFinanceRatioViewModel> statCardAppService
+            , IReadOnlyReportModel<AccountingPublicFinanceRatioViewModel> formModel
+            , AccountingPublicFinanceRatioDefinitionCollection accountingPublicFinanceRatioDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "AccountingPublicFinanceRatio";
+            FormModel.DisplayForm = "_PartialAccountingPublicFinanceRatioList";
+            FormModel.FilterForm = "_PartialAccountingPublicFinanceRatioFilter";
+            FormModel.RptType = "財務類";
+            FormModel.DefinitionCollection = accountingPublicFinanceRatioDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "AccountingPublicFinanceRatio";
-
-        public override string DisplayForm => "_PartialAccountingPublicFinanceRatioList";
-
-        public override string FilterForm => "_PartialAccountingPublicFinanceRatioFilter";
-
-        public override string RptType => "財務類";
 
         public override string CardForm => "_PartialAccountingPublicFinanceRatioCard";
 

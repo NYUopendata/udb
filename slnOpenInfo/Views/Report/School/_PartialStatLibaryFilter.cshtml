@@ -1,12 +1,10 @@
-﻿
-
-@{
+﻿@{
     Layout = "~/Views/Shared/_LayoutFormFilter.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.School.ServiceLayer.ViewModel;
-@model FormModel<StatLibaryViewModel>
+@model ReadOnlyReportModel<StatLibaryViewModel>
 
 @section FormheadingContent
 {
@@ -32,7 +30,6 @@
             <label class="control-label col-sm-2" for="ddlBuildTypeList">設立別：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddlBuildTypeList", ViewBag.BuildTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
-
             </div>
         </div>
         <hr />
@@ -67,7 +64,6 @@
             </div>
         </div>
     </div>
-
 
 }
 
@@ -175,6 +171,5 @@
         });
         return parameters;
     }
-
     </script>
 }

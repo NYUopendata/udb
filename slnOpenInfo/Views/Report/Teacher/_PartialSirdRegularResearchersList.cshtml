@@ -2,16 +2,14 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
-@model FormModel<SirdRegularResearchersViewModel>
+@model ReadOnlyReportModel<SirdRegularResearchersViewModel>
 
 @*@section FormheadingContent
     {
         <h3 class="panel-title">@Model.FormName</h3>
     }*@
-
-
 
 @section ResultheadingContent
 {
@@ -24,151 +22,145 @@
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
         @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-        <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
+            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
 }
 @section ResultBodyContent
 {
-<div class="table-responsive">
-    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
-        <thead>
-            <tr role="row">
-                <th id="YEAR" class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.YEAR)
-                </th>
-                <th id="SEMESTER" class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.SEMESTER)
-                </th>
-                <th id="BUILD_TYPE_NAME" class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
-                </th>
-                <th id="style_universityType" class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
-                </th>
-                <th id="UNIVERSITY_NAME" class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
-                </th>
+    <div class="table-responsive">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+            <thead>
+                <tr role="row">
+                    <th id="YEAR" class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.YEAR)
+                    </th>
+                    <th id="SEMESTER" class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.SEMESTER)
+                    </th>
+                    <th id="BUILD_TYPE_NAME" class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+                    <th id="style_universityType" class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                    </th>
+                    <th id="UNIVERSITY_NAME" class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                    </th>
 
-                <th id="unit" class="text-center" rowspan="2" style="vertical-align:middle">
-                    單位名稱
-                </th>
+                    <th id="unit" class="text-center" rowspan="2" style="vertical-align:middle">
+                        單位名稱
+                    </th>
 
-                <th id="area" class="text-center" rowspan="2" style="vertical-align:middle">
-                    國籍/地區別
-                </th>
+                    <th id="area" class="text-center" rowspan="2" style="vertical-align:middle">
+                        國籍/地區別
+                    </th>
 
-                <th id="level" class="text-center" rowspan="2" style="vertical-align:middle">
-                    等級
-                </th>
-                               
+                    <th id="level" class="text-center" rowspan="2" style="vertical-align:middle">
+                        等級
+                    </th>
 
-                <th id="p1" class="text-center" colspan="3" style="vertical-align:middle">
-                    有支領彈性薪資之專任研究人員及博士後研究人員數
-                </th>
-                <th id="p2" class="text-center" colspan="3" style="vertical-align:middle">
-                    無支領彈性薪資之專任研究人員及博士後研究人員數
-                </th>
-            </tr>
-            <tr>
-                <th id="t1" header="p1" class="text-center" style="vertical-align:middle">
-                    男
-                </th>
-                <th id="t2" header="p1" class="text-center" style="vertical-align:middle">
-                    女
-                </th>
-                <th id="t3" header="p1" class="text-center" style="vertical-align:middle">
-                    小計
-                </th>
-                <th id="t4" header="p2" class="text-center" style="vertical-align:middle">
-                    男
-                </th>
-                <th id="t5" header="p2" class="text-center" style="vertical-align:middle">
-                    女
-                </th>
-                <th id="t6" header="p1" class="text-center" style="vertical-align:middle">
-                    小計
-                </th>
-            </tr>
-        </thead>
-        <tbody>
-            @if (Model.DataList != null)
-            {
-                if (Model.DataList.Count() == 0)
+                    <th id="p1" class="text-center" colspan="3" style="vertical-align:middle">
+                        有支領彈性薪資之專任研究人員及博士後研究人員數
+                    </th>
+                    <th id="p2" class="text-center" colspan="3" style="vertical-align:middle">
+                        無支領彈性薪資之專任研究人員及博士後研究人員數
+                    </th>
+                </tr>
+                <tr>
+                    <th id="t1" header="p1" class="text-center" style="vertical-align:middle">
+                        男
+                    </th>
+                    <th id="t2" header="p1" class="text-center" style="vertical-align:middle">
+                        女
+                    </th>
+                    <th id="t3" header="p1" class="text-center" style="vertical-align:middle">
+                        小計
+                    </th>
+                    <th id="t4" header="p2" class="text-center" style="vertical-align:middle">
+                        男
+                    </th>
+                    <th id="t5" header="p2" class="text-center" style="vertical-align:middle">
+                        女
+                    </th>
+                    <th id="t6" header="p1" class="text-center" style="vertical-align:middle">
+                        小計
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.DataList != null)
                 {
-            <tr role="row">
-                <td colspan="9">無相關統計資料</td>
-            </tr>
-                }
-                else
-                {
-                    foreach (var item in Model.DataList.ToList())
+                    if (Model.DataList.Count() == 0)
                     {
-            <tr role="row">
-                <td headers="YEAR" class="text-right">
-                    @Html.DisplayFor(modelItem => item.YEAR)
-                </td>
-                <td headers="SEMESTER" class="text-right">
-                    @Html.DisplayFor(modelItem => item.SEMESTER)
-                </td>
-                <td headers="BUILD_TYPE_NAME" class="text-left">
-                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                </td>
-                <td headers="style_universityType" class="text-left">
-                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
-                </td>
-                <td headers="UNIVERSITY_NAME" class="text-left">
-                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
-                </td>
-
-                <td headers="unit" class="text-left">
-                    @Html.DisplayFor(modelItem => item.ISCED_NAME)
-                </td>
-
-                <td headers="area" class="text-left">
-                    @Html.DisplayFor(modelItem => item.D_5_COUNT)
-                </td>
-                <td headers="level" class="text-left">
-                    @Html.DisplayFor(modelItem => item.D_6_COUNT)
-                </td>
-
-
-                <td headers="p1 t1" class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.D_7_COUNT)
-                    @*@Html.DisplayFor(modelItem => item.D_5_COUNT)*@
-                </td>
-                <td headers="p1 t2" class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.D_8_COUNT)
-                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
-                </td>
-                <td headers="p1 t3" class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.D_9_COUNT)
-                    @*@Html.DisplayFor(modelItem => item.D_8_COUNT)*@
-                </td>
-                <td headers="p2 t4" class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.D_10_COUNT)
-                    @*@Html.DisplayFor(modelItem => item.D_7_COUNT)*@
-                </td>
-                <td headers="p2 t5" class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.D_11_COUNT)
-                    @*@Html.DisplayFor(modelItem => item.D_8_COUNT)*@
-                </td>
-                <td headers="p2 t6" class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.D_12_COUNT)
-                    @*@Html.DisplayFor(modelItem => item.D_8_COUNT)*@
-                </td>
-           
-
-            </tr>
+                        <tr role="row">
+                            <td colspan="9">無相關統計資料</td>
+                        </tr>
                     }
+                    else
+                    {
+                        foreach (var item in Model.DataList.ToList())
+                        {
+                            <tr role="row">
+                                <td headers="YEAR" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td headers="SEMESTER" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.SEMESTER)
+                                </td>
+                                <td headers="BUILD_TYPE_NAME" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td headers="style_universityType" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+                                <td headers="UNIVERSITY_NAME" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+
+                                <td headers="unit" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.ISCED_NAME)
+                                </td>
+
+                                <td headers="area" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.D_5_COUNT)
+                                </td>
+                                <td headers="level" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.D_6_COUNT)
+                                </td>
+
+                                <td headers="p1 t1" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_7_COUNT)
+                                    @*@Html.DisplayFor(modelItem => item.D_5_COUNT)*@
+                                </td>
+                                <td headers="p1 t2" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_8_COUNT)
+                                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
+                                </td>
+                                <td headers="p1 t3" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_9_COUNT)
+                                    @*@Html.DisplayFor(modelItem => item.D_8_COUNT)*@
+                                </td>
+                                <td headers="p2 t4" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_10_COUNT)
+                                    @*@Html.DisplayFor(modelItem => item.D_7_COUNT)*@
+                                </td>
+                                <td headers="p2 t5" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_11_COUNT)
+                                    @*@Html.DisplayFor(modelItem => item.D_8_COUNT)*@
+                                </td>
+                                <td headers="p2 t6" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_12_COUNT)
+                                    @*@Html.DisplayFor(modelItem => item.D_8_COUNT)*@
+                                </td>
+                            </tr>
+                        }
+                    }
+
                 }
-
-            }
-        </tbody>
-
-
-    </table>
-</div>
+            </tbody>
+        </table>
+    </div>
 }
 @section ResultFooterContent
 {
@@ -225,7 +217,6 @@
                 <td><p>係指專任研究人員及博士後研究人員所屬國籍或地區別。</p></td>
             </tr>
 
-
             <tr>
                 <td><p>等級</p></td>
                 <td>
@@ -277,7 +268,6 @@
                     <p>
                         2.博士後研究係指具博士學位，經學校聘用之編制外全時間能獨立進行或主持研究計畫者。
                     </p>
-
                 </td>
             </tr>
             <tr>
@@ -290,7 +280,6 @@
                 <td><p>是否支領彈性薪資</p></td>
                 <td>
                     <p>係指學校研究人員是否符合【延攬及留住大專校院特殊優秀人才實施彈性薪資方案】規定支領彈性薪資，以下為統計「是」者，彈性薪資之來源為何：(1)國立大學校務基金5項自籌收入及學雜費收入/私立大學自籌款。(2)邁向頂尖大學計畫。(3)獎勵大學教學卓越計畫。(4)行政院科技部「補助大專校院獎勵特殊優秀人才措施」專款經費。(5)教育部編列經費，即為依照「教育部補助未獲發展國際一流大學及頂尖研究中心計畫或獎勵大學教學卓越計畫之大專院校實施特殊優秀人才彈性薪資申請方案審查作業原則」之專款經費。</p>
-
                 </td>
             </tr>
             <tr>
@@ -302,5 +291,3 @@
         </tbody>
     </table>
 }
-
-

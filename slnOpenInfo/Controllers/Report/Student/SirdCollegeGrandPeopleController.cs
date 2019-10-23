@@ -7,26 +7,29 @@ using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Student
 {
     public class SirdCollegeGrandPeopleController : ReportBaseController<SirdCollegeGrandPeopleViewModel>
     {
+        private readonly ISirdCollegeGrandPeopleService _sirdFreshmanSourceService;
+
         public SirdCollegeGrandPeopleController(
             ISirdCollegeGrandPeopleService sirdFreshmanSourceService
-            , IReadOnlyAppService<SirdCollegeGrandPeopleViewModel> readOnlyReportService)
-          : base(readOnlyReportService)
+            , IReadOnlyAppService<SirdCollegeGrandPeopleViewModel> readOnlyReportService
+            , IReadOnlyReportModel<SirdCollegeGrandPeopleViewModel> formModel
+            , SirdCollegeGrandPeopleDefinitionCollection sirdCollegeGrandPeopleDefinition
+            )
+          : base(readOnlyReportService, formModel)
         {
+            FormModel.ControllerName = "SirdCollegeGrandPeople";
+            FormModel.DisplayForm = "_PartialSirdCollegeGrandPeopleList";
+            FormModel.FilterForm = "_PartialSirdCollegeGrandPeopleFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = sirdCollegeGrandPeopleDefinition;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdCollegeGrandPeople";
-
-        public override string DisplayForm => "_PartialSirdCollegeGrandPeopleList";
-
-        public override string FilterForm => "_PartialSirdCollegeGrandPeopleFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => string.Empty;
 

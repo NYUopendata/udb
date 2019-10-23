@@ -3,10 +3,11 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using IP_Web.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -16,19 +17,17 @@ namespace OpenData.Controllers.Report.Finance
         public AccountingTuitionsFeesIncomeController(
             IAccountingTuitionsFeesIncomeService accountingTuitionsFeesIncomeService
             , IReadOnlyAppService<AccountingTuitionsFeesIncomeViewModel> readOnlyReportService
-            , IStatCardAppService<AccountingTuitionsFeesIncomeViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<AccountingTuitionsFeesIncomeViewModel> statCardAppService
+            , IReadOnlyReportModel<AccountingTuitionsFeesIncomeViewModel> formModel
+            , AccountingTuitionsFeesIncomeDefinitionCollection accountingTuitionsFeesIncomeDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "AccountingTuitionsFeesIncome";
+            FormModel.DisplayForm = "_PartialAccountingTuitionsFeesIncomeList";
+            FormModel.FilterForm = "_PartialAccountingTuitionsFeesIncomeFilter";
+            FormModel.RptType = "財務類";
+            FormModel.DefinitionCollection = accountingTuitionsFeesIncomeDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "AccountingTuitionsFeesIncome";
-
-        public override string DisplayForm => "_PartialAccountingTuitionsFeesIncomeList";
-
-        public override string FilterForm => "_PartialAccountingTuitionsFeesIncomeFilter";
-
-        public override string RptType => "財務類";
 
         public override string CardForm => "_PartialAccountingTuitionsFeesIncomeCard";
 

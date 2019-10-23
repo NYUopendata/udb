@@ -8,6 +8,8 @@ using System.Linq;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -17,19 +19,17 @@ namespace OpenData.Controllers.Report.School
         public SirdCoursesAndRatioController(
             ISirdCoursesAndRatioService sirdCoursesAndRatioService
             , IReadOnlyAppService<SirdCoursesAndRatioViewModel> readOnlyReportService
-            , IStatCardAppService<SirdCoursesAndRatioViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdCoursesAndRatioViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdCoursesAndRatioViewModel> formModel
+            , SirdCoursesAndRatioDefinitionCollection sirdCoursesAndRatioDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdCoursesAndRatio";
+            FormModel.DisplayForm = "_PartialSirdCoursesAndRatioList";
+            FormModel.FilterForm = "_PartialSirdCoursesAndRatioFilter";
+            FormModel.RptType = "校務類";
+            FormModel.DefinitionCollection = sirdCoursesAndRatioDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdCoursesAndRatio";
-
-        public override string DisplayForm => "_PartialSirdCoursesAndRatioList";
-
-        public override string FilterForm => "_PartialSirdCoursesAndRatioFilter";
-
-        public override string RptType => "校務類";
 
         public override string CardForm => "_PartialSirdCoursesAndRatioCard";
 

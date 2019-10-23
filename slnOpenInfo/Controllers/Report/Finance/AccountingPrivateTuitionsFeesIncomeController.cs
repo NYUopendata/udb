@@ -7,6 +7,8 @@ using IP_Web.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
+using IP_Web.ReportBase.FormModel.Report.Interface;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -16,19 +18,17 @@ namespace OpenData.Controllers.Report.Finance
         public AccountingPrivateTuitionsFeesIncomeController(
             IAccountingPrivateTuitionsFeesIncomeService accountingTuitionsFeesIncomeService
             , IReadOnlyAppService<AccountingPrivateTuitionsFeesIncomeViewModel> readOnlyReportService
-            , IStatCardAppService<AccountingPrivateTuitionsFeesIncomeViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<AccountingPrivateTuitionsFeesIncomeViewModel> statCardAppService
+            , IReadOnlyReportModel<AccountingPrivateTuitionsFeesIncomeViewModel> formModel
+            , AccountingPrivateTuitionsFeesIncomeDefinitionCollection accountingPrivateTuitionsFeesIncomeDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "AccountingPrivateTuitionsFeesIncome";
+            FormModel.DisplayForm = "_PartialAccountingPrivateTuitionsFeesIncomeList";
+            FormModel.FilterForm = "_PartialAccountingPrivateTuitionsFeesIncomeFilter";
+            FormModel.RptType = "財務類";
+            FormModel.DefinitionCollection = accountingPrivateTuitionsFeesIncomeDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "AccountingPrivateTuitionsFeesIncome";
-
-        public override string DisplayForm => "_PartialAccountingPrivateTuitionsFeesIncomeList";
-
-        public override string FilterForm => "_PartialAccountingPrivateTuitionsFeesIncomeFilter";
-
-        public override string RptType => "財務類";
 
         public override string CardForm => "_PartialAccountingTuitionsFeesIncomeCard";
 

@@ -26,14 +26,16 @@ namespace OpenData.Controllers.ReportBase
     where T : class
     {
         public abstract string AddNewForm { get; }
-        public abstract string ControllerName { get; }
-        public abstract string DeleteForm { get; }
-        public abstract string DisplayForm { get; }
         public abstract string EditForm { get; }
-        public abstract string FormName { get; }
-        public abstract string FilterForm { get; }
-        public abstract string RptType { get; }
+        public abstract string DeleteForm { get; }
         public abstract bool IsDetialEditForm { get; }
+
+        public string ControllerName { get; set; }
+        public string DisplayForm { get; set; }
+        public string FormName { get; set; }
+        public string FilterForm { get; set; }
+        public string RptType { get; set; }
+
         public int PageIndex { get; set; }
         public int PageSize { get; set; }
         public FormModel<M> FormModel { get; }

@@ -1,10 +1,9 @@
 ﻿@{
     Layout = "~/Views/Shared/_LayoutFormFilter.cshtml";
 }
-@using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
-@model FormModel<AccountingPrivateIncomeViewModel>
+@model ReadOnlyReportModel<AccountingPrivateIncomeViewModel>
 
 @section FormheadingContent
 {
@@ -57,7 +56,6 @@
             </div>
         </div>
     </div>
-
 
 }
 
@@ -130,5 +128,3 @@
     }
     </script>
 }
-
-

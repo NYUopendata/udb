@@ -8,32 +8,37 @@ using System.Linq;
 using IP_Web.Domain.Student.ServiceLayer.PageParameter;
 using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
+using IP_Web.Domain.Student.OpenData.Interface;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
     public class SirdFreshmanSourceService : ReadOnlyReportService<SirdFreshmanSourceViewModel, OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW>
         , ISirdFreshmanSourceService
     {
-        public SirdFreshmanSourceService() : base(new SirdFreshmanSource())
+        public SirdFreshmanSourceService(
+            ISirdFreshmanSource sirdFreshmanSource
+            , SirdFreshmanSourceDefinitionCollection sirdFreshmanSourceDefinitionCollection
+            ) : base(sirdFreshmanSource, sirdFreshmanSourceDefinitionCollection)
         {
         }
 
-        public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-        {
-            string[] arStats_Items =  {" "
-                                                      , "統計說明"
-                                                      , "一、學年度[歷史資料]：係指【學年度】為篩選條件。"
-                                                      , "二、設立別：係指【公立、私立】大學校院等分類。"
-                                                      , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
-                                                      , "四、學校名稱：係指【學校校名】。"
-                                                      , "五、學制班別：係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
-                                                      , "六、縣市別：係指日間學制學士班(含副學士)一年級入學新生之戶籍地所屬縣市別。"
-                                                      , "七、區/鄉/鎮/市：係指日間學制學士班(含副學士)一年級入學新生之戶籍地所屬區/鄉/鎮/市。"
-                                                      , "八、日間學制學士班(含副學士)一年級入學新生人數：係指統計當學年度「日間學制學士班(含副學士)一年級」入學新生，且具備正式學籍之中華民國國籍【男、女】學生人數，不包括轉學生、選讀生、保留入學資格者、休學之復學生、學分班學生、外國學生、僑生、港澳生及大陸地區學生等。"
-                                                      , "九、資料來源：資料由【教育部高教司大學校院校務資料庫】之「學22.日間學制學士班(含副學士)一年級入學新生來源統計表」、【教育部技職司技專校院校務資料庫】之「表2-6.大專校院入學新生來源統計表」提供，並以每年10月15日為統計基準日。"
-                        };
-            return arStats_Items;
-        }
+        //public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
+        //{
+        //    string[] arStats_Items =  {" "
+        //                                              , "統計說明"
+        //                                              , "一、學年度[歷史資料]：係指【學年度】為篩選條件。"
+        //                                              , "二、設立別：係指【公立、私立】大學校院等分類。"
+        //                                              , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
+        //                                              , "四、學校名稱：係指【學校校名】。"
+        //                                              , "五、學制班別：係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
+        //                                              , "六、縣市別：係指日間學制學士班(含副學士)一年級入學新生之戶籍地所屬縣市別。"
+        //                                              , "七、區/鄉/鎮/市：係指日間學制學士班(含副學士)一年級入學新生之戶籍地所屬區/鄉/鎮/市。"
+        //                                              , "八、日間學制學士班(含副學士)一年級入學新生人數：係指統計當學年度「日間學制學士班(含副學士)一年級」入學新生，且具備正式學籍之中華民國國籍【男、女】學生人數，不包括轉學生、選讀生、保留入學資格者、休學之復學生、學分班學生、外國學生、僑生、港澳生及大陸地區學生等。"
+        //                                              , "九、資料來源：資料由【教育部高教司大學校院校務資料庫】之「學22.日間學制學士班(含副學士)一年級入學新生來源統計表」、【教育部技職司技專校院校務資料庫】之「表2-6.大專校院入學新生來源統計表」提供，並以每年10月15日為統計基準日。"
+        //                };
+        //    return arStats_Items;
+        //}
 
         public override string[] ExportSheetHeader(string FormName)
         {

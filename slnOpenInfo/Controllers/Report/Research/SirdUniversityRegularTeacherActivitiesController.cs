@@ -5,6 +5,7 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.Research.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
 
 namespace OpenData.Controllers.Report.Research
 {
@@ -13,19 +14,17 @@ namespace OpenData.Controllers.Report.Research
         // GET: StatUniversityRegistrationRateStatistics
         public SirdUniversityRegularTeacherActivitiesController(
             ISirdUniversityRegularTeacherActivitiesService sirdUniversityRegularTeacherActivitiesService
-            , IReadOnlyAppService<SirdUniversityRegularTeacherActivitiesViewModel> readOnlyReportService)
-             : base(readOnlyReportService)
+            , IReadOnlyAppService<SirdUniversityRegularTeacherActivitiesViewModel> readOnlyReportService
+            , IReadOnlyReportModel<SirdUniversityRegularTeacherActivitiesViewModel> formModel
+            //, SirdUniversityRegularTeacherActivitiesDefinitionCollection sirdUniversityRegularTeacherActivitiesDefinitionCollection
+            ) : base(readOnlyReportService, formModel)
         {
+            FormModel.ControllerName = "SirdUniversityRegularTeacherActivities";
+            FormModel.DisplayForm = "_PartialSirdUniversityRegularTeacherActivitiesList";
+            FormModel.FilterForm = "_PartialSirdUniversityRegularTeacherActivitiesFilter";
+            FormModel.RptType = "研究類";
+            //FormModel.DefinitionCollection = ;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdUniversityRegularTeacherActivities";
-
-        public override string DisplayForm => "_PartialSirdUniversityRegularTeacherActivitiesList";
-
-        public override string FilterForm => "_PartialSirdUniversityRegularTeacherActivitiesFilter";
-
-        public override string RptType => "研究類";
 
         public override string CardForm => string.Empty;
 

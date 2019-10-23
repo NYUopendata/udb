@@ -1,19 +1,16 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 
-@model FormModel<StatDepartmentRegistrationRateViewModel>
+@model ReadOnlyReportModel<StatDepartmentRegistrationRateViewModel>
 
 @*@section FormheadingContent
     {
         <h3 class="panel-title">@Model.FormName</h3>
     }*@
-
-
 
 @section ResultheadingContent
 {
@@ -78,7 +75,6 @@
                         @*@Html.DisplayNameFor(model => model.Entity.D_8_COUNT)*@
                         新生註冊率(%)<br />
                         D=〔C/(A-B)〕＊100%
-
                     </th>
                     <th class="text-center" style="vertical-align:middle;width:60px">
                         @Html.DisplayNameFor(model => model.Entity.D_9_COUNT)
@@ -148,11 +144,8 @@
 
                 }
             </tbody>
-
-
         </table>
     </div>
-
 
 }
 @section ResultFooterContent
@@ -255,7 +248,5 @@
             </tr>
         </tbody>
     </table>
-
-
 
 }

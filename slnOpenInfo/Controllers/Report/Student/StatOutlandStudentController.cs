@@ -8,6 +8,8 @@ using System.Web.Mvc;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -17,19 +19,17 @@ namespace OpenData.Controllers.Report.Student
         public StatOutlandStudentController(
             IStatOutlandStudentService statForeignStudentService
             , IReadOnlyAppService<StatOutlandStudentViewModel> readOnlyReportService
-            , IStatCardAppService<StatOutlandStudentViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<StatOutlandStudentViewModel> statCardAppService
+            , IReadOnlyReportModel<StatOutlandStudentViewModel> formModel
+            , StatOutlandStudentDefinitionCollection statOutlandStudentDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "StatOutlandStudent";
+            FormModel.DisplayForm = "_PartialStatOutlandStudentList";
+            FormModel.FilterForm = "_PartialStatOutlandStudentFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = statOutlandStudentDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "StatOutlandStudent";
-
-        public override string DisplayForm => "_PartialStatOutlandStudentList";
-
-        public override string FilterForm => "_PartialStatOutlandStudentFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => "_PartialStatOutlandStudentCard";
 

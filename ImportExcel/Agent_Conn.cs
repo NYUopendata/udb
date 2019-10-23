@@ -463,6 +463,7 @@ namespace ImportExcel
                         {
                             sqlBulkCopy.BatchSize = 5000;
                             sqlBulkCopy.DestinationTableName = string.Format("dbo.{0}", dataTable.TableName);
+
                             sqlBulkCopy.WriteToServer(dataTable);
                             TransactionScope.Complete();
                         }

@@ -19,41 +19,18 @@ namespace OpenData.Areas.Backend.Controllers.System
         public NoticeController(ISysNoticeService sysNoticeService)
             : base(sysNoticeService)
         {
+            this.FormName = "公告設定";
+            this.ControllerName = "Notice";
+            this.DisplayForm = "_NoticeList";
+            this.FilterForm = "";
+            this.RptType = "";
         }
 
-        public override string AddNewForm
-        {
-            get { return "NoticeAddNew"; }
-        }
+        public override string AddNewForm => "NoticeAddNew";
 
-        public override string ControllerName
-        {
-            get { return "Notice"; }
-        }
+        public override string DeleteForm => "_NoticeDelete";
 
-        public override string DeleteForm
-        {
-            get { return "_NoticeDelete"; }
-        }
-
-        public override string DisplayForm
-        {
-            get { return "_NoticeList"; }
-        }
-
-        public override string EditForm
-        {
-            get { return "_NoticeEdit"; }
-        }
-
-        public override string FormName
-        {
-            get { return "公告設定"; }
-        }
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
+        public override string EditForm => "_NoticeEdit";
 
         public override Result AfterConfirm(SysNoticeViewModel obj, FormMode mode)
         {

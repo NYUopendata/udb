@@ -3,11 +3,12 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using IP_Web.Service.Report;
 using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
@@ -16,19 +17,17 @@ namespace OpenData.Controllers.Report.Teahcer
         public StatUniversityTeacherStudentRatioController(
             IStatUniversityTeacherStudentRatioService statUniversityTeacherStudentRatioService
             , IReadOnlyAppService<StatUniversityTeacherStudentRatioViewModel> readOnlyReportService
-            , IStatCardAppService<StatUniversityTeacherStudentRatioViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<StatUniversityTeacherStudentRatioViewModel> statCardAppService
+            , IReadOnlyReportModel<StatUniversityTeacherStudentRatioViewModel> formModel
+            , StatUniversityTeacherStudentRatioDefinitionCollection statUniversityTeacherStudentRatioDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "StatUniversityTeacherStudentRatio";
+            FormModel.DisplayForm = "_PartialStatUniversityTeacherStudentRatioList";
+            FormModel.FilterForm = "_PartialStatUniversityTeacherStudentRatioFilter";
+            FormModel.RptType = "教職類";
+            FormModel.DefinitionCollection = statUniversityTeacherStudentRatioDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "StatUniversityTeacherStudentRatio";
-
-        public override string DisplayForm => "_PartialStatUniversityTeacherStudentRatioList";
-
-        public override string FilterForm => "_PartialStatUniversityTeacherStudentRatioFilter";
-
-        public override string RptType => "教職類";
 
         public override string CardForm => "_PartialStatUniversityTeacherStudentRatioCard";
 

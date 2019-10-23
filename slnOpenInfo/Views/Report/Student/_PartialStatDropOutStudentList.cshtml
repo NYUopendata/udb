@@ -1,19 +1,16 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 
-@model FormModel<StatDropOutStudentViewModel>
+@model ReadOnlyReportModel<StatDropOutStudentViewModel>
 
 @*@section FormheadingContent
     {
         <h3 class="panel-title">@Model.FormName</h3>
     }*@
-
-
 
 @section ResultheadingContent
 {
@@ -109,10 +106,6 @@
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_18_COUNT)
                     </th>
-
-
-
-
                 </tr>
             </thead>
             <tbody>
@@ -210,16 +203,12 @@
                                     @String.Format("{0:#,##0}", item.D_18_COUNT)
                                     @*@Html.DisplayFor(modelItem => item.D_18_COUNT)*@
                                 </td>
-
                             </tr>
                         }
                     }
 
                 }
-
             </tbody>
-
-
         </table>
     </div>
 }
@@ -309,7 +298,6 @@
                     <p>1.	使用者如欲引用本表數據逕行計算各校各學制退學比率時，遇有下列情形可能造成退學比率失真，應予注意：</p>
                     <p>(1)	該學制之在學人數甚少，可能產生退學人數高於在學學生人數的情形。</p>
                     <p>(2)	休學生逾期未註冊遭致退學，又註冊期限大都在10月15日之前(學生統計標準日)，以致退學人數可能產生高於學生人數情形，例如某校日間部二專共有10位學生，其中9人因休學逾期未註冊遭致退學，依定義學生數計為1人，退學人數計為9人。</p>
-
                 </td>
             </tr>
             <tr>
@@ -318,7 +306,5 @@
             </tr>
         </tbody>
     </table>
-
-
 
 }

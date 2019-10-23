@@ -1,31 +1,30 @@
 ﻿using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Research.ServiceLayer;
 using IP_Web.Domain.Research.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.Research.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
 
 namespace OpenData.Controllers.Report.Research
 {
     public class SirdRegularTeacherActivitiesController : ReportBaseController<SirdRegularTeacherActivitiesViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdRegularTeacherActivitiesController(ISirdRegularTeacherActivitiesService SirdRegularTeacherActivities
-            , IReadOnlyAppService<SirdRegularTeacherActivitiesViewModel> readOnlyReportService)
-             : base(readOnlyReportService)
+        public SirdRegularTeacherActivitiesController(
+            ISirdRegularTeacherActivitiesService SirdRegularTeacherActivities
+            , IReadOnlyAppService<SirdRegularTeacherActivitiesViewModel> readOnlyReportService
+            , IReadOnlyReportModel<SirdRegularTeacherActivitiesViewModel> formModel
+            //, SirdRegularTeacherActivitiesDefinitionCollection sirdRegularTeacherActivitiesDefinitionCollection
+            ) : base(readOnlyReportService, formModel)
         {
+            FormModel.ControllerName = "SirdRegularTeacherActivities";
+            FormModel.DisplayForm = "_PartialSirdRegularTeacherActivitiesList";
+            FormModel.FilterForm = "_PartialSirdRegularTeacherActivitiesFilter";
+            FormModel.RptType = "研究類";
+            //FormModel.DefinitionCollection = ;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdRegularTeacherActivities";
-
-        public override string DisplayForm => "_PartialSirdRegularTeacherActivitiesList";
-
-        public override string FilterForm => "_PartialSirdRegularTeacherActivitiesFilter";
-
-        public override string RptType => "研究類";
 
         public override string CardForm => string.Empty;
 

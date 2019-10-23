@@ -29,16 +29,16 @@ namespace OpenData.Controllers.ReportBase
         where E : IRepository<T>
     {
         public abstract string AddNewForm { get; }
-        public abstract string ControllerName { get; }
+        public string ControllerName { get; set; }
         public abstract string MasterControllerName { get; }
         public abstract string DeleteForm { get; }
-        public abstract string DisplayForm { get; }
+        public string DisplayForm { get; set; }
         public abstract string EditForm { get; }
 
-        public abstract string FilterForm { get; }
-        public abstract string RptType { get; }
+        public string FilterForm { get; set; }
+        public string RptType { get; set; }
 
-        public abstract string FormName { get; }
+        public string FormName { get; set; }
 
         public abstract string ReturnUrl { get; }
 

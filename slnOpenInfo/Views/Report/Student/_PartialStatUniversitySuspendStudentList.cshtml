@@ -1,18 +1,15 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Student.ServiceLayer.ViewModel;
-@model FormModel<StatUniversitySuspendStudentViewModel>
+@model ReadOnlyReportModel<StatUniversitySuspendStudentViewModel>
 
 @*@section FormheadingContent
     {
         <h3 class="panel-title">@Model.FormName</h3>
     }*@
-
-
 
 @section ResultheadingContent
 {
@@ -50,7 +47,7 @@
                     <th class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th  id="style_systemName" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="style_systemName" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)
                     </th>
                     <th class="text-center" rowspan="2" style="vertical-align:middle">
@@ -65,9 +62,6 @@
                     <th class="text-center" colspan="15" style="vertical-align:middle">
                         至學期底總休學人數
                     </th>
-
-
-
                 </tr>
                 @*小計	男	女*@
                 <tr>
@@ -113,7 +107,6 @@
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_31_COUNT)
                     </th>
-
 
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_16_COUNT)
@@ -163,13 +156,9 @@
                         @Html.DisplayNameFor(model => model.Entity.D_37_COUNT)
                     </th>
 
-
-
-
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_25_COUNT)
                     </th>
-
                 </tr>
             </thead>
             <tbody>
@@ -245,7 +234,6 @@
                                     @String.Format("{0:#,##0}", item.D_15_COUNT)
                                     @*@Html.DisplayFor(modelItem => item.D_15_COUNT)*@
                                 </td>
-
 
                                 <td class="text-right">
                                     @String.Format("{0:#,##0}", item.D_26_COUNT)
@@ -331,10 +319,7 @@
                     }
 
                 }
-
             </tbody>
-
-
         </table>
     </div>
 }
@@ -439,10 +424,4 @@
         </tbody>
     </table>
 
-
-
 }
-
-
-
-

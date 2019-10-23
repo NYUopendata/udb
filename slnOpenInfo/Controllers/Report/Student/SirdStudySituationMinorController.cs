@@ -8,6 +8,8 @@ using System.Web.Mvc;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -16,19 +18,18 @@ namespace OpenData.Controllers.Report.Student
         public SirdStudySituationMinorController(
             ISirdStudySituationMinorService sirdStudySituationMinorService
             , IReadOnlyAppService<SirdStudySituationMinorViewModel> readOnlyReportService
-            , IStatCardAppService<SirdStudySituationMinorViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdStudySituationMinorViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdStudySituationMinorViewModel> formModel
+            , SirdStudySituationMinorDefinitionCollection sirdStudySituationMinorDefinitionCollection
+            )
+            : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdStudySituationMinor";
+            FormModel.DisplayForm = "_PartialSirdStudySituationMinorList";
+            FormModel.FilterForm = "_PartialSirdStudySituationMinorFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = sirdStudySituationMinorDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdStudySituationMinor";
-
-        public override string DisplayForm => "_PartialSirdStudySituationMinorList";
-
-        public override string FilterForm => "_PartialSirdStudySituationMinorFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => "_PartialSirdStudySituationMinorCard";
 

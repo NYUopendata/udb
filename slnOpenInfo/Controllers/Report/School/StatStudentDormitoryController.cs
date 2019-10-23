@@ -6,6 +6,8 @@ using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -15,19 +17,17 @@ namespace OpenData.Controllers.Report.School
         public StatStudentDormitoryController(
             IStatStudentDormitoryService statStudentDormitoryService
             , IReadOnlyAppService<StatStudentDormitoryViewModel> readOnlyReportService
-            , IStatCardAppService<StatStudentDormitoryViewModel> statCardAppService)
-              : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<StatStudentDormitoryViewModel> statCardAppService
+            , IReadOnlyReportModel<StatStudentDormitoryViewModel> formModel
+            , StatStudentDormitoryDefinitionCollection statStudentDormitoryDefinitionCollection
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "StatStudentDormitory";
+            FormModel.DisplayForm = "_PartialStatStudentDormitoryList";
+            FormModel.FilterForm = "_PartialStatStudentDormitoryFilter";
+            FormModel.RptType = "校務類";
+            FormModel.DefinitionCollection = statStudentDormitoryDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "StatStudentDormitory";
-
-        public override string DisplayForm => "_PartialStatStudentDormitoryList";
-
-        public override string FilterForm => "_PartialStatStudentDormitoryFilter";
-
-        public override string RptType => "校務類";
 
         public override string CardForm => string.Empty;
 

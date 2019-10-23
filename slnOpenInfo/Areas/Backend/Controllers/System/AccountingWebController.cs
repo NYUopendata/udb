@@ -19,26 +19,23 @@ namespace OpenData.Areas.Backend.Controllers.System
     [Authorize]
     public class AccountingWebController : EditBaseController<AccountingWebViewModel, ACCOUNTING_WEB_ADDRESS, IAccountingWeb>
     {
-        private readonly IAccountingWebService _accountingWebService;   
+        private readonly IAccountingWebService _accountingWebService;
 
         // GET: Notice
         public AccountingWebController(IAccountingWebService accountingWebService)
             : base(accountingWebService)
         {
-            _accountingWebService = accountingWebService;       
+            _accountingWebService = accountingWebService;
+            this.FormName = "會計處網址設定";
+            this.ControllerName = "AccountingWeb";
+            this.DisplayForm = "_AccountingWebList";
+            this.FilterForm = "_AccountingWebFilter";
+            this.RptType = string.Empty;
         }
 
         public override string AddNewForm => "AccountingWebAddNew";
-
-        public override string ControllerName => "AccountingWeb";
         public override string DeleteForm => "_AccountingWebDelete";
-
-        public override string DisplayForm => "_AccountingWebList";
         public override string EditForm => "_AccountingWebEdit";
-        public override string FormName => "會計處網址設定";
-        public override string FilterForm => "_AccountingWebFilter";
-
-        public override string RptType => throw new NotImplementedException();
 
         public override Result AfterConfirm(AccountingWebViewModel obj, FormMode mode)
         {
@@ -90,10 +87,10 @@ namespace OpenData.Areas.Backend.Controllers.System
         {
             AccoutingWebParameterRequest Parameter = new AccoutingWebParameterRequest();
             Parameter.UNIVERSITY_NAME = PrimaryKey;
-            FormModel.DataList = _accountingWebService.Filter(Parameter).AsPagination(1,10);
+            FormModel.DataList = _accountingWebService.Filter(Parameter).AsPagination(1, 10);
             FormModel.PageNumber = 1;
             FormModel.PageSize = 10;
-               //var query = accountingWebService.Filter(Parameters);
+            //var query = accountingWebService.Filter(Parameters);
             return PartialView(DisplayForm, FormModel);
         }
     }

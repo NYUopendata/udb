@@ -2,16 +2,9 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.School.ServiceLayer.ViewModel;
-@model FormModel<StatStudentDormitoryViewModel>
-
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
-
-
+@model ReadOnlyReportModel<StatStudentDormitoryViewModel>
 
 @section ResultheadingContent
 {
@@ -63,7 +56,6 @@
                     <th class="text-center" rowspan="3" style="vertical-align: middle">
                         @Html.DisplayNameFor(model => model.Entity.RESIDENCE_PERCENT)
                     </th>
-
                 </tr>
 
                 <tr>
@@ -103,8 +95,6 @@
                         @Html.DisplayNameFor(model => model.Entity.OUTSIDE_RENT_RESIDENCE_FEMALE)
                     </th>
                 </tr>
-              
-
             </thead>
             <tbody>
                 @if (Model.DataList != null)
@@ -119,62 +109,61 @@
                     {
                         foreach (var item in Model.DataList.ToList())
                         {
-                        <tr role="row">
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.YEAR)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
-                            </td>
-                            <td class="text-left">
-                                @Html.DisplayFor(modelItem => item.CITY)
-                            </td>
-                            <td class="text-right">
-                                @string.Format("{0:#,##0.####}", item.NUMBER_OF_APPLICANTS)
-                            </td>
+                            <tr role="row">
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.CITY)
+                                </td>
+                                <td class="text-right">
+                                    @string.Format("{0:#,##0.####}", item.NUMBER_OF_APPLICANTS)
+                                </td>
 
-                            <td class="text-right">
-                                @string.Format("{0:#,##0.#####}", item.OWNERS_RESIDENCE_TOTAL)
-                            </td>
-                            <td class="text-right">
-                                @string.Format("{0:#,##0.#####}", item.OWNERS_RESIDENCE_MALE)
-                            </td>
-                            <td class="text-right">
-                                @string.Format("{0:#,##0.#####}", item.OWNERS_RESIDENCE_FEMALE)
-                            </td>
-                            <td class="text-right">
-                                @string.Format("{0:#,##0.#####}", item.RENT_RESIDENCE_TOTAL)
-                            </td>
-                            <td class="text-right">
-                                @string.Format("{0:#,##0.#####}", item.RENT_RESIDENCE_MALE)
-                            </td>
-                            <td class="text-right">
-                                @string.Format("{0:#,##0.#####}", item.RENT_RESIDENCE_FEMALE)
-                            </td>
-                            <td class="text-right">
-                                @string.Format("{0:#,##0.#####}", item.OUTSIDE_RENT_RESIDENCE_TOTAL)
-                            </td>
-                            <td class="text-right">
-                                @string.Format("{0:#,##0.#####}", item.OUTSIDE_RENT_RESIDENCE_MALE)
-                            </td>
-                            <td class="text-right">
-                                @string.Format("{0:#,##0.#####}", item.OUTSIDE_RENT_RESIDENCE_FEMALE)
-                            </td>
-                            <td class="text-right">
-                                @string.Format("{0:#,##0.###}", item.RESIDENCE_PERCENT)
-                            </td>
+                                <td class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.OWNERS_RESIDENCE_TOTAL)
+                                </td>
+                                <td class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.OWNERS_RESIDENCE_MALE)
+                                </td>
+                                <td class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.OWNERS_RESIDENCE_FEMALE)
+                                </td>
+                                <td class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.RENT_RESIDENCE_TOTAL)
+                                </td>
+                                <td class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.RENT_RESIDENCE_MALE)
+                                </td>
+                                <td class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.RENT_RESIDENCE_FEMALE)
+                                </td>
+                                <td class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.OUTSIDE_RENT_RESIDENCE_TOTAL)
+                                </td>
+                                <td class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.OUTSIDE_RENT_RESIDENCE_MALE)
+                                </td>
+                                <td class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.OUTSIDE_RENT_RESIDENCE_FEMALE)
+                                </td>
+                                <td class="text-right">
+                                    @string.Format("{0:#,##0.###}", item.RESIDENCE_PERCENT)
+                                </td>
 
-                            @*<td class="text-right">
-            @string.Format("{0:#,##0.#####}", item.RESIDENCE_PERCENT)
-        </td>*@
-
-                        </tr>
+                                @*<td class="text-right">
+                                        @string.Format("{0:#,##0.#####}", item.RESIDENCE_PERCENT)
+                                    </td>*@
+                            </tr>
                         }
                     }
 
@@ -230,14 +219,15 @@
                 <td colspan="2"><p>申請學校宿舍人數(A)</p></td>
                 <td><p>係指具備正式學籍之全體學生正式向學校提出【申請學校宿舍之人數】。</p></td>
             </tr>
-   
+
             <tr>
-                <td  >
-                <p>學生實際住宿情形</p></td>
+                <td>
+                    <p>學生實際住宿情形</p>
+                </td>
                 <td>
                     <p>自有宿舍住宿人數(B)、</p>
                     <p>學生租賃宿舍住宿人數(C)</p>
-                </td>             
+                </td>
 
                 <td>
                     <p>1.	學生實際住宿情形：係指學校提供全體學生實際住學校【自有宿舍、租賃宿舍】之人數。</p>
@@ -246,7 +236,6 @@
                     <p>(2)	學校租賃宿舍：係指學校向外機構承租宿舍(如學校向台糖、國泰建設、民間業主等承租建築提供給學生住宿)。</p>
                 </td>
             </tr>
-           
 
             <tr>
                 <td colspan="2"><p>學生校外租屋人數(D)(107學年度新增)</p></td>
@@ -267,6 +256,5 @@
             </tr>
         </tbody>
     </table>
-
 
 }

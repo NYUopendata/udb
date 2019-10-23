@@ -1,12 +1,10 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Student.ServiceLayer.ViewModel;
-@model FormModel<SirdCollegeGrandPeopleViewModel>
-
+@model ReadOnlyReportModel<SirdCollegeGrandPeopleViewModel>
 
 @section ResultheadingContent
 {
@@ -17,136 +15,135 @@
     <div class="FilterDownLoad">
         <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
-        <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>        
+        <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
     </div>
 }
 @section ResultBodyContent
 {
-<div class="table-responsive">
-    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
-        <thead>
-            <tr role="row">
-                <th class="text-center" rowspan="3" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.YEAR)
-                </th>
-                <th class="text-center" rowspan="3" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
-                </th>
-                <th id="style_universityType" class="text-center" rowspan="3" style="vertical-align:middle" width="80px">
-                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
-                </th>
-                <th class="text-center" rowspan="3" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
-                </th>
-                <th id="style_systemName" class="text-center" rowspan="3" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.COLLEGE_NAME)
-                </th>
-                <th class="text-center" rowspan="3" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.ISCED_NAME)
-                </th>
-                <th id="style_systemName" rowspan="3" class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.SYSTEM_NAME)
-                </th>
-                <th class="text-center" rowspan="3" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.DEPARTMENT_GROUP)
-                </th>
-                <th class="text-center" colspan="3" style="vertical-align:middle">
-                    畢業授予學位
-                </th>
-                <th class="text-center" colspan="3" style="vertical-align:middle">
-                    畢業總人數
-                </th>
-            </tr>
-            <tr>
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.DEGREE_CHINESE_NAME)
-                </th>
-                <th class="text-center" colspan="2" style="vertical-align:middle">
-                    英文名稱
-                </th>
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.GRADUATION_TOTAL_COUNT)
-                </th>
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.GRADUATION_MALE_COUNT)
-                </th>
-                <th class="text-center" rowspan="2" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.GRADUATION_FEMALE_COUNT)
-                </th>
-            </tr>
-            <tr>
-                <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.DEGREE_ENGLISH_NAME)
-                </th>
-                <th class="text-center" style="vertical-align:middle">
-                    @Html.DisplayNameFor(model => model.Entity.DEGREE_ENGLISH_SHORT_NAME)
-                </th>
-     
-            </tr>
-        </thead>
-        <tbody>
-            @if (Model.DataList != null)
-            {
-                if (Model.DataList.Count() == 0)
+    <div class="table-responsive">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+            <thead>
+                <tr role="row">
+                    <th class="text-center" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.YEAR)
+                    </th>
+                    <th class="text-center" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+                    <th id="style_universityType" class="text-center" rowspan="3" style="vertical-align:middle" width="80px">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                    </th>
+                    <th class="text-center" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                    </th>
+                    <th id="style_systemName" class="text-center" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.COLLEGE_NAME)
+                    </th>
+                    <th class="text-center" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.ISCED_NAME)
+                    </th>
+                    <th id="style_systemName" rowspan="3" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.SYSTEM_NAME)
+                    </th>
+                    <th class="text-center" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.DEPARTMENT_GROUP)
+                    </th>
+                    <th class="text-center" colspan="3" style="vertical-align:middle">
+                        畢業授予學位
+                    </th>
+                    <th class="text-center" colspan="3" style="vertical-align:middle">
+                        畢業總人數
+                    </th>
+                </tr>
+                <tr>
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.DEGREE_CHINESE_NAME)
+                    </th>
+                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                        英文名稱
+                    </th>
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.GRADUATION_TOTAL_COUNT)
+                    </th>
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.GRADUATION_MALE_COUNT)
+                    </th>
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.GRADUATION_FEMALE_COUNT)
+                    </th>
+                </tr>
+                <tr>
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.DEGREE_ENGLISH_NAME)
+                    </th>
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.DEGREE_ENGLISH_SHORT_NAME)
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.DataList != null)
                 {
-            <tr role="row">
-                <td class="text-center" colspan="14">無相關統計資料</td>
-            </tr>
-                }
-                else
-                {
-                    foreach (var item in Model.DataList.ToList())
+                    if (Model.DataList.Count() == 0)
                     {
-            <tr role="row">
-                <td class="text-right">
-                    @Html.DisplayFor(modelItem => item.YEAR)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.COLLEGE_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.ISCED_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.SYSTEM_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.DEPARTMENT_GROUP)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.DEGREE_CHINESE_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.DEGREE_ENGLISH_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.DEGREE_ENGLISH_SHORT_NAME)
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.GRADUATION_TOTAL_COUNT)
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.GRADUATION_MALE_COUNT)
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.GRADUATION_FEMALE_COUNT)
-                </td>
-            </tr>
+                        <tr role="row">
+                            <td class="text-center" colspan="14">無相關統計資料</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.DataList.ToList())
+                        {
+                            <tr role="row">
+                                <td class="text-right">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.COLLEGE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.ISCED_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.SYSTEM_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.DEPARTMENT_GROUP)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.DEGREE_CHINESE_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.DEGREE_ENGLISH_NAME)
+                                </td>
+                                <td class="text-left">
+                                    @Html.DisplayFor(modelItem => item.DEGREE_ENGLISH_SHORT_NAME)
+                                </td>
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0}", item.GRADUATION_TOTAL_COUNT)
+                                </td>
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0}", item.GRADUATION_MALE_COUNT)
+                                </td>
+                                <td class="text-right">
+                                    @String.Format("{0:#,##0}", item.GRADUATION_FEMALE_COUNT)
+                                </td>
+                            </tr>
+                        }
                     }
                 }
-            }
-        </tbody>
-    </table>
-</div>
+            </tbody>
+        </table>
+    </div>
 }
 @section ResultFooterContent
 {
@@ -160,7 +157,7 @@
 
 }
 @section DefinitionContent
-{
+    {
     <h2>統計說明：</h2>
     <table class="table">
         <thead>
@@ -171,7 +168,7 @@
         </thead>
         <tbody>
             @Html.Partial("_PartialStatisticalUniversity")
-           
+
             <tr>
                 <td><p>學院</p></td>
                 <td><p>係指學校經教育部核定之【學院名稱】。</p></td>
@@ -199,18 +196,18 @@
             <tr>
                 <td><p>畢業總人數</p></td>
                 <td>
-                    <p>係指前一學年度之畢業學生【男、女】總人數，亦即畢業於學校之正式學籍本國學生(含原住民)、外國學生、大陸地區來臺就讀學生、僑生、港澳生等畢業生人數。</p>                       
+                    <p>係指前一學年度之畢業學生【男、女】總人數，亦即畢業於學校之正式學籍本國學生(含原住民)、外國學生、大陸地區來臺就讀學生、僑生、港澳生等畢業生人數。</p>
                 </td>
             </tr>
             <tr>
                 <td><p>備註</p></td>
                 <td>
-                    <p>不含國立臺北商業大學附設空中進修學院及國立臺中科技大學附設空中進修學院之數據。</p>                       
+                    <p>不含國立臺北商業大學附設空中進修學院及國立臺中科技大學附設空中進修學院之數據。</p>
                 </td>
-            </tr>            
+            </tr>
             <tr>
                 <td><p>資料來源</p></td>
-                <td><p>資料由【教育部高教司大學校院校務資料庫】之「學20-2. 畢業授予學位之中英文名稱及人數表」、【教育部技職司技專校院校務資料庫】之「表4-1畢業授予學位名稱及人數資料表」提供，並以每年10月統計前一學年度畢業生資訊。</p></td>                       
+                <td><p>資料由【教育部高教司大學校院校務資料庫】之「學20-2. 畢業授予學位之中英文名稱及人數表」、【教育部技職司技專校院校務資料庫】之「表4-1畢業授予學位名稱及人數資料表」提供，並以每年10月統計前一學年度畢業生資訊。</p></td>
             </tr>
         </tbody>
     </table>

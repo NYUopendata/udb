@@ -1,18 +1,15 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Student.ServiceLayer.ViewModel;
-@model FormModel<StatGraduateStudentViewModel>
+@model ReadOnlyReportModel<StatGraduateStudentViewModel>
 
 @*@section FormheadingContent
     {
         <h3 class="panel-title">@Model.FormName</h3>
     }*@
-
-
 
 @section ResultheadingContent
 {
@@ -71,9 +68,6 @@
                     <th class="text-center" colspan="3" style="vertical-align:middle">
                         畢業生取得雙主修資格人數
                     </th>
-
-
-
                 </tr>
                 <tr>
                     <th class="text-center" style="vertical-align:middle">
@@ -103,7 +97,6 @@
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_14_COUNT)
                     </th>
-
                 </tr>
             </thead>
             <tbody>
@@ -155,37 +148,25 @@
                                 </td>
                                 <td class="text-right">
                                     @String.Format("{0:#,##0}", item.D_8_COUNT)
-
                                 </td>
                                 <td class="text-right">
                                     @String.Format("{0:#,##0}", item.D_9_COUNT)
-
                                 </td>
                                 <td class="text-right">
                                     @String.Format("{0:#,##0}", item.D_10_COUNT)
-
                                 </td>
                                 <td class="text-right">
                                     @String.Format("{0:#,##0}", item.D_11_COUNT)
-
                                 </td>
                                 <td class="text-right">
                                     @String.Format("{0:#,##0}", item.D_12_COUNT)
-
                                 </td>
                                 <td class="text-right">
                                     @String.Format("{0:#,##0}", item.D_13_COUNT)
-
                                 </td>
                                 <td class="text-right">
                                     @String.Format("{0:#,##0}", item.D_14_COUNT)
-
                                 </td>
-
-
-
-
-
                             </tr>
                         }
                     }
@@ -268,6 +249,5 @@
             </tr>
         </tbody>
     </table>
-
 
 }

@@ -18,41 +18,18 @@ namespace OpenData.Areas.Backend.Controllers.System
         public PeriodController(ISysPeriodService sysPeriodService)
             : base(sysPeriodService)
         {
+            this.FormName = "期數設定";
+            this.ControllerName = "Period";
+            this.DisplayForm = "_PeriodList";
+            this.FilterForm = "";
+            this.RptType = "";
         }
 
-        public override string AddNewForm
-        {
-            get { return "PeriodAddNew"; }
-        }
+        public override string AddNewForm => "PeriodAddNew";
 
-        public override string ControllerName
-        {
-            get { return "Period"; }
-        }
+        public override string DeleteForm => "_PeriodDelete";
 
-        public override string DeleteForm
-        {
-            get { return "_PeriodDelete"; }
-        }
-
-        public override string DisplayForm
-        {
-            get { return "_PeriodList"; }
-        }
-
-        public override string EditForm
-        {
-            get { return "_PeriodEdit"; }
-        }
-
-        public override string FormName
-        {
-            get { return "期數設定"; }
-        }
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
+        public override string EditForm => "_PeriodEdit";
 
         public override Result AfterConfirm(SysPeriodViewModel obj, FormMode mode)
         {

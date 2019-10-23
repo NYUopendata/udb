@@ -10,6 +10,8 @@ using IP_Web.Service.Report;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
+using IP_Web.ReportBase.FormModel.Report.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -18,19 +20,17 @@ namespace OpenData.Controllers.Report.Student
         public SirdUniversityParticipationController(
             ISirdUniversityParticipationService sirdUniversityParticipationService
             , IReadOnlyAppService<SirdUniversityParticipationViewModel> readOnlyReportService
-            , IStatCardAppService<SirdUniversityParticipationViewModel> statCardAppService)
-            : base(readOnlyReportService, statCardAppService)
+            , IStatCardAppService<SirdUniversityParticipationViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdUniversityParticipationViewModel> formModel
+            , SirdUniversityParticipationDefinitionCollection sirdUniversityParticipationDefinitionCollection)
+            : base(readOnlyReportService, statCardAppService, formModel)
         {
+            FormModel.ControllerName = "SirdUniversityParticipation";
+            FormModel.DisplayForm = "_PartialSirdUniversityParticipationList";
+            FormModel.FilterForm = "_PartialSirdUniversityParticipationFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = sirdUniversityParticipationDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdUniversityParticipation";
-
-        public override string DisplayForm => "_PartialSirdUniversityParticipationList";
-
-        public override string FilterForm => "_PartialSirdUniversityParticipationFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => "_PartialSirdUniversityParticipationCard";
 

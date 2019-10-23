@@ -1,19 +1,17 @@
-﻿
-@{
+﻿@{
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 
-@model FormModel<SirdProlongedStudyStudentViewModel>
+@model ReadOnlyReportModel<SirdProlongedStudyStudentViewModel>
 
 @*@section FormheadingContent
     {
         <h3 class="panel-title">@Model.FormName</h3>
     }*@
 <link href="~/Content/ReportTable.css" rel="stylesheet" />
-
 
 @section ResultheadingContent
 {
@@ -96,8 +94,6 @@
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.Factor7)
                     </th>
-
-
                 </tr>
             </thead>
             <tbody>
@@ -175,18 +171,12 @@
                                     @String.Format("{0:#,##0}", item.Factor7)
                                     @*@Html.DisplayFor(modelItem => item.D_14_COUNT)*@
                                 </td>
-
-
-
                             </tr>
                         }
                     }
 
                 }
-
             </tbody>
-
-
         </table>
     </div>
 }
@@ -259,7 +249,6 @@
                     <p>(6)	因出國學習因素：係指學生因出國當交換學生、交流訪問及雙聯學制等因素。</p>
                     <p>(7)	因修讀教育學程(學分學程)因素：係指學生因修讀教育學程或其他學分學程等因素。(107學年度增蒐)</p>
                     <p>(8)	其他因素：因病、因個人因素或非屬上述原因者歸之。</p>
-
                 </td>
             </tr>
 
@@ -270,6 +259,5 @@
             </tr>
         </tbody>
     </table>
-
 
 }

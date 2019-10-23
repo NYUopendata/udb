@@ -6,6 +6,7 @@ using OpenData.Models.ComBoBoxList;
 using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
 
 //建構Test
 
@@ -16,19 +17,17 @@ namespace OpenData.Controllers.Report.Teahcer
         // GET: StatUniversityRegistrationRateStatistics
         public SirdUniversityRegularResearchersController(
             ISirdUniversityRegularResearchersService sirdUniversityRegularResearchersService
-            , IReadOnlyAppService<SirdUniversityRegularResearchersViewModel> readOnlyReportService)
-             : base(readOnlyReportService)
+            , IReadOnlyAppService<SirdUniversityRegularResearchersViewModel> readOnlyReportService
+            , IReadOnlyReportModel<SirdUniversityRegularResearchersViewModel> formModel
+            //, SirdUniversityRegularResearchersDefinitionCollection sirdUniversityRegularResearchersDefinitionCollection
+            ) : base(readOnlyReportService, formModel)
         {
+            FormModel.ControllerName = "SirdUniversityRegularResearchers";
+            FormModel.DisplayForm = "_PartialSirdUniversityRegularResearchersList";
+            FormModel.FilterForm = "_PartialSirdUniversityRegularResearchersFilter";
+            FormModel.RptType = "教職類";
+            //FormModel.DefinitionCollection = sirdUniversityRegularResearchersDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdUniversityRegularResearchers";
-
-        public override string DisplayForm => "_PartialSirdUniversityRegularResearchersList";
-
-        public override string FilterForm => "_PartialSirdUniversityRegularResearchersFilter";
-
-        public override string RptType => "教職類";
 
         public override string CardForm => string.Empty;
 

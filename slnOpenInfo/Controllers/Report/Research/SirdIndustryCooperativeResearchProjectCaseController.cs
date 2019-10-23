@@ -5,6 +5,7 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.Research.OpenData.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
 
 namespace OpenData.Controllers.Report.Research
 {
@@ -13,19 +14,17 @@ namespace OpenData.Controllers.Report.Research
         // GET: StatUniversityRegistrationRateStatistics
         public SirdIndustryCooperativeResearchProjectCaseController(
             ISirdIndustryCooperativeResearchProjectCase SirdIndustryCooperativeResearchProjectCase
-            , IReadOnlyAppService<SirdIndustryCooperativeResearchProjectCaseViewModel> readOnlyReportService)
-           : base(readOnlyReportService)
+            , IReadOnlyAppService<SirdIndustryCooperativeResearchProjectCaseViewModel> readOnlyReportService
+            , IReadOnlyReportModel<SirdIndustryCooperativeResearchProjectCaseViewModel> formModel
+            //, SirdIndustryCooperativeResearchProjectCaseDefinitionCollection moeTuitionsFeesWavierDefinitionCollection
+            ) : base(readOnlyReportService, formModel)
         {
+            FormModel.ControllerName = "SirdIndustryCooperativeResearchProjectCase";
+            FormModel.DisplayForm = "_PartialSirdIndustryCooperativeResearchProjectCaseList";
+            FormModel.FilterForm = "_PartialSirdIndustryCooperativeResearchProjectCaseFilter";
+            FormModel.RptType = "研究類";
+            //FormModel.DefinitionCollection = ;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdIndustryCooperativeResearchProjectCase";
-
-        public override string DisplayForm => "_PartialSirdIndustryCooperativeResearchProjectCaseList";
-
-        public override string FilterForm => "_PartialSirdIndustryCooperativeResearchProjectCaseFilter";
-
-        public override string RptType => "研究類";
 
         public override string CardForm => string.Empty;
 

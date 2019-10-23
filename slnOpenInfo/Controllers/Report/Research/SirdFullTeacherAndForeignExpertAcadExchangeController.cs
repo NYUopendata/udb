@@ -6,6 +6,7 @@ using OpenData.Models.ComBoBoxList;
 using IP_Web.Service.Report;
 using IP_Web.Domain.Research.OpenData.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
 
 namespace OpenData.Controllers.Report.Research
 {
@@ -13,22 +14,18 @@ namespace OpenData.Controllers.Report.Research
     {
         // GET: StatUniversityRegistrationRateStatistics
         public SirdFullTeacherAndForeignExpertAcadExchangeController(
-                      ISirdFullTeacherAndForeignExpertAcadExchange SirdFullTeacherAndForeignExpertAcadExchange
+            ISirdFullTeacherAndForeignExpertAcadExchange SirdFullTeacherAndForeignExpertAcadExchange
             , IReadOnlyAppService<SirdFullTeacherAndForeignExpertAcadExchangeViewModel> readOnlyReportService
-
-            )
-            : base(readOnlyReportService)
+            , IReadOnlyReportModel<SirdFullTeacherAndForeignExpertAcadExchangeViewModel> formModel
+            //, SirdFullTeacherAndForeignExpertAcadExchangeDefinitionCollection moeTuitionsFeesWavierDefinitionCollection
+            ) : base(readOnlyReportService, formModel)
         {
+            FormModel.ControllerName = "SirdFullTeacherAndForeignExpertAcadExchange";
+            FormModel.DisplayForm = "_PartialSirdFullTeacherAndForeignExpertAcadExchangeList";
+            FormModel.FilterForm = "_PartialSirdFullTeacherAndForeignExpertAcadExchangeFilter";
+            FormModel.RptType = "研究類";
+            //FormModel.DefinitionCollection = ;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdFullTeacherAndForeignExpertAcadExchange";
-
-        public override string DisplayForm => "_PartialSirdFullTeacherAndForeignExpertAcadExchangeList";
-
-        public override string FilterForm => "_PartialSirdFullTeacherAndForeignExpertAcadExchangeFilter";
-
-        public override string RptType => "研究類";
 
         public override string CardForm => string.Empty;
 

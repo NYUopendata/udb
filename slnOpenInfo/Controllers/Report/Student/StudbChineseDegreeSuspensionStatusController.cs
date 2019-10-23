@@ -7,6 +7,8 @@ using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -14,19 +16,17 @@ namespace OpenData.Controllers.Report.Student
     {
         public StudbChineseDegreeSuspensionStatusController(
             IStudbChineseDegreeSuspensionStatusService studbChineseDegreeSuspensionStatusService
-            , IReadOnlyAppService<StudbChineseDegreeSuspensionStatusViewModel> readOnlyReportService)
-            : base(readOnlyReportService)
+            , IReadOnlyAppService<StudbChineseDegreeSuspensionStatusViewModel> readOnlyReportService
+            , IReadOnlyReportModel<StudbChineseDegreeSuspensionStatusViewModel> formModel
+            , StudbChineseDegreeSuspensionStatusDefinitionCollection studbChineseDegreeSuspensionStatusDefinitionCollection
+            ) : base(readOnlyReportService, formModel)
         {
+            FormModel.ControllerName = "StudbChineseDegreeSuspensionStatus";
+            FormModel.DisplayForm = "_PartialStudbChineseDegreeSuspensionStatusList";
+            FormModel.FilterForm = "_PartialStudbChineseDegreeSuspensionStatusFilter";
+            FormModel.RptType = "學生類";
+            FormModel.DefinitionCollection = studbChineseDegreeSuspensionStatusDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "StudbChineseDegreeSuspensionStatus";
-
-        public override string DisplayForm => "_PartialStudbChineseDegreeSuspensionStatusList";
-
-        public override string FilterForm => "_PartialStudbChineseDegreeSuspensionStatusFilter";
-
-        public override string RptType => "學生類";
 
         public override string CardForm => string.Empty;
 
@@ -38,8 +38,7 @@ namespace OpenData.Controllers.Report.Student
 
             var heipEduSystemList = DropDownList.GetHeipEduSystemUnderBachelorOfDayList()
                .Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
-             
-       
+
             ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();

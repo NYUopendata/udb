@@ -6,6 +6,8 @@ using OpenData.Models.ComBoBoxList;
 using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.ReportBase.FormModel.Report.Interface;
+using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
@@ -14,18 +16,16 @@ namespace OpenData.Controllers.Report.Teahcer
         public SirdRegularTeacherClassHourController(
             ISirdRegularTeacherClassHourService sirdRegularTeacherClassHourService
             , IReadOnlyAppService<SirdRegularTeacherClassHourViewModel> readOnlyReportService
-            ) : base(readOnlyReportService)
+            , IReadOnlyReportModel<SirdRegularTeacherClassHourViewModel> formModel
+            , SirdRegularTeacherClassHourDefinitionCollection sirdRegularTeacherClassHourDefinitionCollection
+            ) : base(readOnlyReportService, formModel)
         {
+            FormModel.ControllerName = "SirdRegularTeacherClassHour";
+            FormModel.DisplayForm = "_PartialSirdRegularTeacherClassHourList";
+            FormModel.FilterForm = "_PartialSirdRegularTeacherClassHourFilter";
+            FormModel.RptType = "教職類";
+            FormModel.DefinitionCollection = sirdRegularTeacherClassHourDefinitionCollection;
         }
-
-        // GET: StatStudentStatistics
-        public override string ControllerName => "SirdRegularTeacherClassHour";
-
-        public override string DisplayForm => "_PartialSirdRegularTeacherClassHourList";
-
-        public override string FilterForm => "_PartialSirdRegularTeacherClassHourFilter";
-
-        public override string RptType => "教職類";
 
         public override string CardForm => string.Empty;
 

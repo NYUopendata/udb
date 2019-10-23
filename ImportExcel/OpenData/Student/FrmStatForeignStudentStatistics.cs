@@ -570,6 +570,10 @@ namespace ImportExcel.OpenData
                         status = "China";
                         break;
 
+                    case "陸生":
+                        status = "China";
+                        break;
+
                     case "港澳生":
                         status = "Hk";
                         break;
@@ -629,7 +633,7 @@ namespace ImportExcel.OpenData
                     STUDENT_STATUS = status,
                     ADMISSION = "-",
                     GRADE = StudentStatus,
-                    GENDER = Public.Gender.Male.ToString(),
+                    GENDER = Public.Gender.Female.ToString(),
                     COUNT = int.Parse(cellValue.ToString())
                 });
             }

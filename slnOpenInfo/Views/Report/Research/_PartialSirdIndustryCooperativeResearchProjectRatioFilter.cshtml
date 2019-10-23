@@ -1,12 +1,9 @@
-﻿
-
-@{
+﻿@{
     Layout = "~/Views/Shared/_LayoutFormFilter.cshtml";
 }
-@using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using IP_Web.ReportBase.FormModel.Report
 @using IP_Web.Domain.Research.ServiceLayer.ViewModel;
-@model FormModel<SirdIndustryCooperativeResearchProjectRatioViewModel>
+@model ReadOnlyReportModel<SirdIndustryCooperativeResearchProjectRatioViewModel>
 
 @section FormheadingContent
 {
@@ -66,7 +63,6 @@
             </div>
         </div>
     </div>
-
 
 }
 
@@ -176,5 +172,3 @@
     }
     </script>
 }
-
-

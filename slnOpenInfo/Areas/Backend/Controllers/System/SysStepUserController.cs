@@ -24,75 +24,22 @@ namespace OpenData.Areas.Backend.Controllers.System
         public SysStepUserController(ISysStepUserService sysStepUserService)
             : base(sysStepUserService)
         {
+            this.FormName = "站對對應使用者";
+            this.ControllerName = "SysStepUser";
+            this.DisplayForm = "_SysStepUserList";
+            this.FilterForm = "";
+            this.RptType = "";
         }
 
-        public override string AddNewForm
-        {
-            get
-            {
-                return "_SysStepUserAddNew";
-            }
-        }
+        public override string AddNewForm => "_SysStepUserAddNew";
 
-        public override string ControllerName
-        {
-            get
-            {
-                return "SysStepUser";
-            }
-        }
+        public override string DeleteForm => "_SysStepUserDelete";
 
-        public override string DeleteForm
-        {
-            get
-            {
-                return "_SysStepUserDelete";
-            }
-        }
+        public override string EditForm => "_SysStepUserEdit";
 
-        public override string DisplayForm
-        {
-            get
-            {
-                return "_SysStepUserList";
-            }
-        }
+        public override bool IsDetialEditForm => true;
 
-        public override string EditForm
-        {
-            get
-            {
-                return "_SysStepUserEdit";
-            }
-        }
-
-        public override string FormName
-        {
-            get
-            {
-                return "站對對應使用者";
-            }
-        }
-
-        public override bool IsDetialEditForm
-        {
-            get
-            {
-                return true;
-            }
-        }
-
-        public override string MasterControllerName
-        {
-            get
-            {
-                return "SysStep";
-            }
-        }
-
-        public override string FilterForm => string.Empty;
-
-        public override string RptType => throw new NotImplementedException();
+        public override string MasterControllerName => "SysStep";
 
         public override string ReturnUrl => Url.Action("Index", ControllerName, new { PageSize = 10, PageNumber = 1 });
 
