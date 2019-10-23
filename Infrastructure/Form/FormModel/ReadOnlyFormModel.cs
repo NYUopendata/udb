@@ -1,4 +1,5 @@
-﻿using Infrastructure.Form.Interface;
+﻿using Infrastructure.Form.FormModel.Interface;
+using Infrastructure.Form.Interface;
 using Infrastructure.UI.Pagination;
 using System;
 using System.Collections.Generic;
@@ -8,15 +9,30 @@ using System.Threading.Tasks;
 
 namespace Infrastructure.Form.FormModel
 {
-    public class ReadOnlyFormModel<TViewModel> : IFormData<TViewModel>, IReadOnlyFormInfo, IFormDataRequest
+    public class ReadOnlyFormModel<TViewModel> : IReadOnlyFormModel<TViewModel>
     {
         public ReadOnlyFormModel()
         {
             ValueList = new Dictionary<string, object>();
         }
 
-        public IPagination<TViewModel> DataList { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public TViewModel Entity { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        private IPagination<TViewModel> _DataList;
+
+        public IPagination<TViewModel> DataList
+        {
+            get { return _DataList; }
+            set
+            {
+                _DataList = value;
+                if (_DataList != null)
+                {
+                    this.PageNumber = _DataList.PageNumber;
+                    this.PageSize = _DataList.PageSize;
+                }
+            }
+        }
+
+        public TViewModel Entity { get; set; }
 
         public string ControllerName { get; set; }
 

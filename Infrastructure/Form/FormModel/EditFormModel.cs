@@ -1,4 +1,5 @@
-﻿using Infrastructure.Form.Interface;
+﻿using Infrastructure.Form.FormModel.Interface;
+using Infrastructure.Form.Interface;
 using Infrastructure.UI.Pagination;
 using System;
 using System.Collections.Generic;
@@ -8,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Infrastructure.Form.FormModel
 {
-    public class EditFormModel<TViewModel> : IFormData<TViewModel>, IEditFormInfo, IReadOnlyFormInfo, IFormDataRequest
+    public class EditFormModel<TViewModel> : IEditFormModel<TViewModel>
     {
         public IPagination<TViewModel> DataList { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public TViewModel Entity { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }

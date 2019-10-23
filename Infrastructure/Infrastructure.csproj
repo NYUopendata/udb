@@ -53,6 +53,23 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ActionFilter\AjaxValidateAntiForgeryTokenAttribute.cs" />
+    <Compile Include="ActionFilter\AuthorizeRolesAttribute.cs" />
+    <Compile Include="ActionFilter\DeleteFileAttribute.cs" />
+    <Compile Include="ActionFilter\PagingAttribute.cs" />
+    <Compile Include="ActionFilter\RequireRequestValueAttribute.cs" />
+    <Compile Include="ActionFilter\ThrottleAttribute.cs" />
+    <Compile Include="Form\DataRequest\MasterFormDataRequest.cs" />
+    <Compile Include="Form\FormAction\Interface\IBaseFormAction.cs" />
+    <Compile Include="Form\FormAction\Interface\IDetialFormAction.cs" />
+    <Compile Include="Form\FormAction\Interface\IEditFormAction.cs" />
+    <Compile Include="Form\FormAction\Interface\IFilterFormAction.cs" />
+    <Compile Include="Form\FormAction\Interface\IFormAction.cs" />
+    <Compile Include="Form\FormAction\Interface\IReportFormAction.cs" />
+    <Compile Include="Form\FormModel\Interface\IReadOnlyFormModel.cs" />
+    <Compile Include="Form\FormModel\Interface\IEditFormModel.cs" />
+    <Compile Include="Form\FormModel\Interface\IFilterFormModel.cs" />
+    <Compile Include="Form\FormModel\Interface\IFormModel.cs" />
     <Compile Include="HtmlHelper.cs" />
     <Compile Include="DataAccess\Context\Config\BaseContext.cs" />
     <Compile Include="DataAccess\Context\ContextManager.cs" />
@@ -65,7 +82,7 @@
     <Compile Include="DataAccess\Repository\Interface\IBaseRepository.cs" />
     <Compile Include="DataAccess\Repository\ReadOnlyReposity.cs" />
     <Compile Include="Entity\BaseEntity.cs" />
-    <Compile Include="Form\FormDataRequest.cs" />
+    <Compile Include="Form\DataRequest\FormDataRequest.cs" />
     <Compile Include="Form\FormInfo\EditFormInfo.cs" />
     <Compile Include="Form\FormInfo\ReadOnlyFormInfo.cs" />
     <Compile Include="Form\FormMode.cs" />
@@ -137,6 +154,9 @@
     </PackageReference>
     <PackageReference Include="GemBox.Document">
       <Version>25.3.30.1365</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.AspNet.WebPages">
+      <Version>3.2.7</Version>
     </PackageReference>
     <PackageReference Include="Newtonsoft.Json">
       <Version>12.0.2</Version>
