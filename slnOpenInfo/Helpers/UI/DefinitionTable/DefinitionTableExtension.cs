@@ -64,7 +64,7 @@ namespace OpenData.Helpers.UI.DefinitionTable
                     var contentRow = new TagBuilder("tr");
                     var ColumnTitle = new TagBuilder("td");
                     var ColumnContent = new TagBuilder("td");
-                    ColumnTitle.InnerHtml = $"<p>{item.Title}</p>";
+                    ColumnTitle.InnerHtml = $"<p>{item.Title.Replace("：", "")}</p>";
                     ColumnContent.InnerHtml = $"<p>{item.Content}</p>";
                     if (item.DefinitionList.Count() == 0)
                     {
@@ -75,7 +75,7 @@ namespace OpenData.Helpers.UI.DefinitionTable
                     {
                         var SubColumnTitle = new TagBuilder("td");
                         var SubColumnContent = new TagBuilder("td");
-                        SubColumnTitle.InnerHtml = $"<p>{item.Title}</p>";
+                        SubColumnTitle.InnerHtml = $"<p>{item.Title.Replace("：", "")}</p>";
                         SubColumnContent.InnerHtml += WirteSubDefinition(item.DefinitionList);
                         contentRow.InnerHtml += SubColumnTitle.ToString();
                         contentRow.InnerHtml += SubColumnContent.ToString();
@@ -93,11 +93,10 @@ namespace OpenData.Helpers.UI.DefinitionTable
                 foreach (var item in subItems)
                 {
                     var pTag = new TagBuilder("p");
+                    pTag.InnerHtml = item.Content;
+                    ColumnContent += pTag.ToString();
                     if (item.DefinitionList.Count > 0)
                         ColumnContent += WirteSubDefinition(item.DefinitionList);
-                    else
-                        pTag.InnerHtml = item.Content;
-                    ColumnContent += pTag.ToString();
                 }
                 return ColumnContent.ToString();
             }
