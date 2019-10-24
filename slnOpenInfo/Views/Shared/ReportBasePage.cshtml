@@ -47,8 +47,6 @@
         @Html.Partial(Model.DisplayForm, Model)
     </div>
     <div class="row well">
-        <h4>表冊定義</h4>
-        <h2>統計說明：</h2>
         @if (Model.DefinitionCollection != null)
         {
             @MvcHtmlString.Create(Html.DefinitionTable()
