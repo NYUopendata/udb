@@ -22,7 +22,7 @@ namespace OpenData.Controllers.Report.Finance
             , IReadOnlyAppService<AccountingPrivateFinanceUrlViewModel> readOnlyReportService
             , IStatCardAppService<AccountingPrivateFinanceUrlViewModel> statCardAppService
             , IReadOnlyReportModel<AccountingPrivateFinanceUrlViewModel> formModel
-            , AccountingFinanceUrlDefinitionCollection accountingFinanceUrlDefinitionCollection
+            , AccountingPrivateFinanceUrlDefinitionCollection accountingPrivateFinanceUrlDefinitionCollection
             ) : base(readOnlyReportService, statCardAppService, formModel)
         {
             _accountingFinanceUrlService = accountingFinanceUrlService;
@@ -30,7 +30,7 @@ namespace OpenData.Controllers.Report.Finance
             FormModel.DisplayForm = "_PartialAccountingPrivateFinanceUrlList";
             FormModel.FilterForm = "_PartialAccountingPrivateFinanceUrlFilter";
             FormModel.RptType = "財務類";
-            FormModel.DefinitionCollection = accountingFinanceUrlDefinitionCollection;
+            FormModel.DefinitionCollection = accountingPrivateFinanceUrlDefinitionCollection;
         }
 
         public override string CardForm => string.Empty;
