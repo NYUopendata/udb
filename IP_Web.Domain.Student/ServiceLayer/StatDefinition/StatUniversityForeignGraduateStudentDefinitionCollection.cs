@@ -25,7 +25,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root,"畢業僑生：","係指前一學年度之僑生畢業【男、女】學生人數。"),
                 new OpenDataDefinition().BuildRootNode(10,DefinitionNodeType.Root,"畢業港澳地區學生：","係指前一學年度之港澳地區畢業【男、女】學生人數。"),
                 new OpenDataDefinition().BuildRootNode(11,DefinitionNodeType.Root,"畢業大陸地區學生：","係指前一學年度之大陸地區畢業【男、女】學生人數。"),
-                new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部統計處】提供，以每年10月15日為統計基準日，其中外國學生（含雙聯學制生）、僑生、港澳生資料由「全國大專校院境外生資料管理資訊系統」產出；大陸地區來臺學位生數由「大學校院招收大陸地區學生聯合招生委員會」產出。"),
+                new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部統計處】提供，以每年10月15日為統計基準日，其中畢業外國學生（含雙聯學制生）、畢業僑生、畢業港澳生資料由「全國大專校院境外生資料管理資訊系統」產出；畢業大陸地區來臺學位生數由「大學校院招收大陸地區學生聯合招生委員會」產出。"),
             };
             AddVersion("Current", currentDefinitionList);
         }
