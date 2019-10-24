@@ -50,6 +50,7 @@ namespace OpenData.App_Start.ReportService
             //container.RegisterType<AccountingPrivateFinanceUrlController>(new InjectionConstructor(container.Resolve<IAccountingFinanceUrlService>("PrivateFinanceUrl")));
 
             container.RegisterType<IReadOnlyReportModel<AccountingPrivateFinanceRatioViewModel>, ReadOnlyReportModel<AccountingPrivateFinanceRatioViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IAccountingPrivateFinanceRatio, AccountingPrivateFinanceRatio>();
             container.RegisterType<IAccountingPrivateFinanceRatioService, AccountingPrivateFinanceRatioService>();
             container.RegisterType<AccountingPrivateFinanceRatioDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<AccountingPrivateFinanceRatioViewModel>), typeof(ReadOnlyAppReportService<AccountingPrivateFinanceRatioViewModel>));

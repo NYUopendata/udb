@@ -16,7 +16,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
             {
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
                 new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"學年度",OpenDataShardDefinition.AcademicYearDescription),
-                new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription),
+                new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：","係指【私立】大學校院等分類。"),
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"累積餘絀比率(%)：","")
@@ -58,7 +58,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 .AddSelectedSubDefinition("備註：-33",37,DefinitionNodeType.Sub,"●橙燈：指標比率數值介於60-80百分位數者")
                 .AddSelectedSubDefinition("備註：-33",38,DefinitionNodeType.Sub,"●紅燈：指標比率數值介於80-100百分位數者。")
                 .AddSubDefinition(40,DefinitionNodeType.Sub,"2.為提升財務指標對私校財務變化敏感程度之反應及考量私校得設立附屬機構之特殊性，故修正本表冊公告之財務相關比率，最新公告之財務指標請詳見財2-11。"),
-                new OpenDataDefinition().BuildRootNode(11, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，並以學校決算數為主。" ),
+                new OpenDataDefinition().BuildRootNode(11, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，以學校每年報送之決算資料為基礎公告。" ),
             };
             AddVersion("Current", currentDefinitionList);
         }
