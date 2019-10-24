@@ -15,8 +15,8 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
             List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
             {
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
-                new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"查核年度",OpenDataShardDefinition.AcademicYearDescription),
-                new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription),
+                new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"查核年度","係指【查核年度】為篩選條件。"),
+                new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：","係指【國立】大學校院等分類。"),
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"受查範圍(年度)：","抽查國立大學校院年度預算執行情形與接受本部補助及委辦計畫經費運用情形，學校之財務狀況資料年度，係於每年1月1日開始，至12月31日終了，並以年度開始日之中華民國紀元年次為其會計年度名稱。"),
