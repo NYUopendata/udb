@@ -31,26 +31,6 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         {
         }
 
-        //public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-        //{
-        //    var webTable = ContextManager.GetObjectSet(new ACCOUNTING_WEB_ADDRESS(), ContextManager.DataAccessHeip).Where(x => x.ACTIVE.Equals("Y")).AsNoTracking().ToList();
-        //    string sUpdateTime = (from A in webTable
-        //                              // where A.CLASS_ID == sClass_ID
-        //                          orderby A.TRX_DATE descending
-        //                          select A.TRX_DATE).First().ToString();
-
-        //    string[] arStats_Items =   {" "
-        //                                            , "統計說明"
-        //                                            , "一、設立別：係指【國立】大學校院等分類。"
-        //                                            , "二、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
-        //                                            , "三、學校名稱：係指【學校校名】。"
-        //                                            ,"四、財務報表公告網址：係指學校財務報表公告網址。"
-        //                                            , "五、資料來源：資料由【教育部會計處】提供，並以學校決算數為主。"
-        //                                            , "六、備註：本表不包括臺北市立大學資訊。"
-        //                };
-        //    return arStats_Items;
-        //}
-
         public override string[] ExportSheetHeader(string FormName)
         { return new string[] { FormName, "設立別", "學校類別", "學校統計處代碼", "學校名稱", "財務報表公告網址" }; }
 
