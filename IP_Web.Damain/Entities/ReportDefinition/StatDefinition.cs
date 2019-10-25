@@ -19,6 +19,9 @@ namespace IP_Web.Domain.Entities.Report
         public string Title { get; set; }
         public string Content { get; set; }
         public string FaterNode { get; set; }
+        public string AttachedLink { get; set; }
+
+        public string AttachedName { get; set; }
         protected string _EntityID { get; set; }
         public string EntityID { get; set; }
 
@@ -30,13 +33,16 @@ namespace IP_Web.Domain.Entities.Report
             set { _DefinitionList = value; }
         }
 
-        public string Link { get; set; }
-
         public StatDefinition()
         {
             EntityID = Title;
             //EntityID = Guid.NewGuid().ToString();
             _DefinitionList = new List<IStatDefinition>();
+        }
+
+        public void AddSubDefinition(IStatDefinition subItem)
+        {
+            _DefinitionList.Add(subItem);
         }
     }
 }

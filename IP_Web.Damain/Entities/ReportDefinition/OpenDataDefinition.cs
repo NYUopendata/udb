@@ -12,5 +12,10 @@ namespace IP_Web.Domain.Entities.Report
         {
             _DefinitionList.Add(new OpenDataDefinition() { Seq = seq, _EntityID = EntityID, NodeType = nodetype, Content = content });
         }
+
+        public void AddSubDefinition(int seq, DefinitionNodeType nodetype, string content, string attachedLink)
+        {
+            _DefinitionList.Add(new OpenDataDefinition() { Seq = seq, _EntityID = EntityID, NodeType = nodetype, Content = content, AttachedLink = attachedLink });
+        }
     }
 }

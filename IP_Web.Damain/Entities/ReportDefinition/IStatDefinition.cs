@@ -20,7 +20,9 @@ namespace IP_Web.Domain.Entities.Report
 
         string Content { get; set; }
 
-        string Link { get; set; }
+        string AttachedLink { get; set; }
+
+        string AttachedName { get; set; }
 
         List<IStatDefinition> DefinitionList { get; }
     }
