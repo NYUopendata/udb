@@ -18,7 +18,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"學年度",OpenDataShardDefinition.AcademicYearDescription),
                 new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription),
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
-                new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
+                new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：","係指【學校校名】，本表以最新學年學校名稱為主呈現。"),
                 new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root,"專任教師人數 ：","")
                 .AddSubDefinition(7,DefinitionNodeType.Sub,"1.	專任教師：係指學校依據「教師法」、「教育人員任用條例」、「大學聘任專業技術人員擔任教學辦法」、「國立大學校務基金進用教學人員研究人員及工作人員實施原則」、「專科學校專業及技術教師遴聘辦法」、「學校教職員退休條例」、「學校法人及其所屬私立學校教職員退休撫卹離職資遣條例」、「公立專科以上學校辦理教授副教授延長服務案件處理要點」、學校制定「專任教師基本授課時數」等相關規定聘任之專任教師人數，包括任教中、帶職帶薪、留職停薪及借調到政府單位、學校聘任之境內、外之專任教師，但不包括借調至他校或民間之專任教師。")
                 .AddSubDefinition(8,DefinitionNodeType.Sub,"2.	本表資料不包括僅授課於「附設進修學院及附設進修專校」之專任教師。"),
