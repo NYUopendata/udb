@@ -26,7 +26,7 @@ namespace OpenData.Controllers.Report.School
         {
             FormModel.ControllerName = "SirdGraduateEarn";
             FormModel.DisplayForm = $"_Partial{FormModel.ControllerName }List";
-            FormModel.FilterForm = $"_Partial{FormModel.FilterForm}Filter";
+            FormModel.FilterForm = $"_Partial{FormModel.ControllerName}Filter";
             FormModel.RptType = "校務類";
             FormModel.DefinitionCollection = sirdGraduateEarnDefinitionCollection;
         }
