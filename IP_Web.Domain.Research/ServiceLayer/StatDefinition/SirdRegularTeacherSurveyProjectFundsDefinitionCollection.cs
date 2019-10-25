@@ -15,7 +15,7 @@ namespace IP_Web.Domain.Research.ServiceLayer.StatDefinition
             List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
             {
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
-                new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"年度[歷史資料]",OpenDataShardDefinition.AcademicYearDescription),
+                new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"年度[歷史資料]","係指【年度】為篩選條件。"),
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
@@ -28,7 +28,6 @@ namespace IP_Web.Domain.Research.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root, "學術研究計畫經費-學校自籌：","係指學校辦理學術研究計畫之經費來源為學校自籌經費，亦即學校自行提撥辦理經費，非向校外其他單位申請之經費。"),
                 new OpenDataDefinition().BuildRootNode(13,DefinitionNodeType.Root, "專任教師每師平均-承接政府、企業及其他部門資助學術研究計畫經費：","係指學校獲【政府部門、企業部門及其他單位資助「學術研究計畫」總經費】除以【全校專任教師數】。"),
                 new OpenDataDefinition().BuildRootNode(14,DefinitionNodeType.Root, "專任教師每師平均-承接學校自籌補助學術研究計畫經費：","係指學校【自籌「學術研究計畫」總經費】除以【全校專任教師數】。"),
-                new OpenDataDefinition().BuildRootNode(15,DefinitionNodeType.Root, "專任教師每師平均-承接政府、企業及其他部門資助學術研究計畫經費：","係指學校獲【政府部門、企業部門及其他單位資助「學術研究計畫」總經費】除以【全校專任教師數】。"),
                 new OpenDataDefinition().BuildRootNode(16, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部統計處】、【教育部高教司大學校院校務資料庫】之「研4.學校學術研究計畫成效表」、【教育部技職司技專校院校務資料庫】之「表1-8.教師承接政府部門計畫案、產學計畫案及技術服務案資料表」、「表6-2.非由教師承接之產學合作資料表」提供，並以每年3月統計前一年度資料為主，其中專任教師數以前一年度10月15日為資料統計基準日。" ),
                 new OpenDataDefinition().BuildRootNode(17, DefinitionNodeType.Root,"備註 ：","本表之各項金額數據以新臺幣「元」為統計單位。" ),
             };
