@@ -19,17 +19,17 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription) ,
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root,"學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
-                new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root,"當學年度總量內核定新生招生名額(A)：","係指經教育部總量內核定當學年度各科系所【新生招生名額】，不包括各類外加名額。"),
-                new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root,"當學年度新生保留入學資格人數(B)：","係指當學年度應入學就讀新生，可能因服兵役或其他…等特殊情況向學校申請【保留入學資格者】；惟學生若屬於前學年度申請保留入學資格者，則不採計。"),
+                new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root,"當學年度總量內核定新生招生名額(A)：","係指經教育部總量內核定當學年度【全校新生招生名額】，不包括各類外加名額。"),
+                new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root,"當學年度新生保留入學資格人數(B)：","係指當學年度應入學就讀新生，可能因服兵役或其他…等特殊情況向學校申請【保留入學資格者】，並以【全校】呈現；惟學生若屬於前學年度申請保留入學資格者，則不採計。"),
                 new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root,"當學年度總量內新生招生核定名額之實際註冊人數(C) ：","")
-                .AddSubDefinition(10,DefinitionNodeType.Sub,"1.  係指學校每年10月15日填報教育部總量內核定當學年度新生招生名額之【完成實際註冊程序之人數】，包括完成註冊之新生休學人數，但不包括各類外加名額人數、退學學生、當學年度新生保留入學資格者及前學年度新生保留入學資格之復學者。")
-                .AddSubDefinition(11,DefinitionNodeType.Sub,"2.	本表「實際註冊人數(C)」應≦「總量內核定當學年度新生招生名額(A)」，惟實際註冊人數若有經教育部核定「增額錄取」時，該校「實際註冊人數(C)」得>「總量內核定當學年度新生招生名額(A)」。"),
+                .AddSubDefinition(10,DefinitionNodeType.Sub,"1. 係指學校每年10月15日填報教育部總量內核定當學年度新生招生名額之【全校完成實際註冊程序之人數】，包括完成註冊之新生休學人數，但不包括各類外加名額人數、退學學生、當學年度新生保留入學資格者及前學年度新生保留入學資格之復學者。")
+                .AddSubDefinition(11,DefinitionNodeType.Sub,"2. 本表「實際註冊人數(C)」應≦「總量內核定當學年度新生招生名額(A)」，惟實際註冊人數若有經教育部核定「增額錄取」時，該校「實際註冊人數(C)」得>「總量內核定當學年度新生招生名額(A)」。"),
                 new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root,"當學年度全校境外(新生)學生實際註冊人數(D)(107學年度新增)：","")
-                .AddSubDefinition(13,DefinitionNodeType.Sub,"1.	係指學校當學年度依相關就學辦法來臺就學，且於每年10月15日完成實際註冊之正式學籍全校【外國學生；僑生；港澳生；大陸地區學生】境外(新生)學生人數。")
-                .AddSubDefinition(14,DefinitionNodeType.Sub,"2.	本欄資訊自107學年起新增公布「境外學生之實際註冊人數」，但不包括以「一般升學管道」就學之境外學生(外國學生、僑生、港澳生、大陸地區學生)，因其名額屬「總量內新生招生名額」者。"),
+                .AddSubDefinition(13,DefinitionNodeType.Sub,"1. 係指學校當學年度依相關就學辦法來臺就學，且於每年10月15日完成實際註冊之正式學籍全校【外國學生；僑生；港澳生；大陸地區學生】境外(新生)學生人數。")
+                .AddSubDefinition(14,DefinitionNodeType.Sub,"2. 本欄資訊自107學年起新增公布「境外學生之實際註冊人數」，但不包括以「一般升學管道」就學之境外學生(外國學生、僑生、港澳生、大陸地區學生)，因其名額屬「總量內新生招生名額」者。"),
                 new OpenDataDefinition().BuildRootNode(15,DefinitionNodeType.Root,"當學年度各學制新生註冊率(%)E=〔(C+D)/(A-B+D)〕*100％：","")
-                .AddSubDefinition(16,DefinitionNodeType.Sub,"1.	本表106學年以前各學制班別新生註冊率：係指學校【各學制班別新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)／核定招生名額(不含各類外加名額人數、保留入學資格人數)】。")
-                .AddSubDefinition(17,DefinitionNodeType.Sub,"2.	本表107學年起學制班別新生註冊率：係指學校【各學制班別新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)+境外生實際註冊人數／核定招生名額(不含各類外加名額人數、保留入學資格人數)+境外生實際註冊人數】。")
+                .AddSubDefinition(16,DefinitionNodeType.Sub,"1. 106學年以前全校新生註冊率：係指學校【全校新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)／核定招生名額(不含各類外加名額人數、保留入學資格人數)】。")
+                .AddSubDefinition(17,DefinitionNodeType.Sub,"2. 107學年起全校新生註冊率：係指學校【全校新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)+境外生實際註冊人數(D)／核定招生名額(不含各類外加名額人數、保留入學資格人數)+境外生實際註冊人數(D)】。")
                 .AddSubDefinition(18,DefinitionNodeType.Sub,"3. 若學校因「增額錄取」因素造成學校實際註冊人數高於核定招生名額，其註冊率超過100％者，將以100％呈現。"),
                 new OpenDataDefinition().BuildRootNode(19,DefinitionNodeType.Root,"當學年度全校招生特色說明：","為使學生、家長同時瞭解學校各學制特色，將一併呈現學校整體【招生特色說明】。"),
                 new OpenDataDefinition().BuildRootNode(20,DefinitionNodeType.Root,"備註：","本表自107學年度起全校新生註冊率納入實際註冊之境外新生人數進行統計計算。"),
