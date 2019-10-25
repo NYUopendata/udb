@@ -48,6 +48,8 @@ namespace OpenData.Helpers.UI.DefinitionTable
 
             public string Render()
             {
+                TagBuilder hr2 = new TagBuilder("h2");
+                hr2.InnerHtml = definitionList.Skip(0).Take(1).SingleOrDefault().Title;
                 var tableTag = new TagBuilder("table");
                 tableTag.MergeAttribute("id", Id ?? string.Empty);
                 tableTag.MergeAttribute("class", Css ?? string.Empty);
@@ -59,7 +61,7 @@ namespace OpenData.Helpers.UI.DefinitionTable
                 trTag.InnerHtml += thTag.ToString();
                 theadTag.InnerHtml += trTag;
                 var tbodyTag = new TagBuilder("tbody");
-                foreach (var item in definitionList.Skip(0))
+                foreach (var item in definitionList.Skip(1))
                 {
                     var contentRow = new TagBuilder("tr");
                     var ColumnTitle = new TagBuilder("td");
@@ -85,7 +87,7 @@ namespace OpenData.Helpers.UI.DefinitionTable
                 }
                 tableTag.InnerHtml += theadTag.ToString();
                 tableTag.InnerHtml += tbodyTag.ToString();
-                return tableTag.ToString();
+                return hr2.ToString() + tableTag.ToString();
             }
 
             private string AttachedLink(string inner, string link) => AttachedLink("", "", inner, link);
