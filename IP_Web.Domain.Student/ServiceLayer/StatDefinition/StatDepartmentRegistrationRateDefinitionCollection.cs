@@ -30,7 +30,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(13,DefinitionNodeType.Root,"當學年度新生註冊率(%)D=〔C/(A-B)〕＊100％：","")
                 .AddSubDefinition(14,DefinitionNodeType.Sub,"1.  新生註冊率係指學校【新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)／核定招生名額(不含各類外加名額人數、保留入學資格人數)】，同一系科所，不論分組或分部資料，均合併計算。")
                 .AddSubDefinition(15,DefinitionNodeType.Sub,"2.  若學校因「增額錄取」因素造成學校實際註冊人數高於核定招生名額，其註冊率超過100％者，將以100％呈現。"),
-                new OpenDataDefinition().BuildRootNode(16,DefinitionNodeType.Root,"系所招生特色說明：","為使學生、家長同時瞭解學校各學制及系科所特色，將一併呈現學校各學制及系科所【招生特色說明及其資訊網】等資訊。"),
+                new OpenDataDefinition().BuildRootNode(16,DefinitionNodeType.Root,"當學年度系所招生特色說明/招生特色說明資訊網：","為使學生、家長同時瞭解學校各學制及系科所特色，將一併呈現學校各學制及系科所【招生特色說明及其資訊網】等資訊。"),
                 new OpenDataDefinition().BuildRootNode(17,DefinitionNodeType.Root,"備註：","")
                 .AddSubDefinition(18,DefinitionNodeType.Sub,"1.	本表104學年度前以【各校日間部各學制之系科所】為公開對象；105學年度起將調整為【各校各學制之系科所】及【各校各學制】為公開對象。")
                 .AddSubDefinition(19,DefinitionNodeType.Sub,"2.  103學年度技專校院部分系科所開放高中生申請入學，系統分別計算2種註冊率，1為不含高中生申請入學，2僅含高中生申請入學；104學年度起將不再呈現僅含高中生申請入學之註冊率；105學年度技專校院增納「附設進修學院」及「附設進修專校」註冊情形。"),
