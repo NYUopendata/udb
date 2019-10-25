@@ -64,10 +64,11 @@ namespace OpenData.Helpers.UI.DefinitionTable
                     var contentRow = new TagBuilder("tr");
                     var ColumnTitle = new TagBuilder("td");
                     var ColumnContent = new TagBuilder("td");
-                    ColumnTitle.InnerHtml = $"<p>{item.Title.Replace("：", "")}</p>";
-                    ColumnContent.InnerHtml = $"<p>{item.Content}</p>";
+
                     if (item.DefinitionList.Count() == 0)
                     {
+                        ColumnTitle.InnerHtml = $"<p>{item.Title.Replace("：", "")}</p>";
+                        ColumnContent.InnerHtml = $"<p>{item.Content}{AttachedLink(item.AttachedName, item.AttachedLink) }</p>";
                         contentRow.InnerHtml += ColumnTitle.ToString();
                         contentRow.InnerHtml += ColumnContent.ToString();
                     }
@@ -87,13 +88,27 @@ namespace OpenData.Helpers.UI.DefinitionTable
                 return tableTag.ToString();
             }
 
+            private string AttachedLink(string inner, string link) => AttachedLink("", "", inner, link);
+
+            private string AttachedLink(string css, string title, string inner, string link)
+            {
+                if (string.IsNullOrEmpty(link))
+                    return string.Empty;
+                var attachedLink = new TagBuilder("a");
+                attachedLink.AddCssClass(css);
+                attachedLink.MergeAttribute("title", title ?? string.Empty);
+                attachedLink.MergeAttribute("href", link ?? string.Empty);
+                attachedLink.InnerHtml = inner;
+                return attachedLink.ToString();
+            }
+
             private string WirteSubDefinition(List<IStatDefinition> subItems)
             {
                 string ColumnContent = string.Empty;
                 foreach (var item in subItems)
                 {
                     var pTag = new TagBuilder("p");
-                    pTag.InnerHtml = item.Content;
+                    pTag.InnerHtml = item.Content + AttachedLink(item.AttachedName, item.AttachedLink);
                     ColumnContent += pTag.ToString();
                     if (item.DefinitionList.Count > 0)
                         ColumnContent += WirteSubDefinition(item.DefinitionList);
