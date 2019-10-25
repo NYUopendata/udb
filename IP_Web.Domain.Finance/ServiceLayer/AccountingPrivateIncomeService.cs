@@ -25,25 +25,6 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         {
         }
 
-        //public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-        //{
-        //    string[] arStats_Items =  {" "
-        //                                            , "統計說明"
-        //                                            , "一、學年度：係指【學年度】為篩選條件。"
-        //                                            , "二、設立別：係指【私立】大學校院等分類。"
-        //                                            , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
-        //                                            , "四、學校名稱：係指【學校校名】。"
-        //                                            , "五、各項收入情形"
-        //                                            ,"1. 係指學校之學雜費收入、推廣及產學收入、補助收入、受贈收入、利息收入、投資、基金及附屬機構收益及其他收入等分類及合計。"
-        //                                            ,"2. 其他收入係指主要為試務費收入、住宿費收入及財產交易賸餘等收入。"
-        //                                            , "六、資料來源：資料由【教育部會計處】提供，以學校每年報送之決算資料為基礎公告。"
-        //                                            , "七、備註："
-        //                                            ,"1.本表之各項金額數據以新臺幣「千元」為統計單位。"
-        //                                            ,"2.	105學年度決算尚未備查者：明道大學。106學年度決算尚未備查者：明道大學、亞太學校財團法人亞太創意技術學院。"
-        //                };
-        //    return arStats_Items;
-        //}
-
         public override string[] ExportSheetHeader(string FormName)
         {
             return new string[] { FormName, "學年度","設立別","學校類別", "學校統計處代碼", "學校名稱"
