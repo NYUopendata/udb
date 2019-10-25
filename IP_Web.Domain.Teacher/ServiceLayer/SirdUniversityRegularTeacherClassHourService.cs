@@ -23,7 +23,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         public SirdUniversityRegularTeacherClassHourService(
             ISirdUniversityRegularTeacherClassHour sirdUniversityRegularTeacherClassHour
             , SirdUniversityRegularTeacherClassHourDefinitionCollection sirdUniversityRegularTeacherClassHourDefinitionCollection
-            ) : base(sirdUniversityRegularTeacherClassHour)
+            ) : base(sirdUniversityRegularTeacherClassHour, sirdUniversityRegularTeacherClassHourDefinitionCollection)
         {
         }
 

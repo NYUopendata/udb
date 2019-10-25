@@ -69,7 +69,7 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdRegularTeacherClassHourViewModel>), typeof(ReadOnlyAppReportService<SirdRegularTeacherClassHourViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdRegularTeacherClassHourViewModel>), typeof(SirdRegularTeacherClassHourService));
 
-            container.RegisterType<IReadOnlyReportModel<SirdRegularTeacherClassHourViewModel>, ReadOnlyReportModel<SirdRegularTeacherClassHourViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IReadOnlyReportModel<SirdUniversityRegularTeacherClassHourViewModel>, ReadOnlyReportModel<SirdUniversityRegularTeacherClassHourViewModel>>(TypeLifetime.Scoped);
             container.RegisterType<ISirdUniversityRegularTeacherClassHour, SirdUniversityRegularTeacherClassHour>();
             container.RegisterType<ISirdUniversityRegularTeacherClassHourService, SirdUniversityRegularTeacherClassHourService>();
             container.RegisterType<SirdUniversityRegularTeacherClassHourDefinitionCollection>();
