@@ -21,7 +21,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         public SirdSchoolFeesChargesStandardsService(
             ISirdSchoolFeesChargesStandards sirdSchoolFeesChargesStandards
             , SirdSchoolFeesChargesStandardsDefinitionCollection sirdSchoolFeesChargesStandardsDefinitionCollection
-            ) : base(sirdSchoolFeesChargesStandards)
+            ) : base(sirdSchoolFeesChargesStandards, sirdSchoolFeesChargesStandardsDefinitionCollection)
         {
         }
 

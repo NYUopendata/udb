@@ -21,7 +21,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         public SirdRequiredElectiveSubjectEarnService(
            ISirdRequiredElectiveSubjectEarn sirdRequiredElectiveSubjectEarn
         , SirdRequiredElectiveSubjectEarnDefinitionCollection sirdRequiredElectiveSubjectEarnDefinitionCollection
-            ) : base(sirdRequiredElectiveSubjectEarn)
+            ) : base(sirdRequiredElectiveSubjectEarn, sirdRequiredElectiveSubjectEarnDefinitionCollection)
         {
         }
 

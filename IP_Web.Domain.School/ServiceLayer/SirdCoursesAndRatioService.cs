@@ -22,7 +22,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         public SirdCoursesAndRatioService(
             ISirdCoursesAndRatio sirdCoursesAndRatio
             , SirdCoursesAndRatioDefinitionCollection sirdCoursesAndRatioDefinitionCollection
-            ) : base(sirdCoursesAndRatio)
+            ) : base(sirdCoursesAndRatio, sirdCoursesAndRatioDefinitionCollection)
         {
         }
 
