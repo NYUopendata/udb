@@ -28,6 +28,8 @@
         /// </summary>
         public string UniversityId { get; set; }
 
+        public string[] UniversityList { get; set; }
+
         /// <summary>
         /// 學校名稱
         /// </summary>
