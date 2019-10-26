@@ -1,9 +1,7 @@
 ﻿using AutoMapper;
-using IP_Web.Domain.Helper.Result.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.DataAccess.Repository.Interface;
 using IP_Web.DataAccess.Repository.Repository;
-using IP_Web.Domain.Helper.Result;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -12,6 +10,7 @@ using System.Data.Entity.Validation;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using Infrastructure.Helper.Result.Interface;
 
 namespace IP_Web.Domain.Service.Report
 {

@@ -91,10 +91,6 @@
     <Compile Include="Entities\StatStatisticalAnalysis\StatDataAnalysis.cs" />
     <Compile Include="Entities\StatStatisticalAnalysis\Sum.cs" />
     <Compile Include="Entities\StatStatisticalAnalysis\ThirdQuartile.cs" />
-    <Compile Include="Form\FormInfo\EditFormInfo.cs" />
-    <Compile Include="Form\FormMode.cs" />
-    <Compile Include="Form\FormModel\EditFormModel.cs" />
-    <Compile Include="Form\FormDataRequest.cs" />
     <Compile Include="Entities\BaseEntity.cs" />
     <Compile Include="Entities\Functions\Function.cs" />
     <Compile Include="Entities\PeriodOrder\Period.cs" />
@@ -112,45 +108,8 @@
     <Compile Include="Entities\Report\StatisticsReport.cs" />
     <Compile Include="Entities\Users\User.cs" />
     <Compile Include="Entities\Users\UserGroup.cs" />
-    <Compile Include="Form\Interface\IBaseFormAction.cs" />
-    <Compile Include="Form\Interface\IEditFormInfo.cs" />
-    <Compile Include="Form\Interface\IFormData.cs" />
-    <Compile Include="Form\Interface\IReadonlyFormInfo.cs" />
-    <Compile Include="Form\Interface\IFormDataRequest.cs" />
-    <Compile Include="Form\Interface\IFormInfo.cs" />
-    <Compile Include="Form\Interface\IMasterDetial.cs" />
-    <Compile Include="Form\FormInfo\ReadOnlyFormInfo.cs" />
-    <Compile Include="Form\FormModel\ReadOnlyFormModel.cs" />
-    <Compile Include="Helper\Domain\DomainEvent.cs" />
-    <Compile Include="Helper\Domain\DomainEventHandle.cs" />
-    <Compile Include="Helper\Domain\DomainEventRecord.cs" />
-    <Compile Include="Helper\Domain\DomainEvents.cs" />
-    <Compile Include="Helper\Domain\Interface\Handles.cs" />
-    <Compile Include="Helper\Domain\Interface\IAggregateRoot.cs" />
-    <Compile Include="Helper\Domain\Interface\IDomainEventRepository.cs" />
-    <Compile Include="Helper\Export\GemBoxDocument.cs" />
-    <Compile Include="Helper\Extension\IntExtension.cs" />
-    <Compile Include="Helper\Extension\StringExtension.cs" />
-    <Compile Include="Helper\Logging\Interface\IRequestCorrelationIdentifier.cs" />
-    <Compile Include="Helper\MemoryCache\MemoryCache.cs" />
-    <Compile Include="Helper\PageParameter\ParameterRequest.cs" />
-    <Compile Include="Helper\PageParameter\ParameterTranslate.cs" />
-    <Compile Include="Helper\PageParameter\TourParameterRequest.cs" />
-    <Compile Include="Helper\Stat\LINQExtension.cs" />
     <Compile Include="Entities\StatCard\Interface\IStatCardModel.cs" />
-    <Compile Include="Helper\Validation\RegularExpressPattern.cs" />
-    <Compile Include="Helper\Result\Interface\IResult.cs" />
-    <Compile Include="Helper\Result\FormResult.cs" />
-    <Compile Include="Helper\Result\Result.cs" />
     <Compile Include="Entities\StatCard\StatCardModel.cs" />
-    <Compile Include="Helper\Validation\Interface\ISelfValidation.cs" />
-    <Compile Include="Helper\Validation\Interface\ISpecification.cs" />
-    <Compile Include="Helper\Validation\Interface\IValidation.cs" />
-    <Compile Include="Helper\Validation\Interface\IValidationRule.cs" />
-    <Compile Include="Helper\Validation\Validation.cs" />
-    <Compile Include="Helper\Validation\ValidationError.cs" />
-    <Compile Include="Helper\Validation\ValidationResult.cs" />
-    <Compile Include="Helper\Validation\ValidationRule.cs" />
     <Compile Include="Policy\CloseMechanism.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repository\Interface\IAsyncRepository.cs" />
@@ -192,17 +151,12 @@
       <Project>{6FDC1BF2-62D2-407D-BB61-EBA94D7893C8}</Project>
       <Name>IP_Web.DataContext</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Validation\IP_Web.Validation.csproj">
-      <Project>{8E4EFAB9-A74C-41A6-B493-DA3AED85B8DB}</Project>
-      <Name>IP_Web.Validation</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Entities\EduOrganize\" />
     <Folder Include="Entities\Notice\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include=".editorconfig" />
     <None Include="App.config" />
     <None Include="packages.config" />
   </ItemGroup>

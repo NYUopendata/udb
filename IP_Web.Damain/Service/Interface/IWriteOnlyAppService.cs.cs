@@ -1,4 +1,4 @@
-﻿using IP_Web.Domain.Helper.Validation;
+﻿using Infrastructure.Helper.Validation;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,7 +11,9 @@ namespace IP_Web.Domain.Service.Interface
     where TEntity : class
     {
         ValidationResult Create(TEntity orderDetail);
+
         ValidationResult Update(TEntity orderDetail);
+
         ValidationResult Remove(TEntity orderDetail);
     }
 }

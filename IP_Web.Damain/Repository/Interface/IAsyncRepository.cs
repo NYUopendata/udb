@@ -1,5 +1,5 @@
-﻿using IP_Web.Domain.Entities;
-using IP_Web.Domain.Helper.Validation.Interface;
+﻿using Infrastructure.Helper.Validation.Interface;
+using IP_Web.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;

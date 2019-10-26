@@ -1,6 +1,4 @@
 ﻿using IP_Web.Domain.Entities.ReportColumn.Interface;
-using IP_Web.Validation.Interface;
-using IP_Web.Validation.Validation;
 using System;
 using System.Collections.Generic;
 using System.Linq;

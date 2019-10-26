@@ -1,4 +1,4 @@
-﻿using IP_Web.Domain.Helper.Result.Interface;
+﻿using Infrastructure.Helper.Result.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;

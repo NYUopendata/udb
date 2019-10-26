@@ -1,5 +1,4 @@
-﻿using IP_Web.Domain.Helper.Validation;
-using IP_Web.Domain.Service.Interface;
+﻿using IP_Web.Domain.Service.Interface;
 using IP_Web.DataContext.Interface;
 using System;
 using System.Collections.Generic;

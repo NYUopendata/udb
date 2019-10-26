@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using IP_Web.Domain.Helper.MemoryCache;
+using Infrastructure.Helper.MemoryCache;
 using IP_Web.Domain.Repository.Interface;
 using IP_Web.Domain.Service.Interface;
 using System;
@@ -12,7 +12,6 @@ namespace IP_Web.Domain.Service.Report
     public abstract class ReadOnlyReportBaseService<TViewModel> : IReadOnlyReportService<TViewModel>, IReportBaseSetting
     {
         public string ServiceName => GetType().Name.Replace("Service", "").Trim();
-
 
         protected IEnumerable<TViewModel> _FilterResult { get; set; }
         public IEnumerable<TViewModel> FilterResult => _FilterResult;
@@ -48,7 +47,6 @@ namespace IP_Web.Domain.Service.Report
         public IEnumerable<TViewModel> FilterResult => _FilterResult;
 
         public string ServiceName => GetType().Name.Replace("Service", "").Trim();
-   
 
         public ReadOnlyReportBaseService(IReadOnlyRepository<TEntity> repository)
         {

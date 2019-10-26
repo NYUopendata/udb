@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
+using Infrastructure.Helper.MemoryCache;
 using IP_Web.Domain.Entities.ReportDefinition;
 using IP_Web.Domain.Entities.ReportDefinition.Interface;
-using IP_Web.Domain.Helper.MemoryCache;
 using IP_Web.Domain.Repository.Interface;
 using IP_Web.Domain.Service.Interface;
 using System;
