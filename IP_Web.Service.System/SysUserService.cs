@@ -4,8 +4,6 @@ using IP_Web.Domain.Service.Report;
 using IP_Web.DataAccess.IP;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.System;
-using IP_Web.Extension;
-using IP_Web.Extension.Password.Interface;
 using IP_Web.Domain.Common.Email;
 using IP_Web.Domain.Common.Email.Interface;
 using IP_Web.Domain.Common.Email.Template;
@@ -16,11 +14,12 @@ using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Web;
+using Infrastructure.Helper.Password.Interface;
+using Infrastructure.Helper.Password;
 
 namespace IP_Web.Service.System
 {

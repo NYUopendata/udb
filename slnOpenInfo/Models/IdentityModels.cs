@@ -1,6 +1,6 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using Infrastructure.UI.MenuList;
+using IP_Web.DataAccess.IP;
 using IP_Web.DataAccess.Repository.DbContextFactory;
-using IP_Web.Extension.UI.MenuList;
 using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
 using Microsoft.AspNet.Identity;

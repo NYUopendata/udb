@@ -1,6 +1,6 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using Infrastructure.UI.Pagination;
+using IP_Web.DataAccess.IP;
 using IP_Web.DataAccess.Repository.DbContextFactory;
-using IP_Web.Extension.Pagination;
 using IP_Web.ReportBase.FormModel;
 using IP_Web.Service.System;
 using IP_Web.Service.System.Interface;

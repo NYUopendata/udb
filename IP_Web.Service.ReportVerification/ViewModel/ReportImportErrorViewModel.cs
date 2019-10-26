@@ -1,6 +1,5 @@
 ﻿using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Common.ViewModel;
-using IP_Web.Extension.Pagination;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -11,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.ReportVerification.ViewModel
 {
-    public class ReportImportErrorViewModel: BaseViewModel
+    public class ReportImportErrorViewModel : BaseViewModel
     {
         [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
         public int RPT_SEQ { get; set; }

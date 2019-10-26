@@ -1,6 +1,6 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using Infrastructure.UI.Pagination;
+using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Common.ViewModel;
-using IP_Web.Extension.Pagination;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -22,7 +22,6 @@ namespace IP_Web.Service.System.ViewModel
         [DataType(DataType.Text)]
         [Required(AllowEmptyStrings = false, ErrorMessage = "資料修改次數為必填欄位")]
         public int SYSTEM_DET_SERIAL_KEY { get; set; }
-
 
         //[Required]
         [Display(Name = "體制")]

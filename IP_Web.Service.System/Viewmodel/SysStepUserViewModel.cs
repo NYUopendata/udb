@@ -1,6 +1,6 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using Infrastructure.UI.Pagination;
+using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Common.ViewModel;
-using IP_Web.Extension.Pagination;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -15,8 +15,10 @@ namespace IP_Web.Service.System.ViewModel
     {
         [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
         public int RPT_SEQ { get; set; }
+
         [Display(Name = "序號")]
         public int ID { get; set; }
+
         [Key]
         [Display(Name = "識別碼")]
         [RegularExpression(@"(\S)+", ErrorMessage = "不可空白")]
@@ -58,10 +60,10 @@ namespace IP_Web.Service.System.ViewModel
 
         [Display(Name = "使用者群組名稱")]
         public string USER_GROUP_NAME { get; set; }
+
         [Display(Name = "最後修改人員")]
         public string TRX_USER_NAME { get; set; }
 
         public virtual IPagination<SBRM_STEP_USER> StepUserList { get; set; }
-
     }
 }

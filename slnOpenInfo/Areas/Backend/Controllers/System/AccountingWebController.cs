@@ -10,9 +10,7 @@ using IP_Web.ReportBase;
 using IP_Web.Domain.Helper.Result;
 using IP_Web.Service.System.PageParameter;
 using IP_Web.Service.System.Interface;
-using IP_Web.Extension.Pagination;
-using IP_Web.ReportBase.FormModel;
-using IP_Web.ReportBase.Interface;
+using Infrastructure.UI.Pagination;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {

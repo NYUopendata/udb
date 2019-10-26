@@ -1,6 +1,6 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using Infrastructure.UI.Pagination;
+using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Common.ViewModel;
-using IP_Web.Extension.Pagination;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 

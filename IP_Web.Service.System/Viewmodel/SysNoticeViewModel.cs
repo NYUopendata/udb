@@ -1,6 +1,6 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using Infrastructure.UI.Pagination;
+using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Common.ViewModel;
-using IP_Web.Extension.Pagination;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -57,19 +57,19 @@ namespace IP_Web.Service.System.ViewModel
         [Required(AllowEmptyStrings = false, ErrorMessage = "單位為必填欄位")]
         public string UNIT { get; set; }
 
-		[Display(Name = "檔案名稱")]
-		[DataType(DataType.Text)]
-		//[Required(AllowEmptyStrings = false, ErrorMessage = "分類群組為必填欄位")]
-		public string FILE_NAME { get; set; }
+        [Display(Name = "檔案名稱")]
+        [DataType(DataType.Text)]
+        //[Required(AllowEmptyStrings = false, ErrorMessage = "分類群組為必填欄位")]
+        public string FILE_NAME { get; set; }
 
-		[Display(Name = "公告分類群組")]
+        [Display(Name = "公告分類群組")]
         [DataType(DataType.Text)]
         //[Required(AllowEmptyStrings = false, ErrorMessage = "分類群組為必填欄位")]
         public string NOTICE_GROUP { get; set; }
 
-		public IEnumerable<SysNoticeViewModel> SysNoticeList { get; set; }
-		public IEnumerable<SysNoticeViewModel> SysNoticeKeyList { get; set; }
+        public IEnumerable<SysNoticeViewModel> SysNoticeList { get; set; }
+        public IEnumerable<SysNoticeViewModel> SysNoticeKeyList { get; set; }
 
-		public virtual IPagination<SYS_B_NOTICE> Noticelist { get; set; }
+        public virtual IPagination<SYS_B_NOTICE> Noticelist { get; set; }
     }
 }

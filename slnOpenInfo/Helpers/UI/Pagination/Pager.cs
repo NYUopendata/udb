@@ -1,4 +1,4 @@
-﻿using IP_Web.Extension.Pagination;
+﻿using Infrastructure.UI.Pagination;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -45,7 +45,6 @@ namespace OpenData.Helpers.UI.Pagination
             get { return _viewContext; }
         }
 
-
         /// <summary>
         /// Specifies the query string parameter to use when generating pager links. The default is 'page'
         /// </summary>
@@ -60,8 +59,9 @@ namespace OpenData.Helpers.UI.Pagination
             this.showTotalSummary = value;
             return this;
         }
+
         /// <summary>
-        /// Specifies the format to use when rendering a pagination containing a single page. 
+        /// Specifies the format to use when rendering a pagination containing a single page.
         /// The default is 'Showing {0} of {1}' (eg 'Showing 1 of 3')
         /// </summary>
         public Pager SingleFormat(string format)
@@ -71,7 +71,7 @@ namespace OpenData.Helpers.UI.Pagination
         }
 
         /// <summary>
-        /// Specifies the format to use when rendering a pagination containing multiple pages. 
+        /// Specifies the format to use when rendering a pagination containing multiple pages.
         /// The default is 'Showing {0} - {1} of {2}' (eg 'Showing 1 to 3 of 6')
         /// </summary>
         public Pager Format(string format)
@@ -145,12 +145,12 @@ namespace OpenData.Helpers.UI.Pagination
             if (showTotalSummary && (_pagination.TotalPages > 0))
             {
                 builder.Append("<li>");
-				builder.Append(string.Format("<a >{0}</a>", string.Format(_paginationFormat, _pagination.TotalItems)));
-				//builder.Append(string.Format("<a OnClick ='return false'>{0}</a>", string.Format(_paginationFormat, _pagination.TotalItems)));
-				//builder.Append(string.Format("<a href='#'>{0}</a>", string.Format(_paginationFormat, _pagination.TotalItems)));
-				//builder.Append(CreatePageLink(1, string.Format(_paginationFormat, _pagination.TotalItems)));
+                builder.Append(string.Format("<a >{0}</a>", string.Format(_paginationFormat, _pagination.TotalItems)));
+                //builder.Append(string.Format("<a OnClick ='return false'>{0}</a>", string.Format(_paginationFormat, _pagination.TotalItems)));
+                //builder.Append(string.Format("<a href='#'>{0}</a>", string.Format(_paginationFormat, _pagination.TotalItems)));
+                //builder.Append(CreatePageLink(1, string.Format(_paginationFormat, _pagination.TotalItems)));
 
-				builder.Append("</li>");
+                builder.Append("</li>");
             }
             if (_pagination.PageNumber - 4 > 1)
             {
@@ -197,9 +197,9 @@ namespace OpenData.Helpers.UI.Pagination
 
         protected virtual int GetFirstIndividualPageIndex()
         {
-
             return (_pagination.PageNumber - (_pagination.PageSize / 2));
         }
+
         protected virtual int GetLastIndividualPageIndex()
         {
             int num = _pagination.PageSize / 2;
@@ -239,7 +239,7 @@ namespace OpenData.Helpers.UI.Pagination
         {
             builder.Append("<li>");
 
-            //If we're on page 1 then there's no need to render a link to the first page. 
+            //If we're on page 1 then there's no need to render a link to the first page.
             if (_pagination.PageNumber == 1)
             {
                 builder.Append(CreatePageLink(1, _paginationFirst));
@@ -251,8 +251,8 @@ namespace OpenData.Helpers.UI.Pagination
 
             builder.Append(" | ");
 
-            //If we're on page 2 or later, then render a link to the previous page. 
-            //If we're on the first page, then there is no need to render a link to the previous page. 
+            //If we're on page 2 or later, then render a link to the previous page.
+            //If we're on the first page, then there is no need to render a link to the previous page.
             if (_pagination.HasPreviousPage)
             {
                 builder.Append(CreatePageLink(_pagination.PageNumber - 1, _paginationPrev));
@@ -295,6 +295,7 @@ namespace OpenData.Helpers.UI.Pagination
         {
             builder.AppendFormat("");
         }
+
         protected virtual void RenderNumberOfItemsWhenThereIsOnlyOneItemPerPage(StringBuilder builder)
         {
             var routeValues = new RouteValueDictionary();
@@ -313,7 +314,7 @@ namespace OpenData.Helpers.UI.Pagination
             var routeValues = new RouteValueDictionary();
             var builder = new TagBuilder("a href =\"#\"");
             builder.SetInnerText(text);
-            builder.MergeAttribute("value",pageNumber.ToString());
+            builder.MergeAttribute("value", pageNumber.ToString());
             //builder.MergeAttribute("href", CreateDefaultUrl(pageNumber));
             //builder.MergeAttribute("onclick", "AjaxPaging('" + routeValues["Filter"] + "&" + pageNumber + "')");
             //builder.MergeAttribute("onclick", "AjaxPaging('" + string.Join("&",CreateRouteValues(pageNumber).ToArray()) +"');");

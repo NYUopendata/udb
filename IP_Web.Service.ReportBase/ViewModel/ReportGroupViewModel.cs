@@ -1,6 +1,4 @@
-﻿
-using IP_Web.Domain.Common.ViewModel;
-using IP_Web.Extension.Pagination;
+﻿using IP_Web.Domain.Common.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -11,12 +9,14 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.ReportBase.ViewModel
 {
-    public class ReportGroupViewModel: BaseViewModel
+    public class ReportGroupViewModel : BaseViewModel
     {
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int RPT_SEQ { get; set; }
+
         [Key]
         public string REPORT_GROUP_KEY { get; set; }
+
         [Display(Name = "修改次數")]
         public int REPORT_GROUP_SERIAL_KEY { get; set; }
 
@@ -30,14 +30,17 @@ namespace IP_Web.Service.ReportBase.ViewModel
         [DataType(DataType.Text)]
         [Required(AllowEmptyStrings = false, ErrorMessage = "分類代碼為必填欄位")]
         public string GROUP_ID { get; set; }
+
         [Display(Name = "分類名稱")]
         [DataType(DataType.Text)]
         [Required(AllowEmptyStrings = false, ErrorMessage = "分類名稱為必填欄位")]
         public string GROUP_NAME { get; set; }
+
         [Display(Name = "分類描述")]
         [DataType(DataType.Text)]
         [Required(AllowEmptyStrings = false, ErrorMessage = "分類描述為必填欄位")]
         public string GROUP_DESC { get; set; }
+
         [Display(Name = "分類順序")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "分類順序為必填欄位")]
         [RegularExpression("^\\+?[1-9][0-9]*$", ErrorMessage = "只能輸入非0的正整數 ")]

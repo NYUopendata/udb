@@ -1,6 +1,6 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using Infrastructure.UI.Pagination;
+using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Common.ViewModel;
-using IP_Web.Extension.Pagination;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -14,8 +14,8 @@ namespace IP_Web.Service.System.ViewModel
     public class SysUserGroupFunctionViewModel : BaseViewModel
     {
         [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
-       
         public int RPT_SEQ { get; set; }
+
         [Display(Name = "序號")]
         public int ID { get; set; }
 
@@ -42,6 +42,7 @@ namespace IP_Web.Service.System.ViewModel
 
         [Display(Name = "使用者群組描述")]
         public string USER_GROUP_DESC { get; set; }
+
         [Required]
         [Display(Name = "功能識別碼")]
         [RegularExpression(@"(\S)+", ErrorMessage = "不可空白")]
@@ -57,10 +58,8 @@ namespace IP_Web.Service.System.ViewModel
         [Display(Name = "功能描述")]
         public string FUNCTION_DESC { get; set; }
 
-
         [Display(Name = "最後修改人員")]
         public string TRX_USER_NAME { get; set; }
-
 
         public virtual IPagination<SYS_B_USER_GROUP_FUNCTION> UserGroupFunctionList { get; set; }
     }

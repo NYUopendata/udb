@@ -5,7 +5,6 @@ using System.ComponentModel.DataAnnotations;
 using System.Reflection;
 using System.Web.Mvc;
 using IP_Web.DataAccess.Repository.Repository;
-using IP_Web.Extension.Pagination;
 using System.Net;
 using IP_Web.ReportBase.Interface;
 using IP_Web.ReportBase.IAuthorzation;
@@ -18,6 +17,7 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Helper.Result.Interface;
 using IP_Web.ReportBase;
 using IP_Web.Domain.Service.Interface;
+using Infrastructure.UI.Pagination;
 
 namespace OpenData.Controllers.ReportBase
 {

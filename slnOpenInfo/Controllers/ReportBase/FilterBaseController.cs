@@ -7,7 +7,6 @@ using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.ActionFilter;
 using IP_Web.ReportBase.FormModel;
 using IP_Web.DataAccess.Repository.Repository;
-using IP_Web.Extension.Pagination;
 using GemBox.Spreadsheet;
 using OpenData.Models.CustomResult;
 using System.Data;
@@ -18,6 +17,7 @@ using IP_Web.Domain.Helper.Result;
 using IP_Web.Service.System.ViewModel;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Domain.Helper.MemoryCache;
+using Infrastructure.UI.Pagination;
 
 namespace OpenData.Controllers.ReportBase
 {

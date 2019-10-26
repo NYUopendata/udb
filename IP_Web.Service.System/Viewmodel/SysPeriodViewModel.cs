@@ -1,6 +1,6 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using Infrastructure.UI.Pagination;
+using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Common.ViewModel;
-using IP_Web.Extension.Pagination;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -35,6 +35,7 @@ namespace IP_Web.Service.System.ViewModel
         [RegularExpression(@"(\S)+", ErrorMessage = "不可空白")]
         [DataType(DataType.Text)]
         public int SEMESTER { get; set; }
+
         public virtual IPagination<SYS_B_PERIOD> Periodlist { get; set; }
     }
 }

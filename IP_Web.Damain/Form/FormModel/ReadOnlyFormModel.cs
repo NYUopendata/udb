@@ -1,4 +1,5 @@
-﻿using IP_Web.Domain.Form.Interface;
+﻿using Infrastructure.UI.Pagination;
+using IP_Web.Domain.Form.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,7 +15,7 @@ namespace IP_Web.Domain.Form.FormModel
             ValueList = new Dictionary<string, object>();
         }
 
-        public Extension.Pagination.IPagination<TViewModel> DataList { get; set; }
+        public IPagination<TViewModel> DataList { get; set; }
         public TViewModel Entity { get; set; }
 
         public string ControllerName { get; set; }

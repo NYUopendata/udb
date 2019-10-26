@@ -1,5 +1,5 @@
-﻿using IP_Web.DataAccess.IP;
-using IP_Web.Extension.Pagination;
+﻿using Infrastructure.UI.Pagination;
+using IP_Web.DataAccess.IP;
 using IP_Web.ReportBase.ActionFilter;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.ReportBase.FormModel;

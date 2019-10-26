@@ -1,5 +1,4 @@
 ﻿using IP_Web.Domain.Common.ViewModel;
-using IP_Web.Extension.Pagination;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 

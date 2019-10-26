@@ -17,9 +17,9 @@ using System.Web.Mvc;
 using Unity;
 using Unity.Lifetime;
 using Unity.Mvc5;
-using IP_Web.Extension.Password.Interface;
-using IP_Web.Extension;
 using OpenData.App_Start.ReportService;
+using Infrastructure.Helper.Password.Interface;
+using Infrastructure.Helper.Password;
 
 namespace OpenData
 {

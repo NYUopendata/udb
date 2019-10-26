@@ -1,5 +1,5 @@
-﻿using IP_Web.Domain.Entities.ReportDefinition;
-using IP_Web.Extension.Pagination;
+﻿using Infrastructure.UI.Pagination;
+using IP_Web.Domain.Entities.ReportDefinition;
 using IP_Web.ReportBase.FormModel.Report.Interface;
 using System;
 using System.Collections.Generic;

@@ -1,5 +1,5 @@
-﻿using IP_Web.Domain.System;
-using IP_Web.Extension.UI.MenuList;
+﻿using Infrastructure.UI.MenuList;
+using IP_Web.Domain.System;
 using IP_Web.Service.System;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
@@ -14,15 +14,14 @@ namespace OpenData.Models.MenuModel
 {
     public class CreateMenuModel
     {
-        public  static List<MenuList> CreateMenuListModel(string groupId)
+        public static List<MenuList> CreateMenuListModel(string groupId)
         {
-
             ISysUserGroupService groupService = new SysUserGroupService();
             //List<SysUserAuthorizedFunctionViewModel> GroupFuunctionList = await groupService.GetAuthorizedGroupFunctionList(x => x.USER_GROUP_ID.Equals(groupId));
             SysUserGroup userGroup = new SysUserGroup();
             SysUserGroupFunction userGroupFunction = new SysUserGroupFunction();
             SysFunction function = new SysFunction();
-            var userData =  (from userGroupTable in userGroup.GetQueryable().Where(x => x.ACTIVE.Equals("Y")).AsNoTracking()
+            var userData = (from userGroupTable in userGroup.GetQueryable().Where(x => x.ACTIVE.Equals("Y")).AsNoTracking()
                             join userGroupFunctionTable in userGroupFunction.GetQueryable().Where(x => x.ACTIVE.Equals("Y")).AsNoTracking() on userGroupTable.USER_GROUP_KEY equals userGroupFunctionTable.USER_GROUP_KEY
                             join functionTable in function.GetQueryable().Where(x => x.ACTIVE.Equals("Y")).AsNoTracking() on userGroupFunctionTable.FUNCTION_KEY equals functionTable.FUNCTION_KEY
                             where userGroupTable.USER_GROUP_ID.Equals(groupId)
@@ -46,7 +45,6 @@ namespace OpenData.Models.MenuModel
 
         private static List<MenuList> CreatMenu(List<SysUserAuthorizedFunctionViewModel> functionList)
         {
-
             List<SysUserAuthorizedFunctionViewModel> queryList = functionList;
             List<MenuList> menuList = new List<MenuList>();
             foreach (var item in functionList.Where(x => x.ROOT_TYPE.Equals("Root") && x.FATHER_FUNCTION_KEY.Equals("N")).OrderBy(x => x.SEQUENCE))

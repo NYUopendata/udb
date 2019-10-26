@@ -2672,6 +2672,10 @@
     </COMReference>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Infrastructure\Infrastructure.csproj">
+      <Project>{F1D92ECE-48C3-44FA-B402-67DACC6373BB}</Project>
+      <Name>Infrastructure</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
       <Project>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</Project>
       <Name>IP_Web.Domain</Name>
@@ -2719,10 +2723,6 @@
     <ProjectReference Include="..\IP_Web.Domain.Teacher\IP_Web.Domain.Teacher.csproj">
       <Project>{03e62058-9db5-4fc5-ab98-aa1973a8308a}</Project>
       <Name>IP_Web.Domain.Teacher</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Extension\IP_Web.Extension.csproj">
-      <Project>{2E87062F-F039-4FD2-BD84-257EB8BFBCB8}</Project>
-      <Name>IP_Web.Extension</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.ReportBase\IP_Web.ReportBase.csproj">
       <Project>{d5257dae-6d14-465d-9da3-0433e0530ec5}</Project>

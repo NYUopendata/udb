@@ -85,10 +85,6 @@
       <Project>{d6d53b91-8476-4536-871a-7e0279a8c07f}</Project>
       <Name>IP_Web.Domain.ReportBase</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Extension\IP_Web.Extension.csproj">
-      <Project>{2e87062f-f039-4fd2-bd84-257eb8bfbcb8}</Project>
-      <Name>IP_Web.Extension</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />

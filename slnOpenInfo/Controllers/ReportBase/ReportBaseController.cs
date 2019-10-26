@@ -1,5 +1,4 @@
 ﻿using GemBox.Spreadsheet;
-using IP_Web.Extension.Pagination;
 using IP_Web.ReportBase.ActionFilter;
 using IP_Web.ReportBase.DataRequest;
 using IP_Web.Domain.Helper.Result;
@@ -19,6 +18,7 @@ using System.Web.Mvc;
 using IP_Web.Service.Report.Interface;
 using IP_Web.Domain.Entities.StatCard;
 using IP_Web.ReportBase.FormModel.Report.Interface;
+using Infrastructure.UI.Pagination;
 
 namespace OpenData.Controllers.ReportBase
 {

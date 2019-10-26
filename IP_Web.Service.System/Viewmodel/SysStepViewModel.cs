@@ -1,6 +1,6 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using Infrastructure.UI.Pagination;
+using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Common.ViewModel;
-using IP_Web.Extension.Pagination;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -11,10 +11,11 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Service.System.ViewModel
 {
-    public class SysStepViewModel:BaseViewModel
+    public class SysStepViewModel : BaseViewModel
     {
         [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
         public int RPT_SEQ { get; set; }
+
         [Key]
         [Display(Name = "識別碼")]
         [RegularExpression(@"(\S)+", ErrorMessage = "不可空白")]
@@ -64,6 +65,5 @@ namespace IP_Web.Service.System.ViewModel
         public string COMMENT { get; set; }
 
         public virtual IPagination<SBRM_STEP> StepList { get; set; }
-
     }
 }

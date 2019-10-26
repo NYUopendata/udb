@@ -1,4 +1,4 @@
-﻿using IP_Web.Extension.Pagination;
+﻿using Infrastructure.UI.Pagination;
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -1,5 +1,4 @@
-﻿using IP_Web.Extension.Pagination;
-using IP_Web.ReportBase.DataRequest;
+﻿using Infrastructure.UI.Pagination;
 using System;
 using System.Collections.Generic;
 using System.Linq;

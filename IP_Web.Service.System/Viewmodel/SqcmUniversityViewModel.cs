@@ -1,6 +1,6 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using Infrastructure.UI.Pagination;
+using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Common.ViewModel;
-using IP_Web.Extension.Pagination;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -17,6 +17,7 @@ namespace IP_Web.Service.System.ViewModel
         public int RPT_SEQ { get; set; }
 
         public int ID { get; set; }
+
         [Key]
         [Display(Name = "識別碼")]
         [RegularExpression(@"(\S)+", ErrorMessage = "不可空白")]
@@ -94,6 +95,5 @@ namespace IP_Web.Service.System.ViewModel
         public string TRX_USER_NAME { get; set; }
 
         public virtual IPagination<SQCM_UNIVERSITY> SqcmUniversityList { get; set; }
-
     }
 }

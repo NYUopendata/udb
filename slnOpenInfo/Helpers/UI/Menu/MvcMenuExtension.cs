@@ -1,4 +1,4 @@
-﻿using IP_Web.Extension.UI.MenuList;
+﻿using Infrastructure.UI.MenuList;
 using System;
 using System.Collections.Generic;
 using System.Linq;

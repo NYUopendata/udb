@@ -180,6 +180,10 @@
     <Compile Include="Service\Report\ReportViewService.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Infrastructure\Infrastructure.csproj">
+      <Project>{F1D92ECE-48C3-44FA-B402-67DACC6373BB}</Project>
+      <Name>Infrastructure</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
       <Project>{A32342B1-DFF9-4467-A2EF-F9801EA84F86}</Project>
       <Name>IP_Web.DataAccess.Repository</Name>
@@ -187,10 +191,6 @@
     <ProjectReference Include="..\IP_Web.DataContext\IP_Web.DataContext.csproj">
       <Project>{6FDC1BF2-62D2-407D-BB61-EBA94D7893C8}</Project>
       <Name>IP_Web.DataContext</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Extension\IP_Web.Extension.csproj">
-      <Project>{2E87062F-F039-4FD2-BD84-257EB8BFBCB8}</Project>
-      <Name>IP_Web.Extension</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Validation\IP_Web.Validation.csproj">
       <Project>{8E4EFAB9-A74C-41A6-B493-DA3AED85B8DB}</Project>

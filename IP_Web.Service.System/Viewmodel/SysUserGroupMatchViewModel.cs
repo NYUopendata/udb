@@ -1,6 +1,6 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using Infrastructure.UI.Pagination;
+using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Common.ViewModel;
-using IP_Web.Extension.Pagination;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -30,11 +30,12 @@ namespace IP_Web.Service.System.ViewModel
         [RegularExpression(@"(\S)+", ErrorMessage = "不可空白")]
         [MaxLength(12, ErrorMessage = "使用者代碼不可超過12個字元")]
         public string USER_KEY { get; set; }
+
         [Display(Name = "帳號")]
         public string USER_ID { get; set; }
 
         [Display(Name = "使用者名稱")]
-        public string USER_NAME { get; set;}
+        public string USER_NAME { get; set; }
 
         [Display(Name = "職稱")]
         public string JOB_TITLE { get; set; }
@@ -43,9 +44,8 @@ namespace IP_Web.Service.System.ViewModel
         [Display(Name = "使用者群組代碼")]
         [RegularExpression(@"(\S)+", ErrorMessage = "不可空白")]
         [MaxLength(12, ErrorMessage = "使用者群組代碼不可超過12個字元")]
-
         public string USER_GROUP_KEY { get; set; }
-        public virtual IPagination<SYS_B_USER_GROUP_MATCH> UserGroupMatchlist { get; set; }
 
+        public virtual IPagination<SYS_B_USER_GROUP_MATCH> UserGroupMatchlist { get; set; }
     }
 }
