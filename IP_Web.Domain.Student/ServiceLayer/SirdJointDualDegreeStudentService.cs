@@ -6,12 +6,12 @@ using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using System.Collections.Generic;
 using System.Linq;
 using IP_Web.Domain.Student.ServiceLayer.PageParameter;
-using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
+using Infrastructure.Helper.PageParameter;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -23,29 +23,6 @@ namespace IP_Web.Domain.Student.ServiceLayer
             ) : base(sirdJointDualDegreeStudent, sirdJointDualDegreeStudentDefinitionCollection)
         {
         }
-
-        //public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-        //{
-        //    string[] arStats_Items =   {" "
-        //                                            , "統計說明"
-        //                                            , "一、學年度[歷史資料]：係指【學年度】為篩選條件。"
-        //                                            , "二、學期：係指各學年度上、下學期，上學期為1；下學期為2。"
-        //                                            , "三、設立別：係指【公立、私立】大學校院等分類。"
-        //                                            , "四、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
-        //                                            , "五、學校名稱：係指【學校校名】。"
-        //                                            , "六、系所名稱：係指【學校系、所、學位學程】之名稱。"
-        //                                            , "七、學制班別(日間)：係指日間【二專(日間)、五專、學士班(日間)、碩士班(日間)、博士班】等學制班別；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
-        //                                            , "八、合作學校國家(地區)區域別："
-        //                                            ,"1.	雙聯學制：係指國內各大學校院透過與國外大學建立學術合作關係簽訂合作合約，並符合「大學辦理國外學歷採認辦法」之相關規定者，且於二校當地修習學分數，累計須各達獲頒學位所需總學分數之1/3以上，同時符合「大學辦理國外學歷採認辦法」第6條修讀期間之規定，並由二校各頒或共頒合乎各校所遵行之教育法令之學位。"
-        //                                            ,"2.	合作學校國家(地區)區域別：係指學校與國外大學建立學術合作關係簽訂合作合約辦理雙聯學制之【合作學校國家(地區)區域別】，包括【東協；南亞；大陸地區；港澳；其他亞洲地區；北美洲；中南美洲；歐洲；非洲】之國家，詳細國家之區域別，請參閱後附表。"
-        //                                            , "九、修讀雙聯學制之本國學生、外國學生人數：係指修讀雙聯學制之【本國學生、外國學生】之【男、女】人數。"
-        //					//, "十、在學學生數(日間)(107.12新增)："
-        //					//,"1.	係指學校當學年度(3月15日、10月15日)具備正式學籍之各日間學制在學學生總人數，包括本國籍學生、僑生、外國學生(含雙聯學制學生)、大陸地區來臺就讀之學位生等；但不包括選讀生、休退學生、學分班、交換生(非學位生)、保留入學資格或無學籍學生等。"
-        //					//,"2.  配合教育部統計處「學科標準分類」第5次修正作業，本欄數據修正為107.12新增公布。"
-        //					,"十、資料來源：資料由【教育部高教司大學校院校務資料庫】之「學6.雙聯學制學生人數統計表」、【教育部技職司技專校院校務資料庫】之「表4-12.雙聯學制學生人數統計表」提供，每年3月及10月統計前一學期資料。"
-        //                };
-        //    return arStats_Items;
-        //}
 
         public override string[] ExportSheetHeader(string FormName)
         {

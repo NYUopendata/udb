@@ -1,6 +1,4 @@
-﻿using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Helper.Result.Interface;
-using IP_Web.Domain.Service.Report;
+﻿using IP_Web.Domain.Service.Report;
 using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.System;
 using IP_Web.Service.System.Interface;
@@ -10,6 +8,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Infrastructure.Helper.Result.Interface;
+using Infrastructure.Helper.Result;
 
 namespace IP_Web.Service.System
 {

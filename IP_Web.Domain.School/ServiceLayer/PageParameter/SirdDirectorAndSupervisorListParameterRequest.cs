@@ -1,4 +1,4 @@
-﻿using IP_Web.Domain.Helper.PageParameter;
+﻿using Infrastructure.Helper.PageParameter;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,9 +15,9 @@ namespace IP_Web.Domain.School.ServiceLayer.PageParameter
 
         public string UniversityKey { get; set; }
 
-		public string[] TypeList { get; set; }
+        public string[] TypeList { get; set; }
 
-		public string IscedId { get; set; }
+        public string IscedId { get; set; }
         public string EduSystemId { get; set; }
         public string DepartmentName { get; set; }
         public string[] EduSystem { get; set; }

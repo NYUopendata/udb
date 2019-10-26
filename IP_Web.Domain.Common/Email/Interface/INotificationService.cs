@@ -1,4 +1,4 @@
-﻿using IP_Web.Domain.Helper.Result;
+﻿using Infrastructure.Helper.Result;
 
 namespace IP_Web.Domain.Common.Email.Interface
 {

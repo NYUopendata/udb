@@ -1,7 +1,7 @@
-﻿using IP_Web.DataAccess.Heip;
+﻿using Infrastructure.Helper.PageParameter;
+using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Entities.StatCard.Sample;
-using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Student.OpenData.Interface;
 using IP_Web.Domain.Student.ServiceLayer.Interface;

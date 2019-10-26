@@ -1,5 +1,4 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Service.Report;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +10,7 @@ using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.Teacher.ServiceLayer.ToruCard;
 using IP_Web.Domain.Teacher.OpenData.Interface;
 using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
+using Infrastructure.Helper.PageParameter;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {

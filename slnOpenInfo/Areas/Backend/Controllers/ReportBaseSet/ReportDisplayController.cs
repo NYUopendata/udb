@@ -4,15 +4,12 @@ using IP_Web.Service.ReportBase.ViewModel;
 using System;
 using System.Linq;
 using System.Web.Mvc;
-using IP_Web.Service.ReportBase;
 using OpenData.Controllers.ReportBase;
-using IP_Web.ReportBase.DataRequest;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using System.Data.Entity;
-using IP_Web.ReportBase;
-using IP_Web.Domain.Helper.Result;
 using IP_Web.Service.ReportBase.Interface;
-using IP_Web.Service.Report.PageParameter;
+using Infrastructure.Helper.Result;
+using Infrastructure.WebExtension.Form;
 
 namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 {

@@ -1,4 +1,4 @@
-﻿using IP_Web.Domain.Helper.PageParameter;
+﻿using Infrastructure.Helper.PageParameter;
 
 namespace IP_Web.Domain.Student.ServiceLayer.PageParameter
 {
@@ -22,6 +22,6 @@ namespace IP_Web.Domain.Student.ServiceLayer.PageParameter
         public string[] EduSystem { get; set; }
         public string UniversityId { get; set; }
 
-		public string[] AreaNation { get; set; }
-	}
+        public string[] AreaNation { get; set; }
+    }
 }

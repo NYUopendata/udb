@@ -5,9 +5,9 @@ using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using System.Collections.Generic;
 using System.Linq;
 using IP_Web.Domain.Teacher.ServiceLayer.PageParameter;
-using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 using IP_Web.Domain.Service.Report;
+using Infrastructure.Helper.PageParameter;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {

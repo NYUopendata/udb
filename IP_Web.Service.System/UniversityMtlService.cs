@@ -1,6 +1,4 @@
-﻿using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Helper.Result.Interface;
-using IP_Web.Domain.Service.Report;
+﻿using IP_Web.Domain.Service.Report;
 using IP_Web.DataAccess.IP;
 using IP_Web.Domain.System;
 using IP_Web.Service.System.Interface;
@@ -10,6 +8,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Infrastructure.Helper.Result.Interface;
+using Infrastructure.Helper.Result;
 
 namespace IP_Web.Service.System
 {
@@ -29,17 +29,16 @@ namespace IP_Web.Service.System
             return GetUniversityList().Where(x => x.BUILD_TYPE.Equals("Private")).ToList();
         }
 
-		public List<UniversityMtlViewModel> GetPrivateCurrentUniversityList()
-		{
-			return GetCurrentUniversityList().Where(x => x.BUILD_TYPE.Equals("Private")).ToList();
-		}
-
-		public List<UniversityMtlViewModel> GetPublicUniversityList()
+        public List<UniversityMtlViewModel> GetPrivateCurrentUniversityList()
         {
-			var query = GetUniversityList().Where(x => x.BUILD_TYPE.Equals("Public")&&!x.UNIVERSITY_TYPE.Equals("Air")&&!x.UNIVERSITY_CHT_NAME.Contains("市立"));
-			return query.ToList();
+            return GetCurrentUniversityList().Where(x => x.BUILD_TYPE.Equals("Private")).ToList();
+        }
 
-		}
+        public List<UniversityMtlViewModel> GetPublicUniversityList()
+        {
+            var query = GetUniversityList().Where(x => x.BUILD_TYPE.Equals("Public") && !x.UNIVERSITY_TYPE.Equals("Air") && !x.UNIVERSITY_CHT_NAME.Contains("市立"));
+            return query.ToList();
+        }
 
         public List<UniversityMtlViewModel> GetCurrentUniversityList()
         {
@@ -49,16 +48,15 @@ namespace IP_Web.Service.System
             return query.ToList();
         }
 
-		public List<UniversityMtlViewModel> GetUniversityList()
-		{
-			var allowedUniversityType = new[] { "Reg", "Rel", "Tech" };
-			var query = GetAll(x => x.ACTIVE.Equals("Y") && x.UNIVERSITY_STATE.Equals("Current") || x.UNIVERSITY_STATE.Equals("Close") && allowedUniversityType.Contains(x.UNIVERSITY_TYPE))
-				.OrderBy(x => x.STAT_UNIVERSITY_ID);
-			return query.ToList();
-		}
+        public List<UniversityMtlViewModel> GetUniversityList()
+        {
+            var allowedUniversityType = new[] { "Reg", "Rel", "Tech" };
+            var query = GetAll(x => x.ACTIVE.Equals("Y") && x.UNIVERSITY_STATE.Equals("Current") || x.UNIVERSITY_STATE.Equals("Close") && allowedUniversityType.Contains(x.UNIVERSITY_TYPE))
+                .OrderBy(x => x.STAT_UNIVERSITY_ID);
+            return query.ToList();
+        }
 
-
-		public List<UniversityMtlViewModel> GetUniversityList(string KeyWord)
+        public List<UniversityMtlViewModel> GetUniversityList(string KeyWord)
         {
             UniversityMtlViewModel UniversityMtlViewModel = new UniversityMtlViewModel();
             var query = GetCurrentUniversityList();
@@ -89,6 +87,5 @@ namespace IP_Web.Service.System
             result.Success = true;
             return result;
         }
-
-	}
+    }
 }

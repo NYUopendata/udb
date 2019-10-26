@@ -1,6 +1,4 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.School.OpenData;
-using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.School.ServiceLayer.ViewModel;
@@ -13,6 +11,7 @@ using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.School.ServiceLayer.ToruCard;
 using IP_Web.Domain.School.OpenData.Interface;
 using IP_Web.Domain.School.ServiceLayer.StatDefinition;
+using Infrastructure.Helper.PageParameter;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {

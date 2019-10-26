@@ -1,7 +1,7 @@
 ﻿using Infrastructure.UI.Pagination;
+using Infrastructure.WebExtension.Form.FormModel;
 using IP_Web.DataAccess.IP;
 using IP_Web.DataAccess.Repository.DbContextFactory;
-using IP_Web.ReportBase.FormModel;
 using IP_Web.Service.System;
 using IP_Web.Service.System.Interface;
 using OpenData.ActionFilter;
@@ -23,11 +23,11 @@ namespace OpenData.Areas.Backend.Controllers.Verification
     public class QcPublishedErrorController : Controller
     {
         private ISysSequenceService sysSeq = new SysSequenceService();
-        public FormModel<IP_Web.DataAccess.IP.SYS_PAPER_ERROR_LIST> FormModel { get; }
+        public FormModel<SYS_PAPER_ERROR_LIST> FormModel { get; }
 
         public QcPublishedErrorController()
         {
-            FormModel = new FormModel<IP_Web.DataAccess.IP.SYS_PAPER_ERROR_LIST>();
+            FormModel = new FormModel<SYS_PAPER_ERROR_LIST>();
             FormModel.ControllerName = "QcPublishedError";
             FormModel.DisplayForm = "_List";
             FormModel.AddNewForm = "_Create";
@@ -42,7 +42,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             ViewBag.UNIVERSITY_KEY = UNIVERSITY_KEY;
             //var ErrorList = db.ErrorList.Where(a => a.TEACHER_QUERY_KEY == TEACHER_QUERY_KEY).OrderBy(a => a.ERROR_ID);
 
-            List<IP_Web.DataAccess.IP.SYS_PAPER_ERROR_LIST> Errors;
+            List<SYS_PAPER_ERROR_LIST> Errors;
             using (IPEntities db = (IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))
             {
                 var PaperList = (from pel in db.SYS_PAPER_ERROR_LIST
@@ -63,7 +63,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                                      TRX_USER_KEY = user.USER_NAME,
                                      pel.TRX_USER_SERIAL_KEY
                                  }).AsNoTracking();
-                Errors = PaperList.ToList().ConvertAll(item => new IP_Web.DataAccess.IP.SYS_PAPER_ERROR_LIST()
+                Errors = PaperList.ToList().ConvertAll(item => new SYS_PAPER_ERROR_LIST()
                 {
                     ERROR_KEY = item.ERROR_KEY,
                     ERROR_SERIAL_KEY = item.ERROR_SERIAL_KEY,
@@ -87,7 +87,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         public ActionResult List(string UNIVERSITY_KEY)
         {
             ViewBag.UNIVERSITY_KEY = UNIVERSITY_KEY;
-            List<IP_Web.DataAccess.IP.SYS_PAPER_ERROR_LIST> paperErrorList;
+            List<SYS_PAPER_ERROR_LIST> paperErrorList;
             using (IPEntities db = (IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))
             {
                 var ErrorList = db.SYS_PAPER_ERROR_LIST.Where(a => a.UNIVERSITY_KEY == UNIVERSITY_KEY).AsNoTracking();
@@ -101,7 +101,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
 
         public ActionResult Create(string UNIVERSITY_KEY)
         {
-            IP_Web.DataAccess.IP.SYS_PAPER_ERROR_LIST ErrorList = new IP_Web.DataAccess.IP.SYS_PAPER_ERROR_LIST();
+            SYS_PAPER_ERROR_LIST ErrorList = new SYS_PAPER_ERROR_LIST();
             ErrorList.UNIVERSITY_KEY = UNIVERSITY_KEY;
             var checkPaper = ContextManager.GetObjectSet(new SSYS_COMBOBOX_LIST(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("CHECK_PAPER")).OrderBy(x => x.SORTING_CODE).Select(c => new { c.DATA_ID, c.DATA_NAME }).AsNoTracking().ToList();
             var paperError = ContextManager.GetObjectSet(new SSYS_COMBOBOX_LIST(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y") && x.DATA_TYPE.Equals("PAPER_ERROR")).OrderBy(x => x.SORTING_CODE).Select(c => new { c.DATA_ID, c.DATA_NAME }).AsNoTracking().ToList();

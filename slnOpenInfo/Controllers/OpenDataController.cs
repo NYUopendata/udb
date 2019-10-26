@@ -1,4 +1,4 @@
-﻿using IP_Web.Domain.Helper.PageParameter;
+﻿using Infrastructure.Helper.PageParameter;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;

@@ -2,9 +2,9 @@
 
     Layout = "~/Views/Shared/_LayoutFormFilter.cshtml";
 }
-@using IP_Web.ReportBase.FormModel.Report
+@using Infrastructure.WebExtension.Form.FormModel.Report.Interface
 @using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
-@model ReadOnlyReportModel<SirdUniversityRegularTeacherClassHourViewModel>
+@model IReadOnlyReportModel<SirdUniversityRegularTeacherClassHourViewModel>
 
 @section FormheadingContent
 {

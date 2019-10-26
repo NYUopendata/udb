@@ -1,5 +1,5 @@
-﻿
-@using IP_Web.ReportBase.Interface
+﻿@using Infrastructure.WebExtension.Form.FormInfo.Interface
+@using Infrastructure.WebExtension.Form.DataRequest.Interface
 @model IFormInfo
 @{
     Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
@@ -9,7 +9,7 @@
 }
 @section MainContent
 {
-    @{ IFormDataRequest DataRequest = (IFormDataRequest)Model;  }
+    @{ IFormDataRequest DataRequest = (IFormDataRequest)Model; }
     @using (Ajax.BeginForm("Read", new AjaxOptions { HttpMethod = "Post", UpdateTargetId = "replacetarget", InsertionMode = InsertionMode.Replace }))
     {
         @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })

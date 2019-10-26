@@ -1,4 +1,4 @@
-﻿using IP_Web.Domain.Helper.PageParameter;
+﻿using Infrastructure.Helper.PageParameter;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,9 +10,9 @@ namespace IP_Web.Domain.School.ServiceLayer.PageParameter
     {
         public string[] Year { get; set; }
 
-		public string[] Semester { get; set; }
+        public string[] Semester { get; set; }
 
-		public string[] BuildType { get; set; }
+        public string[] BuildType { get; set; }
         public string[] UniversityType { get; set; }
         public string[] UniversityList { get; set; }
 

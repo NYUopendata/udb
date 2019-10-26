@@ -1,12 +1,12 @@
-﻿using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Helper.Result.Interface;
-using IP_Web.Domain.Service.Report;
+﻿using IP_Web.Domain.Service.Report;
 using IP_Web.DataAccess.IP;
 using IP_Web.Domain.ReportBase;
 using IP_Web.Service.ReportBase.Interface;
 using IP_Web.Service.ReportBase.ViewModel;
 using System.Collections.Generic;
 using System.Linq;
+using Infrastructure.Helper.Result.Interface;
+using Infrastructure.Helper.Result;
 
 namespace IP_Web.Service.ReportBase
 {

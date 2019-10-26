@@ -1,14 +1,12 @@
 ﻿using IP_Web.DataAccess.IP;
 using IP_Web.Domain.System.Interface;
-using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
 using System;
 using System.Web.Mvc;
-using IP_Web.ReportBase.DataRequest;
 using OpenData.Controllers.ReportBase;
-using IP_Web.Domain.Helper.Result;
-using IP_Web.ReportBase;
 using IP_Web.Service.System.Interface;
+using Infrastructure.Helper.Result;
+using Infrastructure.WebExtension.Form;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {

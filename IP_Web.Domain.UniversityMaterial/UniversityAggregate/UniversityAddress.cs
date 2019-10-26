@@ -1,6 +1,6 @@
-﻿using IP_Web.Domain.Entities.Ulist.UniversityAggregate.Validations;
-using IP_Web.Domain.Helper.Validation;
-using IP_Web.Domain.Helper.Validation.Interface;
+﻿using Infrastructure.Helper.Validation;
+using Infrastructure.Helper.Validation.Interface;
+using IP_Web.Domain.Entities.Ulist.UniversityAggregate.Validations;
 using System;
 using System.Collections.Generic;
 using System.Linq;

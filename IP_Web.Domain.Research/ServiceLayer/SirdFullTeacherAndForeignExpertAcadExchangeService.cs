@@ -1,6 +1,5 @@
 ﻿using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.Research.OpenData;
-using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Research.ServiceLayer.Interface;
 using IP_Web.Domain.Research.ServiceLayer.PageParameter;
@@ -8,6 +7,7 @@ using IP_Web.Domain.Research.ServiceLayer.ViewModel;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Infrastructure.Helper.PageParameter;
 
 namespace IP_Web.Domain.Research.ServiceLayer
 {

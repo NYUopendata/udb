@@ -1,6 +1,4 @@
-﻿using IP_Web.ReportBase.DataRequest;
-using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.School.ServiceLayer.ViewModel;
+﻿using IP_Web.Domain.School.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using System.Web.Mvc;
@@ -8,8 +6,11 @@ using System.Linq;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
-using IP_Web.ReportBase.FormModel.Report.Interface;
 using IP_Web.Domain.School.ServiceLayer.StatDefinition;
+using Infrastructure.WebExtension.Form.FormModel.Report.Interface;
+using Infrastructure.WebExtension.Form;
+using Infrastructure.Helper.Result;
+using Infrastructure.Helper.Result.Interface;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -33,7 +34,7 @@ namespace OpenData.Controllers.Report.School
 
         public override string CardForm => string.Empty;
 
-        public override Result Initial(FormDataRequest Parameter)
+        public override IResult Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
             ///Check

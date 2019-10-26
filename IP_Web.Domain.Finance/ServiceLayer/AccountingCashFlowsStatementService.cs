@@ -8,11 +8,11 @@ using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.Finance.OpenData.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
+using Infrastructure.Helper.PageParameter;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {

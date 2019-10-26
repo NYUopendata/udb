@@ -6,17 +6,19 @@ using IP_Web.Service.System;
 using System.Net;
 using System.Reflection;
 using System.ComponentModel.DataAnnotations;
-using IP_Web.ReportBase.Interface;
-using IP_Web.ReportBase.ActionFilter;
-using IP_Web.ReportBase.FormModel;
-using IP_Web.ReportBase.DataRequest;
 using OpenData.ActionFilter;
 using OpenData.Models;
-using IP_Web.Domain.Helper.Result;
-using IP_Web.ReportBase;
 using IP_Web.Domain.Service.Interface;
-using IP_Web.Domain.Helper.Result.Interface;
 using Infrastructure.UI.Pagination;
+using Infrastructure.WebExtension.Form.Controller.Interface;
+using Infrastructure.WebExtension.Form.FormAction.Interface;
+using Infrastructure.WebExtension.Form.FormInfo.Interface;
+using Infrastructure.WebExtension.Form.FormModel;
+using Infrastructure.Helper.Result;
+using Infrastructure.WebExtension.ActionFilter;
+using Infrastructure.WebExtension.Form;
+using Infrastructure.Helper.Result.Interface;
+using Infrastructure.WebExtension.Form.FormModel.Interface;
 
 namespace OpenData.Controllers.ReportBase
 {
@@ -119,7 +121,7 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public ActionResult DeleteConfirmed(FormModel<M> obj)
+        public ActionResult DeleteConfirmed(IFormModel<M> obj)
         {
             SetSystemValue(obj.Entity, FormMode.Delete);
             IResult result = Service.Delete(obj.Entity);
@@ -137,7 +139,7 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("Edit")]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(FormModel<M> obj)
+        public ActionResult Edit(IFormModel<M> obj)
         {
             M ViewModel = obj.Entity;
             if (AfterConfirm(ViewModel, FormMode.Modify).Success)

@@ -1,12 +1,12 @@
-﻿using IP_Web.Domain.School.OpenData;
+﻿using Infrastructure.WebExtension.Form.FormModel.Report;
+using Infrastructure.WebExtension.Form.FormModel.Report.Interface;
+using IP_Web.Domain.School.OpenData;
 using IP_Web.Domain.School.OpenData.Interface;
 using IP_Web.Domain.School.ServiceLayer;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 using IP_Web.Domain.School.ServiceLayer.ViewModel;
 using IP_Web.Domain.Service.Interface;
-using IP_Web.ReportBase.FormModel.Report;
-using IP_Web.ReportBase.FormModel.Report.Interface;
 using IP_Web.Service.Report;
 using System;
 using System.Collections.Generic;

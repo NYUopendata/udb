@@ -2,9 +2,9 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel.Report
+@using Infrastructure.WebExtension.Form.FormModel.Report.Interface;
 @using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
-@model ReadOnlyReportModel<AccountingPrivateCapitalExpendituresViewModel>
+@model IReadOnlyReportModel<AccountingPrivateCapitalExpendituresViewModel>
 
 @section ResultheadingContent
 {

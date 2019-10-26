@@ -1,6 +1,5 @@
 ﻿using OpenData.Controllers.ReportBase;
 using IP_Web.DataAccess.IP;
-using IP_Web.Service.ReportVerification;
 using IP_Web.Service.ReportVerification.ViewModel;
 using System;
 using System.Linq;
@@ -9,12 +8,11 @@ using System.Linq.Expressions;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using System.Data.Entity;
 using OpenData.Models;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase;
-using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Helper.Result.Interface;
 using IP_Web.Service.ReportVerification.Interface;
 using IP_Web.Domain.ReportVerification.Interface;
+using Infrastructure.Helper.Result.Interface;
+using Infrastructure.Helper.Result;
+using Infrastructure.WebExtension.Form;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
 {

@@ -1,12 +1,8 @@
 ﻿using IP_Web.DataAccess.IP;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.ReportVerification.Interface;
-using IP_Web.ReportBase;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.Domain.Helper.Result;
 using IP_Web.Service.ReportVerification.Interface;
 using IP_Web.Service.ReportVerification.ViewModel;
-using IP_Web.Service.System;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
 using OpenData.Controllers.ReportBase;
@@ -19,6 +15,8 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Infrastructure.UI.Pagination;
+using Infrastructure.WebExtension.Form;
+using Infrastructure.Helper.Result;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
 {

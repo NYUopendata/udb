@@ -8,22 +8,24 @@ using System.Reflection;
 using System.ComponentModel.DataAnnotations;
 using System.Linq.Expressions;
 using System.Web.Routing;
-using IP_Web.ReportBase.Interface;
-using IP_Web.ReportBase.ActionFilter;
-using IP_Web.ReportBase.FormModel;
-using IP_Web.ReportBase.DataRequest;
 using OpenData.Models;
-using IP_Web.ReportBase;
-using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Helper.Result.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.DataAccess.Repository.Interface;
 using Infrastructure.UI.Pagination;
+using Infrastructure.WebExtension.Form.Controller.Interface;
+using Infrastructure.WebExtension.Form.FormAction.Interface;
+using Infrastructure.WebExtension.Form.FormInfo.Interface;
+using Infrastructure.WebExtension.Form.FormModel;
+using Infrastructure.Helper.Result;
+using Infrastructure.WebExtension.Form;
+using Infrastructure.Helper.Result.Interface;
+using Infrastructure.WebExtension.ActionFilter;
+using Infrastructure.WebExtension.Form.FormModel.Interface;
 
 namespace OpenData.Controllers.ReportBase
 {
     [SessionExpireFilter]
-    public abstract class DetailBaseController<M, T, E> : Controller, IBaseController<M, T, E>, IFormAction<M>, IFormInfo, IFormMasterDetail, IDetialFormAction
+    public abstract class DetailBaseController<M, T, E> : Controller, IBaseController<M, T, E>, IFormAction<M>, IFormInfo, IFormMasterDetail, IDetailFormAction
     where T : class
         where E : IRepository<T>
     {
@@ -80,7 +82,7 @@ namespace OpenData.Controllers.ReportBase
 
         protected virtual IResult ServiceAddNewCommit(M obj)
         {
-            IResult addRestult = this.result;
+            IResult addRestult = result;
             addRestult.InnerResults.Add(Service.Add(SetSystemValue(obj, FormMode.AddNew)));
             return addRestult;
         }
@@ -109,11 +111,11 @@ namespace OpenData.Controllers.ReportBase
                     if (!string.IsNullOrEmpty(ReturnUrl) && RedirectToMasterForm)
                         url = Url.Action("Index", MasterControllerName, new { PageNumber = 1, PageSize = 10 });
                     else
-                        url = Url.Action("Index", ControllerName, new { PrimaryKey = Parameter.PrimaryKey });
+                        url = Url.Action("Index", ControllerName, new { Parameter.PrimaryKey });
 
                     string messageUrl = Url.Action("_MessageBox", ControllerName, new { Result = addRestult });
                     TempData["Restult"] = addRestult;
-                    return Json(new { success = true, RedirectToMaster = RedirectToMasterForm, url = url, target = string.Format("{0}{1}", DisplayForm, "replacetarget"), messageUrl = messageUrl });
+                    return Json(new { success = true, RedirectToMaster = RedirectToMasterForm, url, target = string.Format("{0}{1}", DisplayForm, "replacetarget"), messageUrl });
                 }
                 else
                 {
@@ -129,9 +131,9 @@ namespace OpenData.Controllers.ReportBase
                 string url = string.Empty;
                 result = AfterConfirm(obj, FormMode.AddNew);
                 string messageUrl = Url.Action("_MessageBox", ControllerName, new { Result = result });
-                url = Url.Action("Index", ControllerName, new { PrimaryKey = Parameter.PrimaryKey });
+                url = Url.Action("Index", ControllerName, new { Parameter.PrimaryKey });
                 TempData["Restult"] = result;
-                return Json(new { success = false, RedirectToMaster = RedirectToMasterForm, url = url, target = string.Format("{0}{1}", DisplayForm, "replacetarget"), messageUrl = messageUrl });
+                return Json(new { success = false, RedirectToMaster = RedirectToMasterForm, url, target = string.Format("{0}{1}", DisplayForm, "replacetarget"), messageUrl });
                 //return PartialView(FormModel.AddNewForm, obj);
             }
         }
@@ -160,7 +162,7 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult DeleteConfirmed(FormModel<M> obj)
+        public virtual ActionResult DeleteConfirmed(IFormModel<M> obj)
         {
             FormDataRequest Parameter = new FormDataRequest();
             Parameter.PrimaryKey = GetMasterKey(obj.Entity);
@@ -170,10 +172,10 @@ namespace OpenData.Controllers.ReportBase
             {
                 RouteData routeData = new RouteData();
                 routeData.Values.Add("Key", GetMasterKey(obj.Entity));
-                string url = Url.Action("Index", ControllerName, new { PrimaryKey = Parameter.PrimaryKey });
+                string url = Url.Action("Index", ControllerName, new { Parameter.PrimaryKey });
                 string messageUrl = Url.Action("_MessageBox", ControllerName, new { Result = deleteResult });
                 TempData["Restult"] = deleteResult;
-                return Json(new { success = true, url = url, target = string.Format("{0}{1}", DisplayForm, "replacetarget"), messageUrl = messageUrl });
+                return Json(new { success = true, url, target = string.Format("{0}{1}", DisplayForm, "replacetarget"), messageUrl });
             }
             else
             {
@@ -185,7 +187,7 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("Edit")]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult Edit(FormModel<M> obj)
+        public virtual ActionResult Edit(IFormModel<M> obj)
         {
             FormDataRequest Parameter = new FormDataRequest();
             Parameter.PrimaryKey = GetMasterKey(obj.Entity);
@@ -198,10 +200,10 @@ namespace OpenData.Controllers.ReportBase
                 {
                     RouteData routeData = new RouteData();
                     routeData.Values.Add("PrimaryKey", GetMasterKey(obj.Entity));
-                    string url = Url.Action("Index", ControllerName, new { PrimaryKey = Parameter.PrimaryKey });
+                    string url = Url.Action("Index", ControllerName, new { Parameter.PrimaryKey });
                     string messageUrl = Url.Action("_MessageBox", ControllerName, new { Result = result });
                     TempData["Restult"] = result;
-                    return Json(new { success = true, url = url, target = string.Format("{0}{1}", DisplayForm, "replacetarget"), messageUrl = messageUrl });
+                    return Json(new { success = true, url, target = string.Format("{0}{1}", DisplayForm, "replacetarget"), messageUrl });
                 }
                 else
                 {
@@ -243,7 +245,6 @@ namespace OpenData.Controllers.ReportBase
             if (!PageIndex.Equals(null))
                 _PageIndex = (int)PageIndex;
             Initial(Parameter);
-            string UserGroupKey = Request["MasterFiled"];
             try
             {
                 FormModel.DataList = Service.GetAll().AsPagination(_PageIndex);
@@ -278,8 +279,7 @@ namespace OpenData.Controllers.ReportBase
             PropertyInfo[] properties = obj.GetType().GetProperties();
             foreach (PropertyInfo property in properties)
             {
-                var attribute = Attribute.GetCustomAttribute(property, typeof(KeyAttribute)) as KeyAttribute;
-                if (attribute != null) // This property has a KeyAttribute
+                if (Attribute.GetCustomAttribute(property, typeof(KeyAttribute)) is KeyAttribute attribute) // This property has a KeyAttribute
                     Key = (string)property.GetValue(obj);
             }
 

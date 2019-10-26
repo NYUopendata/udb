@@ -1,14 +1,13 @@
 ﻿using Infrastructure.UI.Pagination;
+using Infrastructure.WebExtension.ActionFilter;
+using Infrastructure.WebExtension.Form;
+using Infrastructure.WebExtension.Form.FormModel;
 using IP_Web.DataAccess.IP;
-using IP_Web.ReportBase.ActionFilter;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.FormModel;
 using OpenData.ActionFilter;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Entity;
-using System.Data.SqlClient;
 using System.Linq;
 using System.Net;
 using System.Threading.Tasks;

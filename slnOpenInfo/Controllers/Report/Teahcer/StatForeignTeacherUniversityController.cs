@@ -1,14 +1,14 @@
-﻿using IP_Web.ReportBase.DataRequest;
-using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
+﻿using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using IP_Web.Service.Report;
 using System.Web.Mvc;
 using IP_Web.Domain.Teacher.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
-using IP_Web.ReportBase.FormModel.Report.Interface;
 using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
+using Infrastructure.WebExtension.Form.FormModel.Report.Interface;
+using Infrastructure.WebExtension.Form;
+using Infrastructure.Helper.Result.Interface;
+using Infrastructure.Helper.Result;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
@@ -31,7 +31,7 @@ namespace OpenData.Controllers.Report.Teahcer
         public override string CardForm => string.Empty;
 
         [ValidateAntiForgeryToken]
-        public override Result Initial(FormDataRequest Parameter)
+        public override IResult Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
             ///Check

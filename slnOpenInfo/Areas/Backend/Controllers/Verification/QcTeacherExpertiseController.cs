@@ -1,19 +1,17 @@
 ﻿using OpenData.Controllers.ReportBase;
 using IP_Web.DataAccess.IP;
 using IP_Web.Domain.ReportVerification.Interface;
-using IP_Web.Service.ReportVerification;
 using IP_Web.Service.ReportVerification.ViewModel;
 using System;
 using System.Linq;
 using System.Web.Mvc;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using System.Data.Entity;
-using IP_Web.ReportBase.DataRequest;
 using OpenData.Models;
-using IP_Web.ReportBase;
-using IP_Web.Domain.Helper.Result;
 using IP_Web.Service.ReportVerification.Interface;
 using Infrastructure.UI.Pagination;
+using Infrastructure.Helper.Result;
+using Infrastructure.WebExtension.Form;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
 {

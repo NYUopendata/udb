@@ -2,10 +2,10 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel.Report
+@using Infrastructure.WebExtension.Form.FormModel.Report.Interface
 @using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 
-@model ReadOnlyReportModel<StatForeignStudentViewModel>
+@model IReadOnlyReportModel<StatForeignStudentViewModel>
 
 @*@section FormheadingContent
     {

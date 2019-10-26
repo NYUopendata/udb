@@ -1,6 +1,4 @@
-﻿using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Helper.Result.Interface;
-using IP_Web.Domain.Service.Report;
+﻿using IP_Web.Domain.Service.Report;
 using IP_Web.DataAccess.IP;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.ReportVerification;
@@ -11,6 +9,8 @@ using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Linq.Expressions;
+using Infrastructure.Helper.Result.Interface;
+using Infrastructure.Helper.Result;
 
 namespace IP_Web.Service.ReportVerification
 {

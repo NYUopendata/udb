@@ -2,9 +2,9 @@
 using IP_Web.Domain;
 using IP_Web.Service.Ulist.Interface;
 using IP_Web.Service.Ulist.ViewModel;
-using IP_Web.Domain.Helper.Result.Interface;
-using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Service.Report;
+using Infrastructure.Helper.Result.Interface;
+using Infrastructure.Helper.Result;
 
 namespace IP_Web.Service.Ulist
 {

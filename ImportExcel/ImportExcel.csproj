@@ -1839,6 +1839,10 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Infrastructure\Infrastructure.csproj">
+      <Project>{F1D92ECE-48C3-44FA-B402-67DACC6373BB}</Project>
+      <Name>Infrastructure</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
       <Project>{ee515ae5-d5ed-4d31-851f-6ad7291d625d}</Project>
       <Name>IP_Web.Domain</Name>
@@ -1870,10 +1874,6 @@
     <ProjectReference Include="..\IP_Web.Domain\IP_Web.Domain.Ulist.csproj">
       <Project>{d3e38e5e-a0c0-42e3-bf7a-ff283e5652d8}</Project>
       <Name>IP_Web.Domain.Ulist</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.ReportBase\IP_Web.ReportBase.csproj">
-      <Project>{D5257DAE-6D14-465D-9DA3-0433E0530EC5}</Project>
-      <Name>IP_Web.ReportBase</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Service.ReportVerification\IP_Web.Service.ReportVerification.csproj">
       <Project>{d3e3edd7-43f6-4164-a647-c2d2226e3682}</Project>

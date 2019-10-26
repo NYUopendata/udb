@@ -1,13 +1,14 @@
-﻿using IP_Web.ReportBase.DataRequest;
-using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
+﻿using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
-using IP_Web.ReportBase.FormModel.Report.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
+using Infrastructure.WebExtension.Form.FormModel.Report.Interface;
+using Infrastructure.Helper.Result;
+using Infrastructure.WebExtension.Form;
+using Infrastructure.Helper.Result.Interface;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -31,7 +32,7 @@ namespace OpenData.Controllers.Report.Finance
 
         public override string CardForm => "_PartialAccountingPrivateCurrentExpenditureCard";
 
-        public override Result Initial(FormDataRequest Parameter)
+        public override IResult Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
             ///Check

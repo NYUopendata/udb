@@ -1,5 +1,4 @@
-﻿using IP_Web.Domain.Entities.Ulist;
-using IP_Web.Domain.Helper.Domain.Interface;
+﻿using Infrastructure.Helper.Domain.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;

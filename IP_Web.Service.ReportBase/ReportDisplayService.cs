@@ -1,6 +1,4 @@
-﻿using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Helper.Result.Interface;
-using IP_Web.Domain.Service.Report;
+﻿using IP_Web.Domain.Service.Report;
 using IP_Web.DataAccess.IP;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Domain.ReportBase;
@@ -13,6 +11,8 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using Infrastructure.Helper.Result.Interface;
+using Infrastructure.Helper.Result;
 
 namespace IP_Web.Service.ReportBase
 {

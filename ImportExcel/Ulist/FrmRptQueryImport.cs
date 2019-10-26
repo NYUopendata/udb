@@ -1,4 +1,4 @@
-﻿using IP_Web.Domain.Helper.Extension;
+﻿using Infrastructure.Helper.Extension;
 using IP_Web.DataAccess.IP;
 using IP_Web.Service.ReportVerification;
 using IP_Web.Service.ReportVerification.ViewModel;
@@ -21,7 +21,6 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Web;
 using System.Windows.Forms;
-using IP_Web.Domain.Helper.Result.Interface;
 
 namespace ImportExcel
 {

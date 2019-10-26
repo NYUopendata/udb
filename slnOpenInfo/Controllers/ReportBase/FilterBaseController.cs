@@ -1,11 +1,7 @@
-﻿using IP_Web.ReportBase.Interface;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.ReportBase.ActionFilter;
-using IP_Web.ReportBase.FormModel;
 using IP_Web.DataAccess.Repository.Repository;
 using GemBox.Spreadsheet;
 using OpenData.Models.CustomResult;
@@ -13,11 +9,18 @@ using System.Data;
 using OpenData.Models.ComBoBoxList;
 using System.IO;
 using OpenData.ActionFilter;
-using IP_Web.Domain.Helper.Result;
 using IP_Web.Service.System.ViewModel;
 using IP_Web.Domain.Service.Interface;
-using IP_Web.Domain.Helper.MemoryCache;
 using Infrastructure.UI.Pagination;
+using Infrastructure.WebExtension.ActionFilter;
+using Infrastructure.Helper.Result;
+using Infrastructure.Helper.MemoryCache;
+using Infrastructure.WebExtension.Form;
+using Infrastructure.WebExtension.Form.FormModel;
+using Infrastructure.WebExtension.Form.Controller.Interface;
+using Infrastructure.WebExtension.Form.FormAction.Interface;
+using Infrastructure.WebExtension.Form.FormInfo.Interface;
+using Infrastructure.Helper.Result.Interface;
 
 namespace OpenData.Controllers.ReportBase
 {
@@ -110,7 +113,7 @@ namespace OpenData.Controllers.ReportBase
 
         public abstract IEnumerable<M> FilterExecuting(string Parameter);
 
-        public abstract Result Initial(FormDataRequest Parameter);
+        public abstract IResult Initial(FormDataRequest Parameter);
 
         [HttpGet]
         public ActionResult Index(int? PageNumber)

@@ -1,9 +1,4 @@
 ﻿using GemBox.Spreadsheet;
-using IP_Web.ReportBase.ActionFilter;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.Domain.Helper.Result;
-using IP_Web.ReportBase.Interface;
-using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.System.ViewModel;
 using Newtonsoft.Json;
@@ -17,8 +12,15 @@ using System.Linq;
 using System.Web.Mvc;
 using IP_Web.Service.Report.Interface;
 using IP_Web.Domain.Entities.StatCard;
-using IP_Web.ReportBase.FormModel.Report.Interface;
 using Infrastructure.UI.Pagination;
+using Infrastructure.WebExtension.ActionFilter;
+using Infrastructure.Helper.Result;
+using Infrastructure.Helper.PageParameter;
+using Infrastructure.WebExtension.Form;
+using Infrastructure.WebExtension.Form.FormModel.Report.Interface;
+using Infrastructure.WebExtension.Form.Controller.Interface;
+using Infrastructure.WebExtension.Form.FormAction.Interface;
+using Infrastructure.Helper.Result.Interface;
 
 namespace OpenData.Controllers.ReportBase
 {
@@ -108,7 +110,7 @@ namespace OpenData.Controllers.ReportBase
             return ReadOnlyAppReportService.GetAll(Parameter);
         }
 
-        public abstract Result Initial(FormDataRequest Parameter);
+        public abstract IResult Initial(FormDataRequest Parameter);
 
         [HttpGet]
         public ActionResult Index(int? PageNumber)

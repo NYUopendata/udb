@@ -1,9 +1,8 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using Infrastructure.Helper.Result;
+using Infrastructure.Helper.Result.Interface;
+using Infrastructure.WebExtension.Form;
+using IP_Web.DataAccess.IP;
 using IP_Web.Domain.ReportVerification.Interface;
-using IP_Web.ReportBase;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Helper.Result.Interface;
 using IP_Web.Service.ReportVerification;
 using IP_Web.Service.ReportVerification.Interface;
 using IP_Web.Service.ReportVerification.ViewModel;

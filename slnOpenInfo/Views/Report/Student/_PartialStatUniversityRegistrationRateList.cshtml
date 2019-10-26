@@ -2,15 +2,10 @@
     Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
 }
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel.Report
+@using Infrastructure.WebExtension.Form.FormModel.Report.Interface;
 @using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 
-@model ReadOnlyReportModel<StatUniversityRegistrationRateViewModel>
-
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
+@model IReadOnlyReportModel<StatUniversityRegistrationRateViewModel>
 
 @section ResultheadingContent
 {

@@ -1,6 +1,4 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.School.OpenData;
-using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.School.ServiceLayer.ViewModel;
@@ -13,6 +11,7 @@ using IP_Web.Domain.School.ServiceLayer.ToruCard;
 using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.School.OpenData.Interface;
 using IP_Web.Domain.School.ServiceLayer.StatDefinition;
+using Infrastructure.Helper.PageParameter;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
@@ -24,26 +23,6 @@ namespace IP_Web.Domain.School.ServiceLayer
             ) : base(sirdTuitionTollCollege, sirdTuitionTollCollegeDefinitionCollection)
         {
         }
-
-        //public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-        //{
-        //    string[] arStats_Items = {" "
-        //                                            , "統計說明"
-        //                                            , "一、學年度：係指【學年度】為篩選條件。"
-        //                                            , "二、設立別：係指【公立、私立】大學校院等分類。"
-        //                                            , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
-        //                                            , "四、學校名稱：係指【學校校名】。"
-        //                                            , "五、日間學制學士班："
-        //                                            ,"1.  日間【學士班】，包括大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
-        //                                            ,"2.  本表資料僅呈現學校【醫學系、牙醫學系、醫學院、工學院、理農學院、商學院、文法學院以及其他】等分類之學雜費收費基準。"
-        //                                            , "六、日間學制副學士："
-        //                                            ,"1.  日間【副學士】，包括日間二專、五專等學制班別。"
-        //                                            ,"2.  本表資料僅呈現學校【工業類、商管類、醫護類、其他】等分類之學雜費收費基準。"
-        //                                            ,"七、資料來源：資料由【教育部高教司】、【教育部技職司】提供，以每年10月15日為統計基準日。"
-        //                                            ,"八、備註：本表之各項金額數據以新臺幣「元」為統計單位。"
-        //                };
-        //    return arStats_Items;
-        //}
 
         public override string[] ExportSheetHeader(string FormName)
         {

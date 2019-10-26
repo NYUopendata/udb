@@ -1,12 +1,12 @@
-﻿using IP_Web.ReportBase.DataRequest;
-using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Research.ServiceLayer.ViewModel;
+﻿using IP_Web.Domain.Research.ServiceLayer.ViewModel;
 using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
-using IP_Web.Service.Report;
 using IP_Web.Domain.Research.OpenData.Interface;
 using IP_Web.Domain.Service.Interface;
-using IP_Web.ReportBase.FormModel.Report.Interface;
+using Infrastructure.WebExtension.Form.FormModel.Report.Interface;
+using Infrastructure.Helper.Result;
+using Infrastructure.WebExtension.Form;
+using Infrastructure.Helper.Result.Interface;
 
 namespace OpenData.Controllers.Report.Research
 {
@@ -29,7 +29,7 @@ namespace OpenData.Controllers.Report.Research
 
         public override string CardForm => string.Empty;
 
-        public override Result Initial(FormDataRequest Parameter)
+        public override IResult Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
             ///Check

@@ -5,12 +5,12 @@ using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using System.Collections.Generic;
 using System.Linq;
 using IP_Web.Domain.Student.ServiceLayer.PageParameter;
-using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Student.ServiceLayer.ToruCard;
 using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Student.OpenData.Interface;
 using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
+using Infrastructure.Helper.PageParameter;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -23,25 +23,6 @@ namespace IP_Web.Domain.Student.ServiceLayer
             ) : base(statStudentChina, statStudentChinaDefinitionCollection)
         {
         }
-
-        //public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-        //{
-        //    string[] arStats_Items =  {" "
-        //                                            , "統計說明"
-        //                                            , "一、學年度：係指【學年度】為篩選條件。"
-        //                                            , "二、設立別：係指【公立、私立】大學校院等分類。"
-        //                                            , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
-        //                                            , "四、學校名稱：係指【學校校名】。"
-        //                                            , "五、系所名稱：係指【學校系、所、學位學程】之名稱。"
-        //                                            , "六、學制班別(日間)：係指日間【二專(日間)、五專、學士班(日間)、碩士班(日間)、博士班】等學制班別；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
-        //                                            , "七、大陸地區來臺學位生："
-        //                                            , "係指依「大陸地區人民來臺就讀專科以上學校辦法」入學並具正式學籍之大陸地區學生【男、女】數。"
-
-        //                                            , "八、大陸地區來臺學位生數之在學比率(%)：係指【日間學制大陸地區學位生人數】占【日間學制在學學生數】之比率。"
-        //                                            ,"九、資料來源：資料由【教育部統計處】提供，以每年10月15日為統計基準日，大陸地區來臺學位生數由「大學校院招收大陸地區學生聯合招生委員會」產出。"
-        //                };
-        //    return arStats_Items;
-        //}
 
         public override string[] ExportSheetHeader(string FormName)
         {

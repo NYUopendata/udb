@@ -4,20 +4,21 @@ using System;
 using System.ComponentModel.DataAnnotations;
 using System.Reflection;
 using System.Web.Mvc;
-using IP_Web.DataAccess.Repository.Repository;
 using System.Net;
-using IP_Web.ReportBase.Interface;
-using IP_Web.ReportBase.IAuthorzation;
-using IP_Web.ReportBase.ActionFilter;
-using IP_Web.ReportBase.FormModel;
-using IP_Web.ReportBase.DataRequest;
 using OpenData.ActionFilter;
 using OpenData.Models;
-using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Helper.Result.Interface;
-using IP_Web.ReportBase;
 using IP_Web.Domain.Service.Interface;
 using Infrastructure.UI.Pagination;
+using Infrastructure.WebExtension.Form.Controller.Interface;
+using Infrastructure.WebExtension.Form.FormAction.Interface;
+using Infrastructure.WebExtension.Form.FormInfo.Interface;
+using Infrastructure.Authorzation.Interface;
+using Infrastructure.WebExtension.Form.FormModel;
+using Infrastructure.Helper.Result;
+using Infrastructure.WebExtension.Form;
+using Infrastructure.WebExtension.ActionFilter;
+using Infrastructure.Helper.Result.Interface;
+using Infrastructure.WebExtension.Form.FormModel.Interface;
 
 namespace OpenData.Controllers.ReportBase
 {
@@ -27,9 +28,9 @@ namespace OpenData.Controllers.ReportBase
     where T : class
 
     {
-        protected virtual new IPPrincipal User
+        protected virtual new IOpenDataPrincipal User
         {
-            get { return HttpContext.User as IPPrincipal; }
+            get { return HttpContext.User as IOpenDataPrincipal; }
         }
 
         public string ControllerName { get; set; }
@@ -64,10 +65,8 @@ namespace OpenData.Controllers.ReportBase
         public FormModel<M> FormModel { get; }
 
         private ISysSequenceService ISysSeqService;
-        private RepositoryBase<T> Entity;
         public IService<M, T, E> Service;
         public Result result;
-        private SysUserService user;
 
         public EditBaseController(IService<M, T, E> service)
         {
@@ -148,7 +147,7 @@ namespace OpenData.Controllers.ReportBase
                 IResult addRestult = Service.Add(SetSystemValue(obj, FormMode.AddNew));
                 if (addRestult.Success)
                 {
-                    return RedirectToAction("Index", new { PageSize = PageSize, PageNumber = PageNumber });
+                    return RedirectToAction("Index", new { PageSize, PageNumber });
                 }
                 else
                 {
@@ -187,7 +186,7 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("Edit")]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult Edit(FormModel<M> obj)
+        public virtual ActionResult Edit(IFormModel<M> obj)
         {
             //FormModel<M> test = Request.Params["EditModel"] as FormModel<M>;
             FormDataRequest Parameter = new FormDataRequest();
@@ -197,8 +196,8 @@ namespace OpenData.Controllers.ReportBase
                 IResult result = Service.Update(SetSystemValue(ViewModel, FormMode.Modify));
                 if (result.Success)
                 {
-                    string url = Url.Action("Index", ControllerName, new { PageSize = obj.PageSize, PageNumber = obj.PageNumber });
-                    return Json(new { success = true, url = url });
+                    string url = Url.Action("Index", ControllerName, new { obj.PageSize, obj.PageNumber });
+                    return Json(new { success = true, url });
                 }
                 else
                 {
@@ -235,14 +234,14 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult DeleteConfirmed(FormModel<M> obj)
+        public virtual ActionResult DeleteConfirmed(IFormModel<M> obj)
         {
             FormDataRequest Parameter = new FormDataRequest();
             IResult result = Service.Delete(SetSystemValue(obj.Entity, FormMode.Delete));
             if (result.Success)
             {
-                string url = Url.Action("Index", ControllerName, new { PageSize = obj.PageSize, PageNumber = obj.PageNumber });
-                return Json(new { success = true, url = url });
+                string url = Url.Action("Index", ControllerName, new { obj.PageSize, obj.PageNumber });
+                return Json(new { success = true, url });
             }
             else
             {
@@ -275,8 +274,7 @@ namespace OpenData.Controllers.ReportBase
 
                     foreach (PropertyInfo property in properties)
                     {
-                        var attribute = Attribute.GetCustomAttribute(property, typeof(KeyAttribute)) as KeyAttribute;
-                        if (attribute != null) // This property has a KeyAttribute
+                        if (Attribute.GetCustomAttribute(property, typeof(KeyAttribute)) is KeyAttribute attribute) // This property has a KeyAttribute
                             property.SetValue(obj, ISysSeqService.GetsysKey("SEQ_RPT"));
                         if (property.Name.Contains("SERIAL_KEY") && property.PropertyType == typeof(int))
                             property.SetValue(obj, 1);

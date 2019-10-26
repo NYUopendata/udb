@@ -1,13 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Web.Mvc;
-using IP_Web.ReportBase;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.Domain.Helper.Result;
-using IP_Web.ReportBase.FormModel;
-using IP_Web.ReportBase.Interface;
 using OpenData.ActionFilter;
 using IP_Web.Domain.Service.Interface;
+using Infrastructure.WebExtension.Form;
+using Infrastructure.Helper.Result;
+using Infrastructure.WebExtension.Form.FormAction.Interface;
+using Infrastructure.WebExtension.Form.FormInfo.Interface;
+using Infrastructure.WebExtension.Form.FormModel.Interface;
+using Infrastructure.Helper.Result.Interface;
 
 namespace OpenData.Controllers.ReportBase
 {
@@ -37,7 +38,7 @@ namespace OpenData.Controllers.ReportBase
             throw new NotImplementedException();
         }
 
-        public override Result Initial(FormDataRequest Parameter)
+        public override IResult Initial(FormDataRequest Parameter)
         {
             throw new NotImplementedException();
         }
@@ -57,7 +58,7 @@ namespace OpenData.Controllers.ReportBase
             throw new NotImplementedException();
         }
 
-        public ActionResult Edit(FormModel<TViewModel> model)
+        public ActionResult Edit(IEditFormModel<TViewModel> model)
         {
             throw new NotImplementedException();
         }
@@ -67,7 +68,7 @@ namespace OpenData.Controllers.ReportBase
             throw new NotImplementedException();
         }
 
-        public ActionResult DeleteConfirmed(FormModel<TViewModel> model)
+        public ActionResult DeleteConfirmed(IEditFormModel<TViewModel> model)
         {
             throw new NotImplementedException();
         }

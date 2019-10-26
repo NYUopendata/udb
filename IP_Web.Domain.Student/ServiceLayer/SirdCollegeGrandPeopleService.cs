@@ -1,15 +1,14 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Student.OpenData;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using System.Collections.Generic;
 using System.Linq;
 using IP_Web.Domain.Student.ServiceLayer.PageParameter;
-using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 using IP_Web.Domain.Student.OpenData.Interface;
 using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
+using Infrastructure.Helper.PageParameter;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -22,26 +21,6 @@ namespace IP_Web.Domain.Student.ServiceLayer
             ) : base(sirdCollegeGrandPeople, sirdCollegeGrandPeopleDefinitionCollection)
         {
         }
-
-        //public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-        //{
-        //    string[] arStats_Items =  {" "
-        //                                              , "統計說明"
-        //                                              , "一、學年度[歷史資料]：係指【學年度】為篩選條件。"
-        //                                              , "二、設立別：係指【公立、私立】大學校院等分類。"
-        //                                              , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
-        //                                              , "四、學校名稱：係指【學校校名】。"
-        //                                              ,"五、學院：係指學校經教育部核定之【學院名稱】。"
-        //                                              ,"六、系所名稱：係指【學校系、所、學位學程】之名稱。"
-        //                                              ,"七、學制班別：係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班、附設進院、附設進專】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
-        //                                              ,"八、學籍分組：係指教育部核定各校依增設、調整系所班組審核作業規定並報部核定之學籍分組名稱。"
-        //                                              ,"九、畢業授予學位中文名稱/英文名稱：係指各系、所、學位學程授予畢業學生之【授予學位】之【中文、英文名稱(含英文簡稱)】。"
-        //                                              ,"十、畢業總人數：係指前一學年度之畢業學生【男、女】總人數，亦即畢業於學校之正式學籍本國學生(含原住民)、外國學生、大陸地區來臺就讀學生、僑生、港澳生等畢業生人數。"
-        //                                              ,"十一、備註：不含國立臺北商業大學附設空中進修學院及國立臺中科技大學附設空中進修學院之數據。"
-
-        //    };
-        //    return arStats_Items;
-        //}
 
         public override string[] ExportSheetHeader(string FormName)
         {

@@ -1,10 +1,10 @@
-﻿using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Helper.Result.Interface;
-using IP_Web.Domain.Service.Report;
+﻿using IP_Web.Domain.Service.Report;
 using IP_Web.DataAccess.IP;
 using IP_Web.Domain.ReportVerification;
 using IP_Web.Service.ReportVerification.Interface;
 using IP_Web.Service.ReportVerification.ViewModel;
+using Infrastructure.Helper.Result;
+using Infrastructure.Helper.Result.Interface;
 
 namespace IP_Web.Service.ReportVerification
 {

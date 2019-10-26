@@ -1,4 +1,4 @@
-﻿using IP_Web.Domain.Helper.PageParameter;
+﻿using Infrastructure.Helper.PageParameter;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,10 +16,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.PageParameter
         /// <summary>
         /// 國際標準學科分類
         /// </summary>
-     
+
         public string EduSystemId { get; set; }
-       
-
-
     }
 }

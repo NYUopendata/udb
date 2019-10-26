@@ -1,6 +1,6 @@
-﻿using IP_Web.Domain.Entities.StatCard;
+﻿using Infrastructure.Helper.PageParameter;
+using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Entities.StatCard.StatCardItem.Interface;
-using IP_Web.Domain.Helper.PageParameter;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
 using IP_Web.Service.Report.PageParameter;

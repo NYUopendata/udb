@@ -5,8 +5,8 @@ using IP_Web.Service.System.ViewModel;
 using System.Collections.Generic;
 using System.Linq;
 using IP_Web.Domain.Service.Report;
-using IP_Web.Domain.Helper.Result.Interface;
-using IP_Web.Domain.Helper.Result;
+using Infrastructure.Helper.Result.Interface;
+using Infrastructure.Helper.Result;
 
 namespace IP_Web.Service.System
 {

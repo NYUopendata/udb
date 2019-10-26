@@ -6,12 +6,11 @@ using IP_Web.Service.System.ViewModel;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
-using IP_Web.Domain.Helper.Result.Interface;
-using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.Service.Report;
 using IP_Web.DataAccess.IP;
 using IP_Web.Service.System.PageParameter;
-using IP_Web.Domain.Helper.PageParameter;
+using Infrastructure.Helper.Result.Interface;
+using Infrastructure.Helper.Result;
 
 namespace IP_Web.Service.System
 {
@@ -26,55 +25,50 @@ namespace IP_Web.Service.System
             : base(obj, log)
         { }
 
-		public List<AccountingWebViewModel> AddAccountingWebUniversity(AccountingWebViewModel obj)
-		{
-			UniversityMtlService universityMtlService = new UniversityMtlService();
-			var universitylist = universityMtlService.GetAll(x => x.ACTIVE.Equals("Y")).Where(y => y.UNIVERSITY_CHT_NAME.Contains(obj.UNIVERSITY_NAME)).ToList();
+        public List<AccountingWebViewModel> AddAccountingWebUniversity(AccountingWebViewModel obj)
+        {
+            UniversityMtlService universityMtlService = new UniversityMtlService();
+            var universitylist = universityMtlService.GetAll(x => x.ACTIVE.Equals("Y")).Where(y => y.UNIVERSITY_CHT_NAME.Contains(obj.UNIVERSITY_NAME)).ToList();
 
-			var result = (from uml in universitylist
-											 select new AccountingWebViewModel()
-											 {
-												 RPT_SEQ = uml.RPT_SEQ,
-												 WEB_ADDRESS_KEY = IPEntities.GetsysKey("SEQ_RPT"),
-												 WEB_ADDRESS_SERIAL_KEY = obj.WEB_ADDRESS_SERIAL_KEY,
-												 UNIVERSITY_NAME = uml.UNIVERSITY_CHT_NAME,
-												 BUILD_TYPE_ID = uml.BUILD_TYPE,
-												 UNIVERSITY_ID = uml.STAT_UNIVERSITY_ID,
-												 UNIVERSITY_TYPE_ID = uml.UNIVERSITY_TYPE,
-												 //YEAR = uml.YEAR,
-												 DATA_SOURCE = "ACCOUNTING",
-												 UNIVERSITY_KEY = uml.UNIVERSITY_KEY,
-												 //WEB_ADDRESS = uml.WEB_ADDRESS,
-												 HAVE_DATA = "Y",
-												 //TRX_DATE = uml.TRX_DATE,
-												 //TRX_USER_KEY = uml.TRX_USER_KEY,
-												 //TRX_USER_SERIAL_KEY = uml.TRX_USER_SERIAL_KEY
-											 }).ToList() ;
-			return result;
-		}
+            var result = (from uml in universitylist
+                          select new AccountingWebViewModel()
+                          {
+                              RPT_SEQ = uml.RPT_SEQ,
+                              WEB_ADDRESS_KEY = IPEntities.GetsysKey("SEQ_RPT"),
+                              WEB_ADDRESS_SERIAL_KEY = obj.WEB_ADDRESS_SERIAL_KEY,
+                              UNIVERSITY_NAME = uml.UNIVERSITY_CHT_NAME,
+                              BUILD_TYPE_ID = uml.BUILD_TYPE,
+                              UNIVERSITY_ID = uml.STAT_UNIVERSITY_ID,
+                              UNIVERSITY_TYPE_ID = uml.UNIVERSITY_TYPE,
+                              //YEAR = uml.YEAR,
+                              DATA_SOURCE = "ACCOUNTING",
+                              UNIVERSITY_KEY = uml.UNIVERSITY_KEY,
+                              //WEB_ADDRESS = uml.WEB_ADDRESS,
+                              HAVE_DATA = "Y",
+                              //TRX_DATE = uml.TRX_DATE,
+                              //TRX_USER_KEY = uml.TRX_USER_KEY,
+                              //TRX_USER_SERIAL_KEY = uml.TRX_USER_SERIAL_KEY
+                          }).ToList();
+            return result;
+        }
 
-				
+        //public IResult AddAccountingWebUniversity(AccountingWebViewModel obj)
+        //{
+        //	AccountingWebViewModel accountingWebViewModel = new AccountingWebViewModel();
+        //	AccountingWebService accountingWebService = new AccountingWebService();
 
-		//public IResult AddAccountingWebUniversity(AccountingWebViewModel obj)
-		//{
-		//	AccountingWebViewModel accountingWebViewModel = new AccountingWebViewModel();
-		//	AccountingWebService accountingWebService = new AccountingWebService();
+        //	accountingWebViewModel.WEB_ADDRESS_KEY = IPEntities.GetsysKey("SEQ_RPT");
+        //	accountingWebViewModel.UNIVERSITY_NAME = obj.UNIVERSITY_NAME;
+        //	accountingWebViewModel.UNIVERSITY_KEY = universitylist.Where(x => x.UNIVERSITY_CHT_NAME.Equals(obj.UNIVERSITY_NAME)).Select(y => y.UNIVERSITY_KEY).First();
+        //	accountingWebViewModel.DATA_SOURCE = "ACCOUNTING";
+        //	accountingWebViewModel.HAVE_DATA = "Y";
+        //	accountingWebViewModel.TRX_DATE = obj.TRX_DATE;
+        //	accountingWebViewModel.TRX_USER_KEY = obj.TRX_USER_KEY;
+        //	accountingWebViewModel.TRX_USER_SERIAL_KEY = obj.TRX_USER_SERIAL_KEY;
+        //	return accountingWebService.Add(accountingWebViewModel);
+        //}
 
-
-
-
-		//	accountingWebViewModel.WEB_ADDRESS_KEY = IPEntities.GetsysKey("SEQ_RPT");
-		//	accountingWebViewModel.UNIVERSITY_NAME = obj.UNIVERSITY_NAME;
-		//	accountingWebViewModel.UNIVERSITY_KEY = universitylist.Where(x => x.UNIVERSITY_CHT_NAME.Equals(obj.UNIVERSITY_NAME)).Select(y => y.UNIVERSITY_KEY).First();
-		//	accountingWebViewModel.DATA_SOURCE = "ACCOUNTING";
-		//	accountingWebViewModel.HAVE_DATA = "Y";
-		//	accountingWebViewModel.TRX_DATE = obj.TRX_DATE;
-		//	accountingWebViewModel.TRX_USER_KEY = obj.TRX_USER_KEY;
-		//	accountingWebViewModel.TRX_USER_SERIAL_KEY = obj.TRX_USER_SERIAL_KEY;
-		//	return accountingWebService.Add(accountingWebViewModel);
-		//}
-
-		public override IEnumerable<AccountingWebViewModel> GetAll()
+        public override IEnumerable<AccountingWebViewModel> GetAll()
         {
             //List<AccountingWebViewModel> resultTable;
             //using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessHeip))
@@ -141,16 +135,15 @@ namespace IP_Web.Service.System
             return result;
         }
 
-		public IEnumerable<AccountingWebViewModel> Filter(AccoutingWebParameterRequest parameters)
-		{
-			var query = GetAll();
-			if (parameters.UNIVERSITY_NAME != null)
-                query=query.Where(x => x.UNIVERSITY_NAME.Contains(parameters.UNIVERSITY_NAME));
-			if (parameters.UNIVERSITY_ID != null)
-                query=query.Where(x => x.UNIVERSITY_ID.Contains(parameters.UNIVERSITY_ID));
+        public IEnumerable<AccountingWebViewModel> Filter(AccoutingWebParameterRequest parameters)
+        {
+            var query = GetAll();
+            if (parameters.UNIVERSITY_NAME != null)
+                query = query.Where(x => x.UNIVERSITY_NAME.Contains(parameters.UNIVERSITY_NAME));
+            if (parameters.UNIVERSITY_ID != null)
+                query = query.Where(x => x.UNIVERSITY_ID.Contains(parameters.UNIVERSITY_ID));
 
-			return query;
-		}
-
-	}
+            return query;
+        }
+    }
 }

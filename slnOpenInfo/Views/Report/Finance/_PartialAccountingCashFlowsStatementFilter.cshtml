@@ -1,9 +1,9 @@
 ﻿@{
     Layout = "~/Views/Shared/_LayoutFormFilter.cshtml";
 }
-@using IP_Web.ReportBase.FormModel.Report
+@using Infrastructure.WebExtension.Form.FormModel.Report.Interface;
 @using IP_Web.Domain.Finance.ServiceLayer.ViewModel;
-@model ReadOnlyReportModel<AccountingCashFlowsStatementViewModel>
+@model IReadOnlyReportModel<AccountingCashFlowsStatementViewModel>
 
 @section FormheadingContent
 {

@@ -1,7 +1,4 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
-using IP_Web.Domain.Helper.PageParameter;
-using IP_Web.Domain.Finance.OpenData;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.PageParameter;
@@ -12,12 +9,12 @@ using System.Data.Entity;
 using System.Globalization;
 using System.Linq;
 using System.Web;
-using IP_Web.Service.System;
 using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Finance.ServiceLayer.ToruCard;
 using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.Finance.OpenData.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
+using Infrastructure.Helper.PageParameter;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {

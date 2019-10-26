@@ -1,5 +1,4 @@
 ﻿using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Student.OpenData;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Student.ServiceLayer.ViewModel;
@@ -7,10 +6,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using IP_Web.Domain.Student.ServiceLayer.PageParameter;
-using IP_Web.Domain.Helper.PageParameter;
 using System.Web;
 using IP_Web.Domain.Student.OpenData.Interface;
 using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
+using Infrastructure.Helper.PageParameter;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -23,25 +22,6 @@ namespace IP_Web.Domain.Student.ServiceLayer
             ) : base(statUniversityForeignGraduateStudent, statUniversityForeignGraduateStudentDefinitionCollection)
         {
         }
-
-        //public override string[] ExportStatisticalDefinition(bool IsAuthenticated)
-        //{
-        //    string[] arStats_Items = {" "
-        //                                              , "統計說明"
-        //                                              , "一、學年度[歷史資料]：係指【學年度】為篩選條件。"
-        //                                              , "二、設立別：係指【公立、私立】大學校院等分類。"
-        //                                              , "三、學校類別：係指【一般大學、技專校院、宗教研修學院】等。"
-        //                                              , "四、學校名稱：係指【學校校名】。"
-        //                                              , "五、學制班別(日間)：係指【二專(日間)、五專、學士班(日間)、碩士班(日間)、博士班】；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
-        //                                              , "六、境外畢業生總人數：係指前一學年度之「外國學生」、「僑生」、「港澳地區」及「大陸地區」之畢業【男、女】學生人數(不含境外專班之外國畢業生)。"
-        //                                              , "七、畢業外國學生：係指前一學年度之外國學生畢業【男、女】學生人數(不含境外專班之外國畢業生)。"
-        //                                              , "八、畢業僑生：係指前一學年度之僑生畢業【男、女】學生人數。"
-        //                                              , "九、畢業港澳地區學生：係指前一學年度之港澳地區畢業【男、女】學生人數。"
-        //                                              , "十、畢業大陸地區學生：係指前一學年度之大陸地區畢業【男、女】學生人數。"
-        //                                              , "十一、資料來源：資料由【教育部統計處】提供，以每年10月15日為統計基準日，其中外國學生（含雙聯學制生）、僑生、港澳生資料由「全國大專校院境外生資料管理資訊系統」產出；大陸地區來臺學位生數由「大學校院招收大陸地區學生聯合招生委員會」產出。"
-        //                };
-        //    return arStats_Items;
-        //}
 
         public override string[] ExportSheetHeader(string FormName)
         {

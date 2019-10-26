@@ -1,5 +1,4 @@
-﻿using IP_Web.Domain.Helper.Result;
-using IP_Web.Domain.Service.Interface;
+﻿using IP_Web.Domain.Service.Interface;
 using IP_Web.DataAccess.IP;
 using IP_Web.Domain.System.Interface;
 using IP_Web.Service.System.ViewModel;
@@ -9,6 +8,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using Infrastructure.Helper.Result;
 
 namespace IP_Web.Service.System.Interface
 {

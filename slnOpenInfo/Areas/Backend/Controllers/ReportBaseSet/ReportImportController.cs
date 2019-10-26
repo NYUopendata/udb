@@ -4,10 +4,9 @@ using System;
 using System.Web.Mvc;
 using IP_Web.Domain.ReportBase.Interface;
 using OpenData.Controllers.ReportBase;
-using IP_Web.ReportBase.DataRequest;
-using IP_Web.Domain.Helper.Result;
-using IP_Web.ReportBase;
 using IP_Web.Service.ReportBase.Interface;
+using Infrastructure.WebExtension.Form;
+using Infrastructure.Helper.Result;
 
 namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 {
