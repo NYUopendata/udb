@@ -31,9 +31,6 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="GemBox.Spreadsheet">
-      <HintPath>..\..\..\G\Source\System_Design\SourceCode\Source\OpenInfo\slnOpenInfo\bin\GemBox.Spreadsheet.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
@@ -129,6 +126,9 @@
     </PackageReference>
     <PackageReference Include="GemBox.Document">
       <Version>25.3.30.1365</Version>
+    </PackageReference>
+    <PackageReference Include="GemBox.Spreadsheet">
+      <Version>41.3.30.1173</Version>
     </PackageReference>
     <PackageReference Include="Newtonsoft.Json">
       <Version>12.0.2</Version>
