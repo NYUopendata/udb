@@ -6,7 +6,7 @@ using IP_Web.Domain.School.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.Report.Interface;
 using IP_Web.Domain.School.ServiceLayer.StatDefinition;
-using Infrastructure.WebExtension.Form.FormModel.Report.Interface;
+using IP_Web.Domain.Report.WebExtension.Interface;
 using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result;
 using Infrastructure.Helper.Result.Interface;

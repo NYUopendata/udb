@@ -1,5 +1,5 @@
-﻿using Infrastructure.WebExtension.Form.FormModel.Report;
-using Infrastructure.WebExtension.Form.FormModel.Report.Interface;
+﻿using IP_Web.Domain.Report.WebExtension;
+using IP_Web.Domain.Report.WebExtension.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Domain.Student.OpenData;
 using IP_Web.Domain.Student.OpenData.Interface;

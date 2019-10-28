@@ -17,7 +17,7 @@ using Infrastructure.WebExtension.ActionFilter;
 using Infrastructure.Helper.Result;
 using Infrastructure.Helper.PageParameter;
 using Infrastructure.WebExtension.Form;
-using Infrastructure.WebExtension.Form.FormModel.Report.Interface;
+using IP_Web.Domain.Report.WebExtension.Interface;
 using Infrastructure.WebExtension.Form.Controller.Interface;
 using Infrastructure.WebExtension.Form.FormAction.Interface;
 using Infrastructure.Helper.Result.Interface;

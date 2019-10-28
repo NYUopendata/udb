@@ -112,9 +112,9 @@
     <Compile Include="Entities\StatCard\StatCardModel.cs" />
     <Compile Include="Policy\CloseMechanism.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Report\Interface\IReadOnlyReportInfo.cs" />
-    <Compile Include="Report\Interface\IReadOnlyReportModel.cs" />
-    <Compile Include="Report\ReadOnlyReportModel.cs" />
+    <Compile Include="Report\WebExtension\Interface\IReadOnlyReportInfo.cs" />
+    <Compile Include="Report\WebExtension\Interface\IReadOnlyReportModel.cs" />
+    <Compile Include="Report\WebExtension\ReadOnlyReportModel.cs" />
     <Compile Include="Repository\Interface\IAsyncRepository.cs" />
     <Compile Include="Repository\Interface\IReadOnlyRepository.cs" />
     <Compile Include="Repository\Interface\IRepository.cs" />

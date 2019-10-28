@@ -1,13 +1,13 @@
 ﻿using Infrastructure.UI.Pagination;
-using Infrastructure.WebExtension.Form.FormModel.Report.Interface;
 using IP_Web.Domain.Entities.ReportDefinition;
+using IP_Web.Domain.Report.WebExtension.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Infrastructure.WebExtension.Form.FormModel.Report
+namespace IP_Web.Domain.Report.WebExtension
 {
     public class ReadOnlyReportModel<TViewModel> : IReadOnlyReportModel<TViewModel>
     {

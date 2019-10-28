@@ -4,7 +4,7 @@ using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.Finance.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
-using Infrastructure.WebExtension.Form.FormModel.Report.Interface;
+using IP_Web.Domain.Report.WebExtension.Interface;
 using Infrastructure.Helper.Result;
 using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result.Interface;

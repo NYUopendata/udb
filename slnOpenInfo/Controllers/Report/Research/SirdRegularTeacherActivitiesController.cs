@@ -3,7 +3,7 @@ using OpenData.Controllers.ReportBase;
 using OpenData.Models.ComBoBoxList;
 using IP_Web.Domain.Research.ServiceLayer.Interface;
 using IP_Web.Domain.Service.Interface;
-using Infrastructure.WebExtension.Form.FormModel.Report.Interface;
+using IP_Web.Domain.Report.WebExtension.Interface;
 using Infrastructure.Helper.Result.Interface;
 using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result;

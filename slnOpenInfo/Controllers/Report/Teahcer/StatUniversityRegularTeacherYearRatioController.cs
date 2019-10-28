@@ -8,7 +8,7 @@ using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result.Interface;
 using Infrastructure.Helper.Result;
-using Infrastructure.WebExtension.Form.FormModel.Report.Interface;
+using IP_Web.Domain.Report.WebExtension.Interface;
 
 namespace OpenData.Controllers.Report.Teahcer
 {

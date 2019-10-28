@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Infrastructure.WebExtension.Form.FormModel.Report.Interface
+namespace IP_Web.Domain.Report.WebExtension.Interface
 {
     public interface IReadOnlyReportModel<T> : IFormData<T>, IReadOnlyReportInfo, IFormDataRequest
     {
