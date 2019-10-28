@@ -19,9 +19,9 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription) ,
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root,"學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
-                new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root,"當學年度總量內核定新生招生名額(A)：","係指經教育部總量內核定當學年度【全校新生招生名額】，不包括各類外加名額。"),
-                new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root,"當學年度新生保留入學資格人數(B)：","係指當學年度應入學就讀新生，可能因服兵役或其他…等特殊情況向學校申請【保留入學資格者】，並以【全校】呈現；惟學生若屬於前學年度申請保留入學資格者，則不採計。"),
-                new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root,"當學年度總量內新生招生核定名額之實際註冊人數(C) ：","")
+                new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root,"當學年度全校總量內核定新生招生名額(A)：","係指經教育部總量內核定當學年度【全校新生招生名額】，不包括各類外加名額。"),
+                new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root,"當學年度全校新生保留入學資格人數(B)：","係指當學年度應入學就讀新生，可能因服兵役或其他…等特殊情況向學校申請【保留入學資格者】，並以【全校】呈現；惟學生若屬於前學年度申請保留入學資格者，則不採計。"),
+                new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root,"當學年度全校總量內新生招生核定名額之實際註冊人數(C) ：","")
                 .AddSubDefinition(10,DefinitionNodeType.Sub,"1. 係指學校每年10月15日填報教育部總量內核定當學年度新生招生名額之【全校完成實際註冊程序之人數】，包括完成註冊之新生休學人數，但不包括各類外加名額人數、退學學生、當學年度新生保留入學資格者及前學年度新生保留入學資格之復學者。")
                 .AddSubDefinition(11,DefinitionNodeType.Sub,"2. 本表「實際註冊人數(C)」應≦「總量內核定當學年度新生招生名額(A)」，惟實際註冊人數若有經教育部核定「增額錄取」時，該校「實際註冊人數(C)」得>「總量內核定當學年度新生招生名額(A)」。"),
                 new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root,"當學年度全校境外(新生)學生實際註冊人數(D)(107學年度新增)：","")
