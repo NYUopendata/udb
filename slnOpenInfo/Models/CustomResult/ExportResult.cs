@@ -32,13 +32,12 @@ namespace OpenData.Models.CustomResult
 
         public ExportResult()
         {
-
         }
 
-        public void  DataTabletoExcel(System.Data.DataTable dt, string path, string Table_Name, string[] sheet_header, string[] Statistical, string Export_Type)
+        public void DataTabletoExcel(System.Data.DataTable dt, string path, string Table_Name, string[] sheet_header, string[] Statistical, string Export_Type)
         {
             var ExcelField = sheet_header;
-            int  iStats_Row = 0, iStart_Row = 0, iEnds_Row = 0;
+            int iStats_Row = 0, iStart_Row = 0, iEnds_Row = 0;
 
             GemBox.Spreadsheet.SpreadsheetInfo.SetLicense("E7OS-F3X9-PM5N-QB5W");
             ExcelFile obj_Exel = new ExcelFile();
@@ -52,21 +51,20 @@ namespace OpenData.Models.CustomResult
             //設定表頭欄位名稱
             for (int i = 1; i < ExcelField.Length; i++)
             {
-
                 obj_Worksheet.Cells[1, i - 1].Value = ExcelField[i];
             }
             //凍結窗格Freeze or Split Panes
             obj_Worksheet.Panes = new WorksheetPanes(PanesState.Frozen, 0, 2, "A3", PanePosition.BottomLeft);
 
-            //表冊詳細名稱[0,欄位數量]                   
+            //表冊詳細名稱[0,欄位數量]
             CellRange trange = obj_Worksheet.Cells.GetSubrangeAbsolute(0, 0, 0, dt.Columns.Count - 1);
             trange.Value = ExcelField[0];
             trange.Merged = true;
             trange.Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
 
-            ////設定欄位名稱 
+            ////設定欄位名稱
             //for (int i = 0; i < ExcelField.Length; i++)
-            //{                                  
+            //{
             //    obj_Worksheet.Cells[0, i].Value = ExcelField[i];
             //    iEnd_Row = i;
             //}
@@ -81,18 +79,16 @@ namespace OpenData.Models.CustomResult
             //插入一列空白列 (無效)
             //obj_Worksheet.Rows[iEnd_Row + 1].InsertEmpty(1);
 
-
-            //統計說明開始行 表總數+2行         
+            //統計說明開始行 表總數+2行
             iStats_Row = dt.Rows.Count + 2;
             iEnds_Row = dt.Rows.Count + 2;
 
             //for (int i = 0; i < Statistical.Length; i++)
             //{
             //    //列是變動值
-            //    iStart_Row = iStats_Row + i;        
-            //    obj_Worksheet.Cells[iStart_Row, 0].Value = Statistical[i];             
+            //    iStart_Row = iStats_Row + i;
+            //    obj_Worksheet.Cells[iStart_Row, 0].Value = Statistical[i];
             //}
-
 
             //丟Fun_Statistical 函式取得該表統計說明 ex.sSheet_Field[0]=學1-1
             //arStats_Items = Fun_Statistical(sSheet_Field[0]);
@@ -101,9 +97,9 @@ namespace OpenData.Models.CustomResult
             {
                 //列是變動值
                 iStart_Row = iStats_Row + i;
-                int iEnds_Colum = dt.Columns.Count-1;
+                int iEnds_Colum = dt.Columns.Count - 1;
 
-                //合併儲存格                   
+                //合併儲存格
                 CellRange range = obj_Worksheet.Cells.GetSubrangeAbsolute(iStart_Row, 0, iStart_Row, iEnds_Colum);
                 range.Value = arStats_Items[i];
                 range.Merged = true;
@@ -112,29 +108,21 @@ namespace OpenData.Models.CustomResult
                 range.Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
                 range.Style.WrapText = true;
 
-
-                ////表頭首欄儲存格                   
+                ////表頭首欄儲存格
                 //CellRange headrange = obj_Worksheet.Cells.GetSubrangeAbsolute(0, 0, 0, dt.Columns.Count);
                 //headrange.Value = ExcelField[1];
                 //headrange.Merged = true;
-
-
-
 
                 //自動欄寬
                 int columnCount = obj_Worksheet.CalculateMaxUsedColumns();
                 for (int columnIndex = 0; columnIndex < columnCount; ++columnIndex)
                     obj_Worksheet.Columns[columnIndex].AutoFit();
 
-
                 //style
                 //CellRange cr = obj_Worksheet.Cells.GetSubrangeAbsolute(0, 0, 0, iEnds_Row - 2);
                 //cr = obj_Worksheet.Cells.GetSubrange("I2", "L8");
 
                 //cr = obj_Exel.Worksheets[0].Cells.GetSubrange("F10:J16");
-
-
-
 
                 for (int xlCol = 0; xlCol < dt.Columns.Count; xlCol++)
                 {
@@ -155,7 +143,6 @@ namespace OpenData.Models.CustomResult
                         {
                             obj_Worksheet.Cells[xlRow + 1, xlCol].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(255, 255, 255));
                         }
-
                         else if (xlRow == 1)
                         {
                             obj_Worksheet.Cells[xlRow, xlCol].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(194, 230, 153));
@@ -183,10 +170,8 @@ namespace OpenData.Models.CustomResult
                     }
                 }
             }
-            ExportFile= obj_Exel;
+            ExportFile = obj_Exel;
         }
-
-
 
         public override void ExecuteResult(ControllerContext context)
         {
@@ -207,8 +192,6 @@ namespace OpenData.Models.CustomResult
             }
 
             this.ExportExcelEventHandler(context);
-
-
         }
 
         /// <summary>
@@ -251,7 +234,6 @@ namespace OpenData.Models.CustomResult
                     var e = string.Format("EntityToExcel It takes {0}", s.Elapsed.ToString());
                     Trace.WriteLine(e);
                     s.Reset();
-                
 
                     // Add all DataTables in the DataSet as a worksheets
                     using (var memoryStream = new MemoryStream())
@@ -259,18 +241,17 @@ namespace OpenData.Models.CustomResult
                         ExportFile.Save(memoryStream, FileType);
 
                         string handle = Guid.NewGuid().ToString();
-                        HttpContext.Current.Session[handle]  = memoryStream.ToArray();
+                        HttpContext.Current.Session[handle] = memoryStream.ToArray();
 
                         //workbook.SaveAs(memoryStream);
                         //memoryStream.WriteTo(context.HttpContext.Response.OutputStream);
                         //context.HttpContext.Response.BinaryWrite(memoryStream.ToArray());
                         memoryStream.Close();
                     }
-                   
+
                     context.HttpContext.Response.Flush();
                     context.HttpContext.Response.End();
                 }
-                
             }
             catch (Exception ex)
             {
@@ -279,7 +260,7 @@ namespace OpenData.Models.CustomResult
         }
     }
 
-    public class ExportExcekResult<T> :  FileResult
+    public class ExportExcekResult<T> : FileResult
     {
         public string SheetName { get; set; }
         public string FileName { get; set; }
@@ -294,6 +275,7 @@ namespace OpenData.Models.CustomResult
         public IEnumerable<T> EntityData { get; set; }
 
         public ExcelFile ExportFile { get; set; }
+
         public ExportExcekResult(string contentType) : base(contentType)
         {
         }
@@ -326,19 +308,16 @@ namespace OpenData.Models.CustomResult
                 memoryStream.Close();
             }
             //do your stuff here
-          
-            }
         }
-
-
+    }
 
     public static class GenerateExcel
     {
-        public static ExcelFile EntityToExcel<T>(this IEnumerable<T> enum_Object, string[] sheet_header,string[] columnList, string Table_Name, string[] Statistical)
+        public static ExcelFile EntityToExcel<T>(this IEnumerable<T> enum_Object, string[] sheet_header, string[] columnList, string Table_Name, string[] Statistical)
         {
             var ExcelField = sheet_header;
             int iStats_Row = 0, iStart_Row = 0, iEnds_Row = 0;
-			var strLength = 0;
+            var strLength = 0;
 
             GemBox.Spreadsheet.SpreadsheetInfo.SetLicense("EUZ7-XW8V-BDKD-ROCW");
             ExcelFile obj_Exel = new ExcelFile();
@@ -353,7 +332,7 @@ namespace OpenData.Models.CustomResult
                 propertyIndices.Add(i - 1);
             }
             ///表冊詳細名稱合併欄位
-            CellRange trange = obj_Worksheet.Cells.GetSubrangeAbsolute(0, 0, 0, columnList.Length-1);
+            CellRange trange = obj_Worksheet.Cells.GetSubrangeAbsolute(0, 0, 0, columnList.Length - 1);
             trange.Value = ExcelField[0];
             trange.Merged = true;
             trange.Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
@@ -363,160 +342,155 @@ namespace OpenData.Models.CustomResult
             //obj_Worksheet.Rows[1].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(194, 230, 153));
             int currentRow = 2;
 
-
             Stopwatch s = new Stopwatch();
             s.Start();
-			#region 資料列
-			
-			foreach (T tRow in enum_Object)
-			{
-				//PropertyInfo[] properties = tRow.GetType().GetProperties();
-				int currentColumn = 0;
 
-				try
-				{
-					foreach (string column in columnList)
-					{					
-						obj_Worksheet.Rows[currentRow].Cells[currentColumn].Value = tRow.GetType().InvokeMember(column, BindingFlags.GetProperty, null, tRow, null);
-						//外框 xlRow從[1,0] 開始因有表冊名與表頭欄位
-						obj_Worksheet.Cells[currentRow, currentColumn].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
-												
-						
-						Int64 cellValue;
-						decimal dotcellValue;
-						var cell="";//20180427 加入改判斷cellvalue 值，因null異常
+            #region 資料列
 
-						if (obj_Worksheet.Cells[currentRow, currentColumn].Value is null)
-						{
-							cell = "";
-						}
-						else
-						{
-							cell = obj_Worksheet.Cells[currentRow, currentColumn].Value.ToString();
+            foreach (T tRow in enum_Object)
+            {
+                //PropertyInfo[] properties = tRow.GetType().GetProperties();
+                int currentColumn = 0;
 
-							//若為燈號欄位將cell值轉換顏色
-							if (column.IndexOf("LIGHT") > 0)
-							{
-								var color = cell; //ex:color = "blue";								
-								obj_Worksheet.Cells[currentRow, currentColumn].Value = "●";
-								obj_Worksheet.Cells[currentRow, currentColumn].Style.Font.Color = Color.FromName(color);
-							}							
-						}
+                try
+                {
+                    foreach (string column in columnList)
+                    {
+                        obj_Worksheet.Rows[currentRow].Cells[currentColumn].Value = tRow.GetType().InvokeMember(column, BindingFlags.GetProperty, null, tRow, null);
+                        //外框 xlRow從[1,0] 開始因有表冊名與表頭欄位
+                        obj_Worksheet.Cells[currentRow, currentColumn].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
 
-						////自動欄寬
-						//strLength = cell.Length;
-						//if (strLength > 80)
-						//{
-						//	obj_Worksheet.Columns[currentColumn].AutoFit(strLength, obj_Worksheet.Rows[currentRow], obj_Worksheet.Rows[obj_Worksheet.Rows.Count]);
-						//}
+                        Int64 cellValue;
+                        decimal dotcellValue;
+                        var cell = "";//20180427 加入改判斷cellvalue 值，因null異常
 
+                        if (obj_Worksheet.Cells[currentRow, currentColumn].Value is null)
+                        {
+                            cell = "";
+                        }
+                        else
+                        {
+                            cell = obj_Worksheet.Cells[currentRow, currentColumn].Value.ToString();
 
-						if (Int64.TryParse(cell, out cellValue))
-							obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0";
-						//處理千分位
-						else
-						{
-							if (decimal.TryParse(cell, out dotcellValue))
-							{
-								if (sheet_header[currentColumn + 1].Contains("千元"))
-								{									
-									obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.000#####";
-								}
+                            //若為燈號欄位將cell值轉換顏色
+                            if (column.IndexOf("LIGHT") > 0)
+                            {
+                                var color = cell; //ex:color = "blue";
+                                obj_Worksheet.Cells[currentRow, currentColumn].Value = "●";
+                                obj_Worksheet.Cells[currentRow, currentColumn].Style.Font.Color = Color.FromName(color);
+                            }
+                        }
 
-								else if (sheet_header[0].Contains("國立學校財務相關比率") /*|| sheet_header[0].Contains("私立學校財務相關比率")*/)
-								{
-									if (sheet_header[currentColumn + 1].Contains("比率"))
-									{
-										obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.#####";
-										obj_Worksheet.Cells[currentRow, currentColumn].Value = obj_Worksheet.Cells[currentRow, currentColumn].Value + "%";
-									}
+                        ////自動欄寬
+                        //strLength = cell.Length;
+                        //if (strLength > 80)
+                        //{
+                        //	obj_Worksheet.Columns[currentColumn].AutoFit(strLength, obj_Worksheet.Rows[currentRow], obj_Worksheet.Rows[obj_Worksheet.Rows.Count]);
+                        //}
 
-								}
+                        if (Int64.TryParse(cell, out cellValue))
+                            obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0";
+                        //處理千分位
+                        else
+                        {
+                            if (decimal.TryParse(cell, out dotcellValue))
+                            {
+                                if (sheet_header[currentColumn + 1].Contains("千元"))
+                                {
+                                    obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.000#####";
+                                }
+                                else if (sheet_header[0].Contains("國立學校財務相關比率") /*|| sheet_header[0].Contains("私立學校財務相關比率")*/)
+                                {
+                                    if (sheet_header[currentColumn + 1].Contains("比率"))
+                                    {
+                                        obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.#####";
+                                        obj_Worksheet.Cells[currentRow, currentColumn].Value = obj_Worksheet.Cells[currentRow, currentColumn].Value + "%";
+                                    }
+                                }
+                                else
+                                {
+                                    if (dotcellValue.ToString().Contains(".00"))
+                                    {
+                                        obj_Worksheet.Rows[currentRow].Cells[currentColumn].Value = Convert.ToInt32(dotcellValue);
+                                        obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0";
+                                    }
+                                    else
+                                        obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.#####";
 
-								else
-								{
-									if (dotcellValue.ToString().Contains(".00"))
-									{
-										obj_Worksheet.Rows[currentRow].Cells[currentColumn].Value = Convert.ToInt32(dotcellValue);
-										obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0";
-									}
-									else
-										obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.#####";
+                                    // var xxs =obj_Worksheet.Cells[currentRow, currentColumn].Value.ToString();
+                                }
+                            }
+                        }
+                        //偶數行換色與積數行換色
+                        if (currentRow % 2 == 0)
+                        {
+                            obj_Worksheet.Cells[currentRow, currentColumn].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(255, 255, 204));
+                        }
+                        else
+                        {
+                            obj_Worksheet.Cells[currentRow, currentColumn].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(255, 255, 255));
+                        }
+                        //固定欄寬
+                        int iColText = obj_Worksheet.Columns[currentColumn].Width;
+                        int iColSize = 35 * 256;
+                        int iColLSize = 110 * 256;
 
-									// var xxs =obj_Worksheet.Cells[currentRow, currentColumn].Value.ToString();
-								}
+                        if (iColText > iColLSize)
+                        {
+                            obj_Worksheet.Columns[currentColumn].Width = 110 * 256;
+                            obj_Worksheet.Columns[currentColumn].Style.WrapText = true;
+                        }
+                        else if (iColText > iColSize && iColText < iColLSize)
+                        {
+                            obj_Worksheet.Columns[currentColumn].Width = 35 * 256;
+                            obj_Worksheet.Columns[currentColumn].Style.WrapText = true;
+                        }
 
-							}
-						}
-						//偶數行換色與積數行換色
-						if (currentRow % 2 == 0)
-						{
-							obj_Worksheet.Cells[currentRow, currentColumn].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(255, 255, 204));
-						}
-						else
-						{
-							obj_Worksheet.Cells[currentRow, currentColumn].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(255, 255, 255));
-						}
-						//固定欄寬
-						int iColText = obj_Worksheet.Columns[currentColumn].Width;
-						int iColSize = 35 * 256;
-						int iColLSize = 110 * 256;
+                        currentColumn++;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    var result = ex.Message.ToString();
+                }
 
-						if (iColText > iColLSize)
-						{
-							obj_Worksheet.Columns[currentColumn].Width = 110 * 256;
-							obj_Worksheet.Columns[currentColumn].Style.WrapText = true;
-						}
-						else if (iColText > iColSize && iColText < iColLSize)
-						{
-							obj_Worksheet.Columns[currentColumn].Width = 35 * 256;
-							obj_Worksheet.Columns[currentColumn].Style.WrapText = true;
-						}
+                currentRow++;
+            }
 
-						currentColumn++;
+            #endregion 資料列
 
-					}
-				}
-				catch (Exception ex)
-				{
-					var result = ex.Message.ToString();
-
-				}
-				
-				currentRow++;
-			}
-
-			#endregion
-
-			//int columnCount = obj_Worksheet.CalculateMaxUsedColumns();
-			//for (int i = 0; i < columnCount; i++)
-			//    obj_Worksheet.Columns[i].AutoFit(1, obj_Worksheet.Rows[1], obj_Worksheet.Rows[obj_Worksheet.Rows.Count - 1]);
-			s.Stop();
+            //int columnCount = obj_Worksheet.CalculateMaxUsedColumns();
+            //for (int i = 0; i < columnCount; i++)
+            //    obj_Worksheet.Columns[i].AutoFit(1, obj_Worksheet.Rows[1], obj_Worksheet.Rows[obj_Worksheet.Rows.Count - 1]);
+            s.Stop();
             var e = string.Format("Worksheet Create Row It takes {0}", s.Elapsed.ToString());
             Trace.WriteLine(e);
             s.Reset();
             iStats_Row = enum_Object.Count() + 2;
             iEnds_Row = enum_Object.Count() + 2;
+
             #region 統計說明
+
             string[] arStats_Items = Statistical;
             for (int i = 0; i < arStats_Items.Length; i++)
             {
                 //列是變動值
                 iStart_Row = iStats_Row + i;
-                int iEnds_Colum = columnList.Length-1;
+                int iEnds_Colum = columnList.Length - 1;
 
-                //合併儲存格                   
+                //合併儲存格
                 CellRange range = obj_Worksheet.Cells.GetSubrangeAbsolute(iStart_Row, 0, iStart_Row, iEnds_Colum);
-                range.Value = arStats_Items[i];
+                range.Value = arStats_Items[i].Replace("&", "");
                 range.Merged = true;
 
                 //邊線
                 range.Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
                 range.Style.WrapText = true;
-
             }
-                #endregion
-                return obj_Exel;
+
+            #endregion 統計說明
+
+            return obj_Exel;
         }
     }
 }
