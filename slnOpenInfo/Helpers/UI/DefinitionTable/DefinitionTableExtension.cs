@@ -69,7 +69,7 @@ namespace OpenData.Helpers.UI.DefinitionTable
 
                     if (item.DefinitionList.Count() == 0)
                     {
-                        ColumnTitle.InnerHtml = $"<p>{item.Title.Replace("：", "")}</p>";
+                        ColumnTitle.InnerHtml = TitleWordBreak(item.Title);
                         ColumnContent.InnerHtml = $"<p>{item.Content}{AttachedLink(item.AttachedName, item.AttachedLink) }</p>";
                         contentRow.InnerHtml += ColumnTitle.ToString();
                         contentRow.InnerHtml += ColumnContent.ToString();
@@ -78,7 +78,7 @@ namespace OpenData.Helpers.UI.DefinitionTable
                     {
                         var SubColumnTitle = new TagBuilder("td");
                         var SubColumnContent = new TagBuilder("td");
-                        SubColumnTitle.InnerHtml = $"<p>{item.Title.Replace("：", "")}</p>";
+                        SubColumnTitle.InnerHtml = TitleWordBreak(item.Title);
                         SubColumnContent.InnerHtml += WirteSubDefinition(item.DefinitionList);
                         contentRow.InnerHtml += SubColumnTitle.ToString();
                         contentRow.InnerHtml += SubColumnContent.ToString();
@@ -88,6 +88,22 @@ namespace OpenData.Helpers.UI.DefinitionTable
                 tableTag.InnerHtml += theadTag.ToString();
                 tableTag.InnerHtml += tbodyTag.ToString();
                 return hr2.ToString() + tableTag.ToString();
+            }
+
+            private string TitleWordBreak(string title)
+            {
+                string breakContent = string.Empty;
+                if (title.Contains("&"))
+                {
+                    string[] breakTitles = title.Split('&');
+                    foreach (string breaktitle in breakTitles)
+                    {
+                        breakContent += $"<p>{breaktitle.Replace("：", "")}</p>";
+                    }
+                }
+                else
+                    breakContent = $"<p>{title.Replace("：", "")}</p>";
+                return breakContent;
             }
 
             private string AttachedLink(string inner, string link) => AttachedLink("", "", inner, link);
