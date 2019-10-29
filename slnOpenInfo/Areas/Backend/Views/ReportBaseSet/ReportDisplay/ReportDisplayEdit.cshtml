@@ -1,4 +1,4 @@
-﻿@using IP_Web.ReportBase.FormModel
+﻿@using Infrastructure.WebExtension.Form.FormModel
 @using IP_Web.Service.ReportBase.ViewModel
 @model  FormModel<ReportDisplayViewModel>
 @{
@@ -8,7 +8,6 @@
 @section MainContent
 {
 
-
     <div class="panel panel-default">
         <div class="panel-heading">
             <h3 class="panel-title">@string.Format("{0}-修改", Model.Entity.REPORT_NAME)</h3>
@@ -17,7 +16,7 @@
 
             <ul class="nav nav-tabs">
                 <li class="active"><a data-toggle="tab" href="#home">@Model.FormName</a></li>
-                <li id="tabReportDisplayContact"><a class="tbs" data-toggle="tab" aria-expanded="true" data-info="stdlist"  href="#menu1">表冊聯絡窗口</a></li>
+                <li id="tabReportDisplayContact"><a class="tbs" data-toggle="tab" aria-expanded="true" data-info="stdlist" href="#menu1">表冊聯絡窗口</a></li>
                 <li id="tabReportOperator"><a class="tbs" data-toggle="tab" aria-expanded="true" data-info="stdaddedit" href="#menu2">表冊作業人員</a></li>
             </ul>
             <div class="tab-content">
@@ -99,22 +98,17 @@
                     }
                 </div>
 
-                    <div id="menu1" class="tab-pane fade">
-                        <div class="panel-body">
-                            @Html.Action("Index", "ReportDisplayContact", new { PrimaryKey = Model.Entity.REPORT_DISPLAY_KEY })
-                        </div>
-                    </div>
-                    <div id="menu2" class="tab-pane fade ">
-                        <div class="panel-body" >
-                            @Html.Action("Index", "ReportOperator", new { PrimaryKey = Model.Entity.REPORT_DISPLAY_KEY })
-                        </div>
+                <div id="menu1" class="tab-pane fade">
+                    <div class="panel-body">
+                        @Html.Action("Index", "ReportDisplayContact", new { PrimaryKey = Model.Entity.REPORT_DISPLAY_KEY })
                     </div>
                 </div>
-
-
-
-
-
+                <div id="menu2" class="tab-pane fade ">
+                    <div class="panel-body">
+                        @Html.Action("Index", "ReportOperator", new { PrimaryKey = Model.Entity.REPORT_DISPLAY_KEY })
+                    </div>
+                </div>
+            </div>
         </div>
         <div class="panel-footer">
             <div>

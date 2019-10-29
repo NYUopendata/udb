@@ -1,8 +1,8 @@
 ﻿@using OpenData.Helpers
 @using OpenData.Helpers.UI.Pagination
-@using IP_Web.ReportBase.FormModel
+@using Infrastructure.WebExtension.Form.FormModel
 @using IP_Web.Service.ReportBase.ViewModel
-@using IP_Web.ReportBase.DataRequest
+@using Infrastructure.WebExtension.Form
 @model FormModel<ReportDisplayViewModel>
 @{
     Layout = "~/Areas/Backend/Views/Shared/_LayoutGrid.cshtml";
@@ -44,42 +44,41 @@
 
         @foreach (var item in Model.DataList.ToList())
         {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.REPORT_ID)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.REPORT_NAME)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.REPORT_DESC)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.COLLECTION_TIME)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DISPLAY_ON_OPENDATA)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.REPORT_SEQ)
-            </td>
-            <td>
-                <div class="pull-right">
-                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", Model.ControllerName
-                  , routeValues:new FormDataRequest { PrimaryKey = item.REPORT_DISPLAY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-                   , htmlAttributes: new {@class = "btn btn-default" })
-                    &nbsp;
-                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-search'></span>", "Details", "Details", Model.ControllerName
-                   , routeValues: new FormDataRequest { PrimaryKey = item.REPORT_DISPLAY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-                   , htmlAttributes: new {@class = "btn btn-default" })
-                    &nbsp;
-                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete", Model.ControllerName
-                   , routeValues: new FormDataRequest { PrimaryKey = item.REPORT_DISPLAY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-                   , htmlAttributes: new { @class = "btn btn-danger" })
-
-                </div>
-            </td>
-        </tr>
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.REPORT_ID)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.REPORT_NAME)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.REPORT_DESC)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.COLLECTION_TIME)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DISPLAY_ON_OPENDATA)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.REPORT_SEQ)
+                </td>
+                <td>
+                    <div class="pull-right">
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", Model.ControllerName
+                      , routeValues: new FormDataRequest { PrimaryKey = item.REPORT_DISPLAY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
+                       , htmlAttributes: new { @class = "btn btn-default" })
+                        &nbsp;
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-search'></span>", "Details", "Details", Model.ControllerName
+                       , routeValues: new FormDataRequest { PrimaryKey = item.REPORT_DISPLAY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
+                       , htmlAttributes: new { @class = "btn btn-default" })
+                        &nbsp;
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete", Model.ControllerName
+                       , routeValues: new FormDataRequest { PrimaryKey = item.REPORT_DISPLAY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
+                       , htmlAttributes: new { @class = "btn btn-danger" })
+                    </div>
+                </td>
+            </tr>
         }
     </table>
 

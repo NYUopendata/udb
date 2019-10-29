@@ -1,4 +1,5 @@
-﻿@using IP_Web.ReportBase.Interface;
+﻿@using Infrastructure.WebExtension.Form.FormInfo.Interface
+@using Infrastructure.WebExtension.Form.DataRequest.Interface
 @model IEditFormInfo
 @{
     Layout = "~/Areas/Backend/Views/Shared/AdminLayout.cshtml";
@@ -6,17 +7,15 @@
 @section MainContent
 {
 
-
     @{ IFormDataRequest DataRequest = (IFormDataRequest)Model; }
     @*@using (Ajax.BeginForm("Filter", new AjaxOptions { HttpMethod = "Post", UpdateTargetId = "replacetarget", InsertionMode = InsertionMode.Replace }))
         {*@
-    @if (Model.FilterForm!="")
+    @if (Model.FilterForm != "")
     {
         @Html.Partial(Model.FilterForm, Model)
     }
 
     @*}*@
-
 
     @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
     @Html.HiddenFor(p => DataRequest.PageNumber, new { id = "PageNumber" })

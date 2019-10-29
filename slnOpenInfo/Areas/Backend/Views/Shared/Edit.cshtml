@@ -1,21 +1,21 @@
-﻿@using IP_Web.ReportBase.Interface;
+﻿@using Infrastructure.WebExtension.Form.FormInfo.Interface
 @model IEditFormInfo
 @{
     //Layout = "~/Views/Shared/AdminLayout.cshtml";
     ViewBag.Title = "Edit";
 }
-@using (Html.BeginForm(null, null, FormMethod.Post, new { id = string.Format("{0}form",Model.EditForm) }))
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = string.Format("{0}form", Model.EditForm) }))
 {
-<div class="modal-header">
-    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-    <h4 class="modal-title" id="myModalLabel">修改</h4>
-</div>
-<div class="modal-body">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 class="modal-title" id="myModalLabel">修改</h4>
+    </div>
+    <div class="modal-body">
         @Html.AntiForgeryToken()
         @Html.Partial(Model.EditForm, Model)
-</div>
-<div class="modal-footer">
-    <button class="btn" type="button" data-dismiss="modal">取消</button>
-    <input class="btn btn-primary" type="submit" value="確認修改" />
-</div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn" type="button" data-dismiss="modal">取消</button>
+        <input class="btn btn-primary" type="submit" value="確認修改" />
+    </div>
 }

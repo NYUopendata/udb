@@ -1,7 +1,6 @@
-﻿@using IP_Web.ReportBase.FormModel
+﻿@using Infrastructure.WebExtension.Form.FormModel
 @using IP_Web.Service.ReportVerification.ViewModel
 @model  FormModel<QaOpenDataStatAuditResultViewModel>
-
 
 <div class="form-horizontal">
     @Html.ValidationSummary(true, "", new { @class = "text-danger" })
@@ -23,6 +22,3 @@
         </div>
     </div>
 </div>
-
-
-

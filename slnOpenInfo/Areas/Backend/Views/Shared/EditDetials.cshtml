@@ -1,4 +1,4 @@
-﻿@using IP_Web.ReportBase.Interface
+﻿@using Infrastructure.WebExtension.Form.FormInfo.Interface
 @model IEditFormInfo
 @{
     //Layout = "~/Views/Shared/AdminLayout.cshtml";
@@ -22,19 +22,16 @@
                         @Html.AntiForgeryToken()
                         @Html.Partial(Model.EditForm, Model)
                     </div>
-
                 </div>
                 <div id="menu1" class="tab-pane fade">
                     <div class="panel-body">
-                        <div  id="replacetarget">
+                        <div id="replacetarget">
                             @{ Html.RenderAction("Index", "ComboBoxList", new { DATA_TYPE = "ACCOUNTING_ITEM" }); }
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
-
     </div>
     <div class="modal-footer">
         <button class="btn" type="button" data-dismiss="modal">取消</button>
