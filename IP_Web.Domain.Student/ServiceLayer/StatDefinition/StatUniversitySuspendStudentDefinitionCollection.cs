@@ -23,8 +23,8 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root,"學制班別：","係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"),
                 new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root,"性別：","係指學生性別【男、女】。"),
                 new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root,"在學學生數：","")
-                .AddSubDefinition(10,DefinitionNodeType.Sub,"1.	本表105學年度之在學學生人數係以學校當學年度上、下學期各該系(所)有實質休學生人數者，始呈現該系(所)當學年之學生人數。")
-                .AddSubDefinition(11,DefinitionNodeType.Sub,"2.	本表106學年度起在學學生人數，係以各該系(所)當學年上學期(10月15日)正式學籍之在學學生【男、女】數，包括本國籍學生、僑生、外國學生(含雙聯學制學生)、大陸地區來台就讀之學位生等；但不包括選讀生、休退學生、學分班、交換生(非學位生)、保留入學資格或無學籍學生等。"),
+                .AddSubDefinition(10,DefinitionNodeType.Sub,"1.	本表105學年度之在學學生人數係以學校當學年度上、下學期各該學制班別有實質休學生人數者，始呈現該系(所)當學年之學生人數。")
+                .AddSubDefinition(11,DefinitionNodeType.Sub,"2.	本表106學年度起在學學生人數，係以各該學制班別當學年上學期(10月15日)正式學籍之在學學生【男、女】數，包括本國籍學生、僑生、外國學生(含雙聯學制學生)、大陸地區來台就讀之學位生等；但不包括選讀生、休退學生、學分班、交換生(非學位生)、保留入學資格或無學籍學生等。"),
                 new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root,"學期內新辦理休學人數：","")
                 .AddSubDefinition(13,DefinitionNodeType.Sub,"1.	學期內新辦理休學人數：係指於資料蒐集之學期內新申辦之休學人數，不包括本學期提出繼續休學者。")
                 .AddSubDefinition(14,DefinitionNodeType.Sub,"2.  學期內新辦理休學人數之各類因素如下：")

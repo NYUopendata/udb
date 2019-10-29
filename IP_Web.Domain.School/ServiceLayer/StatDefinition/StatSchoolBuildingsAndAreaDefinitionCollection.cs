@@ -25,7 +25,7 @@ namespace IP_Web.Domain.School.ServiceLayer.StatDefinition
                 .AddSubDefinition(8,DefinitionNodeType.Sub,"1.  係指【可使用校地、無法使用校地】面積，並以現有使用面積列計，包括租借入者，不包括租借出者。")
                 .AddSelectedSubDefinition("校地面積總計：-8",9,DefinitionNodeType.Sub,"(1) 可使用校地：係指可使用校地之面積應等於校舍佔地面積(指建築物之地基)、運動場地(以露天者為限)、其他校地(花圃、空地、道路、未興建之空地，露天停車場等)之面積相加。")
                 .AddSelectedSubDefinition("校地面積總計：-8",10,DefinitionNodeType.Sub,"(2) 無法使用校地：係指山坡地….等。")
-                .AddSubDefinition(11,DefinitionNodeType.Sub,"2.	係指學校向日間學士班以下之「本國籍學生」收取【學費】收費基準；「學費」係指與教學活動直接相關，用以支付學校教學、訓輔、研究、人事所需之費用，不包括境外學生之學費收費基準。")
+                .AddSubDefinition(11,DefinitionNodeType.Sub,"2.	本表資料不包括學校附設醫院、農林畜牧作業組織(例如附設醫院、附設農場、附設林場)之場地及建築。")
                 .AddSubDefinition(12,DefinitionNodeType.Sub,"3.  本統計以「平方公尺」為統計單位。"),
                 new OpenDataDefinition().BuildRootNode(13, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「校2. 校地校舍面積明細表」、【教育部技職司技專校院校務資料庫】之「表8-5校地校舍面積統計表」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。" ),
             };

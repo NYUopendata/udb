@@ -30,9 +30,12 @@ namespace IP_Web.Domain.Research.ServiceLayer.StatDefinition
                 .AddSubDefinition(14,DefinitionNodeType.Sub,"4.	不須繳交科發基金：此類智慧財產權衍生運用收入(研發成果收入)不受「政府科學技術研究發展成果歸屬及運用辦法」約束，不須繳交科發基金。")
                 .AddSubDefinition(15,DefinitionNodeType.Sub,"5.	不包括科技部發明專利之補助經費、發明專利之獎勵金、技術移轉獎勵金、績優技術移轉中心之獎助。")
                 .AddSubDefinition(16,DefinitionNodeType.Sub,"6.	非以現金作為智慧財產移轉之回饋者，依會計上可認列金額或習慣為準。例如：")
-                .AddSelectedSubDefinition("專利、新品質、授權件數：-16",17,DefinitionNodeType.Sub,"(1) 股票：先認定市場公開交易價格，其次為面值。")
-                .AddSelectedSubDefinition("專利、新品質、授權件數：-16",18,DefinitionNodeType.Sub,"(2) 土地：公告價格或專責機構(例如專業房地產仲介公司)認列價格。")
-                .AddSelectedSubDefinition("專利、新品質、授權件數：-16",19,DefinitionNodeType.Sub,"(3) 產品：學校會計上認列價格或公開售價。"),
+                .AddSubDefinition(17,DefinitionNodeType.Sub,"(1) 股票：先認定市場公開交易價格，其次為面值。")
+                .AddSubDefinition(18,DefinitionNodeType.Sub,"(2) 土地：公告價格或專責機構(例如專業房地產仲介公司)認列價格。")
+                .AddSubDefinition(19,DefinitionNodeType.Sub,"(3) 產品：學校會計上認列價格或公開售價。"),
+                //.AddSelectedSubDefinition("專利、新品質、授權件數：-16",17,DefinitionNodeType.Sub,"(1) 股票：先認定市場公開交易價格，其次為面值。")
+                //.AddSelectedSubDefinition("專利、新品質、授權件數：-16",18,DefinitionNodeType.Sub,"(2) 土地：公告價格或專責機構(例如專業房地產仲介公司)認列價格。")
+                //.AddSelectedSubDefinition("專利、新品質、授權件數：-16",19,DefinitionNodeType.Sub,"(3) 產品：學校會計上認列價格或公開售價。"),
                 new OpenDataDefinition().BuildRootNode(20, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「研13.各種智慧財產權衍生運用總金額表」、【教育部技職司技專校院校務資料庫】之「表14-5.各種智慧財產權衍生運用總金額表」提供，並以每年3月統計前一年度資料為主。" ),
                 new OpenDataDefinition().BuildRootNode(21, DefinitionNodeType.Root,"備註 ：","本表之各項金額數據以新臺幣「元」為統計單位。" ),
             };

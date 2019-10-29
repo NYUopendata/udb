@@ -23,7 +23,7 @@ namespace IP_Web.Domain.School.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root, "申請學校宿舍人數(A)：","係指具備正式學籍之全體學生正式向學校提出【申請學校宿舍之人數】。"),
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root, "學生實際住宿情形：","")
                 .AddSubDefinition(8,DefinitionNodeType.Root,"實際住宿學生人數-自有宿舍住宿人數(B)學生租賃宿舍住宿人數(C) ：")
-                .AddSubDefinition(9,DefinitionNodeType.Sub,"1.學生實際住宿情形：係指學校提供全體學生實際住學校【自有宿舍、租賃宿舍】之人數。")
+                .AddSubDefinition(9,DefinitionNodeType.Sub,"1.學生實際住宿情形：係指學校提供全體學生實際住學校之人數。包括【自有宿舍住宿人數(B)、學生租賃宿舍住宿人數(C)】等。")
                 .AddSubDefinition(10,DefinitionNodeType.Sub,"2.	學校宿舍類別，包括【自有宿舍、租賃宿舍】等類：")
                 .AddSelectedSubDefinition("學生實際住宿情形：-10",11,DefinitionNodeType.Sub,"(1)	學校自有宿舍：包括校內非BOT；校內BOT等類別，其中「校內BOT宿舍」係指依促參法規定學校委託民間興建營運之學生宿舍。")
                 .AddSelectedSubDefinition("學生實際住宿情形：-10",12,DefinitionNodeType.Sub,"(2)	學校租賃宿舍：係指學校向外機構承租宿舍(如學校向台糖、國泰建設、民間業主等承租建築提供給學生住宿)。"),
