@@ -27,13 +27,13 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSubDefinition(10,DefinitionNodeType.Sub,"1. 係指學校每年10月15日填報教育部總量內核定當學年度新生招生名額之【各學制班別完成實際註冊程序之人數】，包括完成註冊之新生休學人數，但不包括各類外加名額人數、退學學生、當學年度新生保留入學資格者及前學年度新生保留入學資格之復學者。")
                 .AddSubDefinition(11,DefinitionNodeType.Sub,"2. 本表「實際註冊人數(C)」應≦「總量內核定當學年度新生招生名額(A)」，惟實際註冊人數若有經教育部核定「增額錄取」時，該校「實際註冊人數(C)」得>「總量內核定當學年度新生招生名額(A)」。"),
                 new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root,"各學制境外(新生)學生實際註冊人數（D）(107學年度新增)：","")
-                .AddSubDefinition(13,DefinitionNodeType.Sub,"1.	係指學校每年10月15日完成實際註冊之正式學籍之各學制班別【外國學生；僑生；港澳生；大陸地區學生】等境外(新生)學生人數：")
-                .AddSelectedSubDefinition("當學年度各學制境外(新生)學生實際註冊人數（D）(107學年度新增)：-13",14,DefinitionNodeType.Sub,"(1) 外國學生：係指符合「外國學生來臺就學辦法」入學並具正式學籍之外國學生。")
-                .AddSelectedSubDefinition("當學年度各學制境外(新生)學生實際註冊人數（D）(107學年度新增)：-13",15,DefinitionNodeType.Sub,"(2) 僑生：係指符合「僑生回國就學及輔導辦法」入學並具正式學籍之僑生。")
-                .AddSelectedSubDefinition("當學年度各學制境外(新生)學生實際註冊人數（D）(107學年度新增)：-13",16,DefinitionNodeType.Sub,"(3) 港澳生：係指依「香港澳門居民來臺就學辦法」入學並具正式學籍之港澳學生。")
-                .AddSelectedSubDefinition("當學年度各學制境外(新生)學生實際註冊人數（D）(107學年度新增)：-13",17,DefinitionNodeType.Sub,"(4) 大陸地區來臺學生：係指依「大陸地區人民來臺就讀專科以上學校辦法」入學並具正式學籍之大陸地區學生。")
+                .AddSubDefinition(13,DefinitionNodeType.Sub,"1.係指學校每年10月15日完成實際註冊之正式學籍之各學制班別【外國學生；僑生；港澳生；大陸地區學生】等境外(新生)學生人數：")
+                .AddSelectedSubDefinition("1.係指學校每年10月15日完成實際註冊之正式學籍之各學制班別【外國學生；僑生；港澳生；大陸地區學生】等境外(新生)學生人數：-13",14,DefinitionNodeType.Sub,"(1) 外國學生：係指符合「外國學生來臺就學辦法」入學並具正式學籍之外國學生。")
+                .AddSelectedSubDefinition("1.係指學校每年10月15日完成實際註冊之正式學籍之各學制班別【外國學生；僑生；港澳生；大陸地區學生】等境外(新生)學生人數：-13",15,DefinitionNodeType.Sub,"(2) 僑生：係指符合「僑生回國就學及輔導辦法」入學並具正式學籍之僑生。")
+                .AddSelectedSubDefinition("1.係指學校每年10月15日完成實際註冊之正式學籍之各學制班別【外國學生；僑生；港澳生；大陸地區學生】等境外(新生)學生人數：-13",16,DefinitionNodeType.Sub,"(3) 港澳生：係指依「香港澳門居民來臺就學辦法」入學並具正式學籍之港澳學生。")
+                .AddSelectedSubDefinition("1.係指學校每年10月15日完成實際註冊之正式學籍之各學制班別【外國學生；僑生；港澳生；大陸地區學生】等境外(新生)學生人數：-13",17,DefinitionNodeType.Sub,"(4) 大陸地區來臺學生：係指依「大陸地區人民來臺就讀專科以上學校辦法」入學並具正式學籍之大陸地區學生。")
                 .AddSubDefinition(18,DefinitionNodeType.Sub,"2.	本欄資訊自107學年起新增公布「境外學生之實際註冊人數」，但不包括以「一般升學管道」就學之境外學生(外國學生、僑生、港澳生、大陸地區學生)，因其名額屬「總量內新生招生名額」者。"),
-                new OpenDataDefinition().BuildRootNode(19,DefinitionNodeType.Root,"當學年度各學制新生註冊率(%)E=〔(C+D)/(A-B+D)〕*100％：","")
+                new OpenDataDefinition().BuildRootNode(19,DefinitionNodeType.Root,"當學年度各學制新生註冊率(%)&E=〔(C+D)/(A-B+D)〕*100％：","")
                 .AddSubDefinition(20,DefinitionNodeType.Sub,"1.	本表106學年以前各學制班別新生註冊率：係指學校【各學制班別新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)／核定招生名額(不含各類外加名額人數、保留入學資格人數)】。")
                 .AddSubDefinition(21,DefinitionNodeType.Sub,"2.	本表107學年起學制班別新生註冊率：係指學校【各學制班別新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)+境外生實際註冊人數／核定招生名額(不含各類外加名額人數、保留入學資格人數)+境外生實際註冊人數】。")
                 .AddSubDefinition(22,DefinitionNodeType.Sub,"3. 若學校因「增額錄取」因素造成學校實際註冊人數高於核定招生名額，其註冊率超過100％者，將以100％呈現。"),

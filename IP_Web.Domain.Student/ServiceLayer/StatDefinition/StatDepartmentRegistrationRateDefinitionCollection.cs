@@ -27,7 +27,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(10,DefinitionNodeType.Root,"當學年度總量內新生招生核定名額之實際註冊人數(C) ：","")
                 .AddSubDefinition(11,DefinitionNodeType.Sub,"1.  係指學校每年10月15日填報教育部總量內核定當學年度新生招生名額之【完成實際註冊程序之人數】，包括完成註冊之新生休學人數，但不包括各類外加名額人數、退學學生、當學年度新生保留入學資格者及前學年度新生保留入學資格之復學者。")
                 .AddSubDefinition(12,DefinitionNodeType.Sub,"2.	本表「實際註冊人數(C)」應≦「總量內核定當學年度新生招生名額(A)」，惟實際註冊人數若有經教育部核定「增額錄取」時，該校「實際註冊人數(C)」得>「總量內核定當學年度新生招生名額(A)」。"),
-                new OpenDataDefinition().BuildRootNode(13,DefinitionNodeType.Root,"當學年度新生註冊率(%)D=〔C/(A-B)〕＊100％：","")
+                new OpenDataDefinition().BuildRootNode(13,DefinitionNodeType.Root,"當學年度新生註冊率(%)&D=〔C/(A-B)〕＊100％：","")
                 .AddSubDefinition(14,DefinitionNodeType.Sub,"1.  新生註冊率係指學校【新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)／核定招生名額(不含各類外加名額人數、保留入學資格人數)】，同一系科所，不論分組或分部資料，均合併計算。")
                 .AddSubDefinition(15,DefinitionNodeType.Sub,"2.  若學校因「增額錄取」因素造成學校實際註冊人數高於核定招生名額，其註冊率超過100％者，將以100％呈現。"),
                 new OpenDataDefinition().BuildRootNode(16,DefinitionNodeType.Root,"當學年度系所招生特色說明/招生特色說明資訊網：","為使學生、家長同時瞭解學校各學制及系科所特色，將一併呈現學校各學制及系科所【招生特色說明及其資訊網】等資訊。"),

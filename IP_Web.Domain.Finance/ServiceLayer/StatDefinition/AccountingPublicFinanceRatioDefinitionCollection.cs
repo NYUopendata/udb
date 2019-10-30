@@ -19,7 +19,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：","係指【國立】大學校院等分類。"),
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "基金名稱：","係指【基金名稱】。"),
-                new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root, "學雜費收入占總收入之比率(%)：","")
+                new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root, "學雜費收入占總收入比率(%)：","")
                 .AddSubDefinition(6,DefinitionNodeType.Sub,"學雜費收入占總收入比率＝學雜費收入／總收入")
                 .AddSubDefinition(7,DefinitionNodeType.Sub,"說明：學校收入來源中，仰賴學雜費收入之比率，比率愈高顯示學校越易受學生招生情形，影響整體收入。"),
                 new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root, "負債占總資產比率(%)：","")
@@ -31,7 +31,8 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 .AddSubDefinition(14,DefinitionNodeType.Sub,"說明：分析學校流動負債由流動性較高之流動資產償還之能力，此指標比流動比率更能體現償還短期債務能力，該比率愈高，對短期債權人較有保障。"),
                 new OpenDataDefinition().BuildRootNode(15,DefinitionNodeType.Root,"營運活動淨現金流量占流動負債比率(%)：","")
                 .AddSubDefinition(16,DefinitionNodeType.Sub,"營運活動淨現金占流動負債比率＝營運活動淨現金流量／流動負債")
-                .AddSubDefinition(17,DefinitionNodeType.Sub,"說明：現金是所有流動資產中流動性最高之科目，此比率是用於分析學校以營運業務產生現金賸餘償還流動負債之能力高低。該數據如果為負數，顯示學校營運活動產生現金短絀，償還流動負債另需仰賴投資活動或融資活動現金挹注。"),
+                .AddSubDefinition(17,DefinitionNodeType.Sub,"說明：現金是所有流動資產中流動性最高之科目，此比率是用於分析學校以營運業務產生現金賸餘償還流動負債之能力高低。" )
+                .AddSubDefinition(18,DefinitionNodeType.Sub,"該數據如果為負數，顯示學校營運活動產生現金短絀，償還流動負債另需仰賴投資活動或融資活動現金挹注。" ),
                 new OpenDataDefinition().BuildRootNode(18,DefinitionNodeType.Root, "備註：","")
                 .AddSubDefinition(19,DefinitionNodeType.Sub,"1. (註1)學雜費收入無須扣除學雜費減免。")
                 .AddSubDefinition(20,DefinitionNodeType.Sub,"2. 財務比率分析皆含附設實驗國民小學之數據。本表不包括臺北市立大學資訊。")

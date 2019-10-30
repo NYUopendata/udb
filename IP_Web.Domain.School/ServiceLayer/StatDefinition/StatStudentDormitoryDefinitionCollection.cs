@@ -22,16 +22,16 @@ namespace IP_Web.Domain.School.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root, "縣市別：","係指宿舍位處之所屬縣市別"),
                 new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root, "申請學校宿舍人數(A)：","係指具備正式學籍之全體學生正式向學校提出【申請學校宿舍之人數】。"),
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root, "學生實際住宿情形：","")
-                .AddSubDefinition(8,DefinitionNodeType.Root,"實際住宿學生人數-自有宿舍住宿人數(B)學生租賃宿舍住宿人數(C) ：")
-                .AddSubDefinition(9,DefinitionNodeType.Sub,"1.學生實際住宿情形：係指學校提供全體學生實際住學校之人數。包括【自有宿舍住宿人數(B)、學生租賃宿舍住宿人數(C)】等。")
-                .AddSubDefinition(10,DefinitionNodeType.Sub,"2.	學校宿舍類別，包括【自有宿舍、租賃宿舍】等類：")
-                .AddSelectedSubDefinition("學生實際住宿情形：-10",11,DefinitionNodeType.Sub,"(1)	學校自有宿舍：包括校內非BOT；校內BOT等類別，其中「校內BOT宿舍」係指依促參法規定學校委託民間興建營運之學生宿舍。")
-                .AddSelectedSubDefinition("學生實際住宿情形：-10",12,DefinitionNodeType.Sub,"(2)	學校租賃宿舍：係指學校向外機構承租宿舍(如學校向台糖、國泰建設、民間業主等承租建築提供給學生住宿)。"),
-                new OpenDataDefinition().BuildRootNode(13,DefinitionNodeType.Root, "學生校外租屋人數(D)(107學年度新增)：","係指學生自行於校外租賃房屋之人數。"),
-                new OpenDataDefinition().BuildRootNode(14,DefinitionNodeType.Root,"學校提供學生實際住宿之比率(%)E：","")
-                .AddSubDefinition(15,DefinitionNodeType.Sub,"1.本表106學年度學校提供學生實際住宿之比率(%)E：係指【學生實際住宿人數(B+C)】除以【申請學校宿舍人數(A)】。")
-                .AddSubDefinition(16,DefinitionNodeType.Sub,"2.本表107學年度學校提供學生實際住宿之比率(%)E：係指學校【學生實際住宿人數(B+C)】除以【學生實際住宿人數(B+C)+學生校外租屋人數(D)】。"),
-                new OpenDataDefinition().BuildRootNode(17, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「校5.學校學生住宿狀況表」、【教育部技職司技專校院校務資料庫】之「表4-9-2學校學生住宿狀況資料表」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。" ),
+                //.AddSubDefinition(8,DefinitionNodeType.Root,"實際住宿學生人數-自有宿舍住宿人數(B)學生租賃宿舍住宿人數(C) ：")
+                .AddSubDefinition(8,DefinitionNodeType.Sub,"1.學生實際住宿情形：係指學校提供全體學生實際住學校之人數。包括【自有宿舍住宿人數(B)、學生租賃宿舍住宿人數(C)】等。")
+                .AddSubDefinition(9,DefinitionNodeType.Sub,"2.	學校宿舍類別，包括【自有宿舍、租賃宿舍】等類：")
+                .AddSelectedSubDefinition("學生實際住宿情形：-10",10,DefinitionNodeType.Sub,"(1)	學校自有宿舍：包括校內非BOT；校內BOT等類別，其中「校內BOT宿舍」係指依促參法規定學校委託民間興建營運之學生宿舍。")
+                .AddSelectedSubDefinition("學生實際住宿情形：-10",11,DefinitionNodeType.Sub,"(2)	學校租賃宿舍：係指學校向外機構承租宿舍(如學校向台糖、國泰建設、民間業主等承租建築提供給學生住宿)。"),
+                new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root, "學生校外租屋人數(D)(107學年度新增)：","係指學生自行於校外租賃房屋之人數。"),
+                new OpenDataDefinition().BuildRootNode(13,DefinitionNodeType.Root,"學校提供學生實際住宿之比率(%)E：","")
+                .AddSubDefinition(14,DefinitionNodeType.Sub,"1.本表106學年度學校提供學生實際住宿之比率(%)E：係指【學生實際住宿人數(B+C)】除以【申請學校宿舍人數(A)】。")
+                .AddSubDefinition(15,DefinitionNodeType.Sub,"2.本表107學年度學校提供學生實際住宿之比率(%)E：係指學校【學生實際住宿人數(B+C)】除以【學生實際住宿人數(B+C)+學生校外租屋人數(D)】。"),
+                new OpenDataDefinition().BuildRootNode(16, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「校5.學校學生住宿狀況表」、【教育部技職司技專校院校務資料庫】之「表4-9-2學校學生住宿狀況資料表」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。" ),
             };
             AddVersion("Current", currentDefinitionList);
         }
