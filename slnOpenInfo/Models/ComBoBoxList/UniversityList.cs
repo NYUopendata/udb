@@ -99,6 +99,7 @@ namespace OpenData.Models.ComBoBoxList
 
 		public static List<HeipEduSystemViewModel> GetHeipEduSystemList()
         {
+            //二專(日間) 二專(進修) 五專 學士班(日間) 學士班(進修) 碩士班(日間) 碩士在職專班 博士班
             List<HeipEduSystemViewModel> HeipSystemList;
             using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SYS_HEIP_EDU_SYSTEM"))
             {
@@ -120,7 +121,8 @@ namespace OpenData.Models.ComBoBoxList
 
 		public static List<HeipEduSystemViewModel> GetHeipEduSystemOfDayList()
 		{
-			List<HeipEduSystemViewModel> HeipSystemList;
+            //二專(日間)  五專 學士班(日間) 碩士班(日間) 博士班
+            List<HeipEduSystemViewModel> HeipSystemList;
 			using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SYS_HEIP_EDU_SYSTEM"))
 			{
 				var query = (from opendataStudent in db.SYS_HEIP_EDU_SYSTEM
@@ -142,7 +144,8 @@ namespace OpenData.Models.ComBoBoxList
 
 		public static List<HeipEduSystemViewModel> GetHeipEduSystemUnderBachelorOfDayList()
 		{
-			List<HeipEduSystemViewModel> HeipSystemList;
+            // 二專(日間) 學士班(日間) 五專
+            List<HeipEduSystemViewModel> HeipSystemList;
 			using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SYS_HEIP_EDU_SYSTEM"))
 			{
 				var query = (from opendataStudent in db.SYS_HEIP_EDU_SYSTEM
@@ -165,6 +168,7 @@ namespace OpenData.Models.ComBoBoxList
 
 		public static List<HeipEduSystemViewModel> GetHeipEduSystemAllList()
         {
+            //二專(日間) 二專(進修) 五專 學士班(日間) 學士班(進修) 碩士班(日間) 碩士在職專班 博士班 附設進專 附設進院
             List<HeipEduSystemViewModel> HeipSystemList;
             using (HEIPEntities db = (HEIPEntities)ContextManager.GetObjectContext("SYS_HEIP_EDU_SYSTEM"))
             {
