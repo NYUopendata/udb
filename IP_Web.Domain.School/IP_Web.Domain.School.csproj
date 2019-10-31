@@ -45,6 +45,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="OpenData\Interface\ISirdSchoolEstablishForeighnLanguageTeaching.cs" />
     <Compile Include="OpenData\Interface\ISirdIRWebsiteList.cs" />
     <Compile Include="OpenData\Interface\ISirdCoursesAndRatio.cs" />
     <Compile Include="OpenData\Interface\ISirdDirectorAndSupervisorList.cs" />
@@ -61,6 +62,7 @@
     <Compile Include="OpenData\Interface\ISirdAssistancesForStudentResource.cs" />
     <Compile Include="OpenData\Interface\IStatAccommodationStatus.cs" />
     <Compile Include="OpenData\MoeTuitionsFeesWavier.cs" />
+    <Compile Include="OpenData\SirdSchoolEstablishForeighnLanguageTeaching.cs" />
     <Compile Include="OpenData\SirdIRWebsiteList.cs" />
     <Compile Include="OpenData\SirdDirectorAndSupervisorList.cs" />
     <Compile Include="OpenData\SirdCoursesAndRatio.cs" />
@@ -78,6 +80,7 @@
     <Compile Include="OpenData\SirdAssistancesForStudent.cs" />
     <Compile Include="ServiceLayer\Interface\IMoeTuitionsFeesWavierService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdAssistancesForStudentResourceService.cs" />
+    <Compile Include="ServiceLayer\Interface\ISirdSchoolEstablishForeighnLanguageTeachingService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdAssistancesForStudentService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdCoursesAndRatioService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdDirectorAndSupervisorListService.cs" />
@@ -92,6 +95,7 @@
     <Compile Include="ServiceLayer\Interface\IStatSchoolBuildingsAndAreaService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatStudentDormitoryService.cs" />
     <Compile Include="ServiceLayer\MoeTuitionsFeesWavierService.cs" />
+    <Compile Include="ServiceLayer\PageParameter\SirdSchoolEstablishForeighnLanguageTeachingrParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\MoeTuitionsFeesWavierParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdAssistancesForStudentParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdAssistancesForStudentResourceParameterRequest.cs" />
@@ -107,6 +111,7 @@
     <Compile Include="ServiceLayer\PageParameter\StatLibaryParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatSchoolBuildingsAndAreaParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatStudentDormitoryParameterRequest.cs" />
+    <Compile Include="ServiceLayer\SirdSchoolEstablishForeighnLanguageTeachingService.cs" />
     <Compile Include="ServiceLayer\SirdAssistancesForStudentResourceService.cs" />
     <Compile Include="ServiceLayer\SirdAssistancesForStudentService.cs" />
     <Compile Include="ServiceLayer\SirdCoursesAndRatioService.cs" />
@@ -118,6 +123,7 @@
     <Compile Include="ServiceLayer\SirdTuitionTollCollegeService.cs" />
     <Compile Include="ServiceLayer\StatAccommodationStatusService.cs" />
     <Compile Include="ServiceLayer\StatDefinition\MoeTuitionsFeesWavierDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\SirdSchoolEstablishForeighnLanguageTeachingDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdAssistancesForStudentDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdAssistancesForStudentResourceDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdCoursesAndRatioDefinitionCollection.cs" />
@@ -149,10 +155,12 @@
     <Compile Include="ServiceLayer\ToruCard\StatAccommodationStatusCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatLibaryCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatSchoolBuildingsAndAreaCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\SirdSchoolEstablishForeighnLanguageTeachingCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatStudentDormitoryCardModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\MoeTuitionsFeesWavierViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdAssistancesForStudentResourceViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdAssistancesForStudentViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\SirdSchoolEstablishForeighnLanguageTeachingViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdCoursesAndRatioViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdDirectorAndSupervisorListViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdGraduateEarnViewModel.cs" />

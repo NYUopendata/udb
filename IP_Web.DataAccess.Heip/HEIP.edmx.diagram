@@ -352,6 +352,7 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO_VIEW" Width="1.5" PointX="63.375" PointY="17.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT_VIEW" Width="1.5" PointX="68.375" PointY="52.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT_VIEW" Width="1.5" PointX="56.375" PointY="68.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_TEACHING_STASTIC_VIEW" Width="1.5" PointX="68.375" PointY="58.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

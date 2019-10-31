@@ -348,6 +348,7 @@
     <Compile Include="Controllers\Report\Research\SirdIntellectualPropertyUseController.cs" />
     <Compile Include="Controllers\Report\Research\SirdIndustryCooperativeResearchProjectController.cs" />
     <Compile Include="Controllers\Report\School\MoeTuitionsFeesWavierController.cs" />
+    <Compile Include="Controllers\Report\School\SirdSchoolEstablishForeighnLanguageTeachingController.cs" />
     <Compile Include="Controllers\Report\School\SirdIRWebsiteListController.cs" />
     <Compile Include="Controllers\Report\School\SirdDirectorAndSupervisorListController.cs" />
     <Compile Include="Controllers\Report\School\SirdSchoolFeesChargesStandardsController.cs" />
@@ -2300,6 +2301,8 @@
     <Content Include="Views\Report\Student\_PartialStudbChineseDegreeSuspensionStatusFilter.cshtml" />
     <Content Include="Views\Report\Student\_PartialStudbChineseDegreeDropOutStatusList.cshtml" />
     <Content Include="Views\Report\Student\_PartialStudbChineseDegreeDropOutStatusFilter.cshtml" />
+    <Content Include="Views\Report\School\_PartialSirdSchoolEstablishForeighnLanguageTeachingFilter.cshtml" />
+    <Content Include="Views\Report\School\_PartialSirdSchoolEstablishForeighnLanguageTeachingList.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

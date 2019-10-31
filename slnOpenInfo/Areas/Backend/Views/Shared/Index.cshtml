@@ -10,7 +10,7 @@
     @{ IFormDataRequest DataRequest = (IFormDataRequest)Model; }
     @*@using (Ajax.BeginForm("Filter", new AjaxOptions { HttpMethod = "Post", UpdateTargetId = "replacetarget", InsertionMode = InsertionMode.Replace }))
         {*@
-    @if (Model.FilterForm != "")
+    @if (Model.FilterForm != ""||Model.FilterForm != null)
     {
         @Html.Partial(Model.FilterForm, Model)
     }
