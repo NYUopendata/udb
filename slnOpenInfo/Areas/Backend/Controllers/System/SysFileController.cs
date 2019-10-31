@@ -22,11 +22,11 @@ namespace OpenData.Areas.Backend.Controllers.System
     {
         public SysFileController(ISysFileService sysFileService) : base(sysFileService)
         {
-            this.FormName = "檔案上傳清單";
-            this.ControllerName = "SysFile";
-            this.DisplayForm = "_SysFileList";
-            this.FilterForm = "";
-            this.RptType = "";
+            FormModel.FormName = "檔案上傳清單";
+            FormModel.ControllerName = "SysFile";
+            FormModel.DisplayForm = "_SysFileList";
+            FormModel.FilterForm = "";
+            FormModel.RptType = "";
         }
 
         public override string AddNewForm => "_SysFileNew";

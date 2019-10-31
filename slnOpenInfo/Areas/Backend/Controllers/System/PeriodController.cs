@@ -16,11 +16,11 @@ namespace OpenData.Areas.Backend.Controllers.System
         public PeriodController(ISysPeriodService sysPeriodService)
             : base(sysPeriodService)
         {
-            this.FormName = "期數設定";
-            this.ControllerName = "Period";
-            this.DisplayForm = "_PeriodList";
-            this.FilterForm = "";
-            this.RptType = "";
+            FormModel.FormName = "期數設定";
+            FormModel.ControllerName = "Period";
+            FormModel.DisplayForm = "_PeriodList";
+            FormModel.FilterForm = "";
+            FormModel.RptType = "";
         }
 
         public override string AddNewForm => "PeriodAddNew";

@@ -17,11 +17,11 @@ namespace OpenData.Areas.Backend.Controllers.System
         public UserGroupController(ISysUserGroupService sysUserGroupService)
             : base(sysUserGroupService)
         {
-            this.FormName = "使用者群組設定";
-            this.ControllerName = "UserGroup";
-            this.DisplayForm = "_UserGroupList";
-            this.FilterForm = string.Empty;
-            this.RptType = string.Empty;
+            FormModel.FormName = "使用者群組設定";
+            FormModel.ControllerName = "UserGroup";
+            FormModel.DisplayForm = "_UserGroupList";
+            FormModel.FilterForm = string.Empty;
+            FormModel.RptType = string.Empty;
         }
 
         public override string AddNewForm => "UserGroupAddNew";

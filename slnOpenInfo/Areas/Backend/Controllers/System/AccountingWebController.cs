@@ -22,11 +22,11 @@ namespace OpenData.Areas.Backend.Controllers.System
             : base(accountingWebService)
         {
             _accountingWebService = accountingWebService;
-            this.FormName = "會計處網址設定";
-            this.ControllerName = "AccountingWeb";
-            this.DisplayForm = "_AccountingWebList";
-            this.FilterForm = "_AccountingWebFilter";
-            this.RptType = string.Empty;
+            FormModel.FormName = "會計處網址設定";
+            FormModel.ControllerName = "AccountingWeb";
+            FormModel.DisplayForm = "_AccountingWebList";
+            FormModel.FilterForm = "_AccountingWebFilter";
+            FormModel.RptType = string.Empty;
         }
 
         public override string AddNewForm => "AccountingWebAddNew";

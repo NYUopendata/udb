@@ -21,11 +21,11 @@ namespace OpenData.Areas.Backend.Controllers.System
         public UserGroupMatchController(ISysUserGroupMatchService sysUserGroupMatchService)
             : base(sysUserGroupMatchService)
         {
-            this.FormName = "使用者對應使用者群組";
-            this.ControllerName = "UserGroupMatch";
-            this.DisplayForm = "_UserGroupMatchList";
-            this.FilterForm = "";
-            this.RptType = "";
+            FormModel.FormName = "使用者對應使用者群組";
+            FormModel.ControllerName = "UserGroupMatch";
+            FormModel.DisplayForm = "_UserGroupMatchList";
+            FormModel.FilterForm = "";
+            FormModel.RptType = "";
         }
 
         public override string AddNewForm => "_UserGroupMatchAddNew";

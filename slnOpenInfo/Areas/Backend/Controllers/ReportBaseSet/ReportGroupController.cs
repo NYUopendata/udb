@@ -15,11 +15,11 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
     {
         public ReportGroupController(IReportGroupService reportGroupService) : base(reportGroupService)
         {
-            this.FormName = "表冊群組設定";
-            this.ControllerName = "ReportGroup";
-            this.DisplayForm = "_ReportGroupList";
-            this.FilterForm = "";
-            this.RptType = "";
+            FormModel.FormName = "表冊群組設定";
+            FormModel.ControllerName = "ReportGroup";
+            FormModel.DisplayForm = "_ReportGroupList";
+            FormModel.FilterForm = "";
+            FormModel.RptType = "";
         }
 
         public override string AddNewForm => "ReportGroupAddNew";

@@ -17,11 +17,11 @@ namespace OpenData.Areas.Backend.Controllers.System
         public NoticeController(ISysNoticeService sysNoticeService)
             : base(sysNoticeService)
         {
-            this.FormName = "公告設定";
-            this.ControllerName = "Notice";
-            this.DisplayForm = "_NoticeList";
-            this.FilterForm = "";
-            this.RptType = "";
+            FormModel.FormName = "公告設定";
+            FormModel.ControllerName = "Notice";
+            FormModel.DisplayForm = "_NoticeList";
+            FormModel.FilterForm = "";
+            FormModel.RptType = "";
         }
 
         public override string AddNewForm => "NoticeAddNew";

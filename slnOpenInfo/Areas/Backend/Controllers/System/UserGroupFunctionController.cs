@@ -19,11 +19,11 @@ namespace OpenData.Areas.Backend.Controllers.System
         public UserGroupFunctionController(ISysUserGroupFunctionService sysUserGroupFunctionService)
             : base(sysUserGroupFunctionService)
         {
-            this.FormName = "群組權限功能設定";
-            this.ControllerName = "UserGroupFunction";
-            this.DisplayForm = "_UserGroupFunctionList";
-            this.FilterForm = "";
-            this.RptType = "";
+            FormModel.FormName = "群組權限功能設定";
+            FormModel.ControllerName = "UserGroupFunction";
+            FormModel.DisplayForm = "_UserGroupFunctionList";
+            FormModel.FilterForm = "";
+            FormModel.RptType = "";
         }
 
         public override string AddNewForm => "UserGroupFunctionAddNew";

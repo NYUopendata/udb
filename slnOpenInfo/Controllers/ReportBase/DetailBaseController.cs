@@ -25,21 +25,24 @@ using Infrastructure.WebExtension.Form.FormModel.Interface;
 namespace OpenData.Controllers.ReportBase
 {
     [SessionExpireFilter]
-    public abstract class DetailBaseController<M, T, E> : Controller, IBaseController<M, T, E>, IFormAction<M>, IFormInfo, IFormMasterDetail, IDetailFormAction
+    public abstract class DetailBaseController<M, T, E> : Controller, IBaseController<M, T, E>, IFormAction<M>, IFormMasterDetail, IDetailFormAction
     where T : class
         where E : IRepository<T>
     {
         public abstract string AddNewForm { get; }
-        public string ControllerName { get; set; }
+
+        //public string ControllerName { get; set; }
         public abstract string MasterControllerName { get; }
+
         public abstract string DeleteForm { get; }
-        public string DisplayForm { get; set; }
+
+        //public string DisplayForm { get; set; }
         public abstract string EditForm { get; }
 
-        public string FilterForm { get; set; }
-        public string RptType { get; set; }
+        //public string FilterForm { get; set; }
+        //public string RptType { get; set; }
 
-        public string FormName { get; set; }
+        //public string FormName { get; set; }
 
         public abstract string ReturnUrl { get; }
 
@@ -62,13 +65,13 @@ namespace OpenData.Controllers.ReportBase
             //EnityData = entity;
             FormModel = new FormModel<M>();
             result = new Result(true);
-            FormModel.ControllerName = ControllerName;
-            FormModel.DisplayForm = DisplayForm;
+            //FormModel.ControllerName = ControllerName;
+            //FormModel.DisplayForm = DisplayForm;
             FormModel.AddNewForm = AddNewForm;
             FormModel.EditForm = EditForm;
             FormModel.DeleteForm = DeleteForm;
-            FormModel.FormName = FormName;
-            FormModel.FilterForm = FilterForm;
+            //FormModel.FormName = FormName;
+            //FormModel.FilterForm = FilterForm;
             FormModel.IsDetialEditForm = IsDetialEditForm;
             this.ISysSeqService = new SysSequenceService();
         }
@@ -111,11 +114,11 @@ namespace OpenData.Controllers.ReportBase
                     if (!string.IsNullOrEmpty(ReturnUrl) && RedirectToMasterForm)
                         url = Url.Action("Index", MasterControllerName, new { PageNumber = 1, PageSize = 10 });
                     else
-                        url = Url.Action("Index", ControllerName, new { Parameter.PrimaryKey });
+                        url = Url.Action("Index", FormModel.ControllerName, new { Parameter.PrimaryKey });
 
-                    string messageUrl = Url.Action("_MessageBox", ControllerName, new { Result = addRestult });
+                    string messageUrl = Url.Action("_MessageBox", FormModel.ControllerName, new { Result = addRestult });
                     TempData["Restult"] = addRestult;
-                    return Json(new { success = true, RedirectToMaster = RedirectToMasterForm, url, target = string.Format("{0}{1}", DisplayForm, "replacetarget"), messageUrl });
+                    return Json(new { success = true, RedirectToMaster = RedirectToMasterForm, url, target = string.Format("{0}{1}", FormModel.DisplayForm, "replacetarget"), messageUrl });
                 }
                 else
                 {
@@ -130,10 +133,10 @@ namespace OpenData.Controllers.ReportBase
                 BeforeAddorUpdate(Parameter);
                 string url = string.Empty;
                 result = AfterConfirm(obj, FormMode.AddNew);
-                string messageUrl = Url.Action("_MessageBox", ControllerName, new { Result = result });
-                url = Url.Action("Index", ControllerName, new { Parameter.PrimaryKey });
+                string messageUrl = Url.Action("_MessageBox", FormModel.ControllerName, new { Result = result });
+                url = Url.Action("Index", FormModel.ControllerName, new { Parameter.PrimaryKey });
                 TempData["Restult"] = result;
-                return Json(new { success = false, RedirectToMaster = RedirectToMasterForm, url, target = string.Format("{0}{1}", DisplayForm, "replacetarget"), messageUrl });
+                return Json(new { success = false, RedirectToMaster = RedirectToMasterForm, url, target = string.Format("{0}{1}", FormModel.DisplayForm, "replacetarget"), messageUrl });
                 //return PartialView(FormModel.AddNewForm, obj);
             }
         }
@@ -172,10 +175,10 @@ namespace OpenData.Controllers.ReportBase
             {
                 RouteData routeData = new RouteData();
                 routeData.Values.Add("Key", GetMasterKey(obj.Entity));
-                string url = Url.Action("Index", ControllerName, new { Parameter.PrimaryKey });
-                string messageUrl = Url.Action("_MessageBox", ControllerName, new { Result = deleteResult });
+                string url = Url.Action("Index", FormModel.ControllerName, new { Parameter.PrimaryKey });
+                string messageUrl = Url.Action("_MessageBox", FormModel.ControllerName, new { Result = deleteResult });
                 TempData["Restult"] = deleteResult;
-                return Json(new { success = true, url, target = string.Format("{0}{1}", DisplayForm, "replacetarget"), messageUrl });
+                return Json(new { success = true, url, target = string.Format("{0}{1}", FormModel.DisplayForm, "replacetarget"), messageUrl });
             }
             else
             {
@@ -200,10 +203,10 @@ namespace OpenData.Controllers.ReportBase
                 {
                     RouteData routeData = new RouteData();
                     routeData.Values.Add("PrimaryKey", GetMasterKey(obj.Entity));
-                    string url = Url.Action("Index", ControllerName, new { Parameter.PrimaryKey });
-                    string messageUrl = Url.Action("_MessageBox", ControllerName, new { Result = result });
+                    string url = Url.Action("Index", FormModel.ControllerName, new { Parameter.PrimaryKey });
+                    string messageUrl = Url.Action("_MessageBox", FormModel.ControllerName, new { Result = result });
                     TempData["Restult"] = result;
-                    return Json(new { success = true, url, target = string.Format("{0}{1}", DisplayForm, "replacetarget"), messageUrl });
+                    return Json(new { success = true, url, target = string.Format("{0}{1}", FormModel.DisplayForm, "replacetarget"), messageUrl });
                 }
                 else
                 {

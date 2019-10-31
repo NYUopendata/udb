@@ -20,11 +20,11 @@ namespace OpenData.Areas.Backend.Controllers.System
         public SwipEntityController(ISwipEntityService swipEntityService)
             : base(swipEntityService)
         {
-            this.FormName = "學校DIP資料設定";
-            this.ControllerName = "SwipEntity";
-            this.DisplayForm = "_SwipEntityList";
-            this.FilterForm = string.Empty;
-            this.RptType = string.Empty;
+            FormModel.FormName = "學校DIP資料設定";
+            FormModel.ControllerName = "SwipEntity";
+            FormModel.DisplayForm = "_SwipEntityList";
+            FormModel.FilterForm = string.Empty;
+            FormModel.RptType = string.Empty;
         }
 
         public override string AddNewForm => "SwipEntityAddNew";

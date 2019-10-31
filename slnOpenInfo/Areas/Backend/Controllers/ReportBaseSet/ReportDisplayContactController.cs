@@ -17,11 +17,11 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
     {
         public ReportDisplayContactController(IReportDisplayContactService reportDisplayContactService) : base(reportDisplayContactService)
         {
-            this.FormName = "表冊聯絡窗口設定";
-            this.ControllerName = "ReportDisplayContact";
-            this.DisplayForm = "_ReportContactList";
-            this.FilterForm = "";
-            this.RptType = "";
+            FormModel.FormName = "表冊聯絡窗口設定";
+            FormModel.ControllerName = "ReportDisplayContact";
+            FormModel.DisplayForm = "_ReportContactList";
+            FormModel.FilterForm = "";
+            FormModel.RptType = "";
         }
 
         public override string AddNewForm => "_ReportContactAddNew";

@@ -17,11 +17,11 @@ namespace OpenData.Areas.Backend.Controllers.System
     {
         public SysFunctionController(ISysFunctionService sysFunctionService) : base(sysFunctionService)
         {
-            this.FormName = "功能設定";
-            this.ControllerName = "SysFunction";
-            this.DisplayForm = "_FunctionList";
-            this.FilterForm = "";
-            this.RptType = "";
+            FormModel.FormName = "功能設定";
+            FormModel.ControllerName = "SysFunction";
+            FormModel.DisplayForm = "_FunctionList";
+            FormModel.FilterForm = "";
+            FormModel.RptType = "";
         }
 
         public override string AddNewForm => "FunctionAddNew";

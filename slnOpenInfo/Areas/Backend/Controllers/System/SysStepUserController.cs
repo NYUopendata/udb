@@ -21,11 +21,11 @@ namespace OpenData.Areas.Backend.Controllers.System
         public SysStepUserController(ISysStepUserService sysStepUserService)
             : base(sysStepUserService)
         {
-            this.FormName = "站對對應使用者";
-            this.ControllerName = "SysStepUser";
-            this.DisplayForm = "_SysStepUserList";
-            this.FilterForm = "";
-            this.RptType = "";
+            FormModel.FormName = "站對對應使用者";
+            FormModel.ControllerName = "SysStepUser";
+            FormModel.DisplayForm = "_SysStepUserList";
+            FormModel.FilterForm = "";
+            FormModel.RptType = "";
         }
 
         public override string AddNewForm => "_SysStepUserAddNew";
@@ -38,7 +38,7 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public override string MasterControllerName => "SysStep";
 
-        public override string ReturnUrl => Url.Action("Index", ControllerName, new { PageSize = 10, PageNumber = 1 });
+        public override string ReturnUrl => Url.Action("Index", FormModel.ControllerName, new { PageSize = 10, PageNumber = 1 });
 
         public override Result AfterConfirm(SysStepUserViewModel obj, FormMode mode)
         {

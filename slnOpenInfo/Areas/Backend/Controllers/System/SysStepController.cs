@@ -16,11 +16,11 @@ namespace OpenData.Areas.Backend.Controllers.System
         public SysStepController(ISysStepService sysStepService)
             : base(sysStepService)
         {
-            this.FormName = "站點設定";
-            this.ControllerName = "SysStep";
-            this.DisplayForm = "_SysStepList";
-            this.FilterForm = "_AccountingWebFilter";
-            this.RptType = string.Empty;
+            FormModel.FormName = "站點設定";
+            FormModel.ControllerName = "SysStep";
+            FormModel.DisplayForm = "_SysStepList";
+            FormModel.FilterForm = "_AccountingWebFilter";
+            FormModel.RptType = string.Empty;
         }
 
         public override string AddNewForm => "SysStepAddNew";

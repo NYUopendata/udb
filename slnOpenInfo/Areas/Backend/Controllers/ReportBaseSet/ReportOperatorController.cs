@@ -21,11 +21,11 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
         public ReportOperatorController(IReportOperatorService reportOperatorService, ISysUserGroupService sysUserGroupService) : base(reportOperatorService)
         {
             _sysUserGroupService = sysUserGroupService;
-            this.FormName = "表冊相關操作者設定";
-            this.ControllerName = "ReportOperator";
-            this.DisplayForm = "_ReportOperatorList";
-            this.FilterForm = "";
-            this.RptType = "";
+            FormModel.FormName = "表冊相關操作者設定";
+            FormModel.ControllerName = "ReportOperator";
+            FormModel.DisplayForm = "_ReportOperatorList";
+            FormModel.FilterForm = "";
+            FormModel.RptType = "";
         }
 
         public override string AddNewForm => "_ReportOperatorAddNew";

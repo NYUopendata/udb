@@ -17,11 +17,11 @@ namespace OpenData.Areas.Backend.Controllers.System
         public SystemDetailController(ISysSystemDetailService sysSystemDetailService)
             : base(sysSystemDetailService)
         {
-            this.FormName = "整合學制設定";
-            this.ControllerName = "SystemDetail";
-            this.DisplayForm = "_SystemDetailList";
-            this.FilterForm = "";
-            this.RptType = "";
+            FormModel.FormName = "整合學制設定";
+            FormModel.ControllerName = "SystemDetail";
+            FormModel.DisplayForm = "_SystemDetailList";
+            FormModel.FilterForm = "";
+            FormModel.RptType = "";
         }
 
         public override string AddNewForm => "SystemDetailAddNew";

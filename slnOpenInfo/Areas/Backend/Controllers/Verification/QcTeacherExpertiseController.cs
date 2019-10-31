@@ -28,11 +28,11 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         {
             _qcTExpertiseErrorService = qcTExpertiseErrorService;
             _qcTeacherExpertiseService = qcTeacherExpertiseService;
-            FormName = "教師學術專長檢核";
-            ControllerName = "QcTeacherExpertise";
-            DisplayForm = "_QcTeacherExpertiseList";
-            FilterForm = string.Empty;
-            RptType = string.Empty;
+            FormModel.FormName = "教師學術專長檢核";
+            FormModel.ControllerName = "QcTeacherExpertise";
+            FormModel.DisplayForm = "_QcTeacherExpertiseList";
+            FormModel.FilterForm = string.Empty;
+            FormModel.RptType = string.Empty;
         }
 
         public override string AddNewForm => "QcTeacherExpertiseAddNew";

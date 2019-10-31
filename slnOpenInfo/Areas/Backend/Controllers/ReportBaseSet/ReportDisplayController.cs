@@ -26,11 +26,11 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
         : base(reportDisplayService)
         {
             _service = reportDisplayService;
-            this.FormName = "表冊設定";
-            this.ControllerName = "ReportDisplay";
-            this.DisplayForm = "_ReportDisplayList";
-            this.FilterForm = "_ReportDisplayFilter";
-            this.RptType = "ReportDisplay";
+            FormModel.FormName = "表冊設定";
+            FormModel.ControllerName = "ReportDisplay";
+            FormModel.DisplayForm = "_ReportDisplayList";
+            FormModel.FilterForm = "_ReportDisplayFilter";
+            FormModel.RptType = "ReportDisplay";
         }
 
         public override Result AfterConfirm(ReportDisplayViewModel obj, FormMode mode)

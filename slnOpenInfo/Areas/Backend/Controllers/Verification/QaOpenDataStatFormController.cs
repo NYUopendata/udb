@@ -29,11 +29,11 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             ) : base(qaOpenDataStatFormAuditService)
         {
             _qaOpenDataStatFormAuditService = qaOpenDataStatFormAuditService;
-            this.FormName = "資訊公開數據檢核作業";
-            this.ControllerName = "QaOpenDataStatForm";
-            this.DisplayForm = "_QaOpenDataStatFormList";
-            this.FilterForm = string.Empty;
-            this.RptType = string.Empty;
+            FormModel.FormName = "資訊公開數據檢核作業";
+            FormModel.ControllerName = "QaOpenDataStatForm";
+            FormModel.DisplayForm = "_QaOpenDataStatFormList";
+            FormModel.FilterForm = string.Empty;
+            FormModel.RptType = string.Empty;
         }
 
         public override string AddNewForm => "QaOpenDataStatFormAddNew";

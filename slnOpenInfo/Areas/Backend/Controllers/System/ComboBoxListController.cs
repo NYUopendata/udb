@@ -9,19 +9,23 @@ using IP_Web.Domain.System.Interface;
 using IP_Web.Domain.Service.Interface;
 using Infrastructure.Helper.Result;
 using Infrastructure.WebExtension.Form;
+using IP_Web.Service.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
     [Authorize]
     public class ComboBoxListController : DetailBaseController<SysComboBoxListViewModel, SSYS_COMBOBOX_LIST, ISysComboBoxList>
     {
-        public ComboBoxListController(IService<SysComboBoxListViewModel, SSYS_COMBOBOX_LIST, ISysComboBoxList> service) : base(service)
+        private readonly ISysComboBoxListService _sysComboBoxListService;
+
+        public ComboBoxListController(ISysComboBoxListService service) : base(service)
         {
-            this.FormName = "下拉式清單項目設定";
-            this.ControllerName = "ComboBoxList";
-            this.DisplayForm = "_ComboBoxList";
-            this.FilterForm = "";
-            this.RptType = "Verification";
+            _sysComboBoxListService = service;
+            FormModel.FormName = "下拉式清單項目設定";
+            FormModel.ControllerName = "ComboBoxList";
+            FormModel.DisplayForm = "_ComboBoxList";
+            FormModel.FilterForm = "";
+            FormModel.RptType = "Verification";
         }
 
         public override string AddNewForm => "_ComboBoxAddNew";

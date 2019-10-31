@@ -17,11 +17,11 @@ namespace OpenData.Areas.Backend.Controllers.System
         public UniversityMtlController(IUniversityMtlService universityMtlService)
             : base(universityMtlService)
         {
-            this.FormName = "學校基本資料設定";
-            this.ControllerName = "UniversityMtl";
-            this.DisplayForm = "_UniversityMtlList";
-            this.FilterForm = "";
-            this.RptType = "";
+            FormModel.FormName = "學校基本資料設定";
+            FormModel.ControllerName = "UniversityMtl";
+            FormModel.DisplayForm = "_UniversityMtlList";
+            FormModel.FilterForm = "";
+            FormModel.RptType = "";
         }
 
         public override string AddNewForm => "UniversityMtlAddNew";

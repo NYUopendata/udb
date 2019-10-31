@@ -16,11 +16,11 @@ namespace OpenData.Areas.Backend.Controllers.System
         // GET: ComboBoxType
         public ComboBoxTypeController(ISysComboBoxTypeService sysComboBoxTypeService) : base(sysComboBoxTypeService)
         {
-            FormName = "下拉式清單設定";
-            ControllerName = "ComboBoxType";
-            DisplayForm = "_ComboBoxTypeList";
-            FilterForm = string.Empty;
-            RptType = string.Empty;
+            FormModel.FormName = "下拉式清單設定";
+            FormModel.ControllerName = "ComboBoxType";
+            FormModel.DisplayForm = "_ComboBoxTypeList";
+            FormModel.FilterForm = string.Empty;
+            FormModel.RptType = string.Empty;
         }
 
         public override string AddNewForm => "ComboBoxTypeAddNew";

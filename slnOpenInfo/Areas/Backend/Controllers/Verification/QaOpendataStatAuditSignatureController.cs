@@ -41,11 +41,11 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             _sysFileService = sysFileService;
             _universityMtlService = universityMtlService;
             _qaOpenDataCurrentStatusService = qaOpenDataCurrentStatusService;
-            this.FormName = "資訊公開數據核章簽名檔上傳";
-            this.ControllerName = "QaOpendataStatAuditSignature";
-            this.DisplayForm = "_QaOpendataStatAuditSignatureList";
-            this.FilterForm = "";
-            this.RptType = "Verification";
+            FormModel.FormName = "資訊公開數據核章簽名檔上傳";
+            FormModel.ControllerName = "QaOpendataStatAuditSignature";
+            FormModel.DisplayForm = "_QaOpendataStatAuditSignatureList";
+            FormModel.FilterForm = "";
+            FormModel.RptType = "Verification";
         }
 
         public override string AddNewForm => "QaOpendataStatAuditSignatureAddNew";

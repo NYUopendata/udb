@@ -29,11 +29,11 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         {
             _qcTExpertiseErrorService = qcTExpertiseErrorService;
             _qcTeacherExpertiseService = qcTeacherExpertiseService;
-            this.FormName = "學術專長錯誤項目設定";
-            this.ControllerName = "QcTExpertiseError";
-            this.DisplayForm = "_QcTExpertiseErrorList";
-            this.FilterForm = "";
-            this.RptType = "";
+            FormModel.FormName = "學術專長錯誤項目設定";
+            FormModel.ControllerName = "QcTExpertiseError";
+            FormModel.DisplayForm = "_QcTExpertiseErrorList";
+            FormModel.FilterForm = "";
+            FormModel.RptType = "";
         }
 
         public override string AddNewForm => "_QcTExpertiseErrorAddNew";
@@ -42,7 +42,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         public override bool IsDetialEditForm => true;
         public override string MasterControllerName => "QcTeacherExpertise";
 
-        public override string ReturnUrl => Url.Action("Index", ControllerName, new { PageSize = 10, PageNumber = 1 });
+        public override string ReturnUrl => Url.Action("Index", FormModel.ControllerName, new { PageSize = 10, PageNumber = 1 });
 
         protected override IResult ServiceAddNewCommit(QcTExpertiseErrorViewModel obj)
         {

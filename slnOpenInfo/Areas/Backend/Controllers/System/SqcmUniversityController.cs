@@ -21,11 +21,11 @@ namespace OpenData.Areas.Backend.Controllers.System
         public SqcmUniversityController(ISqcmUniversityService sqcmUniversityService)
             : base(sqcmUniversityService)
         {
-            this.FormName = "學校檢測資料設定";
-            this.ControllerName = "SqcmUniversity";
-            this.DisplayForm = "_SqcmUniversityList";
-            this.FilterForm = "";
-            this.RptType = "";
+            FormModel.FormName = "學校檢測資料設定";
+            FormModel.ControllerName = "SqcmUniversity";
+            FormModel.DisplayForm = "_SqcmUniversityList";
+            FormModel.FilterForm = "";
+            FormModel.RptType = "";
         }
 
         public override string AddNewForm => "_SqcmUniversityAddNew";

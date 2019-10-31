@@ -15,11 +15,11 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
     {
         public ReportImportController(IReportImportService reportImportService) : base(reportImportService)
         {
-            this.FormName = "表冊匯入格式設定";
-            this.ControllerName = "ReportImport";
-            this.DisplayForm = "_ReportImportList";
-            this.FilterForm = "";
-            this.RptType = "";
+            FormModel.FormName = "表冊匯入格式設定";
+            FormModel.ControllerName = "ReportImport";
+            FormModel.DisplayForm = "_ReportImportList";
+            FormModel.FilterForm = "";
+            FormModel.RptType = "";
         }
 
         public override string AddNewForm => "ReportImportAddNew";
