@@ -186,7 +186,7 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("Edit")]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult Edit(IFormModel<M> obj)
+        public virtual ActionResult Edit(FormModel<M> obj)
         {
             //FormModel<M> test = Request.Params["EditModel"] as FormModel<M>;
             FormDataRequest Parameter = new FormDataRequest();
@@ -234,7 +234,7 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult DeleteConfirmed(IFormModel<M> obj)
+        public virtual ActionResult DeleteConfirmed(FormModel<M> obj)
         {
             FormDataRequest Parameter = new FormDataRequest();
             IResult result = Service.Delete(SetSystemValue(obj.Entity, FormMode.Delete));

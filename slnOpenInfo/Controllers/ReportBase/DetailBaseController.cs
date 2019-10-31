@@ -162,7 +162,7 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult DeleteConfirmed(IFormModel<M> obj)
+        public virtual ActionResult DeleteConfirmed(FormModel<M> obj)
         {
             FormDataRequest Parameter = new FormDataRequest();
             Parameter.PrimaryKey = GetMasterKey(obj.Entity);
@@ -187,7 +187,7 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("Edit")]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult Edit(IFormModel<M> obj)
+        public virtual ActionResult Edit(FormModel<M> obj)
         {
             FormDataRequest Parameter = new FormDataRequest();
             Parameter.PrimaryKey = GetMasterKey(obj.Entity);

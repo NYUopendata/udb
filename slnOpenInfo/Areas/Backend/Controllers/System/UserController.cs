@@ -21,11 +21,11 @@ namespace OpenData.Areas.Backend.Controllers.System
         {
             _sysUserService = sysUserService;
             _passwordGenerator = passwordGenerator;
-            this.FormName = "使用者資料設定";
-            this.ControllerName = "User";
-            this.DisplayForm = "_UserList";
-            this.FilterForm = "";
-            this.RptType = "";
+            FormModel.FormName = "使用者資料設定";
+            FormModel.ControllerName = "User";
+            FormModel.DisplayForm = "_UserList";
+            FormModel.FilterForm = "";
+            FormModel.RptType = "";
         }
 
         public override string AddNewForm => "UserAddNew";

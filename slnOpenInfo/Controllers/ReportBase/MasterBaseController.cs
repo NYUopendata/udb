@@ -121,7 +121,7 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public ActionResult DeleteConfirmed(IFormModel<M> obj)
+        public ActionResult DeleteConfirmed(FormModel<M> obj)
         {
             SetSystemValue(obj.Entity, FormMode.Delete);
             IResult result = Service.Delete(obj.Entity);
@@ -139,7 +139,7 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("Edit")]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(IFormModel<M> obj)
+        public ActionResult Edit(FormModel<M> obj)
         {
             M ViewModel = obj.Entity;
             if (AfterConfirm(ViewModel, FormMode.Modify).Success)

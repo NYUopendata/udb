@@ -1,5 +1,5 @@
 ﻿using Infrastructure.Helper.Result;
-using Infrastructure.WebExtension.Form.FormModel.Interface;
+using Infrastructure.WebExtension.Form.FormModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,11 +20,11 @@ namespace Infrastructure.WebExtension.Form.FormAction.Interface
 
         ActionResult Edit(FormDataRequest Parameter);
 
-        ActionResult Edit(IFormModel<M> model);
+        ActionResult Edit(FormModel<M> model);
 
         ActionResult Delete(FormDataRequest Parameter);
 
-        ActionResult DeleteConfirmed(IFormModel<M> model);
+        ActionResult DeleteConfirmed(FormModel<M> model);
 
         Result Initial(FormDataRequest Parameter);
 
