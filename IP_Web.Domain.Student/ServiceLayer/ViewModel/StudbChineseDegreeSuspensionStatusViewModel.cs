@@ -15,11 +15,11 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         public string SYSTEM_NAME { get; set; }
         [Display(Name = "該學年度至學期底總休學人數")]
         public int TOTAL_SUSPENSION_BY_YEAR { get; set; }
-        [Display(Name = "原校(仍)在學")]
+        [Display(Name = "原校在學")]
         public int STUDY_IN_ORIGINAL_SCHOOL { get; set; }
-        [Display(Name = "他校(仍)在學")]
+        [Display(Name = "他校在學")]
         public int STUDY_IN_OTHER_SCHOOL { get; set; }
-        [Display(Name = "目前未在學")]
+        [Display(Name = "未在學者")]
         public int NOT_STUDY { get; set; }
         [Display(Name = "排序")]
         public int SORTING_CODE { get; set; }

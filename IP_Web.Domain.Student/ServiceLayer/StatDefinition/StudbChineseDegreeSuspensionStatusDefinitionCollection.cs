@@ -23,10 +23,10 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Sub,"該學年度至學期底總休學人數：","")
                 .AddSubDefinition(9,DefinitionNodeType.Sub,"1.	至學期底總休學人數：係指至學期底仍為「休學」之學生人數，亦即包含本學期內新增辦理休學人數及以前學期休學尚未復學之人數。")
                 .AddSubDefinition(9,DefinitionNodeType.Sub,"2.	本表無論全學年休學或僅休1個學期（亦即上學期或下學期休學）者，均列計入。"),
-                new OpenDataDefinition().BuildRootNode(9, DefinitionNodeType.Root, "次學年度第1學期原校(仍)在學：", "係指學校「該學年度至學期底總休學人數」(包含以前學年度休學者)為主體，勾稽該校「次學年度在學學生人數」後，其勾稽後狀態為：原校(仍)在學。"),
-                new OpenDataDefinition().BuildRootNode(10, DefinitionNodeType.Root, "次學年度第1學期他校(仍)在學：", "係指學校「該學年度至學期底總休學人數」(包含以前學年度休學者)為主體，勾稽他校「次學年度在學學生」後，其勾稽後狀態為：他校(仍)在學。"),
-                new OpenDataDefinition().BuildRootNode(11, DefinitionNodeType.Root, "次學年度第1學期目前未在學：", "係指學生續休(於次學年度10月15日尚未復學或轉學者)、休學逾期被退學等，非屬原校(仍)在學、他校(仍)在學之狀況者，於次學年度第1學期之狀態列計為「目前未在學」。"),
-                new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root, "備註：", "資料由【大專校院學生基本資料庫】之「大專校院在學學生明細表」、「大專校院休學學生明細表」進行資訊勾稽與計算，並以每年10月15日為統計基準日。"),
+                new OpenDataDefinition().BuildRootNode(9, DefinitionNodeType.Root, "次學年度第1學期&原校在學：", "係指學校「該學年度至學期底總休學人數」(包含以前學年度休學者)為主體，勾稽該校「次學年度在學學生人數」後，其勾稽後狀態為：原校在學。"),
+                new OpenDataDefinition().BuildRootNode(10, DefinitionNodeType.Root, "次學年度第1學期&他校在學：", "係指學校「該學年度至學期底總休學人數」(包含以前學年度休學者)為主體，勾稽他校「次學年度在學學生」後，其勾稽後狀態為：他校在學。"),
+                new OpenDataDefinition().BuildRootNode(11, DefinitionNodeType.Root, "次學年度第1學期&未在學者：", "係指學生續休(於次學年度10月15日尚未復學或轉學者)、休學逾期被退學等，非屬原校在學、他校在學之狀況者，於次學年度第1學期之狀態列計為「未在學者」。"),
+                new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root, "資料來源：", "資料由【大專校院學生基本資料庫】之「大專校院在學學生明細表」、「大專校院休學學生明細表」進行資訊勾稽與計算，並以每年10月15日為統計基準日。"),
             };
             AddVersion("Current", currentDefinitionList);
         }

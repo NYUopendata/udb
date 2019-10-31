@@ -20,7 +20,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription) ,
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
-                new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root,"系所名稱：","係指【學校系、所、學位學程】之名稱。"),
+                new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root,"系所名稱：","係指日間【學校系、所、學位學程】之名稱。"),
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root,"學制班別(日間)：","係指【二專(日間)、五專、學士班(日間)、碩士班(日間)、博士班】；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"),
                 new OpenDataDefinition().BuildRootNode( new OpenDataDefinition{ Seq=8, NodeType= DefinitionNodeType.Root, Title="進修交流國家(地區)區域別：",Content="係指本國學生出國進修、交流之【對方學校(機構)之國家區域別】，包括【東協；南亞；大陸地區；港澳；其他亞洲地區；北美洲；中南美洲；歐洲；非洲】之國家。詳細國家之區域別，請參閱", AttachedName="附件。",AttachedLink =OpenDataShardDefinition.NactionListPdf }),
                 new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root,"本國學生出國進修交流「至少1學期(修讀學分)」以上者及「未滿1學期(修讀學分)」者：","")
