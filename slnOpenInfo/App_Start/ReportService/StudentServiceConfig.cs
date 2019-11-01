@@ -236,6 +236,14 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType<StudbChineseDegreeDropOutStatusDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<StudbChineseDegreeDropOutStatusViewModel>), typeof(ReadOnlyAppReportService<StudbChineseDegreeDropOutStatusViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StudbChineseDegreeDropOutStatusViewModel>), typeof(StudbChineseDegreeDropOutStatusService));
+
+            container.RegisterType<IReadOnlyReportModel<StatForeignStudentGroupByIdentityViewModel>, ReadOnlyReportModel<StatForeignStudentGroupByIdentityViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IStatForeignStudentGroupByIdentity, StatForeignStudentGroupByIdentity>();
+            container.RegisterType<IStatForeignStudentGroupByIdentityService, StatForeignStudentGroupByIdentityService>();
+            container.RegisterType<StatForeignStudentGroupByIdentityDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatForeignStudentGroupByIdentityViewModel>), typeof(ReadOnlyAppReportService<StatForeignStudentGroupByIdentityViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatForeignStudentGroupByIdentityViewModel>), typeof(StatForeignStudentGroupByIdentityService));
+
         }
     }
 }

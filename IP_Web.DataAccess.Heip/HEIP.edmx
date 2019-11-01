@@ -6186,6 +6186,46 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP_PRODUCTION.dbo.OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="NATION_ID" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="int" />
+          <Property Name="RPT_MST_KEY" Type="varchar" MaxLength="12" />
+          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="4" />
+          <Property Name="UNIVERSITY_KIND" Type="nvarchar" MaxLength="12" />
+          <Property Name="UNIVERSITY_TYPE" Type="varchar" MaxLength="12" />
+          <Property Name="UNIVERSITY_KEY" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" />
+          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" />
+          <Property Name="SYSTEM_NAME" Type="nvarchar" MaxLength="12" />
+          <Property Name="SYSTEM_ID" Type="nvarchar" MaxLength="12" />
+          <Property Name="NATION_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="NATION_CHT_NAME" Type="varchar" MaxLength="100" />
+          <Property Name="AREA_ID" Type="varchar" MaxLength="3" />
+          <Property Name="AREA_CHT_NAME" Type="varchar" MaxLength="12" />
+          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="SORTING_CODE" Type="int" />
+          <Property Name="TOTAL" Type="int" />
+          <Property Name="TOTAL_MALE" Type="int" />
+          <Property Name="TOTAL_FEMALE" Type="int" />
+          <Property Name="FOREIGN_TOTAL" Type="int" />
+          <Property Name="FOREIGN_MALE" Type="int" />
+          <Property Name="FOREIGN_FEMALE" Type="int" />
+          <Property Name="OVERSEA_TOTAL" Type="int" />
+          <Property Name="OVERSEA_MALE" Type="int" />
+          <Property Name="OVERSEA_FEMALE" Type="int" />
+          <Property Name="HK_TOTAL" Type="int" />
+          <Property Name="HK_MALE" Type="int" />
+          <Property Name="HK_FEMALE" Type="int" />
+          <Property Name="CHINA_TOTAL" Type="int" />
+          <Property Name="CHINA_MALE" Type="int" />
+          <Property Name="CHINA_FEMALE" Type="int" />
+        </EntityType>
+        <!--產生期間發現錯誤:
 警告 6002: 資料表/檢視 'HEIP_PRODUCTION.dbo.OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
@@ -11036,6 +11076,41 @@
     [OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE], 
     [OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW] AS [OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW" EntityType="Self.OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[YEAR] AS [YEAR], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[RPT_MST_KEY] AS [RPT_MST_KEY], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[UNIVERSITY_KIND] AS [UNIVERSITY_KIND], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[UNIVERSITY_TYPE] AS [UNIVERSITY_TYPE], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[SYSTEM_NAME] AS [SYSTEM_NAME], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[SYSTEM_ID] AS [SYSTEM_ID], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[NATION_ID] AS [NATION_ID], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[NATION_CHT_NAME] AS [NATION_CHT_NAME], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[AREA_ID] AS [AREA_ID], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[AREA_CHT_NAME] AS [AREA_CHT_NAME], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[TOTAL] AS [TOTAL], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[TOTAL_MALE] AS [TOTAL_MALE], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[TOTAL_FEMALE] AS [TOTAL_FEMALE], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[FOREIGN_TOTAL] AS [FOREIGN_TOTAL], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[FOREIGN_MALE] AS [FOREIGN_MALE], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[FOREIGN_FEMALE] AS [FOREIGN_FEMALE], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[OVERSEA_TOTAL] AS [OVERSEA_TOTAL], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[OVERSEA_MALE] AS [OVERSEA_MALE], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[OVERSEA_FEMALE] AS [OVERSEA_FEMALE], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[HK_TOTAL] AS [HK_TOTAL], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[HK_MALE] AS [HK_MALE], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[HK_FEMALE] AS [HK_FEMALE], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[CHINA_TOTAL] AS [CHINA_TOTAL], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[CHINA_MALE] AS [CHINA_MALE], 
+    [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW].[CHINA_FEMALE] AS [CHINA_FEMALE]
+    FROM [dbo].[OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW] AS [OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" EntityType="Self.OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -19495,6 +19570,7 @@
           <EntitySet Name="OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT_VIEW" EntityType="HEIPModel.OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT_VIEW" />
           <EntitySet Name="OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT_VIEW" EntityType="HEIPModel.OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT_VIEW" />
           <EntitySet Name="OPENDATA_U_SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_TEACHING_STASTIC_VIEW" EntityType="HEIPModel.OPENDATA_U_SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_TEACHING_STASTIC_VIEW" />
+          <EntitySet Name="OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW" />
         </EntityContainer>
         <EntityType Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT">
           <Key>
@@ -23309,6 +23385,44 @@
           <Property Name="FOREIGN_STUDENT_FEMALE_COUNT" Type="Int32" />
           <Property Name="DATA_SOURCE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="NATION_ID" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" />
+          <Property Name="RPT_MST_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KIND" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="SYSTEM_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="NATION_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="NATION_CHT_NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="AREA_ID" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="AREA_CHT_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="SORTING_CODE" Type="Int32" />
+          <Property Name="TOTAL" Type="Int32" />
+          <Property Name="TOTAL_MALE" Type="Int32" />
+          <Property Name="TOTAL_FEMALE" Type="Int32" />
+          <Property Name="FOREIGN_TOTAL" Type="Int32" />
+          <Property Name="FOREIGN_MALE" Type="Int32" />
+          <Property Name="FOREIGN_FEMALE" Type="Int32" />
+          <Property Name="OVERSEA_TOTAL" Type="Int32" />
+          <Property Name="OVERSEA_MALE" Type="Int32" />
+          <Property Name="OVERSEA_FEMALE" Type="Int32" />
+          <Property Name="HK_TOTAL" Type="Int32" />
+          <Property Name="HK_MALE" Type="Int32" />
+          <Property Name="HK_FEMALE" Type="Int32" />
+          <Property Name="CHINA_TOTAL" Type="Int32" />
+          <Property Name="CHINA_MALE" Type="Int32" />
+          <Property Name="CHINA_FEMALE" Type="Int32" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -31591,6 +31705,43 @@
                 <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
                 <ScalarProperty Name="RPT_MST_KEY" ColumnName="RPT_MST_KEY" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW">
+                <ScalarProperty Name="CHINA_FEMALE" ColumnName="CHINA_FEMALE" />
+                <ScalarProperty Name="CHINA_MALE" ColumnName="CHINA_MALE" />
+                <ScalarProperty Name="CHINA_TOTAL" ColumnName="CHINA_TOTAL" />
+                <ScalarProperty Name="HK_FEMALE" ColumnName="HK_FEMALE" />
+                <ScalarProperty Name="HK_MALE" ColumnName="HK_MALE" />
+                <ScalarProperty Name="HK_TOTAL" ColumnName="HK_TOTAL" />
+                <ScalarProperty Name="OVERSEA_FEMALE" ColumnName="OVERSEA_FEMALE" />
+                <ScalarProperty Name="OVERSEA_MALE" ColumnName="OVERSEA_MALE" />
+                <ScalarProperty Name="OVERSEA_TOTAL" ColumnName="OVERSEA_TOTAL" />
+                <ScalarProperty Name="FOREIGN_FEMALE" ColumnName="FOREIGN_FEMALE" />
+                <ScalarProperty Name="FOREIGN_MALE" ColumnName="FOREIGN_MALE" />
+                <ScalarProperty Name="FOREIGN_TOTAL" ColumnName="FOREIGN_TOTAL" />
+                <ScalarProperty Name="TOTAL_FEMALE" ColumnName="TOTAL_FEMALE" />
+                <ScalarProperty Name="TOTAL_MALE" ColumnName="TOTAL_MALE" />
+                <ScalarProperty Name="TOTAL" ColumnName="TOTAL" />
+                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="AREA_CHT_NAME" ColumnName="AREA_CHT_NAME" />
+                <ScalarProperty Name="AREA_ID" ColumnName="AREA_ID" />
+                <ScalarProperty Name="NATION_CHT_NAME" ColumnName="NATION_CHT_NAME" />
+                <ScalarProperty Name="NATION_ID" ColumnName="NATION_ID" />
+                <ScalarProperty Name="SYSTEM_ID" ColumnName="SYSTEM_ID" />
+                <ScalarProperty Name="SYSTEM_NAME" ColumnName="SYSTEM_NAME" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="UNIVERSITY_TYPE" ColumnName="UNIVERSITY_TYPE" />
+                <ScalarProperty Name="UNIVERSITY_KIND" ColumnName="UNIVERSITY_KIND" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="RPT_MST_KEY" ColumnName="RPT_MST_KEY" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
