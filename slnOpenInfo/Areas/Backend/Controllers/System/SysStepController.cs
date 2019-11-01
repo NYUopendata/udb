@@ -19,7 +19,7 @@ namespace OpenData.Areas.Backend.Controllers.System
             FormModel.FormName = "站點設定";
             FormModel.ControllerName = "SysStep";
             FormModel.DisplayForm = "_SysStepList";
-            FormModel.FilterForm = "_AccountingWebFilter";
+            FormModel.FilterForm = "";
             FormModel.RptType = string.Empty;
         }
 

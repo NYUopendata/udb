@@ -31,6 +31,7 @@ namespace OpenData.Models.ViewEngine
                 "~/Areas/Backend/Views/ReportBase//{1}/{0}.cshtml",
                 "~/Areas/Backend/Views/ReportBase/Shared/{0}.cshtml",
                 "~/Areas/Backend/Views/System//{1}/{0}.cshtml",
+
                 "~/Areas/Backend/Views/System/Shared/{0}.cshtml",
                "~/Areas/Backend/Views/ReportBaseSet//{1}/{0}.cshtml",
                 "~/Areas/Backend/Views/ReportBaseSet/Shared/{0}.cshtml",
