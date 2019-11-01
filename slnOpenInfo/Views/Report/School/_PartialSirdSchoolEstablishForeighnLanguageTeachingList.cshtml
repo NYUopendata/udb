@@ -27,27 +27,37 @@
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th class="text-center" style="vertical-align:middle">
+                    <th rowspan="3" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th rowspan="3" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="style_universityType" class="text-center" style="vertical-align:middle">
+                    <th rowspan="3" id="style_universityType" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="style_universityName" class="text-center" style="vertical-align:middle">
+                    <th rowspan="3" id="style_universityName" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="style_depName" class="text-center " style="vertical-align:middle">
+                    <th rowspan="3" id="style_depName" class="text-center " style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.ISCED_NAME)
                     </th>
-                    <th id="style_systemName" class="text-center " style="vertical-align:middle">
+                    <th rowspan="3" id="style_systemName" class="text-center " style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)
                     </th>
-                    <th class="text-center " style="vertical-align:middle">
+                    <th rowspan="3" class="text-center " style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.TEACHING_LANGUAGE)
                     </th>
+                    <th colspan="6" class="text-center " style="vertical-align:middle">
+                        修習全英（外）語院、系所、學位學程之學生人數
+                    </th>
+                 
+                </tr>          
+                <tr>
+                    <th colspan="3" class="text-center" style="vertical-align:middle">本國學生數</th>
+                    <th colspan="3" class="text-center" style="vertical-align:middle">本國學生數</th>
+                </tr>
+                <tr role="row">
                     <th class="text-center " style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.DOMESTIC_STUDENT_COUNT)
                     </th>
