@@ -2058,6 +2058,8 @@
     <Content Include="Areas\Backend\Views\Verification\QaOpenDataCurrentStatus\_QaOpenDataCurrentStatusDetial.cshtml" />
     <Content Include="Areas\Backend\Views\System\AccountingWeb\_AccountingWebFilter.cshtml" />
     <Content Include="Areas\Backend\Views\ReportBaseSet\ReportDisplay\_ReportDisplayFilter.cshtml" />
+    <Content Include="Areas\Backend\Views\ReportBaseSet\ReportDisplay\_ReportDisplayStudentList.cshtml" />
+    <Content Include="Areas\Backend\Views\ReportBaseSet\ReportDisplay\_ReportDisplayTeacherList.cshtml" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Scripts\jquery-3.3.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.3.1.js" />
