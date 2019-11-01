@@ -39,7 +39,7 @@ namespace OpenData.Controllers.Report.Student
             Result InitialResult = new Result();
 
             var PeriodList = ReadOnlyAppReportService.GetAll(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
-            var heipEduSystemList = DropDownList.GetHeipEduSystemUnderBachelorOfDayList()
+            var heipEduSystemList = DropDownList.GetHeipEduSystemAllList()
                          .Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList();
 
             ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
