@@ -18,7 +18,7 @@ using System.Windows.Forms;
 
 namespace ImportExcel.OpenData.Student
 {
-    public partial class FrmSirdCollegeGrandPeopleStatisticsAndDegreeInfo : BaseForm, InputDataAction<SirdCollegeGrandPeopleStatisticsAndDegreeInfo>
+    public partial class FrmSirdCollegeGrandPeopleStatisticsAndDegreeInfo : BaseForm, InputDataAction<SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel>
     {
         public string strYear = string.Empty;
         public string strSemester = string.Empty;
@@ -45,7 +45,13 @@ namespace ImportExcel.OpenData.Student
 
         public bool Initial()
         {
-            throw new NotImplementedException();
+            if (FileName.Contains("高教"))
+                DataSource = "HEDB";
+            if (FileName.Contains("技專"))
+                DataSource = "TVEDB";
+            if (FileName.Contains("統計處"))
+                DataSource = "STAT";
+            return true;
         }
 
         public bool Check()
@@ -60,7 +66,8 @@ namespace ImportExcel.OpenData.Student
             dc.AutoIncrement = true;
             obj.Columns.Add("ACADEMIC_YEAR", typeof(decimal));
             obj.Columns.Add("UNIVERSITY_KEY");
-            obj.Columns.Add("DEPARTMENT_KEY");
+            obj.Columns.Add("COLLEGE_NAME");
+            obj.Columns.Add("ISCED_ID");
             obj.Columns.Add("DEPARTMENT_NAME");
             obj.Columns.Add("EDU_SYSTEM_ID");
             obj.Columns.Add("DEPARTMENT_GROUP");
@@ -78,7 +85,7 @@ namespace ImportExcel.OpenData.Student
             return obj;
         }
 
-        public void Execute(IEnumerable<SirdCollegeGrandPeopleStatisticsAndDegreeInfo> dataList)
+        public void Execute(IEnumerable<SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel> dataList)
         {
             dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
             List<string> lstsql = new List<string>();
@@ -90,7 +97,8 @@ namespace ImportExcel.OpenData.Student
                 DataRow dr = insertDataTable.NewRow();
                 dr["ACADEMIC_YEAR"] = data.ACADEMIC_YEAR;
                 dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
-                dr["DEPARTMENT_KEY"] = data.DEPARTMENT_KEY;
+                dr["COLLEGE_NAME"] = data.COLLEGE_NAME;
+                dr["ISCED_ID"] = data.ISCED_ID;
                 dr["DEPARTMENT_NAME"] = data.DEPARTMENT_NAME;
                 dr["EDU_SYSTEM_ID"] = data.EDU_SYSTEM_ID == null ? "-" : data.EDU_SYSTEM_ID;
                 dr["DEPARTMENT_GROUP"] = data.DEPARTMENT_GROUP == null ? "-" : data.DEPARTMENT_GROUP; ;
@@ -157,7 +165,7 @@ namespace ImportExcel.OpenData.Student
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            List<SirdCollegeGrandPeopleStatisticsAndDegreeInfo> requirementList = new List<SirdCollegeGrandPeopleStatisticsAndDegreeInfo>();
+            List<SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel> requirementList = new List<SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel>();
             while (rows.MoveNext())
             {
                 //DataRow dr = dt.NewRow();
@@ -168,7 +176,7 @@ namespace ImportExcel.OpenData.Student
 
                 #region Cell填值
 
-                SirdCollegeGrandPeopleStatisticsAndDegreeInfo objRequirement = new SirdCollegeGrandPeopleStatisticsAndDegreeInfo();
+                SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel objRequirement = new SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel();
                 foreach (ICell cell in row.Cells)
                 {
                     if (cell.CellType.Equals(CellType.Blank) && cell.ColumnIndex > row.Cells.Count)
@@ -180,13 +188,26 @@ namespace ImportExcel.OpenData.Student
 
                 #endregion Cell填值
 
-                requirementList.Add(objRequirement);
+                if (requirementList.Any(x => x.UNIVERSITY_KEY.Equals(objRequirement.UNIVERSITY_KEY)
+                && x.ISCED_ID.Equals(objRequirement.ISCED_ID)
+                && x.DEPARTMENT_NAME.Equals(objRequirement.DEPARTMENT_NAME)
+                && x.EDU_SYSTEM_ID.Equals(objRequirement.EDU_SYSTEM_ID)
+                && x.DEPARTMENT_GROUP.Equals(objRequirement.DEPARTMENT_GROUP)
+                && x.DEGREE_CHINESE_NAME.Equals(objRequirement.DEGREE_CHINESE_NAME)))
+                {
+                    Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；學系代碼{objRequirement.ISCED_ID }；學系名稱：{objRequirement.DEPARTMENT_NAME}；學制代碼{objRequirement.EDU_SYSTEM_ID}；" +
+                  $"學籍分組：{objRequirement.DEPARTMENT_GROUP}；學位中文名稱：{objRequirement.DEGREE_CHINESE_NAME}；原因：重覆資料列)");
+                }
+                else
+                {
+                    requirementList.Add(objRequirement);
+                }
             }
             Execute(requirementList);
             return true;
         }
 
-        public void StatImportFormatby107(string headerValue, string cellValue, ref SirdCollegeGrandPeopleStatisticsAndDegreeInfo objRequirement)
+        public void StatImportFormatby107(string headerValue, string cellValue, ref SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel objRequirement)
         {
             if (headerValue == "學年度")
             {
@@ -197,9 +218,13 @@ namespace ImportExcel.OpenData.Student
                 objRequirement.UNIVERSITY_ID = cellValue.ToString().PadLeft(4, '0');
                 objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID.ToString());
             }
+            if (headerValue.Trim() == "學院")
+            {
+                objRequirement.COLLEGE_NAME = cellValue.ToString();
+            }
             if (headerValue.Trim() == "科系代碼")
             {
-                objRequirement.DEPARTMENT_KEY = cellValue.ToString();
+                objRequirement.ISCED_ID = cellValue.ToString();
             }
             if (headerValue.Trim() == "科系名稱")
             {
@@ -209,33 +234,33 @@ namespace ImportExcel.OpenData.Student
             {
                 objRequirement.EDU_SYSTEM_ID = cellValue.ToString();
             }
-            if (headerValue.Trim() == "學制名稱")
-            {
-                objRequirement.EDU_SYSTEM_ID = cellValue.ToString();
-            }
+            //if (headerValue.Trim() == "學制名稱")
+            //{
+            //    objRequirement.EDU_SYSTEM_ID = cellValue.ToString();
+            //}
             if (headerValue.Trim() == "學籍分組")
             {
                 objRequirement.DEPARTMENT_GROUP = cellValue.ToString();
             }
 
             //類別 國別代碼    國別名稱
-            if (headerValue.Trim() == "學位中文名稱")
+            if (headerValue.Trim() == "畢業授予學位中文名稱")
             {
                 objRequirement.DEGREE_CHINESE_NAME = cellValue.ToString();
             }
-            if (headerValue.Trim() == "學位英文名稱")
+            if (headerValue.Trim() == "畢業授予學位英文名稱全稱")
             {
                 objRequirement.DEGREE_ENGLISH_NAME = cellValue.ToString();
             }
-            if (headerValue.Trim() == "學位英文簡稱")
+            if (headerValue.Trim() == "畢業授予學位英文名稱簡稱")
             {
-                objRequirement.DEGREE_ENGLISH_SHORT_NAME = cellValue.ToString();
+                objRequirement.DEGREE_ENGLISH_SHORT_NAME = cellValue.Replace(" ", "").ToString();
             }
-            if (headerValue.Trim() == "畢業人數男")
+            if (headerValue.Trim() == "畢業總人數男")
             {
                 objRequirement.GRADUATION_MALE_COUNT = int.Parse(cellValue.ToString());
             }
-            if (headerValue.Trim() == "畢業人數女")
+            if (headerValue.Trim() == "畢業總人數女")
             {
                 objRequirement.GRADUATION_FEMALE_COUNT = int.Parse(cellValue.ToString());
             }

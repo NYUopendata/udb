@@ -135,7 +135,8 @@ namespace ImportExcel.OpenData.Student
                         objRequirement.SchoolSystem = Public.GetSchoolSystembyID(cellValue); ;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學制名稱"))
                         objRequirement.SchoolSystem = Public.GetSchoolSystembyName(cellValue);
-                    objRequirement.InSchool = "INSTUDY";
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學生在學情況"))
+                        objRequirement.InSchool = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("參與競獲獎人次"))
                     {
                         objRequirement.ParticipationList.Add(new Participation { Item = "Competition", Area = "-", Articles = "-", Count = int.Parse(cellValue) });
@@ -186,8 +187,8 @@ namespace ImportExcel.OpenData.Student
                     dr["RPT_MST_KEY"] = data.Period;
                     dr["DATA_SOURCE"] = data.DataSource;
                     dr["UNIVERSITY_KEY"] = data.UniversityKey;
-                    dr["ISCED_ID"] = data.IscedId;
-                    dr["DEPARTMENT_NAME"] = data.DepartmentName;
+                    dr["ISCED_ID"] = data.IscedId ?? "-";
+                    dr["DEPARTMENT_NAME"] = data.DepartmentName ?? "-";
                     dr["SYSTEM_ID"] = data.SchoolSystem;
                     dr["IN_SCHOOL"] = data.InSchool;
                     dr["ITEM"] = item.Item;

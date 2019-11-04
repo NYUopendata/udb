@@ -1025,5 +1025,20 @@ namespace ImportExcel
         {
             ProcRptImportTime(Procedure.OpenData.School.Moe.MoeLectureInfo);
         }
+
+        private void button134_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Student.HedbAndTvedb.SirdStudentCounselingAndGuidance);
+        }
+
+        private void button135_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Student.HedbAndTvedb.SirdCollegeGrandPeopleStatisticsAndDegreeInfo);
+        }
+
+        private void button136_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.School.HedbAndTvedb.ForeignLanguageTeacherAndStudent);
+        }
     }
 }

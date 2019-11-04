@@ -447,6 +447,10 @@ namespace ImportExcel.OpenData
                                 objRequirement.STATUS = "001";
                                 break;
 
+                            case "續聘/再聘":
+                                objRequirement.STATUS = "001";
+                                break;
+
                             case "留職停薪_因育嬰":
                                 objRequirement.STATUS = "003";
                                 break;
@@ -564,6 +568,10 @@ namespace ImportExcel.OpenData
                         switch (cellValue.ToString().Trim())
                         {
                             case "再聘":
+                                objRequirement.ADJUNT_TEACHER_APPOINTMENT_STATUS = Public.AppointmentStatus.Rehire.ToString();
+                                break;
+
+                            case "續聘/再聘":
                                 objRequirement.ADJUNT_TEACHER_APPOINTMENT_STATUS = Public.AppointmentStatus.Rehire.ToString();
                                 break;
 
@@ -697,13 +705,158 @@ key
             //SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count());
             int i = 0;
+            DataTable insertDataTable = Data();
+            insertDataTable.TableName = "SIRD_TEACHER_STATISTICS";
+            MaxValueLengthList(dataList);
             foreach (var data in dataList)
             {
+                DataRow dr = insertDataTable.NewRow();
+                dr["TEACHER_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
+                dr["TEACHER_SERIAL_KEY"] = 1;
+                dr["RPT_MST_KEY"] = data.RPT_MST_KEY;
+                dr["DATA_SOURCE"] = data.DATA_SOURCE;
+                dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
+                dr["EXTERNAL_TEACHER_ID"] = data.EXTERNAL_TEACHER_ID ?? "N";
+                dr["NAME"] = data.NAME;
+                dr["GENDER"] = data.GENDER;
+                dr["BIRTH_DATE"] = data.BIRTH_DATE;
+                dr["NATION"] = data.NATION;
+                dr["POSITION"] = data.POSITION;
+                dr["ISCED_ID"] = data.ISCED_ID;
+                dr["EXTERNAL_DEPARTMENT_ID"] = data.EXTERNAL_DEPARTMENT_ID ?? "N";
+                dr["HOST_HIRES_ID"] = data.HOST_HIRES_ID;
+                dr["HOST_HIRES"] = data.HOST_HIRES;
+                dr["GATHERS_HIRES_ID"] = data.GATHERS_HIRES_ID;
+                dr["GATHERS_HIRES"] = data.GATHERS_HIRES;
+                dr["TEACHER_KIND"] = data.TEACHER_KIND;
+                dr["SUBJECT_CLASSIFICATION"] = data.SUBJECT_CLASSIFICATION;
+                dr["CONTRACT_RANK"] = data.CONTRACT_RANK;
+                dr["CONTRACT_ID"] = data.CONTRACT_ID;
+                dr["EDU_RANK"] = data.EDU_RANK;
+                dr["IN_OUT"] = data.IN_OUT;
+                dr["TEMPORARILY"] = data.TEMPORARILY;
+                dr["HIGHEST_BACKGROUND"] = data.HIGHEST_BACKGROUND;
+                dr["HIGHEST_DEPARTMENT"] = data.HIGHEST_DEPARTMENT;
+                dr["HIGHEST_DEGREE"] = data.HIGHEST_DEGREE;
+                dr["CLASS_HOUR"] = decimal.Parse(data.CLASS_HOUR);
+                dr["ELASTICITY_PAY"] = data.ELASTICITY_PAY;
+                dr["STATUS"] = data.STATUS;
+                dr["ADJUNT_TEACHER_APPOINTMENT_STATUS"] = data.ADJUNT_TEACHER_APPOINTMENT_STATUS;
+                dr["LANGUAGE_OF_TEACHING"] = data.LANGUAGE_OF_TEACHING;
+                dr["QUALIFY"] = data.QUALIFY;
+                dr["IS_BOOK"] = data.IS_BOOK;
+                dr["IS_MANAGER"] = data.IS_MANAGER;
+                dr["ONLY_TEACHING_DCE"] = data.ONLY_TEACHING_DCE;
+                dr["FIRST_FULL_A"] = data.FIRST_FULL_A;
+                dr["IS_NATIVE"] = data.IS_NATIVE;
+                dr["HAVE_DATA"] = Public.YN.Y.ToString();
+                dr["ACTIVE"] = Public.YN.N.ToString();
+                dr["TRX_DATE"] = IPEntities.GetSysDateTime();
+                dr["TRX_USER_KEY"] = "Robot";
+                dr["TRX_USER_SERIAL_KEY"] = 1;
+                insertDataTable.Rows.Add(dr);
                 lstsql.Add(CreateSql(data, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
                 i++;
             }
+
             string Error = string.Empty;
+            //Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
             Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
+        }
+
+        private void MaxValueLengthList(IEnumerable<SIRD_TEACHER_STATISTICS> dataList)
+        {
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.DATA_SOURCE)}：MaxLength={ dataList.Max(x => x.DATA_SOURCE.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.UNIVERSITY_KEY)}：MaxLength={ dataList.Max(x => x.UNIVERSITY_KEY.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.EXTERNAL_TEACHER_ID)}：MaxLength={ dataList.Max(x => x.EXTERNAL_TEACHER_ID?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.NAME)}：MaxLength={ dataList.Max(x => x.NAME?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.GENDER)}：MaxLength={ dataList.Max(x => x.GENDER?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.BIRTH_DATE)}：MaxLength={ dataList.Max(x => x.BIRTH_DATE?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.NATION)}：MaxLength={ dataList.Max(x => x.NATION?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.POSITION)}：MaxLength={ dataList.Max(x => x.POSITION?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.ISCED_ID)}：MaxLength={ dataList.Max(x => x.ISCED_ID?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.EXTERNAL_DEPARTMENT_ID)}：MaxLength={ dataList.Max(x => x.EXTERNAL_DEPARTMENT_ID?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.HOST_HIRES_ID)}：MaxLength={ dataList.Max(x => x.HOST_HIRES_ID?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.HOST_HIRES)}：MaxLength={ dataList.Max(x => x.HOST_HIRES?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.GATHERS_HIRES_ID)}：MaxLength={ dataList.Max(x => x.GATHERS_HIRES_ID?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.GATHERS_HIRES)}：MaxLength={ dataList.Max(x => x.GATHERS_HIRES?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.TEACHER_KIND)}：MaxLength={ dataList.Max(x => x.TEACHER_KIND?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.SUBJECT_CLASSIFICATION)}：MaxLength={ dataList.Max(x => x.SUBJECT_CLASSIFICATION?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.CONTRACT_RANK)}：MaxLength={ dataList.Max(x => x.CONTRACT_RANK?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.CONTRACT_ID)}：MaxLength={ dataList.Max(x => x.CONTRACT_ID?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.EDU_RANK)}：MaxLength={ dataList.Max(x => x.EDU_RANK?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.IN_OUT)}：MaxLength={ dataList.Max(x => x.IN_OUT?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.TEMPORARILY)}：MaxLength={ dataList.Max(x => x.TEMPORARILY?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.HIGHEST_BACKGROUND)}：MaxLength={ dataList.Max(x => x.HIGHEST_BACKGROUND?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.HIGHEST_DEPARTMENT)}：MaxLength={ dataList.Max(x => x.HIGHEST_DEPARTMENT?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.HIGHEST_DEGREE)}：MaxLength={ dataList.Max(x => x.HIGHEST_DEGREE?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.CLASS_HOUR)}：MaxLength={ dataList.Max(x => x.CLASS_HOUR?.Length)}；Value={dataList.Max(x => x.CLASS_HOUR?.Length).Value}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.ELASTICITY_PAY)}：MaxLength={ dataList.Max(x => x.ELASTICITY_PAY?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.STATUS)}：MaxLength={ dataList.Max(x => x.STATUS?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.ADJUNT_TEACHER_APPOINTMENT_STATUS)}：MaxLength={ dataList.Max(x => x.ADJUNT_TEACHER_APPOINTMENT_STATUS?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.LANGUAGE_OF_TEACHING)}：MaxLength={ dataList.Max(x => x.LANGUAGE_OF_TEACHING?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.QUALIFY)}：MaxLength={ dataList.Max(x => x.QUALIFY?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.IS_BOOK)}：MaxLength={ dataList.Max(x => x.IS_BOOK?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.IS_MANAGER)}：MaxLength={ dataList.Max(x => x.IS_MANAGER?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.ONLY_TEACHING_DCE)}：MaxLength={ dataList.Max(x => x.ONLY_TEACHING_DCE?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.FIRST_FULL_A)}：MaxLength={ dataList.Max(x => x.FIRST_FULL_A?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.IS_NATIVE)}：MaxLength={ dataList.Max(x => x.IS_NATIVE?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.HAVE_DATA)}：MaxLength={ dataList.Max(x => x.HAVE_DATA?.Length)}");
+            //Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.ACTIVE)}：MaxLength={ dataList.Max(x => x.ACTIVE?.Length)}");
+            //Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.TRX_DATE)}：MaxLength={ dataList.Max(x => x.TRX_DATE?.Length)}");
+            //Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.TRX_USER_KEY)}：MaxLength={ dataList.Max(x => x.TRX_USER_KEY?.Length)}");
+            //Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.TRX_USER_SERIAL_KEY)}：MaxLength={ dataList.Max(x => x.TRX_USER_SERIAL_KEY.ToString()?.Length)}");
+        }
+
+        public DataTable Data()
+        {
+            DataTable obj = new DataTable();
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            obj.Columns.Add("TEACHER_KEY");
+            obj.Columns.Add("TEACHER_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("RPT_MST_KEY");
+            obj.Columns.Add("DATA_SOURCE");
+            obj.Columns.Add("UNIVERSITY_KEY");
+            obj.Columns.Add("EXTERNAL_TEACHER_ID");
+            obj.Columns.Add("NAME");
+            obj.Columns.Add("GENDER");
+            obj.Columns.Add("BIRTH_DATE");
+            obj.Columns.Add("NATION");
+            obj.Columns.Add("POSITION");
+            obj.Columns.Add("ISCED_ID");
+            obj.Columns.Add("EXTERNAL_DEPARTMENT_ID");
+            obj.Columns.Add("HOST_HIRES_ID");
+            obj.Columns.Add("HOST_HIRES");
+            obj.Columns.Add("GATHERS_HIRES_ID");
+            obj.Columns.Add("GATHERS_HIRES");
+            obj.Columns.Add("TEACHER_KIND");
+            obj.Columns.Add("SUBJECT_CLASSIFICATION");
+            obj.Columns.Add("CONTRACT_RANK");
+            obj.Columns.Add("CONTRACT_ID");
+            obj.Columns.Add("EDU_RANK");
+            obj.Columns.Add("IN_OUT");
+            obj.Columns.Add("TEMPORARILY");
+            obj.Columns.Add("HIGHEST_BACKGROUND");
+            obj.Columns.Add("HIGHEST_DEPARTMENT");
+            obj.Columns.Add("HIGHEST_DEGREE");
+            obj.Columns.Add("CLASS_HOUR", typeof(decimal));
+            obj.Columns.Add("ELASTICITY_PAY");
+            obj.Columns.Add("STATUS");
+            obj.Columns.Add("ADJUNT_TEACHER_APPOINTMENT_STATUS");
+            obj.Columns.Add("LANGUAGE_OF_TEACHING");
+            obj.Columns.Add("QUALIFY");
+            obj.Columns.Add("IS_BOOK");
+            obj.Columns.Add("IS_MANAGER");
+            obj.Columns.Add("ONLY_TEACHING_DCE");
+            obj.Columns.Add("FIRST_FULL_A");
+            obj.Columns.Add("IS_NATIVE");
+            obj.Columns.Add("HAVE_DATA");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            return obj;
         }
     }
 }

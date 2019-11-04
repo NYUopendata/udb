@@ -176,6 +176,8 @@
             this.button63 = new System.Windows.Forms.Button();
             this.button62 = new System.Windows.Forms.Button();
             this.tabPage13 = new System.Windows.Forms.TabPage();
+            this.button135 = new System.Windows.Forms.Button();
+            this.button134 = new System.Windows.Forms.Button();
             this.button132 = new System.Windows.Forms.Button();
             this.button130 = new System.Windows.Forms.Button();
             this.button129 = new System.Windows.Forms.Button();
@@ -244,6 +246,7 @@
             this.button80 = new System.Windows.Forms.Button();
             this.tabPage16 = new System.Windows.Forms.TabPage();
             this.button131 = new System.Windows.Forms.Button();
+            this.button136 = new System.Windows.Forms.Button();
             this.tabPage9.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.tabPage7.SuspendLayout();
@@ -1869,6 +1872,9 @@
             // 
             // tabPage13
             // 
+            this.tabPage13.Controls.Add(this.button136);
+            this.tabPage13.Controls.Add(this.button135);
+            this.tabPage13.Controls.Add(this.button134);
             this.tabPage13.Controls.Add(this.button132);
             this.tabPage13.Controls.Add(this.button130);
             this.tabPage13.Controls.Add(this.button129);
@@ -1903,6 +1909,26 @@
             this.tabPage13.TabIndex = 12;
             this.tabPage13.Text = "資訊公開高教技專";
             this.tabPage13.UseVisualStyleBackColor = true;
+            // 
+            // button135
+            // 
+            this.button135.Location = new System.Drawing.Point(3, 506);
+            this.button135.Name = "button135";
+            this.button135.Size = new System.Drawing.Size(227, 50);
+            this.button135.TabIndex = 94;
+            this.button135.Text = "108新增畢業授予學位之中英文名稱及人數表";
+            this.button135.UseVisualStyleBackColor = true;
+            this.button135.Click += new System.EventHandler(this.button135_Click);
+            // 
+            // button134
+            // 
+            this.button134.Location = new System.Drawing.Point(3, 450);
+            this.button134.Name = "button134";
+            this.button134.Size = new System.Drawing.Size(227, 50);
+            this.button134.TabIndex = 93;
+            this.button134.Text = "108新增高教學17.學生輔導情形統計表";
+            this.button134.UseVisualStyleBackColor = true;
+            this.button134.Click += new System.EventHandler(this.button134_Click);
             // 
             // button132
             // 
@@ -2650,6 +2676,18 @@
             this.button131.UseVisualStyleBackColor = true;
             this.button131.Click += new System.EventHandler(this.button131_Click_1);
             // 
+            // button136
+            // 
+            this.button136.BackColor = System.Drawing.Color.MediumTurquoise;
+            this.button136.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.button136.Location = new System.Drawing.Point(469, 451);
+            this.button136.Name = "button136";
+            this.button136.Size = new System.Drawing.Size(227, 50);
+            this.button136.TabIndex = 95;
+            this.button136.Text = "108新增開設全外語授課之院、系所、學位學程統計表";
+            this.button136.UseVisualStyleBackColor = false;
+            this.button136.Click += new System.EventHandler(this.button136_Click);
+            // 
             // AgentMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -2898,5 +2936,8 @@
         private System.Windows.Forms.Button button115;
         private System.Windows.Forms.Button button132;
         private System.Windows.Forms.Button button133;
+        private System.Windows.Forms.Button button134;
+        private System.Windows.Forms.Button button135;
+        private System.Windows.Forms.Button button136;
     }
 }

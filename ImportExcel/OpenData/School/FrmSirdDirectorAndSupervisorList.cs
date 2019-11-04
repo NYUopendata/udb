@@ -251,8 +251,8 @@ namespace ImportExcel.OpenData.School
                         Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起日{objRequirement.BeginDate}；" +
                             $"本屆任期迄日：{objRequirement.EndDate},本屆任期迄日超過現在日期4年後以上");
                     bool TodayIsBetweenBeginDateAndEndDate = false;
-                    if (DateTime.Parse("2018/10/15") > DateTime.Parse(objRequirement.BeginDate.ToString()))
-                        if (DateTime.Parse("2018/10/15") < DateTime.Parse(objRequirement.EndDate.ToString()))
+                    if (DateTime.Parse("2019/10/15") > DateTime.Parse(objRequirement.BeginDate.ToString()))
+                        if (DateTime.Parse("2019/10/15") < DateTime.Parse(objRequirement.EndDate.ToString()))
                             TodayIsBetweenBeginDateAndEndDate = true;
                     if (!TodayIsBetweenBeginDateAndEndDate)
                         Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起日{objRequirement.BeginDate}；" +

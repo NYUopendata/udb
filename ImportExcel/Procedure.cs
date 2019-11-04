@@ -107,6 +107,16 @@ namespace ImportExcel
                     /// 高教日間學士班以下學生校外實習情形
                     /// </summary>
                     public const string SirdStudentOutSideSchoolTraining = "SirdStudentOutSideSchoolTraining";
+
+                    /// <summary>
+                    /// 學生輔導情形
+                    /// </summary>
+                    public const string SirdStudentCounselingAndGuidance = "SirdStudentCounselingAndGuidance";
+
+                    /// <summary>
+                    /// 畢業授予學位之中英文名稱及人數表
+                    /// </summary>
+                    public const string SirdCollegeGrandPeopleStatisticsAndDegreeInfo = "SirdCollegeGrandPeopleStatisticsAndDegreeInfo";
                 }
 
                 public struct StuDB
@@ -226,6 +236,11 @@ namespace ImportExcel
                     /// 本國籍日間學士班以下學費、雜費收費基準
                     /// </summary>
                     public const string SirdSchoolFeesChargesStandards = "SirdSchoolFeesChargesStandards";
+
+                    /// <summary>
+                    /// 學校開設全英/外語學程授課人數統計
+                    /// </summary>
+                    public const string ForeignLanguageTeacherAndStudent = "ForeignLanguageTeacherAndStudent";
                 }
 
                 public struct Stat

@@ -370,6 +370,11 @@ namespace ImportExcel
                     SirdSchoolFeesChargesStandards.ProcessSummary();
                     break;
 
+                case "ForeignLanguageTeacherAndStudent":
+                    ImportExcel.OpenData.School.FrmForeignLanguageTeacherAndStudent ForeignLanguageTeacherAndStudent = new ImportExcel.OpenData.School.FrmForeignLanguageTeacherAndStudent();
+                    ForeignLanguageTeacherAndStudent.ProcessSummary();
+                    break;
+
                 case "SirdInternationalUniversityCollaboration":
                     FrmSirdInternationalUniversityCollaboration SirdInternationalUniversityCollaboration = new FrmSirdInternationalUniversityCollaboration();
                     SirdInternationalUniversityCollaboration.ProcessSummary();
@@ -378,6 +383,16 @@ namespace ImportExcel
                 case "SirdStudentOutSideSchoolTraining":
                     FrmSirdStudentOutSideSchoolTraining SirdStudentOutSideSchoolTraining = new FrmSirdStudentOutSideSchoolTraining();
                     SirdStudentOutSideSchoolTraining.ProcessSummary();
+                    break;
+
+                case "SirdStudentCounselingAndGuidance":
+                    FrmSirdStudentCounselingAndGuidance SirdStudentCounselingAndGuidance = new FrmSirdStudentCounselingAndGuidance();
+                    SirdStudentCounselingAndGuidance.ProcessSummary();
+                    break;
+
+                case "SirdCollegeGrandPeopleStatisticsAndDegreeInfo":
+                    FrmSirdCollegeGrandPeopleStatisticsAndDegreeInfo SirdCollegeGrandPeopleStatisticsAndDegreeInfo = new FrmSirdCollegeGrandPeopleStatisticsAndDegreeInfo();
+                    SirdCollegeGrandPeopleStatisticsAndDegreeInfo.ProcessSummary();
                     break;
 
                 case "StatStudentRetentionRateStatistics":

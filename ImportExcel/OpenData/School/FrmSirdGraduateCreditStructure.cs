@@ -199,7 +199,7 @@ namespace ImportExcel.OpenData
                         objRequirement.SubjectTypeList.Add(new SubjectType { CLASS = "InPractical", SUBJECT_TYPE = "Compulsory", CREDITS = decimal.Parse(cellValue) });
                         continue;
                     }
-                    if (HeaderValue.Trim() == "畢業實習學分數校內選修	")
+                    if (HeaderValue.Trim() == "畢業實習學分數校內選修")
                     {
                         objRequirement.SubjectTypeList.Add(new SubjectType { CLASS = "InPractical", SUBJECT_TYPE = "Elective", CREDITS = decimal.Parse(cellValue) });
                         continue;

@@ -6,14 +6,14 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Student
 {
-    public class SirdCollegeGrandPeopleStatisticsAndDegreeInfo
+    public class SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel
     {
         public int RPT_SEQ;
         public int ACADEMIC_YEAR;
         public string UNIVERSITY_ID;
         public string UNIVERSITY_KEY;
         public string COLLEGE_NAME;
-        public string DEPARTMENT_KEY;
+        public string ISCED_ID;
         public string DEPARTMENT_NAME;
         public string EDU_SYSTEM_ID;
         public string DEPARTMENT_GROUP;

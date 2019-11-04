@@ -156,6 +156,13 @@ namespace ImportExcel.OpenData
                         objRequirement.DEPARTMENT_NAME = cellValue.ToString();
                         continue;
                     }
+                    if (HeaderValue.Trim() == "學制代碼")
+                    {
+                        StatEduSystem eduSystem = Public.GetStatSchoolSystembyID(cellValue.ToString());
+                        objRequirement.DNS = eduSystem.Dns;
+                        objRequirement.LEVEL = eduSystem.Level;
+                    }
+
                     if (HeaderValue.Trim() == "日夜別")
                     {
                         objRequirement.DNS = cellValue.ToString();

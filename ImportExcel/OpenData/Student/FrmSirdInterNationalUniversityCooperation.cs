@@ -137,7 +137,20 @@ namespace ImportExcel.OpenData
                     }
                     if (HeaderValue.Trim() == "建立跨國學位合作(雙聯學制)學校數")
                     {
-                        objRequirement.COUNT = int.Parse(cellValue.ToString());
+                        //objRequirement.COUNT = int.Parse(cellValue.ToString());
+                        objRequirement.ItemList.Add(new CooperationItemType { ItemType = "DualDegree", Count = int.Parse(cellValue.ToString()) });
+                    }
+                    if (HeaderValue.Trim() == "與國外及兩岸大學建立姊妹校數")
+                    {
+                        objRequirement.ItemList.Add(new CooperationItemType { ItemType = "Partner", Count = int.Parse(cellValue.ToString()) });
+                    }
+                    if (HeaderValue.Trim() == "與國外及兩岸學校進行學術合作交流計畫金額")
+                    {
+                        objRequirement.ItemList.Add(new CooperationItemType { ItemType = "ExchangeProgrammeAmount", Count = int.Parse(cellValue.ToString()) });
+                    }
+                    if (HeaderValue.Trim() == "與國外及兩岸學校進行學術合作交流計畫件數")
+                    {
+                        objRequirement.ItemList.Add(new CooperationItemType { ItemType = "ExchangeProgrammeCount", Count = int.Parse(cellValue.ToString()) });
                     }
                 }
 
@@ -161,21 +174,25 @@ namespace ImportExcel.OpenData
             insertDataTable.TableName = "SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION";
             foreach (var data in dataList)
             {
-                DataRow dr = insertDataTable.NewRow();
-                dr["COOPERATION_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
-                dr["COOPERATION_SERIAL_KEY"] = 1;
-                dr["YEAR"] = data.YEAR;
-                dr["DATA_SOURCE"] = data.DATA_SOURCE;
-                dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
-                dr["NATION_ID"] = data.NATION_ID;
-                dr["COUNT"] = data.COUNT;
-                dr["HAVE_DATA"] = Public.YN.Y.ToString();
-                dr["ACTIVE"] = Public.YN.N.ToString();
-                dr["TRX_DATE"] = IPEntities.GetSysDateTime();
-                dr["TRX_USER_KEY"] = "Robot";
-                dr["TRX_USER_SERIAL_KEY"] = 1;
-                insertDataTable.Rows.Add(dr);
-                i++;
+                foreach (var item in data.ItemList)
+                {
+                    DataRow dr = insertDataTable.NewRow();
+                    dr["COOPERATION_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
+                    dr["COOPERATION_SERIAL_KEY"] = 1;
+                    dr["YEAR"] = data.YEAR;
+                    dr["DATA_SOURCE"] = data.DATA_SOURCE;
+                    dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
+                    dr["NATION_ID"] = data.NATION_ID;
+                    dr["ITEM_TYPE"] = item.ItemType;
+                    dr["COUNT"] = item.Count;
+                    dr["HAVE_DATA"] = Public.YN.Y.ToString();
+                    dr["ACTIVE"] = Public.YN.N.ToString();
+                    dr["TRX_DATE"] = IPEntities.GetSysDateTime();
+                    dr["TRX_USER_KEY"] = "Robot";
+                    dr["TRX_USER_SERIAL_KEY"] = 1;
+                    insertDataTable.Rows.Add(dr);
+                    i++;
+                }
             }
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
@@ -198,6 +215,7 @@ namespace ImportExcel.OpenData
             obj.Columns.Add("TRX_DATE");
             obj.Columns.Add("TRX_USER_KEY");
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("ITEM_TYPE");
             return obj;
         }
     }

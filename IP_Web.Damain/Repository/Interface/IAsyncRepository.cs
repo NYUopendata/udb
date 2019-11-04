@@ -1,4 +1,5 @@
-﻿using Infrastructure.Helper.Validation.Interface;
+﻿using Infrastructure.Entity;
+using Infrastructure.Helper.Validation.Interface;
 using IP_Web.Domain.Entities;
 using System;
 using System.Collections.Generic;

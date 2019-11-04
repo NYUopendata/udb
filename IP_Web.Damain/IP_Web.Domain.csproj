@@ -91,7 +91,6 @@
     <Compile Include="Entities\StatStatisticalAnalysis\StatDataAnalysis.cs" />
     <Compile Include="Entities\StatStatisticalAnalysis\Sum.cs" />
     <Compile Include="Entities\StatStatisticalAnalysis\ThirdQuartile.cs" />
-    <Compile Include="Entities\BaseEntity.cs" />
     <Compile Include="Entities\Functions\Function.cs" />
     <Compile Include="Entities\PeriodOrder\Period.cs" />
     <Compile Include="Entities\ReportDefinition\IStatDefinition.cs" />
