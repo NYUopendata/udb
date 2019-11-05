@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="2aacdb189d71432a80c9d57414a9570d" Name="Diagram1" ZoomLevel="87">
+      <Diagram DiagramId="2aacdb189d71432a80c9d57414a9570d" Name="Diagram1" ZoomLevel="65">
         <EntityTypeShape EntityType="HEIPModel.ENGLISH_REQUIREMENT_FOR_GRADUATION" Width="1.5" PointX="0.75" PointY="5.75" IsExpanded="true" />
         <EntityTypeShape EntityType="HEIPModel.PARTICIPATE_COMPETITION_RESULT" Width="1.5" PointX="2.75" PointY="5.75" IsExpanded="true" />
         <EntityTypeShape EntityType="HEIPModel.PARTICIPATE_INTERNATIONAL_CONFERENCE_RESULT" Width="1.5" PointX="4.75" PointY="5.75" IsExpanded="true" />
