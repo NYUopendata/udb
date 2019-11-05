@@ -11,15 +11,20 @@ using OpenData.Controllers.ReportBase;
 using IP_Web.Service.System.Interface;
 using Infrastructure.Helper.Result;
 using Infrastructure.WebExtension.Form;
+using Infrastructure.Helper.Result.Interface;
+using System.Collections.Generic;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
     [Authorize]
     public class SwipEntityController : MasterBaseController<SwipEntityViewModel, SWIP_ENTITY, ISwipEntity>
     {
+        private readonly ISwipEntityService _swipEntityService;
+
         public SwipEntityController(ISwipEntityService swipEntityService)
             : base(swipEntityService)
         {
+            _swipEntityService = swipEntityService;
             FormModel.FormName = "學校DIP資料設定";
             FormModel.ControllerName = "SwipEntity";
             FormModel.DisplayForm = "_SwipEntityList";
@@ -38,7 +43,7 @@ namespace OpenData.Areas.Backend.Controllers.System
         {
             Result InitialResult = new Result();
             ///Check
-            ///
+
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;
@@ -75,9 +80,40 @@ namespace OpenData.Areas.Backend.Controllers.System
                                           });
             ViewBag.ENTITY = new SelectList(UserDifference, "UNIVERSITY_KEY", "UNIVERSITY_NAME");
             ViewBag.STEP = new SelectList(qcStepList, "STEP_KEY", "STEP_NAME");
+            Dictionary<string, string> stage = new Dictionary<string, string>
+            {
+                { "Ulist", "大專校院一覽表" },
+                { "OpenData", "大專校院資訊公開" }
+            };
+            ViewBag.comboStage = new SelectList(stage, "Key", "Value");
+
+            Dictionary<string, string> operationMode = new Dictionary<string, string>
+            {
+                { "QC", "開始檢核" },
+                { "Finished", "已完成" }
+            };
+            ViewBag.comboEntityStatus = new SelectList(operationMode, "Key", "Value");
             if (BeforeAddorUpdateResult.InnerResults.Count == 0)
                 BeforeAddorUpdateResult.Success = true;
             return BeforeAddorUpdateResult;
+        }
+
+        public ActionResult Close(FormDataRequest Parameter)
+        {
+            SwipEntityViewModel targetObject = _swipEntityService.GetSingle(x => x.ENTITY_KEY.Equals(Parameter.PrimaryKey));
+            if (targetObject.PLAN_COUNT != targetObject.FINISH_COUNT)
+            {
+                Result systemResult = new Result();
+                systemResult.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "尚未檢核完成" });
+                return PartialView("_MessageBox", systemResult);
+            }
+
+            targetObject.ENTITY_STATUS = "Finish";
+            targetObject.TRX_MODE = FormMode.Modify.ToString();
+            targetObject.LOCAL_HOST_IP = Request.UserHostAddress;
+            targetObject.LOCAL_HOST_NAME = Request.Url.Host;
+            IResult result = _swipEntityService.Update(targetObject);
+            return RedirectToAction("Index", Parameter.PageNumber);
         }
     }
 }

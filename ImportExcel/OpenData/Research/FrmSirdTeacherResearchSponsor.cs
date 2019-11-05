@@ -192,54 +192,59 @@ namespace ImportExcel.OpenData
 
                     if (HeaderValue.Trim() == "教育部")
                     {
-                        objRequirement.SponsorList.Add(new Sponsor { SPONSOR = "G1", DOLLAR = int.Parse(cellValue) });
+                        objRequirement.SponsorList.Add(new Sponsor { SPONSOR = "G1", DOLLAR = int.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
                         continue;
                     }
                     if (HeaderValue.Trim() == "科技部")
                     {
-                        objRequirement.SponsorList.Add(new Sponsor { SPONSOR = "G2", DOLLAR = int.Parse(cellValue) });
+                        objRequirement.SponsorList.Add(new Sponsor { SPONSOR = "G2", DOLLAR = int.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
                         continue;
                     }
                     if (HeaderValue.Trim() == "經濟部")
                     {
-                        objRequirement.SponsorList.Add(new Sponsor { SPONSOR = "G3", DOLLAR = int.Parse(cellValue) });
+                        objRequirement.SponsorList.Add(new Sponsor { SPONSOR = "G3", DOLLAR = int.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
                         continue;
                     }
                     if (HeaderValue.Trim() == "勞動部")
                     {
-                        objRequirement.SponsorList.Add(new Sponsor { SPONSOR = "G4", DOLLAR = int.Parse(cellValue) });
+                        objRequirement.SponsorList.Add(new Sponsor { SPONSOR = "G4", DOLLAR = int.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
                         continue;
                     }
                     if (HeaderValue.Trim() == "農委會")
                     {
-                        objRequirement.SponsorList.Add(new Sponsor { SPONSOR = "G5", DOLLAR = int.Parse(cellValue) });
+                        objRequirement.SponsorList.Add(new Sponsor { SPONSOR = "G5", DOLLAR = int.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
                         continue;
                     }
                     if (HeaderValue.Trim() == "其他政府部門")
                     {
-                        objRequirement.SponsorList.Add(new Sponsor { SPONSOR = "G6", DOLLAR = int.Parse(cellValue) });
+                        objRequirement.SponsorList.Add(new Sponsor { SPONSOR = "G6", DOLLAR = int.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
                         continue;
                     }
                     if (HeaderValue.Trim() == "企業資助金額(B)")
                     {
-                        objRequirement.SponsorList.Add(new Sponsor { SPONSOR = "E", DOLLAR = int.Parse(cellValue) });
+                        objRequirement.SponsorList.Add(new Sponsor { SPONSOR = "E", DOLLAR = int.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
                         continue;
                     }
                     if (HeaderValue.Trim() == "其他單位資助金額(C)")
                     {
-                        objRequirement.SponsorList.Add(new Sponsor { SPONSOR = "O", DOLLAR = int.Parse(cellValue) });
+                        objRequirement.SponsorList.Add(new Sponsor { SPONSOR = "O", DOLLAR = int.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
                         continue;
                     }
                     if (HeaderValue.Trim() == "學校自籌金額(D)")
                     {
-                        objRequirement.SponsorList.Add(new Sponsor { SPONSOR = "S", DOLLAR = int.Parse(cellValue) });
+                        objRequirement.SponsorList.Add(new Sponsor { SPONSOR = "S", DOLLAR = int.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
                         continue;
                     }
                 }
 
                 #endregion Cell填值
 
-                requirementList.Add(objRequirement);
+                if (objRequirement.SponsorList.Any(x => x.DOLLAR < 0))
+                {
+                    Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；金額負數");
+                }
+                else
+                    requirementList.Add(objRequirement);
             }
             Execute(requirementList);
             return true;
@@ -289,8 +294,8 @@ namespace ImportExcel.OpenData
         public DataTable Data()
         {
             DataTable obj = new DataTable();
-            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
-            dc.AutoIncrement = true;
+            //DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            //dc.AutoIncrement = true;
             obj.Columns.Add("RESEARCH_SPONSOR_KEY");
             obj.Columns.Add("RESEARCH_SPONSOR_SERIAL_KEY", typeof(int));
             obj.Columns.Add("YEAR", typeof(int));

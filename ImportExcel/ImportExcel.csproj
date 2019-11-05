@@ -1493,6 +1493,7 @@
     </Compile>
     <Compile Include="StatExternalInputModel\StatISCED_F.cs" />
     <Compile Include="StudentTable.cs" />
+    <Compile Include="Ulist\UlistDataTable.cs" />
     <Compile Include="Univerty.cs" />
     <Compile Include="ExternalInputModel\AvgMonthlyExpensesOfAssistant.cs" />
     <Compile Include="ExternalInputModel\CompulsoryCourseCredits.cs" />

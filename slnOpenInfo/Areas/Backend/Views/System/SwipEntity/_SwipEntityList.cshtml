@@ -107,6 +107,10 @@
                 </td>
                 <td>
                     <div class="pull-right">
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-ok-sign'>作業完成</span>", "Close", "Close", Model.ControllerName
+                       , routeValues: new FormDataRequest { PrimaryKey = item.ENTITY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
+                       , htmlAttributes: new { @class = "btn btn-success" })
+                        &nbsp;
                         @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", Model.ControllerName
                        , routeValues: new FormDataRequest { PrimaryKey = item.ENTITY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                        , htmlAttributes: new { @class = "btn btn-default" })

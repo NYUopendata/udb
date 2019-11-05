@@ -38,8 +38,8 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            string[] readyPrarmeter = { "FIRST", "107", "2", "Teacher" };
-            string[] verifyPrarmeter = { "SECOND", "106", "2", "Teacher" };
+            string[] readyPrarmeter = { "FIRST", "108", "2", "Teacher" };
+            string[] verifyPrarmeter = { "SECOND", "107", "2", "Teacher" };
             string readyToGoCheckingUniTeacherExpertise = string.Format(@"
 SELECT P.PERIOD_KEY,P.YEAR,P.SEMESTER,U.UNIVERSITY_KEY,U.UNIVERSITY_ID,U.UNIVERSITY_NAME,ORGAN AS 'UNIT',T.TEACHER_KEY,T.TEACHER_NAME,T.EXPERTISE
 FROM SYS_B_TEACHER T
@@ -118,71 +118,83 @@ WHERE A.EXPERTISE != B.EXPERTISE OR  B.EXPERTISE IS NULL", readyToGoCheckingDepT
             DataTable InsertDepTeacherData = Agent_Conn.ActiveucClient.GetDataReader(depTeacherConbine, "");
             QcTeacherExpertiseService service = new QcTeacherExpertiseService();
             List<QcTeacherExpertiseViewModel> objList = new List<QcTeacherExpertiseViewModel>();
-            foreach (DataRow dr in InsertUniTeacherData.Rows)
-            {
-                QcTeacherExpertiseViewModel obj = new QcTeacherExpertiseViewModel();
-                obj.QC_TEACHER_KEY = Seq.GetsysKey("SEQ_RPT");
-                obj.QC_TEACHER_SERIAL_KEY = 1;
-                obj.PERIOD_KEY = dr["PERIOD_KEY"].ToString();
-                obj.UNIVERSITY_KEY = dr["UNIVERSITY_KEY"].ToString();
-                obj.UNIT_NAME = dr["UNIT"].ToString();
-                obj.TEACHER_KEY = dr["TEACHER_KEY"].ToString();
-                obj.HIS_EXPERTISE = dr["HIS_EXPERTISE"].ToString();
-                obj.CHECK_STATUS = "N";
-                obj.DATA_SOURCE = "SYS_B_TEACHER";
-                obj.ACTIVE = "Y";
-                obj.TRX_DATE = Seq.GetSysDateTime(); ;
-                obj.TRX_USER_KEY = "Robot";
-                obj.TRX_USER_SERIAL_KEY = 1;
-                obj.TRX_MODE = "AddNew";
-                obj.LOCAL_HOST_IP = FrmRptQueryImport.GetLocalIPAddress(); ;
-                obj.LOCAL_HOST_NAME = Dns.GetHostName();
-                service.Add(obj);
-            }
-            foreach (DataRow dr in InsertColTeacherData.Rows)
-            {
-                QcTeacherExpertiseViewModel obj = new QcTeacherExpertiseViewModel();
-                obj.QC_TEACHER_KEY = Seq.GetsysKey("SEQ_RPT");
-                obj.QC_TEACHER_SERIAL_KEY = 1;
-                obj.PERIOD_KEY = dr["PERIOD_KEY"].ToString();
-                obj.UNIVERSITY_KEY = dr["UNIVERSITY_KEY"].ToString();
-                obj.UNIT_NAME = dr["UNIT"].ToString();
-                obj.TEACHER_KEY = dr["TEACHER_KEY"].ToString();
-                obj.HIS_EXPERTISE = dr["HIS_EXPERTISE"].ToString();
-                obj.CHECK_STATUS = "N";
-                obj.DATA_SOURCE = "SYS_B_TEACHER";
-                obj.ACTIVE = "Y";
-                obj.TRX_DATE = Seq.GetSysDateTime(); ;
-                obj.TRX_USER_KEY = "Robot";
-                obj.TRX_USER_SERIAL_KEY = 1;
-                obj.TRX_MODE = "AddNew";
-                obj.LOCAL_HOST_IP = FrmRptQueryImport.GetLocalIPAddress(); ;
-                obj.LOCAL_HOST_NAME = Dns.GetHostName();
-                service.Add(obj);
-            }
-            foreach (DataRow dr in InsertDepTeacherData.Rows)
-            {
-                QcTeacherExpertiseViewModel obj = new QcTeacherExpertiseViewModel();
-                obj.QC_TEACHER_KEY = Seq.GetsysKey("SEQ_RPT");
-                obj.QC_TEACHER_SERIAL_KEY = 1;
-                obj.PERIOD_KEY = dr["PERIOD_KEY"].ToString();
-                obj.UNIVERSITY_KEY = dr["UNIVERSITY_KEY"].ToString();
-                obj.UNIT_NAME = dr["UNIT"].ToString();
-                obj.TEACHER_KEY = dr["TEACHER_KEY"].ToString();
-                obj.HIS_EXPERTISE = dr["HIS_EXPERTISE"].ToString();
-                obj.CHECK_STATUS = "N";
-                obj.DATA_SOURCE = "SYS_B_TEACHER";
-                obj.ACTIVE = "Y";
-                obj.TRX_DATE = Seq.GetSysDateTime(); ;
-                obj.TRX_USER_KEY = "Robot";
-                obj.TRX_USER_SERIAL_KEY = 1;
-                obj.TRX_MODE = "AddNew";
-                obj.LOCAL_HOST_IP = FrmRptQueryImport.GetLocalIPAddress(); ;
-                obj.LOCAL_HOST_NAME = Dns.GetHostName();
-                service.Add(obj);
-            }
 
-            string ErrorTeacherSql = string.Format(@"SELECT DISTINCT
+            SqlExecute(InsertUniTeacherData, "SYS_B_TEACHER");
+            SqlExecute(InsertColTeacherData, "SYS_B_TEACHER");
+            SqlExecute(InsertDepTeacherData, "SYS_B_TEACHER");
+            //foreach (DataRow dr in InsertUniTeacherData.Rows)
+            //{
+            //    QcTeacherExpertiseViewModel obj = new QcTeacherExpertiseViewModel();
+            //    obj.QC_TEACHER_KEY = Seq.GetsysKey("SEQ_RPT");
+            //    obj.QC_TEACHER_SERIAL_KEY = 1;
+            //    obj.PERIOD_KEY = dr["PERIOD_KEY"].ToString();
+            //    obj.UNIVERSITY_KEY = dr["UNIVERSITY_KEY"].ToString();
+            //    obj.UNIT_NAME = dr["UNIT"].ToString();
+            //    obj.TEACHER_KEY = dr["TEACHER_KEY"].ToString();
+            //    obj.HIS_EXPERTISE = dr["HIS_EXPERTISE"].ToString();
+            //    obj.CHECK_STATUS = "N";
+            //    obj.DATA_SOURCE = "SYS_B_TEACHER";
+            //    obj.ACTIVE = "Y";
+            //    obj.TRX_DATE = Seq.GetSysDateTime(); ;
+            //    obj.TRX_USER_KEY = "Robot";
+            //    obj.TRX_USER_SERIAL_KEY = 1;
+            //    obj.TRX_MODE = "AddNew";
+            //    obj.LOCAL_HOST_IP = FrmRptQueryImport.GetLocalIPAddress(); ;
+            //    obj.LOCAL_HOST_NAME = Dns.GetHostName();
+            //    service.Add(obj);
+            //}
+
+            //foreach (DataRow dr in InsertColTeacherData.Rows)
+            //{
+            //    QcTeacherExpertiseViewModel obj = new QcTeacherExpertiseViewModel();
+            //    obj.QC_TEACHER_KEY = Seq.GetsysKey("SEQ_RPT");
+            //    obj.QC_TEACHER_SERIAL_KEY = 1;
+            //    obj.PERIOD_KEY = dr["PERIOD_KEY"].ToString();
+            //    obj.UNIVERSITY_KEY = dr["UNIVERSITY_KEY"].ToString();
+            //    obj.UNIT_NAME = dr["UNIT"].ToString();
+            //    obj.TEACHER_KEY = dr["TEACHER_KEY"].ToString();
+            //    obj.HIS_EXPERTISE = dr["HIS_EXPERTISE"].ToString();
+            //    obj.CHECK_STATUS = "N";
+            //    obj.DATA_SOURCE = "SYS_B_TEACHER";
+            //    obj.ACTIVE = "Y";
+            //    obj.TRX_DATE = Seq.GetSysDateTime(); ;
+            //    obj.TRX_USER_KEY = "Robot";
+            //    obj.TRX_USER_SERIAL_KEY = 1;
+            //    obj.TRX_MODE = "AddNew";
+            //    obj.LOCAL_HOST_IP = FrmRptQueryImport.GetLocalIPAddress(); ;
+            //    obj.LOCAL_HOST_NAME = Dns.GetHostName();
+            //    service.Add(obj);
+            //}
+            //foreach (DataRow dr in InsertDepTeacherData.Rows)
+            //{
+            //    QcTeacherExpertiseViewModel obj = new QcTeacherExpertiseViewModel();
+            //    obj.QC_TEACHER_KEY = Seq.GetsysKey("SEQ_RPT");
+            //    obj.QC_TEACHER_SERIAL_KEY = 1;
+            //    obj.PERIOD_KEY = dr["PERIOD_KEY"].ToString();
+            //    obj.UNIVERSITY_KEY = dr["UNIVERSITY_KEY"].ToString();
+            //    obj.UNIT_NAME = dr["UNIT"].ToString();
+            //    obj.TEACHER_KEY = dr["TEACHER_KEY"].ToString();
+            //    obj.HIS_EXPERTISE = dr["HIS_EXPERTISE"].ToString();
+            //    obj.CHECK_STATUS = "N";
+            //    obj.DATA_SOURCE = "SYS_B_TEACHER";
+            //    obj.ACTIVE = "Y";
+            //    obj.TRX_DATE = Seq.GetSysDateTime(); ;
+            //    obj.TRX_USER_KEY = "Robot";
+            //    obj.TRX_USER_SERIAL_KEY = 1;
+            //    obj.TRX_MODE = "AddNew";
+            //    obj.LOCAL_HOST_IP = FrmRptQueryImport.GetLocalIPAddress(); ;
+            //    obj.LOCAL_HOST_NAME = Dns.GetHostName();
+            //    service.Add(obj);
+            //}
+
+            string dataSource = "HEDB";
+            string trxDate = "2019/11/04";
+            string stage = "SECOND";
+            string Year = "107";
+            string Semester = "2";
+            string teacherType = "Teacher";
+            string universityType = "('Reg','Air','Rel')";
+            string ErrorTeacherSql = string.Format($@"SELECT DISTINCT
 A.PERIOD_KEY,A.YEAR,A.SEMESTER,A.UNIVERSITY_KEY,A.UNIVERSITY_NAME,A.UNIT,A.TEACHER_KEY,A.TEACHER_NAME,A.EXPERTISE,B.EXPERTISE AS HIS_EXPERTISE
 FROM (
 
@@ -229,7 +241,7 @@ JOIN SYS_B_UNIVERSITY U ON TW.CUSTOMIEZ_UNIVERSITY_ID = U.CUSTOMIEZ_UNIVERSITY_I
 LEFT JOIN SYS_B_COLLEGE ON TW.CUSTOMIEZ_COLLEGE_ID = SYS_B_COLLEGE.CUSTOMIEZ_COLLEGE_ID
 LEFT JOIN SYS_B_DEPARTMENT D ON TW.CUSTOMIEZ_DEPARTMENT_ID = D.CUSTOMIEZ_DEPARTMENT_ID
 --LEFT JOIN HEIP.dbo.Table_2 T2 ON T2.A =D.CUSTOMIEZ_DEPARTMENT_ID
-WHERE TEACHER_TYPE = 'Teacher' AND TW.TRX_DATE>'{0}' AND TW.DATA_SOURCE='TVEDB' AND U.UNIVERSITY_TYPE IN ('Tech','Mil')
+WHERE TEACHER_TYPE = 'Teacher' AND TW.TRX_DATE>'{trxDate}' AND TW.DATA_SOURCE='{dataSource}' AND U.UNIVERSITY_TYPE IN {universityType}
 AND TEACHER_WRONG_KEY NOT IN (SELECT TEACHER_KEY FROM QC_TEACHER_EXPERTISE WHERE ACTIVE='Y')
 
 )A1)A2
@@ -244,36 +256,39 @@ SELECT P.RPT_MST_KEY,P.YEAR,P.SEMESTER,U.UNIVERSITY_KEY,U.UNIVERSITY_ID,U.UNIVER
 	INNER JOIN SYS_B_COLLEGE C ON CG.COLLEGE_KEY =C.COLLEGE_KEY
 	INNER JOIN SYS_B_UNIVERSITY U ON U.UNIVERSITY_KEY=C.UNIVERSITY_KEY
 	INNER JOIN SYS_RPT_MST P ON U.RPT_MST_KEY=P.RPT_MST_KEY
-	WHERE U.ACTIVE='Y'AND T.ACTIVE='Y' AND T.IMPORT_TYPE='{1}' AND P.YEAR='{2}' AND P.SEMESTER='{3}' AND T.TEACHER_TYPE='{4}'
+	WHERE U.ACTIVE='Y'AND T.ACTIVE='Y' AND T.IMPORT_TYPE='{stage}' AND P.YEAR='{Year}' AND P.SEMESTER='{Semester}' AND T.TEACHER_TYPE='{teacherType}'
 )
 B ON A.UNIVERSITY_ID=B.UNIVERSITY_ID AND A.UNIT=B.UNIT AND A.TEACHER_NAME=B.TEACHER_NAME
 WHERE A.EXPERTISE != B.EXPERTISE OR  B.EXPERTISE IS NULL
-ORDER BY A.PERIOD_KEY,A.YEAR,A.SEMESTER,A.UNIVERSITY_KEY,A.UNIVERSITY_NAME,A.UNIT,A.TEACHER_KEY,A.TEACHER_NAME,A.EXPERTISE,B.EXPERTISE", "2018/11/07", "SECOND", 106, 2, "Teacher");
+ORDER BY A.PERIOD_KEY,A.YEAR,A.SEMESTER,A.UNIVERSITY_KEY,A.UNIVERSITY_NAME,A.UNIT,A.TEACHER_KEY,A.TEACHER_NAME,A.EXPERTISE,B.EXPERTISE");
             DataTable InsertErrorTeacherData = Agent_Conn.ActiveucClient.GetDataReader(ErrorTeacherSql, "");
-            foreach (DataRow dr in InsertErrorTeacherData.Rows)
-            {
-                QcTeacherExpertiseViewModel obj = new QcTeacherExpertiseViewModel
-                {
-                    QC_TEACHER_KEY = Seq.GetsysKey("SEQ_RPT"),
-                    QC_TEACHER_SERIAL_KEY = 1,
-                    PERIOD_KEY = dr["PERIOD_KEY"].ToString(),
-                    UNIVERSITY_KEY = dr["UNIVERSITY_KEY"].ToString(),
-                    UNIT_NAME = dr["UNIT"].ToString(),
-                    TEACHER_KEY = dr["TEACHER_KEY"].ToString(),
-                    HIS_EXPERTISE = dr["HIS_EXPERTISE"].ToString(),
-                    CHECK_STATUS = "N",
-                    DATA_SOURCE = "SYS_B_TEACHER_WRONG",
-                    ACTIVE = "Y",
-                    TRX_DATE = Seq.GetSysDateTime()
-                };
-                ;
-                obj.TRX_USER_KEY = "Robot";
-                obj.TRX_USER_SERIAL_KEY = 1;
-                obj.TRX_MODE = "AddNew";
-                obj.LOCAL_HOST_IP = FrmRptQueryImport.GetLocalIPAddress(); ;
-                obj.LOCAL_HOST_NAME = Dns.GetHostName();
-                service.Add(obj);
-            }
+
+            SqlExecute(InsertErrorTeacherData, "SYS_B_TEACHER_WRONG");
+
+            //foreach (DataRow dr in InsertErrorTeacherData.Rows)
+            //{
+            //    QcTeacherExpertiseViewModel obj = new QcTeacherExpertiseViewModel
+            //    {
+            //        QC_TEACHER_KEY = Seq.GetsysKey("SEQ_RPT"),
+            //        QC_TEACHER_SERIAL_KEY = 1,
+            //        PERIOD_KEY = dr["PERIOD_KEY"].ToString(),
+            //        UNIVERSITY_KEY = dr["UNIVERSITY_KEY"].ToString(),
+            //        UNIT_NAME = dr["UNIT"].ToString(),
+            //        TEACHER_KEY = dr["TEACHER_KEY"].ToString(),
+            //        HIS_EXPERTISE = dr["HIS_EXPERTISE"].ToString(),
+            //        CHECK_STATUS = "N",
+            //        DATA_SOURCE = "SYS_B_TEACHER_WRONG",
+            //        ACTIVE = "Y",
+            //        TRX_DATE = Seq.GetSysDateTime()
+            //    };
+            //    ;
+            //    obj.TRX_USER_KEY = "Robot";
+            //    obj.TRX_USER_SERIAL_KEY = 1;
+            //    obj.TRX_MODE = "AddNew";
+            //    obj.LOCAL_HOST_IP = FrmRptQueryImport.GetLocalIPAddress(); ;
+            //    obj.LOCAL_HOST_NAME = Dns.GetHostName();
+            //    service.Add(obj);
+            //}
             return true;
         }
 
@@ -282,12 +297,56 @@ ORDER BY A.PERIOD_KEY,A.YEAR,A.SEMESTER,A.UNIVERSITY_KEY,A.UNIVERSITY_NAME,A.UNI
             throw new NotImplementedException();
         }
 
-        public void SqlExecute(DataTable data)
+        public void SqlExecute(DataTable data, string dataSourceName)
         {
-            throw new NotImplementedException();
+            DataTable targetData = Data();
+            string[] uniTeacherKey = Seq.GetsysKey("SEQ_RPT", data.Rows.Count);
+            int uniTeacherKeyIndex = 0;
+            foreach (DataRow dr in data.Rows)
+            {
+                DataRow drNew = targetData.NewRow();
+                drNew["QC_TEACHER_KEY"] = uniTeacherKey[uniTeacherKeyIndex].ToString();
+                drNew["QC_TEACHER_SERIAL_KEY"] = 1;
+                drNew["PERIOD_KEY"] = dr["PERIOD_KEY"].ToString();
+                drNew["UNIVERSITY_KEY"] = dr["UNIVERSITY_KEY"].ToString();
+                drNew["UNIT_NAME"] = dr["UNIT"].ToString();
+                drNew["TEACHER_KEY"] = dr["TEACHER_KEY"].ToString();
+                drNew["HIS_EXPERTISE"] = dr["HIS_EXPERTISE"].ToString();
+                drNew["CHECK_STATUS"] = "N";
+                drNew["DATA_SOURCE"] = dataSourceName;
+                drNew["ACTIVE"] = "Y";
+                drNew["TRX_DATE"] = Seq.GetSysDateTime();
+                drNew["TRX_USER_KEY"] = "Robot";
+                drNew["TRX_USER_SERIAL_KEY"] = 1;
+                targetData.Rows.Add(drNew);
+                uniTeacherKeyIndex++;
+            }
+            Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(targetData);
         }
 
         public DataTable Data()
+        {
+            DataTable obj = new DataTable();
+            obj.TableName = "QC_TEACHER_EXPERTISE";
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            obj.Columns.Add("QC_TEACHER_KEY");
+            obj.Columns.Add("QC_TEACHER_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("PERIOD_KEY");
+            obj.Columns.Add("UNIVERSITY_KEY");
+            obj.Columns.Add("UNIT_NAME");
+            obj.Columns.Add("TEACHER_KEY");
+            obj.Columns.Add("HIS_EXPERTISE");
+            obj.Columns.Add("CHECK_STATUS");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("DATA_SOURCE");
+            return obj;
+        }
+
+        public void SqlExecute(DataTable data)
         {
             throw new NotImplementedException();
         }

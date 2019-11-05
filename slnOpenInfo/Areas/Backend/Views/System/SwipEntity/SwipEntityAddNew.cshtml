@@ -31,7 +31,7 @@
                     <div class="form-group">
                         @Html.LabelFor(model => model.ENTITY_STATUS, htmlAttributes: new { @class = "control-label col-md-2" })
                         <div class="col-md-10">
-                            @Html.EditorFor(model => model.ENTITY_STATUS, new { htmlAttributes = new { @class = "form-control", @autocomplete = "off" } })
+                            @Html.DropDownListFor(model => model.ENTITY_STATUS, ViewBag.comboEntityStatus as SelectList, new {  @class = "form-control", @autocomplete = "off"  })
                             @Html.ValidationMessageFor(model => model.ENTITY_STATUS, "", new { @class = "text-danger" })
                         </div>
                     </div>
@@ -39,7 +39,7 @@
                     <div class="form-group">
                         @Html.LabelFor(model => model.ENTITY_TYPE, htmlAttributes: new { @class = "control-label col-md-2" })
                         <div class="col-md-10">
-                            @Html.EditorFor(model => model.ENTITY_TYPE, new { htmlAttributes = new { @class = "form-control", @autocomplete = "off" } })
+                            @Html.DropDownListFor(model => model.ENTITY_TYPE, ViewBag.comboStage as SelectList, new { @class = "form-control", @autocomplete = "off" })
                             @Html.ValidationMessageFor(model => model.ENTITY_TYPE, "", new { @class = "text-danger" })
                         </div>
                     </div>
@@ -57,8 +57,6 @@
                     </div>
                 </div>
             }
-
-
         </div>
         <div class="panel-footer">
             <div>
@@ -70,5 +68,3 @@
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
 }
-
-
