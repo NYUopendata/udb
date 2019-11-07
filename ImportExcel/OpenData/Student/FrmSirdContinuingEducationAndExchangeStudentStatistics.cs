@@ -13,6 +13,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -289,6 +290,11 @@ namespace ImportExcel.OpenData
 
                 #endregion Cell填值
 
+                if (!Regex.IsMatch(objRequirement.COOPERATION_E_NAME, @"(?![0-9 &()（）,，’'-.;\/、]+$)(^[a-zA-Z0-9 　&()（）,，’'-.;\/、]+$)"))
+                {
+                    Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；對方中文學校名稱：{objRequirement.COOPERATION_NAME}；對方英文學校名稱{objRequirement.COOPERATION_E_NAME}；原因：英文學校名稱含有其他字元");
+                }
+
                 requirementList.Add(objRequirement);
             }
             Execute(requirementList);
@@ -351,8 +357,12 @@ key
 
         public void Execute(IEnumerable<SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS> dataList)
         {
-            string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().YEAR, dataList.FirstOrDefault().SEMESTER);
-            dataList.ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
+            var periods = dataList.Select(x => new { Year = x.YEAR, Semester = x.SEMESTER }).Distinct().ToList();
+            foreach (var period in periods)
+            {
+                string Mstkey = Public.GetRptMstKey(period.Year, period.Semester);
+                dataList.Where(x => x.YEAR.Equals(period.Year) && x.SEMESTER.Equals(period.Semester)).ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
+            }
             dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
             List<string> lstsql = new List<string>();
 

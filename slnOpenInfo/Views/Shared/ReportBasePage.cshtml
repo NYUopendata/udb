@@ -67,13 +67,7 @@
         //handlebutton();
     });
 
-    function handledropdown() {
-        //$(".dropdown-menu").on("click", "li a", function () {
-
-        //    alert($(this).parents(".dropdown").find('.btn').val($(this).data('value')));
-        //    alert($(this).data('value'));
-
-        //});
+     function handledropdown() {
 
         $(".dropdown-menu li a").click(function (event) {
             ///暫時解，因會影響mutiselect ，同樣參考dropdown-menu css樣式
@@ -119,15 +113,6 @@
         }
     });
 
-    //function handledropdown() {
-    //    $(".dropdown-menu li a").click(function () {
-    //        $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
-    //        $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
-    //        $('#PageSize').val($(this).data('value'));
-    //        AjaxPageSize();
-    //    });
-    //}
-
     function AjaxPaging(page) {
         page = page.split("&");
         var pageSize = $("#PageSize").val();
@@ -153,8 +138,6 @@
     }
     //顯示筆數Ajax
     function AjaxPageSize() {
-        //var Filter = $('#Filter').val();
-        //var PageIndex = $("#PageIndex").val();
         var PageSize = $("#PageSize").val();
         $.ajax({
             url: '@Url.Action("Read", Model.ControllerName)',
@@ -172,7 +155,6 @@
                 $('#replacetarget').html(htmlVal);
                 //handlebutton();
                 handledropdown();
-                //$(".dropdown-menu li a").parents(".dropdown").find('.btn').val(PageSize);
             }
         });
     }

@@ -44,8 +44,12 @@ namespace ImportExcel.OpenData.Student
 
         public void Execute(IEnumerable<SirdStudentCounselingAndGuidanceImportModel> dataList)
         {
-            string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().Year, dataList.FirstOrDefault().Semester);
-            dataList.ToList().ForEach(x => x.Period = Mstkey);
+            var periods = dataList.Select(x => new { x.Year, x.Semester }).Distinct().ToList();
+            foreach (var period in periods)
+            {
+                string Mstkey = Public.GetRptMstKey(period.Year, period.Semester);
+                dataList.Where(x => x.Year.Equals(period.Year) && x.Semester.Equals(period.Semester)).ToList().ForEach(x => x.Period = Mstkey);
+            }
             dataList.ToList().ForEach(x => x.DataSource = DataSource);
             int dataRowCount = dataList.FirstOrDefault().CounselingItems.Count();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
@@ -172,7 +176,22 @@ namespace ImportExcel.OpenData.Student
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學年度"))
                         objRequirement.Year = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學期"))
-                        objRequirement.Semester = cellValue;
+                    {
+                        switch (cellValue)
+                        {
+                            case "上":
+                                objRequirement.Semester = "1";
+                                break;
+
+                            case "下":
+                                objRequirement.Semester = "2";
+                                break;
+
+                            default:
+                                objRequirement.Semester = cellValue;
+                                break;
+                        }
+                    }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("設立別"))
                         objRequirement.BuildType = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學校類別"))

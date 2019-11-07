@@ -188,20 +188,40 @@ namespace ImportExcel.OpenData.Student
 
                 #endregion Cell填值
 
+                bool Validation = true;
                 if (requirementList.Any(x => x.UNIVERSITY_KEY.Equals(objRequirement.UNIVERSITY_KEY)
+                && x.COLLEGE_NAME.Equals(objRequirement.COLLEGE_NAME)
                 && x.ISCED_ID.Equals(objRequirement.ISCED_ID)
                 && x.DEPARTMENT_NAME.Equals(objRequirement.DEPARTMENT_NAME)
                 && x.EDU_SYSTEM_ID.Equals(objRequirement.EDU_SYSTEM_ID)
                 && x.DEPARTMENT_GROUP.Equals(objRequirement.DEPARTMENT_GROUP)
                 && x.DEGREE_CHINESE_NAME.Equals(objRequirement.DEGREE_CHINESE_NAME)))
                 {
-                    Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；學系代碼{objRequirement.ISCED_ID }；學系名稱：{objRequirement.DEPARTMENT_NAME}；學制代碼{objRequirement.EDU_SYSTEM_ID}；" +
+                    Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；學院代碼{objRequirement.COLLEGE_NAME}；學系代碼{objRequirement.ISCED_ID }；學系名稱：{objRequirement.DEPARTMENT_NAME}；學制代碼{objRequirement.EDU_SYSTEM_ID}；" +
                   $"學籍分組：{objRequirement.DEPARTMENT_GROUP}；學位中文名稱：{objRequirement.DEGREE_CHINESE_NAME}；原因：重覆資料列)");
+                    Validation = false;
                 }
-                else
+                if (string.IsNullOrEmpty(objRequirement.DEGREE_CHINESE_NAME))
                 {
-                    requirementList.Add(objRequirement);
+                    Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；學院代碼{objRequirement.COLLEGE_NAME}；學系代碼{objRequirement.ISCED_ID }；學系名稱：{objRequirement.DEPARTMENT_NAME}；學制代碼{objRequirement.EDU_SYSTEM_ID}；" +
+                        $"學籍分組：{objRequirement.DEPARTMENT_GROUP}；學位中文名稱：{objRequirement.DEGREE_CHINESE_NAME}；原因：學位中文名稱空白)");
+                    Validation = false;
                 }
+                if (string.IsNullOrEmpty(objRequirement.DEGREE_ENGLISH_NAME))
+                {
+                    Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；學院代碼{objRequirement.COLLEGE_NAME}；學系代碼{objRequirement.ISCED_ID }；學系名稱：{objRequirement.DEPARTMENT_NAME}；學制代碼{objRequirement.EDU_SYSTEM_ID}；" +
+                    $"學籍分組：{objRequirement.DEPARTMENT_GROUP}；學位英文名稱：{objRequirement.DEGREE_ENGLISH_NAME}；原因：學位英文名稱空白)");
+                    Validation = false;
+                }
+                if (string.IsNullOrEmpty(objRequirement.DEGREE_ENGLISH_SHORT_NAME))
+                {
+                    Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；學院代碼{objRequirement.COLLEGE_NAME}；學系代碼{objRequirement.ISCED_ID }；學系名稱：{objRequirement.DEPARTMENT_NAME}；學制代碼{objRequirement.EDU_SYSTEM_ID}；" +
+                    $"學籍分組：{objRequirement.DEPARTMENT_GROUP}；學位英文簡稱：{objRequirement.DEGREE_ENGLISH_SHORT_NAME}；原因：學位英文簡稱空白)");
+                    Validation = false;
+                }
+
+                if (Validation)
+                    requirementList.Add(objRequirement);
             }
             Execute(requirementList);
             return true;
@@ -232,12 +252,12 @@ namespace ImportExcel.OpenData.Student
             }
             if (headerValue.Trim() == "學制代碼")
             {
-                objRequirement.EDU_SYSTEM_ID = cellValue.ToString();
+                objRequirement.EDU_SYSTEM_ID = Public.GetSchoolSystembyID(cellValue.ToString());
             }
-            //if (headerValue.Trim() == "學制名稱")
-            //{
-            //    objRequirement.EDU_SYSTEM_ID = cellValue.ToString();
-            //}
+            if (headerValue.Trim() == "學制名稱")
+            {
+                objRequirement.EDU_SYSTEM_ID = Public.GetSchoolSystembyName(cellValue.ToString());
+            }
             if (headerValue.Trim() == "學籍分組")
             {
                 objRequirement.DEPARTMENT_GROUP = cellValue.ToString();

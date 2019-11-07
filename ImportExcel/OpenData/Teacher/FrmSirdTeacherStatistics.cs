@@ -259,7 +259,7 @@ namespace ImportExcel.OpenData
                         objRequirement.HOST_HIRES = cellValue.ToString().Trim().Replace("'", "''");
                         continue;
                     }
-                    if (HeaderValue.Trim() == "主聘單位代碼(新制統計處)")
+                    if (HeaderValue.Trim() == "主聘單位代碼")
                     {
                         objRequirement.ISCED_ID = cellValue.ToString().Trim().Replace("'", "''");
                         continue;
@@ -269,7 +269,7 @@ namespace ImportExcel.OpenData
                         objRequirement.EXTERNAL_DEPARTMENT_ID = cellValue.ToString().Trim().Replace("'", "''");
                         continue;
                     }
-                    if (HeaderValue.Trim() == "主聘單位代碼(舊制統計處)")
+                    if (HeaderValue.Trim() == "主聘單位代碼")
                     {
                         objRequirement.HOST_HIRES_ID = cellValue.ToString().Trim().Replace("'", "''");
                         continue;
@@ -281,7 +281,7 @@ namespace ImportExcel.OpenData
                         continue;
                     }
 
-                    if (HeaderValue.Trim() == "合聘單位代碼(舊制統計處)")
+                    if (HeaderValue.Trim() == "合聘單位代碼")
                     {
                         objRequirement.GATHERS_HIRES_ID = cellValue.ToString().Trim().Replace("'", "''");
                         continue;

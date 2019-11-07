@@ -61,10 +61,10 @@ namespace IP_Web.Service.ReportVerification
                                  CHECK_STATUS = Qct.CHECK_STATUS
                              }).Concat(
                              from Qct in db.QC_TEACHER_EXPERTISE.Where(whereCondition)
-                             from tw in db.SYS_B_TEACHER_WRONG.Where(x => x.TEACHER_WRONG_KEY.Equals(Qct.TEACHER_KEY)).DefaultIfEmpty()
+                                 //from tw in db.SYS_B_TEACHER_WRONG.Where(x => x.TEACHER_WRONG_KEY.Equals(Qct.TEACHER_KEY)).DefaultIfEmpty()
                              join U in db.SYS_B_UNIVERSITY on Qct.UNIVERSITY_KEY equals U.UNIVERSITY_KEY
                              join T in db.SYS_B_TEACHER_WRONG on Qct.TEACHER_KEY equals T.TEACHER_WRONG_KEY
-                             where U.ACTIVE.Equals("N") && Qct.CHECK_STATUS.Equals("N") && T.ACTIVE.Equals("Y") && T.TEACHER_TYPE.Equals("Teacher")
+                             where U.ACTIVE.Equals("N") && Qct.CHECK_STATUS.Equals("N") && T.ACTIVE.Equals("N") && T.TEACHER_TYPE.Equals("Teacher")
                              orderby U.UNIVERSITY_ID, Qct.UNIT_NAME
                              select new QcTeacherExpertiseViewModel()
                              {

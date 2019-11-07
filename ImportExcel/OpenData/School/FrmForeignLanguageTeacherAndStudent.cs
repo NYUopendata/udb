@@ -226,8 +226,8 @@ namespace ImportExcel.OpenData.School
                 dr["TEACHING_LANGUAGE"] = data.TeachingLanguage;
                 dr["DOMESTIC_STUDENT_MALE_COUNT"] = data.NativeMale;
                 dr["DOMESTIC_STUDENT_FEMALE_COUNT"] = data.NativeFemale;
-                dr["FOREIGN_STUDENT_MALE_COUNT"] = data.NativeMale;
-                dr["FOREIGN_STUDENT_FEMALE_COUNT"] = data.NativeFemale;
+                dr["FOREIGN_STUDENT_MALE_COUNT"] = data.ForeignMale;
+                dr["FOREIGN_STUDENT_FEMALE_COUNT"] = data.ForeignFemale;
                 dr["FULL_TIME_TEACHER"] = data.FullTimeTeacher;
                 dr["PART_TIME_TEACHER"] = data.PartTimeTeacher;
                 dr["HAVE_DATA"] = Public.YN.Y.ToString();
@@ -246,8 +246,8 @@ namespace ImportExcel.OpenData.School
             DataTable obj = new DataTable();
             DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
             dc.AutoIncrement = true;
-            obj.Columns.Add("RPT_MST_KEY");
             obj.Columns.Add("DATA_SOURCE");
+            obj.Columns.Add("RPT_MST_KEY");
             obj.Columns.Add("UNIVERSITY_KEY");
             obj.Columns.Add("TEACHING_UNIT_CHINESE_NAME");
             obj.Columns.Add("ISCED_ID");

@@ -25,5 +25,10 @@ namespace Infrastructure.Helper.Validation
         public const string HtmlEncodeFormat = @"(&#)(\w)+(;)";
 
         public const string ChineseWordDateFormat = @"((民國)?([一二三四五六七八九十]+年))?([一二三四五六七八九十]+月)?([一二三四五六七八九十]+日)?|[一二三四五六七八九十]+學年";
+
+        /// <summary>
+        /// 英文對象名稱，允許大小寫英文、數字、底線、空白、&()（）,，’'-.;/、符號，不可全部填寫數字符號
+        /// </summary>
+        public const string EnglishEduationOrganizeName = @"(?![\d &()（）,，’'-.;/、]+$)(^[\w\s&()（）,，’'-.;/、]+$)";
     }
 }

@@ -136,7 +136,22 @@ namespace ImportExcel.OpenData.Student
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學制名稱"))
                         objRequirement.SchoolSystem = Public.GetSchoolSystembyName(cellValue);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學生在學情況"))
-                        objRequirement.InSchool = cellValue;
+                    {
+                        switch (cellValue)
+                        {
+                            case "在學學生":
+                                objRequirement.InSchool = "INSTUDY";
+                                break;
+
+                            case "當學年度畢業生":
+                                objRequirement.InSchool = "GRADUATE";
+                                break;
+
+                            default:
+                                objRequirement.InSchool = cellValue;
+                                break;
+                        }
+                    }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("參與競獲獎人次"))
                     {
                         objRequirement.ParticipationList.Add(new Participation { Item = "Competition", Area = "-", Articles = "-", Count = int.Parse(cellValue) });

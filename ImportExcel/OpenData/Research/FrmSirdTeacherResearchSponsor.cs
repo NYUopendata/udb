@@ -294,8 +294,8 @@ namespace ImportExcel.OpenData
         public DataTable Data()
         {
             DataTable obj = new DataTable();
-            //DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
-            //dc.AutoIncrement = true;
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
             obj.Columns.Add("RESEARCH_SPONSOR_KEY");
             obj.Columns.Add("RESEARCH_SPONSOR_SERIAL_KEY", typeof(int));
             obj.Columns.Add("YEAR", typeof(int));
