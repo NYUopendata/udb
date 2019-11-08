@@ -70,8 +70,9 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             using (IPEntities db = (IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))
             {
                 var query = (from qcTeacherExpertise in db.QC_TEACHER_EXPERTISE
-                             join qcUniversityList in db.SQCM_UNIVERSITY.Where(x => x.QC_USER_KEY.Equals(userKey)) on qcTeacherExpertise.UNIVERSITY_KEY equals qcUniversityList.UNIVERSITY_KEY
-                             where qcTeacherExpertise.CHECK_STATUS.Equals("N")
+                             join qcUniversityList in db.SQCM_UNIVERSITY on qcTeacherExpertise.UNIVERSITY_KEY equals qcUniversityList.UNIVERSITY_KEY
+                             join swipEntity in db.SWIP_ENTITY on qcUniversityList.UNIVERSITY_KEY equals swipEntity.ENTITY_KEY
+                             where qcTeacherExpertise.CHECK_STATUS.Equals("N") && swipEntity.ENTITY_STATUS.Equals("QC") && qcUniversityList.QC_USER_KEY.Equals(userKey)
                              group qcTeacherExpertise by
                              qcTeacherExpertise.UNIVERSITY_KEY into g
                              select new
