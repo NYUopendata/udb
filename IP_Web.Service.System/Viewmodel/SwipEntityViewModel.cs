@@ -22,10 +22,13 @@ namespace IP_Web.Service.System.ViewModel
         [RegularExpression(@"(\S)+", ErrorMessage = "不可空白")]
         public string ENTITY_KEY { get; set; }
 
+        [Display(Name = "學年度")]
         public int Year { get; set; }
 
+        [Display(Name = "學期")]
         public int Semester { get; set; }
 
+        [Display(Name = "作業階段")]
         public string ImportType { get; set; }
 
         [Required]
