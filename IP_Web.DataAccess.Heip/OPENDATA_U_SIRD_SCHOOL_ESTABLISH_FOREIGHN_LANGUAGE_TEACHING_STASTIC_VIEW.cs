@@ -30,8 +30,6 @@ namespace IP_Web.DataAccess.Heip
         public string SYSTEM_DET_KEY { get; set; }
         public Nullable<int> SORTING_CODE { get; set; }
         public string TEACHING_LANGUAGE { get; set; }
-        public string ADMISSION_NAME { get; set; }
-        public string ADMISSION { get; set; }
         public Nullable<int> DOMESTIC_STUDENT_COUNT { get; set; }
         public Nullable<int> DOMESTIC_STUDENT_MALE_COUNT { get; set; }
         public Nullable<int> DOMESTIC_STUDENT_FEMALE_COUNT { get; set; }

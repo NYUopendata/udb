@@ -164,6 +164,8 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 		[Display(Name = "女")]
 		public string D_19_COUNT { get; set; }
 
+
+
 		
 		[Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
