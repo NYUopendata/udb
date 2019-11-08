@@ -28,8 +28,27 @@ namespace IP_Web.Service.System.ViewModel
         [Display(Name = "學期")]
         public int Semester { get; set; }
 
+        private string _ImportType;
+
         [Display(Name = "作業階段")]
-        public string ImportType { get; set; }
+        public string ImportType
+        {
+            get
+            {
+                switch (_ImportType)
+                {
+                    case "FIRST":
+                        return "第一次匯入";
+
+                    case "SECOND":
+                        return "第二次匯入";
+
+                    default:
+                        return _ImportType;
+                }
+            }
+            set { _ImportType = value; }
+        }
 
         [Required]
         [Display(Name = "修改次數")]
