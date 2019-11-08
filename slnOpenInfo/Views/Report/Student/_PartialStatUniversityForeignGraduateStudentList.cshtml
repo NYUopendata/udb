@@ -44,6 +44,17 @@
                         @*@Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)*@
                         學制班別(日間)
                     </th>
+                    <th id="style_nationName" class="text-center" rowspan="2" style="vertical-align:middle">
+                        國家<br />
+                        (地區)別<br />
+                        (108.12新增)<br />
+                    </th>
+                    <th id="style_areaName" class="text-center" rowspan="2" style="vertical-align:middle">
+                        國家<br />
+                        (地區)區域別<br />
+                        (108.12新增)<br />
+                    </th>
+
                     <th class="text-center" colspan="3" style="vertical-align:middle">
                         境外畢業生<br />
                         總人數
@@ -120,79 +131,85 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-center" colspan="20">無相關統計資料</td>
+                            <td class="text-center" colspan="22">無相關統計資料</td>
                         </tr>
                     }
                     else
                     {
                         foreach (var item in Model.DataList.ToList())
                         {
-                            <tr role="row">
-                                <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.YEAR)
-                                </td>
-                                <td class="text-left">
-                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                                </td>
-                                <td class="text-left">
-                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
-                                </td>
-                                <td class="text-left">
-                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
-                                </td>
+            <tr role="row">
+                <td class="text-right">
+                    @Html.DisplayFor(modelItem => item.YEAR)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                </td>
 
-                                <td class="text-left">
-                                    @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
-                                </td>
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_5_COUNT)
-                                </td>
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_6_COUNT)
-                                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
-                                </td>
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_7_COUNT)
-                                    @*@Html.DisplayFor(modelItem => item.D_7_COUNT)*@
-                                </td>
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_8_COUNT)
-                                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.NATION_CHT_NAME)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.AREA_CHT_NAME)
+                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.D_5_COUNT)
+                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.D_6_COUNT)
+                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
+                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.D_7_COUNT)
+                    @*@Html.DisplayFor(modelItem => item.D_7_COUNT)*@
+                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.D_8_COUNT)
+                </td>
 
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_9_COUNT)
-                                </td>
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_10_COUNT)
-                                </td>
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_11_COUNT)
-                                </td>
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_12_COUNT)
-                                </td>
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_13_COUNT)
-                                </td>
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_14_COUNT)
-                                </td>
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_15_COUNT)
-                                </td>
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_16_COUNT)
-                                </td>
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_17_COUNT)
-                                </td>
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_18_COUNT)
-                                </td>
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_19_COUNT)
-                                </td>
-                            </tr>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.D_9_COUNT)
+                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.D_10_COUNT)
+                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.D_11_COUNT)
+                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.D_12_COUNT)
+                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.D_13_COUNT)
+                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.D_14_COUNT)
+                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.D_15_COUNT)
+                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.D_16_COUNT)
+                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.D_17_COUNT)
+                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.D_18_COUNT)
+                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.D_19_COUNT)
+                </td>
+            </tr>
                         }
                     }
                 }

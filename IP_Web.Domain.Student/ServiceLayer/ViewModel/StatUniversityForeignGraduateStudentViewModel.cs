@@ -156,8 +156,21 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 		[Display(Name = "女")]
 		public string D_19_COUNT { get; set; }
 
-		
-		[Display(Name = "有效資料")]
+
+        [Display(Name = "國家別代碼")]
+        public string NATION_ID { get; set; }
+
+        [Display(Name = "國家(地區)別(108.12新增)")]
+        public string NATION_CHT_NAME { get; set; }
+
+        [Display(Name = "區域別代碼")]
+        public string AREA_ID { get; set; }
+
+        [Display(Name = "國家(地區)區域別")]
+        public string AREA_CHT_NAME { get; set; }
+
+
+        [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
         [Display(Name = "排序")]
         public int SORTING_CODE { get; set; }
