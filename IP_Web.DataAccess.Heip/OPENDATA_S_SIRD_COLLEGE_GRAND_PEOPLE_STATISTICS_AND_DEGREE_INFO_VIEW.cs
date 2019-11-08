@@ -14,7 +14,7 @@ namespace IP_Web.DataAccess.Heip
     
     public partial class OPENDATA_S_SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO_VIEW
     {
-        public string YEAR { get; set; }
+        public int YEAR { get; set; }
         public string BUILD_TYPE_ID { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
@@ -23,7 +23,7 @@ namespace IP_Web.DataAccess.Heip
         public string COLLEGE_NAME { get; set; }
         public string ISCED_ID { get; set; }
         public string ISCED_NAME { get; set; }
-        public string SYSTEM_ID { get; set; }
+        public string EDU_SYSTEM_ID { get; set; }
         public string SYSTEM_NAME { get; set; }
         public string DEPARTMENT_GROUP { get; set; }
         public string DEGREE_CHINESE_NAME { get; set; }
@@ -36,6 +36,5 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<int> SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
         public string UNIVERSITY_ID { get; set; }
-        public string EDU_SYSTEM_ID { get; set; }
     }
 }
