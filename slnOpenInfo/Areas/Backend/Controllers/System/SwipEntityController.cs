@@ -100,7 +100,7 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public ActionResult Close(FormDataRequest Parameter)
         {
-            SwipEntityViewModel targetObject = _swipEntityService.GetSingle(x => x.ENTITY_KEY.Equals(Parameter.PrimaryKey));
+            SwipEntityViewModel targetObject = _swipEntityService.GetSingle(Parameter.PrimaryKey);
             if (targetObject.PLAN_COUNT != targetObject.FINISH_COUNT)
             {
                 Result systemResult = new Result();
