@@ -208,6 +208,13 @@ namespace ImportExcel.OpenData.School
 
         public void Execute(IEnumerable<ForeignLanguageTeacherAndStudent> dataList)
         {
+            var periods = dataList.Select(x => new { Year = x.Year, Semester = "1" }).Distinct().ToList();
+            foreach (var period in periods)
+            {
+                string Mstkey = Public.GetRptMstKey(period.Year, period.Semester);
+                dataList.Where(x => x.Year.Equals(period.Year)).ToList().ForEach(x => x.PeriodKey = Mstkey);
+            }
+
             dataList.ToList().ForEach(x => x.DataSource = DataSource);
             List<string> lstsql = new List<string>();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count());
@@ -217,7 +224,7 @@ namespace ImportExcel.OpenData.School
             foreach (var data in dataList)
             {
                 DataRow dr = insertDataTable.NewRow();
-                dr["RPT_MST_KEY"] = data.Year;
+                dr["RPT_MST_KEY"] = data.PeriodKey;
                 dr["DATA_SOURCE"] = data.DataSource;
                 dr["UNIVERSITY_KEY"] = data.UniversityKey;
                 dr["TEACHING_UNIT_CHINESE_NAME"] = data.IscedName;
