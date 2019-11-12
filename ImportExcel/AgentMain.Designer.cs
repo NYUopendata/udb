@@ -176,6 +176,7 @@
             this.button63 = new System.Windows.Forms.Button();
             this.button62 = new System.Windows.Forms.Button();
             this.tabPage13 = new System.Windows.Forms.TabPage();
+            this.button136 = new System.Windows.Forms.Button();
             this.button135 = new System.Windows.Forms.Button();
             this.button134 = new System.Windows.Forms.Button();
             this.button132 = new System.Windows.Forms.Button();
@@ -246,7 +247,7 @@
             this.button80 = new System.Windows.Forms.Button();
             this.tabPage16 = new System.Windows.Forms.TabPage();
             this.button131 = new System.Windows.Forms.Button();
-            this.button136 = new System.Windows.Forms.Button();
+            this.button137 = new System.Windows.Forms.Button();
             this.tabPage9.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.tabPage7.SuspendLayout();
@@ -1872,6 +1873,7 @@
             // 
             // tabPage13
             // 
+            this.tabPage13.Controls.Add(this.button137);
             this.tabPage13.Controls.Add(this.button136);
             this.tabPage13.Controls.Add(this.button135);
             this.tabPage13.Controls.Add(this.button134);
@@ -1909,6 +1911,18 @@
             this.tabPage13.TabIndex = 12;
             this.tabPage13.Text = "資訊公開高教技專";
             this.tabPage13.UseVisualStyleBackColor = true;
+            // 
+            // button136
+            // 
+            this.button136.BackColor = System.Drawing.Color.MediumTurquoise;
+            this.button136.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.button136.Location = new System.Drawing.Point(469, 451);
+            this.button136.Name = "button136";
+            this.button136.Size = new System.Drawing.Size(227, 50);
+            this.button136.TabIndex = 95;
+            this.button136.Text = "108新增開設全外語授課之院、系所、學位學程統計表";
+            this.button136.UseVisualStyleBackColor = false;
+            this.button136.Click += new System.EventHandler(this.button136_Click);
             // 
             // button135
             // 
@@ -2676,17 +2690,15 @@
             this.button131.UseVisualStyleBackColor = true;
             this.button131.Click += new System.EventHandler(this.button131_Click_1);
             // 
-            // button136
+            // button137
             // 
-            this.button136.BackColor = System.Drawing.Color.MediumTurquoise;
-            this.button136.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.button136.Location = new System.Drawing.Point(469, 451);
-            this.button136.Name = "button136";
-            this.button136.Size = new System.Drawing.Size(227, 50);
-            this.button136.TabIndex = 95;
-            this.button136.Text = "108新增開設全外語授課之院、系所、學位學程統計表";
-            this.button136.UseVisualStyleBackColor = false;
-            this.button136.Click += new System.EventHandler(this.button136_Click);
+            this.button137.Location = new System.Drawing.Point(932, 3);
+            this.button137.Name = "button137";
+            this.button137.Size = new System.Drawing.Size(207, 50);
+            this.button137.TabIndex = 96;
+            this.button137.Text = "資訊公開承辦人基本資料更新";
+            this.button137.UseVisualStyleBackColor = true;
+            this.button137.Click += new System.EventHandler(this.button137_Click);
             // 
             // AgentMain
             // 
@@ -2939,5 +2951,6 @@
         private System.Windows.Forms.Button button134;
         private System.Windows.Forms.Button button135;
         private System.Windows.Forms.Button button136;
+        private System.Windows.Forms.Button button137;
     }
 }

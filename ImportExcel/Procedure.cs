@@ -7,6 +7,11 @@ namespace ImportExcel
     {
         public struct OpenData
         {
+            public struct System
+            {
+                public const string UniversityUserUpdate = "UniversityUserUpdate";
+            }
+
             public struct Student
             {
                 public struct Stat

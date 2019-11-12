@@ -1040,5 +1040,10 @@ namespace ImportExcel
         {
             ProcRptImportTime(Procedure.OpenData.School.HedbAndTvedb.ForeignLanguageTeacherAndStudent);
         }
+
+        private void button137_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.System.UniversityUserUpdate);
+        }
     }
 }

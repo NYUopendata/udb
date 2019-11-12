@@ -4,6 +4,7 @@ using ImportExcel.OpenData;
 using ImportExcel.OpenData.Research;
 using ImportExcel.OpenData.School;
 using ImportExcel.OpenData.Student;
+using ImportExcel.OpenData.SystemSetting;
 using ImportExcel.OpenData.Teacher;
 using ImportExcel.StatService;
 using ImportExcel.Ulist;
@@ -298,6 +299,11 @@ namespace ImportExcel
                 case "SirdFreshmanSourceStatistics":
                     FrmSirdFreshmanSource FreshmanSource = new FrmSirdFreshmanSource();
                     FreshmanSource.ProcessSummary();
+                    break;
+
+                case "UniversityUserUpdate":
+                    FrmUniversityUserUpdate UniversityUserUpdate = new FrmUniversityUserUpdate();
+                    UniversityUserUpdate.ProcessSummary();
                     break;
 
                 case "SirdParticipationStatisticscs":

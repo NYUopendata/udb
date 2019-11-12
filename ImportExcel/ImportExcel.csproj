@@ -550,6 +550,12 @@
     <Compile Include="OpenData\Student\FrmStudbChineseDegreeDropOutStatus.Designer.cs">
       <DependentUpon>FrmStudbChineseDegreeDropOutStatus.cs</DependentUpon>
     </Compile>
+    <Compile Include="OpenData\System\FrmUniversityUserUpdate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\System\FrmUniversityUserUpdate.Designer.cs">
+      <DependentUpon>FrmUniversityUserUpdate.cs</DependentUpon>
+    </Compile>
     <Compile Include="OpenData\Teacher\FrmMoeNonRegularTeacherAvgSalary.cs">
       <SubType>Form</SubType>
     </Compile>

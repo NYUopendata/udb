@@ -12,6 +12,8 @@ namespace ImportExcel.OpenDataInputModel.School
 
         public string Year { get; set; }
 
+        public string PeriodKey { get; set; }
+
         public string Semester { get; set; }
 
         public string UniversityId { get; set; }
