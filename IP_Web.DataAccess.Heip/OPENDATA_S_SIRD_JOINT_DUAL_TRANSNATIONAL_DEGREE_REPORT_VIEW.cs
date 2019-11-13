@@ -12,30 +12,24 @@ namespace IP_Web.DataAccess.Heip
     using System;
     using System.Collections.Generic;
     
-    public partial class OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW
+    public partial class OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW
     {
         public int YEAR { get; set; }
-        public int SEMESTER { get; set; }
         public string UNIVERSITY_ID { get; set; }
         public string BUILD_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_ID { get; set; }
-        public string ISCED_ID { get; set; }
-        public string HEIP_SYSTEM_ID { get; set; }
-        public string AREA_ID { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public string ISCED_NAME { get; set; }
-        public string HEIP_SYSTEM_NAME { get; set; }
-        public string AREA_NAME { get; set; }
-        public Nullable<int> D_7_COUNT { get; set; }
-        public Nullable<int> D_8_COUNT { get; set; }
-        public Nullable<int> D_9_COUNT { get; set; }
-        public Nullable<int> D_10_COUNT { get; set; }
-        public Nullable<int> D_11_COUNT { get; set; }
-        public Nullable<int> D_12_COUNT { get; set; }
+        public string AREA_ID { get; set; }
+        public string AREA { get; set; }
+        public string NATION_ID { get; set; }
+        public string NATION_CHT_NAME { get; set; }
+        public Nullable<int> COOPERATION_SCHOOL { get; set; }
+        public Nullable<int> PartnerUiveristyCount { get; set; }
+        public Nullable<int> JointDualDegreeCount { get; set; }
+        public Nullable<int> AcademicExchangeCount { get; set; }
         public string ACTIVE { get; set; }
-        public Nullable<int> SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }
 }

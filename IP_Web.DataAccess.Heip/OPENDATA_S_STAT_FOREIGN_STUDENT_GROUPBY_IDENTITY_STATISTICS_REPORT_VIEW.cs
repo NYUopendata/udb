@@ -18,7 +18,7 @@ namespace IP_Web.DataAccess.Heip
         public string RPT_MST_KEY { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_KIND { get; set; }
-        public string UNIVERSITY_TYPE { get; set; }
+        public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_KEY { get; set; }
         public string UNIVERSITY_ID { get; set; }
         public string UNIVERSITY_NAME { get; set; }
