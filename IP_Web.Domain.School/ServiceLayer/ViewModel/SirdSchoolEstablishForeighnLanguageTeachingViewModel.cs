@@ -33,10 +33,10 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
 		public string ISCED_NAME { get; set; }
 
 		[Display(Name = "學制代碼")]
-		public string HEIP_SYSTEM_ID { get; set; }
+		public string SYSTEM_ID { get; set; }
 
 		[Display(Name = "學制班別")]
-		public string HEIP_SYSTEM_NAME { get; set; }
+		public string SYSTEM_NAME { get; set; }
 				
         [Display(Name = "授課語言")]
         public string TEACHING_LANGUAGE { get; set; }

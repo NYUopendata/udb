@@ -27,14 +27,20 @@ namespace IP_Web.Domain.School.ServiceLayer
         public override string[] ExportSheetHeader(string FormName)
         {
             return new string[]   {FormName
-            ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "生活助學金", "緊急紓困助學金", "住宿優惠"
-                    , "工讀助學金", "研究生獎助學金" };
+            ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
+            , "單位名稱", "學制班別", "授課語言"
+               , "修習全英（外）語院、系所、學位學程之學生人數-本國學生數-小計", "修習全英（外）語院、系所、學位學程之學生人數-本國學生數-男" , "修習全英（外）語院、系所、學位學程之學生人數-本國學生數-女"
+                  , "修習全英（外）語院、系所、學位學程之學生人數-境外學生數-小計", "修習全英（外）語院、系所、學位學程之學生人數-境外學生數-男" , "修習全英（外）語院、系所、學位學程之學生人數-境外學生數-女"
+            };
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-                    , "LIFE_SUPPORT", "EMERGENCY_RELIEF", "ACCOMMODATION_OFFER", "WORK_STUDY_GRANT", "GRADUATE" };
+                    , "ISCED_NAME", "SYSTEM_NAME", "TEACHING_LANGUAGE"
+                    , "DOMESTIC_STUDENT_COUNT", "DOMESTIC_STUDENT_MALE_COUNT","DOMESTIC_STUDENT_FEMALE_COUNT"
+                    , "FOREIGN_STUDENT_COUNT", "FOREIGN_STUDENT_MALE_COUNT","FOREIGN_STUDENT_FEMALE_COUNT"
+            };
             return columnList;
         }
 

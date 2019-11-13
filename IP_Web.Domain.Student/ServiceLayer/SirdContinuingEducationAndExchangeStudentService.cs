@@ -15,7 +15,7 @@ using Infrastructure.Helper.PageParameter;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
-    public class SirdContinuingEducationAndExchangeStudentService : ReadOnlyReportService<SirdContinuingEducationAndExchangeStudentViewModel, OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW>, ISirdContinuingEducationAndExchangeStudentService
+    public class SirdContinuingEducationAndExchangeStudentService : ReadOnlyReportService<SirdContinuingEducationAndExchangeStudentViewModel, OPENDATA_S_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW>, ISirdContinuingEducationAndExchangeStudentService
     {
         public SirdContinuingEducationAndExchangeStudentService(
             ISirdContinuingEducationAndExchangeStudent sirdContinuingEducationAndExchangeStudent
@@ -30,6 +30,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     ,"學年度","學期"
                     , "設立別", "學校類別"
                     ,"學校統計處代碼",  "學校名稱","系所代碼", "系所名稱", "學制班別(日間)"
+                    ,"進修交流國家(地區)別(108.12新增)"
                     //,"在學學生數(日間)"
 					, "進修交流國家(地區)區域別"
                     , "本國學生出國進修交流至少1學期(修讀學分)以上人數小計"
@@ -46,7 +47,8 @@ namespace IP_Web.Domain.Student.ServiceLayer
             string[] columnList = { "YEAR", "SEMESTER"
                         , "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME"
                         , "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME"
-						//,"D_6_COUNT"
+						,"NATION_CHT_NAME"
+                        //,"D_6_COUNT"
 						, "AREA_NAME"
                         , "D_7_COUNT", "D_8_COUNT", "D_9_COUNT"
                         , "D_10_COUNT", "D_11_COUNT", "D_12_COUNT" };

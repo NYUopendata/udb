@@ -48,6 +48,13 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         /// </summary>
         [Display(Name = "合作學校國家(地區)區域別")]
         public string AREA { get; set; }
+
+        [Display(Name = "國家別代碼")]
+        public string NATION_ID { get; set; }
+
+        [Display(Name = "合作學校國家(地區)別(108.12新增)")]
+        public string NATION_CHT_NAME { get; set; }
+
         /// <summary>
         /// 學7.修讀輔系人次-以「系(所)」統計-女
         /// </summary>

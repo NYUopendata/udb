@@ -38,15 +38,31 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         //public string ISCED_NAME { get; set; }
         //[Display(Name = "學制班別")]
         //public string HEIP_SYSTEM_NAME { get; set; }
-   
+
+        [Display(Name = "國家別代碼")]
+        public string NATION_ID { get; set; }
+
+        [Display(Name = "合作學校國家(地區)別(108.12新增)")]
+        public string NATION_CHT_NAME { get; set; }
+
+
         [Display(Name = "區域別代碼")]
         public string AREA_ID { get; set; }
      
         [Display(Name = "合作學校國家(地區)區域別")]
         public string AREA { get; set; }
     
-        [Display(Name = "建立跨國(境)學位合作(雙聯學制)學校數")]
+        [Display(Name = "(雙聯學制)學校數")]
         public int COOPERATION_SCHOOL { get; set; }
+
+        [Display(Name = "與國外及兩岸學校建立姊妹校數(109.02新增)")]
+        public int PartnerUiveristyCount { get; set; }
+
+        [Display(Name = "建立跨國(境)學位合作(雙聯學制)學校數")]
+        public int JointDualDegreeCount { get; set; }
+
+        [Display(Name = "與國外及兩岸學校進行學術合作交流計畫之件數(109.02新增)")]
+        public int AcademicExchangeCount { get; set; }
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

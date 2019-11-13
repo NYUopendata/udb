@@ -28,13 +28,15 @@ namespace IP_Web.Domain.Student.ServiceLayer
         {
             return new string[]  {
                    FormName,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別"
-                    , "合作學校國家(地區)區域別", "雙聯合作案件數"};
+                   ,"合作學校國家(地區)別(109.02新增)"
+                   , "合作學校國家(地區)區域別", "雙聯合作案件數"};
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR","SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME"
-                        , "AREA", "COUNT"
+                    ,"NATION_CHT_NAME"
+                    , "AREA", "COUNT"
                 };
             return columnList;
         }

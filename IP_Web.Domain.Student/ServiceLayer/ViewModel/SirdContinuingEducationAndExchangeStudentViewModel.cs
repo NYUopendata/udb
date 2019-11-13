@@ -93,6 +93,12 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         [Display(Name = "學制班別")]
         public string HEIP_SYSTEM_NAME { get; set; }
 
+        [Display(Name = "國家別代碼")]
+        public string NATION_ID { get; set; }
+
+        [Display(Name = "國家(地區)別(108.12新增)")]
+        public string NATION_CHT_NAME { get; set; }
+
         /// <summary>
         /// 國別名稱
         /// </summary>

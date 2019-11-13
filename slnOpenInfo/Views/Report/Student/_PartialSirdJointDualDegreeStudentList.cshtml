@@ -54,10 +54,15 @@
                         @Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)
                     </th>
 
-                    @*<th class="text-center" rowspan="3" style="vertical-align:middle">
-                            @Html.DisplayNameFor(model => model.Entity.SubTotal)
-                        </th>*@
 
+                    @*<th class="text-center" rowspan="3" style="vertical-align:middle">
+            @Html.DisplayNameFor(model => model.Entity.SubTotal)
+        </th>*@
+                <th class="text-center" rowspan="3" style="vertical-align:middle">
+                    合作學校國家<br />
+                    (地區)別<br />
+                    (109.02新增)
+                </th>
                     <th class="text-center" rowspan="3" style="vertical-align:middle">
                         合作學校國家(地區)<br />
                         區域別
@@ -103,74 +108,77 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-center" colspan="14">無相關統計資料</td>
+                            <td class="text-center" colspan="15">無相關統計資料</td>
                         </tr>
                     }
                     else
                     {
                         foreach (var item in Model.DataList.ToList())
                         {
-                            <tr role="row">
-                                <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.YEAR)
-                                </td>
-                                <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.SEMESTER)
-                                </td>
-                                <td class="text-left">
-                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                                </td>
-                                <td class="text-left">
-                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
-                                </td>
-                                <td class="text-left">
-                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
-                                </td>
-                                <td class="text-left">
-                                    @Html.DisplayFor(modelItem => item.ISCED_NAME)
-                                </td>
-                                <td class="text-left">
-                                    @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
-                                </td>
+            <tr role="row">
+                <td class="text-right">
+                    @Html.DisplayFor(modelItem => item.YEAR)
+                </td>
+                <td class="text-right">
+                    @Html.DisplayFor(modelItem => item.SEMESTER)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.ISCED_NAME)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
+                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.NATION_CHT_NAME)
+                </td>
 
-                                @*<td class="text-left">
-                                        @Html.DisplayFor(modelItem => item.SubTotal)
-                                    </td>*@
+                @*<td class="text-left">
+            @Html.DisplayFor(modelItem => item.SubTotal)
+        </td>*@
 
-                                <td class="text-left">
-                                    @Html.DisplayFor(modelItem => item.AREA)
-                                </td>
+                <td class="text-left">
+                    @Html.DisplayFor(modelItem => item.AREA)
+                </td>
 
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.L_SubTotal)
-                                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
-                                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.L_SubTotal)
+                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
+                </td>
 
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.L_Male)
-                                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
-                                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.L_Male)
+                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
+                </td>
 
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.L_Female)
-                                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
-                                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.L_Female)
+                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
+                </td>
 
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.F_SubTotal)
-                                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
-                                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.F_SubTotal)
+                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
+                </td>
 
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.F_Male)
-                                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
-                                </td>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.F_Male)
+                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
+                </td>
 
-                                <td class="text-right">
-                                    @String.Format("{0:#,##0}", item.F_Female)
-                                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
-                                </td>
-                            </tr>
+                <td class="text-right">
+                    @String.Format("{0:#,##0}", item.F_Female)
+                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
+                </td>
+            </tr>
                         }
                     }
 
