@@ -8573,14 +8573,13 @@
 警告 6002: 資料表/檢視 'HEIP_PRODUCTION.dbo.OPENDATA_U_SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_TEACHING_STASTIC_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_U_SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_TEACHING_STASTIC_VIEW">
           <Key>
-            <PropertyRef Name="YEAR" />
             <PropertyRef Name="ISCED_NAME" />
             <PropertyRef Name="ISCED_ID" />
             <PropertyRef Name="TEACHING_LANGUAGE" />
             <PropertyRef Name="DATA_SOURCE" />
             <PropertyRef Name="ACTIVE" />
           </Key>
-          <Property Name="YEAR" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="YEAR" Type="int" />
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="4" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="12" />
           <Property Name="UNIVERSITY_TYPE" Type="nvarchar" MaxLength="12" />
@@ -23467,14 +23466,13 @@
         </EntityType>
         <EntityType Name="OPENDATA_U_SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_TEACHING_STASTIC_VIEW">
           <Key>
-            <PropertyRef Name="YEAR" />
             <PropertyRef Name="ISCED_NAME" />
             <PropertyRef Name="ISCED_ID" />
             <PropertyRef Name="TEACHING_LANGUAGE" />
             <PropertyRef Name="DATA_SOURCE" />
             <PropertyRef Name="ACTIVE" />
           </Key>
-          <Property Name="YEAR" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="YEAR" Type="Int32" />
           <Property Name="BUILD_TYPE_NAME" Type="String" MaxLength="4" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_TYPE" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />

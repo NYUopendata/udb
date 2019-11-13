@@ -14,7 +14,7 @@ namespace IP_Web.DataAccess.Heip
     
     public partial class OPENDATA_U_SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_TEACHING_STASTIC_VIEW
     {
-        public string YEAR { get; set; }
+        public Nullable<int> YEAR { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE { get; set; }
