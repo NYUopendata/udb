@@ -551,7 +551,7 @@ namespace ImportExcel.OpenData
                 objRequirement.LEVEL = eduSystem.Level;
             }
 
-            if (headerValue.Trim() == "學制名稱")
+            if (headerValue.Trim() == "學制班別名稱")
             {
                 StatEduSystem eduSystem = Public.GetStatSchoolSystembyName(cellValue.ToString());
                 objRequirement.DNS = eduSystem.Dns;
