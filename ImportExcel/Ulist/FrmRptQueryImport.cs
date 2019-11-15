@@ -1792,14 +1792,12 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
 
                             #endregion 學院主管與學院聘任教師
                         }
-                        ///學院無任何學院主管
-                        if (!ColNonmanager)
-                            AddErrorMessageRow(UniversityKey, objcol.CollegeKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_COL_M", "學院無任何學院主管");
+
                         ///學院無任何學系
                         if (objcol.DepartmentList.Count == 0)
                             AddErrorMessageRow(UniversityKey, objcol.CollegeKey, "SYS_B_COLLEGE_GROUP", "U_DEPARTMENT", "ERROR_COL_D", "學院無任何學系");
                         #region 學系
-
+                        bool totalDepartmentIsNotRecruit = false;
                         foreach (Department dep in objcol.DepartmentList.Values)
                         {
                             #region 學系基本資料
@@ -1869,11 +1867,15 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
                             }
                             ///學系無任何主管
                             if (DepNonManager)
+                            {
                                 if (dep.SystemList.Any(x => x.Stop.Equals("Y")))
+                                {
                                     AddErrorMessageRow(UniversityKey, dep.DepartmentKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_DEP_M", "學系無任何主管");
+                                    totalDepartmentIsNotRecruit = true;
+                                }
+                            }
 
                             #endregion 學系主管及教師
-
                             #region 學制
 
                             foreach (Educationalsystem edu in dep.SystemList)
@@ -1908,7 +1910,11 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
 
                             #endregion 學制
                         }
-
+                        ///學院無任何學院主管
+                        if (!ColNonmanager && totalDepartmentIsNotRecruit)
+                        {
+                            AddErrorMessageRow(UniversityKey, objcol.CollegeKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_COL_M", "學院無任何學院主管");
+                        }
                         #endregion 學系
                         #endregion 學院與學系單位
 
