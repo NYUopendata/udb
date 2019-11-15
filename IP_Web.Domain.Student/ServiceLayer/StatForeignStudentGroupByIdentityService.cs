@@ -43,6 +43,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                         , "FOREIGN_TOTAL", "FOREIGN_MALE", "FOREIGN_FEMALE"
                         , "OVERSEA_TOTAL", "OVERSEA_MALE", "OVERSEA_FEMALE"
                         , "HK_TOTAL", "HK_MALE", "HK_FEMALE"
+                        ,"CHINA_TOTAL","CHINA_MALE","CHINA_FEMALE"
             };
             return columnList;
         }
