@@ -1,6 +1,8 @@
 ﻿@using Infrastructure.WebExtension.Form.FormModel;
 @using IP_Web.Service.ReportVerification.ViewModel;
 @using Infrastructure.Helper.PageParameter
+@using IP_Web.Domain.Entities.Report
+@using OpenData.Helpers.UI.DefinitionTable
 @using Newtonsoft.Json;
 @using OpenData.Models;
 @model  FormModel<QaOpenDataStatFormAuditViewModel>
@@ -65,6 +67,17 @@
         <div id="Detail" class="tab-pane fade">
             <div class="row margin" id="replacetarget">
                 @{Html.RenderAction("Read", Model.Entity.REPORT_ID, new { Area = "", FilterParameters = jsonParameter });}
+
+            </div>
+            <div class="row margin well">
+                @if (ViewData["Definition"] != null)
+                {
+                    @MvcHtmlString.Create(Html.DefinitionTable()
+                   .CssClass("table")
+                   .AddRange(ViewData["Definition"] as List<IStatDefinition>)
+                   .Render())
+                }
+
             </div>
         </div>
     </div>

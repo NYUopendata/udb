@@ -58,11 +58,12 @@
                                     @RenderSection("ResultFooterContent", required: false)
                                 </div>
                             </div>
-                        </div>
-                        <div class="well">
-                                <h4>表冊定義</h4>
-                                @RenderSection("DefinitionContent", required: false)
-                            </div>
+                        </div>   
+                        @RenderSection("DefinitionContent", required: false)
+                        @*<div class="well">*@
+                            @*<h4>表冊定義</h4>*@
+
+                        @*</div>*@
                         @*@Html.Partial(Model.DisplayForm, Model)*@
                     </div>
                 </div>

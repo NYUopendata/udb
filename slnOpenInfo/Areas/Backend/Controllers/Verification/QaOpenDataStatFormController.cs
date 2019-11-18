@@ -14,6 +14,10 @@ using Infrastructure.UI.Pagination;
 using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result;
 using Infrastructure.Helper.Result.Interface;
+using System.Reflection;
+using System.ComponentModel.Composition.Hosting;
+using IP_Web.Domain.Entities.Report;
+using IP_Web.Domain.Research.ServiceLayer.StatDefinition;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
 {
@@ -106,6 +110,23 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             };
             ViewBag.comboOperationMode = new SelectList(operationMode, "Key", "Value");
 
+            var ReportDisplay = ContextManager.GetObjectSet(new SBR_REPORT_DISPLAY(), ContextManager.DataAccessIP).AsNoTracking().ToList();
+            var auditForm = ContextManager.GetObjectSet(new QA_OPENDATA_STAT_AUDIT_FORM(), ContextManager.DataAccessIP).AsNoTracking().ToList();
+            var ReportGroup = ContextManager.GetObjectSet(new SBR_REPORT_GROUP(), ContextManager.DataAccessIP).AsNoTracking().ToList();
+
+            var definition = (from display in ReportDisplay
+                                join audit in auditForm on display.REPORT_DISPLAY_KEY equals audit.FORM_KEY
+                                join reportgroup in ReportGroup on display.REPORT_GROUP_KEY equals reportgroup.REPORT_GROUP_KEY
+                                where audit.QA_OPENDATA_STAT_KEY.Contains(Parameter.PrimaryKey)
+                                select new
+                                {
+                                    display.REPORT_ID,display.REPORT_NAME,
+                                    reportgroup.GROUP_ID
+                                }).FirstOrDefault();
+
+            DefinitionFindAssembly(definition.REPORT_ID,definition.GROUP_ID);
+
+
             if (BeforeAddorUpdateResult.InnerResults.Count == 0)
                 BeforeAddorUpdateResult.Success = true;
             return BeforeAddorUpdateResult;
@@ -134,5 +155,20 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             IResult result = _qaOpenDataStatFormAuditService.Update(targetObject);
             return RedirectToAction("Index", Parameter.PageNumber);
         }
+
+        public void DefinitionFindAssembly(string definitionID,string reportGroupID)
+        {
+            var definitionName = definitionID + "DefinitionCollection";            
+            string targetClassName = $"IP_Web.Domain.{reportGroupID}.ServiceLayer.StatDefinition.{definitionName}";
+            Assembly targetAssembly =AppDomain.CurrentDomain.GetAssemblies()
+                .Where(x => x.GetName().Name.Equals($"IP_Web.Domain.{reportGroupID}")).FirstOrDefault();
+            Type targetClassType = targetAssembly.GetType(targetClassName);
+            var targetClassinstance = Activator.CreateInstance(targetClassType);
+            MethodInfo targetMethodInfo = targetClassType.GetMethod("GetVersion");
+            var result = targetMethodInfo.Invoke(targetClassinstance, new string[] { "Current" });
+            ViewData["Definition"] = result;
+        }
+
+
     }
 }
