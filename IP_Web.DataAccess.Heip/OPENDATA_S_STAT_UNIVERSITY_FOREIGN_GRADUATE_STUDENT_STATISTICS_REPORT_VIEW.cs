@@ -38,8 +38,6 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<int> D_17_COUNT { get; set; }
         public Nullable<int> D_18_COUNT { get; set; }
         public Nullable<int> D_19_COUNT { get; set; }
-        public string NATION_ID { get; set; }
-        public string NATION_CHT_NAME { get; set; }
         public string AREA_ID { get; set; }
         public string AREA_CHT_NAME { get; set; }
         public string ACTIVE { get; set; }
