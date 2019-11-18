@@ -114,17 +114,21 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             var auditForm = ContextManager.GetObjectSet(new QA_OPENDATA_STAT_AUDIT_FORM(), ContextManager.DataAccessIP).AsNoTracking().ToList();
             var ReportGroup = ContextManager.GetObjectSet(new SBR_REPORT_GROUP(), ContextManager.DataAccessIP).AsNoTracking().ToList();
 
-            var definition = (from display in ReportDisplay
-                                join audit in auditForm on display.REPORT_DISPLAY_KEY equals audit.FORM_KEY
-                                join reportgroup in ReportGroup on display.REPORT_GROUP_KEY equals reportgroup.REPORT_GROUP_KEY
-                                where audit.QA_OPENDATA_STAT_KEY.Contains(Parameter.PrimaryKey)
-                                select new
-                                {
-                                    display.REPORT_ID,display.REPORT_NAME,
-                                    reportgroup.GROUP_ID
-                                }).FirstOrDefault();
+            if (Parameter.PrimaryKey != null)
+            {
+                var definition = (from display in ReportDisplay
+                                  join audit in auditForm on display.REPORT_DISPLAY_KEY equals audit.FORM_KEY
+                                  join reportgroup in ReportGroup on display.REPORT_GROUP_KEY equals reportgroup.REPORT_GROUP_KEY
+                                  where audit.QA_OPENDATA_STAT_KEY.Contains(Parameter.PrimaryKey)
+                                  select new
+                                  {
+                                      display.REPORT_ID,
+                                      display.REPORT_NAME,
+                                      reportgroup.GROUP_ID
+                                  }).FirstOrDefault();
 
-            DefinitionFindAssembly(definition.REPORT_ID,definition.GROUP_ID);
+                DefinitionFindAssembly(definition.REPORT_ID, definition.GROUP_ID);
+            }
 
 
             if (BeforeAddorUpdateResult.InnerResults.Count == 0)
