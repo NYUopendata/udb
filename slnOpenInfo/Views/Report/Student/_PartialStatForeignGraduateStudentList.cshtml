@@ -51,17 +51,7 @@
                     <th id="style_systemName" class="text-center" rowspan="2" style="vertical-align:middle" width="120px">
                         @*@Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)*@
                         學制班別(日間)
-                    </th>
-                    <th id="style_nationName" class="text-center" rowspan="2" style="vertical-align:middle">
-                        國家<br />
-                        (地區)別<br />
-                        (108.12新增)<br />
-                    </th>
-                    <th id="style_areaName" class="text-center" rowspan="2" style="vertical-align:middle">
-                        國家<br />
-                        (地區)區域別<br />
-                        (108.12新增)<br />
-                    </th>
+                    </th>                
                     <th class="text-center" colspan="3" style="vertical-align:middle">
                         境外畢業生<br />
                         總人數
@@ -165,12 +155,7 @@
                 <td class="text-left">
                     @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
                 </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.NATION_CHT_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.AREA_CHT_NAME)
-                </td>
+           
                 <td class="text-right">
                     @String.Format("{0:#,##0}", item.D_5_COUNT)
                 </td>

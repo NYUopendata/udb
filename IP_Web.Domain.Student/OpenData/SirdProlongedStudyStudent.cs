@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Student.OpenData.Interface
 {
-     public class SirdProlongedStudyStudent : RepositoryBase<OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW>, ISirdProlongedStudyStudent
+     public class SirdProlongedStudyStudent : RepositoryBase<OPENDATA_S_SIRD_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW>, ISirdProlongedStudyStudent
     {
         public SirdProlongedStudyStudent()
             : this(new HeipContextFactory())
@@ -24,22 +24,22 @@ namespace IP_Web.Domain.Student.OpenData.Interface
         {
         }
 
-        protected override Expression<Func<OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW, object>> pkFieldExpression
+        protected override Expression<Func<OPENDATA_S_SIRD_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW, object>> pkFieldExpression
         {
             get { return ent => ent.University_ID; }
         }
 
-        public override Expression<Func<OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW, bool>> GetFilters()
+        public override Expression<Func<OPENDATA_S_SIRD_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW, bool>> GetFilters()
         {
             return x => x.ACTIVE.Equals("Y");
         }
 
-        public override Expression<Func<OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW, bool>> SearchFilters(OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW obj)
+        public override Expression<Func<OPENDATA_S_SIRD_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW, bool>> SearchFilters(OPENDATA_S_SIRD_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW obj)
         {
             return x => x.University_ID == obj.University_ID;
         }
 
-        public override Expression<Func<OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW, bool>> SearchFiltersByPk(string pk)
+        public override Expression<Func<OPENDATA_S_SIRD_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW, bool>> SearchFiltersByPk(string pk)
         {
             return x => x.University_ID == pk;
         }

@@ -83,6 +83,15 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<StatForeignGraduateStudentViewModel>), typeof(ReadOnlyAppReportService<StatForeignGraduateStudentViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatForeignGraduateStudentViewModel>), typeof(StatForeignGraduateStudentService));
 
+            //108 
+            container.RegisterType<IReadOnlyReportModel<StatForeignGraduateStudentViewModel>, ReadOnlyReportModel<StatForeignGraduateStudentViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IStatForeignGraduateStudent108, StatForeignGraduateStudent108>();
+            container.RegisterType<IStatForeignGraduateStudent108Service, StatForeignGraduateStudent108Service>();
+            container.RegisterType<StatForeignGraduateStudent108DefinitionCollection>(TypeLifetime.Scoped);
+            container.RegisterType(typeof(IReadOnlyAppService<StatForeignGraduateStudentViewModel>), typeof(ReadOnlyAppReportService<StatForeignGraduateStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatForeignGraduateStudentViewModel>), typeof(StatForeignGraduateStudent108Service));
+
+
             container.RegisterType<IReadOnlyReportModel<StatUniversityForeignGraduateStudentViewModel>, ReadOnlyReportModel<StatUniversityForeignGraduateStudentViewModel>>(TypeLifetime.Scoped);
             container.RegisterType<IStatUniversityForeignGraduateStudent, StatUniversityForeignGraduateStudent>();
             container.RegisterType<IStatUniversityForeignGraduateStudentService, StatUniversityForeignGraduateStudentService>();
@@ -103,6 +112,15 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType<SirdContinuingEducationAndExchangeStudentDefinitionCollection>(TypeLifetime.Scoped);
             container.RegisterType(typeof(IReadOnlyAppService<SirdContinuingEducationAndExchangeStudentViewModel>), typeof(ReadOnlyAppReportService<SirdContinuingEducationAndExchangeStudentViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdContinuingEducationAndExchangeStudentViewModel>), typeof(SirdContinuingEducationAndExchangeStudentService));
+
+            //108
+            container.RegisterType<IReadOnlyReportModel<SirdContinuingEducationAndExchangeStudentViewModel>, ReadOnlyReportModel<SirdContinuingEducationAndExchangeStudentViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<ISirdContinuingEducationAndExchangeStudent108, SirdContinuingEducationAndExchangeStudent108>();
+            container.RegisterType<ISirdContinuingEducationAndExchangeStudent108Service, SirdContinuingEducationAndExchangeStudent108Service>();
+            container.RegisterType<SirdContinuingEducationAndExchangeStudent108DefinitionCollection>(TypeLifetime.Scoped);
+            container.RegisterType(typeof(IReadOnlyAppService<SirdContinuingEducationAndExchangeStudentViewModel>), typeof(ReadOnlyAppReportService<SirdContinuingEducationAndExchangeStudentViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdContinuingEducationAndExchangeStudentViewModel>), typeof(SirdContinuingEducationAndExchangeStudent108Service));
+
 
             container.RegisterType<IReadOnlyReportModel<SirdStudySituationInterscholasticViewModel>, ReadOnlyReportModel<SirdStudySituationInterscholasticViewModel>>(TypeLifetime.Scoped);
             container.RegisterType<ISirdStudySituationInterscholastic, SirdStudySituationInterscholastic>();
@@ -243,6 +261,8 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType<StatForeignStudentGroupByIdentityDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<StatForeignStudentGroupByIdentityViewModel>), typeof(ReadOnlyAppReportService<StatForeignStudentGroupByIdentityViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatForeignStudentGroupByIdentityViewModel>), typeof(StatForeignStudentGroupByIdentityService));
+
+
 
         }
     }
