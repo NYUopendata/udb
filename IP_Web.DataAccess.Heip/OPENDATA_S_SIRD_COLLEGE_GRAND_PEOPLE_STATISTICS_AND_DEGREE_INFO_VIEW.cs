@@ -23,14 +23,13 @@ namespace IP_Web.DataAccess.Heip
         public string COLLEGE_NAME { get; set; }
         public string ISCED_ID { get; set; }
         public string ISCED_NAME { get; set; }
-        public string EDU_SYSTEM_ID { get; set; }
         public string SYSTEM_NAME { get; set; }
         public string DEPARTMENT_GROUP { get; set; }
         public string DEGREE_CHINESE_NAME { get; set; }
         public string DEGREE_ENGLISH_NAME { get; set; }
         public string DEGREE_ENGLISH_SHORT_NAME { get; set; }
-        public int GRADUATION_MALE_COUNT { get; set; }
-        public int GRADUATION_FEMALE_COUNT { get; set; }
+        public Nullable<int> GRADUATION_MALE_COUNT { get; set; }
+        public Nullable<int> GRADUATION_FEMALE_COUNT { get; set; }
         public Nullable<int> GRADUATION_TOTAL_COUNT { get; set; }
         public string ACTIVE { get; set; }
         public Nullable<int> SORTING_CODE { get; set; }

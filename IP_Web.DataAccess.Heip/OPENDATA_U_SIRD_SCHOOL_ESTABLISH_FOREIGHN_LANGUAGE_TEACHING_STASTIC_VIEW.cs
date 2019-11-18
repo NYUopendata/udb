@@ -23,9 +23,7 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_KEY { get; set; }
         public string ISCED_NAME { get; set; }
         public string ISCED_ID { get; set; }
-        public string SYSTEM_ID { get; set; }
         public string SYSTEM_NAME { get; set; }
-        public string SYSTEM_DET_KEY { get; set; }
         public Nullable<int> SORTING_CODE { get; set; }
         public string TEACHING_LANGUAGE { get; set; }
         public Nullable<int> DOMESTIC_STUDENT_COUNT { get; set; }
