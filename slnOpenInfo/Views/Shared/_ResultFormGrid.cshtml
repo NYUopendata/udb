@@ -60,10 +60,14 @@
                             </div>
                         </div>
                         @RenderSection("DefinitionContent", required: false)
-                        <div>
-                            @Html.ActionLink("回上頁", "QaOpenDataStatForm","Backend")
-                       
-                        </div>
+                    <div>
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            @Html.ActionLink("回上頁", "QaOpenDataStatForm", "Backend")
+                        }
+
+
+                    </div>
                         @*<div class="well">*@
                         @*<h4>表冊定義</h4>*@
 
