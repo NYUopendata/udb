@@ -365,6 +365,7 @@
     <Compile Include="Controllers\Report\School\StatLibaryController.cs" />
     <Compile Include="Controllers\Report\School\StatAccommodationStatusController.cs" />
     <Compile Include="Controllers\Report\Student\SirdContinuingEducationAndExchangeStudent108Controller.cs" />
+    <Compile Include="Controllers\Report\Student\SirdJointDualDegreeCase108Controller.cs" />
     <Compile Include="Controllers\Report\Student\SirdJointDualDegreeStudent108Controller.cs" />
     <Compile Include="Controllers\Report\Student\SirdJointDualTransnationalDegree108Controller.cs" />
     <Compile Include="Controllers\Report\Student\StatForeignGraduateStudent108Controller.cs" />
@@ -2319,6 +2320,7 @@
     <Content Include="Views\Report\Student\_PartialStatUniversityForeignGraduateStudent108List.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdJointDualDegreeStudent108List.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdJointDualTransnationalDegree108List.cshtml" />
+    <Content Include="Views\Report\Student\_PartialSirdJointDualDegreeCase108List.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

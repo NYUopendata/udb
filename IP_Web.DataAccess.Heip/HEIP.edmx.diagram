@@ -346,7 +346,6 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT_VIEW" Width="1.5" PointX="68.375" PointY="52.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT_VIEW" Width="1.5" PointX="56.375" PointY="68.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="64.375" PointY="45.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW" Width="1.5" PointX="64.375" PointY="53.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="34.375" PointY="63.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW" Width="1.5" PointX="69.375" PointY="0.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW" Width="1.5" PointX="48.375" PointY="69.75" />
@@ -360,6 +359,8 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW" Width="1.5" PointX="0.75" PointY="67.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="38.375" PointY="69.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW" Width="1.5" PointX="20.375" PointY="61.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW" Width="1.5" PointX="7.375" PointY="70.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW" Width="1.5" PointX="64.375" PointY="53.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

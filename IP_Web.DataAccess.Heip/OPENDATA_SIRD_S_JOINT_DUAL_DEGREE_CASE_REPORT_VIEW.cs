@@ -28,8 +28,6 @@ namespace IP_Web.DataAccess.Heip
         public string HEIP_SYSTEM_NAME { get; set; }
         public string AREA_ID { get; set; }
         public string AREA { get; set; }
-        public string NATION_ID { get; set; }
-        public string NATION_CHT_NAME { get; set; }
         public Nullable<int> COUNT { get; set; }
         public string ACTIVE { get; set; }
         public Nullable<int> SORTING_CODE { get; set; }
