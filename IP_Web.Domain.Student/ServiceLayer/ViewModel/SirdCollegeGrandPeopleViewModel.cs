@@ -25,7 +25,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         [Display(Name = "學制排序")]
         public int SORTING_CODE { get; set; }
         
-        [Display(Name = "學院")]
+        [Display(Name = "學院名稱")]
         public string COLLEGE_NAME { get; set; }
 
         [Display(Name = "學籍分組")]

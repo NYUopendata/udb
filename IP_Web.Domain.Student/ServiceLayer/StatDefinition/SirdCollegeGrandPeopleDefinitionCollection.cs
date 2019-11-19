@@ -19,15 +19,16 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Sub,"設立別：",OpenDataShardDefinition.BuildTypeDescription),
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Sub,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Sub,"學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
-                new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Sub,"學院：",OpenDataShardDefinition.CollegeDescription),
+                new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Sub,"學院名稱：",OpenDataShardDefinition.CollegeDescription),
                 new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Sub,"系所名稱：",OpenDataShardDefinition.DepartmentNameDescription),
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Sub,"學制班別：",OpenDataShardDefinition.EduSystemDescription),
                 new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Sub,"學籍分組：","係指教育部核定各校依增設、調整系所班組審核作業規定並報部核定之學籍分組名稱。"),
-                new OpenDataDefinition().BuildRootNode(9, DefinitionNodeType.Root, "學籍分組：", "係指教育部核定各校依增設、調整系所班組審核作業規定並報部核定之學籍分組名稱。"),
-                new OpenDataDefinition().BuildRootNode(10, DefinitionNodeType.Root, "畢業授予學位中文名稱/英文名稱：", "係指各系、所、學位學程授予畢業學生之【授予學位】之【中文、英文名稱(含英文簡稱)】。"),
-                new OpenDataDefinition().BuildRootNode(11, DefinitionNodeType.Root, "畢業總人數：", "係指前一學年度之畢業學生【男、女】總人數，亦即畢業於學校之正式學籍本國學生(含原住民)、外國學生、大陸地區來臺就讀學生、僑生、港澳生等畢業生人數。"),
-                new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root, "備註：", "不含國立臺北商業大學附設空中進修學院及國立臺中科技大學附設空中進修學院之數據。"),
-            };
+                
+                new OpenDataDefinition().BuildRootNode(9, DefinitionNodeType.Root, "畢業授予學位中文名稱/英文名稱：", "係指各系、所、學位學程授予畢業學生之【授予學位】之【中文、英文名稱(含英文簡稱)】。"),
+                new OpenDataDefinition().BuildRootNode(10, DefinitionNodeType.Root, "畢業總人數：", "係指前一學年度之畢業學生【男、女】總人數，亦即畢業於學校之正式學籍本國學生(含原住民)、外國學生、大陸地區來臺就讀學生、僑生、港澳生等畢業生人數。"),
+                new OpenDataDefinition().BuildRootNode(11, DefinitionNodeType.Root, "備註：", "不含國立臺北商業大學附設空中進修學院及國立臺中科技大學附設空中進修學院之數據。"),
+                new OpenDataDefinition().BuildRootNode(12 , DefinitionNodeType.Root, "資料來源：", "資料由【教育部高教司大學校院校務資料庫】之「學20-2. 畢業授予學位之中英文名稱及人數表」、【教育部技職司技專校院校務資料庫】之「表4-1畢業授予學位名稱及人數資料表」提供，並以每年10月統計前一學年度畢業生資訊。")
+            }; 
             AddVersion("Current", currentDefinitionList);
         }
     }
