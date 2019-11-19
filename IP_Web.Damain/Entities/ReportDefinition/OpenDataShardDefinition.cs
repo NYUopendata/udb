@@ -21,6 +21,9 @@ namespace IP_Web.Domain.Entities.ReportDefinition
 
         public static string EduSystemDescription => "係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班、附設進院、附設進專】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。";
 
+        public static string EduSystemDayDescription => "係指日間【二專(日間)、五專、學士班(日間)、碩士班(日間)、博士班】等學制班別；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)。";
+
+
         public static string NactionListPdf => "https://udb.moe.edu.tw/Download/NationList/%E9%99%84%E9%8C%84%E4%B8%80%E3%80%81%E5%9C%8B%E5%88%A5(%E5%9C%B0%E5%8D%80)%E4%BB%A3%E7%A2%BC。";
     }
 }
