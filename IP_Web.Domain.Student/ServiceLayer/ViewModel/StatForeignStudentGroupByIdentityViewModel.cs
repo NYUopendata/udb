@@ -12,7 +12,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
     {    
         [Display(Name = "學制代碼")]
         public string SYSTEM_ID { get; set; }
-        [Display(Name = "學制班別")]
+        [Display(Name = "學制班別(日間)")]
         public string SYSTEM_NAME { get; set; }
           
         [Display(Name = "學制排序")]
