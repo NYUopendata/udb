@@ -182,6 +182,15 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdJointDualTransnationalDegreeViewModel>), typeof(ReadOnlyAppReportService<SirdJointDualTransnationalDegreeViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdJointDualTransnationalDegreeViewModel>), typeof(SirdJointDualTransnationalDegreeService));
 
+            //108
+            container.RegisterType<IReadOnlyReportModel<SirdJointDualTransnationalDegreeViewModel>, ReadOnlyReportModel<SirdJointDualTransnationalDegreeViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<ISirdJointDualTransnationalDegree108, SirdJointDualTransnationalDegree108>();
+            container.RegisterType<ISirdJointDualTransnationalDegree108Service, SirdJointDualTransnationalDegree108Service>();
+            container.RegisterType<SirdJointDualTransnationalDegree108DefinitionCollection>(TypeLifetime.Scoped);
+            container.RegisterType(typeof(IReadOnlyAppService<SirdJointDualTransnationalDegreeViewModel>), typeof(ReadOnlyAppReportService<SirdJointDualTransnationalDegreeViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdJointDualTransnationalDegreeViewModel>), typeof(SirdJointDualTransnationalDegree108Service));
+
+
             container.RegisterType<IReadOnlyReportModel<StatDepartmentRegistrationRateViewModel>, ReadOnlyReportModel<StatDepartmentRegistrationRateViewModel>>(TypeLifetime.Scoped);
             container.RegisterType<IStatDepartmentRegistrationRate, StatDepartmentRegistrationRate>();
             container.RegisterType<IStatDepartmentRegistrationRateService, StatDepartmentRegistrationRateService>();

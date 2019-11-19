@@ -2318,6 +2318,7 @@
     <Content Include="Views\Report\Student\_PartialSirdContinuingEducationAndExchangeStudent108List.cshtml" />
     <Content Include="Views\Report\Student\_PartialStatUniversityForeignGraduateStudent108List.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdJointDualDegreeStudent108List.cshtml" />
+    <Content Include="Views\Report\Student\_PartialSirdJointDualTransnationalDegree108List.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
