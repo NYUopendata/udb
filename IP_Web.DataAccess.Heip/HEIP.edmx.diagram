@@ -358,6 +358,8 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_108_STATISTICS_REPORT_VIEW" Width="1.5" PointX="70.375" PointY="21.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="36.375" PointY="65.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW" Width="1.5" PointX="0.75" PointY="67.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="38.375" PointY="69.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW" Width="1.5" PointX="20.375" PointY="61.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
