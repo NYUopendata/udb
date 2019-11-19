@@ -3,7 +3,7 @@ using IP_Web.DataAccess.Heip;
 
 namespace IP_Web.Domain.Student.OpenData.Interface
 {
-    public interface ISirdJointDualDegreeStudent : IReadOnlyRepository<OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW>
+    public interface ISirdJointDualDegreeStudent : IReadOnlyRepository<OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW>
     {
     }
 }

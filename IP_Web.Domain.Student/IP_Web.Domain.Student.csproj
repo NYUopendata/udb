@@ -48,6 +48,7 @@
     <Compile Include="Domain\Entities\RptStatStudent.cs" />
     <Compile Include="Domain\Entities\RptStatStudentItem.cs" />
     <Compile Include="OpenData\Interface\ISirdContinuingEducationAndExchangeStudent108.cs" />
+    <Compile Include="OpenData\Interface\ISirdJointDualDegreeStudent108.cs" />
     <Compile Include="OpenData\Interface\IStatForeignGraduateStudent108.cs" />
     <Compile Include="OpenData\Interface\IStatForeignStudentGroupByIdentity.cs" />
     <Compile Include="OpenData\Interface\IStatOutlandStudent.cs" />
@@ -86,6 +87,7 @@
     <Compile Include="OpenData\Interface\IStatUniversityStudent.cs" />
     <Compile Include="OpenData\Interface\IStatUniversitySuspendStudent.cs" />
     <Compile Include="OpenData\SirdContinuingEducationAndExchangeStudent108.cs" />
+    <Compile Include="OpenData\SirdJointDualDegreeStudent108.cs" />
     <Compile Include="OpenData\StatForeignGraduateStudent108.cs" />
     <Compile Include="OpenData\StatForeignStudentGroupByIdentity.cs" />
     <Compile Include="OpenData\SirdContinuingEducationAndExchangeStudent.cs" />
@@ -125,6 +127,7 @@
     <Compile Include="OpenData\StatUniversitySuspendStudent.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdContinuingEducationAndExchangeStudent108Service.cs" />
+    <Compile Include="ServiceLayer\Interface\ISirdJointDualDegreeStudent108Service.cs" />
     <Compile Include="ServiceLayer\Interface\IStatForeignGraduateStudent108Service.cs" />
     <Compile Include="ServiceLayer\Interface\IStatForeignStudentGroupByIdentityService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdCollegeGrandPeopleService.cs" />
@@ -202,6 +205,7 @@
     <Compile Include="ServiceLayer\SirdCollegeGrandPeopleService.cs" />
     <Compile Include="ServiceLayer\SirdFreshmanSourceService.cs" />
     <Compile Include="ServiceLayer\SirdJointDualDegreeCaseService.cs" />
+    <Compile Include="ServiceLayer\SirdJointDualDegreeStudent108Service.cs" />
     <Compile Include="ServiceLayer\SirdJointDualDegreeStudentService.cs" />
     <Compile Include="ServiceLayer\SirdJointDualTransnationalDegreeService.cs" />
     <Compile Include="ServiceLayer\SirdParticipationService.cs" />
@@ -213,6 +217,7 @@
     <Compile Include="ServiceLayer\SirdUniversityParticipationService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityStudentOutsideSchoolTrainingService.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdContinuingEducationAndExchangeStudent108DefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\SirdJointDualDegreeStudent108DefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatForeignGraduateStudent108DefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatForeignStudentGroupByIdentityDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdCollegeGrandPeopleDefinitionCollection.cs" />

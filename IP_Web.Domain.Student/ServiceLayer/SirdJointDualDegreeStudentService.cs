@@ -15,7 +15,7 @@ using Infrastructure.Helper.PageParameter;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
-    public class SirdJointDualDegreeStudentService : ReadOnlyReportService<SirdJointDualDegreeStudentViewModel, OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW>, ISirdJointDualDegreeStudentService
+    public class SirdJointDualDegreeStudentService : ReadOnlyReportService<SirdJointDualDegreeStudentViewModel, OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW>, ISirdJointDualDegreeStudentService
     {
         public SirdJointDualDegreeStudentService(
             ISirdJointDualDegreeStudent sirdJointDualDegreeStudent
