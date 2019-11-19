@@ -51,6 +51,7 @@
     <Compile Include="OpenData\Interface\IStatForeignGraduateStudent108.cs" />
     <Compile Include="OpenData\Interface\IStatForeignStudentGroupByIdentity.cs" />
     <Compile Include="OpenData\Interface\IStatOutlandStudent.cs" />
+    <Compile Include="OpenData\Interface\IStatUniversityForeignGraduate108Student.cs" />
     <Compile Include="OpenData\Interface\IStudbChineseDegreeDropOutStatus.cs" />
     <Compile Include="OpenData\Interface\IStudbChineseDegreeSuspensionStatus.cs" />
     <Compile Include="OpenData\Interface\ISirdContinuingEducationAndExchangeStudent.cs" />
@@ -104,6 +105,7 @@
     <Compile Include="OpenData\StatDropOutStudent.cs" />
     <Compile Include="OpenData\SirdFreshmanSource.cs" />
     <Compile Include="OpenData\StatOutlandStudent.cs" />
+    <Compile Include="OpenData\StatUniversityForeignGraduateStudent108.cs" />
     <Compile Include="OpenData\StudbChineseDegreeDropOutStatus.cs" />
     <Compile Include="OpenData\StudbChineseDegreeSuspensionStatus.cs" />
     <Compile Include="OpenData\StudbUniversityStudentSchoolAttendanceRate.cs" />
@@ -150,6 +152,7 @@
     <Compile Include="ServiceLayer\Interface\IStatSuspendStudentService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatSystemRegistrationRateService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatUniversityDropOutStudentService.cs" />
+    <Compile Include="ServiceLayer\Interface\IStatUniversityForeignGraduateStudent108Service.cs" />
     <Compile Include="ServiceLayer\Interface\IStatUniversityForeignGraduateStudentService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatUniversityGraduateStudentService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatUniversityRegistrationRateService.cs" />
@@ -238,6 +241,7 @@
     <Compile Include="ServiceLayer\StatDefinition\StatSuspendStudentDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatSystemRegistrationRateDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatUniversityDropOutStudentDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\StatUniversityForeignGraduateStudent108DefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatUniversityForeignGraduateStudentDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatUniversityGraduateStudentDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatUniversityRegistrationRateDefinitionCollection.cs" />
@@ -260,6 +264,7 @@
     <Compile Include="ServiceLayer\StatSystemRegistrationRateService.cs" />
     <Compile Include="ServiceLayer\StatUniversityDropOutStudentService.cs" />
     <Compile Include="ServiceLayer\StatForeignStudentGroupByIdentityService.cs" />
+    <Compile Include="ServiceLayer\StatUniversityForeignGraduateStudent108Service.cs" />
     <Compile Include="ServiceLayer\StatUniversityForeignGraduateStudentService.cs" />
     <Compile Include="ServiceLayer\StatUniversityGraduateStudentService.cs" />
     <Compile Include="ServiceLayer\StatUniversityRegistrationRateService.cs" />
