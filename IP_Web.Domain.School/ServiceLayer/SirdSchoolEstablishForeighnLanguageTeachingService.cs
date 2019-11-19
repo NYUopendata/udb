@@ -28,7 +28,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         {
             return new string[]   {FormName
             ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-            , "單位名稱", "學制班別", "授課語言"
+             , "單位代碼", "單位名稱", "學制班別", "授課語言"
                , "修習全英（外）語院、系所、學位學程之學生人數-本國學生數-小計", "修習全英（外）語院、系所、學位學程之學生人數-本國學生數-男" , "修習全英（外）語院、系所、學位學程之學生人數-本國學生數-女"
                   , "修習全英（外）語院、系所、學位學程之學生人數-境外學生數-小計", "修習全英（外）語院、系所、學位學程之學生人數-境外學生數-男" , "修習全英（外）語院、系所、學位學程之學生人數-境外學生數-女"
             };
@@ -37,7 +37,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-                    , "ISCED_NAME", "SYSTEM_NAME", "TEACHING_LANGUAGE"
+                    ,"ISCED_ID", "ISCED_NAME", "SYSTEM_NAME", "TEACHING_LANGUAGE"
                     , "DOMESTIC_STUDENT_COUNT", "DOMESTIC_STUDENT_MALE_COUNT","DOMESTIC_STUDENT_FEMALE_COUNT"
                     , "FOREIGN_STUDENT_COUNT", "FOREIGN_STUDENT_MALE_COUNT","FOREIGN_STUDENT_FEMALE_COUNT"
             };
