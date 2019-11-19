@@ -9,8 +9,11 @@ namespace IP_Web.Domain.Entities.ReportDefinition
     public class OpenDataShardDefinition
     {
         public static string AcademicYearDescription => "係指【學年度】為篩選條件。";
+        public static string YearDescription => "係指【年度】為篩選條件。";
 
         public static string SemesterDescription => "係指各學年度上、下學期，上學期為1；下學期為2。";
+
+        public static string BuildTypeByPrivateDescription => "係指【私立】大學校院等分類。";
         public static string BuildTypeDescription => "係指【公立、私立】大學校院等分類。";
         public static string UniversityTypeDescription => "係指【一般大學、技專校院、宗教研修學院】等。";
         public static string UniversityNameDescription => "係指【學校校名】。";
