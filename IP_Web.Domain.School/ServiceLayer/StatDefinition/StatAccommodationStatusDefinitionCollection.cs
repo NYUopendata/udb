@@ -19,7 +19,7 @@ new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",
                 new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription),
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
-                new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root, "縣市別：","係指宿舍位處之所屬縣市別"),
+                new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root, "縣市別：","係指宿舍位處之所屬縣市別。"),
                 new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root, "一年級學生申請學校宿舍人數(A)：","係指具備正式學籍之一年級學生正式向學校提出【申請學校宿舍之人數】。"),
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root, "一年級學生實際住宿情形：","")
                 //.AddSubDefinition(8,DefinitionNodeType.Sub,"自有宿舍住宿人數(B)、學生租賃宿舍住宿人數(C) ：")
