@@ -22,12 +22,9 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_NAME { get; set; }
         public string UNIVERSITY_KEY { get; set; }
         public string UNIVERSITY_ID { get; set; }
-        public string SCHOOL_SYSTEM { get; set; }
-        public string SYSTEM_ID { get; set; }
         public string SYSTEM_NAME { get; set; }
         public string SYSTEM_TYPE { get; set; }
         public Nullable<int> SORTING_CODE { get; set; }
-        public string UNIVERSITY_TYPE { get; set; }
         public int TOTAL_DROP_UP_BY_YEAR { get; set; }
         public int STUDY_IN_ORIGINAL_SCHOOL { get; set; }
         public int STUDY_IN_OTHER_SCHOOL { get; set; }
