@@ -33,6 +33,19 @@ namespace IP_Web.Domain.Entities.Report
             set { _DefinitionList = value; }
         }
 
+        public StatDefinition(int seq, DefinitionNodeType nodeType,string title,string content)
+        {
+            if (string.IsNullOrEmpty(title))
+                throw new ArgumentException(nameof(title), "");
+            if (string.IsNullOrEmpty(content))
+                throw new ArgumentException(nameof(content), "");
+            this.Seq = seq;
+            this.NodeType = nodeType;
+            this.Title = title;
+            this.Content = content;
+            this._EntityID = title;
+        }
+
         public StatDefinition()
         {
             EntityID = Title;

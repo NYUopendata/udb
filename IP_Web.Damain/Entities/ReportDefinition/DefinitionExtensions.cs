@@ -24,14 +24,7 @@ namespace IP_Web.Domain.Entities.ReportDefinition
                                                     int seq,
                                                     DefinitionNodeType nodetype,
                                                     string title,
-                                                    string content) => new OpenDataDefinition
-                                                    {
-                                                        Seq = seq,
-                                                        NodeType = nodetype,
-                                                        Title = title,
-                                                        EntityID = title,
-                                                        Content = content
-                                                    };
+                                                    string content) => new OpenDataDefinition(seq, nodetype, title, content);
 
         public static IStatDefinition AddSubDefinition(this IStatDefinition rootNode, IStatDefinition subitem)
         {
