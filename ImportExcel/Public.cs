@@ -52,6 +52,17 @@ FROM SYS_B_UNIVERSITY WHERE UNIVERSITY_NAME='{0}'", Name);
             return Key.PadLeft(4, '0');
         }
 
+        public static string GetHeipEduSystemIdByName(string Name)
+        {
+            string key = string.Empty;
+            string SQL = string.Format(@"SELECT HEIP_EDU_SYSTEM FROM SYS_HEIP_EDU_SYSTEM SD
+WHERE  SD.HEIP_EDU_SYSTEM_NAME='{0}'", Name);
+            DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
+            if (dt.Rows.Count > 0)
+                key = dt.Rows[0]["HEIP_EDU_SYSTEM"].ToString().Trim();
+            return key;
+        }
+
         public static string GetSchoolSystembyID(string Detid)
         {
             string key = string.Empty;

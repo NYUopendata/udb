@@ -143,6 +143,15 @@ namespace ImportExcel.OpenData.Student
                             { DNS = "D", LEVEL = "B", SYSTEM_ID = "4R", EX_RETENTION_RATE = Math.Round(decimal.Parse(rRate.ToString()) * 100, 2, MidpointRounding.AwayFromZero) });
                     }
 
+                    if (HeaderValue.Trim() == "前一學年度就學穩定率學士班(進修)")
+                    {
+                        decimal rRate;
+                        decimal.TryParse(cellValue, out rRate);
+                        if (!objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("N") && x.LEVEL.Equals("B")))
+                            objRequirement.StudentRetentionInfoList.Add(new StudentRetentionInfo
+                            { DNS = "N", LEVEL = "B", SYSTEM_ID = "4T", EX_RETENTION_RATE = Math.Round(decimal.Parse(rRate.ToString()) * 100, 2, MidpointRounding.AwayFromZero) });
+                    }
+
                     if (HeaderValue.Trim() == "前一學年度就學穩定率二專(日間)")
                     {
                         decimal d2Rate;
@@ -150,6 +159,16 @@ namespace ImportExcel.OpenData.Student
                         if (!objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("D") && x.LEVEL.Equals("2")))
                             objRequirement.StudentRetentionInfoList.Add(new StudentRetentionInfo
                             { DNS = "D", LEVEL = "2", SYSTEM_ID = "2R", EX_RETENTION_RATE = Math.Round(decimal.Parse(d2Rate.ToString()) * 100, 2, MidpointRounding.AwayFromZero) });
+                    }
+
+                    //前一學年度就學穩定率二專(進修)
+                    if (HeaderValue.Trim() == "前一學年度就學穩定率二專(進修)")
+                    {
+                        decimal d2Rate;
+                        decimal.TryParse(cellValue, out d2Rate);
+                        if (!objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("N") && x.LEVEL.Equals("2")))
+                            objRequirement.StudentRetentionInfoList.Add(new StudentRetentionInfo
+                            { DNS = "N", LEVEL = "2", SYSTEM_ID = "2T", EX_RETENTION_RATE = Math.Round(decimal.Parse(d2Rate.ToString()) * 100, 2, MidpointRounding.AwayFromZero) });
                     }
                     if (HeaderValue.Trim() == "前一學年度就學穩定率五專(含7)")
                     {
@@ -160,33 +179,53 @@ namespace ImportExcel.OpenData.Student
                             { DNS = "D", LEVEL = "5", SYSTEM_ID = "5", EX_RETENTION_RATE = Math.Round(decimal.Parse(d5Rate.ToString()) * 100, 2, MidpointRounding.AwayFromZero) });
                     }
 
-                    if (HeaderValue.Trim() == "106學年度在學1年級學生人數學士班(日間)")
+                    if (HeaderValue.Trim() == "107學年度在學1年級學生人數學士班(日間)")
                     {
                         if (objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("D") && x.LEVEL.Equals("B")))
                             objRequirement.StudentRetentionInfoList.Where(x => x.DNS.Equals("D") && x.LEVEL.Equals("B")).FirstOrDefault().EX_FRESHMAN = int.Parse(cellValue);
                     }
-                    if (HeaderValue.Trim() == "106學年度在學1年級學生人數二專(日間)")
+                    if (HeaderValue.Trim() == "107學年度在學1年級學生人數學士班(進修)")
+                    {
+                        if (objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("N") && x.LEVEL.Equals("B")))
+                            objRequirement.StudentRetentionInfoList.Where(x => x.DNS.Equals("N") && x.LEVEL.Equals("B")).FirstOrDefault().EX_FRESHMAN = int.Parse(cellValue);
+                    }
+                    if (HeaderValue.Trim() == "107學年度在學1年級學生人數二專(日間)")
                     {
                         if (objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("D") && x.LEVEL.Equals("2")))
                             objRequirement.StudentRetentionInfoList.Where(x => x.DNS.Equals("D") && x.LEVEL.Equals("2")).FirstOrDefault().EX_FRESHMAN = int.Parse(cellValue);
                     }
-                    if (HeaderValue.Trim() == "106學年度在學1年級學生人數五專(含7)")
+                    if (HeaderValue.Trim() == "107學年度在學1年級學生人數二專(進修)")
+                    {
+                        if (objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("N") && x.LEVEL.Equals("2")))
+                            objRequirement.StudentRetentionInfoList.Where(x => x.DNS.Equals("N") && x.LEVEL.Equals("2")).FirstOrDefault().EX_FRESHMAN = int.Parse(cellValue);
+                    }
+                    if (HeaderValue.Trim() == "107學年度在學1年級學生人數五專(含7)")
                     {
                         if (objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("D") && x.LEVEL.Equals("5")))
                             objRequirement.StudentRetentionInfoList.Where(x => x.DNS.Equals("D") && x.LEVEL.Equals("5")).FirstOrDefault().EX_FRESHMAN = int.Parse(cellValue);
                     }
 
-                    if (HeaderValue.Trim() == "107學年度在學2年級學生人數學士班(日間)")
+                    if (HeaderValue.Trim() == "108學年度在學2年級學生人數學士班(日間)")
                     {
                         if (objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("D") && x.LEVEL.Equals("B")))
                             objRequirement.StudentRetentionInfoList.Where(x => x.DNS.Equals("D") && x.LEVEL.Equals("B")).FirstOrDefault().CURRENT_SOPHOMORE = int.Parse(cellValue);
                     }
-                    if (HeaderValue.Trim() == "107學年度在學2年級學生人數二專(日間)")
+                    if (HeaderValue.Trim() == "108學年度在學2年級學生人數學士班(進修)")
+                    {
+                        if (objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("N") && x.LEVEL.Equals("B")))
+                            objRequirement.StudentRetentionInfoList.Where(x => x.DNS.Equals("N") && x.LEVEL.Equals("B")).FirstOrDefault().CURRENT_SOPHOMORE = int.Parse(cellValue);
+                    }
+                    if (HeaderValue.Trim() == "108學年度在學2年級學生人數二專(日間)")
                     {
                         if (objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("D") && x.LEVEL.Equals("2")))
                             objRequirement.StudentRetentionInfoList.Where(x => x.DNS.Equals("D") && x.LEVEL.Equals("2")).FirstOrDefault().CURRENT_SOPHOMORE = int.Parse(cellValue);
                     }
-                    if (HeaderValue.Trim() == "107學年度在學2年級學生人數五專(含7)")
+                    if (HeaderValue.Trim() == "108學年度在學2年級學生人數二專(進修)")
+                    {
+                        if (objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("N") && x.LEVEL.Equals("2")))
+                            objRequirement.StudentRetentionInfoList.Where(x => x.DNS.Equals("N") && x.LEVEL.Equals("2")).FirstOrDefault().CURRENT_SOPHOMORE = int.Parse(cellValue);
+                    }
+                    if (HeaderValue.Trim() == "108學年度在學2年級學生人數五專(含7)")
                     {
                         if (objRequirement.StudentRetentionInfoList.Any(x => x.DNS.Equals("D") && x.LEVEL.Equals("5")))
                             objRequirement.StudentRetentionInfoList.Where(x => x.DNS.Equals("D") && x.LEVEL.Equals("5")).FirstOrDefault().CURRENT_SOPHOMORE = int.Parse(cellValue);

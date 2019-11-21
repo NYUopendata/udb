@@ -692,7 +692,7 @@ key
 , obj.ADJUNT_TEACHER_APPOINTMENT_STATUS, obj.LANGUAGE_OF_TEACHING, obj.QUALIFY
 , obj.IS_BOOK, obj.IS_MANAGER, obj.ONLY_TEACHING_DCE, obj.FIRST_FULL_A, obj.HAVE_PERMANENT_JOB, obj.IS_NATIVE
 , 'Y'
-, '-', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1, obj.EXTERNAL_TEACHER_ID == null ? "N" : obj.EXTERNAL_TEACHER_ID);
+, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1, obj.EXTERNAL_TEACHER_ID == null ? "N" : obj.EXTERNAL_TEACHER_ID);
             return ExecuteSql;
         }
 
@@ -729,9 +729,9 @@ key
                 dr["GATHERS_HIRES_ID"] = data.GATHERS_HIRES_ID;
                 dr["GATHERS_HIRES"] = data.GATHERS_HIRES;
                 dr["TEACHER_KIND"] = data.TEACHER_KIND;
-                dr["SUBJECT_CLASSIFICATION"] = data.SUBJECT_CLASSIFICATION;
+                dr["SUBJECT_CLASSIFICATION"] = data.SUBJECT_CLASSIFICATION ?? "-";
                 dr["CONTRACT_RANK"] = data.CONTRACT_RANK;
-                dr["CONTRACT_ID"] = data.CONTRACT_ID;
+                dr["CONTRACT_ID"] = data.CONTRACT_ID ?? "-";
                 dr["EDU_RANK"] = data.EDU_RANK;
                 dr["IN_OUT"] = data.IN_OUT;
                 dr["TEMPORARILY"] = data.TEMPORARILY;
@@ -741,27 +741,28 @@ key
                 dr["CLASS_HOUR"] = decimal.Parse(data.CLASS_HOUR);
                 dr["ELASTICITY_PAY"] = data.ELASTICITY_PAY;
                 dr["STATUS"] = data.STATUS;
-                dr["ADJUNT_TEACHER_APPOINTMENT_STATUS"] = data.ADJUNT_TEACHER_APPOINTMENT_STATUS;
-                dr["LANGUAGE_OF_TEACHING"] = data.LANGUAGE_OF_TEACHING;
-                dr["QUALIFY"] = data.QUALIFY;
-                dr["IS_BOOK"] = data.IS_BOOK;
-                dr["IS_MANAGER"] = data.IS_MANAGER;
-                dr["ONLY_TEACHING_DCE"] = data.ONLY_TEACHING_DCE;
-                dr["FIRST_FULL_A"] = data.FIRST_FULL_A;
-                dr["IS_NATIVE"] = data.IS_NATIVE;
+                dr["ADJUNT_TEACHER_APPOINTMENT_STATUS"] = data.ADJUNT_TEACHER_APPOINTMENT_STATUS ?? "-";
+                dr["LANGUAGE_OF_TEACHING"] = data.LANGUAGE_OF_TEACHING ?? "-";
+                dr["QUALIFY"] = data.QUALIFY ?? "-";
+                dr["IS_BOOK"] = data.IS_BOOK ?? "-";
+                dr["IS_MANAGER"] = data.IS_MANAGER ?? "-";
+                dr["ONLY_TEACHING_DCE"] = data.ONLY_TEACHING_DCE ?? "-";
+                dr["FIRST_FULL_A"] = data.FIRST_FULL_A ?? "-";
+                dr["HAVE_PERMANENT_JOB"] = data.HAVE_PERMANENT_JOB ?? "-";
+                dr["IS_NATIVE"] = data.IS_NATIVE ?? "-";
                 dr["HAVE_DATA"] = Public.YN.Y.ToString();
                 dr["ACTIVE"] = Public.YN.N.ToString();
                 dr["TRX_DATE"] = IPEntities.GetSysDateTime();
                 dr["TRX_USER_KEY"] = "Robot";
                 dr["TRX_USER_SERIAL_KEY"] = 1;
                 insertDataTable.Rows.Add(dr);
-                lstsql.Add(CreateSql(data, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
+                //lstsql.Add(CreateSql(data, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
                 i++;
             }
 
             string Error = string.Empty;
-            //Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
-            Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
+            Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
+            //Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
 
         private void MaxValueLengthList(IEnumerable<SIRD_TEACHER_STATISTICS> dataList)
@@ -850,6 +851,7 @@ key
             obj.Columns.Add("IS_MANAGER");
             obj.Columns.Add("ONLY_TEACHING_DCE");
             obj.Columns.Add("FIRST_FULL_A");
+            obj.Columns.Add("HAVE_PERMANENT_JOB");
             obj.Columns.Add("IS_NATIVE");
             obj.Columns.Add("HAVE_DATA");
             obj.Columns.Add("ACTIVE");

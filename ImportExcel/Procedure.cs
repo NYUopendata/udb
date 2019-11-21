@@ -127,6 +127,10 @@ namespace ImportExcel
                 public struct StuDB
                 {
                     public const string StatStudentRetentionRate = "StatStudentRetentionRate";
+
+                    public const string StudbFllowUpOfStudentStatus = "StudbFllowUpOfStudentStatus";
+
+                    public const string StudbFllowUpOfDropOutStudent = "StudbFllowUpOfDropOutStudent";
                 }
             }
 

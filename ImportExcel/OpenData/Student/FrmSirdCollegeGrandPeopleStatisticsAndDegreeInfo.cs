@@ -100,11 +100,11 @@ namespace ImportExcel.OpenData.Student
                 dr["COLLEGE_NAME"] = data.COLLEGE_NAME;
                 dr["ISCED_ID"] = data.ISCED_ID;
                 dr["DEPARTMENT_NAME"] = data.DEPARTMENT_NAME;
-                dr["EDU_SYSTEM_ID"] = data.EDU_SYSTEM_ID == null ? "-" : data.EDU_SYSTEM_ID;
-                dr["DEPARTMENT_GROUP"] = data.DEPARTMENT_GROUP == null ? "-" : data.DEPARTMENT_GROUP; ;
-                dr["DEGREE_CHINESE_NAME"] = data.DEGREE_CHINESE_NAME == null ? "-" : data.DEGREE_CHINESE_NAME;
-                dr["DEGREE_ENGLISH_NAME"] = data.DEGREE_ENGLISH_NAME == null ? "-" : data.DEGREE_ENGLISH_NAME;
-                dr["DEGREE_ENGLISH_SHORT_NAME"] = data.DEGREE_ENGLISH_SHORT_NAME;
+                dr["EDU_SYSTEM_ID"] = string.IsNullOrEmpty(data.EDU_SYSTEM_ID) ? "-" : data.EDU_SYSTEM_ID;
+                dr["DEPARTMENT_GROUP"] = string.IsNullOrEmpty(data.DEPARTMENT_GROUP) ? "-" : data.DEPARTMENT_GROUP; ;
+                dr["DEGREE_CHINESE_NAME"] = string.IsNullOrEmpty(data.DEGREE_CHINESE_NAME) ? "-" : data.DEGREE_CHINESE_NAME;
+                dr["DEGREE_ENGLISH_NAME"] = string.IsNullOrEmpty(data.DEGREE_ENGLISH_NAME) ? "-" : data.DEGREE_ENGLISH_NAME;
+                dr["DEGREE_ENGLISH_SHORT_NAME"] = string.IsNullOrEmpty(data.DEGREE_ENGLISH_SHORT_NAME) ? "-" : data.DEGREE_ENGLISH_SHORT_NAME;
                 dr["GRADUATION_MALE_COUNT"] = data.GRADUATION_MALE_COUNT;
                 dr["GRADUATION_FEMALE_COUNT"] = data.GRADUATION_FEMALE_COUNT;
                 dr["HAVE_DATA"] = Public.YN.Y.ToString();
@@ -195,29 +195,30 @@ namespace ImportExcel.OpenData.Student
                 && x.DEPARTMENT_NAME.Equals(objRequirement.DEPARTMENT_NAME)
                 && x.EDU_SYSTEM_ID.Equals(objRequirement.EDU_SYSTEM_ID)
                 && x.DEPARTMENT_GROUP.Equals(objRequirement.DEPARTMENT_GROUP)
-                && x.DEGREE_CHINESE_NAME.Equals(objRequirement.DEGREE_CHINESE_NAME)))
+                && x.DEGREE_CHINESE_NAME.Equals(objRequirement.DEGREE_CHINESE_NAME)
+                && x.DEGREE_ENGLISH_NAME.Equals(objRequirement.DEGREE_ENGLISH_NAME)))
                 {
                     Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；學院代碼{objRequirement.COLLEGE_NAME}；學系代碼{objRequirement.ISCED_ID }；學系名稱：{objRequirement.DEPARTMENT_NAME}；學制代碼{objRequirement.EDU_SYSTEM_ID}；" +
-                  $"學籍分組：{objRequirement.DEPARTMENT_GROUP}；學位中文名稱：{objRequirement.DEGREE_CHINESE_NAME}；原因：重覆資料列)");
+                  $"學籍分組：{objRequirement.DEPARTMENT_GROUP}；學位中文名稱：{objRequirement.DEGREE_CHINESE_NAME}；學位英文名稱：{objRequirement.DEGREE_ENGLISH_NAME}；原因：重覆資料列)");
                     Validation = false;
                 }
                 if (string.IsNullOrEmpty(objRequirement.DEGREE_CHINESE_NAME))
                 {
                     Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；學院代碼{objRequirement.COLLEGE_NAME}；學系代碼{objRequirement.ISCED_ID }；學系名稱：{objRequirement.DEPARTMENT_NAME}；學制代碼{objRequirement.EDU_SYSTEM_ID}；" +
                         $"學籍分組：{objRequirement.DEPARTMENT_GROUP}；學位中文名稱：{objRequirement.DEGREE_CHINESE_NAME}；原因：學位中文名稱空白)");
-                    Validation = false;
+                    //Validation = false;
                 }
                 if (string.IsNullOrEmpty(objRequirement.DEGREE_ENGLISH_NAME))
                 {
                     Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；學院代碼{objRequirement.COLLEGE_NAME}；學系代碼{objRequirement.ISCED_ID }；學系名稱：{objRequirement.DEPARTMENT_NAME}；學制代碼{objRequirement.EDU_SYSTEM_ID}；" +
                     $"學籍分組：{objRequirement.DEPARTMENT_GROUP}；學位英文名稱：{objRequirement.DEGREE_ENGLISH_NAME}；原因：學位英文名稱空白)");
-                    Validation = false;
+                    //Validation = false;
                 }
                 if (string.IsNullOrEmpty(objRequirement.DEGREE_ENGLISH_SHORT_NAME))
                 {
                     Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；學院代碼{objRequirement.COLLEGE_NAME}；學系代碼{objRequirement.ISCED_ID }；學系名稱：{objRequirement.DEPARTMENT_NAME}；學制代碼{objRequirement.EDU_SYSTEM_ID}；" +
                     $"學籍分組：{objRequirement.DEPARTMENT_GROUP}；學位英文簡稱：{objRequirement.DEGREE_ENGLISH_SHORT_NAME}；原因：學位英文簡稱空白)");
-                    Validation = false;
+                    //Validation = false;
                 }
 
                 if (Validation)

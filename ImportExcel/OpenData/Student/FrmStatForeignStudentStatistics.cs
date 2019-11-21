@@ -528,7 +528,23 @@ namespace ImportExcel.OpenData
             if (headerValue == "學年度")
                 objRequirement.YEAR = cellValue.ToString();
             if (headerValue == "學期")
-                objRequirement.SEMESTER = cellValue.ToString();
+            {
+                switch (cellValue.ToString())
+                {
+                    case "上":
+                        objRequirement.SEMESTER = "1";
+                        break;
+
+                    case "下":
+                        objRequirement.SEMESTER = "2";
+                        break;
+
+                    default:
+                        objRequirement.SEMESTER = cellValue.ToString();
+                        break;
+                }
+            }
+
             if (headerValue.Trim() == "學校代碼")
             {
                 objRequirement.UNIVERSITY_ID = cellValue.ToString().PadLeft(4, '0');
@@ -551,7 +567,7 @@ namespace ImportExcel.OpenData
                 objRequirement.LEVEL = eduSystem.Level;
             }
 
-            if (headerValue.Trim() == "學制班別名稱")
+            if (headerValue.Trim() == "學制名稱")
             {
                 StatEduSystem eduSystem = Public.GetStatSchoolSystembyName(cellValue.ToString());
                 objRequirement.DNS = eduSystem.Dns;
