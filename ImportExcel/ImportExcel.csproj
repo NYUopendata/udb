@@ -278,6 +278,8 @@
     <Compile Include="OpenDataInputModel\Student\STAT_DROP_OUT_STUDENT_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\Student\STAT_FOREIGN_STUDENT_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\Student\StudbChineseDegreeDropOutStatus.cs" />
+    <Compile Include="OpenDataInputModel\Student\StudbFllowUpOfDropOutStudentModel.cs" />
+    <Compile Include="OpenDataInputModel\Student\StudbFllowUpOfStudentStatusModel.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeNonRegularTeacherAvgSalary.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeNonRegularTeacherStatistics.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherPromotionStatistics.cs" />
@@ -549,6 +551,18 @@
     </Compile>
     <Compile Include="OpenData\Student\FrmStudbChineseDegreeDropOutStatus.Designer.cs">
       <DependentUpon>FrmStudbChineseDegreeDropOutStatus.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmStudbFllowUpOfDropOutStudent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmStudbFllowUpOfDropOutStudent.Designer.cs">
+      <DependentUpon>FrmStudbFllowUpOfDropOutStudent.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmStudbFllowUpOfStudentStatus.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmStudbFllowUpOfStudentStatus.Designer.cs">
+      <DependentUpon>FrmStudbFllowUpOfStudentStatus.cs</DependentUpon>
     </Compile>
     <Compile Include="OpenData\System\FrmUniversityUserUpdate.cs">
       <SubType>Form</SubType>

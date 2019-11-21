@@ -176,6 +176,7 @@
             this.button63 = new System.Windows.Forms.Button();
             this.button62 = new System.Windows.Forms.Button();
             this.tabPage13 = new System.Windows.Forms.TabPage();
+            this.button137 = new System.Windows.Forms.Button();
             this.button136 = new System.Windows.Forms.Button();
             this.button135 = new System.Windows.Forms.Button();
             this.button134 = new System.Windows.Forms.Button();
@@ -246,8 +247,9 @@
             this.button81 = new System.Windows.Forms.Button();
             this.button80 = new System.Windows.Forms.Button();
             this.tabPage16 = new System.Windows.Forms.TabPage();
+            this.button138 = new System.Windows.Forms.Button();
             this.button131 = new System.Windows.Forms.Button();
-            this.button137 = new System.Windows.Forms.Button();
+            this.button139 = new System.Windows.Forms.Button();
             this.tabPage9.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.tabPage7.SuspendLayout();
@@ -1912,6 +1914,16 @@
             this.tabPage13.Text = "資訊公開高教技專";
             this.tabPage13.UseVisualStyleBackColor = true;
             // 
+            // button137
+            // 
+            this.button137.Location = new System.Drawing.Point(932, 3);
+            this.button137.Name = "button137";
+            this.button137.Size = new System.Drawing.Size(207, 50);
+            this.button137.TabIndex = 96;
+            this.button137.Text = "資訊公開承辦人基本資料更新";
+            this.button137.UseVisualStyleBackColor = true;
+            this.button137.Click += new System.EventHandler(this.button137_Click);
+            // 
             // button136
             // 
             this.button136.BackColor = System.Drawing.Color.MediumTurquoise;
@@ -2672,6 +2684,8 @@
             // 
             // tabPage16
             // 
+            this.tabPage16.Controls.Add(this.button139);
+            this.tabPage16.Controls.Add(this.button138);
             this.tabPage16.Controls.Add(this.button131);
             this.tabPage16.Location = new System.Drawing.Point(4, 22);
             this.tabPage16.Name = "tabPage16";
@@ -2679,6 +2693,16 @@
             this.tabPage16.TabIndex = 15;
             this.tabPage16.Text = "學生基本資料庫";
             this.tabPage16.UseVisualStyleBackColor = true;
+            // 
+            // button138
+            // 
+            this.button138.Location = new System.Drawing.Point(3, 59);
+            this.button138.Name = "button138";
+            this.button138.Size = new System.Drawing.Size(227, 50);
+            this.button138.TabIndex = 81;
+            this.button138.Text = "休學實際人數";
+            this.button138.UseVisualStyleBackColor = true;
+            this.button138.Click += new System.EventHandler(this.button138_Click);
             // 
             // button131
             // 
@@ -2690,15 +2714,15 @@
             this.button131.UseVisualStyleBackColor = true;
             this.button131.Click += new System.EventHandler(this.button131_Click_1);
             // 
-            // button137
+            // button139
             // 
-            this.button137.Location = new System.Drawing.Point(932, 3);
-            this.button137.Name = "button137";
-            this.button137.Size = new System.Drawing.Size(207, 50);
-            this.button137.TabIndex = 96;
-            this.button137.Text = "資訊公開承辦人基本資料更新";
-            this.button137.UseVisualStyleBackColor = true;
-            this.button137.Click += new System.EventHandler(this.button137_Click);
+            this.button139.Location = new System.Drawing.Point(3, 115);
+            this.button139.Name = "button139";
+            this.button139.Size = new System.Drawing.Size(227, 50);
+            this.button139.TabIndex = 82;
+            this.button139.Text = "退學實際人數";
+            this.button139.UseVisualStyleBackColor = true;
+            this.button139.Click += new System.EventHandler(this.button139_Click);
             // 
             // AgentMain
             // 
@@ -2952,5 +2976,7 @@
         private System.Windows.Forms.Button button135;
         private System.Windows.Forms.Button button136;
         private System.Windows.Forms.Button button137;
+        private System.Windows.Forms.Button button138;
+        private System.Windows.Forms.Button button139;
     }
 }
