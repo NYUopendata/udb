@@ -49,6 +49,18 @@ namespace Integration.OpenInfoUnitTest
             Assert.IsFalse(Actual);        
         }
 
+        [TestMethod]
+        public void SirdCollegeGrandPeopleCheckExportHearder()
+        {
+            //Arrang  
+
+            //Act
+            var Actual = true;
+            //Assert
+            Assert.IsFalse(Actual);        
+        }
+     
+
 
         [TestMethod]
         [DataRow(new string[] { "二專(日間)", "二專(進修)", "五專", "學士班(日間)", "學士班(進修)", "碩士班(日間)", "碩士在職專班", "博士班", "附設進院", "附設進專" })]
