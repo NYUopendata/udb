@@ -37,8 +37,8 @@ namespace IP_Web.Domain.Entities.Report
         {
             if (string.IsNullOrEmpty(title))
                 throw new ArgumentException(nameof(title), "");
-            if (string.IsNullOrEmpty(content))
-                throw new ArgumentException(nameof(content), "");
+            //if (string.IsNullOrEmpty(content))
+            //    throw new ArgumentException(nameof(content), "");
             this.Seq = seq;
             this.NodeType = nodeType;
             this.Title = title;
