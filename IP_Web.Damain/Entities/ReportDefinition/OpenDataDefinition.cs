@@ -19,12 +19,12 @@ namespace IP_Web.Domain.Entities.Report
 
         public void AddSubDefinition(int seq, DefinitionNodeType nodetype, string content)
         {
-            _DefinitionList.Add(new OpenDataDefinition() { Seq = seq, _EntityID = EntityID, NodeType = nodetype, Content = content });
+            _DefinitionList.Add(new OpenDataDefinition() { Seq = seq, EntityID = EntityID, NodeType = nodetype, Content = content });
         }
 
         public void AddSubDefinition(int seq, DefinitionNodeType nodetype, string content, string attachedLink)
         {
-            _DefinitionList.Add(new OpenDataDefinition() { Seq = seq, _EntityID = EntityID, NodeType = nodetype, Content =  content, AttachedLink = attachedLink });
+            _DefinitionList.Add(new OpenDataDefinition() { Seq = seq, EntityID = EntityID, NodeType = nodetype, Content =  content, AttachedLink = attachedLink });
         }
     }
 }
