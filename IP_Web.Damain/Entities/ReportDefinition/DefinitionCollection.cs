@@ -51,5 +51,23 @@ namespace IP_Web.Domain.Entities.ReportDefinition
                 }
             }
         }
+
+        public IEnumerable<IStatDefinition> ExportDefinition(List<IStatDefinition> definitionList)
+        {
+            List<IStatDefinition> totalDefinitionList = new List<IStatDefinition>();
+            foreach (IStatDefinition item in definitionList)
+            {
+                GetAllChildDefinitions(item);
+            }
+            return totalDefinitionList;
+            void GetAllChildDefinitions(IStatDefinition item)
+            {
+                totalDefinitionList.Add(item);
+                foreach (IStatDefinition subDefinition in item.DefinitionList)
+                {
+                    GetAllChildDefinitions(subDefinition);
+                }
+            }
+        }
     }
 }
