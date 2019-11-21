@@ -83,7 +83,9 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="StudentUnitTest.cs" />
+    <Compile Include="Infrastructure\Setting.cs" />
+    <Compile Include="OpenDataDefinitionUnitTest.cs" />
+    <Compile Include="Integration\StudentUnitTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
