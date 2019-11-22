@@ -11,10 +11,7 @@ namespace OpenInfoUnitTest.Infrastructure
 {
     public class Setting
     {
-        public void Initial()
-        {
-            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
-        }
+    
     }
     public static partial class FakeHttpContextManager
     {

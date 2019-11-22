@@ -83,6 +83,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Infrastructure\Initial.cs" />
+    <Compile Include="Infrastructure\Services.cs" />
     <Compile Include="Infrastructure\Setting.cs" />
     <Compile Include="OpenDataDefinitionUnitTest.cs" />
     <Compile Include="Integration\StudentUnitTest.cs" />

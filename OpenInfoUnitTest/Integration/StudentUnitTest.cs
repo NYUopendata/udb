@@ -24,13 +24,18 @@ namespace Integration.OpenInfoUnitTest
     [TestClass]
     public class StudentUnitTest
     {
-        private HEIPEntities HeipDb = new HEIPEntities();
+  
         private string SystemName { get; set; }
+        
         public StudentUnitTest()
         {
-            new Setting().Initial();
+            new Initial().VirtualContext();
+            //new Initial().Service();     
         }
-             
+        
+        /// <summary>
+        /// 學制檢查
+        /// </summary>
         [TestMethod]      
         public void SirdCollegeGrandPeopleCheckSystem()
         {
@@ -38,51 +43,57 @@ namespace Integration.OpenInfoUnitTest
             //Arrang            
             SystemName = "二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班、附設進院、附設進專";
             string[] checkSystem = SystemName.Split('、');
-             ISirdCollegeGrandPeople sirdCollegeGrand = new SirdCollegeGrandPeople();
-            SirdCollegeGrandPeopleDefinitionCollection sirdCollegeGrandPeopleDefinitionCollection = new SirdCollegeGrandPeopleDefinitionCollection();
-                   
-            //Act
-            var Actual = new SirdCollegeGrandPeopleService(sirdCollegeGrand, sirdCollegeGrandPeopleDefinitionCollection).GetAll()
-               .Any(x=> !checkSystem.Contains(x.SYSTEM_NAME));
-
-            //Assert
-            Assert.IsFalse(Actual);        
-        }
-
-        [TestMethod]
-        public void SirdCollegeGrandPeopleCheckExportHearder()
-        {
-            //Arrang  
-
-            //Act
-            var Actual = true;
-            //Assert
-            Assert.IsFalse(Actual);        
-        }
-     
-
-
-        [TestMethod]
-        [DataRow(new string[] { "二專(日間)", "二專(進修)", "五專", "學士班(日間)", "學士班(進修)", "碩士班(日間)", "碩士在職專班", "博士班", "附設進院", "附設進專" })]
-        public void SirdCollegeGrandPeopleCheckSystem(string[] checkSystem)
-        {
-            //Arrang
-            //學2-3. 畢業授予學位之中英文名稱及人數表-以「系(所)」統計(每年10月)     
             ISirdCollegeGrandPeople sirdCollegeGrand = new SirdCollegeGrandPeople();
             SirdCollegeGrandPeopleDefinitionCollection sirdCollegeGrandPeopleDefinitionCollection = new SirdCollegeGrandPeopleDefinitionCollection();
 
-            IEnumerable<SirdCollegeGrandPeopleViewModel> sirdCollegeGrandPeople = (from s in new SirdCollegeGrandPeopleService(sirdCollegeGrand, sirdCollegeGrandPeopleDefinitionCollection).GetAll()
-                                                                                   select new SirdCollegeGrandPeopleViewModel
-                                                                                   {
-                                                                                       SYSTEM_ID = s.SYSTEM_ID,
-                                                                                       SYSTEM_NAME = s.SYSTEM_NAME
-                                                                                   }).GroupBy(x => x.SYSTEM_ID).ToList().FirstOrDefault();
+            //Act
+            var Actual = new SirdCollegeGrandPeopleService(sirdCollegeGrand, sirdCollegeGrandPeopleDefinitionCollection).GetAll()
+               .Any(x=> !checkSystem.Contains(x.SYSTEM_NAME));            
+            //Assert
+            Assert.IsFalse(Actual);             
 
-            var temp2 = HeipDb.OPENDATA_S_SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO_VIEW.Any(x => !checkSystem.Contains(x.SYSTEM_NAME));
+        }
+
+        /// <summary>
+        /// 匯出表頭檢查
+        /// </summary>
+        /// <param name="checktheader"></param>
+        [TestMethod]
+        [DataRow(new string[]{"","學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","學院名稱","系所代碼","系所名稱","學制班別",
+                "學籍分組",
+                "畢業授予學位-中文名稱","畢業授予學位-英文名稱-全稱","畢業授予學位-英文名稱-簡稱",
+                "畢業總人數-小計",  "畢業總人數-男",  "畢業總人數-女"})]
+        public void SirdCollegeGrandPeopleCheckExportHearder(string [] checkdata)
+        {
+            //Arrang  
+            ISirdCollegeGrandPeople sirdCollegeGrand = new SirdCollegeGrandPeople();
+            SirdCollegeGrandPeopleDefinitionCollection sirdCollegeGrandPeopleDefinitionCollection = new SirdCollegeGrandPeopleDefinitionCollection();
+            
+            //Act
+            var Actual = new SirdCollegeGrandPeopleService(sirdCollegeGrand, sirdCollegeGrandPeopleDefinitionCollection).ExportSheetHeader("");
+
+            //Assert       
+            for (int i = 0; i < checkdata.Count(); i++)      
+                Assert.AreEqual(checkdata[i], Actual[i]);                        
+        }
+
+        [TestMethod]
+        [DataRow(new string[]{"YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","COLLEGE_NAME","ISCED_ID","ISCED_NAME","SYSTEM_NAME",
+                "DEPARTMENT_GROUP","DEGREE_CHINESE_NAME","DEGREE_ENGLISH_NAME","DEGREE_ENGLISH_SHORT_NAME","GRADUATION_TOTAL_COUNT","GRADUATION_MALE_COUNT","GRADUATION_FEMALE_COUNT"})]
+        public void SirdCollegeGrandPeopleCheckExportColumn(string[] checkdata)
+        {
+            //Arrang  
+            ISirdCollegeGrandPeople sirdCollegeGrand = new SirdCollegeGrandPeople();
+            SirdCollegeGrandPeopleDefinitionCollection sirdCollegeGrandPeopleDefinitionCollection = new SirdCollegeGrandPeopleDefinitionCollection();
 
             //Act
-             Assert.AreEqual(temp2, temp2);
+            var Actual = new SirdCollegeGrandPeopleService(sirdCollegeGrand, sirdCollegeGrandPeopleDefinitionCollection).ExportSheetColumn(true);
+
+            //Assert       
+            for (int i = 0; i < checkdata.Count(); i++)
+                Assert.AreEqual(checkdata[i], Actual[i]);
         }
+
     }
     
 }
