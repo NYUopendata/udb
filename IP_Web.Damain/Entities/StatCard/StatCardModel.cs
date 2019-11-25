@@ -41,11 +41,16 @@ namespace IP_Web.Domain.Entities.StatCard
                 else
                 {
                     string yearTitle;
-                    if (IsFiscalYear)
-                        yearTitle = "年度";
+                    if(HaveTargetData)
+                    {
+                        if (IsFiscalYear)
+                            yearTitle = "年度";
+                        else
+                            yearTitle = "學年度";
+                        return $"{CurrentPeriod}{yearTitle}{ReportName}";
+                    }
                     else
-                        yearTitle = "學年度";
-                    return $"{CurrentPeriod}{yearTitle}{ReportName}";
+                        return $"{ReportName}";
                 }
 
             }
