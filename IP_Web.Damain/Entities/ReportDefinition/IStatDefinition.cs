@@ -26,4 +26,11 @@ namespace IP_Web.Domain.Entities.Report
 
         List<IStatDefinition> DefinitionList { get; }
     }
+
+    public interface IAttachedInfo
+    {
+        string AttachedLink { get; set; }
+
+        string AttachedName { get; set; }
+    }
 }

@@ -24,6 +24,8 @@ namespace IP_Web.Domain.Entities.ReportDefinition
 
         public Dictionary<string, List<IStatDefinition>> VersionList => _versionList;
 
+        public string Version { get; set; }
+
         public DefinitionCollection()
         {
             _versionList = new Dictionary<string, List<IStatDefinition>>();
