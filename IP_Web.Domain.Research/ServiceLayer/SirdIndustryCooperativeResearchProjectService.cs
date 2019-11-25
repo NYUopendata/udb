@@ -79,6 +79,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
             SirdIndustryCooperativeResearchProjectCardModel card = new SirdIndustryCooperativeResearchProjectCardModel(sumList, objectId);
             card.ReportName = "產學合作計畫經費";
             card.UnitOfMeasurement = "元";
+            card.IsFiscalYear = true;
             card.AddSampleData(sumList, objectId, "專任教師每師平均承接產學合作計畫經費", "元");
             return card;
         }

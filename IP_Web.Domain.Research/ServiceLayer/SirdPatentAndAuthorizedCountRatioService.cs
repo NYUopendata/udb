@@ -80,6 +80,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
             SirdPatentAndAuthorizedCountRatioCardModel card = new SirdPatentAndAuthorizedCountRatioCardModel(sumList, objectId);
             card.ReportName = "學校申請專利、新品種及授權件數";
             card.UnitOfMeasurement = "件數";
+            card.IsFiscalYear = true;
             card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Roc")), objectId, "中華民國有實體審查", "件數");
             card.AddSampleData(sumList.Where(x => x.ItemType.Equals("US")), objectId, "美國專利公告數", "件數");
             card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Other")), objectId, "其他國家有實體審查", "件數");

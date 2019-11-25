@@ -76,6 +76,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             AccountingBalanceSheetCardModel card = new AccountingBalanceSheetCardModel(sumList, objectId);
             card.ReportName = "負債占總資產比率";
             card.UnitOfMeasurement = "%";
+            card.IsFiscalYear = true;
             card.AddSampleData(sumList, objectId, "比率", "%");
             return card;
         }

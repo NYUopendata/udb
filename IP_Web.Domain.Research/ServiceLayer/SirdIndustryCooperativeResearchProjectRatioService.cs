@@ -80,6 +80,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
             SirdIndustryCooperativeResearchProjectRatioCardModel card = new SirdIndustryCooperativeResearchProjectRatioCardModel(sumList, objectId);
             card.ReportName = "學校承接各單位資助計畫經費";
             card.UnitOfMeasurement = "元";
+            card.IsFiscalYear = true;
             //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "全校總經費", "元");
             //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Project")), objectId, "學校承接計畫經費", "元");
             card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Ratio")), objectId, "承接計畫總經費佔全校總經費比率", "元");

@@ -77,6 +77,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
             SirdRegularTeacherSurveyProjectFundsCardModel card = new SirdRegularTeacherSurveyProjectFundsCardModel(sumList, objectId);
             card.ReportName = "專任教師獲資助學術研究計畫經費";
             card.UnitOfMeasurement = "元";
+            card.IsFiscalYear = true;
             card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Geo")), objectId, "每師承接政府、企業及其他部門資助學術研究計畫經費", "元");
             card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Self")), objectId, "每師承接學校自籌補助學術研究計畫經費", "元");
             return card;
