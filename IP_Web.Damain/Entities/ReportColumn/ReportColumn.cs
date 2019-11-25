@@ -1,4 +1,5 @@
-﻿using IP_Web.Domain.Entities.ReportColumn.Interface;
+﻿using Infrastructure.Entity;
+using IP_Web.Domain.Entities.ReportColumn.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -26,12 +27,24 @@ namespace IP_Web.Domain.Entities.Report
         Root, Sub
     }
 
-    public class ReportColumn : IReportColumn
+    public enum ColumnGategory
+    {
+        Display, Import, Export
+    }
+
+    public class ColumnItem : IColumnItem
     {
         public string ColumnId { get; set; }
         public string ColumnName { get; set; }
-        public bool IsDisplay { get; set; }
-        public bool IsExport { get; set; }
+
         public ColumnNodeType NodeType { get; set; }
+
+        public ColumnGategory Gategory { get; set; }
+    }
+
+    public class ReportColumn : BaseEntity
+    {
+        public string Version { get; set; }
+        public List<ColumnItem> ColumnList { get; set; }
     }
 }

@@ -7,12 +7,10 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Entities.ReportColumn.Interface
 {
-    public interface IReportColumn
+    public interface IColumnItem
     {
         string ColumnId { get; set; }
         string ColumnName { get; set; }
-        bool IsDisplay { get; set; }
-        bool IsExport { get; set; }
         ColumnNodeType NodeType { get; set; }
     }
 }
