@@ -114,7 +114,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
             StatGraduateStudentCardModel card = new StatGraduateStudentCardModel(sumList, objectId);
             card.ReportName = "畢業生數";
             card.UnitOfMeasurement = "人";
-            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "學生數", "人");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "畢業生數", "人");
             card.AddSampleData(sumList.Where(x => x.ItemType.Equals("DoubleMajor")), objectId, "取得輔系資格", "人");
             card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Minor")), objectId, "取得雙主修資格", "人");
             return card;
