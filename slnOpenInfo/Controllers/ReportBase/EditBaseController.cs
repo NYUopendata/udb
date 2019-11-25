@@ -87,7 +87,7 @@ namespace OpenData.Controllers.ReportBase
         {
             FormDataRequest Parameter = new FormDataRequest();
             int _PageIndex = 1;
-            if (!PageNumber.Equals(null))
+            if (!PageNumber.Equals(null)&& !PageNumber.Equals(0))
                 _PageIndex = (int)PageNumber;
             Initial(Parameter);
             try

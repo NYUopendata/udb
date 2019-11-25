@@ -86,8 +86,9 @@ namespace OpenData.Areas.Backend.Controllers.System
             FormModel.DataList = _accountingWebService.Filter(Parameter).AsPagination(1, 10);
             FormModel.PageNumber = 1;
             FormModel.PageSize = 10;
+            
             //var query = accountingWebService.Filter(Parameters);
-            return PartialView(DisplayForm, FormModel);
+            return PartialView(FormModel.DisplayForm, FormModel);
         }
     }
 }
