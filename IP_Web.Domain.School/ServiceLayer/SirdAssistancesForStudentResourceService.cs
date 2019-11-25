@@ -78,7 +78,7 @@ namespace IP_Web.Domain.School.ServiceLayer
             SirdAssistancesForStudentResourceCardModel card = new SirdAssistancesForStudentResourceCardModel(sumList, objectId);
             card.ReportName = "學校自籌助學措施之金額";
             card.UnitOfMeasurement = "元";
-            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("DisadvantagedStudent")), objectId, "弱勢助學措拖", "元");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("DisadvantagedStudent")), objectId, "弱勢助學措施", "元");
             card.AddSampleData(sumList.Where(x => x.ItemType.Equals("PartTime")), objectId, "工讀助學金", "元");
             card.AddSampleData(sumList.Where(x => x.ItemType.Equals("MasterStudent")), objectId, "研究生獎學金", "元");
             return card;
