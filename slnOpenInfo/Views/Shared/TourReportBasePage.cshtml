@@ -1,6 +1,7 @@
 ﻿@using Infrastructure.Helper.PageParameter
-@using IP_Web.Domain.Report.WebExtension.Interface;
 @using Infrastructure.WebExtension.Form.DataRequest.Interface
+@using IP_Web.Domain.Report.WebExtension.Interface;
+@using OpenData.Helpers.UI.DefinitionTable
 @using IP_Web.DataAccess.Heip;
 @using Newtonsoft.Json;
 @model IReadOnlyReportInfo
@@ -126,6 +127,15 @@
     </div>
     <div class="row" id="replacetarget">
         @Html.Partial(Model.DisplayForm, Model)
+    </div>
+    <div class="row well">
+        @if (Model.DefinitionCollection != null)
+        {
+            @MvcHtmlString.Create(Html.DefinitionTable()
+              .CssClass("table")
+              .AddRange(Model.DefinitionCollection.GetVersion("Current"))
+              .Render())
+        }
     </div>
 }
 
