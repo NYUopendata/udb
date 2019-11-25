@@ -18,6 +18,8 @@ namespace IP_Web.Domain.Entities.StatCard.Interface
         string ParameterRequest { get; set; }
         bool HaveTargetData { get; set; }
 
+        bool IsFiscalYear { get; set; }
+
         bool IsMutiItem { get; }
         bool UnableToSummary { get; set; }
         string UnitOfMeasurement { get; set; }

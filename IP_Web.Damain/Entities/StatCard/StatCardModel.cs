@@ -39,7 +39,15 @@ namespace IP_Web.Domain.Entities.StatCard
                 if (string.IsNullOrEmpty(CurrentPeriod.ToString()) && string.IsNullOrEmpty(ReportName))
                     return "未設定名稱與年度";
                 else
-                    return $"{CurrentPeriod}學年{ReportName}";
+                {
+                    string yearTitle;
+                    if (IsFiscalYear)
+                        yearTitle = "年度";
+                    else
+                        yearTitle = "學年度";
+                    return $"{CurrentPeriod}{yearTitle}{ReportName}";
+                }
+
             }
         }
 
@@ -59,6 +67,7 @@ namespace IP_Web.Domain.Entities.StatCard
         public List<ISataCardItem> SampleList => _sampleList;
         public IEnumerable<IOpenDataSampleData> OrigenalPopulation { get; set; }
         public bool UnableToSummary { get; set; }
+        public bool IsFiscalYear { get ; set ; }
 
         public void AddSampleData(IEnumerable<IOpenDataSampleData> sample, string objectId)
         {
