@@ -189,7 +189,7 @@ namespace ImportExcel
                 {
                     Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；對方英文學校名稱{objRequirement.COOPERATION_E_NAME}；原因：英文學校名稱含有其他字元");
                 }
-                if (string.IsNullOrEmpty(objRequirement.COOPERATION_NAME))
+                if (!string.IsNullOrEmpty(objRequirement.COOPERATION_NAME))
                     if (!objRequirement.COOPERATION_NAME.IsChinese())
                         Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；對方中文學校名稱：{objRequirement.COOPERATION_NAME}；原因：對方中文學校名稱含有其他字元");
 
