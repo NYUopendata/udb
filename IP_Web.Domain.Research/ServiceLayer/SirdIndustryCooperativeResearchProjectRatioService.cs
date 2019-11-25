@@ -83,7 +83,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
             card.IsFiscalYear = true;
             //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "全校總經費", "元");
             //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Project")), objectId, "學校承接計畫經費", "元");
-            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Ratio")), objectId, "承接計畫總經費佔全校總經費比率", "元");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Ratio")), objectId, "承接計畫總經費佔全校總經費比率", "%");
             card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Avg")), objectId, "專任教師每師平均承接計畫總經費", "元");
             return card;
         }
