@@ -94,6 +94,19 @@ namespace Integration.OpenInfoUnitTest
                 Assert.AreEqual(checkdata[i], Actual[i]);
         }
 
+        [TestMethod]
+        public void StatGraduateStudentReaderCsv()
+        {
+            // var filePath = System.IO.Directory.GetParent(Directory.GetCurrentDirectory());
+            // filePath = System.AppDomain.CurrentDomain.BaseDirectory;
+            //File.ReadAllLines(filePath);
+
+            string filePath = @"C:\01_Code\IP_Web.Git\OpenInfoUnitTest\FileDirectory\";
+            filePath = Path.Combine(filePath+"Stu2-1.csv");
+            string [] header =File.ReadAllLines(filePath).First().Split(',');
+            Assert.AreEqual(true, true);
+        }
+
     }
     
 }
