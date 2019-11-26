@@ -8,20 +8,6 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Entities.Report
 {
-    //public class ReportColumn : ISelfValidation
-    //{
-    //    public string ReportID { get; set; }
-    //    public string ColumnID { get; set; }
-    //    public string ColumnName { get; set; }
-    //    public string ColumnType { get; set; }
-    //    public int ColumnSeq { get; set; }
-
-    //    private List<OpenDataDefinition> efinitions = new List<OpenDataDefinition>();
-
-    //    public ValidationResult ValidationResult => throw new NotImplementedException();
-
-    //    public bool IsValid => throw new NotImplementedException();
-    //}
     public enum ColumnNodeType
     {
         Root, Sub
@@ -34,17 +20,40 @@ namespace IP_Web.Domain.Entities.Report
 
     public class ColumnItem : IColumnItem
     {
-        public string ColumnId { get; set; }
-        public string ColumnName { get; set; }
+        public string ColumnId { get; private set; }
+        public string ColumnName { get; private set; }
 
-        public ColumnNodeType NodeType { get; set; }
+        public ColumnNodeType NodeType { get; private set; }
 
-        public ColumnGategory Gategory { get; set; }
+        public ColumnGategory Gategory { get; private set; }
+
+        public ColumnItem(string id,string name, ColumnNodeType nodeType, ColumnGategory category)
+        {
+            ColumnId = id;
+            ColumnName = name;
+            NodeType = nodeType;
+            Gategory = category;
+        }
     }
 
     public class ReportColumn : BaseEntity
     {
         public string Version { get; set; }
-        public List<ColumnItem> ColumnList { get; set; }
+        public List<IColumnItem> ColumnList { get; set; }
+
+        public ReportColumn()
+        {
+            ColumnList = new List<IColumnItem>();
+        }
+
+        public void AddColumn(IColumnItem colItem)
+        {
+            ColumnList.Add(colItem);
+        }
+
+        public void GetAll(string version)
+        {
+
+        }
     }
 }

@@ -9,8 +9,10 @@ namespace IP_Web.Domain.Entities.ReportColumn.Interface
 {
     public interface IColumnItem
     {
-        string ColumnId { get; set; }
-        string ColumnName { get; set; }
-        ColumnNodeType NodeType { get; set; }
+        string ColumnId { get;  }
+        string ColumnName { get;  }
+        ColumnNodeType NodeType { get;  }
+
+        ColumnGategory Gategory { get; }
     }
 }

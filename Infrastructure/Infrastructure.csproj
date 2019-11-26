@@ -44,6 +44,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Authorzation\Interface\IOpenDataPrincipal.cs" />
+    <Compile Include="Helper\Eunm\Enumeration.cs" />
     <Compile Include="Helper\Password\Interface\IPasswordGenerator.cs" />
     <Compile Include="Helper\Password\PasswordGenerator.cs" />
     <Compile Include="Helper\Printer\Interface\IReportTemplatePrinter.cs" />
