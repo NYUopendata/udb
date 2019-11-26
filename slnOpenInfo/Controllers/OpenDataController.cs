@@ -141,7 +141,7 @@ namespace OpenData.Controllers
             {
                 new StatCard{ ReportType="Student",BuildType="All",ReportName="StatStudent",StatCardType=new string[]{"University","Department", "EduSystem" } },
                 new StatCard{ ReportType="Student",BuildType="All",ReportName="StatGraduateStudent",StatCardType=new string[]{"University","Department", "EduSystem" } },
-                new StatCard{ ReportType="Student",BuildType="All",ReportName="StatOutlandSt udent",StatCardType=new string[]{"University","Department", "EduSystem" } },
+                new StatCard{ ReportType="Student",BuildType="All",ReportName="StatOutlandStudent",StatCardType=new string[]{"University","Department", "EduSystem" } },
                 //new StatCard{ ReportType="Student",BuildType="All",ReportName="StatForeignStudent",StatCardType=new string[]{"University","Department", "EduSystem" } },
                 //new StatCard{ ReportType="Student",BuildType="All",ReportName="StatStudentOverseasHK",StatCardType=new string[]{"University","Department", "EduSystem" } },
                 //new StatCard{ ReportType="Student",BuildType="All",ReportName="StatStudentChina",StatCardType=new string[]{"University","Department", "EduSystem" } },
