@@ -70,17 +70,19 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         public StatCardModel BuildSampleData(IEnumerable<SirdEmplotmentCounselorViewModel> source, string objectId)
         {
             var sumList = source
-                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .GroupBy(x => new { x.YEAR,x.SEMESTER, x.UNIVERSITY_KEY })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Total",Total=m.Sum(x => x.D_5_COUNT+x.D_6_COUNT) },
-                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "JobTotal",Total=m.Sum(x => x.D_7_COUNT+x.D_8_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, Semester=m.Key.SEMESTER.ToString(), ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Total",Total=m.Sum(x => x.D_5_COUNT+x.D_6_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR,Semester=m.Key.SEMESTER.ToString(), ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "JobTotal",Total=m.Sum(x => x.D_7_COUNT+x.D_8_COUNT) },
                 }).ToList();
             SirdEmplotmentCounselorCardModel card = new SirdEmplotmentCounselorCardModel(sumList, objectId);
             card.ReportName = "輔導人員數";
             card.UnitOfMeasurement = "人";
-            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total")), objectId, "輔導人員", "人");
-            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("JobTotal")), objectId, "就業輔導人員", "人");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total") && x.Semester.Equals("1")), objectId, "上學期輔導人員", "人");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Total") && x.Semester.Equals("2")), objectId, "下學期輔導人員", "人");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("JobTotal") && x.Semester.Equals("1")), objectId, "上學期就業輔導人員", "人");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("JobTotal") && x.Semester.Equals("2")), objectId, "下學期就業輔導人員", "人");
             return card;
         }
     }
