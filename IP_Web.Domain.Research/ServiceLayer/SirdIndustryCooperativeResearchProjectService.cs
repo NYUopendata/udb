@@ -45,10 +45,10 @@ namespace IP_Web.Domain.Research.ServiceLayer
 
         public override IEnumerable<SirdIndustryCooperativeResearchProjectViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
-            //if (IsAudit)
-            //    AddCondition(x => x.ACTIVE.Equals("N"));
-            //else
-            //    AddCondition(x => x.ACTIVE.Equals("Y"));
+            if (IsAudit)
+                AddCondition(x => x.ACTIVE.Equals("N"));
+            else
+                AddCondition(x => x.ACTIVE.Equals("Y"));
             AddCondition(x => x.ACTIVE != "-");
             if (!string.IsNullOrEmpty(Parameter))
             {
