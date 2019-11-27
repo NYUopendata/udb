@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Security.Principal;
+using System.Text.RegularExpressions;
 using System.Web;
 using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.Entities.Report;
@@ -104,6 +105,15 @@ namespace Integration.OpenInfoUnitTest
             string filePath = @"C:\01_Code\IP_Web.Git\OpenInfoUnitTest\FileDirectory\";
             filePath = Path.Combine(filePath+"Stu2-1.csv");
             string [] header =File.ReadAllLines(filePath).First().Split(',');
+            var data = File.ReadAllLines(filePath).Skip(1).Select(row => Regex.Split(row, ",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)"));
+
+            foreach (var item in data)
+            {
+             
+                
+                var temp =item;
+            }
+
             Assert.AreEqual(true, true);
         }
 
