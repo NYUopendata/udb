@@ -85,7 +85,7 @@ namespace IP_Web.Domain.School.ServiceLayer
                     new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Ratio",Total=m.Sum(x => double.Parse(x.VULNERABLE_FINANCIAL_AD_RATE.ToString())) },
                 }).ToList();
             SirdAssistancesForStudentCardModel card = new SirdAssistancesForStudentCardModel(sumList, objectId);
-            card.ReportName = "獲弱勢學生助學計畫補助之受惠學生人數";
+            card.ReportName = "獲弱勢學生助學計畫補助之受惠學生人數比率";
             card.UnitOfMeasurement = "人";
             //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("beneficiary")), objectId, "受惠人數", "人");
             card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Ratio")), objectId, "每千名學生獲弱勢學生助學計畫補助之受惠學生人數比率", "%");
