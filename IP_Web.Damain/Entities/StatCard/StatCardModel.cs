@@ -23,8 +23,8 @@ namespace IP_Web.Domain.Entities.StatCard
             _elementId = elementId;
             if (population != null && population.Count() > 0)
             {
-                if (population.Any(x => x.ObjectId.Equals(_elementId))) HaveTargetData = true;
                 CurrentPeriod = OrigenalPopulation.Max(x => x.Year);
+                if (population.Any(x => x.ObjectId.Equals(_elementId)&&x.Year.Equals(CurrentPeriod))) HaveTargetData = true;
             }
         }
 
