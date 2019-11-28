@@ -88,7 +88,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
             card.UnitOfMeasurement = "人次";
             card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Competition")), objectId, "參與競賽獲獎", "人次");
             card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Thesis")), objectId, "學生論文出版及展演活動", "人次");
-            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("InternationalConference")), objectId, "在學學生出席國際會議", "人次");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("InternationalConference")), objectId, "出席國際會議", "人次");
             return card;
         }
     }
