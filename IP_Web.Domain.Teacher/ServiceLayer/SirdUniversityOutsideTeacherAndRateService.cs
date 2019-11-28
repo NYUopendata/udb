@@ -87,7 +87,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                 Total = m.Sum(x => double.Parse(x.D_11_COUNT.ToString()))
             }).ToList().OrderBy(p => p.Total);
             SirdUniversityOutsideTeacherAndRateCardModel card = new SirdUniversityOutsideTeacherAndRateCardModel(sumList, objectId);
-            card.ReportName = "編制外專任教師數及其比率";
+            card.ReportName = "編制外專任教師比率";
             card.UnitOfMeasurement = "%";
             card.AddSampleData(sumList, objectId, "比率", "%");
             return card;
