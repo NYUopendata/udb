@@ -25,19 +25,19 @@ namespace Integration.OpenInfoUnitTest
     [TestClass]
     public class StudentUnitTest
     {
-  
+
         private string SystemName { get; set; }
-        
+
         public StudentUnitTest()
         {
             new Initial().VirtualContext();
             //new Initial().Service();     
         }
-        
+
         /// <summary>
         /// 學制檢查
         /// </summary>
-        [TestMethod]      
+        [TestMethod]
         public void SirdCollegeGrandPeopleCheckSystem()
         {
             //學2-3. 畢業授予學位之中英文名稱及人數表-以「系(所)」統計(每年10月)
@@ -49,9 +49,9 @@ namespace Integration.OpenInfoUnitTest
 
             //Act
             var Actual = new SirdCollegeGrandPeopleService(sirdCollegeGrand, sirdCollegeGrandPeopleDefinitionCollection).GetAll()
-               .Any(x=> !checkSystem.Contains(x.SYSTEM_NAME));            
+               .Any(x => !checkSystem.Contains(x.SYSTEM_NAME));
             //Assert
-            Assert.IsFalse(Actual);             
+            Assert.IsFalse(Actual);
 
         }
 
@@ -64,18 +64,18 @@ namespace Integration.OpenInfoUnitTest
                 "學籍分組",
                 "畢業授予學位-中文名稱","畢業授予學位-英文名稱-全稱","畢業授予學位-英文名稱-簡稱",
                 "畢業總人數-小計",  "畢業總人數-男",  "畢業總人數-女"})]
-        public void SirdCollegeGrandPeopleCheckExportHearder(string [] checkdata)
+        public void SirdCollegeGrandPeopleCheckExportHearder(string[] checkdata)
         {
             //Arrang  
             ISirdCollegeGrandPeople sirdCollegeGrand = new SirdCollegeGrandPeople();
             SirdCollegeGrandPeopleDefinitionCollection sirdCollegeGrandPeopleDefinitionCollection = new SirdCollegeGrandPeopleDefinitionCollection();
-            
+
             //Act
             var Actual = new SirdCollegeGrandPeopleService(sirdCollegeGrand, sirdCollegeGrandPeopleDefinitionCollection).ExportSheetHeader("");
 
             //Assert       
-            for (int i = 0; i < checkdata.Count(); i++)      
-                Assert.AreEqual(checkdata[i], Actual[i]);                        
+            for (int i = 0; i < checkdata.Count(); i++)
+                Assert.AreEqual(checkdata[i], Actual[i]);
         }
 
         [TestMethod]
@@ -96,25 +96,35 @@ namespace Integration.OpenInfoUnitTest
         }
 
         [TestMethod]
-        public void StatGraduateStudentReaderCsv()
+        [DataRow(new int[] { 0, 0, 0, 0, 0, 0, 149911,69142,80769,412,131,281,212,74,138})]
+        public void StatGraduateStudentReaderCsv(int[] countArray)
         {
             // var filePath = System.IO.Directory.GetParent(Directory.GetCurrentDirectory());
             // filePath = System.AppDomain.CurrentDomain.BaseDirectory;
             //File.ReadAllLines(filePath);
 
             string filePath = @"C:\01_Code\IP_Web.Git\OpenInfoUnitTest\FileDirectory\";
-            filePath = Path.Combine(filePath+"Stu2-1.csv");
-            string [] header =File.ReadAllLines(filePath).First().Split(',');
+            filePath = Path.Combine(filePath + "Stu2-1.csv");
+            string[] header = File.ReadAllLines(filePath).First().Split(',');
+
             var data = File.ReadAllLines(filePath).Skip(1).Select(row => Regex.Split(row, ",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)"));
+            var selectHeader = new string[] { "畢業生數-男", "畢業生數-女" };
 
-            foreach (var item in data)
+            foreach (var selectColumn in selectHeader)
             {
-             
-                
-                var temp =item;
+                var headerArrayNumber = Array.IndexOf(header, selectColumn);
+                var sumColumn = 0;
+                if (headerArrayNumber != -1)
+                {
+                    foreach (var item in data)
+                    {
+                        sumColumn += Convert.ToInt32(item[headerArrayNumber]);
+                    }
+                }
+                Assert.AreEqual(countArray[headerArrayNumber], sumColumn);
+                // Console.WriteLine(string.Format("{0}(sum)：{1}", selectColumn, sumColumn));
             }
-
-            Assert.AreEqual(true, true);
+                                         
         }
 
     }
