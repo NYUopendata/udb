@@ -90,7 +90,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                                  .ToList().OrderBy(p => p.Total);
 
             AccountingFinanceUrlCardModel card = new AccountingFinanceUrlCardModel(sumList, objectId);
-            card.ReportName = "私立學校院財務公告網址";
+            card.ReportName = "私立學校財務公告網址";
             //card.UnitOfMeasurement = "人";
             //card.AddSampleData(sumList, objectId, "人數", "人");
             return card;
