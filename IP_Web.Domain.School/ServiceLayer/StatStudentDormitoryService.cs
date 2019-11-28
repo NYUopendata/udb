@@ -88,7 +88,7 @@ namespace IP_Web.Domain.School.ServiceLayer
                 }).ToList();
             string[] cityList = sumList.Where(x => x.ObjectId.Equals(objectId)).Select(x => x.ItemType).Distinct().ToArray();
             StatStudentDormitoryCardModel card = new StatStudentDormitoryCardModel(sumList, objectId);
-            card.ReportName = "學生宿舍床位數及其比率";
+            card.ReportName = "提供學生住宿比率";
             card.UnitOfMeasurement = "%";
             foreach (var city in cityList)
                 card.AddSampleData(sumList.Where(x => x.ItemType.Equals(city)), objectId, city, "%");
