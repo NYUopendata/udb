@@ -87,7 +87,7 @@ namespace IP_Web.Domain.School.ServiceLayer
                 }).ToList();
 
             SirdCoursesAndRatioCardModel card = new SirdCoursesAndRatioCardModel(sumList, objectId);
-            card.ReportName = "日間學士班以下學校課程授課人及其比率";
+            card.ReportName = "日間學士班以下學校課程授課人數及其比率";
             card.UnitOfMeasurement = "課程數";
             return card;
         }
