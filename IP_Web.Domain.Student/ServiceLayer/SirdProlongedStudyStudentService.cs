@@ -112,7 +112,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 .Select(m => new OpenDataSampleData { Year = m.Key.Year, ObjectId = m.Key.UNIVERSITY_KEY, Total = m.Sum(x => x.Factor_count.GetValueOrDefault()) })
                 .ToList().OrderBy(p => p.Total);
             SirdProlongedStudyStudentCardModel card = new SirdProlongedStudyStudentCardModel(sumList, objectId);
-            card.ReportName = "申請延長修業年限因素之學生人數";
+            card.ReportName = "日間學士班以下申請延長修業年限因素之學生人數";
             card.UnitOfMeasurement = "人";
             card.AddSampleData(sumList, objectId, "學生數", "人");
             return card;
