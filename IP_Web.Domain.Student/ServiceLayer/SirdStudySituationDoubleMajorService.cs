@@ -108,8 +108,8 @@ namespace IP_Web.Domain.Student.ServiceLayer
             SirdStudySituationDoubleMajorCardModel card = new SirdStudySituationDoubleMajorCardModel(sumList, objectId);
             card.ReportName = "修讀雙主修人次";
             card.UnitOfMeasurement = "人";
-            card.AddSampleData(sumList.Where(x => x.Semester.Equals("上")), objectId, "上學期", "人");
-            card.AddSampleData(sumList.Where(x => x.Semester.Equals("下")), objectId, "下學期", "人");
+            card.AddSampleData(sumList.Where(x => x.Semester.Equals("上")), objectId, "上學期", "人次");
+            card.AddSampleData(sumList.Where(x => x.Semester.Equals("下")), objectId, "下學期", "人次");
             return card;
         }
     }
