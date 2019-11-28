@@ -94,7 +94,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             AccountingPrivateCurrentExpenditureCardModel card = new AccountingPrivateCurrentExpenditureCardModel(sumList, objectId);
             card.ReportName = "各項經常支出";
             card.UnitOfMeasurement = "千元";
-            card.AddSampleData(sumList, objectId, "金額", "千元");
+            //card.AddSampleData(sumList, objectId, "金額", "千元");
             return card;
         }
     }
