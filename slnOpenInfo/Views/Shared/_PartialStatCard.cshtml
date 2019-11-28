@@ -11,11 +11,11 @@
             }*@
         <h2 class="card-title">
             <strong>@Model.CardTitle </strong>
-            @if (!Model.HaveTargetData)
+            @*@if (!Model.HaveTargetData)
             {
                 <br />
                 <span style="font-size:24px"> 無相關數據 </span>
-            }
+            }*@
         </h2>
         @{ int i = 1;}
         @foreach (var item in Model.SampleList)
@@ -73,12 +73,12 @@
             @Model.Definition
         </p>*@
     </div>
-    @if (Model.HaveTargetData)
-    {
+    @*@if (Model.HaveTargetData)
+    {*@
         <div class="card-footer">
             <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary">看更多</a>
         </div>
-    }
+    @*}*@
 </div>
 
 @section scripts

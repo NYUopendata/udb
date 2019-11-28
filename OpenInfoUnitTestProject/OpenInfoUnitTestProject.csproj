@@ -43,6 +43,12 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="IP_Web.Domain.Fakes">
+      <HintPath>FakesAssemblies\IP_Web.Domain.Fakes.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.QualityTools.Testing.Fakes, Version=12.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
     <Reference Include="System">
       <HintPath>C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.2\System.dll</HintPath>
     </Reference>
@@ -100,6 +106,7 @@
     <None Include="DataBase\CheckDB.dbml.layout">
       <DependentUpon>CheckDB.dbml</DependentUpon>
     </None>
+    <Fakes Include="Fakes\IP_Web.Domain.fakes" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -165,14 +172,6 @@
     <ProjectReference Include="..\IP_Web.Domain.Teacher\IP_Web.Domain.Teacher.csproj">
       <Project>{03e62058-9db5-4fc5-ab98-aa1973a8308a}</Project>
       <Name>IP_Web.Domain.Teacher</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Extension\IP_Web.Extension.csproj">
-      <Project>{2e87062f-f039-4fd2-bd84-257eb8bfbcb8}</Project>
-      <Name>IP_Web.Extension</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.ReportBase\IP_Web.ReportBase.csproj">
-      <Project>{d5257dae-6d14-465d-9da3-0433e0530ec5}</Project>
-      <Name>IP_Web.ReportBase</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Service.ReportBase\IP_Web.Service.ReportBase.csproj">
       <Project>{87e5c060-8968-44e1-8117-40f646558157}</Project>
