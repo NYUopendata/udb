@@ -624,6 +624,7 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
             objedu.CUSTOMIEZ_COLLEGE_ID = GetCellValue(datarow, headerRow, "系統定義學院PK");
             objedu.CUSTOMIEZ_DEPARTMENT_ID = GetCellValue(datarow, headerRow, "系統定義學系PK");
             objedu.System_id = Public.GetSchoolSystembyID(GetCellValue(datarow, headerRow, "學制代碼"));
+            objedu.System_id = Public.GetSchoolSystembyDataBaseCode(GetCellValue(datarow, headerRow, "資料來源學制代碼"));
             objedu.Class_Name = GetCellValue(datarow, headerRow, "班別名稱");
             objedu.System_Name = GetCellValue(datarow, headerRow, "學制名稱");
             try
