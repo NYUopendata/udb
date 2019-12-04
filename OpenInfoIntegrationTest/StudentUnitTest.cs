@@ -6,6 +6,8 @@ using System.Linq;
 using System.Security.Principal;
 using System.Text.RegularExpressions;
 using System.Web;
+using Infrastructure.File.Interface;
+using Infrastructure.FileReader;
 using IP_Web.DataAccess.Heip;
 using IP_Web.Domain.Entities.Report;
 using IP_Web.Domain.Entities.ReportDefinition;
@@ -17,15 +19,15 @@ using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using OpenData.Controllers.Report.Student;
 using OpenInfoUnitTest.Infrastructure;
 
-namespace Integration.OpenInfoUnitTest
+
+namespace OpenInfoIntegrationTest
 {
     [TestClass]
     public class StudentUnitTest
     {
-
+      
         private string SystemName { get; set; }
 
         public StudentUnitTest()
@@ -94,25 +96,34 @@ namespace Integration.OpenInfoUnitTest
             for (int i = 0; i < checkdata.Count(); i++)
                 Assert.AreEqual(checkdata[i], Actual[i]);
         }
+               
+
+       
 
         [TestMethod]
         [DataRow(new int[] { 0, 0, 0, 0, 0, 0, 149911,69142,80769,412,131,281,212,74,138})]
+        //[DynamicData(nameof(StatGraduateStudentReaderDBCount))]
         public void StatGraduateStudentReaderCsv(int[] countArray)
-        {
-            // var filePath = System.IO.Directory.GetParent(Directory.GetCurrentDirectory());
-            // filePath = System.AppDomain.CurrentDomain.BaseDirectory;
-            //File.ReadAllLines(filePath);
+        {       
+            IReportReader report = new ReportReader();          
 
             string filePath = @"C:\01_Code\IP_Web.Git\OpenInfoUnitTest\FileDirectory\";
             filePath = Path.Combine(filePath + "Stu2-1.csv");
-            string[] header = File.ReadAllLines(filePath).First().Split(',');
+            string[] sourceHeader = File.ReadAllLines(filePath).First().Split(',');
 
             var data = File.ReadAllLines(filePath).Skip(1).Select(row => Regex.Split(row, ",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)"));
-            var selectHeader = new string[] { "畢業生數-男", "畢業生數-女" };
+            var selectHeader = new string[] { 
+                "畢業生數-男","畢業生數-女",
+                "畢業生取得輔系資格人數-男","畢業生取得輔系資格人數-女",
+                "畢業生取得雙主修資格人數-男","畢業生取得雙主修資格人數-女"
+                };
+
+            var ColumnsCountList = report.GetColumnSum(selectHeader, filePath);
+
 
             foreach (var selectColumn in selectHeader)
             {
-                var headerArrayNumber = Array.IndexOf(header, selectColumn);
+                var headerArrayNumber = Array.IndexOf(sourceHeader, selectColumn);
                 var sumColumn = 0;
                 if (headerArrayNumber != -1)
                 {
@@ -124,7 +135,8 @@ namespace Integration.OpenInfoUnitTest
                 Assert.AreEqual(countArray[headerArrayNumber], sumColumn);
                 // Console.WriteLine(string.Format("{0}(sum)：{1}", selectColumn, sumColumn));
             }
-                                         
+
+         
         }
 
     }
