@@ -268,35 +268,21 @@ key
 
             var MaleData = dataList.Select(x => new SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS
             {
-                JOINT_DUAL_KEY = x.JOINT_DUAL_KEY
-                ,
-                JOINT_DUAL_SERIAL_KEY = x.JOINT_DUAL_SERIAL_KEY
-                ,
-                RPT_MST_KEY = x.RPT_MST_KEY
-                ,
-                DATA_SOURCE = DataSource
-                ,
-                UNIVERSITY_ID = x.UNIVERSITY_ID
-                ,
-                UNIVERSITY_KEY = x.UNIVERSITY_KEY
-                ,
-                COLLEGE_NAME = x.COLLEGE_NAME
-                ,
-                ISCED_ID = x.ISCED_ID
-                ,
-                EXTERNAL_DEPARTMENT_ID = x.EXTERNAL_DEPARTMENT_ID
-                ,
-                DEPARTMENT_ID = x.DEPARTMENT_ID
-                ,
-                DEPARTMENT_NAME = x.DEPARTMENT_NAME
-                ,
+                JOINT_DUAL_KEY = x.JOINT_DUAL_KEY,
+                JOINT_DUAL_SERIAL_KEY = x.JOINT_DUAL_SERIAL_KEY,
+                RPT_MST_KEY = x.RPT_MST_KEY,
+                DATA_SOURCE = DataSource,
+                UNIVERSITY_ID = x.UNIVERSITY_ID,
+                UNIVERSITY_KEY = x.UNIVERSITY_KEY,
+                COLLEGE_NAME = x.COLLEGE_NAME,
+                ISCED_ID = x.ISCED_ID,
+                EXTERNAL_DEPARTMENT_ID = x.EXTERNAL_DEPARTMENT_ID,
+                DEPARTMENT_ID = x.DEPARTMENT_ID,
+                DEPARTMENT_NAME = x.DEPARTMENT_NAME,
                 SYSTEM_ID = x.SYSTEM_ID,
-                AREA = x.AREA
-                ,
-                COOPERATION_NAME = x.COOPERATION_NAME
-                ,
-                COOPERATION_E_NAME = x.COOPERATION_E_NAME
-                ,
+                AREA = x.AREA,
+                COOPERATION_NAME = x.COOPERATION_NAME,
+                COOPERATION_E_NAME = x.COOPERATION_E_NAME,
                 DEGREE = x.DEGREE,
                 GENDER = "Male",
                 NATIVE_COUNT = x.NATIVE_MALE_COUNT,

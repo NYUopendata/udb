@@ -387,7 +387,7 @@ namespace ImportExcel
             Area.Area_Phone = GetCellValue(datarow, headerRow, "電話區碼").GetNumber().Trim().Replace("'", "''");
             Area.Phone = GetCellValue(datarow, headerRow, "電話號碼").TransferPhoneAddDash();
             string strExtension = GetCellValue(datarow, headerRow, "分機號碼");
-            if (string.IsNullOrEmpty(strExtension.Replace("'", "''")))
+            if(string.IsNullOrEmpty(strExtension))
                 Area.EXTENSION = "無";
             else
                 Area.EXTENSION = strExtension.Replace("'", "''");
