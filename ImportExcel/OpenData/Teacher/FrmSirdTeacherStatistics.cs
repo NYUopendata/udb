@@ -734,7 +734,7 @@ key
                 dr["CONTRACT_ID"] = data.CONTRACT_ID ?? "-";
                 dr["EDU_RANK"] = data.EDU_RANK;
                 dr["IN_OUT"] = data.IN_OUT;
-                dr["TEMPORARILY"] = data.TEMPORARILY;
+                dr["TEMPORARILY"] = data.TEMPORARILY ?? "-";
                 dr["HIGHEST_BACKGROUND"] = data.HIGHEST_BACKGROUND;
                 dr["HIGHEST_DEPARTMENT"] = data.HIGHEST_DEPARTMENT;
                 dr["HIGHEST_DEGREE"] = data.HIGHEST_DEGREE;

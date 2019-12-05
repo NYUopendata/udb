@@ -240,11 +240,9 @@ namespace ImportExcel.OpenData
                 #endregion Cell填值
 
                 if (objRequirement.SponsorList.Any(x => x.DOLLAR < 0))
-                {
                     Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；金額負數");
-                }
-                else
-                    requirementList.Add(objRequirement);
+                
+                requirementList.Add(objRequirement);
             }
             Execute(requirementList);
             return true;

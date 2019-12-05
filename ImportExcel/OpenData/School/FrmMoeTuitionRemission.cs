@@ -129,7 +129,22 @@ namespace ImportExcel.OpenData
                         objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID);
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("性別"))
-                        objRequirement.GENDER = cellValue;
+                    {
+                        switch(cellValue)
+                        {
+                            case "男":
+                                objRequirement.GENDER = "Male";
+                                break;
+                            case "女":
+                                objRequirement.GENDER = "Female";
+                                break;
+                            default:
+                                objRequirement.GENDER = cellValue;
+                                break;
+                        }
+
+                    }
+
                     string[] HeaderColumn = {
                         "軍公教遺族子女卹內人數", "軍公教遺族子女卹內金額",
                         "軍公教遺族子女卹滿人數", "軍公教遺族子女卹滿金額",
@@ -311,8 +326,12 @@ namespace ImportExcel.OpenData
 
         public void Execute(IEnumerable<MOE_TUITION_REMISSION> dataList)
         {
-            string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().YEAR, dataList.FirstOrDefault().SEMESTER);
-            dataList.ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
+            var periods = dataList.Select(x => new { Year = x.YEAR, Semester = x.SEMESTER }).Distinct().ToList();
+            foreach (var period in periods)
+            {
+                string Mstkey = Public.GetRptMstKey(period.Year, period.Semester);
+                dataList.Where(x => x.YEAR.Equals(period.Year) && x.SEMESTER.Equals(period.Semester)).ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
+            }
             dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
             int dataRowCount = dataList.FirstOrDefault().TuitionRemissionTypeList.Count();
             List<string> lstsql = new List<string>();
