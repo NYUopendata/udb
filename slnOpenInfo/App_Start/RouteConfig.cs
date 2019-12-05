@@ -336,10 +336,10 @@ namespace OpenData
                 defaults: new { controller = "Account", action = "Login", id = UrlParameter.Optional }, constraints: new { controller = "Account", action = "Login" },
                 namespaces: new[] { "OpenData.Controllers.Account" });
 
-            //routes.MapRoute(
-            //  name: "Default",
-            //  url: "{controller}/{action}/{id}",
-            //  defaults: new { controller = "OpenData", action = "Index", id = UrlParameter.Optional });
+            routes.MapRoute(
+              name: "Default",
+              url: "{controller}/{action}/{id}",
+              defaults: new { controller = "OpenData", action = "Index", id = UrlParameter.Optional });
 
             //  routes.MapRoute(
             //      name: "Query",
