@@ -26,7 +26,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         public override string[] ExportSheetHeader(string FormName)
         {
             return new string[] {FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "學制班別"
-                  ,"國家(地區)別(108.12新增)","國家(地區)區域別(108.12新增)"
+                  ,"國家(地區)別","國家(地區)區域別"
                         , "境外畢業生總人數小計", "境外畢業生總人數男", "境外畢業生總人數女"
                         , "畢業外國學生小計", "畢業外國學生男", "畢業外國學生女"
                         , "畢業生僑生小計", "畢業生僑生男", "畢業生僑生女"
