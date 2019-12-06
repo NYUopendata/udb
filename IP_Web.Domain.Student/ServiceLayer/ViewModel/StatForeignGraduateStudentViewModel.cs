@@ -167,7 +167,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         [Display(Name = "國家別代碼")]
         public string NATION_ID { get; set; }
 
-        [Display(Name = "國家(地區)別(108.12新增)")]
+        [Display(Name = "國家(地區)別")]
         public string NATION_CHT_NAME { get; set; }
 
         [Display(Name = "區域別代碼")]

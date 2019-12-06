@@ -53,7 +53,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         public int D_7_COUNT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0}")]
-        [Display(Name = "外國學生人數之在學比率(%)")]
+        [Display(Name = "外國學生數之在學比率(%)")]
         public decimal D_8_COUNT { get; set; }
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
