@@ -51,9 +51,9 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSubDefinition(15,DefinitionNodeType.Sub,"1.	係指學校(當學年度2年級在學學生且為前一學年度錄取為1年級學生之人數/前一學年度錄取1年級在學學生人數)*100％。")
                 .AddSubDefinition(16,DefinitionNodeType.Sub,"2.	計算後之數值若超過100%者，將以100％呈現。"),
                 new OpenDataDefinition().BuildRootNode(17,DefinitionNodeType.Root,"備註：","")
-                 .AddSubDefinition(15,DefinitionNodeType.Sub,"1.	本表107學年度僅統計學校日間學制在學學生就學穩定率；自108學年度起增加蒐集進修學制學士班以下就學穩定率。")
-                .AddSubDefinition(16,DefinitionNodeType.Sub,"2.	大專校院學校升格改制等異動資訊，請逕至教育部統計處網站(https://depart.moe.edu.tw/ED4500/Default.aspx)→學校基本資料→各級學校名錄→歷年各級學校名錄及異動一覽表參考。"),
-                new OpenDataDefinition().BuildRootNode(18, DefinitionNodeType.Root, "資料來源：", "資料由【大專校院學生基本資料庫】之「在學學生明細表」進行資訊勾稽與計算，並以每年10月15日為統計基準日。")
+                 .AddSubDefinition(18,DefinitionNodeType.Sub,"1.	本表107學年度僅統計學校日間學制在學學生就學穩定率；自108學年度起增加蒐集進修學制學士班以下就學穩定率。")
+                .AddSubDefinition(19,DefinitionNodeType.Sub,"2.	大專校院學校升格改制等異動資訊，請逕至教育部統計處網站(https://depart.moe.edu.tw/ED4500/Default.aspx)→學校基本資料→各級學校名錄→歷年各級學校名錄及異動一覽表參考。"),
+                new OpenDataDefinition().BuildRootNode(20, DefinitionNodeType.Root, "資料來源：", "資料由【大專校院學生基本資料庫】之「在學學生明細表」進行資訊勾稽與計算，並以每年10月15日為統計基準日。")
             };
 
             AddVersion("Test", current108DefinitionList);
