@@ -136,7 +136,7 @@ namespace ImportExcel.OpenData
                         break;
                     string cellValue = dataFormatter.FormatCellValue(cell).Trim();
                     string HeaderValue = iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim();
-                    SirdImportFormatbyHedb108(HeaderValue, cellValue, ref objRequirement);
+                    StatImportFormatby107(HeaderValue, cellValue, ref objRequirement);
                 }
 
                 #endregion Cell填值

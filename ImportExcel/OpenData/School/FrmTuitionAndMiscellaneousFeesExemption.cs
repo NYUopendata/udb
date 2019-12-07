@@ -171,8 +171,12 @@ namespace ImportExcel.OpenData.School
 
         public void Execute(IEnumerable<TuitionAndMiscellaneousFeesExemption> dataList)
         {
-            string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().Year, dataList.FirstOrDefault().Semester);
-            dataList.ToList().ForEach(x => x.PeriodKey = Mstkey);
+            var periods = dataList.Select(x => new { Year = x.Year, Semester = x.Semester }).Distinct().ToList();
+            foreach (var period in periods)
+            {
+                string Mstkey = Public.GetRptMstKey(period.Year, period.Semester);
+                dataList.Where(x => x.Year.Equals(period.Year) && x.Semester.Equals(period.Semester)).ToList().ForEach(x => x.PeriodKey = Mstkey);
+            }
             dataList.ToList().ForEach(x => x.DataSource = DataSource);
             List<string> lstsql = new List<string>();
             int dataRowCount = dataList.FirstOrDefault().ExemptionKindList.Count();

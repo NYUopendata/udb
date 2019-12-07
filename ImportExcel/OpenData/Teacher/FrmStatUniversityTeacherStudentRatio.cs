@@ -127,7 +127,7 @@ namespace ImportExcel.OpenData.Teacher
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("日間專任教師(含助教)"))
                         objRequirement.TeacherCount = int.Parse(cellValue);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("日間生師比"))
-                        objRequirement.Ratio = Math.Round(decimal.Parse(cellValue), 2);
+                        objRequirement.Ratio = Math.Round(decimal.Parse(cellValue), 2,MidpointRounding.AwayFromZero);
                 }
 
                 #endregion Cell填值
