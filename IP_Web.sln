@@ -120,6 +120,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenInfoUnitTest", "OpenInf
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenInfoIntegrationTest", "OpenInfoIntegrationTest\OpenInfoIntegrationTest.csproj", "{AF0860DC-AE67-490B-A3B1-3B5D3FAED07B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IP_Web.Domain.UnitTests", "IP_Web.Domain.UnitTests\IP_Web.Domain.UnitTests.csproj", "{0DE3F1EF-3C23-415A-BF81-144C45CBB272}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -697,6 +699,22 @@ Global
 		{AF0860DC-AE67-490B-A3B1-3B5D3FAED07B}.Release|x64.Build.0 = Release|Any CPU
 		{AF0860DC-AE67-490B-A3B1-3B5D3FAED07B}.Release|x86.ActiveCfg = Release|Any CPU
 		{AF0860DC-AE67-490B-A3B1-3B5D3FAED07B}.Release|x86.Build.0 = Release|Any CPU
+		{0DE3F1EF-3C23-415A-BF81-144C45CBB272}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0DE3F1EF-3C23-415A-BF81-144C45CBB272}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0DE3F1EF-3C23-415A-BF81-144C45CBB272}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{0DE3F1EF-3C23-415A-BF81-144C45CBB272}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{0DE3F1EF-3C23-415A-BF81-144C45CBB272}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{0DE3F1EF-3C23-415A-BF81-144C45CBB272}.Debug|x64.Build.0 = Debug|Any CPU
+		{0DE3F1EF-3C23-415A-BF81-144C45CBB272}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{0DE3F1EF-3C23-415A-BF81-144C45CBB272}.Debug|x86.Build.0 = Debug|Any CPU
+		{0DE3F1EF-3C23-415A-BF81-144C45CBB272}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0DE3F1EF-3C23-415A-BF81-144C45CBB272}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0DE3F1EF-3C23-415A-BF81-144C45CBB272}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{0DE3F1EF-3C23-415A-BF81-144C45CBB272}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{0DE3F1EF-3C23-415A-BF81-144C45CBB272}.Release|x64.ActiveCfg = Release|Any CPU
+		{0DE3F1EF-3C23-415A-BF81-144C45CBB272}.Release|x64.Build.0 = Release|Any CPU
+		{0DE3F1EF-3C23-415A-BF81-144C45CBB272}.Release|x86.ActiveCfg = Release|Any CPU
+		{0DE3F1EF-3C23-415A-BF81-144C45CBB272}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
