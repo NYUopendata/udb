@@ -52,7 +52,19 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         {
             Result InitialResult = new Result();
             string UniversityKey = User.GetUserGroupUniversity();
-            FormModel.DataList = _qaOpenDataStatFormAuditService.GetProcessingAuditForm(User.GetUserKey()).AsPagination(PageIndex, PageSize);
+            if(User.IsUniversity())
+            {
+                FormModel.DataList = _qaOpenDataStatFormAuditService
+                    .GetProcessingAuditForm(User.GetUserKey())
+                    .Where(x => x.SECTION.Equals("First",StringComparison.InvariantCulture))
+                    .AsPagination(PageIndex, PageSize);
+            }
+            else
+            {
+                FormModel.DataList = _qaOpenDataStatFormAuditService
+                    .GetProcessingAuditForm(User.GetUserKey())
+                    .AsPagination(PageIndex, PageSize);
+            }
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             ViewData["FinishStatus"] = InitialResult.Success;
