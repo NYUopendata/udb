@@ -165,11 +165,11 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             var definitionName = definitionID + "DefinitionCollection";            
             string targetClassName = $"IP_Web.Domain.{reportGroupID}.ServiceLayer.StatDefinition.{definitionName}";
             Assembly targetAssembly =AppDomain.CurrentDomain.GetAssemblies()
-                .Where(x => x.GetName().Name.Equals($"IP_Web.Domain.{reportGroupID}")).FirstOrDefault();
+                .Where(x => x.GetName().Name.Equals($"IP_Web.Domain.{reportGroupID}",StringComparison.InvariantCulture)).FirstOrDefault();
             Type targetClassType = targetAssembly.GetType(targetClassName);
             var targetClassinstance = Activator.CreateInstance(targetClassType);
-            MethodInfo targetMethodInfo = targetClassType.GetMethod("GetVersion");
-            var result = targetMethodInfo.Invoke(targetClassinstance, new string[] { "Current" });
+            MethodInfo targetMethodInfo = targetClassType.GetMethod("GetVersion", new Type[] { typeof(bool)});
+            var result = targetMethodInfo.Invoke(targetClassinstance, new object[] { true });
             ViewData["Definition"] = result;
         }
 

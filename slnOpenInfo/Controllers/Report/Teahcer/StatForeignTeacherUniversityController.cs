@@ -18,7 +18,7 @@ namespace OpenData.Controllers.Report.Teahcer
             IStatForeignTeacherUniversityService statForeignTeacherUniversityService
             , IReadOnlyAppService<StatForeignTeacherUniversityViewModel> readOnlyReportService
             , IReadOnlyReportModel<StatForeignTeacherUniversityViewModel> formModel
-            , StatUniversityForeignTeacherDefinitionCollection statUniversityForeignTeacherDefinitionCollection
+            , StatForeignTeacherUniversityDefinitionCollection statUniversityForeignTeacherDefinitionCollection
             ) : base(readOnlyReportService, formModel)
         {
             FormModel.ControllerName = "StatForeignTeacherUniversity";

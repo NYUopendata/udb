@@ -139,7 +139,7 @@
     <Compile Include="ServiceLayer\StatDefinition\StatForeignTeacherDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatPartTimeDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatRegularTeacherDefinitionCollection.cs" />
-    <Compile Include="ServiceLayer\StatDefinition\StatUniversityForeignTeacherDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\StatForeignTeacherUniversityDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatUniversityPartTimeTeacherDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatUniversityRegularTeacherDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatUniversityRegularTeacherYearRatioDefinitionCollection.cs" />

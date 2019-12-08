@@ -15,7 +15,11 @@ namespace IP_Web.Domain.Entities.ReportDefinition
 
         List<IStatDefinition> GetVersion(string version);
 
+        List<IStatDefinition> GetVersion(bool isAuthenticated);
+
         void ExportDefinition(List<IStatDefinition> definitionList, ref List<string> definition);
+
+        string[] ExportDefinitionArray(bool isAuthenticated);
     }
 
     public class DefinitionCollection : IDefinitionCollection
@@ -39,6 +43,15 @@ namespace IP_Web.Domain.Entities.ReportDefinition
 
         public List<IStatDefinition> GetVersion(string version)
         {
+            return _versionList.Where(x => x.Key.Equals(version)).SingleOrDefault().Value;
+        }
+
+        public List<IStatDefinition> GetVersion(bool isAuthenticated)
+        {
+            string version = "Current";
+            if (isAuthenticated)
+                if (_versionList.Keys.Contains("Test"))
+                    version = "Test";
             return _versionList.Where(x => x.Key.Equals(version)).SingleOrDefault().Value;
         }
 
@@ -70,6 +83,12 @@ namespace IP_Web.Domain.Entities.ReportDefinition
                     GetAllChildDefinitions(subDefinition);
                 }
             }
+        }
+
+        public string[] ExportDefinitionArray(bool isAuthenticated)
+        {
+            var definitionList = ExportDefinition(GetVersion(isAuthenticated));
+            return definitionList.Select(x => x.Title + x.Content).ToArray();
         }
     }
 }
