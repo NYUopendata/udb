@@ -133,7 +133,7 @@
         {
             @MvcHtmlString.Create(Html.DefinitionTable()
               .CssClass("table")
-              .AddRange(Model.DefinitionCollection.GetVersion("Current"))
+              .AddRange(Model.DefinitionCollection.GetVersion(User.Identity.IsAuthenticated))
               .Render())
         }
     </div>

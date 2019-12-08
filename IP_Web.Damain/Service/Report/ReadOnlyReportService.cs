@@ -65,14 +65,7 @@ namespace IP_Web.Domain.Service.Report
 
         public virtual string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {
-            string version = string.Empty;
-            List<string> definitions = new List<string>();
-            version = "Current";
-            if (IsAuthenticated)
-                if (DefinitionCollection.VersionList.Keys.Contains("Test"))
-                    version = "Test";
-            DefinitionCollection.ExportDefinition(DefinitionCollection.GetVersion(version), ref definitions);
-            return definitions.ToArray();
+            return DefinitionCollection.ExportDefinitionArray(IsAuthenticated);
         }
 
         public abstract string[] ExportSheetColumn(bool IsAuthenticated);
