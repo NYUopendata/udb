@@ -23,25 +23,25 @@ namespace IP_Web.Domain.School.ServiceLayer
 
         public override string[] ExportSheetHeader(string FormName)
         {
-            int Year = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", FormName), x => x.ACTIVE.Equals("Y")).FirstOrDefault().YEAR;
+            int Year = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", FormName), x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().Max();
             if (IsReportAuditOperator)
             {
-                var query = GetAllbyMemory(FormName, (x => x.ACTIVE.Equals("N")));
+                var query = base.GetAllbyMemory(typeof(StatLibaryBookInforMationFundingService).ToString(), x => x.ACTIVE.Equals("N"));
                 if (query.Count() > 0)
-                    Year = query.FirstOrDefault().YEAR;
+                    Year = query.Select(x => x.YEAR).Distinct().Max();
             }
             else
-                Year = GetAllbyMemory(FormName, (x => x.ACTIVE.Equals("Y"))).FirstOrDefault().YEAR;
+                Year = GetAllbyMemory(FormName, (x => x.ACTIVE.Equals("Y"))).Select(x => x.YEAR).Distinct().Max();
             string[] sheet_header =  {FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-                        ,string.Format("{0}學年度購買圖書經費",Year-1)
-                        ,string.Format("{0}學年度學生數",Year-1)
-                        ,string.Format("{0}學年度每生平均圖書經費",Year-1)
                         ,string.Format("{0}學年度購買圖書經費",Year-2)
                         ,string.Format("{0}學年度學生數",Year-2)
                         ,string.Format("{0}學年度每生平均圖書經費",Year-2)
                         ,string.Format("{0}學年度購買圖書經費",Year-3)
                         ,string.Format("{0}學年度學生數",Year-3)
                         ,string.Format("{0}學年度每生平均圖書經費",Year-3)
+                        ,string.Format("{0}學年度購買圖書經費",Year-4)
+                        ,string.Format("{0}學年度學生數",Year-4)
+                        ,string.Format("{0}學年度每生平均圖書經費",Year-4)
                         ,"近3學年度購買圖書經費之平均"};
             return sheet_header;
         }
@@ -59,10 +59,12 @@ namespace IP_Web.Domain.School.ServiceLayer
 
         public override string ExportSheetFormName => string.Empty;
 
-        public override bool IsReportAuditOperator => true;
+        private bool _IsReportAuditOperator;
+        public override bool IsReportAuditOperator => _IsReportAuditOperator;
 
         public override IEnumerable<StatLibaryBookInforMationFundingViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
+            _IsReportAuditOperator = IsAudit;
             if (IsAudit)
                 AddCondition(x => x.ACTIVE.Equals("N"));
             else
