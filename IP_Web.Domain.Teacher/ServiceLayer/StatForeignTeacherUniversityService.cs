@@ -16,7 +16,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
     {
         public StatForeignTeacherUniversityService(
             IStatForeignTeacherUniversity statForeignTeacherUniversity
-            , StatUniversityForeignTeacherDefinitionCollection statUniversityForeignTeacherDefinitionCollection
+            , StatForeignTeacherUniversityDefinitionCollection statUniversityForeignTeacherDefinitionCollection
             ) : base(statForeignTeacherUniversity, statUniversityForeignTeacherDefinitionCollection)
         {
         }

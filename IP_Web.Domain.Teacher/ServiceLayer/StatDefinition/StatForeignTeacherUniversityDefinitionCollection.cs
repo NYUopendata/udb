@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
 {
-    public class StatUniversityForeignTeacherDefinitionCollection : DefinitionCollection
+    public class StatForeignTeacherUniversityDefinitionCollection : DefinitionCollection
     {
-        public StatUniversityForeignTeacherDefinitionCollection()
+        public StatForeignTeacherUniversityDefinitionCollection()
         {
             List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
             {
