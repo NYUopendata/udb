@@ -103,11 +103,13 @@ namespace IP_Web.Service.ReportVerification
 
         public Result GetUniversityAuditCurrentStatus(string UniversityKey)
         {
-            Result result = new Result();
+           
             QaOpenDataCurrentStatusViewModel CurrentStatus = GetAll(x => x.UNIVERSITY_KEY.Equals(UniversityKey)).FirstOrDefault();
+            Result result = new Result();
             switch (CurrentStatus.STATUS)
             {
                 case "Y":
+                    result.Success = true;
                     result.Title = "系統訊息";
                     result.Level = ResultLevel.Success;
                     result.InnerResults.Add(new Result { Level = ResultLevel.Success, Messages = "資訊公開數據檢核作業完成。" });
