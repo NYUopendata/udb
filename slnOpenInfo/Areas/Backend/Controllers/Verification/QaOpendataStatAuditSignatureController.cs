@@ -87,9 +87,9 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                     if (2097152 - _sysFileService.GetAll(x => x.DATA_KEY.Equals(PrimaryKey)).ToList().Sum(x => x.FILE_SIZE) < 0)
                         return Json(new { Success = false, message = "上傳檔案容量限制2MB以內" }, JsonRequestBehavior.AllowGet);
                     QaOpendataStatAuditSignatureViewModel objQaOpendataStatAuditSignature = _qaOpendataStatAuditSignatureService.GetAll(x => x.AUDIT_SIGNATURE_KEY.Equals(PrimaryKey)).FirstOrDefault();
-                    string period = string.Format("{0}{1}", objQaOpendataStatAuditSignature.YEAR, objQaOpendataStatAuditSignature.SEMESTER.ToString().PadLeft(2, '0'));
-                    string universityDirectoryName = string.Format("{0}-{1}", objQaOpendataStatAuditSignature.UNIVERSITY_ID, objQaOpendataStatAuditSignature.UNIVERSITY_NAME);
-                    string uploadFilePath = Path.Combine(Server.MapPath(string.Format("~/Uploads/{0}/{1}", period, universityDirectoryName)));
+                    string period = $"{ objQaOpendataStatAuditSignature.YEAR}{objQaOpendataStatAuditSignature.SEMESTER.ToString().PadLeft(2, '0')}";
+                    string universityDirectoryName = $"{objQaOpendataStatAuditSignature.UNIVERSITY_ID}-{objQaOpendataStatAuditSignature.UNIVERSITY_NAME}";
+                    string uploadFilePath = Path.Combine(Server.MapPath($"~/Uploads/{period}/{universityDirectoryName}"));
 
                     if (Directory.Exists(uploadFilePath))
                     {
@@ -106,7 +106,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                     }
                     AddNewFile(_sysFileService, _qaOpendataStatAuditSignatureService, objQaOpendataStatAuditSignature, FileName, CurrentFilePath);
                 }
-                return Json(new { Success = true, message = string.Format("{0}已上傳成功", FileName) }, JsonRequestBehavior.AllowGet);
+                return Json(new { Success = true, message = $"{FileName}已上傳成功"}, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
             {
@@ -143,7 +143,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             FileModel.FILE_KEY = ISysSeqService.GetsysKey("SEQ_RPT");
             FileModel.FILE_SERIAL_KEY = 1;
             FileModel.DATA_KEY = objQaOpendataStatAuditSignature.AUDIT_SIGNATURE_KEY;
-            FileModel.FILE_ID = string.Format("{0}-SignatureFile", FileModel.FILE_KEY);
+            FileModel.FILE_ID = $"{FileModel.FILE_KEY}-SignatureFile";
             FileModel.FILE_NAME = FileName;
             FileModel.FILE_PATH = FileNamePath;
             FileModel.ACTIVE = "Y";
@@ -165,6 +165,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             switch (mode)
             {
                 case FormMode.AddNew:
+                    obj.ENTITY_STATUS = "Processing";
                     break;
 
                 case FormMode.Modify:
@@ -188,13 +189,13 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                 return BeforeAddorUpdateResult;
 
             var comboPeriod = ContextManager.GetObjectSet(new SYS_B_PERIOD(), ContextManager.DataAccessIP)
-           .Where(x => x.ACTIVE.Equals("Y"))
+           .Where(x => x.ACTIVE.Equals("Y", StringComparison.InvariantCulture))
           .Select(x => new { x.RPT_SEQ, x.PERIOD_KEY, PERIOD_NAME = x.YEAR + "-" + x.SEMESTER })
           .OrderBy(x => x.RPT_SEQ).AsNoTracking().ToList();
             ViewBag.ComboPeriod = new SelectList(comboPeriod, "PERIOD_KEY", "PERIOD_NAME");
 
             List<string> SelectedUniversityList = ContextManager.GetObjectSet(new QA_OPENDATA_STAT_AUDIT_SIGNATURE(), ContextManager.DataAccessIP)
-                .Where(x => x.ACTIVE.Equals("Y"))
+                .Where(x => x.ACTIVE.Equals("Y",StringComparison.InvariantCulture) && x.ENTITY_STATUS.Equals("Processing", StringComparison.InvariantCulture))
                 .Select(x => x.UNIVERSITY_KEY).ToList();
             var UnSelectedUniversityList = _universityMtlService.GetCurrentUniversityList().Where(x => !SelectedUniversityList.Contains(x.UNIVERSITY_KEY));
             ViewBag.comboUniversity = new SelectList(UnSelectedUniversityList, "UNIVERSITY_KEY", "UNIVERSITY_CHT_NAME");
@@ -208,11 +209,11 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             if (User.IsUniversity())
             {
                 string UniversityKey = User.GetUserGroupUniversity();
-                FormModel.DataList = Service.GetAll().Where(x => x.OPENDATA_UNIVERSITY_KEY.Equals(UniversityKey)).AsPagination(base.PageIndex);
+                FormModel.DataList = Service.GetAll().Where(x => x.OPENDATA_UNIVERSITY_KEY==UniversityKey).Where(x=>x.ENTITY_STATUS== "Processing").AsPagination(base.PageIndex);
             }
             else
             {
-                FormModel.DataList = Service.GetAll(x => x.ACTIVE.Equals("Y")).AsPagination(base.PageIndex);
+                FormModel.DataList = Service.GetAll(x => x.ACTIVE=="Y").Where(x => x.ENTITY_STATUS == "Processing").AsPagination(base.PageIndex);
             }
             InitialResult = CheckFinishStatus();
             if (InitialResult.InnerResults.Count == 0)

@@ -150,6 +150,7 @@
           <Property Name="TRX_USER_KEY" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
           <Property Name="SECTION" Type="nvarchar" MaxLength="12" />
+          <Property Name="ENTITY_STATUS" Type="varchar" MaxLength="25" />
         </EntityType>
         <EntityType Name="QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG">
           <Key>
@@ -4582,6 +4583,7 @@
           <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
           <Property Name="SECTION" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="ENTITY_STATUS" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG">
           <Key>
@@ -6978,6 +6980,7 @@
           <EntitySetMapping Name="QA_OPENDATA_STAT_AUDIT_SIGNATURE">
             <EntityTypeMapping TypeName="IPModel.QA_OPENDATA_STAT_AUDIT_SIGNATURE">
               <MappingFragment StoreEntitySet="QA_OPENDATA_STAT_AUDIT_SIGNATURE">
+                <ScalarProperty Name="ENTITY_STATUS" ColumnName="ENTITY_STATUS" />
                 <ScalarProperty Name="SECTION" ColumnName="SECTION" />
                 <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
                 <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
