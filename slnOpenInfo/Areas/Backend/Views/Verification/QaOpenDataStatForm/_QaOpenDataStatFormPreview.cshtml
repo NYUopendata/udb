@@ -1,7 +1,5 @@
-﻿@using Infrastructure.WebExtension.Form.FormModel
-@using IP_Web.Service.ReportVerification.ViewModel
-@using Infrastructure.WebExtension.Form
-@model IEnumerable<QaOpenDataStatFormAuditViewModel>
+﻿@using IP_Web.Service.ReportVerification.ViewModel
+@model AuditResultViewModel
 <div class=" container-fluid margin-bottom">
     <div class=" row margin-bottom ">
         <div class="col-md-9">
@@ -26,7 +24,7 @@
                 @*<button type="button" class="close" >關閉視窗</button>*@
             </div>
             <div class="row">
-                <h3 class="panel-title text-center"><span>【@Model.FirstOrDefault().UNIVERSITY_NAME】</span>108年度大專校院校務資訊公開-學校檢核表</h3>
+                <h3 class="panel-title text-center"><span>【@Model.UniversityName】</span>@Model.Year 年度大專校院校務資訊公開-學校檢核表</h3>
                 <h4>本檢核表請學校於<span class="text-danger">108年12月18日(三)下午16時前回傳，逾期回復或未回復，將視同放棄數據校對事宜</span></h4>
             </div>
         </div>
@@ -47,7 +45,7 @@
                         @{
                             int rowcount = 1;
                             string strType = string.Empty;
-                            switch (Model.FirstOrDefault().UNIVERSITY_TYPE)
+                            switch (Model.ReportList.FirstOrDefault().UNIVERSITY_TYPE)
                             {
                                 case "Tech":
                                     strType = "技專校院校務資料庫";
@@ -63,7 +61,7 @@
                                     break;
                             }
                         }
-                        @foreach (var item in Model)
+                        @foreach (var item in Model.ReportList)
                         {
                             string checkstatus = item.AuditResult.Count > 0 ? "已檢核" : "未檢核";
                             <tr>
@@ -85,7 +83,7 @@
                     </tbody>
                 </table>
             </div>
-            <p class="text-info">配合教育部108學年度大專校院校務資訊公開作業，本校檢核後，確認上述<span class="text-danger">@Model.Count()</span>張表冊數據，皆於本校填報於「<span class="text-danger">@string.Format("108年10月{0}", strType)</span>」之數據相符，毋須修正</p>
+            <p class="text-info">配合教育部 @Model.Year 學年度大專校院校務資訊公開作業，本校檢核後，確認上述<span class="text-danger">@Model.ReportList.Count()</span>張表冊數據，皆於本校填報於「<span class="text-danger">@string.Format("{1}年10月{0}", strType,Model.Year.ToString())</span>」之數據相符，毋須修正</p>
             <table class="table table-bordered align-middle">
                 <thead>
                 </thead>
