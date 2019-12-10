@@ -148,6 +148,8 @@ namespace ImportExcel.OpenData.Teacher
                         objRequirement.NON_REGULAR_INSTRUCTOR = int.Parse(cellValue);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("編制外專任教師比率"))
                         objRequirement.NON_REGULAR_RATIO = $"{ (Math.Round(decimal.Parse(cellValue), 2)).ToString()}";
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("編制外專任教師比率*100"))
+                        objRequirement.NON_REGULAR_RATIO = $"{ (Math.Round(decimal.Parse(cellValue) * 100, 2)).ToString()}";
                 }
 
                 #endregion Cell填值

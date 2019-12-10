@@ -126,6 +126,10 @@ namespace ImportExcel.OpenData.Teacher
                     {
                         objRequirement.StaffPayAndRateList.Where(x => x.ContractRank.Equals("教授")).SingleOrDefault().CompareRate = decimal.Parse(cellValue);
                     }
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("教授與公立學校支給數額相較之比率*100"))
+                    {
+                        objRequirement.StaffPayAndRateList.Where(x => x.ContractRank.Equals("教授")).SingleOrDefault().CompareRate = decimal.Parse(cellValue)*100;
+                    }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("副教授平均支給數額"))
                     {
                         objRequirement.StaffPayAndRateList.Add(new StaffPayAndRate
