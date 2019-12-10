@@ -35,6 +35,9 @@ namespace ImportExcel.OpenDataInputModel
         [Display(Name = "資料來源")]
         public string DATA_SOURCE;
 
+        [Display(Name = "資料分類")]
+        public string DATA_TYPE;
+
         [Display(Name = "學校代碼")]
         public string UNIVERSITY_ID;
 

@@ -152,7 +152,10 @@ namespace ImportExcel.OpenData
             string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().YEAR, dataList.FirstOrDefault().SEMESTER);
             dataList.ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
             dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
-            //dataList.ToList().ForEach(x => x.IDENTITY_STATUS = StudentStatus);
+            if(dataList.Any(x=>x.NATION!="-"))
+                dataList.ToList().ForEach(x => x.DATA_TYPE= "PERCENTAGE");
+            else
+                dataList.ToList().ForEach(x => x.DATA_TYPE = "NATION");
             List<string> lstsql = new List<string>();
             //SysSeq api = new SysSeq();
             //int.Parse(dataList.Select(x => new { Count = x.DetialStudentList.Count() }).SingleOrDefault().ToString());
@@ -228,7 +231,7 @@ namespace ImportExcel.OpenData
             obj.Columns.Add("TRX_DATE");
             obj.Columns.Add("TRX_USER_KEY");
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
-
+            obj.Columns.Add("DATA_TYPE");
             return obj;
         }
 
