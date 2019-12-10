@@ -73,6 +73,11 @@ namespace IP_Web.Service.ReportVerification.ViewModel
         [StringLength(200, ErrorMessage = "檢核備註說明字串長度不可超出200個字元")]
         public string COMMENT { get; set; }
 
+        [Display(Name = "作業狀態")]
+        [DataType(DataType.Text)]
+        [StringLength(200, ErrorMessage = "作業狀態字串長度不可超出25個字元")]
+        public string ENTITY_STATUS;
+
         public List<HttpPostedFileBase> Files { get; set; }
     }
 }

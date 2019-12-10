@@ -63,6 +63,7 @@ namespace IP_Web.Service.ReportVerification
                                  UNIVERSITY_NAME = UniversityMtl.UNIVERSITY_CHT_NAME,
                                  HAVE_FILE = QaSignature.HAVE_FILE,
                                  COMMENT = QaSignature.COMMENT,
+                                 ENTITY_STATUS=QaSignature.ENTITY_STATUS,
                                  ACTIVE = QaSignature.ACTIVE,
                              }).AsNoTracking();
                 resultTable = query.ToList();
