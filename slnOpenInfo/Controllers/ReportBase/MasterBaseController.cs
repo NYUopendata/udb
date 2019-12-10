@@ -40,11 +40,10 @@ namespace OpenData.Controllers.ReportBase
 
         public int PageIndex { get; set; }
         public int PageSize { get; set; }
-        public FormModel<M> FormModel { get; }
-        public ISysSequenceService ISysSeqService;
-        private RepositoryBase<T> Entity;
-        public IService<M, T, E> Service;
-        public Result result;
+        internal FormModel<M> FormModel { get; }
+        internal ISysSequenceService ISysSeqService;
+        internal IService<M, T, E> Service;
+        internal Result result;
 
         public MasterBaseController(IService<M, T, E> service)
         {
