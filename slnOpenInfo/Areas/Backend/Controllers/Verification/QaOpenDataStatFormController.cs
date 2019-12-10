@@ -159,7 +159,8 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                 if (result.Success.Equals(false))
                     return PartialView("_MessageBox", result);
             }
-            return View("_QaOpenDataStatFormPreview", previewList);
+            AuditResultViewModel auditResultViewModel = new AuditResultViewModel(108, previewList.FirstOrDefault().AuditResult.FirstOrDefault().UniversityName, "108年12月18日(三)下午16時", previewList);
+            return View("_QaOpenDataStatFormPreview", auditResultViewModel);
         }
 
         public ActionResult Close(FormDataRequest Parameter)
