@@ -33,6 +33,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             ) : base(qaOpenDataStatFormAuditService)
         {
             _qaOpenDataStatFormAuditService = qaOpenDataStatFormAuditService;
+            _qaOpenDataCurrentStatusService = qaOpenDataCurrentStatusService;
             FormModel.FormName = "資訊公開數據檢核作業";
             FormModel.ControllerName = "QaOpenDataStatForm";
             FormModel.DisplayForm = "_QaOpenDataStatFormList";
@@ -151,7 +152,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         public ActionResult Preview(FormDataRequest Parameter)
         {
             string UniversityKey = User.GetUserGroupUniversity();
-            List<QaOpenDataStatFormAuditViewModel> previewList = _qaOpenDataStatFormAuditService.GetProcessingAuditForm(User.GetUserKey());
+            IEnumerable<QaOpenDataStatFormAuditViewModel> previewList = _qaOpenDataStatFormAuditService.GetProcessingAuditForm(User.GetUserKey()).Where(x=>x.SECTION=="First");
             if (User.IsUniversity())
             {
                 result = _qaOpenDataCurrentStatusService.GetUniversityAuditCurrentStatus(UniversityKey);
