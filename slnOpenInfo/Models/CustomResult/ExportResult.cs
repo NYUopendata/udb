@@ -407,6 +407,10 @@ namespace OpenData.Models.CustomResult
                                         obj_Worksheet.Cells[currentRow, currentColumn].Value = obj_Worksheet.Cells[currentRow, currentColumn].Value + "%";
                                     }
                                 }
+                                else if (sheet_header[0].Contains("註冊率"))
+                                {
+                                    obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.00###";
+                                }
                                 else
                                 {
                                     if (dotcellValue.ToString().Contains(".00"))
