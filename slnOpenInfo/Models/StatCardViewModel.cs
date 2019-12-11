@@ -21,9 +21,19 @@ namespace OpenData.Models
 
     public class StatCard
     {
-        public string ReportType;
-        public string ReportName;
-        public string BuildType;
-        public string[] StatCardType;
+        public string Section { get; private set; }
+        public string ReportType { get; private set; }
+        public string ReportName { get; private set; }
+        public string BuildType { get; private set; }
+        public IEnumerable<string> StatCardType { get; private set; }
+
+        public StatCard(string section, string buildType, string reportType,string reportName,string[] statCatdType)
+        {
+            Section = section;
+            BuildType = buildType;
+            ReportType = reportType;
+            ReportName = reportName;
+            StatCardType = statCatdType;
+        }
     }
 }
