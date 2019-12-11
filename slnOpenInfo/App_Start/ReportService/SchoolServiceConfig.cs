@@ -16,7 +16,7 @@ using Unity;
 
 namespace OpenData.App_Start.ReportService
 {
-    public class SchoolServiceConfig
+    public sealed class SchoolServiceConfig
     {
         public static void RegisterService(IUnityContainer container)
         {

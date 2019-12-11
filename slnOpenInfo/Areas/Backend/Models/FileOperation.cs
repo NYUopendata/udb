@@ -6,7 +6,7 @@ using System.Web;
 
 namespace OpenData.Areas.Backend.Models
 {
-    public class FileOperation
+    public sealed class FileOperation
     {
         public static bool FileDelete(string FilePath)
         {

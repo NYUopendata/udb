@@ -14,7 +14,7 @@ namespace OpenData.Helpers.UI.DefinitionTable
             return new MvcDefinitionTable(helper);
         }
 
-        public sealed class MvcDefinitionTable
+        public  class MvcDefinitionTable
         {
             private readonly HtmlHelper Helper;
             private string Id { get; set; }

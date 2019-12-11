@@ -14,7 +14,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Models.ComBoBoxList
 {
-    public class DropDownList
+    public sealed  class DropDownList
     {
         public static List<UniversityMtlViewModel> GetCurrentUniversityMtlList()
         {

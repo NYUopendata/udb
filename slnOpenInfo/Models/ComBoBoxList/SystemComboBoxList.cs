@@ -12,7 +12,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Models.ComBoBoxList
 {
-    public class SystemComboBoxList
+    public sealed class SystemComboBoxList
     {
         public static SelectList GetUniversityTypeList()
         {
