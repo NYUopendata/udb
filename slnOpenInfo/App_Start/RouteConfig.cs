@@ -8,7 +8,7 @@ using System.Web.Routing;
 
 namespace OpenData
 {
-    public class RouteConfig
+    public sealed class RouteConfig
     {
         public static void RegisterRoutes(RouteCollection routes)
         {

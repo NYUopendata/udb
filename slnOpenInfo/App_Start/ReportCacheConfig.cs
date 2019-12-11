@@ -11,7 +11,7 @@ using System.Web;
 
 namespace OpenData.App_Start
 {
-    public class ReportCacheConfig
+    public sealed  class ReportCacheConfig
     {
         private static readonly Log Log = new Log();
 

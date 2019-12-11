@@ -12,7 +12,7 @@ using System.Web;
 
 namespace OpenData.Models.MenuModel
 {
-    public class CreateMenuModel
+    public sealed  class CreateMenuModel
     {
         public static List<MenuList> CreateMenuListModel(string groupId)
         {

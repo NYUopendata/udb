@@ -3,7 +3,7 @@ using System.Web.Mvc;
 
 namespace OpenData
 {
-    public class FilterConfig
+    public sealed  class FilterConfig
     {
         public static void RegisterGlobalFilters(GlobalFilterCollection filters)
         {

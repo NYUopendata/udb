@@ -16,7 +16,7 @@ namespace OpenData.Helpers.UI.Menu
             return new MvcMenu(helper);
         }
 
-        public sealed class MvcMenu
+        public  class MvcMenu
         {
             #region Properties
 
