@@ -34,6 +34,8 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public override Result AfterConfirm(SysUserViewModel obj, FormMode mode)
         {
+            if (obj == null)
+                throw new ArgumentException("after confirm viewModel is null");
             Result AfterConfirmResult = new Result();
             ///Check
             switch (mode)
@@ -41,9 +43,7 @@ namespace OpenData.Areas.Backend.Controllers.System
                 case FormMode.AddNew:
                     obj.PASSWORD = _passwordGenerator.AutoCreatePassword();
                     break;
-
                 case FormMode.Modify:
-                    //obj.PASSWORD = _passwordGenerator.EncryptPassWordSha256(obj.PWD);
                     break;
             }
 
