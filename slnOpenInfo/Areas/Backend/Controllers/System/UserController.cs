@@ -43,7 +43,7 @@ namespace OpenData.Areas.Backend.Controllers.System
                     break;
 
                 case FormMode.Modify:
-                    obj.PASSWORD = _passwordGenerator.EncryptPassWordSha256(obj.PWD);
+                    //obj.PASSWORD = _passwordGenerator.EncryptPassWordSha256(obj.PWD);
                     break;
             }
 
