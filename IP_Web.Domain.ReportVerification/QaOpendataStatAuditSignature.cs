@@ -38,8 +38,8 @@ namespace IP_Web.Domain.ReportVerification
         public bool HasSignatureFile(string universityKey)
         {
             string key = "-";
-            if (GetAll().Any(x => x.UNIVERSITY_KEY.Equals(universityKey)))
-                key = GetSingle(x => x.UNIVERSITY_KEY.Equals(universityKey)).AUDIT_SIGNATURE_KEY;
+            if (GetAll().Any(x => x.UNIVERSITY_KEY.Equals(universityKey) && x.ENTITY_STATUS.Equals("Processing")))
+                key = GetSingle(x => x.UNIVERSITY_KEY.Equals(universityKey) && x.ENTITY_STATUS.Equals("Processing")).AUDIT_SIGNATURE_KEY;
             SysFile file = new SysFile();
             return file.HasSignatureFile(x => x.DATA_KEY.Equals(key));
         }
