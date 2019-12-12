@@ -65,10 +65,15 @@
             </div>
         </div>
         <div id="Detail" class="tab-pane fade">
-            <div class="row margin" id="replacetarget">
-                @{Html.RenderAction("Read", Model.Entity.REPORT_ID, new { Area = "", FilterParameters = jsonParameter });}
-
+            <div class="panel panel-default margin">
+                <div class="row margin panel-body" id="replacetarget">
+                    @{Html.RenderAction("Read", Model.Entity.REPORT_ID, new { Area = "", FilterParameters = jsonParameter });}
+                </div>
+                <div class="panel-footer">
+                    @Html.ActionLink("回上頁", "Index", new { PageNumber = Model.PageNumber, PageSize = Model.PageSize })
+                </div>
             </div>
+
             <div class="row margin well">
                 @if (ViewData["Definition"] != null)
                 {
