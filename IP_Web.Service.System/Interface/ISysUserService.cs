@@ -9,6 +9,7 @@ using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 using Infrastructure.Helper.Result;
+using Infrastructure.Helper.Result.Interface;
 
 namespace IP_Web.Service.System.Interface
 {
@@ -23,6 +24,8 @@ namespace IP_Web.Service.System.Interface
         bool IsExistUser(string UserId, string Password);
 
         Result SendPasswordMail(string UserId);
+
+        IResult PermissionReset(string UserId);
 
         Result SendAlarmNotify(string UserId);
 

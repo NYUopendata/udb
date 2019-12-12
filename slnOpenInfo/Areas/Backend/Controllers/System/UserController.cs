@@ -72,6 +72,19 @@ namespace OpenData.Areas.Backend.Controllers.System
             return InitialResult;
         }
 
+        [HttpPost]
+        public ActionResult PermissionReset(string UserId)
+        {
+            result = _sysUserService.PermissionReset(UserId) as Result;
+            if (result != null || result.InnerResults.Count > 0)
+            {
+                TempData["Restult"] = result;
+                string messageUrl = Url.Action("_MessageBox", ControllerName, new { Result = result });
+                return Json(new { success = false, target = $"{DisplayForm}{"replacetarget"}", messageUrl });
+            }
+            return View("_UserList", FormModel);
+        }
+
         public ActionResult SendMail(string UserId)
         {
             result = _sysUserService.SendPasswordMail(UserId);
@@ -79,7 +92,7 @@ namespace OpenData.Areas.Backend.Controllers.System
             {
                 TempData["Restult"] = result;
                 string messageUrl = Url.Action("_MessageBox", ControllerName, new { Result = result });
-                return Json(new { success = false, target = string.Format("{0}{1}", DisplayForm, "replacetarget"), messageUrl });
+                return Json(new { success = false, target = $"{DisplayForm}{"replacetarget"}", messageUrl });
             }
             return View("_UserList", FormModel);
         }
