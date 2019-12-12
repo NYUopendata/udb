@@ -79,6 +79,9 @@
     <Compile Include="QA_OPENDATA_STAT_AUDIT_FORM_LOG.cs">
       <DependentUpon>IP.tt</DependentUpon>
     </Compile>
+    <Compile Include="QA_OPENDATA_STAT_AUDIT_FORM_VIEW.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
     <Compile Include="QA_OPENDATA_STAT_AUDIT_NOTIFY.cs">
       <DependentUpon>IP.tt</DependentUpon>
     </Compile>

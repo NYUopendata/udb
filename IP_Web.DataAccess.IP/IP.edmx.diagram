@@ -119,6 +119,7 @@
         <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_RESULT" Width="1.5" PointX="35.375" PointY="6.75" />
         <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_FORM_AUDIT_RESULT" Width="1.5" PointX="35.375" PointY="10.75" />
         <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT" Width="1.5" PointX="35.375" PointY="24.75" />
+        <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_FORM_VIEW" Width="1.5" PointX="35.375" PointY="15.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

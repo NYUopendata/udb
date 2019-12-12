@@ -11,6 +11,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using Infrastructure.Helper.Result.Interface;
 using Infrastructure.Helper.Result;
+using IP_Web.Domain.ReportVerification.Interface;
 
 namespace IP_Web.Service.ReportVerification
 {
@@ -24,7 +25,7 @@ namespace IP_Web.Service.ReportVerification
         {
         }
 
-        public QaOpenDataStatFormAuditService(QaOpenDataStatAuditForm obj, QaOpenDataStatFormLog log)
+        public QaOpenDataStatFormAuditService(IQaOpenDataStatAuditForm obj, IQaOpenDataStatFormLog log)
             : base(obj, log)
         { }
 
@@ -35,19 +36,38 @@ namespace IP_Web.Service.ReportVerification
             return result;
         }
 
-        private List<QaOpenDataStatFormAuditViewModel> ReadData(Expression<Func<QA_OPENDATA_STAT_AUDIT_FORM, bool>> whereCondition)
+        private List<QaOpenDataStatFormAuditViewModel> ReadData(Expression<Func<QA_OPENDATA_STAT_AUDIT_FORM, bool>> whereCondition=null)
         {
             List<QaOpenDataStatFormAuditViewModel> resultTable;
             using (IPEntities db = (IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))
             {
-                var query = (from QaForm in db.QA_OPENDATA_STAT_AUDIT_FORM.Where(whereCondition)
+                //var testQuery=db.QA_OPENDATA_STAT_AUDIT_FORM_VIEW.Select(x=>
+                //       new QaOpenDataStatFormAuditViewModel()
+                //      {
+                //          RPT_SEQ = x.RPT_SEQ,
+                //          QA_OPENDATA_STAT_KEY = x.QA_OPENDATA_STAT_KEY,
+                //          QA_OPENDATA_STAT_SERIAL_KEY = x.QA_OPENDATA_STAT_SERIAL_KEY,
+                //          PERIOD_KEY = x.PERIOD_KEY,
+                //          YEAR = x.YEAR,
+                //          SEMESTER = x.SEMESTER,
+                //          SECTION = x.SECTION,
+                //          USER_KEY = x.USER_KEY,
+                //          FORM_KEY = x.REPORT_DISPLAY_KEY,
+                //          REPORT_ID = x.REPORT_ID,
+                //          REPORT_SEQ = x.REPORT_SEQ,
+                //          GROUP_SEQ = x.GROUP_SEQ,
+                //          REPORT_NAME = x.REPORT_NAME,
+                //          ACTIVE = x.ACTIVE,
+                //      }).AsNoTracking();
+                
+                var query = (from QaForm in db.QA_OPENDATA_STAT_AUDIT_FORM
                              join tblPeriod in db.SYS_B_PERIOD on QaForm.PERIOD_KEY equals tblPeriod.PERIOD_KEY
                              join tblReportDisplay in db.SBR_REPORT_DISPLAY on QaForm.FORM_KEY equals tblReportDisplay.REPORT_DISPLAY_KEY
                              join tblReportGroup in db.SBR_REPORT_GROUP on tblReportDisplay.REPORT_GROUP_KEY equals tblReportGroup.REPORT_GROUP_KEY
                              join tblReportOperator in db.SBR_REPORT_OPERATOR on tblReportDisplay.REPORT_DISPLAY_KEY equals tblReportOperator.REPORT_DISPLAY_KEY
                              join tblUserGroupMatch in db.SYS_B_USER_GROUP_MATCH on tblReportOperator.OPERATOR_KEY equals tblUserGroupMatch.USER_GROUP_KEY
                              join tblUser in db.SYS_B_USER on tblUserGroupMatch.USER_KEY equals tblUser.USER_KEY
-                             where QaForm.ACTIVE.Equals("Y") && tblReportOperator.OPERATOR_STATUS.Equals("DataIdentifier")
+                             where QaForm.ACTIVE.Equals("Y") && tblReportOperator.OPERATOR_STATUS.Equals("DataIdentifier") && QaForm.CHECK_STATUS.Equals("Processing")
                              select new QaOpenDataStatFormAuditViewModel()
                              {
                                  RPT_SEQ = QaForm.RPT_SEQ,
@@ -57,33 +77,29 @@ namespace IP_Web.Service.ReportVerification
                                  YEAR = tblPeriod.YEAR,
                                  SEMESTER = tblPeriod.SEMESTER,
                                  SECTION = QaForm.SECTION,
-                                 //OPENDATA_UNIVERSITY_KEY = tblUniversityMtl.UNIVERSITY_KEY,
-                                 //UNIVERSITY_TYPE = tblUniversityMtl.UNIVERSITY_TYPE,
-                                 //UNIVERSITY_ID = tblUniversityMtl.STAT_UNIVERSITY_ID,
-                                 //UNIVERSITY_NAME = tblUniversityMtl.UNIVERSITY_CHT_NAME,
                                  USER_KEY = tblUser.USER_KEY,
                                  FORM_KEY = tblReportDisplay.REPORT_DISPLAY_KEY,
                                  REPORT_ID = tblReportDisplay.REPORT_ID,
                                  REPORT_SEQ = tblReportDisplay.REPORT_SEQ,
                                  GROUP_SEQ = tblReportGroup.GROUP_SEQ,
                                  REPORT_NAME = tblReportDisplay.REPORT_NAME,
-                                 ReportContact = db.SBR_REPORT_DISPLAY_CONTACT.Where(x => x.REPORT_DISPLAY_KEY.Equals(tblReportDisplay.REPORT_DISPLAY_KEY)).ToList(),
-                                 AuditResult = db.QA_OPENDATA_STAT_AUDIT_RESULT.Join(db.SYS_B_USER
-                                 , c => c.TRX_USER_KEY,//主表要join的值
-                                 s => s.USER_KEY,//次表要join的值
-                                 (c, s) => new AuditResult // (c,s)代表將資料集合起來
-                                 {
-                                     QaOpenDataStatReportKey = c.QA_OPENDATA_STAT_KEY,
-                                     UserName = s.USER_NAME,
-                                     UniversityId = s.ORGAN_ID,
-                                     UniversityName = s.ORGAN_NAME,
-                                     ErrorId = c.ERROR_ID,
-                                     Comment = c.COMMENT
-                                 }).Where(x => x.QaOpenDataStatReportKey.Equals(QaForm.QA_OPENDATA_STAT_KEY) && x.UniversityId.Equals(tblUser.ORGAN_ID)).ToList(),
+                                 //ReportContact = db.SBR_REPORT_DISPLAY_CONTACT.Where(x => x.REPORT_DISPLAY_KEY.Equals(tblReportDisplay.REPORT_DISPLAY_KEY)).ToList(),
+                                 //AuditResult = db.QA_OPENDATA_STAT_AUDIT_RESULT.Join(db.SYS_B_USER
+                                 //, c => c.TRX_USER_KEY,//主表要join的值
+                                 //s => s.USER_KEY,//次表要join的值
+                                 //(c, s) => new AuditResult // (c,s)代表將資料集合起來
+                                 //{
+                                 //    QaOpenDataStatReportKey = c.QA_OPENDATA_STAT_KEY,
+                                 //    UserName = s.USER_NAME,
+                                 //    UniversityId = s.ORGAN_ID,
+                                 //    UniversityName = s.ORGAN_NAME,
+                                 //    ErrorId = c.ERROR_ID,
+                                 //    Comment = c.COMMENT
+                                 //}).Where(x => x.QaOpenDataStatReportKey.Equals(QaForm.QA_OPENDATA_STAT_KEY) && x.UniversityId.Equals(tblUser.ORGAN_ID)).ToList(),
                                  ACTIVE = QaForm.ACTIVE,
                              }).AsNoTracking();
+
                 resultTable = query.OrderBy(x => x.GROUP_SEQ).ThenBy(x => x.REPORT_SEQ).ToList();
-                //resultTable = query.Where(x => x.UNIVERSITY_ID.Equals("0047")).ToList();
                 db.Dispose();
             }
             return resultTable;
@@ -120,7 +136,25 @@ namespace IP_Web.Service.ReportVerification
 
         public List<QaOpenDataStatFormAuditViewModel> GetProcessingAuditForm(string UserKey)
         {
-            return ReadData(x => x.CHECK_STATUS.Equals("Processing")).Where(x => x.USER_KEY.Equals(UserKey)).ToList();
+            IEnumerable<QA_OPENDATA_STAT_AUDIT_RESULT> auditResult;
+            IEnumerable<SBR_REPORT_DISPLAY_CONTACT> reportContact;
+            using (IPEntities db = (IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))
+            {
+                auditResult = db.QA_OPENDATA_STAT_AUDIT_RESULT.ToList();
+                reportContact = db.SBR_REPORT_DISPLAY_CONTACT.ToList();
+            }
+            List<QaOpenDataStatFormAuditViewModel> Result = ReadData().Where(x => x.USER_KEY.Equals(UserKey)).ToList();
+            foreach(var item in Result)
+            {
+                item.ReportContact = reportContact.Where(x => x.REPORT_DISPLAY_KEY.Equals(item.FORM_KEY)).ToList();
+                item.AuditResult = auditResult.Where(x=>x.QA_OPENDATA_STAT_KEY.Equals(item.QA_OPENDATA_STAT_KEY) && x.TRX_USER_KEY.Equals(UserKey)).Select(x=>new AuditResult
+                {
+                    QaOpenDataStatReportKey = x.QA_OPENDATA_STAT_KEY,
+                    ErrorId = x.ERROR_ID,
+                    Comment = x.COMMENT
+                }).ToList();
+            }
+            return Result;
         }
     }
 }

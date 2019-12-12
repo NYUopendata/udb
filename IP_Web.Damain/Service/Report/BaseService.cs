@@ -299,6 +299,17 @@ namespace IP_Web.Domain.Service.Report
             Entity = (TRepository)obj;
         }
 
+        public ServiceBase(IRepository<TEntity> obj)
+        {
+            Mapper.Initialize(cfg =>
+            {
+                cfg.CreateMissingTypeMaps = true;
+                cfg.CreateMap<TEntity, TViewModel>();
+                cfg.CreateMap<TViewModel, TEntity>();
+            });
+            Entity = (TRepository)obj;
+        }
+
         public virtual TViewModel GetSingle(Expression<Func<TEntity, bool>> whereCondition)
         {
             var model = Entity.GetQueryable().Where(whereCondition).FirstOrDefault();
@@ -435,6 +446,19 @@ namespace IP_Web.Domain.Service.Report
         private IRepository<TLog> ILog;
 
         public ServiceBase(RepositoryBase<TEntity> obj, RepositoryBase<TLog> objlog)
+        {
+            Mapper.Initialize(cfg =>
+            {
+                cfg.CreateMissingTypeMaps = true;
+                cfg.CreateMap<TEntity, TViewModel>();
+                cfg.CreateMap<TViewModel, TEntity>();
+                cfg.CreateMap<TViewModel, TLog>();
+            });
+            Entity = (TRepository)obj;
+            ILog = objlog;
+        }
+
+        public ServiceBase(IRepository<TEntity> obj, IRepository<TLog> objlog)
         {
             Mapper.Initialize(cfg =>
             {

@@ -18,6 +18,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Infrastructure.Helper.Result.Interface;
 using Infrastructure.Helper.Result;
+using IP_Web.Domain.ReportVerification.Interface;
 
 namespace IP_Web.Service.ReportVerification
 {
@@ -28,7 +29,7 @@ namespace IP_Web.Service.ReportVerification
         {
         }
 
-        public QaOpenDataCurrentStatusService(QaOpenDataCurrentStatus obj)
+        public QaOpenDataCurrentStatusService(IQaOpenDataCurrentStatus obj)
             : base(obj)
         { }
 

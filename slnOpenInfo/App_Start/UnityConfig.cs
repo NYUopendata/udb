@@ -20,6 +20,8 @@ using Unity.Mvc5;
 using OpenData.App_Start.ReportService;
 using Infrastructure.Helper.Password.Interface;
 using Infrastructure.Helper.Password;
+using IP_Web.Domain.ReportVerification;
+using IP_Web.Domain.ReportVerification.Interface;
 
 namespace OpenData
 {
@@ -78,8 +80,12 @@ namespace OpenData
             container.RegisterType<IReportImportService, ReportImportService>(TypeLifetime.Scoped);
             container.RegisterType<IReportOperatorService, ReportOperatorService>(TypeLifetime.Scoped);
 
+            container.RegisterType<IQaOpenDataStatAuditForm, QaOpenDataStatAuditForm>(TypeLifetime.Scoped);
+            container.RegisterType<IQaOpenDataStatFormLog, QaOpenDataStatFormLog>(TypeLifetime.Scoped);
             container.RegisterType<ISysFileService, SysFileService>(TypeLifetime.Scoped);
             container.RegisterType<IQaOpenDataStatFormAuditService, QaOpenDataStatFormAuditService>(TypeLifetime.Scoped);
+            container.RegisterType<IQaOpenDataCurrentStatus, QaOpenDataCurrentStatus>(TypeLifetime.Scoped);
+            
             container.RegisterType<IQaOpenDataCurrentStatusService, QaOpenDataCurrentStatusService>(TypeLifetime.Scoped);
             container.RegisterType<IQaOpenDataStatAuditResultService, QaOpenDataStatAuditResultService>(TypeLifetime.Scoped);
             container.RegisterType<IQaOpendataStatAuditSignatureService, QaOpendataStatAuditSignatureService>(TypeLifetime.Scoped);
