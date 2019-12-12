@@ -1,4 +1,5 @@
-﻿using IP_Web.Service.System;
+﻿using Infrastructure.Helper.Log;
+using IP_Web.Service.System;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
 using OpenData.ActionFilter;
@@ -14,10 +15,11 @@ namespace OpenData.Controllers
     public class HomeController : Controller
     {
         private readonly ISysNoticeService _sysNotice;
+  
 
         public HomeController(
             ISysNoticeService sysNoticeService)
-        {
+        {            
             _sysNotice = sysNoticeService;
         }
 
