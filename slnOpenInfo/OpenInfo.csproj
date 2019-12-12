@@ -275,6 +275,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ActionFilter\ActionTimeAttribute.cs" />
     <Compile Include="ActionFilter\CreateMenuAttribute.cs" />
     <Compile Include="ActionFilter\LogActionDebugAttribute.cs" />
     <Compile Include="ActionFilter\LogActionFilterAttribute.cs" />

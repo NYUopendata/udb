@@ -1,0 +1,68 @@
+﻿using Infrastructure.Helper.Log;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Web;
+using System.Web.Http.Controllers;
+using System.Web.Mvc;
+
+namespace OpenData.ActionFilter
+{
+    public class ActionTimeAttribute: ActionFilterAttribute
+    {
+        private Stopwatch swAction;
+        private Stopwatch swView;
+        WriteLog writeLog = new WriteLog();
+
+        public ActionTimeAttribute()
+        {
+            swAction = new Stopwatch();
+            swView = new Stopwatch();
+        }
+        public override void OnActionExecuting(ActionExecutingContext filterContext)
+        {
+
+            swAction.Start();
+            base.OnActionExecuting(filterContext);
+        }
+
+
+        public override void OnActionExecuted(ActionExecutedContext filterContext)
+        {
+            var controllerName = (string)filterContext.RouteData.Values["controller"];
+            var actionName = (string)filterContext.RouteData.Values["action"];
+
+            swAction.Stop();
+            TimeSpan ts = swAction.Elapsed;
+            swAction.Reset();
+
+            writeLog.Log($"ActionTimer: {ts.ToString()} from {controllerName}/{actionName}");
+
+            var httpContext = filterContext.HttpContext;
+            var response = httpContext.Response;
+            response.AddHeader("X-Stopwatch", ts.ToString());
+
+            base.OnActionExecuted(filterContext);   
+        }
+
+        public override void OnResultExecuting(ResultExecutingContext filterContext)
+        {
+            swView.Start();
+            base.OnResultExecuting(filterContext);
+        }
+
+        public override void OnResultExecuted(ResultExecutedContext filterContext)
+        {
+            var controllerName = (string)filterContext.RouteData.Values["controller"];
+            var actionName = (string)filterContext.RouteData.Values["action"];
+
+            swView.Start();
+            TimeSpan ts = swView.Elapsed;
+            writeLog.Log($"ViewTimer: {ts.ToString()} from {controllerName}/{actionName}");
+            base.OnResultExecuted(filterContext);
+        }
+
+
+    }
+}

@@ -12,9 +12,11 @@ using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result.Interface;
 using Infrastructure.Helper.Result;
 using Infrastructure.Helper.Log;
+using OpenData.ActionFilter;
 
 namespace OpenData.Controllers.Report.Student
 {
+    
     public class StatStudentController : ReportBaseController<StatStudentViewModel>
     {
         private readonly IStatStudentService _statStudentService;
@@ -40,7 +42,7 @@ namespace OpenData.Controllers.Report.Student
 
         public override IResult Initial(FormDataRequest Parameter)
         {
-            stopWatch.Start();
+            
             Result InitialResult = new Result();
             ///Check
             ///
