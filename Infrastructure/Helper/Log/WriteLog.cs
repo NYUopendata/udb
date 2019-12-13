@@ -1,6 +1,7 @@
 ﻿using Microsoft.DotNet.PlatformAbstractions;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -10,56 +11,65 @@ namespace Infrastructure.Helper.Log
 {
     public class WriteLog
     {
+        public bool isWrite { get; set; }
+
+       // private bool isWrite =Convert.ToBoolean( ConfigurationSettings.AppSettings["WriteLog"]);
         public void Log(string message, string path)
-        {
-            //static object lockLog = new object();
-            var lockLog = "";
-
-            DateTime date = DateTime.Now;
-
-            string todaytime = date.ToString("yyyy/MM/dd HH:mm:ss");
-            string today = date.ToString("yyy-MM-dd");
-
-            if (!Directory.Exists(path))
+        {          
+            if (isWrite)
             {
-                Directory.CreateDirectory(path);
-            }
+                var lockLog = "";
+                DateTime date = DateTime.Now;
+                string todaytime = date.ToString("yyyy/MM/dd HH:mm:ss");
+                string today = date.ToString("yyy-MM-dd");
+                //static object lockLog = new object();
+
+                if (!Directory.Exists(path))
+                {
+                    Directory.CreateDirectory(path);
+                }
 
 
-            //DownloadCout();
-           
-         
-            lock (lockLog)
-            {
-                //File.AppendAllText(@"H:\Log\" + "1" + ".txt", "\r\n" + todaytime + ":" + " " + " 下載:" + downloadcount);
-                System.IO.File.AppendAllText(path + @"\" + today + ".txt", "\r\n" + todaytime + ":" + message);
-            }
+                //DownloadCout();
+
+
+                lock (lockLog)
+                {
+                    //File.AppendAllText(@"H:\Log\" + "1" + ".txt", "\r\n" + todaytime + ":" + " " + " 下載:" + downloadcount);
+                    System.IO.File.AppendAllText(path + @"\" + today + ".txt", "\r\n" + todaytime + ":" + message);
+                }
+            }     
+
         }
 
         public void Log(string message)
-        {
-            //static object lockLog = new object();
-            var lockLog = "";
-
-            DateTime date = DateTime.Now;
-            string contentRootPath = ApplicationEnvironment.ApplicationBasePath;         
-            string todaytime = date.ToString("yyyy/MM/dd HH:mm:ss");
-            string today = date.ToString("yyy-MM-dd");
-            string path = contentRootPath + @"Log\";
-
-            if (!Directory.Exists(path))
+        {  
+            if (isWrite)
             {
-                Directory.CreateDirectory(path);
+                //static object lockLog = new object();
+                var lockLog = "";
+                DateTime date = DateTime.Now;
+                //string webpath = Server.MapPath("~/Temp");
+                string contentRootPath = ApplicationEnvironment.ApplicationBasePath;
+                string todaytime = date.ToString("yyyy/MM/dd HH:mm:ss");
+                string today = date.ToString("yyy-MM-dd");
+                string path = contentRootPath + @"Log\";
+
+                if (!Directory.Exists(path))
+                {
+                    Directory.CreateDirectory(path);
+                }
+                //DownloadCout();           
+
+                lock (lockLog)
+                {
+                    //File.AppendAllText(@"H:\Log\" + "1" + ".txt", "\r\n" + todaytime + ":" + " " + " 下載:" + downloadcount);
+                    System.IO.File.AppendAllText(path + @"\" + today + ".txt", "\r\n" + todaytime + ":" + message);
+                }
             }
-
-
-            //DownloadCout();           
-
-            lock (lockLog)
-            {
-                //File.AppendAllText(@"H:\Log\" + "1" + ".txt", "\r\n" + todaytime + ":" + " " + " 下載:" + downloadcount);
-                System.IO.File.AppendAllText(path + @"\" + today + ".txt", "\r\n" + todaytime + ":" + message);
-            }
+            
         }
+
+    
     }
 }

@@ -1,6 +1,7 @@
 ﻿using Infrastructure.Helper.Log;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Diagnostics;
 using System.Linq;
 using System.Web;
@@ -14,22 +15,22 @@ namespace OpenData.ActionFilter
         private Stopwatch swAction;
         private Stopwatch swView;
         WriteLog writeLog = new WriteLog();
-
+               
         public ActionTimeAttribute()
         {
             swAction = new Stopwatch();
             swView = new Stopwatch();
+            writeLog.isWrite = Convert.ToBoolean(ConfigurationSettings.AppSettings["WriteLog"]);
         }
         public override void OnActionExecuting(ActionExecutingContext filterContext)
         {
-
             swAction.Start();
             base.OnActionExecuting(filterContext);
         }
 
 
         public override void OnActionExecuted(ActionExecutedContext filterContext)
-        {
+        {           
             var controllerName = (string)filterContext.RouteData.Values["controller"];
             var actionName = (string)filterContext.RouteData.Values["action"];
 
