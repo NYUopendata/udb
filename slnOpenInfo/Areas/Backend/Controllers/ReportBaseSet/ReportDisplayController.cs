@@ -10,6 +10,8 @@ using System.Data.Entity;
 using IP_Web.Service.ReportBase.Interface;
 using Infrastructure.Helper.Result;
 using Infrastructure.WebExtension.Form;
+using Infrastructure.Helper.MemoryCache;
+using System.Collections.Generic;
 
 namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 {
@@ -68,6 +70,13 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;
+        }
+
+        public ActionResult Reset(FormDataRequest Parameter)
+        {
+            string reportId = _service.GetSingle(Parameter.PrimaryKey).REPORT_ID;
+            MemoryCache.Cache.Remove(reportId);
+            return RedirectToAction("Index", Parameter.PageNumber);
         }
 
         //[HttpPost]

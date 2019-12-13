@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Web;
 
 namespace Infrastructure.Helper.MemoryCache
@@ -37,6 +38,15 @@ namespace Infrastructure.Helper.MemoryCache
             return item;
         }
 
+        public void Remove(string cacheID)
+        {
+            if (string.IsNullOrEmpty(cacheID))
+                return;
+            HttpContext.Current.ClearError();
+            if (HttpContext.Current.Cache.Get(cacheID)!=null)
+                HttpContext.Current.Cache.Remove(cacheID);
+        }
+
         /// <summary>
         /// Sql指令
         /// </summary>
@@ -50,8 +60,7 @@ namespace Infrastructure.Helper.MemoryCache
             if (string.IsNullOrEmpty(Sql) && string.IsNullOrEmpty(cacheID))
                 return getItemCallback();
             HttpContext.Current.ClearError();
-            T item = HttpContext.Current.Cache.Get(cacheID) as T;
-            if (item == null)
+            if (!(HttpContext.Current.Cache.Get(cacheID) is T item))
             {
                 item = getItemCallback();
                 HttpContext.Current.Cache.Insert(cacheID, item);
@@ -76,16 +85,10 @@ namespace Infrastructure.Helper.MemoryCache
             if (string.IsNullOrEmpty(cacheID))
                 return getItemCallback();
             HttpContext.Current.ClearError();
-            T item = HttpContext.Current.Cache.Get(cacheID) as T;
-            if (item == null)
+            if (!(HttpContext.Current.Cache.Get(cacheID) is T item))
             {
                 item = getItemCallback();
-                HttpContext.Current.Cache.Insert(cacheID, item, null, System.Web.Caching.Cache.NoAbsoluteExpiration, TimeSpan.FromDays(1), System.Web.Caching.CacheItemPriority.High, null);
-            }
-            else
-            {
-                //HttpContext.Current.Cache.Remove(cacheID);
-                //Set<T>(cacheID, getItemCallback);
+                Set<T>(cacheID, getItemCallback);
             }
             return item;
         }

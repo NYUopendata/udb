@@ -96,7 +96,7 @@ namespace IP_Web.Domain.Service.Report
         public IEnumerable<TViewModel> AddCondition(Expression<Func<TViewModel, bool>> Column)
         {
             if (_FilterResult is null)
-                _FilterResult = GetAllbyMemory(Repository.GetType().ToString(), null);
+                _FilterResult = GetAllbyMemory(Repository.GetType().ToString().Split('.').Last(), null);
             _FilterResult = _FilterResult.AsQueryable().Where(Column).ToList();
             return _FilterResult;
         }
