@@ -33,9 +33,9 @@
 
             <div class="panel-group">
                 <div class="panel panel-default margin">
-                    @*<div class="panel-heading">
+                    <div class="panel-heading">
                             <h3 class="panel-title">@Model.Entity.REPORT_NAME</h3>
-                        </div>*@
+                        </div>
                     <div class="panel-body">
                         @using (Html.BeginForm())
                         {
@@ -66,6 +66,9 @@
         </div>
         <div id="Detail" class="tab-pane fade">
             <div class="panel panel-default margin">
+                <div class="panel-heading">
+                    <h3 class="panel-title">@Model.Entity.REPORT_NAME</h3>
+                </div>
                 <div class="row margin panel-body" id="replacetarget">
                     @{Html.RenderAction("Read", Model.Entity.REPORT_ID, new { Area = "", FilterParameters = jsonParameter });}
                 </div>
