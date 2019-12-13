@@ -172,7 +172,7 @@ namespace OpenData.Controllers.ReportBase
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
             Result systemResult = BeforeAddorUpdate(Parameter);
-            if (!systemResult.Success || systemResult.InnerResults.Count > 0)
+            if (!systemResult.Success)
             {
                 return PartialView("_MessageBox", systemResult);
             }

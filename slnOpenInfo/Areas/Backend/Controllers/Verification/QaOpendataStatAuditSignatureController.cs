@@ -183,9 +183,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             ///Check
             BeforeAddorUpdateResult = CheckFinishStatus();
 
-            if (BeforeAddorUpdateResult.InnerResults.Count == 0)
-                BeforeAddorUpdateResult.Success = true;
-            else
+            if (!BeforeAddorUpdateResult.Success)
                 return BeforeAddorUpdateResult;
 
             var comboPeriod = ContextManager.GetObjectSet(new SYS_B_PERIOD(), ContextManager.DataAccessIP)
