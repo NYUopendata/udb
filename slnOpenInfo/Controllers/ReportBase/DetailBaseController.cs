@@ -106,8 +106,6 @@ namespace OpenData.Controllers.ReportBase
             if (AfterConfirm(obj, FormMode.AddNew).Success)
             {
                 IResult addRestult = ServiceAddNewCommit(obj);
-                if (addRestult.InnerResults.Any(r => r.Success.Equals(true)))
-                {
                     RouteData routeData = new RouteData();
                     routeData.Values.Add("PrimaryKey", GetMasterKey(obj));
                     string url = string.Empty;
@@ -115,18 +113,9 @@ namespace OpenData.Controllers.ReportBase
                         url = Url.Action("Index", MasterControllerName, new { PageNumber = 1, PageSize = 10 });
                     else
                         url = Url.Action("Index", FormModel.ControllerName, new { Parameter.PrimaryKey });
-
                     string messageUrl = Url.Action("_MessageBox", FormModel.ControllerName, new { Result = addRestult });
                     TempData["Restult"] = addRestult;
-                    return Json(new { success = true, RedirectToMaster = RedirectToMasterForm, url, target = string.Format("{0}{1}", FormModel.DisplayForm, "replacetarget"), messageUrl });
-                }
-                else
-                {
-                    BeforeAddorUpdate(Parameter);
-                    result.Success = addRestult.Success;
-                    result.InnerResults.Add(addRestult);
-                    return PartialView(FormModel.AddNewForm, obj);
-                }
+                    return Json(new { success = true, RedirectToMaster = RedirectToMasterForm, url, target =$"{FormModel.DisplayForm}replacetarget", messageUrl });
             }
             else
             {
@@ -136,9 +125,9 @@ namespace OpenData.Controllers.ReportBase
                 string messageUrl = Url.Action("_MessageBox", FormModel.ControllerName, new { Result = result });
                 url = Url.Action("Index", FormModel.ControllerName, new { Parameter.PrimaryKey });
                 TempData["Restult"] = result;
-                return Json(new { success = false, RedirectToMaster = RedirectToMasterForm, url, target = string.Format("{0}{1}", FormModel.DisplayForm, "replacetarget"), messageUrl });
-                //return PartialView(FormModel.AddNewForm, obj);
-            }
+                return Json(new { success = false, RedirectToMaster = RedirectToMasterForm, url, target =$"{FormModel.DisplayForm}replacetarget", messageUrl });
+                    //return PartialView(FormModel.AddNewForm, obj);
+                }
         }
 
         public virtual PartialViewResult _MessageBox(IResult Result)
