@@ -33,16 +33,24 @@ namespace OpenData.ActionFilter
         {           
             var controllerName = (string)filterContext.RouteData.Values["controller"];
             var actionName = (string)filterContext.RouteData.Values["action"];
-
+            var user = HttpContext.Current.User.Identity.Name;
+            var ipAddress = HttpContext.Current.Request.UserHostAddress;
+            var context = HttpContext.Current.Request;
             swAction.Stop();
             TimeSpan ts = swAction.Elapsed;
             swAction.Reset();
 
-            writeLog.Log($"ActionTimer: {ts.ToString()} from {controllerName}/{actionName}");
+            //writeLog.Log($"ActionTimer: {ts.ToString()} from {controllerName}/{actionName}");
 
-            var httpContext = filterContext.HttpContext;
-            var response = httpContext.Response;
-            response.AddHeader("X-Stopwatch", ts.ToString());
+            if (HttpContext.Current.User.Identity.IsAuthenticated)
+                
+                writeLog.Log($"IP：{ipAddress}|| User：{user}|| Controller/Act： {controllerName}/{actionName}  || ActionTimer: {ts.Seconds.ToString()}s ");
+            else
+                writeLog.Log($"IP：{ipAddress}|| Controller/Act： {controllerName}/{actionName} || ActionTimer: {ts.Seconds.ToString()}s ");
+
+            //var httpContext = filterContext.HttpContext;
+            //var response = httpContext.Response;
+            //response.AddHeader("X-Stopwatch", ts.ToString());          
 
             base.OnActionExecuted(filterContext);   
         }
@@ -57,10 +65,17 @@ namespace OpenData.ActionFilter
         {
             var controllerName = (string)filterContext.RouteData.Values["controller"];
             var actionName = (string)filterContext.RouteData.Values["action"];
+            var user = HttpContext.Current.User.Identity.Name;    
+            var ipAddress = HttpContext.Current.Request.UserHostAddress;
+                       
 
             swView.Start();
             TimeSpan ts = swView.Elapsed;
-            writeLog.Log($"ViewTimer: {ts.ToString()} from {controllerName}/{actionName}");
+            if(HttpContext.Current.User.Identity.IsAuthenticated)
+                writeLog.Log($"IP：{ipAddress}|| User：{user}|| Controller/Act： {controllerName}/{actionName}  || ViewTimer: {ts.Seconds.ToString()}s");
+            else
+                writeLog.Log($"IP：{ipAddress}|| Controller/Act： {controllerName}/{actionName}  || ViewTimer: {ts.Seconds.ToString()}s");
+          
             base.OnResultExecuted(filterContext);
         }
 
