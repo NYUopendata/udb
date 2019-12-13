@@ -24,7 +24,7 @@ using Infrastructure.Helper.Result.Interface;
 
 namespace OpenData.Controllers.ReportBase
 {
-    //[ActionTimeAttribute]
+    [ActionTimeAttribute]
     public abstract class ReportBaseController<TViewModel> : Controller, IBaseController<TViewModel>, IReportFormAction<TViewModel>
         //, IFilterFormInfo
             where TViewModel : class

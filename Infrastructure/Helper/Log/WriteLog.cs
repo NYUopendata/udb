@@ -50,7 +50,8 @@ namespace Infrastructure.Helper.Log
                 var lockLog = "";
                 DateTime date = DateTime.Now;
                 //string webpath = Server.MapPath("~/Temp");
-                string contentRootPath = ApplicationEnvironment.ApplicationBasePath;
+
+                string contentRootPath = contentRootPath = AppDomain.CurrentDomain.BaseDirectory;
                 string todaytime = date.ToString("yyyy/MM/dd HH:mm:ss");
                 string today = date.ToString("yyy-MM-dd");
                 string path = contentRootPath + @"Log\";
