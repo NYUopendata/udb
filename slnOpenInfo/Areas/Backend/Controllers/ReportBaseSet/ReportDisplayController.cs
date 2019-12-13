@@ -72,7 +72,7 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
             return InitialResult;
         }
 
-        public ActionResult Reset(FormDataRequest Parameter)
+        public ActionResult RemoveCache(FormDataRequest Parameter)
         {
             string reportId = _service.GetSingle(Parameter.PrimaryKey).REPORT_ID;
             MemoryCache.Cache.Remove(reportId);

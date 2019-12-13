@@ -84,7 +84,7 @@
                 </td>
                 <td>
                     <div class="pull-right">
-                        @Html.NoEncodeActionLink("<span class=glyphicon glyphicon-trash'>清除暫存</span>", "Reset", "Reset", Model.ControllerName
+                        @Html.NoEncodeActionLink("<span class=glyphicon glyphicon-trash'>清除暫存</span>", "RemoveCache", "RemoveCache", Model.ControllerName
 , routeValues: new FormDataRequest { PrimaryKey = item.REPORT_DISPLAY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
 , htmlAttributes: new { @class = "btn btn-danger"  })
 
