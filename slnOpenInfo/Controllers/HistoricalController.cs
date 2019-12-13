@@ -8,6 +8,7 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers
 {
+    [ActionTimeAttribute]
     public class HistoricalController : Controller
     {
         // GET: Historical

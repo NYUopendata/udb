@@ -24,6 +24,7 @@ namespace OpenData.Controllers.ReportBase
 {
     [SessionExpireFilter]
     [CreateMenu]
+    [ActionTimeAttribute]
     public abstract class MasterBaseController<M, T, E> : Controller, IBaseController<M, T, E>, IFormAction<M>, IFormInfo
     where T : class
     {

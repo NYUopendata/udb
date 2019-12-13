@@ -17,10 +17,12 @@ using System.Web.Mvc;
 using Infrastructure.UI.Pagination;
 using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result;
+using OpenData.ActionFilter;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
 {
     [Authorize]
+    [ActionTimeAttribute]
     public class QaOpendataStatAuditSignatureController : MasterBaseController<QaOpendataStatAuditSignatureViewModel, QA_OPENDATA_STAT_AUDIT_SIGNATURE, IQaOpendataStatAuditSignature>
     {
         private readonly IQaOpenDataCurrentStatusService _qaOpenDataCurrentStatusService;

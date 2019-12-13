@@ -21,10 +21,12 @@ using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result.Interface;
 using Infrastructure.WebExtension.ActionFilter;
 using Infrastructure.WebExtension.Form.FormModel.Interface;
+using OpenData.ActionFilter;
 
 namespace OpenData.Controllers.ReportBase
 {
     [SessionExpireFilter]
+    [ActionTimeAttribute]
     public abstract class DetailBaseController<M, T, E> : Controller, IBaseController<M, T, E>, IFormAction<M>, IFormMasterDetail, IDetailFormAction
     where T : class
         where E : IRepository<T>
