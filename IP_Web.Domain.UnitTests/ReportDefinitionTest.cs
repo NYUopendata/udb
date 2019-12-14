@@ -3,12 +3,12 @@ using Xunit;
 
 namespace IP_Web.Domain.UnitTests
 {
-    public class UnitTest1
+    public class ReportDefinitionTest
     {
         [Fact]
         public void Test1()
         {
-            Create
+
         }
     }
 }

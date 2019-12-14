@@ -120,7 +120,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenInfoUnitTest", "OpenInf
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenInfoIntegrationTest", "OpenInfoIntegrationTest\OpenInfoIntegrationTest.csproj", "{AF0860DC-AE67-490B-A3B1-3B5D3FAED07B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IP_Web.Domain.UnitTests", "IP_Web.Domain.UnitTests\IP_Web.Domain.UnitTests.csproj", "{0DE3F1EF-3C23-415A-BF81-144C45CBB272}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IP_Web.Domain.UnitTests", "IP_Web.Domain.UnitTests\IP_Web.Domain.UnitTests.csproj", "{0DE3F1EF-3C23-415A-BF81-144C45CBB272}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -758,6 +758,7 @@ Global
 		{9932BAC1-FB07-4231-BA50-E9D34A795656} = {F70DA477-933A-443D-846B-D368F17FC880}
 		{8FFE6B72-1C55-4995-8B2F-6D9900B41F61} = {A92215A0-1038-446F-8854-252F74C49597}
 		{AF0860DC-AE67-490B-A3B1-3B5D3FAED07B} = {A92215A0-1038-446F-8854-252F74C49597}
+		{0DE3F1EF-3C23-415A-BF81-144C45CBB272} = {A92215A0-1038-446F-8854-252F74C49597}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {FC95A5E8-C780-49E9-B349-88F5FD27C6B1}
