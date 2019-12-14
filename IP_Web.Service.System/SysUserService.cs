@@ -216,7 +216,7 @@ namespace IP_Web.Service.System
             {
                 JobTitle = User.JOB_TITLE,
                 Name = User.USER_NAME,
-                Subject = "資訊公開之教11 重新調整數值公布事宜",
+                Subject = "資訊公開之教9 重新調整數值公布事宜",
                 Account = User.USER_ID,
                 Email = User.E_MAIL
             })
