@@ -56,9 +56,9 @@ namespace OpenData.Areas.Backend.Controllers.Verification
 
         public ActionResult SendUndoNotify(string UniversityId)
         {
-            //IQaOpenDataCurrentStatusService OpenDataCurrentStatus = Service as IQaOpenDataCurrentStatusService;
+            string userKey = User.GetUserKey();
             result = _qaOpenDataCurrentStatusService.SendUndoReportNotify(UniversityId);
-            if (result.InnerResults.Any(x => x.Messages.Equals("寄送成功")))
+            if (result.InnerResults.Any(x => x.Messages=="寄送成功"))
             {
                 AddAuditNotifyTimes(UniversityId);
             }
@@ -66,7 +66,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             {
                 TempData["Restult"] = result;
                 string messageUrl = Url.Action("_MessageBox", ControllerName, new { Result = result });
-                return Json(new { success = false, target = string.Format("{0}{1}", DisplayForm, "replacetarget"), messageUrl });
+                return Json(new { success = false, target =$"{DisplayForm}{"replacetarget"}", messageUrl });
             }
             return View("_QaOpenDataCurrentStatusList", FormModel);
         }
@@ -75,12 +75,12 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         {
             ISysSequenceService Sequence = new SysSequenceService();
             ISysPeriodService Period = new SysPeriodService();
-            QaOpenDataCurrentStatusViewModel TargetCurrentStatusObj = Service.GetSingle(x => x.STAT_UNIVERSITY_ID.Equals(UniversityId));
+            QaOpenDataCurrentStatusViewModel TargetCurrentStatusObj = Service.GetSingle(x => x.STAT_UNIVERSITY_ID==UniversityId);
             QaOpenDataStatAuditNotifyService AuditNotifyService = new QaOpenDataStatAuditNotifyService();
             QaOpenDataStatAuditNotifyViewModel AuditNotify = new QaOpenDataStatAuditNotifyViewModel();
-            if (AuditNotifyService.GetAll().Any(x => x.UNIVERSTIY_KEY.Equals(TargetCurrentStatusObj.UNIVERSITY_KEY)))
+            if (AuditNotifyService.GetAll().Any(x => x.UNIVERSTIY_KEY==TargetCurrentStatusObj.UNIVERSITY_KEY))
             {
-                AuditNotify = AuditNotifyService.GetSingle(x => x.UNIVERSTIY_KEY.Equals(TargetCurrentStatusObj.UNIVERSITY_KEY));
+                AuditNotify = AuditNotifyService.GetSingle(x => x.UNIVERSTIY_KEY==TargetCurrentStatusObj.UNIVERSITY_KEY);
                 AuditNotify.AUDIT_NOTIFY_SERIAL_KEY = AuditNotify.AUDIT_NOTIFY_SERIAL_KEY + 1;
                 AuditNotify.NOTIFY_COUNT = AuditNotify.NOTIFY_COUNT + 1;
                 AuditNotify.TRX_MODE = FormMode.Modify.ToString();

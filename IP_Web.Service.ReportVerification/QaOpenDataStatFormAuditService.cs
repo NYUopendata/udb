@@ -21,14 +21,18 @@ namespace IP_Web.Service.ReportVerification
         private int _UndoReportListCount { get; set; }
         public int UndoReportListCount => _UndoReportListCount;
 
-        public QaOpenDataStatFormAuditService()
-            : this(new QaOpenDataStatAuditForm(), new QaOpenDataStatFormLog())
-        {
-        }
+        private readonly IQaOpenDataStatAuditResult _auditResult;
 
-        public QaOpenDataStatFormAuditService(IQaOpenDataStatAuditForm obj, IQaOpenDataStatFormLog log)
+        //public QaOpenDataStatFormAuditService()
+        //    : this(new QaOpenDataStatAuditForm(), new QaOpenDataStatFormLog())
+        //{
+        //}
+
+        public QaOpenDataStatFormAuditService(IQaOpenDataStatAuditForm obj, IQaOpenDataStatFormLog log, IQaOpenDataStatAuditResult auditResult)
             : base(obj, log)
-        { }
+        {
+            _auditResult = auditResult;
+        }
 
         public override IResult Validation(QaOpenDataStatFormAuditViewModel entity)
         {
@@ -55,7 +59,9 @@ namespace IP_Web.Service.ReportVerification
                              USER_KEY = x.USER_KEY,
                              FORM_KEY = x.REPORT_DISPLAY_KEY,
                              REPORT_ID = x.REPORT_ID,
+                             UNIVERSITY_ID=x.ORGAN_ID,
                              REPORT_SEQ = x.REPORT_SEQ,
+                             CHECK_STATUS=x.CHECK_STATUS,
                              GROUP_SEQ = x.GROUP_SEQ,
                              REPORT_NAME = x.REPORT_NAME,
                              ACTIVE = x.ACTIVE,
@@ -131,14 +137,12 @@ namespace IP_Web.Service.ReportVerification
         public string CreateUndoReportContent(string UnitId)
         {
             List<string> UndoReportList = new List<string>();
-            IEnumerable<QaOpenDataStatFormAuditViewModel> ReportList = GetAll(x => x.CHECK_STATUS.Equals("Processing"));
-            ReportList = ReportList.Where(x => x.UNIVERSITY_ID.Equals(UnitId)).Where(x => x.AuditResult.Count().Equals(0)).ToList();
+            string userKey = GetAll().Where(x => x.UNIVERSITY_ID == UnitId).FirstOrDefault().USER_KEY;
+            IEnumerable<QaOpenDataStatFormAuditViewModel> ReportList = GetProcessingAuditForm(userKey);
+            ReportList = ReportList.Where(x => x.AuditResult.Count().Equals(0)&& x.SECTION=="First").ToList();
             _UndoReportListCount = ReportList.Count();
-            foreach (QaOpenDataStatFormAuditViewModel UndoReport in ReportList)
-            {
-                UndoReportList.Add($"<tr><td>{UndoReport.REPORT_NAME}</td></tr>");
-            }
-            return $"<table><tbody>{string.Join("", UndoReportList.ToArray())}</tbody></table>";
+            string reportListContent=ReportList.Select(x=>x.REPORT_NAME).Aggregate((current, next) => $"<tr><td>{current}</td></tr>"+ $"<tr><td>{next}</td></tr>").Trim();
+            return $"<table><tbody>{reportListContent}</tbody></table>";
         }
 
         public List<QaOpenDataStatFormAuditViewModel> GetProcessingAuditForm(string UserKey)

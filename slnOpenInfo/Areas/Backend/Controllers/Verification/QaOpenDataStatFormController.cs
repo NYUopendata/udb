@@ -97,13 +97,13 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             ///Check
 
             var comboPeriod = ContextManager.GetObjectSet(new SYS_B_PERIOD(), ContextManager.DataAccessIP)
-           .Where(x => x.ACTIVE.Equals("Y"))
+           .Where(x => x.ACTIVE=="Y")
           .Select(x => new { x.RPT_SEQ, x.PERIOD_KEY, PERIOD_NAME = x.YEAR + "-" + x.SEMESTER })
           .OrderBy(x => x.RPT_SEQ).AsNoTracking().ToList();
             ViewBag.ComboPeriod = new SelectList(comboPeriod, "PERIOD_KEY", "PERIOD_NAME");
             string[] displayType = { "Current", "Test" };
             var comboReport = ContextManager.GetObjectSet(new SBR_REPORT_DISPLAY(), ContextManager.DataAccessIP)
-            .Where(x => x.ACTIVE.Equals("Y") && displayType.Contains(x.DISPLAY_ON_OPENDATA))
+            .Where(x => x.ACTIVE=="Y" && displayType.Contains(x.DISPLAY_ON_OPENDATA))
            .Select(x => new
            { x.RPT_SEQ, FORM_KEY = x.REPORT_DISPLAY_KEY, FORM_NAME = x.REPORT_NAME })
            .OrderBy(x => x.RPT_SEQ).AsNoTracking().ToList();
@@ -165,7 +165,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
 
         public ActionResult Close(FormDataRequest Parameter)
         {
-            QaOpenDataStatFormAuditViewModel targetObject = _qaOpenDataStatFormAuditService.GetSingle(x => x.QA_OPENDATA_STAT_KEY.Equals(Parameter.PrimaryKey));
+            QaOpenDataStatFormAuditViewModel targetObject = _qaOpenDataStatFormAuditService.GetSingle(x => x.QA_OPENDATA_STAT_KEY==Parameter.PrimaryKey);
             targetObject.CHECK_STATUS = "Finished";
             targetObject.TRX_MODE = FormMode.Modify.ToString();
             targetObject.LOCAL_HOST_IP = Request.UserHostAddress;

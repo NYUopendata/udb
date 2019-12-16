@@ -87,6 +87,8 @@ namespace OpenData
             container.RegisterType<IQaOpenDataCurrentStatus, QaOpenDataCurrentStatus>(TypeLifetime.Scoped);
             
             container.RegisterType<IQaOpenDataCurrentStatusService, QaOpenDataCurrentStatusService>(TypeLifetime.Scoped);
+            container.RegisterType<IQaOpenDataStatAuditResult, QaOpenDataStatAuditResult>(TypeLifetime.Scoped);
+            container.RegisterType<IQaOpenDataStatAuditResultLog, QaOpenDataStatAuditResultLog>(TypeLifetime.Scoped);
             container.RegisterType<IQaOpenDataStatAuditResultService, QaOpenDataStatAuditResultService>(TypeLifetime.Scoped);
             container.RegisterType<IQaOpendataStatAuditSignatureService, QaOpendataStatAuditSignatureService>(TypeLifetime.Scoped);
 

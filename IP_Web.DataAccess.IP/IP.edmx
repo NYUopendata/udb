@@ -2279,9 +2279,9 @@
             <PropertyRef Name="SEMESTER" />
             <PropertyRef Name="USER_KEY" />
             <PropertyRef Name="REPORT_DISPLAY_KEY" />
+            <PropertyRef Name="REPORT_NAME" />
             <PropertyRef Name="REPORT_SEQ" />
             <PropertyRef Name="GROUP_SEQ" />
-            <PropertyRef Name="REPORT_NAME" />
           </Key>
           <Property Name="RPT_SEQ" Type="int" Nullable="false" />
           <Property Name="QA_OPENDATA_STAT_KEY" Type="nvarchar" MaxLength="12" Nullable="false" />
@@ -2292,11 +2292,13 @@
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="SEMESTER" Type="int" Nullable="false" />
           <Property Name="USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="ORGAN_ID" Type="varchar" MaxLength="8" />
           <Property Name="REPORT_DISPLAY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="REPORT_ID" Type="varchar" MaxLength="100" />
+          <Property Name="REPORT_NAME" Type="varchar" MaxLength="120" Nullable="false" />
+          <Property Name="CHECK_STATUS" Type="nvarchar" MaxLength="15" />
           <Property Name="REPORT_SEQ" Type="int" Nullable="false" />
           <Property Name="GROUP_SEQ" Type="int" Nullable="false" />
-          <Property Name="REPORT_NAME" Type="varchar" MaxLength="120" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
 警告 6002: 資料表/檢視 'IP_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_AUDIT_RESULT' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
@@ -2553,11 +2555,13 @@
     [QA_OPENDATA_STAT_AUDIT_FORM_VIEW].[YEAR] AS [YEAR], 
     [QA_OPENDATA_STAT_AUDIT_FORM_VIEW].[SEMESTER] AS [SEMESTER], 
     [QA_OPENDATA_STAT_AUDIT_FORM_VIEW].[USER_KEY] AS [USER_KEY], 
+    [QA_OPENDATA_STAT_AUDIT_FORM_VIEW].[ORGAN_ID] AS [ORGAN_ID], 
     [QA_OPENDATA_STAT_AUDIT_FORM_VIEW].[REPORT_DISPLAY_KEY] AS [REPORT_DISPLAY_KEY], 
     [QA_OPENDATA_STAT_AUDIT_FORM_VIEW].[REPORT_ID] AS [REPORT_ID], 
+    [QA_OPENDATA_STAT_AUDIT_FORM_VIEW].[REPORT_NAME] AS [REPORT_NAME], 
+    [QA_OPENDATA_STAT_AUDIT_FORM_VIEW].[CHECK_STATUS] AS [CHECK_STATUS], 
     [QA_OPENDATA_STAT_AUDIT_FORM_VIEW].[REPORT_SEQ] AS [REPORT_SEQ], 
-    [QA_OPENDATA_STAT_AUDIT_FORM_VIEW].[GROUP_SEQ] AS [GROUP_SEQ], 
-    [QA_OPENDATA_STAT_AUDIT_FORM_VIEW].[REPORT_NAME] AS [REPORT_NAME]
+    [QA_OPENDATA_STAT_AUDIT_FORM_VIEW].[GROUP_SEQ] AS [GROUP_SEQ]
     FROM [dbo].[QA_OPENDATA_STAT_AUDIT_FORM_VIEW] AS [QA_OPENDATA_STAT_AUDIT_FORM_VIEW]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="QA_OPENDATA_STAT_FORM_AUDIT_RESULT" EntityType="Self.QA_OPENDATA_STAT_FORM_AUDIT_RESULT" store:Type="Views" store:Schema="dbo">
@@ -5142,6 +5146,8 @@
           <Property Name="REPORT_NAME" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
           <Property Name="SECTION" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
+          <Property Name="ORGAN_ID" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="CHECK_STATUS" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -7565,6 +7571,8 @@
           <EntitySetMapping Name="QA_OPENDATA_STAT_AUDIT_FORM_VIEW">
             <EntityTypeMapping TypeName="IPModel.QA_OPENDATA_STAT_AUDIT_FORM_VIEW">
               <MappingFragment StoreEntitySet="QA_OPENDATA_STAT_AUDIT_FORM_VIEW">
+                <ScalarProperty Name="CHECK_STATUS" ColumnName="CHECK_STATUS" />
+                <ScalarProperty Name="ORGAN_ID" ColumnName="ORGAN_ID" />
                 <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
                 <ScalarProperty Name="SECTION" ColumnName="SECTION" />
                 <ScalarProperty Name="REPORT_NAME" ColumnName="REPORT_NAME" />

@@ -28,5 +28,7 @@ namespace IP_Web.DataAccess.IP
         public string REPORT_NAME { get; set; }
         public string SECTION { get; set; }
         public string ACTIVE { get; set; }
+        public string ORGAN_ID { get; set; }
+        public string CHECK_STATUS { get; set; }
     }
 }

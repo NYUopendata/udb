@@ -13,17 +13,14 @@ using System.Text;
 using System.Threading.Tasks;
 using Infrastructure.Helper.Result;
 using Infrastructure.Helper.Result.Interface;
+using IP_Web.Domain.ReportVerification.Interface;
 
 namespace IP_Web.Service.ReportVerification
 {
     public class QaOpenDataStatAuditResultService : ServiceBase<QaOpenDataStatAuditResultViewModel, QA_OPENDATA_STAT_AUDIT_RESULT, QaOpenDataStatAuditResult, QA_OPENDATA_STAT_AUDIT_RESULT_LOG>, IQaOpenDataStatAuditResultService
     {
-        public QaOpenDataStatAuditResultService()
-            : this(new QaOpenDataStatAuditResult(), new QaOpenDataStatAuditResultLog())
-        {
-        }
 
-        public QaOpenDataStatAuditResultService(QaOpenDataStatAuditResult obj, QaOpenDataStatAuditResultLog log)
+        public QaOpenDataStatAuditResultService(IQaOpenDataStatAuditResult obj, IQaOpenDataStatAuditResultLog log)
             : base(obj, log)
         { }
 
