@@ -221,7 +221,7 @@ namespace ImportExcel.OpenData
             ,N'{obj.FEATURES}',N'{obj.WEB_SITE}'
 ,'{obj.NEW_STUDENT_ALLOWED_COUNT}','{obj.KEEP_QUALIFICATION_COUNT}'
 ,'{ obj.REGISTER_COUNT}','{ obj.REGISTER_PERCENT}'
-            ,'{'Y'}','{'N'}','{DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")}'
+            ,'{'Y'}','{'-'}','{DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")}'
             ,'{"Robot"}','{1}')";
             return ExecuteSql;
         }

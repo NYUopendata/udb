@@ -237,6 +237,12 @@ namespace Infrastructure.Helper.Extension
 
         private string AlreadyGeneratedString { get; set; }
 
+        private Dictionary<string, string> replaceList;
+        public  HtmlDecoder()
+        {
+            replaceList = new Dictionary<string, string>();
+        }
+
         public string HtmlDecodeCorrectString(string Param)
         {
             string DecodeString = string.Empty;
@@ -250,8 +256,13 @@ namespace Infrastructure.Helper.Extension
                 DecodeString = HttpUtility.HtmlDecode(match.Value);
                 AlreadyGeneratedString = PrepareGenerateString.Replace(match.Value, DecodeString);
                 PrepareGenerateString = AlreadyGeneratedString;
+                if (!replaceList.ContainsKey(match.Value))
+                    replaceList.Add(match.Value, DecodeString);
+
             }
-            return AlreadyGeneratedString;
+            if(replaceList.Count>0)
+                Console.WriteLine(String.Join(", ", replaceList.Select(kvp => $"origen word：{kvp.Key}；replace word：{kvp.Value}")));
+            return PrepareGenerateString;
         }
     }
 }
