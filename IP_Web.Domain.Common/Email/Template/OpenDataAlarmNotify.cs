@@ -36,15 +36,10 @@ namespace IP_Web.Domain.Common.Email.Template
 <table>
     <tr>
         <td style = {'"'}text-indent: 2em;{'"'}>
-                有關「教 9. 私立學校編制內專任教師平均支給數額與公立學校給數額比較表 (校)」欄位「編制內專任教師支給數額之平均支給數額」
-，原提供數據「僅呈現學術研究加給部分」，爰重新提供加計學校聘任「編制內」【包括一般教師、專業技術人員與專業及技術教師】
-各聘任職級之【教授；副教授；助理教授；講師(聘書職級)】本薪最低一級數額，請貴校儘速逕至「大專校院資訊公開平臺」下載更新後數據確認，
-完成資料下載及數據檢核者，請以「電子郵件」寄至kt0711@mail.moe.gov.tw信箱，並回復「已收到數據更新通知並重新檢核數據無誤」。
+                {EmailErrorMessage.SirdCollegeGrandPeopleErrorContent}
         </td>
     </tr>
 </table>
-<br />
-<p>如有疑義，請洽02-77366347教育部郭小姐。</p>
 <br/>
 <p style ={'"'}margin-left:0px{'"'}>大專校院校務資訊公開作業小組 敬上</p>
 <table style ={'"'}float:left{'"'}>
