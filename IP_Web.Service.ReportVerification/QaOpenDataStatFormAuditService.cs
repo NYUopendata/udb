@@ -149,10 +149,12 @@ namespace IP_Web.Service.ReportVerification
         {
             IEnumerable<QA_OPENDATA_STAT_AUDIT_RESULT> auditResult;
             IEnumerable<SBR_REPORT_DISPLAY_CONTACT> reportContact;
+            IEnumerable<SBRD_UNIVERSITY_MTL> universityMtl;
             using (IPEntities db = (IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))
             {
                 auditResult = db.QA_OPENDATA_STAT_AUDIT_RESULT.ToList();
                 reportContact = db.SBR_REPORT_DISPLAY_CONTACT.ToList();
+                universityMtl = db.SBRD_UNIVERSITY_MTL.Where(x=>x.UNIVERSITY_STATE=="Current").ToList();
             }
             List<QaOpenDataStatFormAuditViewModel> Result = ReadData().Where(x => x.USER_KEY.Equals(UserKey)).ToList();
             foreach (var item in Result)
@@ -160,6 +162,8 @@ namespace IP_Web.Service.ReportVerification
                 item.ReportContact = reportContact.Where(x => x.REPORT_DISPLAY_KEY.Equals(item.FORM_KEY)).ToList();
                 item.AuditResult = auditResult.Where(x => x.QA_OPENDATA_STAT_KEY.Equals(item.QA_OPENDATA_STAT_KEY) && x.TRX_USER_KEY.Equals(UserKey)).Select(x => new AuditResult
                 {
+                    UniversityId= item.UNIVERSITY_ID,
+                    UniversityName= universityMtl.Where(university=> university.STAT_UNIVERSITY_ID== item.UNIVERSITY_ID).FirstOrDefault().UNIVERSITY_CHT_NAME,
                     QaOpenDataStatReportKey = x.QA_OPENDATA_STAT_KEY,
                     ErrorId = x.ERROR_ID,
                     Comment = x.COMMENT
