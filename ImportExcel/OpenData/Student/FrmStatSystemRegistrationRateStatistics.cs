@@ -1,5 +1,6 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
+using Infrastructure.Helper.Extension;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -141,7 +142,7 @@ namespace ImportExcel.OpenData
                     }
                     if (HeaderValue.Trim() == "各學制招生特色說明")
                     {
-                        objRequirement.FEATURES = cellValue.ToString();
+                        objRequirement.FEATURES = cellValue.ToString().HtmlDecodeGenerateCorrectWord();
                     }
                     if (HeaderValue.Trim() == "招生特色說明資訊網")
                     {
