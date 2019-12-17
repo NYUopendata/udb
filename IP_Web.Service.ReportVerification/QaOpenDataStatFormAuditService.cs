@@ -141,7 +141,12 @@ namespace IP_Web.Service.ReportVerification
             IEnumerable<QaOpenDataStatFormAuditViewModel> ReportList = GetProcessingAuditForm(userKey);
             ReportList = ReportList.Where(x => x.AuditResult.Count().Equals(0)&& x.SECTION=="First").ToList();
             _UndoReportListCount = ReportList.Count();
-            string reportListContent=ReportList.Select(x=>x.REPORT_NAME).Aggregate((current, next) => $"<tr><td>{current}</td></tr>"+ $"<tr><td>{next}</td></tr>").Trim();
+            string reportListContent = "";
+            if (_UndoReportListCount > 0)
+            {
+                reportListContent = ReportList.Select(x => x.REPORT_NAME).Aggregate((current, next) => $"<tr><td>{current}</td></tr>" + $"<tr><td>{next}</td></tr>").Trim();
+            }
+            
             return $"<table><tbody>{reportListContent}</tbody></table>";
         }
 
