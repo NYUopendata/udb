@@ -50,11 +50,13 @@ namespace ExportExcel
 
 			};
 
-			//var Exportpath = @"\\140.125.235.232\OpenInfo\整合平台暨一覽表\★整合平台行政相關資料\資訊公開\107年度\107.10期核章總表(更新時間：20181219)\10702";
-			var Exportpath = @"H:\Export";
-			var Logpath = @"H:\Log";
+            //var Exportpath = @"\\140.125.235.232\OpenInfo\整合平台暨一覽表\★整合平台行政相關資料\資訊公開\107年度\107.10期核章總表(更新時間：20181219)\10702";
+            var Exportpath = @"\\140.125.235.232\OpenInfo\03_每年檢核用\核章總表\2019";
+            var Logpath = @"\\140.125.235.232\OpenInfo\03_每年檢核用\核章總表\Log";
+            //var Exportpath = @"H:\Export";
+            //var Logpath = @"H:\Log";
 
-			var FilterData = (from a in IpDb.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT
+            var FilterData = (from a in IpDb.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT
 								  //select a
 							  select new
 							  {
