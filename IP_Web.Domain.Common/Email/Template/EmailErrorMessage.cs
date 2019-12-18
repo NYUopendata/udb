@@ -8,7 +8,22 @@ namespace IP_Web.Domain.Common.Email.Template
 {
     public class EmailErrorMessage
     {
-        public const string SirdCollegeGrandPeopleErrorTitle = "資訊公開之學2-3 重新調整數值公布事宜";
-        public const string SirdCollegeGrandPeopleErrorContent = "有關「學2-3. 畢業授予學位之中英文名稱及人數表-以「系(所)」統計」，將原填報學制為「產業碩士專班」之資料，比照「學2-1.畢業生數及其取得輔系、雙主修資格人數-以「系(所)」統計」，將學制班別歸於碩士班(日間)，請貴校儘速逕至「大專校院資訊公開平臺」下載更新後數據，並完成數據檢核。";
+        public const string Title = "資訊公開之教11 重新調整數值公布事宜";
+        public const string Content = "經教育部技術及職業教育司108年12月16日通知，關於大專校院校務資訊公開之「教11.編制外專任教師數及其比率-以「校」統計數據」因目前專任教師數(不含其他教師)一欄位未包括編制外(專案教師、專業技術人員、專業技術教師)專任教師數(不包括其他教師)，爰進行重新調整公布數值，爰此，該表冊毋須於資訊公開平臺進行數據檢核。有關貴校前揭「教11」數據，將由教育部技術及職業教育司或技專校院校務資料庫另案與學校進行確認。";
+        private Dictionary<string, MessageItem> MessageList;
+        public EmailErrorMessage()
+        {
+        }
+    }
+
+    public class MessageItem
+    {
+        public string Title { get; set; }
+        public string Content { get; set; }
+        public MessageItem(string title,string content)
+        {
+            Title = title;
+            Content = content;
+        }
     }
 }

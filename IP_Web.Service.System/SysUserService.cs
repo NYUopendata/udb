@@ -216,7 +216,7 @@ namespace IP_Web.Service.System
             {
                 JobTitle = User.JOB_TITLE,
                 Name = User.USER_NAME,
-                Subject = EmailErrorMessage.SirdCollegeGrandPeopleErrorTitle,
+                Subject = EmailErrorMessage.Title,
                 Account = User.USER_ID,
                 Email = User.E_MAIL
             })

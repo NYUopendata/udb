@@ -36,7 +36,7 @@ namespace IP_Web.Domain.Common.Email.Template
 <table>
     <tr>
         <td style = {'"'}text-indent: 2em;{'"'}>
-                {EmailErrorMessage.SirdCollegeGrandPeopleErrorContent}
+                {EmailErrorMessage.Content}
         </td>
     </tr>
 </table>
