@@ -2354,14 +2354,13 @@
 警告 6002: 資料表/檢視 'IP_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_CURRENT_STATUS' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
           <Key>
-            <PropertyRef Name="ID" />
             <PropertyRef Name="STATUS" />
+            <PropertyRef Name="SERIALNO" />
           </Key>
-          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="SERIALNO" Type="bigint" Nullable="false" />
           <Property Name="YEAR" Type="int" />
           <Property Name="SEMESTER" Type="int" />
           <Property Name="SECTION" Type="nvarchar" MaxLength="12" />
-          <Property Name="BUILD_TYPE" Type="varchar" MaxLength="25" />
           <Property Name="UNIVERSITY_TYPE" Type="varchar" MaxLength="25" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" />
           <Property Name="STAT_UNIVERSITY_ID" Type="varchar" MaxLength="12" />
@@ -2602,11 +2601,10 @@
           </EntitySet>
           <EntitySet Name="QA_OPENDATA_STAT_FORM_CURRENT_STATUS" EntityType="Self.QA_OPENDATA_STAT_FORM_CURRENT_STATUS" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
-    [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[ID] AS [ID], 
+    [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[SERIALNO] AS [SERIALNO], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[YEAR] AS [YEAR], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[SEMESTER] AS [SEMESTER], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[SECTION] AS [SECTION], 
-    [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[BUILD_TYPE] AS [BUILD_TYPE], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[UNIVERSITY_TYPE] AS [UNIVERSITY_TYPE], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[STAT_UNIVERSITY_ID] AS [STAT_UNIVERSITY_ID], 
@@ -5135,14 +5133,13 @@
         </EntityType>
         <EntityType Name="QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
           <Key>
-            <PropertyRef Name="ID" />
             <PropertyRef Name="STATUS" />
+            <PropertyRef Name="SERIALNO" />
           </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="SERIALNO" Type="Int64" Nullable="false" />
           <Property Name="YEAR" Type="Int32" />
           <Property Name="SEMESTER" Type="Int32" />
           <Property Name="SECTION" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_TYPE" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="STAT_UNIVERSITY_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
@@ -7588,11 +7585,10 @@
                 <ScalarProperty Name="STAT_UNIVERSITY_ID" ColumnName="STAT_UNIVERSITY_ID" />
                 <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
                 <ScalarProperty Name="UNIVERSITY_TYPE" ColumnName="UNIVERSITY_TYPE" />
-                <ScalarProperty Name="BUILD_TYPE" ColumnName="BUILD_TYPE" />
                 <ScalarProperty Name="SECTION" ColumnName="SECTION" />
                 <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="SERIALNO" ColumnName="SERIALNO" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

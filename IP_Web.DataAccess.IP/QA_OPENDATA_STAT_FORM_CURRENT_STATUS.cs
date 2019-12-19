@@ -14,11 +14,10 @@ namespace IP_Web.DataAccess.IP
     
     public partial class QA_OPENDATA_STAT_FORM_CURRENT_STATUS
     {
-        public int ID { get; set; }
+        public long SERIALNO { get; set; }
         public Nullable<int> YEAR { get; set; }
         public Nullable<int> SEMESTER { get; set; }
         public string SECTION { get; set; }
-        public string BUILD_TYPE { get; set; }
         public string UNIVERSITY_TYPE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
         public string STAT_UNIVERSITY_ID { get; set; }

@@ -50,7 +50,7 @@ namespace ComparisonExcel
 			string SheetName = "test";
 
 
-			OpenFileDialog openFileDialogFunction = new OpenFileDialog();
+            System.Windows.Forms.OpenFileDialog openFileDialogFunction = new System.Windows.Forms.OpenFileDialog();
 			openFileDialogFunction.Filter = windowFilter;
 			openFileDialogFunction.Title = windowsTitle;
 
@@ -83,7 +83,7 @@ namespace ComparisonExcel
 				}
 				catch (Exception ex)
 				{
-					MessageBox.Show("error:" + ex.Message);
+                    System.Windows.Forms.MessageBox.Show("error:" + ex.Message);
 				}
 			}
 			return dataTable;
@@ -92,7 +92,7 @@ namespace ComparisonExcel
 		public void load()
 		{
 			GemBox.Spreadsheet.SpreadsheetInfo.SetLicense("EUZ7-XW8V-BDKD-ROCW");
-			OpenFileDialog openFileDialogFunction = new OpenFileDialog();
+            System.Windows.Forms.OpenFileDialog openFileDialogFunction = new System.Windows.Forms.OpenFileDialog();
 			openFileDialogFunction.ShowDialog();
 
 			ExcelFile ef = ExcelFile.Load(openFileDialogFunction.FileName);

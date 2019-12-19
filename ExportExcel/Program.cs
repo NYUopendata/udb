@@ -73,18 +73,32 @@ namespace ExportExcel
 								  COMMENT = a.COMMENT,
 								  TRX_DATE = a.TRX_DATE,
 								  GROUP_SEQ = a.GROUP_SEQ,
-								  REPORT_SEQ = a.REPORT_SEQ
+								  REPORT_SEQ = a.REPORT_SEQ                                  
 							  }
 							  ).Distinct().OrderBy(x => x.GROUP_SEQ).ThenBy(x => x.REPORT_SEQ).ToList();
 
 
 
-			//ExportFile = GenerateExcel.EntityToExcel(FilterData, ReportHeader, ReportColumn, "Test");
+            //ExportFile = GenerateExcel.EntityToExcel(FilterData, ReportHeader, ReportColumn, "Test");
 
-			foreach (var item in IpDb.QA_OPENDATA_STAT_FORM_CURRENT_STATUS)
+            var QA_STATUS = IpDb.QA_OPENDATA_STAT_FORM_CURRENT_STATUS.ToList();
+            foreach (var item in QA_STATUS)
 			{
-				GenerateExcel.WriteLogFile(item.STAT_UNIVERSITY_ID + ":" + item.UNIVERSITY_CHT_NAME, Logpath);
-				ExportFile = GenerateExcel.EntityToExcel(FilterData.Where(x => x.STAT_UNIVERSITY_ID == item.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, item.STAT_UNIVERSITY_ID + "-" + item.UNIVERSITY_CHT_NAME, item.STAT_UNIVERSITY_ID + "-" + item.UNIVERSITY_CHT_NAME, Exportpath);
+                var path = "";
+                GenerateExcel.WriteLogFile(item.STAT_UNIVERSITY_ID + ":" + item.UNIVERSITY_CHT_NAME, Logpath);
+                if (item.UNIVERSITY_TYPE != null)
+                {
+                    if (item.UNIVERSITY_TYPE.Equals("Reg") || item.UNIVERSITY_TYPE.Equals("Rel"))
+                        path = Exportpath + @"\高教";
+                    if (item.UNIVERSITY_TYPE.Equals("Tech"))
+                        path = Exportpath + @"\技職";
+                }
+           
+
+                ExportFile = GenerateExcel.EntityToExcel(FilterData.Where(x => x.STAT_UNIVERSITY_ID == item.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, item.STAT_UNIVERSITY_ID + "-" + item.UNIVERSITY_CHT_NAME, item.STAT_UNIVERSITY_ID + "-" + item.UNIVERSITY_CHT_NAME, path);
+
+                GenerateExcel.WriteLogFile(path+"："+item.UNIVERSITY_TYPE+""+item.UNIVERSITY_CHT_NAME, Logpath);
+              
 			}
 			ExportFile = GenerateExcel.EntityToExcel(FilterData.OrderBy(x => x.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, "檢核總表", "00_總表", Exportpath);
 
