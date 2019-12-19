@@ -17,14 +17,16 @@ namespace IP_Web.DataAccess.IP
         public int ID { get; set; }
         public Nullable<int> YEAR { get; set; }
         public Nullable<int> SEMESTER { get; set; }
+        public string SECTION { get; set; }
+        public string BUILD_TYPE { get; set; }
+        public string UNIVERSITY_TYPE { get; set; }
+        public string UNIVERSITY_KEY { get; set; }
         public string STAT_UNIVERSITY_ID { get; set; }
         public string UNIVERSITY_CHT_NAME { get; set; }
         public Nullable<int> FINISH_COUNT { get; set; }
         public Nullable<int> UNDONE_COUNT { get; set; }
-        public string STATUS { get; set; }
-        public string UNIVERSITY_KEY { get; set; }
-        public string SECTION { get; set; }
         public Nullable<int> NOTIFY_COUNT { get; set; }
+        public string STATUS { get; set; }
         public string HAVE_FILE { get; set; }
     }
 }
