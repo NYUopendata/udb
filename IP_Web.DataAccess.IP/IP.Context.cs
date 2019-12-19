@@ -121,7 +121,6 @@ namespace IP_Web.DataAccess.IP
         public virtual DbSet<SYS_B_FILE_LOG> SYS_B_FILE_LOG { get; set; }
         public virtual DbSet<QA_OPENDATA_STAT_AUDIT_SIGNATURE> QA_OPENDATA_STAT_AUDIT_SIGNATURE { get; set; }
         public virtual DbSet<QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG> QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG { get; set; }
-        public virtual DbSet<QA_OPENDATA_STAT_FORM_CURRENT_STATUS> QA_OPENDATA_STAT_FORM_CURRENT_STATUS { get; set; }
         public virtual DbSet<SBR_REPORT_DISPLAY_CONTACT> SBR_REPORT_DISPLAY_CONTACT { get; set; }
         public virtual DbSet<SBR_REPORT_DISPLAY_CONTACT_LOG> SBR_REPORT_DISPLAY_CONTACT_LOG { get; set; }
         public virtual DbSet<SBR_REPORT_DISPLAY_LOG> SBR_REPORT_DISPLAY_LOG { get; set; }
@@ -142,6 +141,7 @@ namespace IP_Web.DataAccess.IP
         public virtual DbSet<QA_OPENDATA_STAT_FORM_AUDIT_RESULT> QA_OPENDATA_STAT_FORM_AUDIT_RESULT { get; set; }
         public virtual DbSet<QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT> QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT { get; set; }
         public virtual DbSet<QA_OPENDATA_STAT_AUDIT_FORM_VIEW> QA_OPENDATA_STAT_AUDIT_FORM_VIEW { get; set; }
+        public virtual DbSet<QA_OPENDATA_STAT_FORM_CURRENT_STATUS> QA_OPENDATA_STAT_FORM_CURRENT_STATUS { get; set; }
     
         public virtual int CREATE_UNIVERSITY(string uNIVERSITY_KEY, Nullable<int> uNIVERSITY_SERIAL_KEY, string rPT_MST_KEY, string cUSTOMIEZ_UNIVERSITY_ID, string uNIVERSITY_ID, string uNIVERSITY_TYPE, string uNIVERSITY_KIND, string uNIVERSITY_SORT, string uNIVERSITY_NAME, string sHORT_NAME, string eNGLISH_NAME, string wEB_ADDRESS, string cOMMENT, string iMPORT_TYPE, string aCTIVE, string tRX_DATE, string tRX_USER_KEY, Nullable<int> tRX_USER_SERIAL_KEY)
         {

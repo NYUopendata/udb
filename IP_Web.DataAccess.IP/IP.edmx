@@ -2356,13 +2356,14 @@
           <Key>
             <PropertyRef Name="ID" />
             <PropertyRef Name="STATUS" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
           </Key>
           <Property Name="ID" Type="int" Nullable="false" />
           <Property Name="YEAR" Type="int" />
           <Property Name="SEMESTER" Type="int" />
           <Property Name="SECTION" Type="nvarchar" MaxLength="12" />
-          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="BUILD_TYPE" Type="varchar" MaxLength="25" />
+          <Property Name="UNIVERSITY_TYPE" Type="varchar" MaxLength="25" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" />
           <Property Name="STAT_UNIVERSITY_ID" Type="varchar" MaxLength="12" />
           <Property Name="UNIVERSITY_CHT_NAME" Type="varchar" MaxLength="120" />
           <Property Name="FINISH_COUNT" Type="int" />
@@ -2605,6 +2606,8 @@
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[YEAR] AS [YEAR], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[SEMESTER] AS [SEMESTER], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[SECTION] AS [SECTION], 
+    [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[BUILD_TYPE] AS [BUILD_TYPE], 
+    [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[UNIVERSITY_TYPE] AS [UNIVERSITY_TYPE], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[STAT_UNIVERSITY_ID] AS [STAT_UNIVERSITY_ID], 
     [QA_OPENDATA_STAT_FORM_CURRENT_STATUS].[UNIVERSITY_CHT_NAME] AS [UNIVERSITY_CHT_NAME], 
@@ -4156,7 +4159,6 @@
           <EntitySet Name="SYS_B_FILE_LOG" EntityType="IPModel.SYS_B_FILE_LOG" />
           <EntitySet Name="QA_OPENDATA_STAT_AUDIT_SIGNATURE" EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_SIGNATURE" />
           <EntitySet Name="QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG" EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_SIGNATURE_LOG" />
-          <EntitySet Name="QA_OPENDATA_STAT_FORM_CURRENT_STATUS" EntityType="IPModel.QA_OPENDATA_STAT_FORM_CURRENT_STATUS" />
           <EntitySet Name="SBR_REPORT_DISPLAY_CONTACT" EntityType="IPModel.SBR_REPORT_DISPLAY_CONTACT" />
           <EntitySet Name="SBR_REPORT_DISPLAY_CONTACT_LOG" EntityType="IPModel.SBR_REPORT_DISPLAY_CONTACT_LOG" />
           <EntitySet Name="SBR_REPORT_DISPLAY_LOG" EntityType="IPModel.SBR_REPORT_DISPLAY_LOG" />
@@ -4177,6 +4179,7 @@
           <EntitySet Name="QA_OPENDATA_STAT_FORM_AUDIT_RESULT" EntityType="IPModel.QA_OPENDATA_STAT_FORM_AUDIT_RESULT" />
           <EntitySet Name="QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT" EntityType="IPModel.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT" />
           <EntitySet Name="QA_OPENDATA_STAT_AUDIT_FORM_VIEW" EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_FORM_VIEW" />
+          <EntitySet Name="QA_OPENDATA_STAT_FORM_CURRENT_STATUS" EntityType="IPModel.QA_OPENDATA_STAT_FORM_CURRENT_STATUS" />
         </EntityContainer>
         <EntityType Name="QCT_EXPERTISE_ERROR">
           <Key>
@@ -4661,25 +4664,6 @@
           <Property Name="LOCAL_HOST_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="SECTION" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
         </EntityType>
-        <EntityType Name="QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
-          <Key>
-            <PropertyRef Name="ID" />
-            <PropertyRef Name="STATUS" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" />
-          <Property Name="YEAR" Type="Int32" />
-          <Property Name="SEMESTER" Type="Int32" />
-          <Property Name="STAT_UNIVERSITY_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_CHT_NAME" Type="String" MaxLength="120" FixedLength="false" Unicode="false" />
-          <Property Name="FINISH_COUNT" Type="Int32" />
-          <Property Name="UNDONE_COUNT" Type="Int32" />
-          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="SECTION" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="NOTIFY_COUNT" Type="Int32" />
-          <Property Name="HAVE_FILE" Type="String" MaxLength="1" FixedLength="false" Unicode="true" />
-        </EntityType>
         <EntityType Name="SBR_REPORT_DISPLAY_CONTACT">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
@@ -5148,6 +5132,26 @@
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="true" />
           <Property Name="ORGAN_ID" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
           <Property Name="CHECK_STATUS" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
+          <Key>
+            <PropertyRef Name="ID" />
+            <PropertyRef Name="STATUS" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="YEAR" Type="Int32" />
+          <Property Name="SEMESTER" Type="Int32" />
+          <Property Name="SECTION" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="STAT_UNIVERSITY_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_CHT_NAME" Type="String" MaxLength="120" FixedLength="false" Unicode="false" />
+          <Property Name="FINISH_COUNT" Type="Int32" />
+          <Property Name="UNDONE_COUNT" Type="Int32" />
+          <Property Name="NOTIFY_COUNT" Type="Int32" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="HAVE_FILE" Type="String" MaxLength="1" FixedLength="false" Unicode="true" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -7106,24 +7110,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
-            <EntityTypeMapping TypeName="IPModel.QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
-              <MappingFragment StoreEntitySet="QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
-                <ScalarProperty Name="HAVE_FILE" ColumnName="HAVE_FILE" />
-                <ScalarProperty Name="NOTIFY_COUNT" ColumnName="NOTIFY_COUNT" />
-                <ScalarProperty Name="SECTION" ColumnName="SECTION" />
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
-                <ScalarProperty Name="UNDONE_COUNT" ColumnName="UNDONE_COUNT" />
-                <ScalarProperty Name="FINISH_COUNT" ColumnName="FINISH_COUNT" />
-                <ScalarProperty Name="UNIVERSITY_CHT_NAME" ColumnName="UNIVERSITY_CHT_NAME" />
-                <ScalarProperty Name="STAT_UNIVERSITY_ID" ColumnName="STAT_UNIVERSITY_ID" />
-                <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="SBR_REPORT_DISPLAY_CONTACT">
             <EntityTypeMapping TypeName="IPModel.SBR_REPORT_DISPLAY_CONTACT">
               <MappingFragment StoreEntitySet="SBR_REPORT_DISPLAY_CONTACT">
@@ -7587,6 +7573,26 @@
                 <ScalarProperty Name="QA_OPENDATA_STAT_SERIAL_KEY" ColumnName="QA_OPENDATA_STAT_SERIAL_KEY" />
                 <ScalarProperty Name="QA_OPENDATA_STAT_KEY" ColumnName="QA_OPENDATA_STAT_KEY" />
                 <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
+            <EntityTypeMapping TypeName="IPModel.QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
+              <MappingFragment StoreEntitySet="QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
+                <ScalarProperty Name="HAVE_FILE" ColumnName="HAVE_FILE" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="NOTIFY_COUNT" ColumnName="NOTIFY_COUNT" />
+                <ScalarProperty Name="UNDONE_COUNT" ColumnName="UNDONE_COUNT" />
+                <ScalarProperty Name="FINISH_COUNT" ColumnName="FINISH_COUNT" />
+                <ScalarProperty Name="UNIVERSITY_CHT_NAME" ColumnName="UNIVERSITY_CHT_NAME" />
+                <ScalarProperty Name="STAT_UNIVERSITY_ID" ColumnName="STAT_UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="UNIVERSITY_TYPE" ColumnName="UNIVERSITY_TYPE" />
+                <ScalarProperty Name="BUILD_TYPE" ColumnName="BUILD_TYPE" />
+                <ScalarProperty Name="SECTION" ColumnName="SECTION" />
+                <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
