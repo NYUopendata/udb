@@ -20,7 +20,7 @@ namespace IP_Web.Domain.School.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root, "縣市別：","係指宿舍位處之所屬縣市別。"),
-                new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root, "申請學校宿舍人數(A)：","係指具備正式學籍之全體學生正式向學校提出【申請學校宿舍之人數】。"),
+                new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root, "申請學校宿舍人數(A)：","係指全體學生正式向學校提出【申請學校宿舍之人數】。"),
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root, "學生實際住宿情形：","")
                 //.AddSubDefinition(8,DefinitionNodeType.Root,"實際住宿學生人數-自有宿舍住宿人數(B)學生租賃宿舍住宿人數(C) ：")
                 .AddSubDefinition(8,DefinitionNodeType.Sub,"1.學生實際住宿情形：係指學校提供全體學生實際住學校之人數。包括【自有宿舍住宿人數(B)、學生租賃宿舍住宿人數(C)】等。")
