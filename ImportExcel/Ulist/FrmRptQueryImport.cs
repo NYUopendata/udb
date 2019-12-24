@@ -1108,10 +1108,21 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
             drnew["RPT_MST_KEY"] = PeriodKey;
             drnew["CUSTOMIEZ_UNIVERSITY_ID"] = objuniversity.CUSTOMIEZ_UNIVERSITY_ID;
             drnew["UNIVERSITY_ID"] = objuniversity.Univerty_ID;
-            if (objuniversity.Uuniverty_Type.Contains("大學"))
-                objuniversity.Uuniverty_Type = "Reg";
-            if (objuniversity.Uuniverty_Type.Contains("技職"))
-                objuniversity.Uuniverty_Type = "Tech";
+            switch(objuniversity.Uuniverty_Type)
+            {
+                case "科技大學":
+                    objuniversity.Uuniverty_Type = "Tech";
+                    break;
+                case "技術學院":
+                    objuniversity.Uuniverty_Type = "Tech";
+                    break;
+                case "專科學校":
+                    objuniversity.Uuniverty_Type = "Tech";
+                    break;
+                case "大學":
+                    objuniversity.Uuniverty_Type = "Reg";
+                    break;
+            }
             if (objuniversity.Univerty_ID.Contains("R"))
                 objuniversity.Uuniverty_Type = "Rel";
             if (objuniversity.Univerty_Name.Contains("空中"))
