@@ -1,6 +1,7 @@
 ﻿using GemBox.Document;
 using GemBox.Document.Tables;
 using Infrastructure.Helper.Extension;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -25,37 +26,52 @@ namespace ImportExcel.Ulist
         public DocumentModel ExportUlistBook(string path)
         {
             DataTable UniversityList = GetUniversityList();
-            foreach (DataRow university in UniversityList.Rows)
+            
+            int fileItemSize = 10;
+            int fileTotalItem = (int)Math.Ceiling(((double)UniversityList.Rows.Count) / fileItemSize);
+            for(int fileIndex=1; fileIndex <= fileTotalItem; fileIndex++)
             {
-                DocumentDmodel.DefaultCharacterFormat.FontName = "PMingLiU";
-                Section UniversitySection = new Section(DocumentDmodel);
+                DocumentDmodel.Sections.Clear();
+                int numberToSkip = (fileIndex - 1) * fileItemSize;
+                IEnumerable<DataRow> selectedDataRow = UniversityList.AsEnumerable().Skip(numberToSkip).Take(fileItemSize);
+                string firstFileId = selectedDataRow.FirstOrDefault()["ROWID"].ToString();
+                string lastFileId= selectedDataRow.LastOrDefault()["ROWID"].ToString();
 
-                UniversitySection.PageSetup.PaperType = PaperType.A4;
-                if (ItemCount > 1)
+                foreach (DataRow university in selectedDataRow)
                 {
-                    UniversitySection.PageSetup.LineNumberRestartSetting = LineNumberRestartSetting.NewPage;
-                    UniversitySection.PageSetup.SectionStart = SectionStart.NewPage;
+                    DocumentDmodel.DefaultCharacterFormat.FontName = "PMingLiU";
+                    Section UniversitySection = new Section(DocumentDmodel);
+
+                    UniversitySection.PageSetup.PaperType = PaperType.A4;
+                    if (ItemCount > 1)
+                    {
+                        UniversitySection.PageSetup.LineNumberRestartSetting = LineNumberRestartSetting.NewPage;
+                        UniversitySection.PageSetup.SectionStart = SectionStart.NewPage;
+                    }
+
+                    CreateUniversityTtile(ref UniversitySection, university);
+
+                    CreateUniversityArea(ref UniversitySection, university);
+
+                    CreateUniversityHistory(ref UniversitySection, university);
+
+                    CreateAdminiManager(ref UniversitySection, university);
+
+                    CreateScienceAdminiManager(ref UniversitySection, university);
+
+                    CreateOtherAdminManager(ref UniversitySection, university);
+
+                    UniversitySection.Blocks.Add(new Paragraph(DocumentDmodel, new SpecialCharacter(DocumentDmodel, SpecialCharacterType.PageBreak)));
+
+                    DocumentDmodel.Sections.Add(UniversitySection);
+
+                    ItemCount++;
                 }
-
-                CreateUniversityTtile(ref UniversitySection, university);
-
-                CreateUniversityArea(ref UniversitySection, university);
-
-                CreateUniversityHistory(ref UniversitySection, university);
-
-                CreateAdminiManager(ref UniversitySection, university);
-
-                CreateScienceAdminiManager(ref UniversitySection, university);
-
-                CreateOtherAdminManager(ref UniversitySection, university);
-
-                UniversitySection.Blocks.Add(new Paragraph(DocumentDmodel, new SpecialCharacter(DocumentDmodel, SpecialCharacterType.PageBreak)));
-
-                DocumentDmodel.Sections.Add(UniversitySection);
-
-                ItemCount++;
+                string[] filePath = path.Split('\\');
+                string NewfilePath =$@"{string.Join(@"\\", filePath.Take(filePath.Length - 1))}\\{firstFileId}-{lastFileId}.docx";
+                DocumentDmodel.Save(NewfilePath);
             }
-            DocumentDmodel.Save(path);
+
             return DocumentDmodel;
         }
 
@@ -394,7 +410,20 @@ namespace ImportExcel.Ulist
                     }
                     else
                         para = new Paragraph(DocumentDmodel, Value) { ParagraphFormat = new ParagraphFormat() { Alignment = ParagraphAlignment[ColumnIndex], Style = GetParagraphStyle("FontSize10") } };
-
+                    if(Header[ColumnIndex].ToString().Contains("職稱"))
+                    {
+                        if (Value.Contains("教務長"))
+                            Value = "教務長";
+                        if (Value.Contains("學務長"))
+                            Value = "學務長";
+                        if (Value.Contains("總務長"))
+                            Value = "總務長";
+                        if (Value.Contains("研發長"))
+                            Value = "研發長";
+                        if (Value.Contains("主任秘書"))
+                            Value = "主任秘書";
+                        para = new Paragraph(DocumentDmodel, Value) { ParagraphFormat = new ParagraphFormat() { Alignment = ParagraphAlignment[ColumnIndex], Style = GetParagraphStyle("FontSize10") } };
+                    }
                     row.Cells.Add(new TableCell(DocumentDmodel, para) { CellFormat = new TableCellFormat() { VerticalAlignment = VerticalAlignment.Center } });
                 }
             }
@@ -405,7 +434,6 @@ namespace ImportExcel.Ulist
         {
             DataTable dt = new DataTable();
             string sql = @"SELECT * FROM ULISTBOOK_UNIVERSITY_LIST
-WHERE ROWID BETWEEN 141 AND 165
 ORDER BY UNIVERSITY_TYPE_SEQ,BUILD_TYPE_SEQ";
             dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "SYS_B_UNIVERSITY");
             return dt;
@@ -442,12 +470,20 @@ ORDER BY UNIVERSITY_TYPE_SEQ,BUILD_TYPE_SEQ";
         public DataTable GetAdminManager(string UNIID)
         {
             DataTable dt = new DataTable();
-            string sql = string.Format(@"
-SELECT A.G_ORGAN AS ORGAN ,A.TEACHER_NAME,A.PHONE,A.EXTENSION,A.FAX,A.EMAIL FROM (
-SELECT A.G_ORGAN,A.TEACHER_NAME,A.EMAIL,A.PHONE,A.EXTENSION,A.FAX,A.SEQ FROM (
+            string sql = $@"
+SELECT 
+CASE WHEN A.IS_AGENT ='Y' THEN '代理'+A.G_ORGAN ELSE A.G_ORGAN END AS ORGAN 
+,A.TEACHER_NAME
+,A.PHONE
+,A.EXTENSION
+,A.FAX,A.EMAIL
+,A.IS_AGENT 
+
+FROM (
+SELECT A.G_ORGAN,A.TEACHER_NAME,A.EMAIL,A.PHONE,A.EXTENSION,A.FAX,A.SEQ,A.IS_AGENT FROM (
 
 SELECT DISTINCT RRA.UNIVERSITY_KEY,RRA.UNIVERSITY_ID,RRA.UNIVERSITY_TYPE,RRA.UNIVERSITY_NAME,RRA.JOB_TITLE,RRA.ORGAN,RE.ORGANE AS R_ORGAN,RRA.SEQ,RE.ORGAN_SEQ,RRA.COUNT
-,RRA.G_ORGAN,RRA.TEACHER_NAME,RRA.EMAIL,RRA.PHONE,RRA.EXTENSION,RRA.FAX
+,RRA.G_ORGAN,RRA.TEACHER_NAME,RRA.EMAIL,RRA.PHONE,RRA.EXTENSION,RRA.FAX,RRA.IS_AGENT
  FROM ORAGAN_RELATION RE
 
  LEFT JOIN (
@@ -455,55 +491,55 @@ SELECT DISTINCT RRA.UNIVERSITY_KEY,RRA.UNIVERSITY_ID,RRA.UNIVERSITY_TYPE,RRA.UNI
 SELECT U.UNIVERSITY_KEY,U.UNIVERSITY_ID,U.UNIVERSITY_TYPE,UNIVERSITY_NAME,T.JOB_TITLE,T.ORGAN,RE.ORGANE AS R_ORGAN,
 CASE WHEN T.JOB_TITLE LIKE '%副%' THEN  RE.SEQ+1 ELSE RE.SEQ END AS SEQ
 ,COUNT(*) AS COUNT
-,T.ORGAN+T.JOB_TITLE AS G_ORGAN,T.TEACHER_NAME,T.EMAIL,T.AREA_PHONE_NUMBER+'-'+T.PHONE AS PHONE,T.EXTENSION,T.AREA_FAX_NUMBER+'-'+T.FAX AS FAX
+,T.ORGAN+T.JOB_TITLE AS G_ORGAN,T.TEACHER_NAME,T.EMAIL,T.AREA_PHONE_NUMBER+'-'+T.PHONE AS PHONE,T.EXTENSION,T.AREA_FAX_NUMBER+'-'+T.FAX AS FAX,T.IS_AGENT
 FROM ORAGAN_RELATION RE
 LEFT OUTER JOIN SYS_B_TEACHER T ON RE.R_ORGAN=T.ORGAN
 INNER JOIN SYS_B_UNI_TEA UT ON T.TEACHER_KEY=UT.TEACHER_KEY
 INNER JOIN SYS_B_UNIVERSITY U ON UT.UNIVERSITY_KEY=U.UNIVERSITY_KEY
-WHERE T.TEACHER_TYPE='Manager' AND U.IMPORT_TYPE='{1}'
-GROUP BY U.UNIVERSITY_KEY,U.UNIVERSITY_ID,U.UNIVERSITY_TYPE,UNIVERSITY_NAME,T.JOB_TITLE,T.ORGAN,RE.ORGANE,RE.SEQ,T.TEACHER_NAME,T.EMAIL,T.AREA_PHONE_NUMBER,T.PHONE,T.EXTENSION,T.AREA_FAX_NUMBER,T.FAX
+WHERE T.TEACHER_TYPE='Manager' AND U.IMPORT_TYPE='SECOND'
+GROUP BY U.UNIVERSITY_KEY,U.UNIVERSITY_ID,U.UNIVERSITY_TYPE,UNIVERSITY_NAME,T.JOB_TITLE,T.ORGAN,RE.ORGANE,RE.SEQ,T.TEACHER_NAME,T.EMAIL,T.AREA_PHONE_NUMBER,T.PHONE,T.EXTENSION,T.AREA_FAX_NUMBER,T.FAX,T.IS_AGENT
  HAVING COUNT(*) > 0) RRA ON RE.ORGANE =RRA.R_ORGAN
 
 UNION ALL
 
 SELECT A.UNIVERSITY_KEY,A.UNIVERSITY_ID,A.UNIVERSITY_TYPE,A.UNIVERSITY_NAME,A.JOB_TITLE,A.ORGAN,'校長' AS R_ORGAN,0 AS SEQ,0 AS ORGAN_SEQ,A.COUNT
-,A.G_ORGAN,A.TEACHER_NAME,A.EMAIL,A.PHONE,A.EXTENSION,A.FAX
+,A.G_ORGAN,A.TEACHER_NAME,A.EMAIL,A.PHONE,A.EXTENSION,A.FAX,A.IS_AGENT
 FROM (
 SELECT U.UNIVERSITY_KEY,U.UNIVERSITY_ID,U.UNIVERSITY_TYPE,UNIVERSITY_NAME,T.JOB_TITLE,T.ORGAN,COUNT(*) AS COUNT
-,T.JOB_TITLE AS G_ORGAN,T.TEACHER_NAME,T.EMAIL,T.AREA_PHONE_NUMBER+'-'+T.PHONE AS PHONE,T.EXTENSION,T.AREA_FAX_NUMBER+'-'+T.FAX AS FAX
+,T.JOB_TITLE AS G_ORGAN,T.TEACHER_NAME,T.EMAIL,T.AREA_PHONE_NUMBER+'-'+T.PHONE AS PHONE,T.EXTENSION,T.AREA_FAX_NUMBER+'-'+T.FAX AS FAX,T.IS_AGENT
 FROM SYS_B_UNIVERSITY U
 INNER JOIN SYS_B_UNI_TEA UT ON U.UNIVERSITY_KEY=UT.UNIVERSITY_KEY
 INNER JOIN SYS_B_TEACHER T ON T.TEACHER_KEY=UT.TEACHER_KEY
-WHERE T.TEACHER_TYPE='President' AND U.IMPORT_TYPE='{1}'
-GROUP BY U.UNIVERSITY_KEY,U.UNIVERSITY_ID,U.UNIVERSITY_TYPE,UNIVERSITY_NAME,T.JOB_TITLE,T.ORGAN
+WHERE T.TEACHER_TYPE='President' AND U.IMPORT_TYPE='SECOND'
+GROUP BY U.UNIVERSITY_KEY,U.UNIVERSITY_ID,U.UNIVERSITY_TYPE,UNIVERSITY_NAME,T.JOB_TITLE,T.ORGAN,T.IS_AGENT
 ,T.TEACHER_NAME,T.EMAIL,T.AREA_PHONE_NUMBER,T.PHONE,T.EXTENSION,T.AREA_FAX_NUMBER,T.FAX
  HAVING COUNT(*) > 0) A
 
 UNION ALL
 
 SELECT B.UNIVERSITY_KEY,B.UNIVERSITY_ID,B.UNIVERSITY_TYPE,B.UNIVERSITY_NAME,B.JOB_TITLE,B.ORGAN,'副校長' AS R_ORGAN,1 AS SEQ,1 AS ORGAN_SEQ,B.COUNT
-,B.G_ORGAN,B.TEACHER_NAME,B.EMAIL,B.PHONE,B.EXTENSION,B.FAX
+,B.G_ORGAN,B.TEACHER_NAME,B.EMAIL,B.PHONE,B.EXTENSION,B.FAX,B.IS_AGENT
 FROM (
 SELECT U.UNIVERSITY_KEY,U.UNIVERSITY_ID,U.UNIVERSITY_TYPE,UNIVERSITY_NAME,T.JOB_TITLE,T.ORGAN,COUNT(*) AS COUNT
-,T.JOB_TITLE AS G_ORGAN,T.TEACHER_NAME,T.EMAIL,T.AREA_PHONE_NUMBER+'-'+T.PHONE AS PHONE,T.EXTENSION,T.AREA_FAX_NUMBER+'-'+T.FAX AS FAX
+,T.JOB_TITLE AS G_ORGAN,T.TEACHER_NAME,T.EMAIL,T.AREA_PHONE_NUMBER+'-'+T.PHONE AS PHONE,T.EXTENSION,T.AREA_FAX_NUMBER+'-'+T.FAX AS FAX,T.IS_AGENT
 FROM SYS_B_UNIVERSITY U
 INNER JOIN SYS_B_UNI_TEA UT ON U.UNIVERSITY_KEY=UT.UNIVERSITY_KEY
 INNER JOIN SYS_B_TEACHER T ON T.TEACHER_KEY=UT.TEACHER_KEY
-WHERE T.TEACHER_TYPE='V_President'  AND U.IMPORT_TYPE='{1}'
+WHERE T.TEACHER_TYPE='V_President'  AND U.IMPORT_TYPE='SECOND'
 GROUP BY U.UNIVERSITY_KEY,U.UNIVERSITY_ID,U.UNIVERSITY_TYPE,UNIVERSITY_NAME,T.JOB_TITLE,T.ORGAN
-,T.TEACHER_NAME,T.EMAIL,T.AREA_PHONE_NUMBER,T.PHONE,T.EXTENSION,T.AREA_FAX_NUMBER,T.FAX HAVING COUNT(*) > 0)B
+,T.TEACHER_NAME,T.EMAIL,T.AREA_PHONE_NUMBER,T.PHONE,T.EXTENSION,T.AREA_FAX_NUMBER,T.FAX,T.IS_AGENT HAVING COUNT(*) > 0)B
 ) A
-WHERE A.UNIVERSITY_KEY='{0}'
+WHERE A.UNIVERSITY_KEY='{UNIID}'
 
 UNION ALL
 
-SELECT T.ORGAN+T.JOB_TITLE AS ORGAN,T.TEACHER_NAME,T.EMAIL,T.AREA_PHONE_NUMBER+'-'+T.PHONE AS PHONE,T.EXTENSION,T.AREA_FAX_NUMBER+'-'+T.FAX AS FAX,99 AS SEQ
+SELECT T.ORGAN+T.JOB_TITLE AS ORGAN,T.TEACHER_NAME,T.EMAIL,T.AREA_PHONE_NUMBER+'-'+T.PHONE AS PHONE,T.EXTENSION,T.AREA_FAX_NUMBER+'-'+T.FAX AS FAX,99 AS SEQ,T.IS_AGENT
 FROM SYS_B_UNIVERSITY U
 INNER JOIN SYS_B_UNI_TEA UT ON U.UNIVERSITY_KEY=UT.UNIVERSITY_KEY
 INNER JOIN SYS_B_TEACHER T ON UT.TEACHER_KEY =T.TEACHER_KEY
 LEFT JOIN SYS_B_UNIT UU ON U.UNIVERSITY_KEY=UU.UNIVERSITY_KEY AND T.ORGAN=UU.UNIT_NAME
 WHERE
-T.TEACHER_TYPE='Manager' AND U.UNIVERSITY_KEY='{0}' AND U.IMPORT_TYPE='{1}' AND UNIT_TYPE='Admin' AND ORGAN NOT IN
+T.TEACHER_TYPE='Manager' AND U.UNIVERSITY_KEY='{UNIID}' AND U.IMPORT_TYPE='SECOND' AND UNIT_TYPE='Admin' AND ORGAN NOT IN
 (
 SELECT A.ORGAN FROM (
 
@@ -520,7 +556,7 @@ LEFT OUTER JOIN SYS_B_TEACHER T ON RE.R_ORGAN=T.ORGAN
 INNER JOIN SYS_B_UNI_TEA UT ON T.TEACHER_KEY=UT.TEACHER_KEY
 INNER JOIN SYS_B_UNIVERSITY U ON UT.UNIVERSITY_KEY=U.UNIVERSITY_KEY
 WHERE
-T.TEACHER_TYPE='Manager' AND U.IMPORT_TYPE='{1}'
+T.TEACHER_TYPE='Manager' AND U.IMPORT_TYPE='SECOND'
 GROUP BY U.UNIVERSITY_KEY,U.UNIVERSITY_ID,U.UNIVERSITY_TYPE,UNIVERSITY_NAME,T.JOB_TITLE,T.ORGAN,RE.ORGANE,RE.SEQ HAVING COUNT(*) > 0) RRA ON RE.ORGANE =RRA.R_ORGAN
 
 UNION ALL
@@ -530,7 +566,7 @@ SELECT U.UNIVERSITY_KEY,U.UNIVERSITY_ID,U.UNIVERSITY_TYPE,UNIVERSITY_NAME,T.JOB_
 FROM SYS_B_UNIVERSITY U
 INNER JOIN SYS_B_UNI_TEA UT ON U.UNIVERSITY_KEY=UT.UNIVERSITY_KEY
 INNER JOIN SYS_B_TEACHER T ON T.TEACHER_KEY=UT.TEACHER_KEY
-WHERE T.TEACHER_TYPE='Manager' AND U.IMPORT_TYPE='{1}'
+WHERE T.TEACHER_TYPE='Manager' AND U.IMPORT_TYPE='SECOND'
 AND (
 T.JOB_TITLE LIKE '%校長%'
 AND T.JOB_TITLE NOT LIKE '%副校長%'
@@ -544,17 +580,16 @@ SELECT U.UNIVERSITY_KEY,U.UNIVERSITY_ID,U.UNIVERSITY_TYPE,UNIVERSITY_NAME,T.JOB_
 FROM SYS_B_UNIVERSITY U
 INNER JOIN SYS_B_UNI_TEA UT ON U.UNIVERSITY_KEY=UT.UNIVERSITY_KEY
 INNER JOIN SYS_B_TEACHER T ON T.TEACHER_KEY=UT.TEACHER_KEY
-WHERE T.TEACHER_TYPE='Manager' AND U.IMPORT_TYPE='{1}'
+WHERE T.TEACHER_TYPE='Manager' AND U.IMPORT_TYPE='SECOND'
 AND (
 T.JOB_TITLE LIKE '%副校長%'
 )
 GROUP BY U.UNIVERSITY_KEY,U.UNIVERSITY_ID,U.UNIVERSITY_TYPE,UNIVERSITY_NAME,T.JOB_TITLE,T.ORGAN HAVING COUNT(*) > 0)B
 ) A
-WHERE A.UNIVERSITY_KEY='{0}'
+WHERE A.UNIVERSITY_KEY='{UNIID}'
 )
 )A
-ORDER BY A.SEQ, A.G_ORGAN COLLATE Chinese_PRC_Stroke_ci_as
-", UNIID, "SECOND");
+ORDER BY A.SEQ, A.G_ORGAN COLLATE Chinese_PRC_Stroke_ci_as";
             dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "UNI_MANAGER");
             return dt;
         }
@@ -575,7 +610,8 @@ INNER JOIN SYS_B_COLLEGE C ON U.UNIVERSITY_KEY=C.UNIVERSITY_KEY
         public DataTable GetCollegeAdminManager(string UNIID, string COLKEY)
         {
             DataTable dt = new DataTable();
-            string sql = string.Format(@"
+            string sql = $@"
+
 SELECT
 DISTINCT
 
@@ -593,12 +629,13 @@ FROM
 
 SELECT U.UNIVERSITY_ID,U.UNIVERSITY_NAME,C.COLLEGE_KEY,C.COLLEGE_NAME,'' AS DEPARTMENT_KEY,''AS DEPARTMENT_ID,C.COLLEGE_NAME AS DEPARTMENT_NAME
 ,''AS DEP_DET_NAME
-,T.JOB_TITLE,T.TEACHER_NAME,T.AREA_PHONE_NUMBER+'-'+T.PHONE AS PHONE,T.EXTENSION,T.AREA_FAX_NUMBER+'-'+T.FAX AS FAX,T.EMAIL
+	,CASE WHEN T.IS_AGENT='Y' THEN '代理'+T.JOB_TITLE ELSE T.JOB_TITLE END AS JOB_TITLE
+	,T.TEACHER_NAME,T.AREA_PHONE_NUMBER+'-'+T.PHONE AS PHONE,T.EXTENSION,T.AREA_FAX_NUMBER+'-'+T.FAX AS FAX,T.EMAIL,T.IS_AGENT
 FROM SYS_B_UNIVERSITY U
 INNER JOIN SYS_B_COLLEGE C ON U.UNIVERSITY_KEY=C.UNIVERSITY_KEY
 INNER JOIN SYS_B_COL_TEA CT ON C.COLLEGE_KEY=CT.COLLEGE_KEY
 INNER JOIN SYS_B_TEACHER T ON CT.TEACHER_KEY=T.TEACHER_KEY AND T.TEACHER_TYPE='Manager'
-WHERE U.UNIVERSITY_KEY = '{0}' AND C.COLLEGE_KEY='{1}' AND U.IMPORT_TYPE ='{2}'
+WHERE U.UNIVERSITY_KEY = '{UNIID}' AND C.COLLEGE_KEY='{COLKEY}' AND U.IMPORT_TYPE ='SECOND'
 UNION ALL
 SELECT DISTINCT U.UNIVERSITY_ID, UNIVERSITY_NAME, C.COLLEGE_KEY
  , COLLEGE_NAME, DEP.DEPARTMENT_KEY, DEP.DEPARTMENT_ID, DEPARTMENT_NAME
@@ -612,7 +649,8 @@ SELECT DISTINCT U.UNIVERSITY_ID, UNIVERSITY_NAME, C.COLLEGE_KEY
   WHERE S.DEPARTMENT_KEY =DEP.DEPARTMENT_KEY  AND S.STATUS='Y'
  )A ORDER BY A.SORING_CODE)A
   FOR XML PATH('')),1,1,'') AS DEP_DET_NAME
- ,T.JOB_TITLE,T.TEACHER_NAME,T.AREA_PHONE_NUMBER+'-'+T.PHONE AS PHONE,T.EXTENSION,T.AREA_FAX_NUMBER +'-'+T.FAX AS FAX,T.EMAIL
+		  ,CASE WHEN T.IS_AGENT='Y' THEN '代理'+T.JOB_TITLE ELSE T.JOB_TITLE END AS JOB_TITLE
+		 ,T.TEACHER_NAME,T.AREA_PHONE_NUMBER+'-'+T.PHONE AS PHONE,T.EXTENSION,T.AREA_FAX_NUMBER +'-'+T.FAX AS FAX,T.EMAIL,T.IS_AGENT
  FROM SYS_B_UNIVERSITY U
  INNER JOIN SYS_B_COLLEGE C ON U.UNIVERSITY_KEY = C.UNIVERSITY_KEY
  INNER JOIN SYS_B_COLLEGE_GROUP CG ON C.COLLEGE_KEY = CG.COLLEGE_KEY
@@ -625,11 +663,10 @@ SELECT DISTINCT U.UNIVERSITY_ID, UNIVERSITY_NAME, C.COLLEGE_KEY
  LEFT JOIN SYS_B_DEP_DET DD ON DEP.DEPARTMENT_KEY = DD.DEPARTMENT_KEY
  LEFT JOIN SYS_SYSTEM_DET SD on DD.DEP_DET_ID = SD.SYSTEM_DET_KEY
 WHERE
-U.UNIVERSITY_KEY = '{0}' AND C.COLLEGE_KEY='{1}' AND
-DD.STATUS='Y' AND U.IMPORT_TYPE ='{2}'
+U.UNIVERSITY_KEY = '{UNIID}' AND C.COLLEGE_KEY='{COLKEY}' AND
+DD.STATUS='Y' AND U.IMPORT_TYPE ='SECOND'
 ) N
-ORDER BY N.UNIVERSITY_ID,N.COLLEGE_NAME,N.DEPARTMENT_ID
-", UNIID, COLKEY, "SECOND");
+ORDER BY N.UNIVERSITY_ID,N.COLLEGE_NAME,N.DEPARTMENT_ID";
             dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "COLLEGE_DETAIL");
             return dt;
         }
@@ -637,11 +674,12 @@ ORDER BY N.UNIVERSITY_ID,N.COLLEGE_NAME,N.DEPARTMENT_ID
         public DataTable GetUnitAdminManager(string UNIID)
         {
             DataTable dt = new DataTable();
-            string sql = string.Format(@"SELECT ORGAN,T.TEACHER_NAME
-,T.JOB_TITLE
+            string sql = $@"SELECT ORGAN,T.TEACHER_NAME
+		  ,CASE WHEN T.IS_AGENT='Y' THEN '代理'+T.JOB_TITLE ELSE T.JOB_TITLE END AS JOB_TITLE
 ,CASE WHEN T.AREA_PHONE_NUMBER='無' OR T.PHONE='無' THEN '無' ELSE T.AREA_PHONE_NUMBER+'-'+T.PHONE END AS PHONE
 ,T.EXTENSION
 ,CASE WHEN T.AREA_FAX_NUMBER='無' OR T.FAX='無' THEN '無' ELSE T.AREA_FAX_NUMBER+'-'+T.FAX END AS FAX,T.EMAIL
+, T.IS_AGENT
 FROM SYS_B_UNIVERSITY U
 INNER JOIN SYS_B_UNI_TEA UT ON U.UNIVERSITY_KEY=UT.UNIVERSITY_KEY
 INNER JOIN SYS_B_TEACHER T ON UT.TEACHER_KEY =T.TEACHER_KEY
@@ -649,7 +687,7 @@ LEFT JOIN SYS_B_UNIT UU ON U.UNIVERSITY_KEY=UU.UNIVERSITY_KEY AND T.ORGAN=UU.UNI
 WHERE
 T.TEACHER_TYPE='Manager' AND U.IMPORT_TYPE='SECOND'
 AND UNIT_TYPE IN ('Science','Other')
-AND U.UNIVERSITY_KEY='{0}'", UNIID);
+AND U.UNIVERSITY_KEY='{UNIID}'";
             dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "UNIT_DETAIL");
             return dt;
         }
