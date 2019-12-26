@@ -8,6 +8,8 @@ using IP_Web.Domain.Report.WebExtension.Interface;
 using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result;
 using Infrastructure.Helper.Result.Interface;
+using System.Web.Mvc;
+using System.Linq;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -35,11 +37,9 @@ namespace OpenData.Controllers.Report.School
             Result InitialResult = new Result();
             ///Check
             ///
-            //var PeriodList = ContextManager.GetObjectSet(new SYS_RPT_MST(), "RPT_MST")
-            //    //  .Where(x => x.ACTIVE.Equals("Y") && x.YEAR.Equals("106")).Select(c => new { c.YEAR }).Distinct().AsNoTracking().ToList();
-            //    .Where(x => x.ACTIVE.Equals("Y") && x.YEAR.Equals("YEAR")).OrderBy(x => x.YEAR).Select(c => new { c.YEAR }).AsNoTracking().ToList();
+            var PeriodList = ReadOnlyAppReportService.GetAll(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
+            ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
 
-            //ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "DATA_ID", "DATA_NAME");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetCurrentUniversityList();
