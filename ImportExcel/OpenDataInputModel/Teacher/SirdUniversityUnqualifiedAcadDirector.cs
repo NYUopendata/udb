@@ -23,5 +23,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher
         public string ManagerType { get; set; }
 
         public string Organize { get; set; }
+
+        public string Comment { get; set; }
     }
 }

@@ -50,6 +50,8 @@ namespace ImportExcel.OpenData.Teacher
                 DataSource = "TVEDB";
             if (FileName.Contains("統計處"))
                 DataSource = "STAT";
+            if (FileName.Contains("教育部"))
+                DataSource = "MOE";
             return true;
         }
 
@@ -144,6 +146,9 @@ namespace ImportExcel.OpenData.Teacher
 
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("單位名稱"))
                         objRequirement.Organize = cellValue;
+
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("備註"))
+                        objRequirement.Comment = cellValue;
                 }
 
                 #endregion Cell填值
@@ -180,6 +185,7 @@ namespace ImportExcel.OpenData.Teacher
                 dr["TRX_DATE"] = IPEntities.GetSysDateTime();
                 dr["TRX_USER_KEY"] = "Robot";
                 dr["TRX_USER_SERIAL_KEY"] = 1;
+                dr["COMMENT"] = data.Comment;
                 insertDataTable.Rows.Add(dr);
                 i++;
             }
@@ -204,6 +210,7 @@ namespace ImportExcel.OpenData.Teacher
             obj.Columns.Add("TRX_DATE");
             obj.Columns.Add("TRX_USER_KEY");
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("COMMENT");
             return obj;
         }
     }
