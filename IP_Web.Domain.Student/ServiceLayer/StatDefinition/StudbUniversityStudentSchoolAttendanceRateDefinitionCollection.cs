@@ -56,8 +56,8 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(20, DefinitionNodeType.Root, "資料來源：", "資料由【大專校院學生基本資料庫】之「在學學生明細表」進行資訊勾稽與計算，並以每年10月15日為統計基準日。")
             };
 
-            AddVersion("Test", current108DefinitionList);
-            AddVersion("Current", currentDefinitionList);
+            AddVersion("Current", current108DefinitionList);
+            AddVersion("Outdated", currentDefinitionList);
         }
     }
 }
