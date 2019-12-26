@@ -10,6 +10,8 @@ using IP_Web.Domain.Report.WebExtension.Interface;
 using Infrastructure.Helper.Result;
 using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result.Interface;
+using System.Linq;
+using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Finance
 {
@@ -47,7 +49,8 @@ namespace OpenData.Controllers.Report.Finance
         {
             Result InitialResult = new Result();
 
-            //ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "DATA_ID", "DATA_NAME");
+            var PeriodList = ReadOnlyAppReportService.GetAll(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
+            ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetPrivateUniversityList();
