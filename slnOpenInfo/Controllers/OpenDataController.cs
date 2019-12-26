@@ -66,6 +66,7 @@ namespace OpenData.Controllers
             BrowseView.EduSystem = _eduSystem.GetEduSystemList();
             //當年度全校註冊率
             BrowseView.UniversityRegistrationRateList = _universityRegistrationRate.GetRegistationRate();
+            ViewBag.CrrentYear = _universityRegistrationRate.GetRegistationRate().Select(x => x.YEAR).FirstOrDefault();
 
             return View(BrowseView);
         }

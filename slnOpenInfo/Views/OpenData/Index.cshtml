@@ -1,9 +1,11 @@
 ﻿@{
     ViewBag.Title = "大專校院校務資訊公開";
     Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
+    ViewBag.currentYear = (int) Model.UniversityRegistrationRateList.Select(x => x.YEAR).FirstOrDefault();
 }
 @using OpenData.Models.ViewModel
 @model IndexViewModel
+
 @section MainContent
 {
     <div class="row">
@@ -60,7 +62,7 @@
                             <a data-toggle="pill" href="#Degree_List">以學位查詢</a>
                         </li>
                         <li id="RegistrationRate">
-                            <a data-toggle="pill" href="#RegistrationRate_List"> 107學年度全校新生註冊率</a>
+                            <a data-toggle="pill" href="#RegistrationRate_List">   @ViewBag.currentYear  學年度全校新生註冊率</a>
                         </li>
                     </ul>
                 </div>
@@ -625,7 +627,7 @@
                             <div class="row">
                                 <h3 style="margin-left:10px">
                                     *以統計處學校代碼排序<br />
-                                    ※備註：自107學年度起全校新生註冊率納入實際註冊之境外新生人數進行統計計算。
+                                    ※備註：自 @ViewBag.CrrentYear 學年度起全校新生註冊率納入實際註冊之境外新生人數進行統計計算。
                                 </h3>
                             </div>
 
@@ -638,7 +640,7 @@
                                             <tr>
                                                 <th class="text-center" colspan="2">
                                                     <strong>
-                                                        107學年度
+                                                        @ViewBag.CrrentYear 學年度
                                                         </br>
                                                         公立大學
                                                     </strong>
@@ -683,7 +685,7 @@
                                             <tr>
                                                 <th class="text-center" colspan="2">
                                                     <strong>
-                                                        107學年度
+                                                        @ViewBag.CrrentYear 學年度
                                                         </br>
                                                         公立技專
                                                     </strong>
@@ -728,7 +730,7 @@
                                             <tr>
                                                 <th class="text-center" colspan="2">
                                                     <strong>
-                                                        107學年度
+                                                        @ViewBag.CrrentYear  學年度
                                                         </br>
                                                         私立大學(含宗教研修學院)
                                                     </strong>
@@ -774,7 +776,7 @@
                                             <tr>
                                                 <th class="text-center" colspan="2">
                                                     <strong>
-                                                        107學年度
+                                                        @ViewBag.CrrentYear  學年度
                                                         </br>
                                                         私立技專
                                                     </strong>
