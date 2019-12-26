@@ -20,7 +20,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root, "身分類別：","係指該名主管之身分為【學術(學院)主管、學術(系、所、學位學程)主管、學術(科)主管】等類別。"),
-                new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root,"學術主管不符合聘任資格之單位名稱：","")
+                new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root,"學術主管不符合聘任資格且未改善之單位名稱：","")
                 .AddSubDefinition(7,DefinitionNodeType.Sub,"1.	學院主管：係指學校該學院主管應具「教授(教師證書)」資格，若不符，即不符合大學法第13條規定職級聘任之單位名稱。")
                 .AddSubDefinition(8,DefinitionNodeType.Sub,"2.	學系、所、學位學程主管：")
                 .AddSelectedSubDefinition("學術主管不符合聘任資格之單位名稱：-8",9,DefinitionNodeType.Sub,"(1)係指學校該系、所、學位學程主管應具「副教授(教師證書)」以上資格，若不符，即不符合大學法第13條規定職級聘任之單位名稱。")

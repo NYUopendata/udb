@@ -33,10 +33,12 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
 
         [Display(Name = "身分類別")]
         public string D_5_COUNT { get; set; }
-        [Display(Name = "學術主管不符合聘任資格之單位名稱")]
-        public string D_6_COUNT { get; set; }     
-       
-       
+        [Display(Name = "學術主管不符合聘任資格且未改善之單位名稱")]
+        public string D_6_COUNT { get; set; }
+
+        [Display(Name = "備註")]
+        public string COMMENT { get; set; }
+
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
     }
