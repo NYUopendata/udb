@@ -56,24 +56,21 @@
                         @*@Html.DisplayNameFor(model => model.Entity.AREA)*@
                     </th>
 
-                    <th class="text-center" style="vertical-align:middle">
+                    @*<th class="text-center" style="vertical-align:middle">
                         與國外及兩岸學校<br />
                         建立姊妹校數<br />
-                        (109.02新增)
-                        @*@Html.DisplayNameFor(model => model.Entity.JointDualDegreeCount)*@
-                    </th>
+                        (109.02新增)               
+                    </th>*@
                     <th class="text-center" style="vertical-align:middle">
                         建立跨國學位合作<br />
                         (雙聯學制)學校數
                         @*@Html.DisplayNameFor(model => model.Entity.PartnerUiveristyCount)*@
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    @*<th class="text-center" style="vertical-align:middle">
                         與國外及兩岸學校進行學<br />
                         術合作交流計畫之件數<br />
                         (109.02新增)
-
-                        @*@Html.DisplayNameFor(model => model.Entity.AcademicExchangeCount)*@
-                    </th>
+                    </th>*@
                 </tr>
             </thead>
             <tbody>
@@ -108,18 +105,18 @@
                 <td class="text-left">
                     @Html.DisplayFor(modelItem => item.AREA)
                 </td>
-                <td class="text-right">
+                @*<td class="text-right">
                     @String.Format("{0:#,##0}", item.PartnerUiveristyCount)
-                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
-                </td>
+
+                </td>*@
                 <td class="text-right">
                     @String.Format("{0:#,##0}", item.JointDualDegreeCount)
                     @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
                 </td>
-                <td class="text-right">
+                @*<td class="text-right">
                     @String.Format("{0:#,##0}", item.AcademicExchangeCount)
-                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
-                </td>
+                  
+                </td>*@
             </tr>
                         }
                     }
