@@ -17,7 +17,8 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<int> YEAR { get; set; }
         public string RPT_MST_KEY { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
-        public string UNIVERSITY_KIND { get; set; }
+        public string BUILD_TYPE_ID { get; set; }
+        public string UNIVERSITY_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_KEY { get; set; }
         public string UNIVERSITY_ID { get; set; }
