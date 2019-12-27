@@ -45,9 +45,9 @@ namespace OpenData.ActionFilter
 
             if (HttpContext.Current.User.Identity.IsAuthenticated)
                 
-                writeLog.Log($"IP：{ipAddress}|| User：{user}|| Controller/Act： {controllerName}/{actionName}  || ActionTimer: {(ts.Milliseconds/1000)} seconds");
+                writeLog.Log($"IP：{ipAddress}|| User：{user}|| Controller/Act： {controllerName}/{actionName}  || ActionTimer: {(Convert.ToDecimal(ts.Milliseconds)/1000)} s");
             else
-                writeLog.Log($"IP：{ipAddress}|| Controller/Act： {controllerName}/{actionName} || ActionTimer: {(ts.Milliseconds / 1000)} seconds ");
+                writeLog.Log($"IP：{ipAddress}|| Controller/Act： {controllerName}/{actionName} || ActionTimer:  {(Convert.ToDecimal(ts.Milliseconds) / 1000)} s");
 
             //var httpContext = filterContext.HttpContext;
             //var response = httpContext.Response;
@@ -72,11 +72,10 @@ namespace OpenData.ActionFilter
 
             swView.Start();
             TimeSpan ts = swView.Elapsed;
-            //if(HttpContext.Current.User.Identity.IsAuthenticated)
-            //    writeLog.Log($"IP：{ipAddress}|| User：{user}|| Controller/Act： {controllerName}/{actionName}  || ViewTimer: {ts.Seconds.ToString()}s");
-            //else
-            //    writeLog.Log($"IP：{ipAddress}|| Controller/Act： {controllerName}/{actionName}  || ViewTimer: {ts.Seconds.ToString()}s");
-          
+            if (HttpContext.Current.User.Identity.IsAuthenticated)
+                writeLog.Log($"IP：{ipAddress}|| User：{user}|| Controller/Act： {controllerName}/{actionName}  || ViewTimer: {(Convert.ToDecimal(ts.Milliseconds) / 1000)} s");
+                writeLog.Log($"IP：{ipAddress}|| Controller/Act： {controllerName}/{actionName}  || ViewTimer:{(Convert.ToDecimal(ts.Milliseconds) / 1000)} s");
+
             base.OnResultExecuted(filterContext);
         }
 
