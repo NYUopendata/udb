@@ -45,7 +45,8 @@ namespace OpenData.Models.ComBoBoxList
 			{
 				var q = (from a in db.OPENDATA_AREA_NATION__REPORT_VIEW select a).ToList();
 				var query = (from area in db.OPENDATA_AREA_NATION__REPORT_VIEW
-							 select new AreaNationViewModel
+                             where !area.NATION_CHT_NAME.Contains("...")
+                             select new AreaNationViewModel
 							 {
 								 AREA_ID = area.AREA_ID,
 								 AREA_NAME = area.AREA_CHT_NAME,
