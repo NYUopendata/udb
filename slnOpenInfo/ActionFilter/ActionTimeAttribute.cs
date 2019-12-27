@@ -22,6 +22,7 @@ namespace OpenData.ActionFilter
             swView = new Stopwatch();
             writeLog.isWrite = Convert.ToBoolean(ConfigurationSettings.AppSettings["WriteLog"]);
         }
+
         public override void OnActionExecuting(ActionExecutingContext filterContext)
         {
             swAction.Start();
@@ -44,9 +45,9 @@ namespace OpenData.ActionFilter
 
             if (HttpContext.Current.User.Identity.IsAuthenticated)
                 
-                writeLog.Log($"IP：{ipAddress}|| User：{user}|| Controller/Act： {controllerName}/{actionName}  || ActionTimer: {ts.Seconds.ToString()}s ");
+                writeLog.Log($"IP：{ipAddress}|| User：{user}|| Controller/Act： {controllerName}/{actionName}  || ActionTimer: {(ts.Milliseconds/1000)} seconds");
             else
-                writeLog.Log($"IP：{ipAddress}|| Controller/Act： {controllerName}/{actionName} || ActionTimer: {ts.Seconds.ToString()}s ");
+                writeLog.Log($"IP：{ipAddress}|| Controller/Act： {controllerName}/{actionName} || ActionTimer: {(ts.Milliseconds / 1000)} seconds ");
 
             //var httpContext = filterContext.HttpContext;
             //var response = httpContext.Response;
@@ -71,10 +72,10 @@ namespace OpenData.ActionFilter
 
             swView.Start();
             TimeSpan ts = swView.Elapsed;
-            if(HttpContext.Current.User.Identity.IsAuthenticated)
-                writeLog.Log($"IP：{ipAddress}|| User：{user}|| Controller/Act： {controllerName}/{actionName}  || ViewTimer: {ts.Seconds.ToString()}s");
-            else
-                writeLog.Log($"IP：{ipAddress}|| Controller/Act： {controllerName}/{actionName}  || ViewTimer: {ts.Seconds.ToString()}s");
+            //if(HttpContext.Current.User.Identity.IsAuthenticated)
+            //    writeLog.Log($"IP：{ipAddress}|| User：{user}|| Controller/Act： {controllerName}/{actionName}  || ViewTimer: {ts.Seconds.ToString()}s");
+            //else
+            //    writeLog.Log($"IP：{ipAddress}|| Controller/Act： {controllerName}/{actionName}  || ViewTimer: {ts.Seconds.ToString()}s");
           
             base.OnResultExecuted(filterContext);
         }
