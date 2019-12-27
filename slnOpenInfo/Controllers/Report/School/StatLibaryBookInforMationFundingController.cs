@@ -10,6 +10,7 @@ using Infrastructure.Helper.Result;
 using Infrastructure.Helper.Result.Interface;
 using System.Web.Mvc;
 using System.Linq;
+using System.Collections.Generic;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -38,7 +39,7 @@ namespace OpenData.Controllers.Report.School
             ///Check
             ///
             var PeriodList = ReadOnlyAppReportService.GetAll(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
-            ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
+            ViewBag.PeriodList = new SelectList(new List<int>() { 107 }, "YEAR");
 
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();

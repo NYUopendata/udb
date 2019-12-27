@@ -10,6 +10,7 @@ using Infrastructure.Helper.Result.Interface;
 using Infrastructure.Helper.Result;
 using IP_Web.Domain.Report.WebExtension.Interface;
 using System.Linq;
+using System.Collections.Generic;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
@@ -37,8 +38,8 @@ namespace OpenData.Controllers.Report.Teahcer
             Result InitialResult = new Result();
             ///Check
             ///
-            var PeriodList = ReadOnlyAppReportService.GetAll(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
-            ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
+            //var PeriodList = ReadOnlyAppReportService.GetAll(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
+            ViewBag.PeriodList = new SelectList(new List<int>() {107 }, "YEAR");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetCurrentUniversityList();
