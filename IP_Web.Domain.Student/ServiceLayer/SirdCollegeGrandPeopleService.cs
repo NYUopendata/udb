@@ -64,8 +64,8 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
                 //if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
                 //AddCondition(x => x.ISCED_ID.StartsWith(parameters.IscedId));
-                if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
-                    AddCondition(x => x.SYSTEM_ID.Equals(parameters.EduSystemId));
+                if (parameters.EduSystem != null && parameters.EduSystem.Length > 0 )
+                    AddCondition(x => parameters.EduSystem.Contains(x.SYSTEM_ID));
 
                 //if (!string.IsNullOrEmpty(parameters.DepartmentName))
                 //{
