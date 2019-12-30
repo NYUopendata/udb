@@ -23,7 +23,6 @@ namespace IP_Web.DataAccess.Heip
         public string COLLEGE_NAME { get; set; }
         public string ISCED_ID { get; set; }
         public string ISCED_NAME { get; set; }
-        public string SYSTEM_ID { get; set; }
         public string SYSTEM_NAME { get; set; }
         public string DEPARTMENT_GROUP { get; set; }
         public string DEGREE_CHINESE_NAME { get; set; }
