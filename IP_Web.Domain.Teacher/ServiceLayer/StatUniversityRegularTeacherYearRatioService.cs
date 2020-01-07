@@ -20,11 +20,14 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             , StatUniversityRegularTeacherYearRatioDefinitionCollection statUniversityRegularTeacherYearRatioDefinitionCollection
             ) : base(statUniversityRegularTeacherYearRatio, statUniversityRegularTeacherYearRatioDefinitionCollection)
         {
+        
         }
+       
 
         public override string[] ExportSheetHeader(string FormName)
         {
-            int Year = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", FormName), x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().Max();
+            int Year = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", FormName), x => x.ACTIVE.Equals("N")).Select(x => x.YEAR).Distinct().Max();
+           
             if (IsReportAuditOperator)
             {
                 var query = base.GetAllbyMemory(typeof(StatUniversityRegularTeacherYearRatioService).ToString(), x => x.ACTIVE.Equals("N"));
@@ -63,10 +66,12 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         public override IEnumerable<StatUniversityRegularTeacherYearRatioViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             _IsReportAuditOperator= IsAudit;
+            string CurrentYear = GetAll().Where(x=>x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().Max().ToString();
             if (IsAudit)
                 AddCondition(x => x.ACTIVE.Equals("N"));
             else
-                AddCondition(x => x.ACTIVE.Equals("Y"));
+                AddCondition(x => x.ACTIVE.Equals("Y") && x.YEAR.ToString().Contains(CurrentYear));
+
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StatUniversityRegularTeacherYearRatioParameterRequest parameters = ParameterTranslate.Deserialize<StatUniversityRegularTeacherYearRatioParameterRequest>(Parameter);

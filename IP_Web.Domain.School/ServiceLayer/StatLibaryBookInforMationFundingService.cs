@@ -65,10 +65,11 @@ namespace IP_Web.Domain.School.ServiceLayer
         public override IEnumerable<StatLibaryBookInforMationFundingViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             _IsReportAuditOperator = IsAudit;
+            string CurrentYear = GetAll().Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().Max().ToString();
             if (IsAudit)
                 AddCondition(x => x.ACTIVE.Equals("N"));
             else
-                AddCondition(x => x.ACTIVE.Equals("Y"));
+                AddCondition(x => x.ACTIVE.Equals("Y") && x.YEAR.ToString().Contains(CurrentYear));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 StatLibaryBookInforMationFundingParameterRequest parameters = ParameterTranslate.Deserialize<StatLibaryBookInforMationFundingParameterRequest>(Parameter);
