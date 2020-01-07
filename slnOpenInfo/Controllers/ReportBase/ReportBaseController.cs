@@ -226,7 +226,7 @@ namespace OpenData.Controllers.ReportBase
             string handle = Guid.NewGuid().ToString();
             TempData["Guid"] = handle;
             using (var memoryStream = new MemoryStream())
-            {
+            {                
                 ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", ReportExport.ExportStatisticalDefinition(User.Identity.IsAuthenticated));
                 ExportFile.Save(memoryStream, fileType);
                 TempData[handle] = memoryStream.ToArray();
