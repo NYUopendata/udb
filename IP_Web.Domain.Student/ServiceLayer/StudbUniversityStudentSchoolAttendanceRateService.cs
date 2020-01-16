@@ -73,16 +73,22 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public StatCardModel BuildSampleData(IEnumerable<StudbUniversityStudentSchoolAttendanceRateViewModel> source, string objectId)
         {
-            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
+            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY, x.HEIP_SYSTEM_NAME }).Select(m => new OpenDataSampleData
             {
                 Year = m.Key.YEAR,
+                ItemType = m.Key.HEIP_SYSTEM_NAME,
                 ObjectId = m.Key.UNIVERSITY_KEY,
                 Total = m.Sum(x => double.Parse(x.D_7_COUNT.ToString()))
             }).ToList().OrderBy(p => p.Total);
             StudbUniversityStudentSchoolAttendanceRateCardModel card = new StudbUniversityStudentSchoolAttendanceRateCardModel(sumList, objectId);
             card.ReportName = "學士班以下就學穩定率";
             card.UnitOfMeasurement = "%";
-            //card.AddSampleData(sumList, objectId, "就學穩定率", "%");
+            string[] eduSystemList = { "二專(日間)", "二專(進修)", "五專", "學士班(日間)", "學士班(進修)" };
+            foreach (var eduSystem in eduSystemList)
+            {
+                if(sumList.Any(x=>x.Equals(eduSystem)))
+                    card.AddSampleData(sumList.Where(x => x.ItemType.Contains(eduSystem)), objectId, eduSystem, "%");
+            }
             return card;
         }
     }
