@@ -86,7 +86,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
             string[] eduSystemList = { "二專(日間)", "二專(進修)", "五專", "學士班(日間)", "學士班(進修)" };
             foreach (var eduSystem in eduSystemList)
             {
-                if(sumList.Any(x=>x.Equals(eduSystem)))
+                if(sumList.Any(x=>x.ItemType.Equals(eduSystem)))
                     card.AddSampleData(sumList.Where(x => x.ItemType.Contains(eduSystem)), objectId, eduSystem, "%");
             }
             return card;
