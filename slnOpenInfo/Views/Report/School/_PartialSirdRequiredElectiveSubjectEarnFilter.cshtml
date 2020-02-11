@@ -185,6 +185,7 @@
         var universityType = $('#ddlUniversityType').selectpicker('val');
         var universityList = $('#ddluniversityList').selectpicker('val');
         var eduSystemList = $('#ddlEduSystem').selectpicker('val');
+           var departmentName = $("#DepartmentName").val();
         var pageSize = $("#PageSize").val();
         parameters = JSON.stringify({
             Year: year
@@ -193,6 +194,7 @@
             , UniversityType: universityType
             , UniversityList: universityList
             , EduSystem: eduSystemList
+             , DepartmentName: departmentName
             , PageSize: pageSize
             , PageNumber: pagenumber
         });

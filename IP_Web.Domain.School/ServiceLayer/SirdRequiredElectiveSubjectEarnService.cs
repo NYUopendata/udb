@@ -69,6 +69,8 @@ namespace IP_Web.Domain.School.ServiceLayer
                     AddCondition(x => x.ISCED_ID.StartsWith(parameters.IscedId));
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
                     AddCondition(x => parameters.EduSystem.Contains(x.SYSTEM_ID));
+                if (parameters.DepartmentName != null && parameters.DepartmentName.Length > 0)
+                    AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
                 if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
                     AddCondition(x => x.SYSTEM_ID.Equals(parameters.EduSystemId));
             }
