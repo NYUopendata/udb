@@ -223,11 +223,13 @@ namespace ImportExcel.OpenData.School
                 if (UniversityList.Any(x => x.STAT_UNIVERSITY_ID.Equals(objRequirement.UniversityId)))
                 {
                     if (!UniversityList.Where(x => x.STAT_UNIVERSITY_ID.Equals(objRequirement.UniversityId)).FirstOrDefault().UNIVERSITY_CHT_NAME.Equals(objRequirement.UniversityName))
-                        Console.WriteLine($"資料列：{row.RowNum}；學校代碼：{objRequirement.UniversityId }；學校名稱：{objRequirement.UniversityName}；學制班別：{objRequirement.SystemId}；科目類別：{objRequirement.SubjectType}；必選修：{objRequirement.CourseType}");
+                        Console.WriteLine($"資料列：{row.RowNum}；學校代碼：{objRequirement.UniversityId }；" +
+                            $"學校名稱：{objRequirement.UniversityName}；學制班別：{objRequirement.SystemId}；" +
+                            $"科目類別：{objRequirement.SubjectType}；必選修：{objRequirement.CourseType};錯誤原因：學校名稱錯誤");
                 }
                 if (requirementList.Any(x => x.UniversityKey.Equals(objRequirement.UniversityKey) && x.SystemId.Equals(objRequirement.SystemId) && x.SubjectType.Equals(objRequirement.SubjectType) && x.CourseType.Equals(objRequirement.CourseType)))
                 {
-                    Console.WriteLine($"資料列：{row.RowNum}；學校代碼：{objRequirement.UniversityId }；學制班別：{objRequirement.SystemId}；科目類別：{objRequirement.SubjectType}；必選修：{objRequirement.CourseType}");
+                    Console.WriteLine($"資料列：{row.RowNum}；學校代碼：{objRequirement.UniversityId }；學制班別：{objRequirement.SystemId}；科目類別：{objRequirement.SubjectType}；必選修：{objRequirement.CourseType};錯誤原因：重覆資料列");
                 }
                 else
                     requirementList.Add(objRequirement);
