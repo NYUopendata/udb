@@ -17,7 +17,7 @@ namespace OpenData.Controllers.Report.Student
     public class SirdJointDualTransnationalDegreeController : ReportBaseController<SirdJointDualTransnationalDegreeViewModel>
     {
         public SirdJointDualTransnationalDegreeController(
-            ISirdJointDualTransnationalDegree108Service sirdJointDualTransnationalDegreeService
+            ISirdJointDualTransnationalDegreeService sirdJointDualTransnationalDegreeService
             , IReadOnlyAppService<SirdJointDualTransnationalDegreeViewModel> readOnlyReportService
             , IStatCardAppService<SirdJointDualTransnationalDegreeViewModel> statCardAppService
             , IReadOnlyReportModel<SirdJointDualTransnationalDegreeViewModel> formModel
