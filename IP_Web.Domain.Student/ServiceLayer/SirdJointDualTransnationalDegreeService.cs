@@ -15,7 +15,7 @@ using Infrastructure.Helper.PageParameter;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
-    public class SirdJointDualTransnationalDegreeService : ReadOnlyReportService<SirdJointDualTransnationalDegreeViewModel, OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW>, ISirdJointDualTransnationalDegreeService
+    public class SirdJointDualTransnationalDegreeService : ReadOnlyReportService<SirdJointDualTransnationalDegreeViewModel, OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW>, ISirdJointDualTransnationalDegreeService
     {
         public SirdJointDualTransnationalDegreeService(
             ISirdJointDualTransnationalDegree sirdJointDualTransnationalDegree
@@ -28,20 +28,22 @@ namespace IP_Web.Domain.Student.ServiceLayer
         {
             return new string[]  {FormName
                     ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-       
+                    ,"合作學校國家(地區)別"
                     , "合作學校國家(地區)區域別"
-         
+               // ,"與國外及兩岸學校建立姊妹校數(109.02新增)"
                 ,"建立跨國(境)學位合作(雙聯學制)學校數"
- 
+           // ,"與國外及兩岸學校進行學術合作交流計畫之件數(109.02新增)"
             };
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-                    
+                        ,"NATION_CHT_NAME"
                     , "AREA"                    
-                   , "JointDualDegreeCount"  
+                   // , "PartnerUiveristyCount"  
+                    , "JointDualDegreeCount"  
+                   // , "AcademicExchangeCount"
                 };
             return columnList;
         }
