@@ -144,7 +144,7 @@ namespace ImportExcel.OpenData.School
                         switch (cellValue)
                         {
                             case "董事長":
-                                objRequirement.Status = "Director";
+                                objRequirement.Status = "Chairman";
                                 break;
 
                             case "董事":
@@ -271,6 +271,8 @@ namespace ImportExcel.OpenData.School
                 }
                 else
                 {
+                    if (objRequirement.Status.Equals("Chairman"))
+                        requirementList.Add(objRequirement);
                     if (objRequirement.Status.Equals("Director"))
                         requirementList.Add(objRequirement);
                     if (objRequirement.Status.Contains("Controller"))
