@@ -15,7 +15,7 @@ using Infrastructure.Helper.PageParameter;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
-    public class SirdJointDualTransnationalDegree108Service : ReadOnlyReportService<SirdJointDualTransnationalDegreeViewModel, OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW>, ISirdJointDualTransnationalDegree108Service
+    public class SirdJointDualTransnationalDegree108Service : ReadOnlyReportService<SirdJointDualTransnationalDegree108ViewModel, OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW>, ISirdJointDualTransnationalDegree108Service
     {
         public SirdJointDualTransnationalDegree108Service(
             ISirdJointDualTransnationalDegree108 sirdJointDualTransnationalDegree
@@ -52,7 +52,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        public override IEnumerable<SirdJointDualTransnationalDegreeViewModel> FilterExecuting(string Parameter, bool IsAudit)
+        public override IEnumerable<SirdJointDualTransnationalDegree108ViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             if (IsAudit)
                 AddCondition(x => x.ACTIVE.Equals("N"));
@@ -106,7 +106,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
             return _FilterResult;
         }
 
-        public StatCardModel BuildSampleData(IEnumerable<SirdJointDualTransnationalDegreeViewModel> source, string objectId)
+        public StatCardModel BuildSampleData(IEnumerable<SirdJointDualTransnationalDegree108ViewModel> source, string objectId)
         {
             var sumList = source
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })

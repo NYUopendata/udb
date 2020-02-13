@@ -3,7 +3,7 @@ using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 
 namespace IP_Web.Domain.Student.ServiceLayer.Interface
 {
-    public interface ISirdJointDualTransnationalDegree108Service : IReadOnlyReportService<SirdJointDualTransnationalDegreeViewModel>, IReportTourCard<SirdJointDualTransnationalDegreeViewModel>
+    public interface ISirdJointDualTransnationalDegree108Service : IReadOnlyReportService<SirdJointDualTransnationalDegree108ViewModel>, IReportTourCard<SirdJointDualTransnationalDegree108ViewModel>
     {
     }
 }

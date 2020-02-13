@@ -312,6 +312,7 @@
     <Compile Include="ServiceLayer\ToruCard\StatForeignStudentGroupByIdentityCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StudbUniversityStudentSchoolAttendanceRateCardModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\BaseOpenDataViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\SirdJointDualTransnationalDegree108ViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatForeignStudentGroupByIdentityViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdCollegeGrandPeopleViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdContinuingEducationAndExchangeStudentViewModel.cs" />
