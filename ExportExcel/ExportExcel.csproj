@@ -113,6 +113,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Infrastructure\Infrastructure.csproj">
+      <Project>{F1D92ECE-48C3-44FA-B402-67DACC6373BB}</Project>
+      <Name>Infrastructure</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">
       <Project>{98C4BAC8-A4CF-4CFB-8641-CC021FB997B4}</Project>
       <Name>IP_Web.DataAccess.Heip</Name>

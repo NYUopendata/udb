@@ -24,6 +24,26 @@ namespace ExportExcel
 		{
 			program.Export_Utf8();
 		}
+
+		private void Button_Click_2(object sender, RoutedEventArgs e)
+		{
+			var path = @"\\140.125.235.232\OpenInfo\08_外部資料提供\線上\Link\研究";
+			program.CreateList(path);
+			path = @"\\140.125.235.232\OpenInfo\08_外部資料提供\線上\Link\校務";
+			program.CreateList(path);
+			path = @"\\140.125.235.232\OpenInfo\08_外部資料提供\線上\Link\財務";
+			program.CreateList(path);
+			path = @"\\140.125.235.232\OpenInfo\08_外部資料提供\線上\Link\教職";
+			program.CreateList(path);
+			path = @"\\140.125.235.232\OpenInfo\08_外部資料提供\線上\Link\學生";
+			program.CreateList(path);
+
+		}
+
+		private void TextBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+		{
+
+		}
 	}
 }
 

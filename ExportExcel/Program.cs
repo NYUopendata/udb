@@ -1,4 +1,5 @@
 ﻿using GemBox.Spreadsheet;
+using Infrastructure.Helper.Log;
 using IP_Web.DataAccess.Heip;
 using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Student.ServiceLayer;
@@ -22,6 +23,25 @@ namespace ExportExcel
 	{
 		private HEIPEntities HeipDb = new HEIPEntities();
 		private IPEntities IpDb = new IPEntities();
+
+		public void CreateList(string path)
+		{
+			WriteLog log = new WriteLog();
+			log.isWrite = true;		
+			var outpath = @"\\140.125.235.232\OpenInfo\08_外部資料提供\線上\Link";
+			DirectoryInfo srcDirectory = new DirectoryInfo(path);
+
+
+
+			foreach (FileInfo fi in srcDirectory.GetFiles())
+			{
+				var file = fi.Name;
+				var rootname =path.Replace(@"\\140.125.235.232\OpenInfo\08_外部資料提供\線上\Link\","") ; 
+				log.Log(@"http://udb.moe.edu.tw/link/" + rootname + @"/"+ file, outpath);
+			}
+
+			
+		}
 
 		public void Export_Utf8()
 		{

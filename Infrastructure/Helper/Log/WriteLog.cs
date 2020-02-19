@@ -12,8 +12,9 @@ namespace Infrastructure.Helper.Log
     public class WriteLog
     {
         public bool isWrite { get; set; }
+        public bool isWriteTime { get; set; }
 
-       // private bool isWrite =Convert.ToBoolean( ConfigurationSettings.AppSettings["WriteLog"]);
+        // private bool isWrite =Convert.ToBoolean( ConfigurationSettings.AppSettings["WriteLog"]);
         public void Log(string message, string path)
         {          
             if (isWrite)
@@ -35,8 +36,16 @@ namespace Infrastructure.Helper.Log
 
                 lock (lockLog)
                 {
+                    if (isWriteTime)
+                    {
+                        System.IO.File.AppendAllText(path + @"\" + today + ".txt", "\r\n" + todaytime + ":" + message);
+                    }
+                    else
+                    {
+                        System.IO.File.AppendAllText(path + @"\" + today + ".txt", "\r\n" + message);
+                    }
                     //File.AppendAllText(@"H:\Log\" + "1" + ".txt", "\r\n" + todaytime + ":" + " " + " 下載:" + downloadcount);
-                    System.IO.File.AppendAllText(path + @"\" + today + ".txt", "\r\n" + todaytime + ":" + message);
+                   
                 }
             }     
 
