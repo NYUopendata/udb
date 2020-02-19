@@ -20,6 +20,10 @@ namespace ExportExcel
 			program.Export_AuditList();
 		}
 
+		private void Button_Click_1(object sender, RoutedEventArgs e)
+		{
+			program.Export_Utf8();
+		}
 	}
 }
 

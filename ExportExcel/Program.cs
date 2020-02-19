@@ -14,6 +14,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Web;
 using System.Windows;
+using System.Windows.Forms;
 
 namespace ExportExcel
 {
@@ -21,6 +22,60 @@ namespace ExportExcel
 	{
 		private HEIPEntities HeipDb = new HEIPEntities();
 		private IPEntities IpDb = new IPEntities();
+
+		public void Export_Utf8()
+		{
+			var inpath = GetPath();
+
+
+			DirectoryInfo srcDirectory = new DirectoryInfo(inpath);
+
+		
+
+			foreach (FileInfo fi in srcDirectory.GetFiles())
+			{
+				var importfile = fi.Name;
+				
+				ConvertUTF8(inpath,importfile);
+			}	
+		
+		}
+
+		public void ConvertUTF8(string inpath ,string importfile)
+		{
+			var outpath = inpath + @"\out";
+
+			if (Directory.Exists(outpath) == false)
+			{
+				Directory.CreateDirectory(outpath);
+			}
+			using (TextReader input = new StreamReader(new FileStream(inpath+@"\"+importfile, FileMode.Open), Encoding.UTF8))
+			{
+						
+				using (TextWriter output = new StreamWriter(new FileStream(outpath+@"\"+ importfile, FileMode.Create), new UTF8Encoding(false)))
+				{
+
+					int BufferSize = 8096;
+					char[] buffer = new char[BufferSize];
+					int len;
+
+					while ((len = input.Read(buffer, 0, BufferSize)) > 0)
+					{
+						output.Write(buffer, 0, len);
+					}
+
+					input.Close();
+				}
+			}
+		}
+
+		public string GetPath()
+		{
+			FolderBrowserDialog path = new FolderBrowserDialog();
+			path.ShowDialog();
+			return path.SelectedPath;
+		}
+
 
 		public void Export_AuditList()
 		{
@@ -102,7 +157,7 @@ namespace ExportExcel
 			}
 			ExportFile = GenerateExcel.EntityToExcel(FilterData.OrderBy(x => x.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, "檢核總表", "00_總表", Exportpath);
 
-			MessageBox.Show("匯出完成");
+			System.Windows.MessageBox.Show("匯出完成");
 		}
 
 		public void Export_Service_Report()
