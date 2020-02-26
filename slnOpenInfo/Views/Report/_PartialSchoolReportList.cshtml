@@ -7,7 +7,7 @@
         <thead>
             <tr>
                 <th class="text-center">表冊名稱</th>
-                <th class="text-center">收集時間</th>
+                @*<th class="text-center">收集時間</th>*@
                 <th class="text-center">	.xlsx</th>
                 <th class="text-center">.ods</th>
                 <th class="text-center">.csv (UTF-8)</th>
@@ -21,7 +21,7 @@
                     {
                         <tr>
                             <td><a href="@Url.Action("Index", report.REPORT_ID)">@report.REPORT_NAME</a></td>
-                            <td>@report.COLLECTION_TIME</td>
+                            @*<td>@report.COLLECTION_TIME</td>*@
                             <td headers="xlsx" class="text-center"></td>
                             <td headers="ods" class="text-center"></td>
                             <td headers="csv" class="text-center"></td>
@@ -31,7 +31,7 @@
                     {
                         <tr>
                             <td><a href="@Url.Action("Index", report.REPORT_ID)">@report.REPORT_NAME</a></td>
-                            <td>@report.COLLECTION_TIME</td>
+                            @*<td>@report.COLLECTION_TIME</td>*@
                             <td headers="xlsx" class="text-center">
                                 <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
                             </td>
@@ -54,7 +54,7 @@
                         {
                             <tr>
                                 <td><a href="@Url.Action("Index", report.REPORT_ID)">@report.REPORT_NAME</a></td>
-                                <td>@report.COLLECTION_TIME</td>
+                                @*<td>@report.COLLECTION_TIME</td>*@
                                 <td headers="xlsx" class="text-center"></td>
                                 <td headers="ods" class="text-center"></td>
                                 <td headers="csv" class="text-center"></td>
@@ -64,7 +64,7 @@
                         {
                             <tr>
                                 <td><a href="@Url.Action("Index",  report.REPORT_ID)">@report.REPORT_NAME</a></td>
-                                <td>@report.COLLECTION_TIME</td>
+                                @*<td>@report.COLLECTION_TIME</td>*@
                                 <td headers="xlsx" class="text-center">
                                     <a class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
                                 </td>
