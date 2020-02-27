@@ -20,23 +20,17 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             , StatUniversityRegularTeacherYearRatioDefinitionCollection statUniversityRegularTeacherYearRatioDefinitionCollection
             ) : base(statUniversityRegularTeacherYearRatio, statUniversityRegularTeacherYearRatioDefinitionCollection)
         {
-        
         }
-       
 
         public override string[] ExportSheetHeader(string FormName)
         {
-            int Year = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", FormName), x => x.ACTIVE.Equals("N")).Select(x => x.YEAR).Distinct().Max();
-           
+            int Year = GetAllbyMemory(FormName, (x => x.ACTIVE.Equals("Y"))).Select(x => x.YEAR).Distinct().Max();
             if (IsReportAuditOperator)
             {
                 var query = base.GetAllbyMemory(typeof(StatUniversityRegularTeacherYearRatioService).ToString(), x => x.ACTIVE.Equals("N"));
                 if (query.Count() > 0)
-                    Year = query.Select(x=>x.YEAR).Distinct().Max();
+                    Year = query.Select(x => x.YEAR).Distinct().Max();
             }
-            else
-                Year = GetAllbyMemory(FormName, (x => x.ACTIVE.Equals("Y"))).Select(x => x.YEAR).Distinct().Max();
-
             string[] sheet_header =  {FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
                         ,string.Format("專任教師數{0}學年度",Year)
                         ,string.Format("專任教師數{0}學年度",Year-1)
@@ -65,8 +59,8 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public override IEnumerable<StatUniversityRegularTeacherYearRatioViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
-            _IsReportAuditOperator= IsAudit;
-            string CurrentYear = GetAll().Where(x=>x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().Max().ToString();
+            _IsReportAuditOperator = IsAudit;
+            string CurrentYear = GetAll().Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().Max().ToString();
             if (IsAudit)
                 AddCondition(x => x.ACTIVE.Equals("N"));
             else
