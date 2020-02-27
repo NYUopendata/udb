@@ -1055,5 +1055,10 @@ namespace ImportExcel
         {
             ProcRptImportTime(Procedure.OpenData.Student.StuDB.StudbFllowUpOfDropOutStudent);
         }
+
+        private void button140_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Student.StuDB.StudbStudentStatistics);
+        }
     }
 }

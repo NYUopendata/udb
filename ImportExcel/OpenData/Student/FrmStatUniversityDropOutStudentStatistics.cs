@@ -315,8 +315,12 @@ namespace ImportExcel.OpenData
 
         public void Execute(IEnumerable<STAT_DROP_OUT_STUDENT_STATISTICS> dataList)
         {
-            string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().YEAR, dataList.FirstOrDefault().SEMESTER);
-            dataList.ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
+            var periods = dataList.Select(x => new { Year = x.YEAR, Semester = x.SEMESTER }).Distinct().ToList();
+            foreach (var period in periods)
+            {
+                string Mstkey = Public.GetRptMstKey(period.Year, period.Semester);
+                dataList.Where(x => x.YEAR.Equals(period.Year) && x.SEMESTER.Equals(period.Semester)).ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
+            }
             dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
             List<string> lstsql = new List<string>();
             //SysSeq api = new SysSeq();

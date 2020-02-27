@@ -280,6 +280,7 @@
     <Compile Include="OpenDataInputModel\Student\StudbChineseDegreeDropOutStatus.cs" />
     <Compile Include="OpenDataInputModel\Student\StudbFllowUpOfDropOutStudentModel.cs" />
     <Compile Include="OpenDataInputModel\Student\StudbFllowUpOfStudentStatusModel.cs" />
+    <Compile Include="OpenDataInputModel\Student\StudbStudentStatistics.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeNonRegularTeacherAvgSalary.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeNonRegularTeacherStatistics.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherPromotionStatistics.cs" />
@@ -563,6 +564,12 @@
     </Compile>
     <Compile Include="OpenData\Student\FrmStudbFllowUpOfStudentStatus.Designer.cs">
       <DependentUpon>FrmStudbFllowUpOfStudentStatus.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmStudbStudentStatistics.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmStudbStudentStatistics.Designer.cs">
+      <DependentUpon>FrmStudbStudentStatistics.cs</DependentUpon>
     </Compile>
     <Compile Include="OpenData\System\FrmUniversityUserUpdate.cs">
       <SubType>Form</SubType>

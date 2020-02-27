@@ -316,6 +316,11 @@ namespace ImportExcel
                     StudbFllowUpOfDropOutStudent.ProcessSummary();
                     break;
 
+                case "StudbStudentStatistics":
+                    FrmStudbStudentStatistics StudbStudentStatistics = new FrmStudbStudentStatistics();
+                    StudbStudentStatistics.ProcessSummary();
+                    break;
+
                 case "SirdParticipationStatisticscs":
                     FrmSirdParticipation Participation = new FrmSirdParticipation();
                     Participation.ProcessSummary();

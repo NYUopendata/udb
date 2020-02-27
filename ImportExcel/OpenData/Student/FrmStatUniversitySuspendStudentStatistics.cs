@@ -339,15 +339,6 @@ namespace ImportExcel.OpenData
             return true;
         }
 
-        public void CalculateStatSuspendStudentSum(ref List<STAT_SUSPEND_STUDENT_STATISTICS> requirementList, STAT_SUSPEND_STUDENT_STATISTICS TargetData)
-        {
-            if (requirementList.Any(x => x.UNIVERSITY_ID.Equals(TargetData.UNIVERSITY_ID)))
-                if (requirementList.Any(x => x.DNS.Equals(TargetData.DNS)))
-                    if (requirementList.Any(x => x.LEVEL.Equals(TargetData.LEVEL)))
-                    {
-                    }
-        }
-
         private void SetStatSuspendStudentData(ref STAT_SUSPEND_STUDENT_STATISTICS TargetData, string HeaderValue, int CellValue)
         {
             TargetData.DetailFactor.Add(new FactorCount
@@ -421,8 +412,12 @@ namespace ImportExcel.OpenData
 
         public void Execute(IEnumerable<STAT_SUSPEND_STUDENT_STATISTICS> dataList)
         {
-            string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().YEAR, dataList.FirstOrDefault().SEMESTER);
-            dataList.ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
+            var periods = dataList.Select(x => new { Year = x.YEAR, Semester = x.SEMESTER }).Distinct().ToList();
+            foreach (var period in periods)
+            {
+                string Mstkey = Public.GetRptMstKey(period.Year, period.Semester);
+                dataList.Where(x => x.YEAR.Equals(period.Year) && x.SEMESTER.Equals(period.Semester)).ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
+            }
             dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
             List<string> lstsql = new List<string>();
             //SysSeq api = new SysSeq();

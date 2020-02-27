@@ -131,6 +131,7 @@ namespace ImportExcel
                     public const string StudbFllowUpOfStudentStatus = "StudbFllowUpOfStudentStatus";
 
                     public const string StudbFllowUpOfDropOutStudent = "StudbFllowUpOfDropOutStudent";
+                    public const string StudbStudentStatistics = "StudbStudentStatistics";
                 }
             }
 

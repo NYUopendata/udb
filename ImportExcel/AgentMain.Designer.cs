@@ -247,9 +247,10 @@
             this.button81 = new System.Windows.Forms.Button();
             this.button80 = new System.Windows.Forms.Button();
             this.tabPage16 = new System.Windows.Forms.TabPage();
+            this.button139 = new System.Windows.Forms.Button();
             this.button138 = new System.Windows.Forms.Button();
             this.button131 = new System.Windows.Forms.Button();
-            this.button139 = new System.Windows.Forms.Button();
+            this.button140 = new System.Windows.Forms.Button();
             this.tabPage9.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.tabPage7.SuspendLayout();
@@ -2684,6 +2685,7 @@
             // 
             // tabPage16
             // 
+            this.tabPage16.Controls.Add(this.button140);
             this.tabPage16.Controls.Add(this.button139);
             this.tabPage16.Controls.Add(this.button138);
             this.tabPage16.Controls.Add(this.button131);
@@ -2693,6 +2695,16 @@
             this.tabPage16.TabIndex = 15;
             this.tabPage16.Text = "學生基本資料庫";
             this.tabPage16.UseVisualStyleBackColor = true;
+            // 
+            // button139
+            // 
+            this.button139.Location = new System.Drawing.Point(3, 115);
+            this.button139.Name = "button139";
+            this.button139.Size = new System.Drawing.Size(227, 50);
+            this.button139.TabIndex = 82;
+            this.button139.Text = "退學實際人數";
+            this.button139.UseVisualStyleBackColor = true;
+            this.button139.Click += new System.EventHandler(this.button139_Click);
             // 
             // button138
             // 
@@ -2714,15 +2726,15 @@
             this.button131.UseVisualStyleBackColor = true;
             this.button131.Click += new System.EventHandler(this.button131_Click_1);
             // 
-            // button139
+            // button140
             // 
-            this.button139.Location = new System.Drawing.Point(3, 115);
-            this.button139.Name = "button139";
-            this.button139.Size = new System.Drawing.Size(227, 50);
-            this.button139.TabIndex = 82;
-            this.button139.Text = "退學實際人數";
-            this.button139.UseVisualStyleBackColor = true;
-            this.button139.Click += new System.EventHandler(this.button139_Click);
+            this.button140.Location = new System.Drawing.Point(3, 171);
+            this.button140.Name = "button140";
+            this.button140.Size = new System.Drawing.Size(227, 50);
+            this.button140.TabIndex = 83;
+            this.button140.Text = "正式學籍學生數";
+            this.button140.UseVisualStyleBackColor = true;
+            this.button140.Click += new System.EventHandler(this.button140_Click);
             // 
             // AgentMain
             // 
@@ -2978,5 +2990,6 @@
         private System.Windows.Forms.Button button137;
         private System.Windows.Forms.Button button138;
         private System.Windows.Forms.Button button139;
+        private System.Windows.Forms.Button button140;
     }
 }
