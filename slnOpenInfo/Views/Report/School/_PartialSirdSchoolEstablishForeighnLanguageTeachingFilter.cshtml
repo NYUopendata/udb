@@ -172,6 +172,7 @@
         var buildType = $('#ddlBuildTypeList').selectpicker('val');
         var universityType = $('#ddlUniversityType').selectpicker('val');
         var universityList = $('#ddluniversityList').selectpicker('val');
+        var departmentName = $("#DepartmentName").val();
         var eduSystemList = $('#ddlEduSystem').selectpicker('val');
         var pageSize = $("#PageSize").val();
         parameters = JSON.stringify({
@@ -179,6 +180,7 @@
             , BuildType: buildType
             , UniversityType: universityType
             , UniversityList: universityList
+            , DepartmentName: departmentName
             , EduSystem: eduSystemList
             , PageSize: pageSize
             , PageNumber: pagenumber

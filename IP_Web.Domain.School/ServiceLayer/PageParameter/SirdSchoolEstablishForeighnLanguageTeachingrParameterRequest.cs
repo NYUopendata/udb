@@ -14,6 +14,10 @@ namespace IP_Web.Domain.School.ServiceLayer.PageParameter
         public string[] UniversityType { get; set; }
         public string[] UniversityList { get; set; }
 
+        public string DepartmentName { get; set; }
+
+        public string[] EduSystem { get; set; }
+
         public string UniversityKey { get; set; }
     }
 }

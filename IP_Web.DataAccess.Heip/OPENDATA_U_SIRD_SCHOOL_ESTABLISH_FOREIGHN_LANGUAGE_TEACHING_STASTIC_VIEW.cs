@@ -15,14 +15,16 @@ namespace IP_Web.DataAccess.Heip
     public partial class OPENDATA_U_SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_TEACHING_STASTIC_VIEW
     {
         public Nullable<int> YEAR { get; set; }
+        public string BUILD_TYPE_ID { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
+        public string UNIVERSITY_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
-        public string UNIVERSITY_TYPE { get; set; }
         public string UNIVERSITY_ID { get; set; }
         public string UNIVERSITY_NAME { get; set; }
         public string UNIVERSITY_KEY { get; set; }
         public string ISCED_NAME { get; set; }
         public string ISCED_ID { get; set; }
+        public string SYSTEM_ID { get; set; }
         public string SYSTEM_NAME { get; set; }
         public Nullable<int> SORTING_CODE { get; set; }
         public string TEACHING_LANGUAGE { get; set; }
