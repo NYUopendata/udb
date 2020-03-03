@@ -25,10 +25,9 @@ namespace IP_Web.DataAccess.Heip
         public string AREA { get; set; }
         public string NATION_ID { get; set; }
         public string NATION_CHT_NAME { get; set; }
-        public Nullable<int> COOPERATION_SCHOOL { get; set; }
-        public Nullable<int> PartnerUiveristyCount { get; set; }
+        public string PartnerUiveristyCount { get; set; }
         public Nullable<int> JointDualDegreeCount { get; set; }
-        public Nullable<int> AcademicExchangeCount { get; set; }
+        public string AcademicExchangeCount { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }

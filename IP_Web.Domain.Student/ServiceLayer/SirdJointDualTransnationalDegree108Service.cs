@@ -110,7 +110,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         {
             var sumList = source
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
-                .Select(m => new OpenDataSampleData { Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, Total = m.Sum(x => x.COOPERATION_SCHOOL) })
+                .Select(m => new OpenDataSampleData { Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, Total = m.Sum(x => x.JointDualDegreeCount) })
                 .ToList().OrderBy(p => p.Total);
             SirdJointDualTransnationalDegreeCardModel card = new SirdJointDualTransnationalDegreeCardModel(sumList, objectId);
             card.ReportName = "學校建立跨國學位合作（雙聯學制）之校數";
