@@ -147,15 +147,15 @@ namespace OpenData.Controllers
                 new StatCard("First","All","Student","StatForeignStudent",new string[]{"University","Department", "EduSystem" }){  },
                 new StatCard("First","All","Student","StatStudentOverseasHK",new string[]{"University","Department", "EduSystem" }),
                 new StatCard("First","All","Student","StatStudentChina",new string[]{"University","Department", "EduSystem" } ),
-                new StatCard("First","All","Student","StatForeignGraduateStudent",new string[]{"University","Department", "EduSystem" }),
+                new StatCard("First","All","Student","StatForeignGraduateStudent108",new string[]{"University","Department", "EduSystem" }),
                 new StatCard("Second","All","Student","SirdProlongedStudyStudent",new string[]{"University","Department", "EduSystem" }),
                 new StatCard("First","All","Student","SirdContinuingEducationAndExchangeStudent",new string[]{"University","Department", "EduSystem" }),
                 new StatCard("First","All","Student","SirdStudySituationInterscholastic",new string[]{"University","Department", "EduSystem" }),
                 new StatCard("First","All","Student","SirdStudySituationMinor",new string[]{"University","Department", "EduSystem" }),
                 new StatCard("First","All","Student","SirdStudySituationDoubleMajor",new string[]{"University","Department", "EduSystem" }),
-                new StatCard("Second","All","Student","SirdJointDualDegreeCase",new string[]{"University","Department", "EduSystem" }),
-                new StatCard("Second","All","Student","SirdJointDualDegreeStudent",new string[]{"University","Department", "EduSystem" }),
-                new StatCard("Second","All","Student","SirdJointDualTransnationalDegree",new string[]{"University" }),
+                new StatCard("Second","All","Student","SirdJointDualDegreeCase108",new string[]{"University","Department", "EduSystem" }),
+                new StatCard("Second","All","Student","SirdJointDualDegreeStudent108",new string[]{"University","Department", "EduSystem" }),
+                new StatCard("Second","All","Student","SirdJointDualTransnationalDegree108",new string[]{"University" }),
                 new StatCard("First","All","Student","StatDepartmentRegistrationRate",new string[]{"Department" }),
                 new StatCard("First","All","Student","StatSystemRegistrationRate",new string[]{ "EduSystem" }),
                 new StatCard("First","All","Student","StatUniversityRegistrationRate",new string[]{"University" }),
@@ -235,7 +235,7 @@ namespace OpenData.Controllers
                 filterList = new string[] { "All", "Public" };
             else
                 filterList = new string[] { "All", "Private" };
-            model.CardList = CardList.Where(x => x.StatCardType.Contains(model.CurrentCardType) && filterList.Contains(x.BuildType) && x.Section.Equals("First",StringComparison.InvariantCulture)).ToList();
+            model.CardList = CardList.Where(x => x.StatCardType.Contains(model.CurrentCardType) && filterList.Contains(x.BuildType) ).ToList();
 
             return View(model);
         }

@@ -113,7 +113,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 .Select(m => new OpenDataSampleData { Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, Total = m.Sum(x => x.JointDualDegreeCount) })
                 .ToList().OrderBy(p => p.Total);
             SirdJointDualTransnationalDegreeCardModel card = new SirdJointDualTransnationalDegreeCardModel(sumList, objectId);
-            card.ReportName = "學校建立跨國學位合作（雙聯學制）之校數";
+            card.ReportName = "學校辦理國際合作與交流資料表";
             card.UnitOfMeasurement = "校";
             card.AddSampleData(sumList, objectId, "合作校數", "校");
             return card;
