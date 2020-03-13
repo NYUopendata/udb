@@ -18,6 +18,9 @@ using System.Windows.Forms;
 
 namespace ImportExcel.OpenData
 {
+    /// <summary>
+    ///
+    /// </summary>
     public partial class FrmAccountingBalanceOfPayments : BaseForm, InputDataAction<ACCOUNTING_BALANCE_OF_PAYMENTS>
     {
         public string strYear = string.Empty;
