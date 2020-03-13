@@ -241,11 +241,25 @@ namespace OpenData.Controllers.ReportBase
         {
             if (TempData["Guid"] != null)
                 fileGuid = TempData["Guid"].ToString();
+
+            var exportType = filename.Split('.')[2];
+
             if (TempData[fileGuid] != null)
             {
                 byte[] data = TempData[fileGuid] as byte[];
                 TempData.Remove(fileGuid);  // Cleanup session data
                                             //excel
+
+                switch (exportType)
+                {
+                    case "ods":
+                        return File(data, "application/vnd.oasis.opendocument.spreadsheet", filename);
+                    case "xlsx":
+                        return File(data, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", filename);
+                    case "csv":
+                        return File(data, "text/csv", filename);
+                }
+
                 return File(data, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", filename);
             }
             else
