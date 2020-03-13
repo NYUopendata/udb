@@ -21,6 +21,7 @@ using IP_Web.Domain.Report.WebExtension.Interface;
 using Infrastructure.WebExtension.Form.Controller.Interface;
 using Infrastructure.WebExtension.Form.FormAction.Interface;
 using Infrastructure.Helper.Result.Interface;
+using System.Text;
 
 namespace OpenData.Controllers.ReportBase
 {
@@ -214,7 +215,9 @@ namespace OpenData.Controllers.ReportBase
                     break;
 
                 case "csv":
-                    fileType = SaveOptions.CsvDefault;
+                    CsvSaveOptions csvCustom = new CsvSaveOptions(CsvType.CommaDelimited);
+                    csvCustom.Encoding = new UTF8Encoding(false);
+                    fileType = csvCustom;                 
                     break;
 
                 default:
@@ -225,6 +228,9 @@ namespace OpenData.Controllers.ReportBase
             string fullPath = Path.Combine(Server.MapPath("~/Temp"), fileName);
             string handle = Guid.NewGuid().ToString();
             TempData["Guid"] = handle;
+
+                          
+
             using (var memoryStream = new MemoryStream())
             {                
                 ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", ReportExport.ExportStatisticalDefinition(User.Identity.IsAuthenticated));
