@@ -21,6 +21,8 @@ namespace OpenData.Models.CustomResult
 
         public SaveOptions FileType { get; set; }
 
+        public string fileType { get; set; }
+
         public string[] Header { get; set; }
         public string[] Columns { get; set; }
         public string[] StatisticalDefinition { get; set; }
@@ -229,7 +231,7 @@ namespace OpenData.Models.CustomResult
                     Stopwatch s = new Stopwatch();
                     s.Start();
                     //DataTabletoExcel(ExportData, "", SheetName, Header, StatisticalDefinition, "");
-                    ExportFile = GenerateExcel.EntityToExcel<T>(EntityData, Header, Columns, SheetName, StatisticalDefinition);
+                    ExportFile = GenerateExcel.EntityToExcel<T>(EntityData, Header, Columns, SheetName, StatisticalDefinition, fileType);
                     s.Stop();
                     var e = string.Format("EntityToExcel It takes {0}", s.Elapsed.ToString());
                     Trace.WriteLine(e);
@@ -267,6 +269,8 @@ namespace OpenData.Models.CustomResult
 
         public SaveOptions FileType { get; set; }
 
+        public string Filetype { get; set; }
+
         public string[] Header { get; set; }
         public string[] Columns { get; set; }
         public string[] StatisticalDefinition { get; set; }
@@ -294,7 +298,7 @@ namespace OpenData.Models.CustomResult
                 response.ContentEncoding = this.ContentEncoding;
             }
 
-            ExportFile = GenerateExcel.EntityToExcel<T>(EntityData, Header, Columns, SheetName, StatisticalDefinition);
+            ExportFile = GenerateExcel.EntityToExcel<T>(EntityData, Header, Columns, SheetName, StatisticalDefinition, Filetype);
             using (var memoryStream = new MemoryStream())
             {
                 ExportFile.Save(memoryStream, FileType);
@@ -313,34 +317,53 @@ namespace OpenData.Models.CustomResult
 
     public static class GenerateExcel
     {
-        public static ExcelFile EntityToExcel<T>(this IEnumerable<T> enum_Object, string[] sheet_header, string[] columnList, string Table_Name, string[] Statistical)
+        public static ExcelFile EntityToExcel<T>(this IEnumerable<T> enum_Object, string[] sheet_header, string[] columnList, string Table_Name, string[] Statistical ,string filetype)
         {
-            var ExcelField = sheet_header;
+            var ExcelField = sheet_header;         
             int iStats_Row = 0, iStart_Row = 0, iEnds_Row = 0;
             var strLength = 0;
 
             GemBox.Spreadsheet.SpreadsheetInfo.SetLicense("EUZ7-XW8V-BDKD-ROCW");
             ExcelFile obj_Exel = new ExcelFile();
-            ExcelWorksheet obj_Worksheet = obj_Exel.Worksheets.Add(Table_Name);
+            ExcelWorksheet obj_Worksheet= obj_Exel.Worksheets.Add(Table_Name);
+
+            int currentRow = 0;
+            if (filetype != "csv")
+            {
+                CellRange trange = obj_Worksheet.Cells.GetSubrangeAbsolute(0, 0, 0, columnList.Length - 1);
+                trange.Value = ExcelField[0];
+                trange.Merged = true;
+                trange.Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
+                currentRow = 2;
+            }
+            else
+            {
+                currentRow = 1;
+            }
             List<int> propertyIndices = new List<int>();
             for (int i = 1; i < ExcelField.Length; i++)
             {
-                obj_Worksheet.Cells[1, i - 1].Value = ExcelField[i];
+                obj_Worksheet.Cells[currentRow-1, i - 1].Value = ExcelField[i];
+
                 ///標題列顏色
-                obj_Worksheet.Cells[1, i - 1].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(194, 230, 153));
-                obj_Worksheet.Cells[1, i - 1].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
+                obj_Worksheet.Cells[currentRow-1, i - 1].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(194, 230, 153));
+                obj_Worksheet.Cells[currentRow-1, i - 1].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
                 propertyIndices.Add(i - 1);
             }
-            ///表冊詳細名稱合併欄位
-            CellRange trange = obj_Worksheet.Cells.GetSubrangeAbsolute(0, 0, 0, columnList.Length - 1);
-            trange.Value = ExcelField[0];
-            trange.Merged = true;
-            trange.Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
+
+            //因csv 取消表頭第一行，資料改為由第一行開始處理 坐標0,0
+           
+
+            ///表冊詳細名稱合併欄位 --表頭
+
+            //CellRange trange = obj_Worksheet.Cells.GetSubrangeAbsolute(0, 0, 0, columnList.Length - 1);
+            
+               
             ///凍結窗格
             obj_Worksheet.Panes = new WorksheetPanes(PanesState.Frozen, 0, 2, "A3", PanePosition.BottomLeft);
             ///標題列顏色
             //obj_Worksheet.Rows[1].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(194, 230, 153));
-            int currentRow = 2;
+           
 
             Stopwatch s = new Stopwatch();
             s.Start();
@@ -473,26 +496,30 @@ namespace OpenData.Models.CustomResult
             iStats_Row = enum_Object.Count() + 2;
             iEnds_Row = enum_Object.Count() + 2;
 
-            #region 統計說明
-
-            string[] arStats_Items = Statistical;
-            for (int i = 0; i < arStats_Items.Length; i++)
+           
+            if (filetype != "csv")
             {
-                //列是變動值
-                iStart_Row = iStats_Row + i;
-                int iEnds_Colum = columnList.Length - 1;
+                #region 統計說明
+                string[] arStats_Items = Statistical;
+                for (int i = 0; i < arStats_Items.Length; i++)
+                {
+                    //列是變動值
+                    iStart_Row = iStats_Row + i;
+                    int iEnds_Colum = columnList.Length - 1;
 
-                //合併儲存格
-                CellRange range = obj_Worksheet.Cells.GetSubrangeAbsolute(iStart_Row, 0, iStart_Row, iEnds_Colum);
-                range.Value = arStats_Items[i].Replace("&", "");
-                range.Merged = true;
+                    //合併儲存格
+                    CellRange range = obj_Worksheet.Cells.GetSubrangeAbsolute(iStart_Row, 0, iStart_Row, iEnds_Colum);
+                    range.Value = arStats_Items[i].Replace("&", "");
+                    range.Merged = true;
 
-                //邊線
-                range.Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
-                range.Style.WrapText = true;
+                    //邊線
+                    range.Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
+                    range.Style.WrapText = true;
+                }
+
+                #endregion 統計說明
             }
 
-            #endregion 統計說明
 
             return obj_Exel;
         }
