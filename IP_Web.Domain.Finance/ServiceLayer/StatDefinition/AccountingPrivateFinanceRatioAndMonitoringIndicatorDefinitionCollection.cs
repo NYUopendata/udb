@@ -42,11 +42,11 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(24,DefinitionNodeType.Root,"可用資金比率(%)：","")
                   .AddSubDefinition(25,DefinitionNodeType.Sub,"1.	指標公式：(現金＋銀行存款)＋(流動金融資產＋應收款項)－(流動負債－預收款項＋存入保證金＋應付退休及離職金)/人事費總額（含退休撫卹及超額年金給付）。")
                   .AddSubDefinition(26,DefinitionNodeType.Sub,"2.	指標定義說明：該比率主要衡量私校短期可用資金與經常性人事費用的倍數關係，藉以測度私校人事費支出獲得保障的程度。指標倍數愈高，表示學校支付人事費的能力愈強，相對能承受的風險較高。")
-                  .AddSubDefinition(27,DefinitionNodeType.Sub,"3.  燈號依比值排序方式：低到高排序。"),
+                  .AddSubDefinition(27,DefinitionNodeType.Sub,"3.  燈號依比值排序方式：高到低排序。"),
                 new OpenDataDefinition().BuildRootNode(28,DefinitionNodeType.Root,"負債權益比率(%)：","")
                   .AddSubDefinition(29,DefinitionNodeType.Sub,"1.	指標公式：總負債期末餘額/（累積餘絀+未指定用途權益基金）。")
                   .AddSubDefinition(30,DefinitionNodeType.Sub,"2.	指標定義說明：該比率主要衡量學校的長期償債能力，該比率愈高，表示債權人受保障程度越低，學校財務狀況較差，可承受之風險程度相對較低。")
-                  .AddSubDefinition(31,DefinitionNodeType.Sub,"3.  燈號依比值排序方式：高到低排序。"),
+                  .AddSubDefinition(31,DefinitionNodeType.Sub,"3.  燈號依比值排序方式：低到高排序。"),
                 new OpenDataDefinition().BuildRootNode(32,DefinitionNodeType.Root,"舉債指數：","")
                   .AddSubDefinition(33,DefinitionNodeType.Sub,"1. 指標公式：（貨幣性負債-貨幣性資產）／扣減不動產支出前現金餘絀。")
                   .AddSubDefinition(34,DefinitionNodeType.Sub,"2.  指標定義說明：該指標僅作為評估學校融資之必要性與辦理相關作業之依據，避免學校過度舉債，致影響校務之運作及發展，不涉債務清償之保證效力。")
