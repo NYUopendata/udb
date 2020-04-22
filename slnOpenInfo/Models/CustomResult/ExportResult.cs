@@ -426,8 +426,8 @@ namespace OpenData.Models.CustomResult
                                 {
                                     if (sheet_header[currentColumn + 1].Contains("比率"))
                                     {
-                                        obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.#####";
-                                        obj_Worksheet.Cells[currentRow, currentColumn].Value = obj_Worksheet.Cells[currentRow, currentColumn].Value + "%";
+                                        obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.00###";
+                                        obj_Worksheet.Cells[currentRow, currentColumn].Value = obj_Worksheet.Cells[currentRow, currentColumn].Value ;
                                     }
                                 }
                                 else if (sheet_header[0].Contains("註冊率"))
