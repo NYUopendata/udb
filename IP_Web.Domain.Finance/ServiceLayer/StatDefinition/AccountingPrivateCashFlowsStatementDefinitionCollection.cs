@@ -42,7 +42,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 .AddSubDefinition(28,DefinitionNodeType.Sub,"1.  短期可用資金如為負值，表示學校短期內無可自由運用之資金，學校如有投資活動（如：購置固定資產）與融資活動（如：償還債務）之資金需求，須仰賴未來各學年度營運活動所產生之現金結餘或附屬機構盈餘撥充學校基金以支應校務營運所需，如上開資金不足以挹注，學校恐須處分固定資產或透過舉借債務等方式因應。")
                 .AddSubDefinition(29,DefinitionNodeType.Sub,"2.  本學年現金（含銀行存款）增減情形小計數如為負值，表示學校該學年度營運活動所產生之淨現金，不足以支應該學年度之投資活動（如：購置固定資產）與融資活動（如：償還債務）所需，須仰賴學校歷年滾存之現金支應，又上開資訊僅表達學校ㄧ個學年度之現金增減情形，如該校當學年度有興建或處分不動產、增加附屬機構投資或舉借債務等，皆會使現金異常增減，爰應參酌歷年資料作綜合評估。")
                 .AddSubDefinition(30,DefinitionNodeType.Sub,"3.  學校單項財務指標欠佳，並不表示學校整體財務狀況異常，仍應配合學校歷年財務報表之資訊及非財務資訊（如：註冊率）作綜合判斷。"),
-                new OpenDataDefinition().BuildRootNode(31,DefinitionNodeType.Root, "備註：","105學年度決算尚未備查者：明道大學。106學年度決算尚未備查者：明道大學、亞太學校財團法人亞太創意技術學院。"),
+                new OpenDataDefinition().BuildRootNode(31,DefinitionNodeType.Root, "備註：","明道大學105至107學年度決算尚未備查。"),
                 new OpenDataDefinition().BuildRootNode(32, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，並以學校決算數為主。" ),
             };
             AddVersion("Current", currentDefinitionList);
