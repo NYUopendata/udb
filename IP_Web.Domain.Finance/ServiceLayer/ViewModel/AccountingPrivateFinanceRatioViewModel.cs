@@ -12,8 +12,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
         [Display(Name = "學年度")]
         public int YEAR { get; set; }
 
-        [Display(Name = "計算年度")]
-        public string YEAR_TYPE { get; set; }
+    
         [Display(Name = "學校代碼")]
         public string UNIVERSITY_ID { get; set; }
         [Display(Name = "學校識別碼")]

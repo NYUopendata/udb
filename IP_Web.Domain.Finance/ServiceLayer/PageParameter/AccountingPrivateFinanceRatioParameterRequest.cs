@@ -8,7 +8,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.PageParameter
 {
     public class AccountingPrivateFinanceRatioParameterRequest : ParameterRequest
     {
-        public string Year { get; set; }
+        public string[] Year { get; set; }
         public string[] BuildType { get; set; }
         public string[] UniversityType { get; set; }
         public string[] UniversityList { get; set; }
