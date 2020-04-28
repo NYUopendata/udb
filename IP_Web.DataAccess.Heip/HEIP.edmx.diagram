@@ -324,7 +324,6 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW" Width="1.5" PointX="58.375" PointY="46.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW" Width="1.5" PointX="17.375" PointY="67.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW" Width="1.5" PointX="38.375" PointY="59.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" Width="1.5" PointX="40.375" PointY="60.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW" Width="1.5" PointX="67.375" PointY="65.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW" Width="1.5" PointX="62.375" PointY="24.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" Width="1.5" PointX="65.375" PointY="4.75" />
@@ -361,6 +360,7 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO_VIEW" Width="1.5" PointX="63.375" PointY="17.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_TEACHING_STASTIC_VIEW" Width="1.5" PointX="68.375" PointY="58.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW" Width="1.5" PointX="48.375" PointY="69.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" Width="1.5" PointX="40.375" PointY="60.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

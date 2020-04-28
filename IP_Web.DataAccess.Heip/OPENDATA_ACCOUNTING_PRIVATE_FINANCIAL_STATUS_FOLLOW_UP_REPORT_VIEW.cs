@@ -26,8 +26,7 @@ namespace IP_Web.DataAccess.Heip
         public string CONTINUOUS_TRACKING { get; set; }
         public string IMPROVED_RESULTS_DESCRIPTION { get; set; }
         public string COMMENT { get; set; }
-        public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
-        public int COUNT { get; set; }
+        public string ACTIVE { get; set; }
     }
 }
