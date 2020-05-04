@@ -1591,6 +1591,8 @@
           <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
           <Property Name="SYSTEM_NAME" Type="nvarchar" MaxLength="12" />
+          <Property Name="CONTROLLER_NAME" Type="varchar" MaxLength="100" />
+          <Property Name="RPT_CLASS" Type="varchar" MaxLength="20" />
         </EntityType>
         <EntityType Name="SYS_FACTOR">
           <Key>
@@ -5228,6 +5230,7 @@
           <Key>
             <PropertyRef Name="YEAR" />
             <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
             <PropertyRef Name="BUILD_TYPE_ID" />
             <PropertyRef Name="UNIVERSITY_TYPE_ID" />
             <PropertyRef Name="BUILD_TYPE_NAME" />
@@ -5235,11 +5238,11 @@
             <PropertyRef Name="AUDIT_RANGE" />
             <PropertyRef Name="NO_ABNORMALITIES" />
             <PropertyRef Name="IMPROVED_RESULTS_DESCRIPTION" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
             <PropertyRef Name="ACTIVE" />
           </Key>
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="4" Nullable="false" />
@@ -5250,7 +5253,6 @@
           <Property Name="CONTINUOUS_TRACKING" Type="varchar" MaxLength="400" />
           <Property Name="IMPROVED_RESULTS_DESCRIPTION" Type="varchar" MaxLength="400" Nullable="false" />
           <Property Name="COMMENT" Type="varchar" MaxLength="400" />
-          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
@@ -10774,6 +10776,7 @@
             <DefiningQuery>SELECT 
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[YEAR] AS [YEAR], 
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
+    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
@@ -10784,7 +10787,6 @@
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[CONTINUOUS_TRACKING] AS [CONTINUOUS_TRACKING], 
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[IMPROVED_RESULTS_DESCRIPTION] AS [IMPROVED_RESULTS_DESCRIPTION], 
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[COMMENT] AS [COMMENT], 
-    [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
     [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW].[ACTIVE] AS [ACTIVE]
     FROM [dbo].[OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW] AS [OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
@@ -19992,7 +19994,6 @@
           <EntitySet Name="OPENDATA_B_CLASS_SCHOOL" EntityType="HEIPModel.OPENDATA_B_CLASS_SCHOOL" />
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_B_AREA_SCHOOL" EntityType="HEIPModel.OPENDATA_B_AREA_SCHOOL" />
-          <EntitySet Name="SYS_DOWNLOAD_LOG" EntityType="HEIPModel.SYS_DOWNLOAD_LOG" />
           <EntitySet Name="OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDENT_RATIO_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDENT_RATIO_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW" />
@@ -20041,6 +20042,7 @@
           <EntitySet Name="OPENDATA_U_SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_TEACHING_STASTIC_VIEW" EntityType="HEIPModel.OPENDATA_U_SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_TEACHING_STASTIC_VIEW" />
           <EntitySet Name="OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" />
+          <EntitySet Name="SYS_DOWNLOAD_LOG" EntityType="HEIPModel.SYS_DOWNLOAD_LOG" />
         </EntityContainer>
         <EntityType Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT">
           <Key>
@@ -22449,23 +22451,6 @@
           <Property Name="UNIVERSITY_STATE" Type="String" Nullable="false" MaxLength="25" FixedLength="false" Unicode="false" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="SYS_DOWNLOAD_LOG">
-          <Key>
-            <PropertyRef Name="DOWNLOAD_LOG_KEY" />
-            <PropertyRef Name="DOWNLOAD_LOG_SERIAL_KEY" />
-          </Key>
-          <Property Name="DOWNLOAD_LOG_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="DOWNLOAD_LOG_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="USER_ID" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
-          <Property Name="IP_ADR" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
-          <Property Name="ACTION" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="RPT_NAME" Type="String" Nullable="false" MaxLength="400" FixedLength="false" Unicode="false" />
-          <Property Name="ACTIVE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
-          <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
-        </EntityType>
         <EntityType Name="OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -24158,6 +24143,25 @@
           <Property Name="COMMENT" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="SYS_DOWNLOAD_LOG">
+          <Key>
+            <PropertyRef Name="DOWNLOAD_LOG_KEY" />
+            <PropertyRef Name="DOWNLOAD_LOG_SERIAL_KEY" />
+          </Key>
+          <Property Name="DOWNLOAD_LOG_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="DOWNLOAD_LOG_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="USER_ID" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="IP_ADR" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="ACTION" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="RPT_NAME" Type="String" Nullable="false" MaxLength="400" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="CONTROLLER_NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="RPT_CLASS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -31420,23 +31424,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="SYS_DOWNLOAD_LOG">
-            <EntityTypeMapping TypeName="HEIPModel.SYS_DOWNLOAD_LOG">
-              <MappingFragment StoreEntitySet="SYS_DOWNLOAD_LOG">
-                <ScalarProperty Name="SYSTEM_NAME" ColumnName="SYSTEM_NAME" />
-                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
-                <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
-                <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="RPT_NAME" ColumnName="RPT_NAME" />
-                <ScalarProperty Name="ACTION" ColumnName="ACTION" />
-                <ScalarProperty Name="IP_ADR" ColumnName="IP_ADR" />
-                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
-                <ScalarProperty Name="DOWNLOAD_LOG_SERIAL_KEY" ColumnName="DOWNLOAD_LOG_SERIAL_KEY" />
-                <ScalarProperty Name="DOWNLOAD_LOG_KEY" ColumnName="DOWNLOAD_LOG_KEY" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW">
@@ -32665,6 +32652,25 @@
                 <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
                 <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SYS_DOWNLOAD_LOG">
+            <EntityTypeMapping TypeName="HEIPModel.SYS_DOWNLOAD_LOG">
+              <MappingFragment StoreEntitySet="SYS_DOWNLOAD_LOG">
+                <ScalarProperty Name="RPT_CLASS" ColumnName="RPT_CLASS" />
+                <ScalarProperty Name="CONTROLLER_NAME" ColumnName="CONTROLLER_NAME" />
+                <ScalarProperty Name="SYSTEM_NAME" ColumnName="SYSTEM_NAME" />
+                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
+                <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
+                <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="RPT_NAME" ColumnName="RPT_NAME" />
+                <ScalarProperty Name="ACTION" ColumnName="ACTION" />
+                <ScalarProperty Name="IP_ADR" ColumnName="IP_ADR" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="DOWNLOAD_LOG_SERIAL_KEY" ColumnName="DOWNLOAD_LOG_SERIAL_KEY" />
+                <ScalarProperty Name="DOWNLOAD_LOG_KEY" ColumnName="DOWNLOAD_LOG_KEY" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

@@ -25,5 +25,7 @@ namespace IP_Web.DataAccess.Heip
         public string TRX_USER_KEY { get; set; }
         public int TRX_USER_SERIAL_KEY { get; set; }
         public string SYSTEM_NAME { get; set; }
+        public string CONTROLLER_NAME { get; set; }
+        public string RPT_CLASS { get; set; }
     }
 }
