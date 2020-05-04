@@ -17,6 +17,6 @@ namespace IP_Web.Service.System.Interface
 
         List<DownloadLogViewModel> GetDownloadCountList(string report);
 
-        IResult AddtDownloadlog(string userid, string userip, string RptName);
+        IResult AddtDownloadlog(string userid, string userip, string RptName,string ControllerName);
     }
 }

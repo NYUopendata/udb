@@ -37,13 +37,16 @@ namespace OpenData.ActionFilter
 		}
 		public override void OnResultExecuted(ResultExecutedContext filterContext)
 		{
-			UserIP = HttpContext.Current.Request.UserHostAddress;	
-			var controller = filterContext.Controller as Controller;								
+			UserIP = HttpContext.Current.Request.UserHostAddress;
+			
+			var controller = filterContext.Controller as Controller;
+			var controllerName =controller.ControllerContext.Controller.ToString().Replace("OpenData.Controllers","");
+			
 			var RptName = controller.ViewData["fileName"].ToString();		
 
 			DownloadLogService downloadService =new DownloadLogService();
 
-			downloadService.AddtDownloadlog(UserID, UserIP, RptName);
+			downloadService.AddtDownloadlog(UserID, UserIP, RptName, controllerName);
 			downloadService.GetDownloadList();
 		}	
 

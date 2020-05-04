@@ -23,6 +23,11 @@ namespace IP_Web.Service.System.ViewModel
 		public string RPT_NAME { get; set; }
 		public string SYSTEM_NAME { get; set; }
 
+		public string CONTROLLER_NAME { get; set; }
+
+		public string RPT_CLASS { get; set; }
+
+
 		public IEnumerable<DownloadLogViewModel> DownloadLogList { get; set; }		
 
 	}
