@@ -18,8 +18,16 @@ namespace IP_Web.Service.ReportBase
 {
     public class ReportDisplayService : ServiceBase<ReportDisplayViewModel, SBR_REPORT_DISPLAY, ReportDisplay, SBR_REPORT_DISPLAY_LOG>, IReportDisplayService
     {
+        public string GroupType { get; }
+
         public ReportDisplayService() : base(new ReportDisplay(), new ReportDisplayLog())
         {
+            GroupType = "OpenData";
+        }
+
+        public ReportDisplayService(string groupType) : base(new ReportDisplay(), new ReportDisplayLog())
+        {
+            GroupType = groupType;
         }
 
         public override IResult Validation(ReportDisplayViewModel entity)
@@ -37,7 +45,7 @@ namespace IP_Web.Service.ReportBase
             {
                 var query = (from ReportDisplay in db.SBR_REPORT_DISPLAY.Where(whereCondition)
                              join ReportGroup in db.SBR_REPORT_GROUP on ReportDisplay.REPORT_GROUP_KEY equals ReportGroup.REPORT_GROUP_KEY
-                             where ReportDisplay.ACTIVE.Equals("Y") && ReportGroup.GROUP_TYPE.Equals("OpenData")
+                             where ReportDisplay.ACTIVE.Equals("Y") && ReportGroup.GROUP_TYPE.Equals(GroupType)
                              orderby ReportGroup.RPT_SEQ, ReportDisplay.REPORT_SEQ
                              select new ReportDisplayViewModel()
                              {

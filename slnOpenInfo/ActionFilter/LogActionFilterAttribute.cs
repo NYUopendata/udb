@@ -42,11 +42,11 @@ namespace OpenData.ActionFilter
 			var controller = filterContext.Controller as Controller;
 			var controllerName =controller.ControllerContext.Controller.ToString().Replace("OpenData.Controllers","");
 			
-			var RptName = controller.ViewData["fileName"].ToString();		
+			var fileName = controller.ViewData["fileName"].ToString();		
 
 			DownloadLogService downloadService =new DownloadLogService();
 
-			downloadService.AddtDownloadlog(UserID, UserIP, RptName, controllerName);
+			downloadService.AddtDownloadlog(UserID, UserIP, fileName);
 			downloadService.GetDownloadList();
 		}	
 

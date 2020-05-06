@@ -20,12 +20,12 @@ namespace IP_Web.Service.System.ViewModel
 		public string USER_ID { get; set; }
 		public string IP_ADR { get; set; }
 		public string ACTION { get; set; }
-		public string RPT_NAME { get; set; }
+	
 		public string SYSTEM_NAME { get; set; }
 
-		public string CONTROLLER_NAME { get; set; }
+		public string EVENT_ID { get; set; }
 
-		public string RPT_CLASS { get; set; }
+		public string EVENT_NAME { get; set; }
 
 
 		public IEnumerable<DownloadLogViewModel> DownloadLogList { get; set; }		
