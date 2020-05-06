@@ -19,13 +19,12 @@ namespace IP_Web.DataAccess.Heip
         public string USER_ID { get; set; }
         public string IP_ADR { get; set; }
         public string ACTION { get; set; }
-        public string RPT_NAME { get; set; }
         public string ACTIVE { get; set; }
         public string TRX_DATE { get; set; }
         public string TRX_USER_KEY { get; set; }
         public int TRX_USER_SERIAL_KEY { get; set; }
         public string SYSTEM_NAME { get; set; }
-        public string CONTROLLER_NAME { get; set; }
-        public string RPT_CLASS { get; set; }
+        public string EVENT_NAME { get; set; }
+        public string EVENT_ID { get; set; }
     }
 }

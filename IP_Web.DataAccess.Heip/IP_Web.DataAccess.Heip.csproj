@@ -92,6 +92,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>HEIP.edmx</DependentUpon>
     </Compile>
+    <Compile Include="HEIP1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>HEIP.edmx</DependentUpon>
+    </Compile>
     <Compile Include="HeipEntities.cs" />
     <Compile Include="JOB4_ForChart10.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
@@ -1137,7 +1142,7 @@
     <None Include="App.config" />
     <EntityDeploy Include="HEIP.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>HEIP.Designer.cs</LastGenOutput>
+      <LastGenOutput>HEIP1.Designer.cs</LastGenOutput>
     </EntityDeploy>
     <None Include="HEIP.edmx.diagram">
       <DependentUpon>HEIP.edmx</DependentUpon>

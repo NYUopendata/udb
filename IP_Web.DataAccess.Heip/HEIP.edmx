@@ -1585,14 +1585,13 @@
           <Property Name="USER_ID" Type="varchar" MaxLength="40" />
           <Property Name="IP_ADR" Type="varchar" MaxLength="40" />
           <Property Name="ACTION" Type="varchar" MaxLength="12" />
-          <Property Name="RPT_NAME" Type="varchar" MaxLength="400" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" />
           <Property Name="TRX_DATE" Type="varchar" MaxLength="19" Nullable="false" />
           <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
           <Property Name="SYSTEM_NAME" Type="nvarchar" MaxLength="12" />
-          <Property Name="CONTROLLER_NAME" Type="varchar" MaxLength="100" />
-          <Property Name="RPT_CLASS" Type="varchar" MaxLength="20" />
+          <Property Name="EVENT_NAME" Type="varchar" MaxLength="400" />
+          <Property Name="EVENT_ID" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="SYS_FACTOR">
           <Key>
@@ -24154,14 +24153,13 @@
           <Property Name="USER_ID" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
           <Property Name="IP_ADR" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
           <Property Name="ACTION" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="RPT_NAME" Type="String" Nullable="false" MaxLength="400" FixedLength="false" Unicode="false" />
           <Property Name="ACTIVE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
           <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
           <Property Name="SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="CONTROLLER_NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="RPT_CLASS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="EVENT_NAME" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
+          <Property Name="EVENT_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -32658,14 +32656,13 @@
           <EntitySetMapping Name="SYS_DOWNLOAD_LOG">
             <EntityTypeMapping TypeName="HEIPModel.SYS_DOWNLOAD_LOG">
               <MappingFragment StoreEntitySet="SYS_DOWNLOAD_LOG">
-                <ScalarProperty Name="RPT_CLASS" ColumnName="RPT_CLASS" />
-                <ScalarProperty Name="CONTROLLER_NAME" ColumnName="CONTROLLER_NAME" />
+                <ScalarProperty Name="EVENT_ID" ColumnName="EVENT_ID" />
+                <ScalarProperty Name="EVENT_NAME" ColumnName="EVENT_NAME" />
                 <ScalarProperty Name="SYSTEM_NAME" ColumnName="SYSTEM_NAME" />
                 <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
                 <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
                 <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
                 <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="RPT_NAME" ColumnName="RPT_NAME" />
                 <ScalarProperty Name="ACTION" ColumnName="ACTION" />
                 <ScalarProperty Name="IP_ADR" ColumnName="IP_ADR" />
                 <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
