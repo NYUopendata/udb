@@ -13,6 +13,7 @@ namespace IP_Web.Domain.Entities.StatCard
     {
         public StatCardModel()
         {
+            ShowCurrentPeriod = true;
             _sampleList = new List<ISataCardItem>();
         }
 
@@ -38,23 +39,18 @@ namespace IP_Web.Domain.Entities.StatCard
             {
                 if (string.IsNullOrEmpty(CurrentPeriod.ToString()) && string.IsNullOrEmpty(ReportName))
                     return "未設定名稱與年度";
-                else
-                {
-                    string yearTitle;
-                    if(HaveTargetData)
-                    {
-                        if (IsFiscalYear)
-                            yearTitle = "年度";
-                        else
-                            yearTitle = "學年度";
-                        return $"{CurrentPeriod}{yearTitle}{ReportName}";
-                    }
-                    else
-                        return $"{ReportName}";
-                }
+                if (!HaveTargetData) 
+                    return $"{ReportName}";
+                if(!ShowCurrentPeriod)
+                    return $"{ReportName}";
+                if (IsFiscalYear)
+                    return $"{CurrentPeriod}{ "年度"}{ReportName}";
+                return $"{CurrentPeriod}{"學年度"}{ReportName}";
 
             }
         }
+
+        public bool ShowCurrentPeriod { get; set; }
 
         public string Definition { get; set; }
         public string ReportName { get; set; }

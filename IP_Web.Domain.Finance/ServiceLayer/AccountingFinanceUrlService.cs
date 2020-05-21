@@ -82,13 +82,14 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                          .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                          .Select(m => new OpenDataSampleData
                          {
-                             Year = m.Key.YEAR,
+                             //Year = m.Key.YEAR,
                              ObjectId = m.Key.UNIVERSITY_KEY,
                              Total = m.Count()
                          })
                          .ToList().OrderBy(p => p.Total);
 
             AccountingFinanceUrlCardModel card = new AccountingFinanceUrlCardModel(sumList, objectId);
+            card.ShowCurrentPeriod = false;
             card.ReportName = "國立學校財務公告網址";
             //card.UnitOfMeasurement = "人";
             //card.AddSampleData(sumList, objectId, "人數", "人");
