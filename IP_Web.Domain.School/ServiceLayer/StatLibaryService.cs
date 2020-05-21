@@ -96,7 +96,7 @@ namespace IP_Web.Domain.School.ServiceLayer
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Chinese",Total=m.Sum(x => x.D_5_COUNT+x.D_6_COUNT+x.D_7_COUNT+x.D_8_COUNT+x.D_9_COUNT+x.D_10_COUNT+ x.D_11_COUNT+x.D_12_COUNT+x.D_13_COUNT+x.D_14_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Chinese",Total=m.Sum(x => x.D_5_COUNT+x.D_6_COUNT+x.D_7_COUNT+x.D_8_COUNT+x.D_9_COUNT+x.D_10_COUNT+ x.D_11_COUNT+x.D_12_COUNT+x.D_13_COUNT) },
                     //new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Philosophy",Total=m.Sum(x => x.D_6_COUNT) },
                     //new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Religion",Total=m.Sum(x => x.D_7_COUNT) },
                     //new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "NaturalScience",Total=m.Sum(x => x.D_8_COUNT) },
