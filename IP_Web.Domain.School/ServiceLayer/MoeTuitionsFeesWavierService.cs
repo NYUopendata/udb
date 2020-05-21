@@ -71,16 +71,18 @@ namespace IP_Web.Domain.School.ServiceLayer
 
         public StatCardModel BuildSampleData(IEnumerable<MoeTuitionsFeesWavierViewModel> source, string objectId)
         {
-            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
+            var sumList = source.GroupBy(x => new { x.YEAR,x.SEMESTER, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
             {
                 Year = m.Key.YEAR,
+                Semester = m.Key.SEMESTER == 1 ? "上" : "下",
                 ObjectId = m.Key.UNIVERSITY_KEY,
                 Total = m.Sum(x => x.D_6_COUNT + x.D_7_COUNT + x.D_8_COUNT + x.D_9_COUNT + x.D_10_COUNT)
             }).ToList().OrderBy(p => p.Total);
             MoeTuitionsFeesWavierCardModel card = new MoeTuitionsFeesWavierCardModel(sumList, objectId);
             card.ReportName = "學雜費減免人數";
             card.UnitOfMeasurement = "人";
-            card.AddSampleData(sumList, objectId, "人數", "人");
+            card.AddSampleData(sumList.Where(x => x.Semester.Equals("上")), objectId, "上學期", "人");
+            card.AddSampleData(sumList.Where(x => x.Semester.Equals("下")), objectId, "下學期", "人");
             return card;
         }
     }
