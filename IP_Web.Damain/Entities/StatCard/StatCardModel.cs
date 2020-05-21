@@ -19,6 +19,7 @@ namespace IP_Web.Domain.Entities.StatCard
 
         public StatCardModel(IEnumerable<IOpenDataSampleData> population, string elementId)
         {
+            ShowCurrentPeriod = true;
             _sampleList = new List<ISataCardItem>();
             OrigenalPopulation = population;
             _elementId = elementId;
