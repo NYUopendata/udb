@@ -75,7 +75,7 @@ namespace IP_Web.Domain.School.ServiceLayer
             {
                 Year = m.Key.YEAR,
                 ObjectId = m.Key.UNIVERSITY_KEY,
-                Total = m.Sum(x => m.FirstOrDefault().D_6_COUNT + m.FirstOrDefault().D_7_COUNT + m.FirstOrDefault().D_8_COUNT + m.FirstOrDefault().D_9_COUNT + m.FirstOrDefault().D_10_COUNT)
+                Total = m.Sum(x => x.D_6_COUNT + x.D_7_COUNT + x.D_8_COUNT + x.D_9_COUNT + x.D_10_COUNT)
             }).ToList().OrderBy(p => p.Total);
             MoeTuitionsFeesWavierCardModel card = new MoeTuitionsFeesWavierCardModel(sumList, objectId);
             card.ReportName = "學雜費減免人數";
