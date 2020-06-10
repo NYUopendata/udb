@@ -14,6 +14,10 @@ namespace Infrastructure.Helper.Log
         public bool isWrite { get; set; }
         public bool isWriteTime { get; set; }
 
+        public WriteLog()
+        {
+            isWrite = Convert.ToBoolean(ConfigurationSettings.AppSettings["WriteLog"]);
+        }
         // private bool isWrite =Convert.ToBoolean( ConfigurationSettings.AppSettings["WriteLog"]);
         public void Log(string message, string path)
         {          

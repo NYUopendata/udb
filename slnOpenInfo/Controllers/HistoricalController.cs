@@ -1,4 +1,6 @@
-﻿using OpenData.ActionFilter;
+﻿using Infrastructure.Helper.Log;
+using Microsoft.Office.Interop.Excel;
+using OpenData.ActionFilter;
 using OpenData.Models;
 using System;
 using System.Collections.Generic;
@@ -120,6 +122,7 @@ namespace OpenData.Controllers
 				}
 				else if (sMainName == "LAW")
 				{
+					
 					sFull_Path += "\\05_About";
 					sFileName = "Law_";
 				}
@@ -249,9 +252,20 @@ namespace OpenData.Controllers
 				context.HttpContext.Response.Clear();
 				context.HttpContext.Response.AddHeader("content-disposition", "attachment; filename=" + FileName);
 				context.HttpContext.Response.ContentType = "application/vnd.ms-word";
+				WriteLog writeLog = new WriteLog();
 
-				//自動系統目路 AppDomain.CurrentDomain.BaseDirectory
-				context.HttpContext.Response.WriteFile(AppDomain.CurrentDomain.BaseDirectory + Path);
+				
+				try
+				{
+					writeLog.Log("Response.WriteFile：" + AppDomain.CurrentDomain.BaseDirectory + Path);
+					//自動系統目路 AppDomain.CurrentDomain.BaseDirectory
+					context.HttpContext.Response.WriteFile(AppDomain.CurrentDomain.BaseDirectory + Path);
+				}
+				catch (Exception ex)
+				{
+					writeLog.Log("Error Message："+ex.Message);					
+				}
+				
 			}
 		}
 	}
