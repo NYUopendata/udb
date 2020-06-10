@@ -44,9 +44,10 @@
                         <div class="panel-heading">
 
                             <a title="[下載 法令規定] Law_01.pdf"
-                               href="@Url.RouteUrl("FileDownload", new { controller = "Historical", action = "FileDownload", sFileCode = "LAW_N010000_E04" })">
+                               href="@Url.Action("StartDownload", "Download",new { ClassName="About",FileName ="法令規定"})">法令規定-附件下載(PDF)</a>
+                               @*href="@Url.RouteUrl("FileDownload", new { controller = "Historical", action = "FileDownload", sFileCode = "LAW_N010000_E04" })">
                                 法令規定-附件下載(PDF)
-                            </a>
+                            </a>*@
 
                             @*法令規定-@Html.ActionLink("附件下載(PDF)", "FileDownload", "Home", new { sFileCode = "STU_N010000_E01" }, new { Class = "", title = "法令規定" })*@
                         </div>
