@@ -50,6 +50,7 @@ namespace Integration.OpenInfoUnitTest
             ISirdCollegeGrandPeople sirdCollegeGrand = new SirdCollegeGrandPeople();
             SirdCollegeGrandPeopleDefinitionCollection sirdCollegeGrandPeopleDefinitionCollection = new SirdCollegeGrandPeopleDefinitionCollection();
 
+            var temp = new SirdCollegeGrandPeopleService(sirdCollegeGrand, sirdCollegeGrandPeopleDefinitionCollection).GetAll();
             //Act
             var Actual = new SirdCollegeGrandPeopleService(sirdCollegeGrand, sirdCollegeGrandPeopleDefinitionCollection).GetAll()
                .Any(x => !checkSystem.Contains(x.SYSTEM_NAME));

@@ -71,6 +71,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="ExportReportALL.cs" />
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -79,6 +80,7 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Initial.cs" />
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
@@ -117,6 +119,10 @@
       <Project>{F1D92ECE-48C3-44FA-B402-67DACC6373BB}</Project>
       <Name>Infrastructure</Name>
     </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
+      <Project>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</Project>
+      <Name>IP_Web.Domain</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">
       <Project>{98C4BAC8-A4CF-4CFB-8641-CC021FB997B4}</Project>
       <Name>IP_Web.DataAccess.Heip</Name>
@@ -124,6 +130,10 @@
     <ProjectReference Include="..\IP_Web.DataAccess.IP\IP_Web.DataAccess.IP.csproj">
       <Project>{053B2458-BECF-45D1-91B1-09E28B183A70}</Project>
       <Name>IP_Web.DataAccess.IP</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
+      <Project>{A32342B1-DFF9-4467-A2EF-F9801EA84F86}</Project>
+      <Name>IP_Web.DataAccess.Repository</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Domain.Finance\IP_Web.Domain.Finance.csproj">
       <Project>{a8fed459-840f-4edb-9504-117a2eb6dfd9}</Project>
@@ -149,33 +159,9 @@
       <Project>{03e62058-9db5-4fc5-ab98-aa1973a8308a}</Project>
       <Name>IP_Web.Domain.Teacher</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Base\IP_Web.Service.Base.csproj">
-      <Project>{bca79990-3e39-447d-823e-1a3ebd04ed45}</Project>
-      <Name>IP_Web.Service.Base</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Finance\IP_Web.Service.Finance.csproj">
-      <Project>{8e03d1c5-09cd-4754-ba24-c2640add1ace}</Project>
-      <Name>IP_Web.Service.Finance</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Research\IP_Web.Service.Research.csproj">
-      <Project>{c7e261ac-7d43-48ae-bd13-c0766318a2f2}</Project>
-      <Name>IP_Web.Service.Research</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.School\IP_Web.Service.School.csproj">
-      <Project>{7f0c1ac6-617d-45b3-81c4-2505e8cc1b7a}</Project>
-      <Name>IP_Web.Service.School</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Student\IP_Web.Service.Student.csproj">
-      <Project>{0fbb0e87-940f-4ebd-a6cd-bb4d2efc9e40}</Project>
-      <Name>IP_Web.Service.Student</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Service.Teacher\IP_Web.Service.Teacher.csproj">
-      <Project>{3bd9fa92-7b62-4ef5-b598-559904e704df}</Project>
-      <Name>IP_Web.Service.Teacher</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\OpenInfoUnitTestProject\OpenInfoUnitTestProject.csproj">
-      <Project>{71b69e6f-9d6d-4bc0-9cb8-d5353ffb96f2}</Project>
-      <Name>OpenInfoUnitTestProject</Name>
+    <ProjectReference Include="..\IP_Web.Service.Report\IP_Web.Service.Report.csproj">
+      <Project>{DF0EB843-FD23-4AA7-BEC3-B3FB5002F86D}</Project>
+      <Name>IP_Web.Service.Report</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

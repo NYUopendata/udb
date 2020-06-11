@@ -3,7 +3,6 @@ using Infrastructure.Helper.Log;
 using IP_Web.DataAccess.Heip;
 using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Student.ServiceLayer;
-using OpenInfoUnitTestProject;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -14,6 +13,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
+using System.Web.UI.WebControls;
 using System.Windows;
 using System.Windows.Forms;
 
@@ -23,12 +23,18 @@ namespace ExportExcel
 	{
 		private HEIPEntities HeipDb = new HEIPEntities();
 		private IPEntities IpDb = new IPEntities();
+		private ExportReportALL ReportAll = new ExportReportALL();
+
+		public void exportReportALL()
+		{
+			ReportAll.SetExport();
+		}
 
 		public void CreateList(string path)
 		{
-			WriteLog log = new WriteLog();
-			log.isWrite = true;		
-			var outpath = @"\\140.125.235.232\OpenInfo\08_外部資料提供\線上\Link";
+			WriteLog writelog = new WriteLog();
+			writelog.isWrite = true;		
+			var outpath = @"\\140.125.235.233\OpenInfo\08_外部資料提供\線上\Link";
 			DirectoryInfo srcDirectory = new DirectoryInfo(path);
 
 
@@ -36,8 +42,8 @@ namespace ExportExcel
 			foreach (FileInfo fi in srcDirectory.GetFiles())
 			{
 				var file = fi.Name;
-				var rootname =path.Replace(@"\\140.125.235.232\OpenInfo\08_外部資料提供\線上\Link\","") ; 
-				log.Log(@"http://udb.moe.edu.tw/link/" + rootname + @"/"+ file, outpath);
+				var rootname =path.Replace(@"\\140.125.235.233\OpenInfo\08_外部資料提供\線上\Link\","") ;
+				writelog.Log(@"http://udb.moe.edu.tw/link/" + rootname + @"/"+ file, outpath);
 			}
 
 			
@@ -126,8 +132,8 @@ namespace ExportExcel
 			};
 
             //var Exportpath = @"\\140.125.235.232\OpenInfo\整合平台暨一覽表\★整合平台行政相關資料\資訊公開\107年度\107.10期核章總表(更新時間：20181219)\10702";
-            var Exportpath = @"\\140.125.235.232\OpenInfo\03_每年檢核用\核章總表\2019";
-            var Logpath = @"\\140.125.235.232\OpenInfo\03_每年檢核用\核章總表\Log";
+            var Exportpath = @"\\140.125.235.233\OpenInfo\03_每年檢核用\test\2020";
+            var Logpath = @"\\140.125.235.233\OpenInfo\03_每年檢核用\test\Log";
             //var Exportpath = @"H:\Export";
             //var Logpath = @"H:\Log";
 
@@ -154,8 +160,10 @@ namespace ExportExcel
 
 
 
-            //ExportFile = GenerateExcel.EntityToExcel(FilterData, ReportHeader, ReportColumn, "Test");
+			//ExportFile = GenerateExcel.EntityToExcel(FilterData, ReportHeader, ReportColumn, "Test");
 
+			var folder ="";
+			var tableName = "";
             var QA_STATUS = IpDb.QA_OPENDATA_STAT_FORM_CURRENT_STATUS.ToList();
             foreach (var item in QA_STATUS)
 			{
@@ -168,11 +176,15 @@ namespace ExportExcel
                     if (item.UNIVERSITY_TYPE.Equals("Tech"))
                         path = Exportpath + @"\技職";
                 }
-           
+				folder = item.STAT_UNIVERSITY_ID + "-" + item.UNIVERSITY_CHT_NAME;
+				tableName = item.STAT_UNIVERSITY_ID + "-" + item.UNIVERSITY_CHT_NAME;
 
-                ExportFile = GenerateExcel.EntityToExcel(FilterData.Where(x => x.STAT_UNIVERSITY_ID == item.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, item.STAT_UNIVERSITY_ID + "-" + item.UNIVERSITY_CHT_NAME, item.STAT_UNIVERSITY_ID + "-" + item.UNIVERSITY_CHT_NAME, path);
+				ExportFile = GenerateExcel.EntityToExcel(FilterData.Where(x => x.STAT_UNIVERSITY_ID == item.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn,tableName, folder, path);
 
-                GenerateExcel.WriteLogFile(path+"："+item.UNIVERSITY_TYPE+""+item.UNIVERSITY_CHT_NAME, Logpath);
+				//new ExportReportALL().export(folder);
+				
+
+				GenerateExcel.WriteLogFile(path+"："+item.UNIVERSITY_TYPE+""+item.UNIVERSITY_CHT_NAME, Logpath);
               
 			}
 			ExportFile = GenerateExcel.EntityToExcel(FilterData.OrderBy(x => x.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, "檢核總表", "00_總表", Exportpath);
@@ -183,7 +195,7 @@ namespace ExportExcel
 		public void Export_Service_Report()
 		{
 			//製作假的HttpContext
-			HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
+			//HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("someone");
 
 			//StatStudentService service = new StatStudentService();
 

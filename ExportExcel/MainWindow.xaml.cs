@@ -10,7 +10,7 @@ namespace ExportExcel
 	{
 		public MainWindow()
 		{
-			InitializeComponent();
+			
 		}
 
 		Program program = new Program();
@@ -43,6 +43,11 @@ namespace ExportExcel
 		private void TextBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
 		{
 
+		}
+
+		private void Button_Click_3(object sender, RoutedEventArgs e)
+		{
+			program.exportReportALL();
 		}
 	}
 }
