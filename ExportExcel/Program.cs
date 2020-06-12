@@ -438,7 +438,7 @@ namespace ExportExcel
 		}
 
 
-		public static ExcelFile EntityToExcel<T>(this IEnumerable<T> enum_Object, string[] sheet_header, string[] columnList, string Table_Name, string[] Statistical, string University_Name)
+		public static ExcelFile EntityToExcel<T>(this IEnumerable<T> enum_Object, string[] sheet_header, string[] columnList, string Table_Name, string[] Statistical, string ExportFolder)
 		{
 			var ExcelField = sheet_header;
 			int iStats_Row = 0, iStart_Row = 0, iEnds_Row = 0;
@@ -621,7 +621,7 @@ namespace ExportExcel
 			}
 
 			var path = @"H:\Export";
-			var save_path = path + @"\" + University_Name + @"\";
+			var save_path = path + @"\" + ExportFolder + @"\";
 
 			System.IO.Directory.CreateDirectory(save_path);
 
