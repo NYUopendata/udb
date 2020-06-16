@@ -47,6 +47,10 @@ namespace ExportExcel
 
 		private void Button_Click_3(object sender, RoutedEventArgs e)
 		{
+			//if (checkbox_stu1.IsChecked)
+			//{
+
+			//}
 			program.exportReportALL();
 		}
 	}
