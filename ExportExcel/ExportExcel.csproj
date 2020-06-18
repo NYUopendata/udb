@@ -71,7 +71,9 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="ExportReportALL.cs" />
+    <Compile Include="ExportReport.cs" />
+    <Compile Include="Report\Teacher.cs" />
+    <Compile Include="Report\Student.cs" />
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

@@ -1,0 +1,372 @@
+﻿using GemBox.Spreadsheet;
+using IP_Web.DataAccess.IP;
+using IP_Web.Domain.Service.Interface;
+using IP_Web.Domain.Teacher.OpenData;
+using IP_Web.Domain.Teacher.OpenData.Interface;
+using IP_Web.Domain.Teacher.ServiceLayer;
+using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Web;
+
+namespace ExportExcel.Report
+{
+    public  class Teacher
+    {
+        private IPEntities IPContext = new IPEntities();
+        private ExcelFile ExportFile;
+
+        private string[] SheetHeader { get; set; }
+        private string[] SheetColumn { get; set; }
+        private string[] StatisticalDefinition { get; set; }
+
+        private string folder { get; set; }
+        private string unit { get; set; }        
+        private string TableName { get; set; }
+
+        private string ReportName { get; set; }
+        private string ReportID { get; set; }
+
+        private bool isExportAll { get; set; }
+
+        public Teacher(bool _isExportAll)
+        {
+            isExportAll = _isExportAll;
+        }
+        public void ExportBase(IReportExport _reportService)
+        {
+            IReportExport export = _reportService as IReportExport;
+            ReportName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault();
+            TableName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_DESC).FirstOrDefault();
+            StatisticalDefinition = export.ExportStatisticalDefinition(true);
+            SheetHeader = export.ExportSheetHeader(ReportName);
+            SheetColumn = export.ExportSheetColumn(true);
+            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("geust");
+        }
+      
+        public void StatRegularTeacher()
+        {
+            ReportID = "StatRegularTeacher";
+            IStatRegularTeacher IServcie = new StatRegularTeacher();
+            StatRegularTeacherDefinitionCollection DefinitionCollection = new StatRegularTeacherDefinitionCollection();
+
+            var DataService = new StatRegularTeacherService(IServcie, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
+
+            if (isExportAll)
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+            else
+            {
+                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+            }
+        }
+
+        public void StatUniversityRegularTeacher()
+        {
+            ReportID = "StatUniversityRegularTeacher";
+            IStatUniversityRegularTeacher IServcie = new StatUniversityRegularTeacher();
+            StatUniversityRegularTeacherDefinitionCollection DefinitionCollection = new StatUniversityRegularTeacherDefinitionCollection();
+
+            var DataService = new StatUniversityRegularTeacherService(IServcie, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
+
+            if (isExportAll)
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+            else
+            {
+                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+            }
+        }
+        public void StatPartTimeTeacher()
+        {
+            ReportID = "StatPartTimeTeacher";
+            IStatPartTimeTeacher IServcie = new StatPartTimeTeacher();
+            StatPartTimeTeacherDefinitionCollection DefinitionCollection = new StatPartTimeTeacherDefinitionCollection();
+
+            var DataService = new StatPartTimeTeacherService(IServcie, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
+
+            if (isExportAll)
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+            else
+            {
+                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+            }
+        }
+        public void StatUniversityPartTimeTeacher()
+        {
+            ReportID = "StatUniversityPartTimeTeacher";
+            IStatUniversityPartTimeTeacher IServcie = new StatUniversityPartTimeTeacher();
+            StatUniversityPartTimeTeacherDefinitionCollection DefinitionCollection = new StatUniversityPartTimeTeacherDefinitionCollection();
+
+            var DataService = new StatUniversityPartTimeTeacherService(IServcie, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
+
+            if (isExportAll)
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+            else
+            {
+                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+            }
+        }
+        public void StatForeignTeacher()
+        {
+            ReportID = "StatForeignTeacher";
+            IStatForeignTeacher IServcie = new StatForeignTeacher();
+            StatForeignTeacherDefinitionCollection DefinitionCollection = new StatForeignTeacherDefinitionCollection();
+
+            var DataService = new StatForeignTeacherService(IServcie, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
+
+            if (isExportAll)
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+            else
+            {
+                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+            }
+        }
+        public void SirdRegularTeacherClassHour()
+        {
+            ReportID = "SirdRegularTeacherClassHour";
+            ISirdRegularTeacherClassHour IServcie = new SirdRegularTeacherClassHour();
+            SirdRegularTeacherClassHourDefinitionCollection DefinitionCollection = new SirdRegularTeacherClassHourDefinitionCollection();
+
+            var DataService = new SirdRegularTeacherClassHourService(IServcie, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
+
+            if (isExportAll)
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+            else
+            {
+                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+            }
+        }
+        public void StatForeignTeacherUniversity()
+        {
+            ReportID = "StatForeignTeacherUniversity";
+            IStatForeignTeacherUniversity IServcie = new StatForeignTeacherUniversity();
+            StatForeignTeacherUniversityDefinitionCollection DefinitionCollection = new StatForeignTeacherUniversityDefinitionCollection();
+
+            var DataService = new StatForeignTeacherUniversityService(IServcie, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
+
+            if (isExportAll)
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+            else
+            {
+                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+            }
+        }
+        public void SirdUniversityRegularTeacherClassHour()
+        {
+            ReportID = "SirdUniversityRegularTeacherClassHour";
+            ISirdUniversityRegularTeacherClassHour IServcie = new SirdUniversityRegularTeacherClassHour();
+            SirdUniversityRegularTeacherClassHourDefinitionCollection DefinitionCollection = new SirdUniversityRegularTeacherClassHourDefinitionCollection();
+
+            var DataService = new SirdUniversityRegularTeacherClassHourService(IServcie, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
+
+            if (isExportAll)
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+            else
+            {
+                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+            }
+        }
+        public void StatUniversityTeacherStudentRatio()
+        {
+            ReportID = "StatUniversityTeacherStudentRatio";
+            IStatUniversityTeacherStudentRatio IServcie = new StatUniversityTeacherStudentRatio();
+            StatUniversityTeacherStudentRatioDefinitionCollection DefinitionCollection = new StatUniversityTeacherStudentRatioDefinitionCollection();
+
+            var DataService = new StatUniversityTeacherStudentRatioService(IServcie, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
+
+            if (isExportAll)
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+            else
+            {
+                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+            }
+        }
+        public void StatUniversityRegularTeacherYearRatio()
+        {
+            ReportID = "StatUniversityRegularTeacherYearRatio";
+            IStatUniversityRegularTeacherYearRatio IServcie = new StatUniversityRegularTeacherYearRatio();
+            StatUniversityRegularTeacherYearRatioDefinitionCollection DefinitionCollection = new StatUniversityRegularTeacherYearRatioDefinitionCollection();
+
+            var DataService = new StatUniversityRegularTeacherYearRatioService(IServcie, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
+
+            if (isExportAll)
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+            else
+            {
+                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+            }
+        }
+        public void SirdEmplotmentCounselor()
+        {
+            ReportID = "SirdEmplotmentCounselor";
+            ISirdEmplotmentCounselor IServcie = new SirdEmplotmentCounselor();
+            SirdEmplotmentCounselorDefinitionCollection DefinitionCollection = new SirdEmplotmentCounselorDefinitionCollection();
+
+            var DataService = new SirdEmplotmentCounselorService(IServcie, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
+
+            if (isExportAll)
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+            else
+            {
+                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+            }
+        }
+        public void SirdUniversityFullTeacherLvUpAndRate()
+        {
+            ReportID = "SirdUniversityFullTeacherLvUpAndRate";
+            ISirdUniversityFullTeacherLvUpAndRate IServcie = new SirdUniversityFullTeacherLvUpAndRate();
+            SirdUniversityFullTeacherLvUpAndRateDefinitionCollection DefinitionCollection = new SirdUniversityFullTeacherLvUpAndRateDefinitionCollection();
+
+            var DataService = new SirdUniversityFullTeacherLvUpAndRateService(IServcie, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
+
+            if (isExportAll)
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+            else
+            {
+                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+            }
+        }
+        public void SirdUniversityOutsideTeacherAndRate()
+        {
+            ReportID = "SirdUniversityOutsideTeacherAndRate";
+            ISirdUniversityOutsideTeacherAndRate IServcie = new SirdUniversityOutsideTeacherAndRate();
+            SirdUniversityOutsideTeacherAndRateDefinitionCollection DefinitionCollection = new SirdUniversityOutsideTeacherAndRateDefinitionCollection();
+
+            var DataService = new SirdUniversityOutsideTeacherAndRateService(IServcie, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
+
+            if (isExportAll)
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+            else
+            {
+                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+            }
+        }
+        public void MoePrivateUniversityInsideRegularTeacherPayAndRate()
+        {
+            ReportID = "MoePrivateUniversityInsideRegularTeacherPayAndRate";
+            IMoePrivateUniversityInsideRegularTeacherPayAndRate IServcie = new MoePrivateUniversityInsideRegularTeacherPayAndRate();
+            MoePrivateUniversityInsideRegularTeacherPayAndRateDefinitionCollection DefinitionCollection = new MoePrivateUniversityInsideRegularTeacherPayAndRateDefinitionCollection();
+
+            var DataService = new MoePrivateUniversityInsideRegularTeacherPayAndRateService(IServcie, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
+
+            if (isExportAll)
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+            else
+            {
+                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+            }
+        }
+        public void MoeUniversityOutsideRegularTeacherPayAndRate()
+        {
+            ReportID = "MoeUniversityOutsideRegularTeacherPayAndRate";
+            IMoeUniversityOutsideRegularTeacherPayAndRate IServcie = new MoeUniversityOutsideRegularTeacherPayAndRate();
+            MoeUniversityOutsideRegularTeacherPayAndRateDefinitionCollection DefinitionCollection = new MoeUniversityOutsideRegularTeacherPayAndRateDefinitionCollection();
+
+            var DataService = new MoeUniversityOutsideRegularTeacherPayAndRateService(IServcie, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
+
+            if (isExportAll)
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+            else
+            {
+                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+            }
+        }
+        public void SirdUniversityUnqualifiedAcadDirector()
+        {
+            ReportID = "SirdUniversityUnqualifiedAcadDirector";
+            ISirdUniversityUnqualifiedAcadDirector IServcie = new SirdUniversityUnqualifiedAcadDirector();
+            SirdUniversityUnqualifiedAcadDirectorDefinitionCollection DefinitionCollection = new SirdUniversityUnqualifiedAcadDirectorDefinitionCollection();
+
+            var DataService = new SirdUniversityUnqualifiedAcadDirectorService(IServcie, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
+
+            if (isExportAll)
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+            else
+            {
+                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
+                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+            }
+        }
+    }
+}

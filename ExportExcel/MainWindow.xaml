@@ -10,7 +10,8 @@
         <Button Content="各校檢核清單+總表" HorizontalAlignment="Left" Margin="427,158,0,0" VerticalAlignment="Top" Width="127" Click="Button_Click"/>
         <Button Content="utf8 (bom) to utf8" HorizontalAlignment="Left" Margin="85,98,0,0" VerticalAlignment="Top" Width="110" Click="Button_Click_1"/>
         <Button Content="createList" HorizontalAlignment="Left" Margin="85,48,0,0" VerticalAlignment="Top" Width="75" Click="Button_Click_2" RenderTransformOrigin="1.907,0.842"/>
-        <Button Content="Export_ReportAll" HorizontalAlignment="Left" Margin="427,98,0,0" VerticalAlignment="Top" Width="138" Click="Button_Click_3"/>
+        <Button Content="Export_Report" HorizontalAlignment="Left" Margin="427,113,0,0" VerticalAlignment="Top" Width="138" Click="Button_Click_3"/>
+        <CheckBox x:Name="checkbox_all" Content="全匯" HorizontalAlignment="Left" Margin="313,67,0,0" VerticalAlignment="Top" Checked="checkbox_stu1_Checked"/>
 
     </Grid>
 </Window>

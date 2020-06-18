@@ -5,6 +5,7 @@ using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Student.ServiceLayer;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -23,12 +24,17 @@ namespace ExportExcel
 	{
 		private HEIPEntities HeipDb = new HEIPEntities();
 		private IPEntities IpDb = new IPEntities();
-		private ExportReportALL ReportAll = new ExportReportALL();
-
-		public void exportReportALL()
+		private ExportReport ExportReport = new ExportReport();
+		private string ExportOutPath { get; set; }
+		public void exportUniversityReport()
 		{
-			ReportAll.SetExport();
+			ExportReport.ExportUniversity();
 		}
+		public void exportALLReport()
+		{			
+			ExportReport.ExportAll();
+		}
+
 
 		public void CreateList(string path)
 		{
@@ -225,6 +231,7 @@ namespace ExportExcel
 	}
 	public static class GenerateExcel
 	{
+		
 		/// <summary>
 		/// IEnumeralbe Export 
 		/// </summary>
@@ -620,7 +627,10 @@ namespace ExportExcel
 
 			}
 
-			var path = @"H:\Export";
+			//var path = @"H:\Export";
+			
+			var path= ConfigurationSettings.AppSettings["ExportPath"];
+
 			var save_path = path + @"\" + ExportFolder + @"\";
 
 			System.IO.Directory.CreateDirectory(save_path);
