@@ -27,8 +27,8 @@ namespace ExportExcel.Report
         private string[] SheetColumn { get; set; }
         private string[] StatisticalDefinition { get; set; }
 
-        private string folder { get; set; }
-        private string unit { get; set; }        
+        public string folder { get; set; }
+        public string unit { get; set; }        
         private string TableName { get; set; }
 
         private string ReportName { get; set; }
@@ -43,7 +43,7 @@ namespace ExportExcel.Report
         }
         public void ExportBase(IReportExport _reportService)
         {
-            writeLog.Log("process report：" + ReportID+" "+ReportName, path);
+            writeLog.Log(DateTime.Now + "-" + ReportID + "||" + ReportName, path);
             IReportExport export = _reportService as IReportExport;
             ReportName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault();
             TableName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_DESC).FirstOrDefault();

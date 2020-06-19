@@ -25,6 +25,7 @@ using IP_Web.Domain.Student.ServiceLayer.PageParameter;
 using IP_Web.Domain.Repository.Interface;
 using ExportExcel.Report;
 using System.Configuration;
+using System.IO.Compression;
 
 namespace ExportExcel
 {
@@ -62,21 +63,39 @@ namespace ExportExcel
                 folder = university.STAT_UNIVERSITY_ID + "-" + university.UNIVERSITY_CHT_NAME;
 
                 AllReport(false);
+               
+                var zipPath = $@"{path}\{folder}";
+                CreateZipFile(zipPath, university.UNIVERSITY_CHT_NAME);
+                
             }
-        }    
+        }
+        public void CreateZipFile(string zipPath,string zipName)
+        {
+            //var path = zipPath + @"\zip\";
+            Directory.CreateDirectory(path);
+        
+            ZipFile.CreateFromDirectory(zipPath, $"{path+@"\"+ zipName}.zip");
+          
+            System.Threading.Thread.Sleep(500);
+           
+
+
+        }
 
         public void AllReport(bool isExportAll)
-        {
+        {           
             StudentReport(isExportAll);
             TeacherReport(isExportAll);
         }
 
 
         public void StudentReport(bool isExportAll)
-        {
-            writeLog.Log("studentReport Start Export...", path);
+        {      
             var student = new Student(isExportAll);
-            student.StatForeignGraduateStudent108();
+            student.unit = unit;
+            student.folder = folder;
+            writeLog.Log($"{DateTime.Now}：StudentReport ,{folder} Start Export...", path);
+
             student.StatStudent();         
             student.StatUniversityStudent();
             student.StatGraduateStudent();
@@ -109,7 +128,10 @@ namespace ExportExcel
         public void TeacherReport(bool isExportAll)
         {
             var teacher = new Teacher(isExportAll);
-            writeLog.Log("TeacherReport Start Export...", path);
+            teacher.unit = unit;
+            teacher.folder = folder;
+            writeLog.Log($"{DateTime.Now}：TeacherReport ,{folder} Start Export...", path);
+         
             teacher.StatRegularTeacher();
             teacher.StatUniversityRegularTeacher();
             teacher.StatPartTimeTeacher();

@@ -1,4 +1,5 @@
 ﻿using GemBox.Spreadsheet;
+using Infrastructure.Helper.Log;
 using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Domain.Teacher.OpenData;
@@ -7,6 +8,7 @@ using IP_Web.Domain.Teacher.ServiceLayer;
 using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -18,13 +20,15 @@ namespace ExportExcel.Report
     {
         private IPEntities IPContext = new IPEntities();
         private ExcelFile ExportFile;
+        private WriteLog writeLog = new WriteLog();
 
+        private string path { get; set; }
         private string[] SheetHeader { get; set; }
         private string[] SheetColumn { get; set; }
         private string[] StatisticalDefinition { get; set; }
 
-        private string folder { get; set; }
-        private string unit { get; set; }        
+        public string folder { get; set; }
+        public string unit { get; set; }        
         private string TableName { get; set; }
 
         private string ReportName { get; set; }
@@ -35,9 +39,11 @@ namespace ExportExcel.Report
         public Teacher(bool _isExportAll)
         {
             isExportAll = _isExportAll;
+            path = ConfigurationSettings.AppSettings["ExportPath"];
         }
         public void ExportBase(IReportExport _reportService)
         {
+            writeLog.Log(DateTime.Now+"-" + ReportID + "||" + ReportName, path);
             IReportExport export = _reportService as IReportExport;
             ReportName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault();
             TableName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_DESC).FirstOrDefault();
