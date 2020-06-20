@@ -31,20 +31,21 @@ namespace ExportExcel.Report
         public string folder { get; set; }
         public string unit { get; set; }        
         private string TableName { get; set; }
-
         private string ReportName { get; set; }
         private string ReportID { get; set; }
-
         private bool isExportAll { get; set; }
-
         private string DataStatus { get; set; }
+        private bool IsAudit { get; set; }
 
         public Teacher(bool _isExportAll)
         {
             isExportAll = _isExportAll;
             path = ConfigurationSettings.AppSettings["ExportPath"];
             DataStatus = ConfigurationSettings.AppSettings["DataStatus"];
-
+            if (DataStatus.Equals("Y"))
+                IsAudit = false;
+            else
+                IsAudit = true;
         }
         public void ExportBase(IReportExport _reportService)
         {
@@ -68,7 +69,7 @@ namespace ExportExcel.Report
 
             ExportBase(DataService);
 
-            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals(DataStatus));
+            var FilterData = DataService.FilterExecuting("", IsAudit);
 
             if (isExportAll)                
                 ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
@@ -90,7 +91,7 @@ namespace ExportExcel.Report
 
             ExportBase(DataService);
 
-            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals(DataStatus));
+            var FilterData = DataService.FilterExecuting("", IsAudit);
 
             if (isExportAll)
                 ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
@@ -111,7 +112,7 @@ namespace ExportExcel.Report
 
             ExportBase(DataService);
 
-            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals(DataStatus));
+            var FilterData = DataService.FilterExecuting("", IsAudit);
 
             if (isExportAll)
                 ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
@@ -132,7 +133,7 @@ namespace ExportExcel.Report
 
             ExportBase(DataService);
 
-            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals(DataStatus));
+            var FilterData = DataService.FilterExecuting("", IsAudit);
 
             if (isExportAll)
                 ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
@@ -153,7 +154,7 @@ namespace ExportExcel.Report
 
             ExportBase(DataService);
 
-            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals(DataStatus));
+            var FilterData = DataService.FilterExecuting("", IsAudit);
 
             if (isExportAll)
                 ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
@@ -174,7 +175,7 @@ namespace ExportExcel.Report
 
             ExportBase(DataService);
 
-            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals(DataStatus));
+            var FilterData = DataService.FilterExecuting("", IsAudit);
 
             if (isExportAll)
                 ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
@@ -195,7 +196,7 @@ namespace ExportExcel.Report
 
             ExportBase(DataService);
 
-            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals(DataStatus));
+            var FilterData = DataService.FilterExecuting("", IsAudit);
 
             if (isExportAll)
                 ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
@@ -216,7 +217,7 @@ namespace ExportExcel.Report
 
             ExportBase(DataService);
 
-            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals(DataStatus));
+            var FilterData = DataService.FilterExecuting("", IsAudit);
 
             if (isExportAll)
                 ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
@@ -237,7 +238,7 @@ namespace ExportExcel.Report
 
             ExportBase(DataService);
 
-            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals(DataStatus));
+            var FilterData = DataService.FilterExecuting("", IsAudit);
 
             if (isExportAll)
                 ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
@@ -258,7 +259,7 @@ namespace ExportExcel.Report
 
             ExportBase(DataService);
 
-            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals(DataStatus));
+            var FilterData = DataService.FilterExecuting("", IsAudit);
 
             if (isExportAll)
                 ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
@@ -279,7 +280,7 @@ namespace ExportExcel.Report
 
             ExportBase(DataService);
 
-            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals(DataStatus));
+            var FilterData = DataService.FilterExecuting("", IsAudit);
 
             if (isExportAll)
                 ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
@@ -300,7 +301,7 @@ namespace ExportExcel.Report
 
             ExportBase(DataService);
 
-            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals(DataStatus));
+            var FilterData = DataService.FilterExecuting("", IsAudit);
 
             if (isExportAll)
                 ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
@@ -321,7 +322,7 @@ namespace ExportExcel.Report
 
             ExportBase(DataService);
 
-            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals(DataStatus));
+            var FilterData = DataService.FilterExecuting("", IsAudit);
 
             if (isExportAll)
                 ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
@@ -342,7 +343,7 @@ namespace ExportExcel.Report
 
             ExportBase(DataService);
 
-            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals(DataStatus));
+            var FilterData = DataService.FilterExecuting("", IsAudit);
 
             if (isExportAll)
                 ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
@@ -363,7 +364,7 @@ namespace ExportExcel.Report
 
             ExportBase(DataService);
 
-            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals(DataStatus));
+            var FilterData = DataService.FilterExecuting("", IsAudit);
 
             if (isExportAll)
                 ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
@@ -384,7 +385,7 @@ namespace ExportExcel.Report
 
             ExportBase(DataService);
 
-            var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals(DataStatus));
+            var FilterData = DataService.FilterExecuting("", IsAudit);
 
             if (isExportAll)
                 ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
