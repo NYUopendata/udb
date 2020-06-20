@@ -113,22 +113,26 @@ namespace ExportExcel.ExcelObject
 							{
 								if (decimal.TryParse(cell, out dotcellValue))
 								{
-									if (sheet_header[currentColumn + 1].Contains("千元"))
+								if (sheet_header[currentColumn + 1].Contains("千元"))
+								{
+									obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.000#####";
+								}
+
+								else if (sheet_header[0].Contains("國立學校財務相關比率") /*|| sheet_header[0].Contains("私立學校財務相關比率")*/)
+								{
+									if (sheet_header[currentColumn + 1].Contains("比率"))
 									{
-										obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.000#####";
+										obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.#####";
+										obj_Worksheet.Cells[currentRow, currentColumn].Value = obj_Worksheet.Cells[currentRow, currentColumn].Value + "%";
 									}
 
-									else if (sheet_header[0].Contains("國立學校財務相關比率") /*|| sheet_header[0].Contains("私立學校財務相關比率")*/)
-									{
-										if (sheet_header[currentColumn + 1].Contains("比率"))
-										{
-											obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.#####";
-											obj_Worksheet.Cells[currentRow, currentColumn].Value = obj_Worksheet.Cells[currentRow, currentColumn].Value + "%";
-										}
+								}
+								else if (sheet_header[0].Contains("註冊率"))
+								{
+									obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.#####";
+								}
 
-									}
-
-									else
+								else
 									{
 										if (dotcellValue.ToString().Contains(".00"))
 										{
@@ -311,33 +315,43 @@ namespace ExportExcel.ExcelObject
 							{
 								if (decimal.TryParse(cell, out dotcellValue))
 								{
-									if (sheet_header[currentColumn + 1].Contains("千元"))
+								if (sheet_header[currentColumn + 1].Contains("千元"))
+								{
+									obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.000#####";
+								}
+
+								else if (sheet_header[0].Contains("國立學校財務相關比率") /*|| sheet_header[0].Contains("私立學校財務相關比率")*/)
+								{
+									if (sheet_header[currentColumn + 1].Contains("比率"))
 									{
-										obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.000#####";
+										obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.#####";
+										obj_Worksheet.Cells[currentRow, currentColumn].Value = obj_Worksheet.Cells[currentRow, currentColumn].Value + "%";
 									}
 
-									else if (sheet_header[0].Contains("國立學校財務相關比率") /*|| sheet_header[0].Contains("私立學校財務相關比率")*/)
+								}
+								else if (sheet_header[0].Contains("註冊率"))
+								{
+									if (dotcellValue.ToString().Contains(".00"))
 									{
-										if (sheet_header[currentColumn + 1].Contains("比率"))
-										{
-											obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.#####";
-											obj_Worksheet.Cells[currentRow, currentColumn].Value = obj_Worksheet.Cells[currentRow, currentColumn].Value + "%";
-										}
-
+										obj_Worksheet.Rows[currentRow].Cells[currentColumn].Value = Convert.ToInt32(dotcellValue);
+										obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0";
 									}
-
 									else
-									{
-										if (dotcellValue.ToString().Contains(".00"))
-										{
-											obj_Worksheet.Rows[currentRow].Cells[currentColumn].Value = Convert.ToInt32(dotcellValue);
-											obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0";
-										}
-										else
-											obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.#####";
+										obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.#####";
+								}
 
-										// var xxs =obj_Worksheet.Cells[currentRow, currentColumn].Value.ToString();
+								else
+								{
+									if (dotcellValue.ToString().Contains(".00"))
+									{
+										obj_Worksheet.Rows[currentRow].Cells[currentColumn].Value = Convert.ToInt32(dotcellValue);
+										obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0";
 									}
+									else
+										obj_Worksheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0.#####";
+
+									// var xxs =obj_Worksheet.Cells[currentRow, currentColumn].Value.ToString();
+								}
 
 								}
 							}
