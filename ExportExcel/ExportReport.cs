@@ -123,6 +123,7 @@ namespace ExportExcel
             student.SirdJointDualDegreeStudent108();
             student.SirdJointDualTransnationalDegree108();
             student.SirdJointDualDegreeCase108();
+            student.StatUniversitySuspendStudent();
         }
      
         public void TeacherReport(bool isExportAll)

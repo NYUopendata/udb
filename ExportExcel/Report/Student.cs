@@ -670,6 +670,27 @@ namespace ExportExcel.Report
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
             }
+        } 
+        public void StatUniversitySuspendStudent()
+        {
+            ReportID = "StatUniversitySuspendStudent";
+            IStatUniversitySuspendStudent IServcie = new StatUniversitySuspendStudent();
+            StatUniversitySuspendStudentDefinitionCollection DefinitionCollection = new StatUniversitySuspendStudentDefinitionCollection();
+
+            var DataService = new StatUniversitySuspendStudentService(IServcie, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+
+            if (isExportAll)
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+            else
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+            }
         }
     }
 }
