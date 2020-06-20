@@ -51,6 +51,7 @@ namespace ExportExcel
         {
             isExportAll = true;
             AllReport(isExportAll);
+            writeLog.Log("全部表冊匯出完成");
         }
 
         public void ExportUniversity()
@@ -65,9 +66,10 @@ namespace ExportExcel
                 AllReport(false);
                
                 var zipPath = $@"{path}\{folder}";
-                CreateZipFile(zipPath, university.UNIVERSITY_CHT_NAME);
-                
+                writeLog.Log($"壓縮打包…{ university.UNIVERSITY_CHT_NAME}");
+                CreateZipFile(zipPath, university.UNIVERSITY_CHT_NAME);               
             }
+            writeLog.Log("壓縮完成");
         }
         public void CreateZipFile(string zipPath,string zipName)
         {
@@ -77,8 +79,6 @@ namespace ExportExcel
             ZipFile.CreateFromDirectory(zipPath, $"{path+@"\"+ zipName}.zip");
           
             System.Threading.Thread.Sleep(500);
-           
-
 
         }
 
