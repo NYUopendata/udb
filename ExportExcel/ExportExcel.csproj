@@ -72,6 +72,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="ExcelObject\GemboxeExportExcel.cs" />
     <Compile Include="ExportReport.cs" />
     <Compile Include="Report\Teacher.cs" />
     <Compile Include="Report\Student.cs" />

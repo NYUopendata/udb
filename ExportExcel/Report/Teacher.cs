@@ -1,4 +1,5 @@
-﻿using GemBox.Spreadsheet;
+﻿using ExportExcel.ExcelObject;
+using GemBox.Spreadsheet;
 using Infrastructure.Helper.Log;
 using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Service.Interface;
@@ -66,11 +67,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
 
             if (isExportAll)
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
             else
             {
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
             }
         }
 
@@ -87,11 +88,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
 
             if (isExportAll)
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
             else
             {
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
             }
         }
         public void StatPartTimeTeacher()
@@ -107,11 +108,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
 
             if (isExportAll)
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
             else
             {
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
             }
         }
         public void StatUniversityPartTimeTeacher()
@@ -127,11 +128,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
 
             if (isExportAll)
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
             else
             {
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
             }
         }
         public void StatForeignTeacher()
@@ -147,11 +148,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
 
             if (isExportAll)
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
             else
             {
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
             }
         }
         public void SirdRegularTeacherClassHour()
@@ -167,11 +168,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
 
             if (isExportAll)
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
             else
             {
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
             }
         }
         public void StatForeignTeacherUniversity()
@@ -187,11 +188,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
 
             if (isExportAll)
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
             else
             {
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
             }
         }
         public void SirdUniversityRegularTeacherClassHour()
@@ -207,11 +208,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
 
             if (isExportAll)
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
             else
             {
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
             }
         }
         public void StatUniversityTeacherStudentRatio()
@@ -227,11 +228,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
 
             if (isExportAll)
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
             else
             {
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
             }
         }
         public void StatUniversityRegularTeacherYearRatio()
@@ -247,11 +248,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
 
             if (isExportAll)
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
             else
             {
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
             }
         }
         public void SirdEmplotmentCounselor()
@@ -267,11 +268,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
 
             if (isExportAll)
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
             else
             {
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
             }
         }
         public void SirdUniversityFullTeacherLvUpAndRate()
@@ -287,11 +288,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
 
             if (isExportAll)
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
             else
             {
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
             }
         }
         public void SirdUniversityOutsideTeacherAndRate()
@@ -307,11 +308,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
 
             if (isExportAll)
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
             else
             {
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
             }
         }
         public void MoePrivateUniversityInsideRegularTeacherPayAndRate()
@@ -327,11 +328,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
 
             if (isExportAll)
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
             else
             {
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
             }
         }
         public void MoeUniversityOutsideRegularTeacherPayAndRate()
@@ -347,11 +348,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
 
             if (isExportAll)
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
             else
             {
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
             }
         }
         public void SirdUniversityUnqualifiedAcadDirector()
@@ -367,11 +368,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.GetAll().Where(x => x.ACTIVE.Equals("Y"));
 
             if (isExportAll)
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL");
             else
             {
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit));
-                ExportFile = GenerateExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
+                ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
             }
         }
     }
