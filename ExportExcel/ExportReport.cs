@@ -26,6 +26,7 @@ using IP_Web.Domain.Repository.Interface;
 using ExportExcel.Report;
 using System.Configuration;
 using System.IO.Compression;
+using System.Threading;
 
 namespace ExportExcel
 {
@@ -88,6 +89,8 @@ namespace ExportExcel
             TeacherReport(isExportAll);
         }
 
+        
+
 
         public void StudentReport(bool isExportAll)
         {      
@@ -95,7 +98,7 @@ namespace ExportExcel
             student.unit = unit;
             student.folder = folder;
             writeLog.Log($"{DateTime.Now}：StudentReport ,{folder} Start Export...", path);
-
+              
             student.StatStudent();         
             student.StatUniversityStudent();
             student.StatGraduateStudent();
@@ -125,7 +128,7 @@ namespace ExportExcel
             student.SirdJointDualDegreeCase108();
             student.StatUniversitySuspendStudent();
         }
-     
+       
         public void TeacherReport(bool isExportAll)
         {
             var teacher = new Teacher(isExportAll);
