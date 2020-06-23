@@ -18,6 +18,7 @@ using System.Reflection;
 using System.ComponentModel.Composition.Hosting;
 using IP_Web.Domain.Entities.Report;
 using IP_Web.Domain.Research.ServiceLayer.StatDefinition;
+using System.IO;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
 {
@@ -185,6 +186,29 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             MethodInfo targetMethodInfo = targetClassType.GetMethod("GetVersion", new Type[] { typeof(bool)});
             var result = targetMethodInfo.Invoke(targetClassinstance, new object[] { true });
             ViewData["Definition"] = result;
+        }
+
+        public ActionResult Download(string user,string fileType)
+        {
+            string fileName =$"{ user }.{fileType}";
+            string filePath = Server.MapPath($"~/Download/{ user }.{fileType}");
+            string contentType= "application/zip, application/octet-stream";
+            try
+            {
+                if (fileType.Equals("xlsx"))
+                    contentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+                if (fileType.Equals("zip"))
+                    contentType = "application/zip, application/octet-stream";
+
+                Stream stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
+
+                return File(stream, contentType, fileName);
+
+            }
+            catch (Exception)
+            {
+                return Content("<script>alert('查無此檔案');window.close()</script>");              
+            }
         }
 
 

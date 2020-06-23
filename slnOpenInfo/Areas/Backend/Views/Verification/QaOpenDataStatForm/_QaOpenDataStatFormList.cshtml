@@ -13,6 +13,13 @@
 {
     <h3 class="panel-title pull-left align-middle">@Model.FormName</h3>
     <div class="btn-group pull-right">
+        <div class="btn btn-warning">
+            <span class='fa fa-file-zip-o'>
+                <a style="color:white" href=@Url.Action("Download", "QaOpenDataStatForm", new { User = User.Identity.Name,fileType="zip" })>完整下載</a>
+            </span>
+        </div>
+       
+
         @Html.NoEncodeActionLink("<span class='fa fa-eye'>檢核表預覽</span>", "Preview", "Preview", Model.ControllerName
 , routeValues: new FormDataRequest { PrimaryKey = User.GetUserGroupUniversity(), PageNumber = Model.PageNumber, PageSize = Model.PageSize }
 , htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
@@ -44,6 +51,10 @@
                     <li><a href="#" data-value="50 ">50</a></li>
                     <li><a href="#" data-value="100">100</a></li>
                 </ul>
+                @User.Identity.Name
+               
+          
+
             </div>
         </div>
     </div>
@@ -77,7 +88,7 @@
                     @Html.DisplayNameFor(model => model.Entity.REPORT_CONTACT)
                 </th>*@
             <th>
-                <div class="pull-right">
+                <div class="pull-right">           
                     @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "AddNew", "AddNew", Model.ControllerName, routeValues: new { Value = ViewData["key"] }, htmlAttributes: new { data_modal = "", @class = "btn btn-primary" })*@
                     @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
                     {
