@@ -52,7 +52,7 @@ namespace ExportExcel.Report
 
         public void ExportBase(IReportExport _reportService)
         {
-            writeLog.Log(DateTime.Now + "-" + ReportID + "||" + ReportName, path);
+            //writeLog.Log(DateTime.Now + "-" + ReportID + "||" + ReportName, path);
             IReportExport export = _reportService as IReportExport;
             ReportName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault();
             TableName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_DESC).FirstOrDefault();

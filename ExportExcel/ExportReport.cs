@@ -27,6 +27,7 @@ using ExportExcel.Report;
 using System.Configuration;
 using System.IO.Compression;
 using System.Threading;
+using ExportExcel.ExcelObject;
 
 namespace ExportExcel
 {
@@ -52,7 +53,7 @@ namespace ExportExcel
         {
             isExportAll = true;
             AllReport(isExportAll);
-            writeLog.Log("全部表冊匯出完成");
+            writeLog.Log("全部表冊匯出完成",path);
         }
 
         public void ExportUniversity()
@@ -67,22 +68,12 @@ namespace ExportExcel
                 AllReport(false);
                
                 var zipPath = $@"{path}\{folder}";
-                writeLog.Log($"壓縮打包…{ university.UNIVERSITY_CHT_NAME}");
-                CreateZipFile(zipPath, university.UNIVERSITY_CHT_NAME);               
+                writeLog.Log($"壓縮打包…{ university.UNIVERSITY_CHT_NAME}",path);
+                Config.CreateZipFile(zipPath, university.UNIVERSITY_CHT_NAME);               
             }
-            writeLog.Log("壓縮完成");
+            writeLog.Log($"壓縮完成",path);
         }
-        public void CreateZipFile(string zipPath,string zipName)
-        {
-            //var path = zipPath + @"\zip\";
-            Directory.CreateDirectory(path);
-        
-            ZipFile.CreateFromDirectory(zipPath, $"{path+@"\"+ zipName}.zip");
-          
-            System.Threading.Thread.Sleep(500);
-
-        }
-
+       
         public void AllReport(bool isExportAll)
         {           
             StudentReport(isExportAll);
@@ -94,7 +85,7 @@ namespace ExportExcel
             var student = new Student(isExportAll);
             student.unit = unit;
             student.folder = folder;
-            writeLog.Log($"{DateTime.Now}：StudentReport ,{folder} Start Export...", path);
+            writeLog.Log($"StudentReport ,{folder} Start Export...", path);
               
             student.StatStudent();         
             student.StatUniversityStudent();
@@ -131,7 +122,7 @@ namespace ExportExcel
             var teacher = new Teacher(isExportAll);
             teacher.unit = unit;
             teacher.folder = folder;
-            writeLog.Log($"{DateTime.Now}：TeacherReport ,{folder} Start Export...", path);
+            writeLog.Log($"TeacherReport ,{folder} Start Export...", path);
          
             teacher.StatRegularTeacher();
             teacher.StatUniversityRegularTeacher();
