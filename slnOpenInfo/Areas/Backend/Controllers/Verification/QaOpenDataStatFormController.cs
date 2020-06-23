@@ -212,7 +212,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             }
             catch (Exception)
             {
-                return Content("<script>alert('查無此檔案');window.close()</script>");              
+                return Content("查無此檔案資料,煩請聯絡校務資訊公開管理者：05-5342601#5375 ,告知檢核完整下載未能找到該校檔案");              
             }
         }
 
