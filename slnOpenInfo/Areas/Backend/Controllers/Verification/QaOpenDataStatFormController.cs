@@ -188,11 +188,16 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             ViewData["Definition"] = result;
         }
 
-        public ActionResult Download(string user,string fileType)
+        public ActionResult Download(string user, string fileType)
         {
-            string fileName =$"{ user }.{fileType}";
+            string fileName = $"{ user }.{fileType}";
             string filePath = Server.MapPath($"~/Download/{ user }.{fileType}");
-            string contentType= "application/zip, application/octet-stream";
+            string contentType = "application/zip, application/octet-stream";
+
+            if (!user.Equals(User.Identity.Name))
+            {
+                return Content("非法的下載，你只能下載該校檔案");
+            }
             try
             {
                 if (fileType.Equals("xlsx"))
