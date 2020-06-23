@@ -87,11 +87,8 @@ namespace ExportExcel
         {           
             StudentReport(isExportAll);
             TeacherReport(isExportAll);
-        }
-
-        
-
-
+        }          
+             
         public void StudentReport(bool isExportAll)
         {      
             var student = new Student(isExportAll);
@@ -153,8 +150,7 @@ namespace ExportExcel
             teacher.MoeUniversityOutsideRegularTeacherPayAndRate();
             teacher.SirdUniversityUnqualifiedAcadDirector();
         }
-
-
+  
     }
 
     public class DynamicReportExport<TViewModel>

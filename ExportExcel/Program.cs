@@ -1,4 +1,5 @@
 ﻿using ExportExcel.ExcelObject;
+using ExportExcel.Stage;
 using GemBox.Spreadsheet;
 using Infrastructure.Helper.Log;
 using IP_Web.DataAccess.Heip;
@@ -26,6 +27,7 @@ namespace ExportExcel
 		private HEIPEntities HeipDb = new HEIPEntities();
 		private IPEntities IpDb = new IPEntities();
 		private ExportReport ExportReport = new ExportReport();
+		private FirstStage firstStage = new FirstStage();
 		private string ExportOutPath { get; set; }
 		public void exportUniversityReport()
 		{
@@ -34,6 +36,12 @@ namespace ExportExcel
 		public void exportALLReport()
 		{			
 			ExportReport.ExportAll();
+		}
+
+		public void exportFirstStage()
+        {
+			firstStage.ExportUniversity();
+
 		}
 
 
