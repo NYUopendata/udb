@@ -450,6 +450,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
          public void StatSuspendStudent()
         {
             ReportID = "StatSuspendStudent";
@@ -475,6 +476,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void StatUniversityDropOutStudent()
         {
             ReportID = "StatUniversityDropOutStudent";
@@ -500,6 +502,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void SirdUniversityParticipation()
         {
             ReportID = "SirdUniversityParticipation";
@@ -525,6 +528,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void StudbUniversityStudentSchoolAttendanceRate()
         {
             ReportID = "StudbUniversityStudentSchoolAttendanceRate";
@@ -550,6 +554,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void SirdCollegeGrandPeople()
         {
             ReportID = "SirdCollegeGrandPeople";
@@ -571,6 +576,7 @@ namespace ExportExcel.Report
                 ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder);
             }
         }
+
         public void StatForeignStudentGroupByIdentity()
         {
             ReportID = "StatForeignStudentGroupByIdentity";
@@ -596,6 +602,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void StatOutlandStudent()
         {
             ReportID = "StatOutlandStudent";
@@ -621,6 +628,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void StatForeignStudent()
         {
             ReportID = "StatForeignStudent";
@@ -646,6 +654,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void StatForeignGraduateStudent108()
         {
             ReportID = "StatForeignGraduateStudent108";
@@ -671,6 +680,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void StatUniversityForeignGraduateStudent108()
         {
             ReportID = "StatUniversityForeignGraduateStudent108";
@@ -696,6 +706,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void SirdJointDualDegreeStudent108()
         {
             ReportID = "SirdJointDualDegreeStudent108";
@@ -721,6 +732,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void SirdJointDualTransnationalDegree108()
         {
             ReportID = "SirdJointDualTransnationalDegree108";
@@ -746,6 +758,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void  SirdJointDualDegreeCase108()
         {
             ReportID = "SirdJointDualDegreeCase108";
@@ -771,6 +784,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         } 
+
         public void StatUniversitySuspendStudent()
         {
             ReportID = "StatUniversitySuspendStudent";

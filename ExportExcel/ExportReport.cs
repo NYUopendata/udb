@@ -40,7 +40,7 @@ namespace ExportExcel
         private string unitKey;
         private string path { get; set; }
 
-        private bool isExportAll { get; set; }
+        private bool isAll { get; set; }
 
 
         public ExportReport()
@@ -51,12 +51,12 @@ namespace ExportExcel
                
         public void ExportAll()
         {
-            isExportAll = true;
-            AllReport(isExportAll);
+            isAll = true;
+            AllReport(isAll);
             writeLog.Log("全部表冊匯出完成",path);
         }
 
-        public void ExportUniversity()
+        public void ExportToUniversity()
         {
             var Universitylist = IPContext.SBRD_UNIVERSITY_MTL.Where(x => x.UNIVERSITY_STATE.Equals("Current")).ToList();
             foreach (var university in Universitylist)
@@ -74,15 +74,18 @@ namespace ExportExcel
             writeLog.Log($"壓縮完成",path);
         }
        
-        public void AllReport(bool isExportAll)
+        public void AllReport(bool isAll)
         {           
-            StudentReport(isExportAll);
-            TeacherReport(isExportAll);
+            StudentReport(isAll);
+            TeacherReport(isAll);
+            SchoolReport(isAll);
+            Research(isAll);
+            Finance(isAll);
         }          
              
-        public void StudentReport(bool isExportAll)
+        public void StudentReport(bool isAll)
         {      
-            var student = new Student(isExportAll);
+            var student = new Student(isAll);
             student.unit = unit;
             student.folder = folder;
             writeLog.Log($"StudentReport ,{folder} Start Export...", path);
@@ -117,9 +120,9 @@ namespace ExportExcel
             student.StatUniversitySuspendStudent();
         }
        
-        public void TeacherReport(bool isExportAll)
+        public void TeacherReport(bool isAll)
         {
-            var teacher = new Teacher(isExportAll);
+            var teacher = new Teacher(isAll);
             teacher.unit = unit;
             teacher.folder = folder;
             writeLog.Log($"TeacherReport ,{folder} Start Export...", path);
@@ -142,6 +145,68 @@ namespace ExportExcel
             teacher.SirdUniversityUnqualifiedAcadDirector();
         }
   
+        public void SchoolReport(bool isAll)
+        {
+            var school = new School(isAll);
+            school.unit = unit;
+            school.folder = folder;
+            writeLog.Log($"SchoolReport ,{folder} Start Export...", path);
+
+            school.SirdTuitionTollCollege();
+            school.SirdRequiredElectiveSubjectEarn();
+            school.SirdGraduateEarn();
+            school.StatLibary();
+            school.StatLibaryBookInforMationFunding();
+            school.StatSchoolBuildingsAndArea();
+            school.StatStudentDormitory();
+            school.StatAccommodationStatus();
+            school.SirdAssistancesForStudent();
+            school.SirdAssistancesForStudentResource();
+            school.MoeTuitionsFeesWavier();
+            school.SirdSchoolFeesChargesStandards();
+            school.SirdCoursesAndRatio();
+            school.SirdDirectorAndSupervisorList();
+            school.SirdIRWebsiteList();
+            school.SirdSchoolEstablishForeighnLanguageTeaching();
+        }
+
+        public void Research(bool isAll)
+        {
+            var research = new Research(isAll);
+            research.unit = unit;
+            research.folder = folder;
+            writeLog.Log($"SchoolReport ,{folder} Start Export...", path);
+            research.SirdIndustryCooperativeResearchProjectRatio();
+            research.SirdIndustryCooperativeResearchProject();
+            research.SirdPatentAndAuthorizedCountRatio();
+            research.SirdIntellectualPropertyUse();
+            research.SirdRegularTeacherSurveyProjectFunds();
+        }
+
+        public void Finance(bool isAll)
+        {
+            var finance = new Finance(isAll);
+            finance.unit = unit;
+            finance.folder = folder;
+            writeLog.Log($"SchoolReport ,{folder} Start Export...", path);
+            finance.AccountingCashFlowsStatement();
+            finance.AccountingTuitionsFeesIncome();
+            finance.AccountingBalanceSheet();
+            finance.AccountingFinanceUrl();
+            finance.AccountingPublicFinanceRatio();
+            finance.AccountingPublicFinancialStatusFollowUp();
+            finance.AccountingPrivateCashFlowsStatement();
+            finance.AccountingPrivateTuitionsFeesIncome();
+            finance.AccountingPrivateBalanceSheet();
+            finance.AccountingPrivateFinanceUrl();
+            finance.AccountingPrivateFinanceRatio();
+            finance.AccountingPrivateIncome();
+            finance.AccountingPrivateCurrentExpenditure();
+            finance.AccountingPrivateCapitalExpenditures();
+            finance.AccountingPrivateFinancialStatusFollowUp();
+            finance.AccountingPrivateBalanceOfPayments();
+            finance.AccountingPrivateFinanceRatioAndMonitoringIndicator();
+        }
     }
 
     public class DynamicReportExport<TViewModel>

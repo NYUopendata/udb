@@ -31,7 +31,7 @@ namespace ExportExcel
 		private string ExportOutPath { get; set; }
 		public void exportUniversityReport()
 		{
-			ExportReport.ExportUniversity();
+			ExportReport.ExportToUniversity();
 		}
 		public void exportALLReport()
 		{			

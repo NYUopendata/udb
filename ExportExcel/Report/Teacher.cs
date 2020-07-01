@@ -116,6 +116,7 @@ namespace ExportExcel.Report
                 //ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, ReportName, StatisticalDefinition, folder);
             }
         }
+
         public void StatPartTimeTeacher()
         {
             ReportID = "StatPartTimeTeacher";
@@ -145,6 +146,7 @@ namespace ExportExcel.Report
                 //ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, ReportName, StatisticalDefinition, folder);
             }
         }
+
         public void StatUniversityPartTimeTeacher()
         {
             ReportID = "StatUniversityPartTimeTeacher";
@@ -171,6 +173,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void StatForeignTeacher()
         {
             ReportID = "StatForeignTeacher";
@@ -197,6 +200,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void SirdRegularTeacherClassHour()
         {
             ReportID = "SirdRegularTeacherClassHour";
@@ -223,6 +227,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void StatForeignTeacherUniversity()
         {
             ReportID = "StatForeignTeacherUniversity";
@@ -249,6 +254,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void SirdUniversityRegularTeacherClassHour()
         {
             ReportID = "SirdUniversityRegularTeacherClassHour";
@@ -275,6 +281,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void StatUniversityTeacherStudentRatio()
         {
             ReportID = "StatUniversityTeacherStudentRatio";
@@ -301,6 +308,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void StatUniversityRegularTeacherYearRatio()
         {
             ReportID = "StatUniversityRegularTeacherYearRatio";
@@ -327,6 +335,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void SirdEmplotmentCounselor()
         {
             ReportID = "SirdEmplotmentCounselor";
@@ -353,6 +362,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void SirdUniversityFullTeacherLvUpAndRate()
         {
             ReportID = "SirdUniversityFullTeacherLvUpAndRate";
@@ -379,6 +389,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void SirdUniversityOutsideTeacherAndRate()
         {
             ReportID = "SirdUniversityOutsideTeacherAndRate";
@@ -405,6 +416,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void MoePrivateUniversityInsideRegularTeacherPayAndRate()
         {
             ReportID = "MoePrivateUniversityInsideRegularTeacherPayAndRate";
@@ -431,6 +443,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void MoeUniversityOutsideRegularTeacherPayAndRate()
         {
             ReportID = "MoeUniversityOutsideRegularTeacherPayAndRate";
@@ -457,6 +470,7 @@ namespace ExportExcel.Report
                 thread.Start();
             }
         }
+
         public void SirdUniversityUnqualifiedAcadDirector()
         {
             ReportID = "SirdUniversityUnqualifiedAcadDirector";

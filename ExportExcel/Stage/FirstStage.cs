@@ -66,6 +66,25 @@ namespace ExportExcel.Stage
             "MoeUniversityOutsideRegularTeacherPayAndRate",
             "SirdUniversityOutsideTeacherAndRate",
             "SirdUniversityUnqualifiedAcadDirector",
+
+            //研究
+            "SirdIndustryCooperativeResearchProjectRatio",
+            "SirdIndustryCooperativeResearchProject",
+
+            //財務
+            "AccountingCashFlowsStatement",
+            "AccountingTuitionsFeesIncome",
+            "AccountingBalanceSheet",
+            "AccountingPrivateCashFlowsStatement",
+            "AccountingPrivateTuitionsFeesIncome",
+            "AccountingPrivateBalanceSheet",
+
+            //校務
+            "StatStudentDormitory",
+            "StatAccommodationStatus",
+            "SirdAssistancesForStudentResource",
+
+
             };
 
             return ReportList;
@@ -91,16 +110,19 @@ namespace ExportExcel.Stage
         }
 
         public void FirstStageReportExport()
-        {          
+        {
+            writeLog.Log("第一階段表冊匯出...", path);
             writeLog.Log("學生類...",path);
             StudentExport(FirstStageReportList(), false);
             writeLog.Log("教職類...", path);
             TeacherExport(FirstStageReportList(), false);
+            writeLog.Log("校務類...", path);
+            SchoolExport(FirstStageReportList(), false);
         }
 
-        public void StudentExport(List<string> ReportList, bool isExportAll)
+        public void StudentExport(List<string> ReportList, bool isAll)
         {
-            var student = new Student(isExportAll);
+            var student = new Student(isAll);
             student.unit = unit;
             student.folder = folder;
             writeLog.Log($"{DateTime.Now}：StudentExport ,{folder} Start Export...", path);
@@ -196,14 +218,14 @@ namespace ExportExcel.Stage
                 }
             }
         }
-        public void TeacherExport(List<string> ReportList, bool isExportAll)
+        public void TeacherExport(List<string> ReportList, bool isAll)
         {
-            var teacher = new Teacher(isExportAll);
+            var teacher = new Teacher(isAll);
             teacher.unit = unit;
             teacher.folder = folder;
             foreach (var report in ReportList)
             {
-                writeLog.Log($"{DateTime.Now}：{report} Start Export...", path);
+                writeLog.Log($"{report} Start Export...", path);
                 switch (report)
                 {
                     case "StatRegularTeacher":
@@ -258,6 +280,84 @@ namespace ExportExcel.Stage
             }
         }
 
-    
+        public void SchoolExport(List<string> ReportList, bool isAll)
+        {
+            var school = new School(isAll);
+            school.unit = unit;
+            school.folder = folder;
+            foreach (var report in ReportList)
+            {
+                writeLog.Log($"{report} Start Export...", path);
+                switch (report)
+                {
+                    case "SirdTuitionTollCollege":
+                        school.SirdTuitionTollCollege();
+                        break;
+                    case "SirdRequiredElectiveSubjectEarn":
+                        school.SirdRequiredElectiveSubjectEarn();
+                        break;
+                    case "SirdSchoolEstablishForeighnLanguageTeaching":
+                        school.SirdSchoolEstablishForeighnLanguageTeaching();
+                        break;
+                    case "SirdGraduateEarn":
+                        school.SirdGraduateEarn();
+                        break;
+                    case "StatLibary":
+                        school.StatLibary();
+                        break;
+                    case "StatLibaryBookInforMationFunding":
+                        school.StatLibaryBookInforMationFunding();
+                        break;
+                    case "StatSchoolBuildingsAndArea":
+                        school.StatSchoolBuildingsAndArea();
+                        break;
+                    case "StatStudentDormitory":
+                        school.StatStudentDormitory();
+                        break;
+                    case "StatAccommodationStatus":
+                        school.StatAccommodationStatus();
+                        break;
+                    case "SirdAssistancesForStudent":
+                        school.SirdAssistancesForStudent();
+                        break;
+                    case "SirdAssistancesForStudentResource":
+                        school.SirdAssistancesForStudentResource();
+                        break;
+                    case "MoeTuitionsFeesWavier":
+                        school.MoeTuitionsFeesWavier();
+                        break;
+                    case "SirdSchoolFeesChargesStandards":
+                        school.SirdSchoolFeesChargesStandards();
+                        break;
+                    case "SirdCoursesAndRatio":
+                        school.SirdCoursesAndRatio();
+                        break;
+                    case "SirdDirectorAndSupervisorList":
+                        school.SirdDirectorAndSupervisorList();
+                        break;
+                    case "SirdIRWebsiteList":
+                        school.SirdIRWebsiteList();
+                        break;
+                }
+            }
+        }
+
+        public void ResearchExport(List<string> ReportList, bool isAll)
+        {
+            var research = new Research(isAll);
+            research.unit = unit;
+            research.folder = folder;
+            foreach (var report in ReportList)
+            {
+                writeLog.Log($"{report} Start Export...", path);
+                switch (report)
+                {
+                    case "SirdIndustryCooperativeResearchProjectRatio":
+                        research.SirdIndustryCooperativeResearchProjectRatio();
+                        break;
+                 
+                }
+            }
+        }
     }
 }

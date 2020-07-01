@@ -75,6 +75,9 @@
     <Compile Include="ExcelObject\GemboxeExportExcel.cs" />
     <Compile Include="ExcelObject\Config.cs" />
     <Compile Include="ExportReport.cs" />
+    <Compile Include="Report\Research.cs" />
+    <Compile Include="Report\School.cs" />
+    <Compile Include="Report\Finance.cs" />
     <Compile Include="Report\Teacher.cs" />
     <Compile Include="Report\Student.cs" />
     <Compile Include="Stage\FirstStage.cs" />
