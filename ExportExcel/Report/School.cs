@@ -61,6 +61,69 @@ namespace ExportExcel.Report
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("geust");
         }
 
+        public void ListExport(List<string> ReportList, bool isAll)
+        {
+            var school = new School(isAll);
+            school.unit = unit;
+            school.folder = folder;
+            foreach (var report in ReportList)
+            {
+                writeLog.Log($"{report} Start Export...", path);
+                switch (report)
+                {
+                    case "SirdTuitionTollCollege":
+                        school.SirdTuitionTollCollege();
+                        break;
+                    case "SirdRequiredElectiveSubjectEarn":
+                        school.SirdRequiredElectiveSubjectEarn();
+                        break;
+                    case "SirdSchoolEstablishForeighnLanguageTeaching":
+                        school.SirdSchoolEstablishForeighnLanguageTeaching();
+                        break;
+                    case "SirdGraduateEarn":
+                        school.SirdGraduateEarn();
+                        break;
+                    case "StatLibary":
+                        school.StatLibary();
+                        break;
+                    case "StatLibaryBookInforMationFunding":
+                        school.StatLibaryBookInforMationFunding();
+                        break;
+                    case "StatSchoolBuildingsAndArea":
+                        school.StatSchoolBuildingsAndArea();
+                        break;
+                    case "StatStudentDormitory":
+                        school.StatStudentDormitory();
+                        break;
+                    case "StatAccommodationStatus":
+                        school.StatAccommodationStatus();
+                        break;
+                    case "SirdAssistancesForStudent":
+                        school.SirdAssistancesForStudent();
+                        break;
+                    case "SirdAssistancesForStudentResource":
+                        school.SirdAssistancesForStudentResource();
+                        break;
+                    case "MoeTuitionsFeesWavier":
+                        school.MoeTuitionsFeesWavier();
+                        break;
+                    case "SirdSchoolFeesChargesStandards":
+                        school.SirdSchoolFeesChargesStandards();
+                        break;
+                    case "SirdCoursesAndRatio":
+                        school.SirdCoursesAndRatio();
+                        break;
+                    case "SirdDirectorAndSupervisorList":
+                        school.SirdDirectorAndSupervisorList();
+                        break;
+                    case "SirdIRWebsiteList":
+                        school.SirdIRWebsiteList();
+                        break;
+                }
+            }
+        }
+
+
         public List<string> ReportList()
         {
             var reportList = new List<string>{
@@ -83,6 +146,7 @@ namespace ExportExcel.Report
             return reportList;
         }
 
+    
         public void SirdTuitionTollCollege()
         {
             ReportID = "SirdTuitionTollCollege";
@@ -98,7 +162,7 @@ namespace ExportExcel.Report
             if (isExportAll)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
 
             else
@@ -106,7 +170,7 @@ namespace ExportExcel.Report
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
         }
 
@@ -125,7 +189,7 @@ namespace ExportExcel.Report
             if (isExportAll)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
 
             else
@@ -133,7 +197,7 @@ namespace ExportExcel.Report
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
         }
 
@@ -152,7 +216,7 @@ namespace ExportExcel.Report
             if (isExportAll)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
 
             else
@@ -160,7 +224,7 @@ namespace ExportExcel.Report
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
         }
 
@@ -179,7 +243,7 @@ namespace ExportExcel.Report
             if (isExportAll)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
 
             else
@@ -187,7 +251,7 @@ namespace ExportExcel.Report
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
         }
 
@@ -206,7 +270,7 @@ namespace ExportExcel.Report
             if (isExportAll)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
 
             else
@@ -214,7 +278,7 @@ namespace ExportExcel.Report
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
         }
 
@@ -233,7 +297,7 @@ namespace ExportExcel.Report
             if (isExportAll)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
 
             else
@@ -241,7 +305,7 @@ namespace ExportExcel.Report
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
         }
 
@@ -260,7 +324,7 @@ namespace ExportExcel.Report
             if (isExportAll)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
 
             else
@@ -268,7 +332,7 @@ namespace ExportExcel.Report
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
         }
 
@@ -287,7 +351,7 @@ namespace ExportExcel.Report
             if (isExportAll)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
 
             else
@@ -295,7 +359,7 @@ namespace ExportExcel.Report
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
         }
 
@@ -314,7 +378,7 @@ namespace ExportExcel.Report
             if (isExportAll)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
 
             else
@@ -322,7 +386,7 @@ namespace ExportExcel.Report
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
         }
 
@@ -341,7 +405,7 @@ namespace ExportExcel.Report
             if (isExportAll)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
 
             else
@@ -349,7 +413,7 @@ namespace ExportExcel.Report
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
         }
 
@@ -368,7 +432,7 @@ namespace ExportExcel.Report
             if (isExportAll)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
 
             else
@@ -376,7 +440,7 @@ namespace ExportExcel.Report
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
         }
 
@@ -395,7 +459,7 @@ namespace ExportExcel.Report
             if (isExportAll)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
 
             else
@@ -403,7 +467,7 @@ namespace ExportExcel.Report
                 int CurrentYear = Convert.ToInt32(FilterData.Max(x => x.YEAR));
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
         }
 
@@ -422,7 +486,7 @@ namespace ExportExcel.Report
             if (isExportAll)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
 
             else
@@ -430,7 +494,7 @@ namespace ExportExcel.Report
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
         }
 
@@ -449,7 +513,7 @@ namespace ExportExcel.Report
             if (isExportAll)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
 
             else
@@ -457,7 +521,7 @@ namespace ExportExcel.Report
                 int CurrentYear = Convert.ToInt32(FilterData.Max(x => x.YEAR));
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
         }
 
@@ -476,7 +540,7 @@ namespace ExportExcel.Report
             if (isExportAll)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
 
             else
@@ -484,7 +548,7 @@ namespace ExportExcel.Report
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
         }
 
@@ -503,7 +567,7 @@ namespace ExportExcel.Report
             if (isExportAll)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
 
             else
@@ -511,7 +575,7 @@ namespace ExportExcel.Report
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                thread.Start();
+                Config.ProcessingThread(thread);
             }
         }
 
