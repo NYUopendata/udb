@@ -2075,11 +2075,6 @@
     <Content Include="Areas\Backend\Views\ReportBaseSet\ReportDisplay\_ReportDisplayStudentList.cshtml" />
     <Content Include="Areas\Backend\Views\ReportBaseSet\ReportDisplay\_ReportDisplayTeacherList.cshtml" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
-    <None Include="Scripts\jquery-3.3.1.intellisense.js" />
-    <Content Include="Scripts\jquery-3.3.1.js" />
-    <Content Include="Scripts\jquery-3.3.1.min.js" />
-    <Content Include="Scripts\jquery-3.3.1.slim.js" />
-    <Content Include="Scripts\jquery-3.3.1.slim.min.js" />
     <None Include="Scripts\jquery-3.5.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.5.1.js" />
     <Content Include="Scripts\jquery-3.5.1.min.js" />
@@ -2279,8 +2274,6 @@
     <Content Include="Views\OpenData\_StatISCEDList.cshtml" />
     <Content Include="Views\Report\Finance\_PartialAccountingPrivateCashFlowsStatementFilter.cshtml" />
     <Content Include="Views\Report\Finance\_PartialAccountingPrivateCashFlowsStatementList.cshtml" />
-    <Content Include="Scripts\jquery-3.3.1.slim.min.map" />
-    <Content Include="Scripts\jquery-3.3.1.min.map" />
     <Content Include="Views\Historical\DataDownload_From_106.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityUnqualifiedAcadDirectorList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityUnqualifiedAcadDirectorFilter.cshtml" />
