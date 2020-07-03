@@ -14,9 +14,12 @@ namespace Infrastructure.Helper.Log
         public bool isWrite { get; set; }
         public bool isWriteTime { get; set; }
 
+        public string ExportPath;
+
         public WriteLog()
         {
             isWrite = Convert.ToBoolean(ConfigurationSettings.AppSettings["WriteLog"]);
+            ExportPath = ConfigurationSettings.AppSettings["ExportPath"];
         }
         // private bool isWrite =Convert.ToBoolean( ConfigurationSettings.AppSettings["WriteLog"]);
         public void Log(string message, string path)
@@ -28,6 +31,7 @@ namespace Infrastructure.Helper.Log
                 string todaytime = date.ToString("yyyy/MM/dd HH:mm:ss");
                 string today = date.ToString("yyy-MM-dd");
                 //static object lockLog = new object();
+                path = path + @"\Log\";
 
                 if (!Directory.Exists(path))
                 {
@@ -67,7 +71,7 @@ namespace Infrastructure.Helper.Log
                 string contentRootPath = contentRootPath = AppDomain.CurrentDomain.BaseDirectory;
                 string todaytime = date.ToString("yyyy/MM/dd HH:mm:ss");
                 string today = date.ToString("yyy-MM-dd");
-                string path = contentRootPath + @"Log\";
+                string path = ExportPath + @"\Log\";
 
                 if (!Directory.Exists(path))
                 {

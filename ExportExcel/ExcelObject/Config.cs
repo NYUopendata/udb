@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Infrastructure.Helper.Log;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
@@ -13,11 +14,16 @@ namespace ExportExcel.ExcelObject
     public static class Config
     {
         private static bool isThreadActive;
+        private static List<int> ThreadList;
         public static void CreateZipFile(string zipPath, string zipName)
         {
             var path = ConfigurationSettings.AppSettings["ExportPath"];
             //var path = zipPath + @"\zip\";
-            Directory.CreateDirectory(path);
+
+            path = path + $@"\Zip\{DateTime.Now.ToString("yyyymmdd")}";
+            if (Directory.Exists(path))
+                Directory.CreateDirectory(path);
+
 
             ZipFile.CreateFromDirectory(zipPath, $"{path + @"\" + zipName}.zip");
 
@@ -27,17 +33,27 @@ namespace ExportExcel.ExcelObject
 
         public static void ProcessingThread(Thread thread)
         {
-            thread.Start();
-            isThreadActive = true;
-            Thread.Sleep(5000);
-            while (!isThreadActive)
-            {               
-                AbrotThread(thread);
-            }
+            WriteLog writeLog = new WriteLog();
+            writeLog.Log($"開啟執行緒...id:{thread.ManagedThreadId}");
+            ThreadList.Add(thread.ManagedThreadId);
+            if (thread.IsAlive)
+                writeLog.Log($"執行緒已存在：{thread.ManagedThreadId}");
+            else
+                thread.Start();
+            //isThreadActive = true;
+            //Thread.Sleep(5000);
+            //while (!isThreadActive)
+            //{               
+            //    AbrotThread(thread);
+            //}
         }  
         
         public static void AbrotThread(Thread thread)
         {
+            foreach (var threadId in ThreadList)
+            {
+                
+            }
             thread.Abort();
         }
     }
