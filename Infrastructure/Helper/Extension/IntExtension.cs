@@ -78,7 +78,7 @@ namespace Infrastructure.Helper.Extension
             }
 
             if (negative)
-                result = "负" + result;
+                result = "負" + result;
 
             return result;
         }
