@@ -376,9 +376,10 @@ namespace OpenData.Models.CustomResult
                 int currentColumn = 0;
 
                 try
-                {
+                {                   
                     foreach (string column in columnList)
                     {
+                     
                         obj_Worksheet.Rows[currentRow].Cells[currentColumn].Value = tRow.GetType().InvokeMember(column, BindingFlags.GetProperty, null, tRow, null);
                         //外框 xlRow從[1,0] 開始因有表冊名與表頭欄位
                         obj_Worksheet.Cells[currentRow, currentColumn].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
@@ -492,11 +493,24 @@ namespace OpenData.Models.CustomResult
             s.Stop();
             var e = string.Format("Worksheet Create Row It takes {0}", s.Elapsed.ToString());
             Trace.WriteLine(e);
-            s.Reset();
+            s.Reset();    
+
             iStats_Row = enum_Object.Count() + 2;
             iEnds_Row = enum_Object.Count() + 2;
 
-           
+            if (iStats_Row == 2)
+            {
+                int iEnds_Colum = columnList.Length - 1;
+                obj_Worksheet.Rows[iStats_Row].Cells[0].Value = "無相關統計資料";
+                CellRange range = obj_Worksheet.Cells.GetSubrangeAbsolute(iStats_Row, 0, iStats_Row, iEnds_Colum);
+                range.Merged = true;
+                iStats_Row = 3;
+            }
+               
+
+
+
+
             if (filetype != "csv")
             {
                 #region 統計說明
@@ -507,8 +521,10 @@ namespace OpenData.Models.CustomResult
                     iStart_Row = iStats_Row + i;
                     int iEnds_Colum = columnList.Length - 1;
 
+
                     //合併儲存格
                     CellRange range = obj_Worksheet.Cells.GetSubrangeAbsolute(iStart_Row, 0, iStart_Row, iEnds_Colum);
+                    
                     range.Value = arStats_Items[i].Replace("&", "");
                     range.Merged = true;
 
