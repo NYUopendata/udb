@@ -109,7 +109,7 @@ namespace OpenData
             bundles.Add(new ScriptBundle("~/bundles/js/Jasny").Include(
                  "~/Scripts/bootstrap.js",
                  "~/Scripts/adminBootstrap/jasny-bootstrap.js",
-                 "~/Scripts/jquery-3.3.1.js",
+                 "~/Scripts/jquery-3.5.1.js",
                  "~/Scripts/jquery-ui-1.12.1.js",
                      //"~/Scripts/jquery.validate.unobtrusive.js",
                      "~/Scripts/jquery.unobtrusive-ajax.js",
