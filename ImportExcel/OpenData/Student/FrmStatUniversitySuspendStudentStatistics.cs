@@ -405,6 +405,11 @@ namespace ImportExcel.OpenData
                 _FactorId = "016";
             if (HeaderValue.Trim().Contains("因考試訓練"))
                 _FactorId = "017";
+            if (HeaderValue.Trim().Contains("因傷病"))
+                _FactorId = "019";
+            if (HeaderValue.Trim().Contains("因逾期未註冊、繳費、選課"))
+                _FactorId = "020";
+            
             if (string.IsNullOrEmpty(_FactorId))
                 _FactorId = "-";
             return _FactorId;

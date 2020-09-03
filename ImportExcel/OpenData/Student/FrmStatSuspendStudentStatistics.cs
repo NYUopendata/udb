@@ -262,6 +262,19 @@ namespace ImportExcel.OpenData
                         SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
                         continue;
                     }
+                    //因考試訓練學期內新辦理休學人數
+                    if (HeaderValue.Trim() == "因傷病學期內新辦理休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
+                    //因考試訓練學期內新辦理休學人數
+                    if (HeaderValue.Trim() == "因逾期未註冊、繳費、選課學期內新辦理休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
+
                     //因病至學期底總休學人數 因經濟困難至學期底總休學人數  因學業成績至學期底總休學人數
                     //因志趣不合至學期底總休學人數  因工作需求至學期底總休學人數
                     //因懷孕至學期底總休學人數    因育嬰至學期底總休學人數 其他至學期底總休學人數
@@ -342,6 +355,18 @@ namespace ImportExcel.OpenData
                         SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
                         continue;
                     }
+                    //因考試訓練學期內新辦理休學人數
+                    if (HeaderValue.Trim() == "因傷病至學期底總休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
+                    //因考試訓練學期內新辦理休學人數
+                    if (HeaderValue.Trim() == "因逾期未註冊、繳費、選課至學期底總休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
                 }
 
                 #endregion Cell填值
@@ -418,6 +443,10 @@ namespace ImportExcel.OpenData
                 _FactorId = "016";
             if (HeaderValue.Trim().Contains("因考試訓練"))
                 _FactorId = "017";
+            if (HeaderValue.Trim().Contains("因傷病"))
+                _FactorId = "019";
+            if (HeaderValue.Trim().Contains("因逾期未註冊、繳費、選課"))
+                _FactorId = "020";
             if (string.IsNullOrEmpty(_FactorId))
                 _FactorId = "-";
             return _FactorId;
