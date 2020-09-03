@@ -264,6 +264,7 @@
     <Compile Include="OpenDataInputModel\StatEduSystem.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdFreshmanSourceStatistics.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdGraudatedMasterAndDoctorateThesis.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdParticipationStatisticscs.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentCounselingAndGuidance.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentOutSideSchoolTraining.cs" />
@@ -480,6 +481,12 @@
     </Compile>
     <Compile Include="OpenData\Student\FrmSirdFreshmanSource.Designer.cs">
       <DependentUpon>FrmSirdFreshmanSource.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmSirdGraudatedMasterAndDoctorateThesis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmSirdGraudatedMasterAndDoctorateThesis.Designer.cs">
+      <DependentUpon>FrmSirdGraudatedMasterAndDoctorateThesis.cs</DependentUpon>
     </Compile>
     <Compile Include="OpenData\Student\FrmSirdInterNationalUniversityCooperation.cs">
       <SubType>Form</SubType>

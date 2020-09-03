@@ -122,6 +122,11 @@ namespace ImportExcel
                     /// 畢業授予學位之中英文名稱及人數表
                     /// </summary>
                     public const string SirdCollegeGrandPeopleStatisticsAndDegreeInfo = "SirdCollegeGrandPeopleStatisticsAndDegreeInfo";
+
+                    /// <summary>
+                    /// 畢業碩、博士學位論文資料
+                    /// </summary>
+                    public const string SirdGraudatedMasterAndDoctorateThesis = "SirdGraudatedMasterAndDoctorateThesis";
                 }
 
                 public struct StuDB

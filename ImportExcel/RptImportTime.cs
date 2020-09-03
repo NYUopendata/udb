@@ -416,6 +416,11 @@ namespace ImportExcel
                     SirdCollegeGrandPeopleStatisticsAndDegreeInfo.ProcessSummary();
                     break;
 
+                case "SirdGraudatedMasterAndDoctorateThesis":
+                    FrmSirdGraudatedMasterAndDoctorateThesis SirdGraudatedMasterAndDoctorateThesis = new FrmSirdGraudatedMasterAndDoctorateThesis();
+                    SirdGraudatedMasterAndDoctorateThesis.ProcessSummary();
+                    break;
+
                 case "StatStudentRetentionRateStatistics":
                     FrmStatStudentRetentionRateStatistics StatStudentRetentionRateStatistics = new FrmStatStudentRetentionRateStatistics();
                     StatStudentRetentionRateStatistics.ProcessSummary();

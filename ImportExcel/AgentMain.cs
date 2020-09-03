@@ -1060,5 +1060,10 @@ namespace ImportExcel
         {
             ProcRptImportTime(Procedure.OpenData.Student.StuDB.StudbStudentStatistics);
         }
+
+        private void button141_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Student.HedbAndTvedb.SirdGraudatedMasterAndDoctorateThesis);
+        }
     }
 }
