@@ -26,8 +26,8 @@ namespace IP_Web.Domain.Research.ServiceLayer
 
         public override string[] ExportSheetHeader(string FormName)
         {
-            return new string[]  { FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "須繳交科發基金之金額(單位：元)-科技部", "須繳交科發基金之金額(單位：元)-經濟部", "須繳交科發基金之金額(單位：元)-中研院","須繳交科發基金之金額(單位：元)-其他部會"
-                    , "不須繳交科發基金之金額(單位：元)" };
+            return new string[]  { FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "須繳交科發基金之現金金額(單位：元)-科技部", "須繳交科發基金之現金金額(單位：元)-經濟部", "須繳交科發基金之現金金額(單位：元)-中研院","須繳交科發基金之現金金額(單位：元)-其他部會"
+                    , "不須繳交科發基金之現金金額(單位：元)" };
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
