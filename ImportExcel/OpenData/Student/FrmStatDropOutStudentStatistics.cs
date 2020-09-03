@@ -252,6 +252,12 @@ namespace ImportExcel.OpenData
                         SetStatDropOutStudentData(ref objRequirement, RowKey, HeaderValue, int.Parse(cellValue));
                         continue;
                     }
+
+                    if (HeaderValue.Trim() == "因傷病至學期底總退學人數")
+                    {
+                        SetStatDropOutStudentData(ref objRequirement, RowKey, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
                 }
 
                 #endregion Cell填值
@@ -327,6 +333,8 @@ namespace ImportExcel.OpenData
                 _FactorId = "013";
             if (HeaderValue.Trim().Contains("因生涯規劃"))
                 _FactorId = "014";
+            if (HeaderValue.Trim().Contains("因傷病"))
+                _FactorId = "015";
             if (string.IsNullOrEmpty(_FactorId))
                 _FactorId = "-";
             return _FactorId;
