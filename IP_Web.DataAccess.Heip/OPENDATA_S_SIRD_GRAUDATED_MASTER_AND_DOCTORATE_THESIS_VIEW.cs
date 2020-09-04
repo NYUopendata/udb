@@ -15,15 +15,15 @@ namespace IP_Web.DataAccess.Heip
     public partial class OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW
     {
         public string Year { get; set; }
-        public string UNIVERSITY_KIND { get; set; }
+        public string UniversityKind { get; set; }
         public string BuildType { get; set; }
-        public string UNIVERSITY_TYPE { get; set; }
+        public string UniversityType { get; set; }
         public string UnibersityType { get; set; }
         public string CollegeName { get; set; }
         public string DepartmentId { get; set; }
         public string DepartmentName { get; set; }
         public string EduSystemId { get; set; }
-        public string HEIP_EDU_SYSTEM_NAME { get; set; }
+        public string EduSystemName { get; set; }
         public string Grouping { get; set; }
         public Nullable<decimal> GraudatedCount { get; set; }
         public Nullable<decimal> CompulsoryCount { get; set; }
@@ -39,5 +39,6 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<decimal> SpecialCount { get; set; }
         public Nullable<decimal> SpecialRate { get; set; }
         public string UniversityKey { get; set; }
+        public string Active { get; set; }
     }
 }

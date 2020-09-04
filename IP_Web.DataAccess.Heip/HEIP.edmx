@@ -1002,6 +1002,7 @@
           <Property Name="TRX_DATE" Type="varchar" MaxLength="19" Nullable="false" />
           <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
+          <Property Name="FOREIGN_REGISTER_COUNT" Type="int" />
         </EntityType>
         <EntityType Name="STAT_DROP_OUT_STUDENT_STATISTICS">
           <Key>
@@ -6037,9 +6038,9 @@
         <EntityType Name="OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
           <Key>
             <PropertyRef Name="Year" />
-            <PropertyRef Name="UNIVERSITY_KIND" />
+            <PropertyRef Name="UniversityKind" />
             <PropertyRef Name="BuildType" />
-            <PropertyRef Name="UNIVERSITY_TYPE" />
+            <PropertyRef Name="UniversityType" />
             <PropertyRef Name="UnibersityType" />
             <PropertyRef Name="CollegeName" />
             <PropertyRef Name="DepartmentId" />
@@ -6047,17 +6048,18 @@
             <PropertyRef Name="EduSystemId" />
             <PropertyRef Name="Grouping" />
             <PropertyRef Name="UniversityKey" />
+            <PropertyRef Name="Active" />
           </Key>
           <Property Name="Year" Type="varchar" MaxLength="12" Nullable="false" />
-          <Property Name="UNIVERSITY_KIND" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UniversityKind" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="BuildType" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="UNIVERSITY_TYPE" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UniversityType" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="UnibersityType" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="CollegeName" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="DepartmentId" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="DepartmentName" Type="nvarchar" MaxLength="100" Nullable="false" />
           <Property Name="EduSystemId" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="HEIP_EDU_SYSTEM_NAME" Type="nvarchar" MaxLength="12" />
+          <Property Name="EduSystemName" Type="nvarchar" MaxLength="12" />
           <Property Name="Grouping" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="GraudatedCount" Type="decimal" Precision="10" Scale="3" />
           <Property Name="CompulsoryCount" Type="decimal" Precision="10" Scale="3" />
@@ -6073,6 +6075,7 @@
           <Property Name="SpecialCount" Type="decimal" Precision="10" Scale="3" />
           <Property Name="SpecialRate" Type="decimal" Precision="10" Scale="3" />
           <Property Name="UniversityKey" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="Active" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
 警告 6002: 資料表/檢視 'HEIP_108_PRODUCTION.dbo.OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
@@ -11317,15 +11320,15 @@
           <EntitySet Name="OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" EntityType="Self.OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[Year] AS [Year], 
-    [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[UNIVERSITY_KIND] AS [UNIVERSITY_KIND], 
+    [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[UniversityKind] AS [UniversityKind], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[BuildType] AS [BuildType], 
-    [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[UNIVERSITY_TYPE] AS [UNIVERSITY_TYPE], 
+    [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[UniversityType] AS [UniversityType], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[UnibersityType] AS [UnibersityType], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[CollegeName] AS [CollegeName], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[DepartmentId] AS [DepartmentId], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[DepartmentName] AS [DepartmentName], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[EduSystemId] AS [EduSystemId], 
-    [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[HEIP_EDU_SYSTEM_NAME] AS [HEIP_EDU_SYSTEM_NAME], 
+    [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[EduSystemName] AS [EduSystemName], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[Grouping] AS [Grouping], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[GraudatedCount] AS [GraudatedCount], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[CompulsoryCount] AS [CompulsoryCount], 
@@ -11340,7 +11343,8 @@
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[DoctorCount] AS [DoctorCount], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[SpecialCount] AS [SpecialCount], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[SpecialRate] AS [SpecialRate], 
-    [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[UniversityKey] AS [UniversityKey]
+    [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[UniversityKey] AS [UniversityKey], 
+    [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[Active] AS [Active]
     FROM [dbo].[OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW] AS [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW" EntityType="Self.OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
@@ -14764,6 +14768,7 @@
           <Property Name="TRX_DATE" Type="String" MaxLength="19" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="TRX_USER_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="FOREIGN_REGISTER_COUNT" Type="Int32" />
         </EntityType>
         <EntityType Name="STAT_DROP_OUT_STUDENT_STATISTICS">
           <Key>
@@ -24236,9 +24241,9 @@
         <EntityType Name="OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
           <Key>
             <PropertyRef Name="Year" />
-            <PropertyRef Name="UNIVERSITY_KIND" />
+            <PropertyRef Name="UniversityKind" />
             <PropertyRef Name="BuildType" />
-            <PropertyRef Name="UNIVERSITY_TYPE" />
+            <PropertyRef Name="UniversityType" />
             <PropertyRef Name="UnibersityType" />
             <PropertyRef Name="CollegeName" />
             <PropertyRef Name="DepartmentId" />
@@ -24246,17 +24251,18 @@
             <PropertyRef Name="EduSystemId" />
             <PropertyRef Name="Grouping" />
             <PropertyRef Name="UniversityKey" />
+            <PropertyRef Name="Active" />
           </Key>
           <Property Name="Year" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KIND" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UniversityKind" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="BuildType" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UniversityType" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="UnibersityType" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
           <Property Name="CollegeName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="DepartmentId" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="DepartmentName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="EduSystemId" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="HEIP_EDU_SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="EduSystemName" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="Grouping" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="GraudatedCount" Type="Decimal" Precision="10" Scale="3" />
           <Property Name="CompulsoryCount" Type="Decimal" Precision="10" Scale="3" />
@@ -24272,6 +24278,7 @@
           <Property Name="SpecialCount" Type="Decimal" Precision="10" Scale="3" />
           <Property Name="SpecialRate" Type="Decimal" Precision="10" Scale="3" />
           <Property Name="UniversityKey" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="Active" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -25051,6 +25058,7 @@
           <EntitySetMapping Name="STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS">
             <EntityTypeMapping TypeName="HEIPModel.STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS">
               <MappingFragment StoreEntitySet="STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS">
+                <ScalarProperty Name="FOREIGN_REGISTER_COUNT" ColumnName="FOREIGN_REGISTER_COUNT" />
                 <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
                 <ScalarProperty Name="DEPARTMENT_REGISTRATION_KEY" ColumnName="DEPARTMENT_REGISTRATION_KEY" />
                 <ScalarProperty Name="DEPARTMENT_REGISTRATION_SERIAL_KEY" ColumnName="DEPARTMENT_REGISTRATION_SERIAL_KEY" />
@@ -32786,6 +32794,7 @@
           <EntitySetMapping Name="OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
+                <ScalarProperty Name="Active" ColumnName="Active" />
                 <ScalarProperty Name="UniversityKey" ColumnName="UniversityKey" />
                 <ScalarProperty Name="SpecialRate" ColumnName="SpecialRate" />
                 <ScalarProperty Name="SpecialCount" ColumnName="SpecialCount" />
@@ -32801,15 +32810,15 @@
                 <ScalarProperty Name="CompulsoryCount" ColumnName="CompulsoryCount" />
                 <ScalarProperty Name="GraudatedCount" ColumnName="GraudatedCount" />
                 <ScalarProperty Name="Grouping" ColumnName="Grouping" />
-                <ScalarProperty Name="HEIP_EDU_SYSTEM_NAME" ColumnName="HEIP_EDU_SYSTEM_NAME" />
+                <ScalarProperty Name="EduSystemName" ColumnName="EduSystemName" />
                 <ScalarProperty Name="EduSystemId" ColumnName="EduSystemId" />
                 <ScalarProperty Name="DepartmentName" ColumnName="DepartmentName" />
                 <ScalarProperty Name="DepartmentId" ColumnName="DepartmentId" />
                 <ScalarProperty Name="CollegeName" ColumnName="CollegeName" />
                 <ScalarProperty Name="UnibersityType" ColumnName="UnibersityType" />
-                <ScalarProperty Name="UNIVERSITY_TYPE" ColumnName="UNIVERSITY_TYPE" />
+                <ScalarProperty Name="UniversityType" ColumnName="UniversityType" />
                 <ScalarProperty Name="BuildType" ColumnName="BuildType" />
-                <ScalarProperty Name="UNIVERSITY_KIND" ColumnName="UNIVERSITY_KIND" />
+                <ScalarProperty Name="UniversityKind" ColumnName="UniversityKind" />
                 <ScalarProperty Name="Year" ColumnName="Year" />
               </MappingFragment>
             </EntityTypeMapping>
