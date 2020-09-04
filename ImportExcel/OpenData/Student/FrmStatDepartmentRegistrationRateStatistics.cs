@@ -208,6 +208,7 @@ namespace ImportExcel.OpenData
  ,WEB_SITE
  ,NEW_STUDENT_ALLOWED_COUNT
 ,KEEP_QUALIFICATION_COUNT
+,FOREIGN_REGISTER_COUNT
  ,REGISTER_COUNT
  ,REGISTER_PERCENT
             ,HAVE_DATA
@@ -219,12 +220,12 @@ namespace ImportExcel.OpenData
             ('{key}','{1}','{obj.RPT_MST_KEY}','{ obj.DATA_SOURCE}'
             ,'{ obj.UNIVERSITY_KEY}',N'{ obj.DEPARTMENT_ID}','{obj.DEPARTMENT_NAME}','{obj.LEVEL}','{(obj.DNS == string.Empty ? "N" : obj.DNS)}'
             ,N'{obj.FEATURES}',N'{obj.WEB_SITE}'
-,'{obj.NEW_STUDENT_ALLOWED_COUNT}','{obj.KEEP_QUALIFICATION_COUNT}'
+,'{obj.NEW_STUDENT_ALLOWED_COUNT}','{obj.KEEP_QUALIFICATION_COUNT}','{obj.FOREIGN_REGISTER_COUNT}'
 ,'{ obj.REGISTER_COUNT}','{ obj.REGISTER_PERCENT}'
             ,'{'Y'}','{'-'}','{DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")}'
             ,'{"Robot"}','{1}')";
             return ExecuteSql;
-        }
+        } 
 
         public void Execute(IEnumerable<STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS> dataList)
         {
