@@ -39,16 +39,23 @@ namespace IP_Web.Domain.Entities.Report
     public class ReportColumn : BaseEntity
     {
         public string Version { get; set; }
-        public List<IColumnItem> ColumnList { get; set; }
+        public Dictionary<string,List<IColumnItem>> ColumnVersionList { get; set; }
 
         public ReportColumn()
         {
-            ColumnList = new List<IColumnItem>();
+            ColumnVersionList = new Dictionary<string, List<IColumnItem>>();
         }
 
-        public void AddColumn(IColumnItem colItem)
+        public void AddColumn(string version,IColumnItem colItem)
         {
-            ColumnList.Add(colItem);
+            if (ColumnVersionList.Keys.Contains(version))
+                ColumnVersionList[version].Add(colItem);
+            else
+            {
+                List<IColumnItem> ColumnList = new List<IColumnItem>();
+                ColumnList.Add(colItem);
+                ColumnVersionList.Add(version, ColumnList);
+            }
         }
 
         public void GetAll(string version)
