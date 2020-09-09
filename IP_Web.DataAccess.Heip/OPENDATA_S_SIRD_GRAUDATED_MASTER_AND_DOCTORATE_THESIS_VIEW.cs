@@ -14,31 +14,31 @@ namespace IP_Web.DataAccess.Heip
     
     public partial class OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW
     {
-        public string Year { get; set; }
-        public string UniversityKind { get; set; }
-        public string BuildType { get; set; }
-        public string UniversityType { get; set; }
-        public string UnibersityType { get; set; }
-        public string CollegeName { get; set; }
-        public string DepartmentId { get; set; }
-        public string DepartmentName { get; set; }
-        public string EduSystemId { get; set; }
-        public string EduSystemName { get; set; }
-        public string Grouping { get; set; }
-        public Nullable<decimal> GraudatedCount { get; set; }
-        public Nullable<decimal> CompulsoryCount { get; set; }
-        public Nullable<decimal> ElectiveCount { get; set; }
-        public Nullable<decimal> NoneStudyCount { get; set; }
-        public Nullable<decimal> StudyRate { get; set; }
-        public Nullable<decimal> OpenCount { get; set; }
-        public Nullable<decimal> DelayCount { get; set; }
-        public Nullable<decimal> HideCount { get; set; }
-        public Nullable<decimal> DelayAdnHideRate { get; set; }
-        public Nullable<decimal> MeetRankCount { get; set; }
-        public Nullable<decimal> DoctorCount { get; set; }
-        public Nullable<decimal> SpecialCount { get; set; }
-        public Nullable<decimal> SpecialRate { get; set; }
-        public string UniversityKey { get; set; }
-        public string Active { get; set; }
+        public string YEAR { get; set; }
+        public string BUILD_TYPE_ID { get; set; }
+        public string BUILD_TYPE_NAME { get; set; }
+        public string UNIVERSITY_TYPE_ID { get; set; }
+        public string UNIVERSITY_TYPE_NAME { get; set; }
+        public string UNIVERSITY_NAME { get; set; }
+        public string DEPARTMENT_ID { get; set; }
+        public string DEPARTMENT_NAME { get; set; }
+        public string EDU_SYSTEM_ID { get; set; }
+        public string EDU_SYSTEM_NAME { get; set; }
+        public string GROUPING { get; set; }
+        public Nullable<decimal> GRAUDATED_COUNT { get; set; }
+        public Nullable<decimal> COMPULSORY_COUNT { get; set; }
+        public Nullable<decimal> ELECTIVE_COUNT { get; set; }
+        public Nullable<decimal> NONE_STUDY_COUNT { get; set; }
+        public Nullable<decimal> STUDY_RATE { get; set; }
+        public Nullable<decimal> OPEN_COUNT { get; set; }
+        public Nullable<decimal> DELAY_COUNT { get; set; }
+        public Nullable<decimal> HIDE_COUNT { get; set; }
+        public Nullable<decimal> DELYA_AND_HIDE_RATE { get; set; }
+        public Nullable<decimal> MEET_RANK_COUNT { get; set; }
+        public Nullable<decimal> DOCTOR_COUNT { get; set; }
+        public Nullable<decimal> SPECIAL_COUNT { get; set; }
+        public Nullable<decimal> SPECIAL_RATE { get; set; }
+        public string UNIVERSITY_KEY { get; set; }
+        public string ACTIVE { get; set; }
     }
 }
