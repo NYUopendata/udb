@@ -20,6 +20,7 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
+        public string COLLEGE_NAME { get; set; }
         public string DEPARTMENT_ID { get; set; }
         public string DEPARTMENT_NAME { get; set; }
         public string EDU_SYSTEM_ID { get; set; }
