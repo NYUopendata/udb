@@ -21,7 +21,7 @@ namespace ExportExcel.ExcelObject
             //var path = zipPath + @"\zip\";
 
             path = path + $@"\Zip\{DateTime.Now.ToString("yyyymmdd")}";
-            if (Directory.Exists(path))
+            if (!Directory.Exists(path))
                 Directory.CreateDirectory(path);
 
 
@@ -35,6 +35,7 @@ namespace ExportExcel.ExcelObject
         {
             WriteLog writeLog = new WriteLog();
             writeLog.Log($"開啟執行緒...id:{thread.ManagedThreadId}");
+            ThreadList = new List<int>();
             ThreadList.Add(thread.ManagedThreadId);
             if (thread.IsAlive)
                 writeLog.Log($"執行緒已存在：{thread.ManagedThreadId}");
