@@ -73,6 +73,9 @@ namespace Infrastructure.Helper.Log
                 string today = date.ToString("yyy-MM-dd");
                 string path = ExportPath + @"\Log\";
 
+                if (ExportPath == null)
+                    path = contentRootPath + @"\Log\";     
+
                 if (!Directory.Exists(path))
                 {
                     Directory.CreateDirectory(path);
