@@ -1,4 +1,5 @@
-﻿using Infrastructure.Helper.Result;
+﻿using Infrastructure.Helper.Log;
+using Infrastructure.Helper.Result;
 using Infrastructure.Helper.Result.Interface;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
@@ -23,25 +24,32 @@ namespace OpenData.Areas.Backend.Controllers.Account
 
         private readonly ISysUserService _sysUserService;
 
+        private WriteLog writeLog;
+
         public AccountController(HeipUserManager userManager, HeipSignInManager signInManager, IAuthenticationManager authenticationManager, ISysUserService sysUserService)
         {
             _sysUserService = sysUserService;
             _userManager = userManager;
             _signInManager = signInManager;
             _authenticationManager = authenticationManager;
+            writeLog = new WriteLog();
+            writeLog.Log($"AccountController建構子...");
         }
 
         // GET: /Account/Login
         [AllowAnonymous]
         public ActionResult Login(string returnUrl)
         {
+            writeLog.Log($"Function -ActionResult Login ");
             ViewBag.ReturnUrl = returnUrl;
-            return View();
+            writeLog.Log($"Function -ActionResult Login |Attribute-{returnUrl}");
+            return View();           
             //return View();
         }
 
         private async Task SignInAsync(HeipUser user, bool isPersistent)
         {
+            writeLog.Log($"Function -SignInAsync || Attribute-user：{user.Email}|{user.EmailConfirmed}|{user.Claims}|{user.FunctionList}||Attribute-isPersistent：{isPersistent}");
             _authenticationManager.SignOut(DefaultAuthenticationTypes.ExternalCookie);
             var identity = await _userManager.CreateIdentityAsync(user, DefaultAuthenticationTypes.ApplicationCookie);
             identity.AddClaim(new Claim(ClaimTypes.GroupSid, user.GROUP_ID)); //This is what I added
@@ -57,6 +65,7 @@ namespace OpenData.Areas.Backend.Controllers.Account
         [ValidateAntiForgeryToken]
         public async Task<ActionResult> Login(LoginViewModel model, string returnUrl)
         {
+            writeLog.Log($"Function -Task<ActionResult> Login || Attribute-model：{model.Email}");
             if (!ModelState.IsValid)
             {
                 return View(model);
