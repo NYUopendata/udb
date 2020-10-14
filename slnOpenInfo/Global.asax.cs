@@ -8,6 +8,7 @@ using System.Web.Http;
 using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
+using Infrastructure.Helper.Log;
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using OpenData.App_Start;
 
@@ -21,6 +22,7 @@ namespace OpenData
 {
     public class MvcApplication : System.Web.HttpApplication
     {
+        private WriteLog writeLog;
         protected void Application_Start()
         {
             //string[] key =IP_Web.DataAccess.Heip.HEIPEntities.GetsysKey("SEQ_RPT", 1);
@@ -80,7 +82,9 @@ namespace OpenData
         //}
         protected void Application_Error(object sender, EventArgs e)
         {
+            writeLog = new WriteLog();
             var exception = Server.GetLastError();
+            writeLog.Log($"error：{exception.Message}；trace:{exception.StackTrace}");
             var httpContext = ((HttpApplication)sender).Context;
             httpContext.Response.Clear();
             httpContext.ClearError();
