@@ -8478,6 +8478,7 @@
             <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="DepartmentName" />
             <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="Active" />
           </Key>
           <Property Name="Year" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
@@ -8489,6 +8490,7 @@
           <Property Name="DepartmentName" Type="varchar" MaxLength="150" Nullable="false" />
           <Property Name="Count" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="Active" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
 警告 6002: 資料表/檢視 'HEIP_108_PRODUCTION.dbo.OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
@@ -12908,7 +12910,8 @@
     [OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
     [OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW].[DepartmentName] AS [DepartmentName], 
     [OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW].[Count] AS [Count], 
-    [OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
+    [OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
+    [OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW].[Active] AS [Active]
     FROM [dbo].[OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW] AS [OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW" EntityType="Self.OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
@@ -24337,6 +24340,7 @@
             <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="DepartmentName" />
             <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="Active" />
           </Key>
           <Property Name="Year" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
@@ -24348,6 +24352,7 @@
           <Property Name="DepartmentName" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
           <Property Name="Count" Type="Int32" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="Active" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -32897,6 +32902,7 @@
           <EntitySetMapping Name="OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW">
+                <ScalarProperty Name="Active" ColumnName="Active" />
                 <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
                 <ScalarProperty Name="Count" ColumnName="Count" />
                 <ScalarProperty Name="DepartmentName" ColumnName="DepartmentName" />
