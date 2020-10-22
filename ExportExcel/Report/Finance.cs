@@ -138,20 +138,22 @@ namespace ExportExcel.Report
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll)
+            if (isExportAll && isData)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-               Config.ProcessingThread(thread);
-            }         
-
-            else
+                Config.ProcessingThread(thread);
+            }
+            if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }
 
         public void AccountingTuitionsFeesIncome()
@@ -165,20 +167,22 @@ namespace ExportExcel.Report
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll)
+            if (isExportAll && isData)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
-
-            else
+            if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }               
 
         public void AccountingBalanceSheet()
@@ -192,20 +196,22 @@ namespace ExportExcel.Report
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll)
+            if (isExportAll && isData)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
-
-            else
+            if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }
 
         public void AccountingFinanceUrl()
@@ -219,20 +225,22 @@ namespace ExportExcel.Report
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll)
+            if (isExportAll && isData)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
-
-            else
+            if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }
 
         public void AccountingPublicFinanceRatio()
@@ -246,20 +254,22 @@ namespace ExportExcel.Report
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll)
+            if (isExportAll && isData)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
-
-            else
+            if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }
 
         public void AccountingPublicFinancialStatusFollowUp()
@@ -273,20 +283,22 @@ namespace ExportExcel.Report
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll)
+            if (isExportAll && isData)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
-
-            else
+            if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }
 
         public void AccountingPrivateCashFlowsStatement()
@@ -300,20 +312,22 @@ namespace ExportExcel.Report
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll)
+            if (isExportAll && isData)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
-
-            else
+            if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }
 
         public void AccountingPrivateTuitionsFeesIncome()
@@ -327,20 +341,22 @@ namespace ExportExcel.Report
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll)
+            if (isExportAll && isData)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
-
-            else
+            if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }
 
         public void AccountingPrivateBalanceSheet()
@@ -354,20 +370,22 @@ namespace ExportExcel.Report
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll)
+            if (isExportAll && isData)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
-
-            else
+            if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }
 
         public void AccountingPrivateFinanceUrl()
@@ -381,20 +399,22 @@ namespace ExportExcel.Report
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll)
+            if (isExportAll && isData)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
-
-            else
+            if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }
 
         public void AccountingPrivateFinanceRatio()
@@ -408,20 +428,22 @@ namespace ExportExcel.Report
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll)
+            if (isExportAll && isData)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
-
-            else
+            if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }
 
         public void AccountingPrivateIncome()
@@ -435,20 +457,22 @@ namespace ExportExcel.Report
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll)
+            if (isExportAll && isData)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
-
-            else
+            if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }
 
         public void AccountingPrivateCurrentExpenditure()
@@ -462,20 +486,22 @@ namespace ExportExcel.Report
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll)
+            if (isExportAll && isData)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
-
-            else
+            if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }
 
         public void AccountingPrivateCapitalExpenditures()
@@ -489,20 +515,22 @@ namespace ExportExcel.Report
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll)
+            if (isExportAll && isData)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
-
-            else
+            if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }
 
         public void AccountingPrivateFinancialStatusFollowUp()
@@ -516,20 +544,22 @@ namespace ExportExcel.Report
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll)
+            if (isExportAll && isData)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
-
-            else
+            if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }
 
         public void AccountingPrivateBalanceOfPayments()
@@ -543,20 +573,22 @@ namespace ExportExcel.Report
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll)
+            if (isExportAll && isData)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
-
-            else
+            if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }
 
         public void AccountingPrivateFinanceRatioAndMonitoringIndicator()
@@ -570,20 +602,22 @@ namespace ExportExcel.Report
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll)
+            if (isExportAll && isData)
             {
                 Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
-
-            else
+            if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-               Config.ProcessingThread(thread);
+                Config.ProcessingThread(thread);
             }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }
     }
 }

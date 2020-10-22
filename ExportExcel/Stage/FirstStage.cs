@@ -54,6 +54,8 @@ namespace ExportExcel.Stage
             "StatUniversityDropOutStudent",
             "StudbChineseDegreeDropOutStatus",
             "StudbUniversityStudentSchoolAttendanceRate",
+            "SirdGraudatedMasterAndDoctorateThesis", //2020 新表
+
 
             //教職
             "StatRegularTeacher",
