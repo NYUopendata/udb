@@ -2333,7 +2333,7 @@
     <Content Include="Views\Report\Student\_PartialSirdGraudatedMasterAndDoctorateThesisFilter.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdGraudatedMasterAndDoctorateThesisList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdFullTeacherArrearsList.cshtml" />
-    <Content Include="Views\Report\Teacher\_PartialSirdFullTeacherFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdFullTeacherArrearsFilter.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
