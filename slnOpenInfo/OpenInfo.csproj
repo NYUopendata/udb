@@ -412,6 +412,7 @@
     <Compile Include="Controllers\Report\Student\StudbUniversityStudentSchoolAttendanceRateController.cs" />
     <Compile Include="Controllers\Report\Student\StatUniversityStudentController.cs" />
     <Compile Include="Controllers\Report\Student\StatUniversitySuspendStudentController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\SirdFullTeacherArrearsController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityFullTeacherLvUpAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\MoePrivateUniversityInsideRegularTeacherPayAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\MoeUniversityOutsideRegularTeacherPayAndRateController.cs" />
@@ -2331,6 +2332,8 @@
     <Content Include="Scripts\jquery-3.5.1.min.map" />
     <Content Include="Views\Report\Student\_PartialSirdGraudatedMasterAndDoctorateThesisFilter.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdGraudatedMasterAndDoctorateThesisList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdFullTeacherArrearsList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdFullTeacherFilter.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -2682,6 +2685,7 @@
     <Folder Include="Uploads\" />
     <Folder Include="Views\Download\" />
     <Folder Include="Views\ReportBase\" />
+    <Folder Include="Views\SirdFullTeacherArrears\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config">
