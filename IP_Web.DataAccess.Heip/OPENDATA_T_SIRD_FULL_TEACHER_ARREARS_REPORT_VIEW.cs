@@ -25,5 +25,6 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<int> Count { get; set; }
         public string UNIVERSITY_KEY { get; set; }
         public string Active { get; set; }
+        public string Reason { get; set; }
     }
 }
