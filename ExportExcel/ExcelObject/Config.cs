@@ -20,7 +20,7 @@ namespace ExportExcel.ExcelObject
             var path = ConfigurationSettings.AppSettings["ExportPath"];
             //var path = zipPath + @"\zip\";
 
-            path = path + $@"\Zip\{DateTime.Now.ToString("yyyymmdd")}";
+            path = path + $@"\Zip\";
             if (!Directory.Exists(path))
                 Directory.CreateDirectory(path);
 

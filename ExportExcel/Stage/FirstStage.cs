@@ -107,6 +107,7 @@ namespace ExportExcel.Stage
 
                 var zipPath = $@"{path}\{folder}";
                 writeLog.Log($"壓縮打包…{ university.UNIVERSITY_CHT_NAME}");
+                writeLog.Log($"壓縮路徑：{zipPath}");
                 Config.CreateZipFile(zipPath, university.UNIVERSITY_CHT_NAME);
             }
             writeLog.Log("壓縮完成");
