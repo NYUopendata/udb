@@ -24338,10 +24338,9 @@
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="STAT_UNIVERSITY_ID" />
             <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="DepartmentName" />
+            <PropertyRef Name="Reason" />
             <PropertyRef Name="UNIVERSITY_KEY" />
             <PropertyRef Name="Active" />
-            <PropertyRef Name="Reason" />
           </Key>
           <Property Name="Year" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
@@ -24350,11 +24349,10 @@
           <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="STAT_UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="DepartmentName" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="Reason" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
           <Property Name="Count" Type="Int32" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="Active" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="Reason" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -32904,10 +32902,10 @@
           <EntitySetMapping Name="OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW">
-                <ScalarProperty Name="Reason" ColumnName="Reason" />
                 <ScalarProperty Name="Active" ColumnName="Active" />
                 <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
                 <ScalarProperty Name="Count" ColumnName="Count" />
+                <ScalarProperty Name="Reason" ColumnName="Reason" />
                 <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
                 <ScalarProperty Name="STAT_UNIVERSITY_ID" ColumnName="STAT_UNIVERSITY_ID" />
                 <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />

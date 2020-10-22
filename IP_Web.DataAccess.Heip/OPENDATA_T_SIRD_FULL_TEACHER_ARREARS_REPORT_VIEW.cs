@@ -21,10 +21,9 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string STAT_UNIVERSITY_ID { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public string DepartmentName { get; set; }
+        public string Reason { get; set; }
         public Nullable<int> Count { get; set; }
         public string UNIVERSITY_KEY { get; set; }
         public string Active { get; set; }
-        public string Reason { get; set; }
     }
 }
