@@ -22,9 +22,9 @@
     <div class="row" id="replacetarget">
         @Html.Partial(Model.DisplayForm, Model)
     </div>
-
+    <script src="~/Scripts/Select/bootstrap-select.js"></script>
     <script type="text/javascript">
-
+        $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
     $(function() {
         $.ajaxSetup({ cache: false });
         handledropdown();

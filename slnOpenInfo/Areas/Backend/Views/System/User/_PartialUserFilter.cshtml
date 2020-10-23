@@ -1,0 +1,42 @@
+﻿@using Infrastructure.WebExtension.Form.FormModel
+@using IP_Web.Service.System.ViewModel
+@model FormModel<SysUserViewModel>
+@{
+    Layout = "~/Views/Shared/_LayoutFormFilter.cshtml";
+}
+@section FormheadingContent
+{
+    <h3 class="panel-title">@Model.FormName</h3>
+}
+@section FilterContent
+{
+    <div class="form-horizontal">
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="ddluserGroupList">使用者群組：</label>
+            <div class="col-sm-10">
+                @Html.DropDownList("ddluserGroupList", ViewBag.userGroupList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "請選擇" })
+
+            </div>
+        </div>
+        <hr />
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="ddlauthorityList">使用權限：</label>
+            <div class="col-sm-10">
+                @Html.DropDownList("ddlauthorityList", ViewBag.authorityList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "請選擇" })
+
+            </div>
+        </div>
+        <hr />
+        <div class="form-group">
+            <div class="col-sm-10 pull-right">
+                <div class="submit">
+                    <a href="#" class="btn btn-primary" id="QueryData" title="查詢" onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+@section FilterScriptContent
+{
+
+}
