@@ -24,9 +24,9 @@ using Infrastructure.Helper.Result.Interface;
 
 namespace OpenData.Controllers.ReportBase
 {
-    public abstract class FilterBaseController<M, T, E> : Controller, IBaseController<M, T, E>, IReportFormAction<M>
+    public abstract class FilterBaseController<TViewModel, TEntity, TRepository> : Controller, IBaseController<TViewModel, TEntity, TRepository>, IReportFormAction<TViewModel>
         , IFilterFormInfo
-            where T : class
+            where TEntity : class
     {
         /// <summary>
         /// 控制器名稱
@@ -66,17 +66,17 @@ namespace OpenData.Controllers.ReportBase
         /// <summary>
         /// 頁面Model
         /// </summary>
-        public FormModel<M> FormModel { get; set; }
+        public FormModel<TViewModel> FormModel { get; set; }
 
         /// <summary>
         /// 表冊基礎資料表
         /// </summary>
-        private RepositoryBase<T> Entity;
+        private RepositoryBase<TEntity> Entity;
 
         /// <summary>
         /// 表冊邏輯
         /// </summary>
-        protected IService<M, T, E> Service;
+        protected IService<TViewModel, TEntity, TRepository> Service;
 
         /// <summary>
         /// 執行結果
@@ -92,11 +92,11 @@ namespace OpenData.Controllers.ReportBase
         /// 建構子
         /// </summary>
         /// <param name="service"></param>
-        public FilterBaseController(IService<M, T, E> service)
+        public FilterBaseController(IService<TViewModel, TEntity, TRepository> service)
         {
             //string[] ReportStatisticalDefinition = service.ReportStatisticalDefinition();
             Service = service;
-            FormModel = new FormModel<M>();
+            FormModel = new FormModel<TViewModel>();
             result = new Result(true);
             FormModel.ControllerName = ControllerName;
             FormModel.DisplayForm = DisplayForm;
@@ -105,13 +105,13 @@ namespace OpenData.Controllers.ReportBase
             FormModel.RptType = RptType;
         }
 
-        public virtual IPagination<M> FilterExecuted(string Parameter)
+        public virtual IPagination<TViewModel> FilterExecuted(string Parameter)
         {
-            IEnumerable<M> FilterDate = FilterExecuting(Parameter);
+            IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
             return FilterDate.AsPagination(CurrentPageNumber, CurrentPageSize);
         }
 
-        public abstract IEnumerable<M> FilterExecuting(string Parameter);
+        public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter);
 
         public abstract IResult Initial(FormDataRequest Parameter);
 
@@ -182,7 +182,7 @@ namespace OpenData.Controllers.ReportBase
         public JsonResult Export(string FileType, string Parameter)
         {
             ViewData["fileName"] = this.FormName + "." + FileType;
-            IEnumerable<M> FilterDate = FilterExecuting(Parameter);
+            IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
             //通知UI所撈的資料是否為空
             bool FilterDateResult = true;
             if (FilterDate.Count() == 0)

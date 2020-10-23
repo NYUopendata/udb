@@ -27,9 +27,9 @@ namespace OpenData.Controllers.ReportBase
 {
     [SessionExpireFilter]
     [ActionTimeAttribute]
-    public abstract class DetailBaseController<M, T, E> : Controller, IBaseController<M, T, E>, IFormAction<M>, IFormMasterDetail, IDetailFormAction
-    where T : class
-        where E : IRepository<T>
+    public abstract class DetailBaseController<TViewModel, TEntity, TRepository> : Controller, IBaseController<TViewModel, TEntity, TRepository>, IFormAction<TViewModel>, IFormMasterDetail, IDetailFormAction
+    where TEntity : class
+        where TRepository : IRepository<TEntity>
     {
         public abstract string AddNewForm { get; }
 
@@ -51,21 +51,21 @@ namespace OpenData.Controllers.ReportBase
         public bool RedirectToMasterForm { get; set; }
         public abstract bool IsDetialEditForm { get; }
 
-        public abstract Expression<Func<T, bool>> MasterFieldExpression(string value);
+        public abstract Expression<Func<TEntity, bool>> MasterFieldExpression(string value);
 
-        public FormModel<M> FormModel { get; }
+        public FormModel<TViewModel> FormModel { get; }
         public ISysSequenceService ISysSeqService;
 
         //private RepositoryBase<T> EnityData;
-        public IService<M, T, E> Service;
+        public IService<TViewModel, TEntity, TRepository> Service;
 
         public Result result;
 
-        public DetailBaseController(IService<M, T, E> service)
+        public DetailBaseController(IService<TViewModel, TEntity, TRepository> service)
         {
             Service = service;
             //EnityData = entity;
-            FormModel = new FormModel<M>();
+            FormModel = new FormModel<TViewModel>();
             result = new Result(true);
             //FormModel.ControllerName = ControllerName;
             //FormModel.DisplayForm = DisplayForm;
@@ -85,14 +85,14 @@ namespace OpenData.Controllers.ReportBase
             return PartialView(FormModel.AddNewForm, FormModel.Entity);
         }
 
-        protected virtual IResult ServiceAddNewCommit(M obj)
+        protected virtual IResult ServiceAddNewCommit(TViewModel obj)
         {
             IResult addRestult = result;
             addRestult.InnerResults.Add(Service.Add(SetSystemValue(obj, FormMode.AddNew)));
             return addRestult;
         }
 
-        protected virtual IResult ServiceDeleteCommit(M obj)
+        protected virtual IResult ServiceDeleteCommit(TViewModel obj)
         {
             IResult deleteResult = new Result();
             deleteResult.InnerResults.Add(Service.Delete(obj));
@@ -101,7 +101,7 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("AddNew")]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult AddNew(M obj)
+        public virtual ActionResult AddNew(TViewModel obj)
         {
             FormDataRequest Parameter = new FormDataRequest();
             Parameter.PrimaryKey = GetMasterKey(obj);
@@ -156,7 +156,7 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult DeleteConfirmed(FormModel<M> obj)
+        public virtual ActionResult DeleteConfirmed(FormModel<TViewModel> obj)
         {
             FormDataRequest Parameter = new FormDataRequest();
             Parameter.PrimaryKey = GetMasterKey(obj.Entity);
@@ -181,11 +181,11 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("Edit")]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult Edit(FormModel<M> obj)
+        public virtual ActionResult Edit(FormModel<TViewModel> obj)
         {
             FormDataRequest Parameter = new FormDataRequest();
             Parameter.PrimaryKey = GetMasterKey(obj.Entity);
-            M ViewModel = obj.Entity;
+            TViewModel ViewModel = obj.Entity;
             if (AfterConfirm(ViewModel, FormMode.Modify).Success)
             {
                 IResult result = this.result;
@@ -267,7 +267,7 @@ namespace OpenData.Controllers.ReportBase
             return PartialView(FormModel.DisplayForm, FormModel);
         }
 
-        public virtual string GetMasterKey(M obj)
+        public virtual string GetMasterKey(TViewModel obj)
         {
             string Key = string.Empty;
             PropertyInfo[] properties = obj.GetType().GetProperties();
@@ -282,11 +282,11 @@ namespace OpenData.Controllers.ReportBase
 
         public abstract Result Initial(FormDataRequest Parameter);
 
-        public abstract Result AfterConfirm(M obj, FormMode mode);
+        public abstract Result AfterConfirm(TViewModel obj, FormMode mode);
 
         public abstract Result BeforeAddorUpdate(FormDataRequest Parameter);
 
-        public virtual M SetSystemValue(M obj, FormMode mode)
+        public virtual TViewModel SetSystemValue(TViewModel obj, FormMode mode)
         {
             PropertyInfo[] properties = obj.GetType().GetProperties();
             switch (mode)

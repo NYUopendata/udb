@@ -25,8 +25,8 @@ namespace OpenData.Controllers.ReportBase
     [SessionExpireFilter]
     [CreateMenu]
     [ActionTimeAttribute]
-    public abstract class MasterBaseController<M, T, E> : Controller, IBaseController<M, T, E>, IFormAction<M>, IFormInfo
-    where T : class
+    public abstract class MasterBaseController<TViewModel, TEntity, TRepository> : Controller, IBaseController<TViewModel, TEntity, TRepository>, IFormAction<TViewModel>, IFormInfo
+    where TEntity : class
     {
         public abstract string AddNewForm { get; }
         public abstract string EditForm { get; }
@@ -41,15 +41,15 @@ namespace OpenData.Controllers.ReportBase
 
         public int PageIndex { get; set; }
         public int PageSize { get; set; }
-        internal FormModel<M> FormModel { get; }
+        internal FormModel<TViewModel> FormModel { get; }
         internal ISysSequenceService ISysSeqService;
-        internal IService<M, T, E> Service;
+        internal IService<TViewModel, TEntity, TRepository> Service;
         internal Result result;
 
-        public MasterBaseController(IService<M, T, E> service)
+        public MasterBaseController(IService<TViewModel, TEntity, TRepository> service)
         {
             Service = service;
-            FormModel = new FormModel<M>();
+            FormModel = new FormModel<TViewModel>();
             result = new Result(true);
             FormModel.ControllerName = ControllerName;
             FormModel.DisplayForm = DisplayForm;
@@ -74,7 +74,7 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("AddNew")]
         [ValidateAntiForgeryToken]
-        public ActionResult AddNew(M obj)
+        public ActionResult AddNew(TViewModel obj)
         {
             int PageNumber = int.Parse(Request["PageNumber"].ToString());
             int PageSize = int.Parse(Request["PageSize"].ToString());
@@ -121,7 +121,7 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public ActionResult DeleteConfirmed(FormModel<M> obj)
+        public ActionResult DeleteConfirmed(FormModel<TViewModel> obj)
         {
             SetSystemValue(obj.Entity, FormMode.Delete);
             IResult result = Service.Delete(obj.Entity);
@@ -139,9 +139,9 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("Edit")]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(FormModel<M> obj)
+        public ActionResult Edit(FormModel<TViewModel> obj)
         {
-            M ViewModel = obj.Entity;
+            TViewModel ViewModel = obj.Entity;
             if (AfterConfirm(ViewModel, FormMode.Modify).Success)
             {
                 IResult result = Service.Update(SetSystemValue(ViewModel, FormMode.Modify));
@@ -240,7 +240,7 @@ namespace OpenData.Controllers.ReportBase
             return PartialView(FormModel.DisplayForm, FormModel);
         }
 
-        public M SetSystemValue(M obj, FormMode mode)
+        public TViewModel SetSystemValue(TViewModel obj, FormMode mode)
         {
             PropertyInfo[] properties = obj.GetType().GetProperties();
             switch (mode)
@@ -354,6 +354,6 @@ namespace OpenData.Controllers.ReportBase
 
         public abstract Result BeforeAddorUpdate(FormDataRequest Parameter);
 
-        public abstract Result AfterConfirm(M obj, FormMode mode);
+        public abstract Result AfterConfirm(TViewModel obj, FormMode mode);
     }
 }

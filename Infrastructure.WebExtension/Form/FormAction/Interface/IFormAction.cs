@@ -8,7 +8,7 @@ using System.Web.Mvc;
 
 namespace Infrastructure.WebExtension.Form.FormAction.Interface
 {
-    public interface IFormAction<M>
+    public interface IFormAction<TViewModel>
     {
         ActionResult Index(int? PageNumber);
 
@@ -16,20 +16,20 @@ namespace Infrastructure.WebExtension.Form.FormAction.Interface
 
         ActionResult AddNew(FormDataRequest Parameter);
 
-        ActionResult AddNew(M obj);
+        ActionResult AddNew(TViewModel obj);
 
         ActionResult Edit(FormDataRequest Parameter);
 
-        ActionResult Edit(FormModel<M> model);
+        ActionResult Edit(FormModel<TViewModel> model);
 
         ActionResult Delete(FormDataRequest Parameter);
 
-        ActionResult DeleteConfirmed(FormModel<M> model);
+        ActionResult DeleteConfirmed(FormModel<TViewModel> model);
 
         Result Initial(FormDataRequest Parameter);
 
         Result BeforeAddorUpdate(FormDataRequest Parameter);
 
-        Result AfterConfirm(M obj, FormMode mode);
+        Result AfterConfirm(TViewModel obj, FormMode mode);
     }
 }
