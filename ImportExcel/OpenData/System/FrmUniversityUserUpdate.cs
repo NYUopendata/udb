@@ -56,20 +56,29 @@ namespace ImportExcel.OpenData.SystemSetting
             SysSequenceService Seq = new SysSequenceService();
             foreach (var user in dataList)
             {
+                bool isDifferent = false;
                 SysUserViewModel selectedUser = userServier.GetAll(x => x.ORGAN_ID.Equals(user.ORGAN_ID)).FirstOrDefault();
-                selectedUser.USER_SERIAL_KEY = selectedUser.USER_SERIAL_KEY + 1;
-                selectedUser.USER_ID = user.USER_ID;
-                selectedUser.TELEPHONE = user.TELEPHONE;
-                selectedUser.EXTENSION = user.EXTENSION;
-                selectedUser.E_MAIL = user.E_MAIL;
-                selectedUser.LOCAL_HOST_IP = FrmRptQueryImport.GetLocalIPAddress();
-                selectedUser.TRX_DATE = Seq.GetSysDateTime(); ;
-                selectedUser.TRX_USER_KEY = "Robot";
-                selectedUser.TRX_USER_SERIAL_KEY = 1;
-                selectedUser.TRX_MODE = "AddNew";
-                selectedUser.LOCAL_HOST_IP = FrmRptQueryImport.GetLocalIPAddress(); ;
-                selectedUser.LOCAL_HOST_NAME = Dns.GetHostName();
-                userServier.Update(selectedUser);
+                if (selectedUser.USER_ID != user.USER_ID) isDifferent=true ;
+                if (selectedUser.E_MAIL != user.E_MAIL) isDifferent = true;
+                if (selectedUser.TELEPHONE != user.TELEPHONE) isDifferent = true;
+                if (selectedUser.EXTENSION != user.EXTENSION) isDifferent = true;
+                if(isDifferent)
+                {
+                    selectedUser.USER_SERIAL_KEY = selectedUser.USER_SERIAL_KEY + 1;
+                    selectedUser.USER_ID = user.USER_ID;
+                    selectedUser.TELEPHONE = user.TELEPHONE;
+                    selectedUser.EXTENSION = user.EXTENSION;
+                    selectedUser.E_MAIL = user.E_MAIL;
+                    selectedUser.LOCAL_HOST_IP = FrmRptQueryImport.GetLocalIPAddress();
+                    selectedUser.TRX_DATE = Seq.GetSysDateTime(); ;
+                    selectedUser.TRX_USER_KEY = "Robot";
+                    selectedUser.TRX_USER_SERIAL_KEY = 1;
+                    selectedUser.TRX_MODE = "Modify";
+                    selectedUser.LOCAL_HOST_IP = FrmRptQueryImport.GetLocalIPAddress(); ;
+                    selectedUser.LOCAL_HOST_NAME = Dns.GetHostName();
+                    userServier.Update(selectedUser);
+                    Console.WriteLine($"學校代碼：{user.ORGAN_ID}；學校名稱：{user.ORGAN_NAME}；帳號{user.USER_ID}；聯絡電話{user.TELEPHONE}；分機：{user.EXTENSION}；電子信箱：{ user.E_MAIL}");
+                }
             }
         }
 
