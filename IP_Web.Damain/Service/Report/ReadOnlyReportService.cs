@@ -45,7 +45,8 @@ namespace IP_Web.Domain.Service.Report
         }
     }
 
-    public abstract class ReadOnlyReportService<TViewModel, TEntity> : IReadOnlyService<TViewModel, TEntity>, IReadOnlyReportService<TViewModel>, IReportBaseSetting, IReportExport, IReportAuditInfo, IReportDefinitionCollection
+    public abstract class ReadOnlyReportService<TViewModel, TEntity> : IReadOnlyService<TViewModel, TEntity>, IReadOnlyReportService<TViewModel>
+        , IReportBaseSetting, IReportExport, IReportAuditInfo, IReportDefinitionCollection,IMemoryService<TViewModel, TEntity>
     where TEntity : class
     {
         public IReadOnlyRepository<TEntity> Repository { get; }
