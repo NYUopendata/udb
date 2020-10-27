@@ -34,9 +34,9 @@ namespace Infrastructure.WebExtension.ActionFilter
 
         private void ValidateRequestHeader(HttpRequestBase request)
         {
-            string cookieToken = String.Empty;
+            string cookieToken = request.Cookies.Get(AntiForgeryConfig.CookieName).Value;
             string formToken = String.Empty;
-            string tokenValue = request.Headers["RequestVerificationToken"];
+            string tokenValue = request.Headers[AntiForgeryConfig.CookieName];
             if (!String.IsNullOrEmpty(tokenValue))
             {
                 string[] tokens = tokenValue.Split(':');
@@ -46,7 +46,7 @@ namespace Infrastructure.WebExtension.ActionFilter
                     formToken = tokens[1].Trim();
                 }
             }
-            AntiForgery.Validate(cookieToken, formToken);
+            AntiForgery.Validate(cookieToken != null ? cookieToken : null, tokenValue);
         }
     }
 }

@@ -22,7 +22,7 @@
         <div class="form-group">
             <label class="control-label col-sm-2" for="ddlauthorityList">使用權限：</label>
             <div class="col-sm-10">
-                @Html.DropDownList("ddlauthorityList", ViewBag.authorityList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "請選擇" })
+                @Html.DropDownList("ddlauthorityList", ViewBag.authorityList as SelectList, new { @class = "selectpicker", @title = "請選擇" })
 
             </div>
         </div>
@@ -38,5 +38,18 @@
 }
 @section FilterScriptContent
 {
-
+    <script type="text/javascript">
+        function GetFilterValue(pagenumber) {
+            var authority = $('#ddlauthorityList').selectpicker('val');
+            var userGroupList = $('#ddluserGroupList').selectpicker('val');
+            var pageSize = $("#PageSize").val();
+            parameters = JSON.stringify({
+                 Authority: authority
+                , UserGroupList: userGroupList
+                , PageSize: 10
+                , PageNumber: pagenumber
+            });
+            return parameters;
+        }
+    </script>
 }

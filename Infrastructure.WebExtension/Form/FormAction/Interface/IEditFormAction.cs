@@ -12,7 +12,7 @@ namespace Infrastructure.WebExtension.Form.FormAction.Interface
     {
         ActionResult AddNew(FormDataRequest Parameter);
 
-        ActionResult AddNew(TViewModel obj);
+        ActionResult AddNew(TViewModel model);
 
         ActionResult Edit(FormDataRequest Parameter);
 
@@ -24,6 +24,6 @@ namespace Infrastructure.WebExtension.Form.FormAction.Interface
 
         Result BeforeAddorUpdate(FormDataRequest Parameter);
 
-        Result AfterConfirm(ref TViewModel obj, FormMode mode);
+        Result AfterConfirm(TViewModel model, FormMode mode);
     }
 }

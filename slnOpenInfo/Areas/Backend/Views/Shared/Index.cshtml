@@ -4,18 +4,18 @@
 @{
     Layout = "~/Areas/Backend/Views/Shared/AdminLayout.cshtml";
 }
+@section css
+{
+    <link href="~/Content/Select/bootstrap-select.css" type="text/css" rel="stylesheet">
+}
 @section MainContent
 {
 
     @{ IFormDataRequest DataRequest = (IFormDataRequest)Model; }
-    @*@using (Ajax.BeginForm("Filter", new AjaxOptions { HttpMethod = "Post", UpdateTargetId = "replacetarget", InsertionMode = InsertionMode.Replace }))
-        {*@
     @if (Model.FilterForm != "" && Model.FilterForm != null)
     {
         @Html.Partial(Model.FilterForm, Model)
     }
-
-    @*}*@
 
     @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
     @Html.HiddenFor(p => DataRequest.PageNumber, new { id = "PageNumber" })
@@ -24,7 +24,7 @@
     </div>
     <script src="~/Scripts/Select/bootstrap-select.js"></script>
     <script type="text/javascript">
-        $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
+     $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
     $(function() {
         $.ajaxSetup({ cache: false });
         handledropdown();
@@ -32,12 +32,12 @@
     });
 
     function handledropdown() {
-        $(".dropdown-menu li a").click(function () {
-            $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
-            $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
-            $('#PageSize').val($(this).data('value'));
-            AjaxPageSize();
-        });
+        //$(".dropdown-menu li a").click(function () {
+        //    $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
+        //    $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
+        //    $('#PageSize').val($(this).data('value'));
+        //    AjaxPageSize();
+        //});
 
         $(".pagination a").on("click", function (e) {
             e.preventDefault(); /* prevent form submiting here */
@@ -112,7 +112,7 @@
             return false;
         });
         }
-        function AjaxFilter() {
+    function AjaxFilter() {
 
                 var PrimaryKey = $("#UniversityName").val();
                  $.ajax({
@@ -132,7 +132,33 @@
                 handledropdown();
             }
         });
-            }
+        }
+    $("#QueryData").click(function (event) {
+            event.preventDefault(); /* prevent form submiting here */
+              $('#DataProcessModal').modal('show');
+            $.ajax({
+            type: "POST",
+            url: '@Url.Action("Filter", Model.ControllerName)',
+            data: {
+                parameters: GetFilterValue(1)
+            },
+            traditional: true,
+            async: true,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#replacetarget').html(htmlVal);
+                handledropdown();
+                $('#DataProcessModal').modal('hide');
+                $("#PageNumber").val(1);
+                }
+                ,error: function (request, textStatus, errorThrown) {
+
+                }
+        });
+    });
+        function QueryData() {
+            $('#DataProcessModal').modal('show');
+        }
     function AjaxPaging(page) {
         page = page.split("&");
         var pageSize = $("#PageSize").val();
@@ -142,7 +168,8 @@
             data: {
                 //Filter: 1,
                 PageNumber: page[1],
-                PageSize: pageSize
+                PageSize: pageSize,
+                FilterParameters: GetFilterValue(page[1])
             },
             type: "POST",
             cache: true,
@@ -167,7 +194,8 @@
             data: {
                 //Filter: Filter,
                 PageSize: PageSize,
-                PageNumber: 1
+                PageNumber: 1,
+                FilterParameters: GetFilterValue(page[1])
             },
             type: "POST",
             traditional: true,

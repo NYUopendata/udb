@@ -16,6 +16,10 @@
 }
 @section bodyContent
 {
+    @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "__AjaxAntiForgeryForm" }))
+    {
+        @Html.AntiForgeryToken()
+    }
     <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
         <tr>
             <th>
@@ -56,7 +60,7 @@
 
             if (!string.IsNullOrEmpty(item.ACTIVE))
             {
-                if(item.ACTIVE.Equals("N"))
+                if (item.ACTIVE.Equals("N"))
                 {
                     rowClass = "danger";
                     permissionStatus = "開啟權限";
@@ -132,20 +136,46 @@
 {
     <script type="text/javascript">
     //$('button').on('click', AjaxCorrect(qcTeacherKey, page));
+        function RefreshPage() {
+            var page = $("#PageNumber").val();
+            alert(page);
+        $.ajax({
+            url: '@Url.Action("Read", Model.ControllerName)',
+            data: {
+                PageNumber:page,
+                FilterParameters: GetFilterValue(page)
+            },
+                type: "POST",
+                traditional: true,
+                async: true,
+                success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#replacetarget').html(htmlVal);
+                handlebutton();
+                handledropdown();
+                },
+            });
+        }
+
+       function AntiForgeryToken() {
+            var form = $('#__AjaxAntiForgeryForm');
+            var token = $('input[name="__RequestVerificationToken"]', form).val();
+            return token;
+       }
 
     $("button").click(function() {
         var $btn = $(this);
         $btn.button('處理中...');
 
     });
+
         function SendMail(UserId) {
-        var $btn = $( ".btn btn-success" );
+            var $btn = $( ".btn btn-success" );
                 $.ajax({
                     url: '@Url.Action("SendMail", Model.ControllerName)',
-                    data: {
-                        UserId: UserId,
-                    },
+                    data: {UserId: UserId, __RequestVerificationToken: $('input[name=__RequestVerificationToken]').val() },
                     type: "POST",
+                    headers:{__RequestVerificationToken: token,},
                     traditional: true,
                     async: true,
                     success: function (htmlVal) {//執行成功的話
@@ -164,15 +194,12 @@
                                         //$("#EditFormModalDialog").attr("style", "display:none");
                                     });
                                     bindForm(this);
-
                                 });
-                                //$('#EditFormModalContent').load(htmlVal.messageUrl);
-                                //$('#' + htmlVal.target).load(htmlVal.url);
                             }
                         }
-                        //setTimeout(function () {
-                        //    $btn.button('reset');
-                        //}, 100);
+                    },
+                    complete: function (XMLHttpRequest, textStatus) {
+                        RefreshPage();
                     }
                 });
         }
@@ -181,9 +208,8 @@
             var $btn = $( ".btn btn-danger" );
                 $.ajax({
                     url: '@Url.Action("SendAlarmNotify", Model.ControllerName)',
-                    data: {
-                        UserId: UserId,
-                    },
+                    data: { UserId: UserId, __RequestVerificationToken: $('input[name=__RequestVerificationToken]').val() },
+                    headers: { __RequestVerificationToken: AntiForgeryToken(), },
                     type: "POST",
                     traditional: true,
                     async: true,
@@ -206,18 +232,25 @@
                                 });
                             }
                         }
+                    },
+                    complete: function (XMLHttpRequest, textStatus) {
+                        RefreshPage();
                     }
                 });
         }
 
         function PermissionReset(UserId) {
-                            $.ajax({
-                    url: '@Url.Action("PermissionReset", Model.ControllerName)',
-                    data: {UserId: UserId,},
-                    type: "POST",
-                    traditional: true,
-                    async: true,
-                    success: function (htmlVal) {//執行成功的話
+            var form = $('#__AjaxAntiForgeryForm');
+            var token = $('input[name="__RequestVerificationToken"]', form).val();
+            var $btn = $(".btn btn-success");
+                    $.ajax({
+                        url: '@Url.Action("PermissionReset", Model.ControllerName)',
+                        data: { UserId: UserId, __RequestVerificationToken: $('input[name=__RequestVerificationToken]').val() },
+                        type: "POST",
+                        headers: { __RequestVerificationToken: AntiForgeryToken(), },
+                        traditional: true,
+                        async: true,
+                        success: function (htmlVal) {//執行成功的話
                         //置換<div >裡的文字
                         $btn.button('reset');
                         if (!htmlVal.success) {
@@ -236,7 +269,10 @@
                                 });
                             }
                         }
-                    }
+                        },
+                        complete: function (XMLHttpRequest, textStatus) {
+                            RefreshPage();
+                        }
                 });
         }
     </script>

@@ -10,31 +10,42 @@ using Infrastructure.Helper.Result;
 using Infrastructure.WebExtension.Form;
 using System.Linq;
 using System.Collections.Generic;
+using Infrastructure.WebExtension.ActionFilter;
+using Infrastructure.Helper.PageParameter;
+using Infrastructure.UI.Pagination;
+using IP_Web.Service.System.PageParameter;
+using Infrastructure.Helper.Result.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
     [Authorize]
-    public class UserController : EditBaseController<SysUserViewModel, SYS_B_USER, ISysUser>
+    public class UserController : EditFormBaseController<SysUserViewModel, SYS_B_USER, ISysUser>
     {
         private readonly IPasswordGenerator _passwordGenerator;
         private readonly ISysUserService _sysUserService;
         private readonly ISysUserGroupService _sysUserGroupService;
+        private readonly ISysUserGroupMatchService _sysUserGroupMatchService;
 
-        public UserController(ISysUserService sysUserService,ISysUserGroupService sysUserGroupService, IPasswordGenerator passwordGenerator) : base(sysUserService)
+        public override string BaseLayoutPage => "";
+
+        public UserController(ISysUserService sysUserService
+            ,ISysUserGroupService sysUserGroupService
+            , ISysUserGroupMatchService sysUserGroupMatchService
+            , IPasswordGenerator passwordGenerator) : base(sysUserService)
         {
             _sysUserService = sysUserService;
             _passwordGenerator = passwordGenerator;
             _sysUserGroupService = sysUserGroupService;
+            _sysUserGroupMatchService = sysUserGroupMatchService;
             FormModel.FormName = "使用者資料設定";
             FormModel.ControllerName = "User";
             FormModel.DisplayForm = "_UserList";
             FormModel.FilterForm = "_PartialUserFilter";
             FormModel.RptType = "";
+            FormModel.AddNewForm = "UserAddNew";
+            FormModel.EditForm = "_UserDelete";
+            FormModel.DeleteForm = "_UserEdit";
         }
-
-        public override string AddNewForm => "UserAddNew";
-        public override string DeleteForm => "_UserDelete";
-        public override string EditForm => "_UserEdit";
 
         public override Result AfterConfirm(SysUserViewModel obj, FormMode mode)
         {
@@ -66,7 +77,7 @@ namespace OpenData.Areas.Backend.Controllers.System
             return BeforeAddorUpdateResult;
         }
 
-        public override Result Initial(FormDataRequest Parameter)
+        public override IResult Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
             ///Check
@@ -79,46 +90,93 @@ namespace OpenData.Areas.Backend.Controllers.System
             }, "Value", "Text");
             ViewBag.authorityList = authorityList;
 
+            if (FormModel.DataList == null)
+                FormModel.DataList = Service.GetAll().AsPagination(FormModel.PageNumber);
+
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;
         }
 
+        public override IEnumerable<SysUserViewModel> FilterExecuting(string parameters)
+        {
+            UserParameterRequest Parameter = ParameterTranslate.Deserialize<UserParameterRequest>(parameters);
+            IEnumerable<SysUserViewModel> userTable;
+            IEnumerable<SysUserGroupMatchViewModel> userMatchTable;
+            if (string.IsNullOrEmpty(Parameter.Authority))
+                userTable = _sysUserService.GetAll();
+            else
+                userTable = _sysUserService.GetAll(x => x.ACTIVE == Parameter.Authority);
+
+            if (Parameter.UserGroupList == null|| Parameter.UserGroupList.Length==0)
+                userMatchTable = _sysUserGroupMatchService.GetAll();
+            else
+                userMatchTable = _sysUserGroupMatchService.GetAll(x => parameters.Contains(x.USER_GROUP_KEY));
+            return userTable
+                .Join(userMatchTable
+                , c => c.USER_KEY, s => s.USER_KEY, (c, s) => new SysUserViewModel
+                {
+                    RPT_SEQ = c.RPT_SEQ,
+                    USER_KEY = c.USER_KEY,
+                    USER_SERIAL_KEY = c.USER_SERIAL_KEY,
+                    USER_ID = c.USER_ID,
+                    USER_NAME=c.USER_NAME,
+                    JOB_TITLE=c.JOB_TITLE,
+                    ORGAN_ID=c.ORGAN_ID,
+                    ORGAN_NAME=c.ORGAN_NAME,
+                    E_MAIL=c.E_MAIL,
+                    TELEPHONE=c.TELEPHONE,
+                    EXTENSION=c.EXTENSION,
+                    IP_ADR=c.IP_ADR,
+                    MOBILE_PHONE=c.MOBILE_PHONE,
+                    FIRST_TIME=c.FIRST_TIME,
+                    ACTIVE=c.ACTIVE
+                }).ToList();
+        }
+
         [HttpPost]
+        [AjaxValidateAntiForgeryTokenAttribute]
         public ActionResult PermissionReset(string UserId)
         {
             result = _sysUserService.PermissionReset(UserId) as Result;
             if (result != null || result.InnerResults.Count > 0)
             {
+                result.Title = FormModel.FormName;
                 TempData["Restult"] = result;
-                string messageUrl = Url.Action("_MessageBox", ControllerName, new { Result = result });
-                return Json(new { success = false, target = $"{DisplayForm}{"replacetarget"}", messageUrl });
+                string messageUrl = Url.Action("_MessageBox", FormModel.ControllerName, new { Result = result });
+                return Json(new { success = false, target = $"{FormModel.DisplayForm}{"replacetarget"}", messageUrl });
             }
-            return View("_UserList", FormModel);
+            return View(FormModel.DisplayForm, FormModel);
         }
 
+        [HttpPost]
+        [AjaxValidateAntiForgeryTokenAttribute]
         public ActionResult SendMail(string UserId)
         {
             result = _sysUserService.SendPasswordMail(UserId);
             if (result != null || result.InnerResults.Count > 0)
             {
+                result.Title = FormModel.FormName;
                 TempData["Restult"] = result;
-                string messageUrl = Url.Action("_MessageBox", ControllerName, new { Result = result });
-                return Json(new { success = false, target = $"{DisplayForm}{"replacetarget"}", messageUrl });
+                string messageUrl = Url.Action("_MessageBox", FormModel.ControllerName, new { Result = result });
+                return Json(new { success = false, target = $"{FormModel.DisplayForm}{"replacetarget"}", messageUrl });
             }
-            return View("_UserList", FormModel);
+            return View(FormModel.DisplayForm, FormModel);
         }
 
+        [HttpPost]
+        [AjaxValidateAntiForgeryTokenAttribute]
         public ActionResult SendAlarmNotify(string UserId)
         {
             result = _sysUserService.SendAlarmNotify(UserId);
             if (result != null || result.InnerResults.Count > 0)
             {
+                result.Title = FormModel.FormName;
                 TempData["Restult"] = result;
-                string messageUrl = Url.Action("_MessageBox", ControllerName, new { Result = result });
-                return Json(new { success = false, target = string.Format("{0}{1}", DisplayForm, "replacetarget"), messageUrl });
+                string messageUrl = Url.Action("_MessageBox", FormModel.ControllerName, new { Result = result });
+                return Json(new { success = false, target = $"{FormModel.DisplayForm}{"replacetarget"}", messageUrl });
             }
-            return View("_UserList", FormModel);
+            return View(FormModel.DisplayForm, FormModel);
         }
     }
 }
