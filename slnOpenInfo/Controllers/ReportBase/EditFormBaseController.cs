@@ -33,6 +33,7 @@ namespace OpenData.Controllers.ReportBase
 
         protected const int DefaultPageSize = 10;
 
+        private ISysSequenceService ISysSeqService { get; set; }
         protected IService<TViewModel, TEntity, TRepository> Service { get; set; }
         /// <summary>
         /// 頁面Model
