@@ -24,27 +24,14 @@ namespace OpenData.Controllers.ReportBase
 {
     [SessionExpireFilter]
     [CreateMenu]
-    public abstract class EditFormBaseController<TViewModel, TEntity, TRepository> : Controller, IBaseController<TViewModel, TEntity, TRepository>
+    public abstract class EditFormBaseController<TViewModel, TEntity, TRepository> : FilterFormBaseController<TViewModel, TEntity, TRepository>
         , IEditFormAction<TViewModel>
          where TEntity : class
     {
 
-        protected const int DefaultPageNumber = 1;
-
-        protected const int DefaultPageSize = 10;
-
         private ISysSequenceService ISysSeqService { get; set; }
-        protected IService<TViewModel, TEntity, TRepository> Service { get; set; }
-        /// <summary>
-        /// 頁面Model
-        /// </summary>
-        public FormModel<TViewModel> FormModel { get; }
 
-        public Result result { get; set; }
-
-        public abstract string BaseLayoutPage { get; }
-
-        public EditFormBaseController(IService<TViewModel, TEntity, TRepository> service)
+        public EditFormBaseController(IService<TViewModel, TEntity, TRepository> service):base(service)
         {
             Service = service;
             FormModel = new FormModel<TViewModel>();
@@ -185,61 +172,6 @@ namespace OpenData.Controllers.ReportBase
         public abstract Result BeforeAddorUpdate(FormDataRequest Parameter);
 
         public abstract Result AfterConfirm(TViewModel obj, FormMode mode);
-
-        public ActionResult Index(int? PageNumber)
-        {
-            FormDataRequest Parameter = new FormDataRequest();
-            if (!PageNumber.Equals(null))
-                FormModel.PageNumber = (int)PageNumber;
-            else
-                FormModel.PageNumber = DefaultPageNumber;
-            FormModel.PageSize = DefaultPageSize;
-            Initial(Parameter);
-            if (string.IsNullOrEmpty(BaseLayoutPage))
-                return View(FormModel);
-            else
-                return View(BaseLayoutPage, FormModel);
-        }
-
-        [HttpPost]
-        [PagingAttribute]
-        public ActionResult Read(FormDataRequest Parameter)
-        {
-            try
-            {
-                FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
-                if (Parameter.PageSize == 0)
-                    Parameter.PageSize = DefaultPageSize;
-                FormModel.PageNumber = Parameter.PageNumber;
-                FormModel.PageSize = Parameter.PageSize;
-            }
-            catch (Exception ex)
-            {
-                result.InnerResults.Add(new Result() { Exception = ex, Messages = ex.Message, Success = false });
-            }
-            return PartialView(FormModel.DisplayForm, FormModel);
-        }
-
-        [HttpPost]
-        public ActionResult Filter(string parameters)
-        {
-            FormModel.FilterParameters = parameters;
-            FormModel.DataList = FilterExecuted(parameters);
-            FormModel.PageNumber = FormModel.DataList.PageNumber;
-            FormModel.PageSize = FormModel.DataList.PageSize;
-            return PartialView(FormModel.DisplayForm, FormModel);
-        }
-
-        public IPagination<TViewModel> FilterExecuted(string Parameter)
-        {
-            IEnumerable<TViewModel> FilterData = FilterExecuting(Parameter);
-            IParameterRequest Param = ParameterTranslate.Deserialize<ParameterRequest>(Parameter);
-            return FilterData.AsPagination(Param.PageNumber, Param.PageSize);
-        }
-
-        public abstract IResult Initial(FormDataRequest Parameter);
-
-        public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter);
 
         public TViewModel SetSystemValue(TViewModel obj, FormMode mode)
         {

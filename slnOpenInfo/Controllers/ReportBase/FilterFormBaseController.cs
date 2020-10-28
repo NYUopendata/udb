@@ -1,0 +1,99 @@
+﻿using Infrastructure.Helper.PageParameter;
+using Infrastructure.Helper.Result;
+using Infrastructure.Helper.Result.Interface;
+using Infrastructure.UI.Pagination;
+using Infrastructure.WebExtension.ActionFilter;
+using Infrastructure.WebExtension.Form;
+using Infrastructure.WebExtension.Form.Controller.Interface;
+using Infrastructure.WebExtension.Form.FormAction.Interface;
+using Infrastructure.WebExtension.Form.FormModel;
+using IP_Web.Domain.Service.Interface;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+
+namespace OpenData.Controllers.ReportBase
+{
+    public abstract class FilterFormBaseController<TViewModel, TEntity, TRepository> : Controller
+        , IBaseController<TViewModel, TEntity, TRepository>
+        , IBaseFormAction<TViewModel>
+        , IFilterFormAction<TViewModel>
+    {
+
+        protected const int DefaultPageNumber = 1;
+
+        protected const int DefaultPageSize = 10;
+
+        protected IService<TViewModel, TEntity, TRepository> Service { get; set; }
+
+        public abstract string BaseLayoutPage { get; }
+
+        public Result result { get; set; }
+
+        public FormModel<TViewModel> FormModel { get; set; }
+
+        public FilterFormBaseController(IService<TViewModel, TEntity, TRepository> service)
+        {
+            Service = service;
+            FormModel = new FormModel<TViewModel>();
+            result = new Result(true);
+        }
+
+        public ActionResult Index(int? PageNumber)
+        {
+            FormDataRequest Parameter = new FormDataRequest();
+            if (!PageNumber.Equals(null))
+                FormModel.PageNumber = (int)PageNumber;
+            else
+                FormModel.PageNumber = DefaultPageNumber;
+            FormModel.PageSize = DefaultPageSize;
+            Initial(Parameter);
+            if (string.IsNullOrEmpty(BaseLayoutPage))
+                return View(FormModel);
+            else
+                return View(BaseLayoutPage, FormModel);
+        }
+
+        [HttpPost]
+        [PagingAttribute]
+        public ActionResult Read(FormDataRequest Parameter)
+        {
+            try
+            {
+                FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
+                if (Parameter.PageSize == 0)
+                    Parameter.PageSize = DefaultPageSize;
+                FormModel.PageNumber = Parameter.PageNumber;
+                FormModel.PageSize = Parameter.PageSize;
+            }
+            catch (Exception ex)
+            {
+                result.InnerResults.Add(new Result() { Exception = ex, Messages = ex.Message, Success = false });
+            }
+            return PartialView(FormModel.DisplayForm, FormModel);
+        }
+
+        [HttpPost]
+        public ActionResult Filter(string parameters)
+        {
+            FormModel.FilterParameters = parameters;
+            FormModel.DataList = FilterExecuted(parameters);
+            FormModel.PageNumber = FormModel.DataList.PageNumber;
+            FormModel.PageSize = FormModel.DataList.PageSize;
+            return PartialView(FormModel.DisplayForm, FormModel);
+        }
+
+        public IPagination<TViewModel> FilterExecuted(string Parameter)
+        {
+            IEnumerable<TViewModel> FilterData = FilterExecuting(Parameter);
+            IParameterRequest Param = ParameterTranslate.Deserialize<ParameterRequest>(Parameter);
+            return FilterData.AsPagination(Param.PageNumber, Param.PageSize);
+        }
+
+        public abstract IResult Initial(FormDataRequest Parameter);
+
+        public abstract IEnumerable<TViewModel> FilterExecuting(string Parameter);
+    }
+}
