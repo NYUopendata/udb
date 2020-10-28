@@ -323,6 +323,7 @@
     <Compile Include="Controllers\ReportBase\EditBaseController.cs" />
     <Compile Include="Controllers\ReportBase\EditFormBaseController.cs" />
     <Compile Include="Controllers\ReportBase\FilterBaseController.cs" />
+    <Compile Include="Controllers\ReportBase\FilterFormBaseController.cs" />
     <Compile Include="Controllers\ReportBase\MasterBaseController.cs" />
     <Compile Include="Controllers\ReportBase\ReportBaseController.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateBalanceOfPaymentsController.cs" />
@@ -2685,6 +2686,7 @@
     <Folder Include="Content\adminBootstrap\Images\" />
     <Folder Include="Uploads\" />
     <Folder Include="Views\Download\" />
+    <Folder Include="Views\FilterFormBase\" />
     <Folder Include="Views\ReportBase\" />
     <Folder Include="Views\SirdFullTeacherArrears\" />
   </ItemGroup>
