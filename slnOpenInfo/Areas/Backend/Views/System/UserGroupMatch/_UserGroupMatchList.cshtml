@@ -48,15 +48,15 @@
                 <td>
                     <div class="pull-right">
                         @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", Model.ControllerName, routeValues:
-                       new  { PrimaryKey = item.USER_GROUP_MATCH_KEY}
+                       new { PrimaryKey = item.USER_GROUP_MATCH_KEY }
                        , htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
                         &nbsp;
                         @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-search'></span>", "Details", "Details", Model.ControllerName, routeValues:
-                       new  { PrimaryKey = item.USER_GROUP_MATCH_KEY}
+                       new { PrimaryKey = item.USER_GROUP_MATCH_KEY }
                        , htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
                         &nbsp;
                         @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete", Model.ControllerName, routeValues:
-                       new  { PrimaryKey = item.USER_GROUP_MATCH_KEY }
+                       new { PrimaryKey = item.USER_GROUP_MATCH_KEY }
                        , htmlAttributes: new { data_modal = "", @class = "btn btn-danger" })
 
                     </div>
@@ -72,6 +72,10 @@
 }
 @section ScriptContent
 {
+    <script type="text/javascript">
+        function GetFilterValue(pagenumber) {
 
+        }
+    </script>
 }
 

@@ -21,8 +21,8 @@
         @Html.EditorFor(model => Model.PrimaryKey, new { htmlAttributes = new { @class = "form-control p-2 my-3 w-75", @autocomplete = "off", id = "UniversityName", placeholder = "學校名稱" } })
         @*<input id="UNIVERSITY_NAME" class="p-2 my-3 w-75" type="text" style="font-size:large" alt="學校名稱"  value="" />*@
 
-     
-    
+
+
         <div>
             <button type="submit" onclick="AjaxFilter()" @*style="background-color:#F68169;color:white;font-size:1.5rem;padding:0 5rem;"*@>搜尋</button>
         </div>
@@ -30,5 +30,9 @@
 }
 @section ScriptContent
 {
+    <script type="text/javascript">
+        function GetFilterValue(pagenumber) {
 
+        }
+    </script>
 }

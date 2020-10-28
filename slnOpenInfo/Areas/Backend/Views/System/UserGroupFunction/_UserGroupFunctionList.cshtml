@@ -42,7 +42,7 @@
             <th>
                 <div class="pull-right">
                     @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "AddNew", "AddNew", Model.ControllerName
-                   , routeValues: new FormDataRequest {  PageNumber = Model.PageNumber, PageSize = Model.PageSize }
+                   , routeValues: new FormDataRequest { PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                    , htmlAttributes: new { @class = "btn btn-primary" })
                 </div>
             </th>
@@ -102,8 +102,11 @@
     @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageIndex")
 }
 
-
 @section ScriptContent
 {
+    <script type="text/javascript">
+        function GetFilterValue(pagenumber) {
 
+        }
+    </script>
 }
