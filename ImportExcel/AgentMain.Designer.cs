@@ -247,10 +247,11 @@
             this.button81 = new System.Windows.Forms.Button();
             this.button80 = new System.Windows.Forms.Button();
             this.tabPage16 = new System.Windows.Forms.TabPage();
+            this.button140 = new System.Windows.Forms.Button();
             this.button139 = new System.Windows.Forms.Button();
             this.button138 = new System.Windows.Forms.Button();
             this.button131 = new System.Windows.Forms.Button();
-            this.button140 = new System.Windows.Forms.Button();
+            this.button141 = new System.Windows.Forms.Button();
             this.tabPage9.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.tabPage7.SuspendLayout();
@@ -1876,6 +1877,7 @@
             // 
             // tabPage13
             // 
+            this.tabPage13.Controls.Add(this.button141);
             this.tabPage13.Controls.Add(this.button137);
             this.tabPage13.Controls.Add(this.button136);
             this.tabPage13.Controls.Add(this.button135);
@@ -1969,11 +1971,11 @@
             // 
             // button130
             // 
-            this.button130.BackColor = System.Drawing.Color.Coral;
+            this.button130.BackColor = System.Drawing.Color.Transparent;
             this.button130.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.button130.Location = new System.Drawing.Point(0, 394);
             this.button130.Name = "button130";
-            this.button130.Size = new System.Drawing.Size(227, 50);
+            this.button130.Size = new System.Drawing.Size(230, 50);
             this.button130.TabIndex = 91;
             this.button130.Text = "日間學士班以下學生校外實習情形";
             this.button130.UseVisualStyleBackColor = false;
@@ -2029,7 +2031,7 @@
             // 
             // button123
             // 
-            this.button123.BackColor = System.Drawing.Color.MediumTurquoise;
+            this.button123.BackColor = System.Drawing.Color.Transparent;
             this.button123.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.button123.Location = new System.Drawing.Point(236, 115);
             this.button123.Name = "button123";
@@ -2041,11 +2043,11 @@
             // 
             // button125
             // 
-            this.button125.BackColor = System.Drawing.Color.Coral;
+            this.button125.BackColor = System.Drawing.Color.Transparent;
             this.button125.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.button125.Location = new System.Drawing.Point(0, 339);
             this.button125.Name = "button125";
-            this.button125.Size = new System.Drawing.Size(227, 50);
+            this.button125.Size = new System.Drawing.Size(230, 50);
             this.button125.TabIndex = 85;
             this.button125.Text = "在學學生參與競賽、論文出版等成效";
             this.button125.UseVisualStyleBackColor = false;
@@ -2053,11 +2055,11 @@
             // 
             // button124
             // 
-            this.button124.BackColor = System.Drawing.Color.Coral;
+            this.button124.BackColor = System.Drawing.Color.Transparent;
             this.button124.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.button124.Location = new System.Drawing.Point(0, 283);
             this.button124.Name = "button124";
-            this.button124.Size = new System.Drawing.Size(227, 50);
+            this.button124.Size = new System.Drawing.Size(230, 50);
             this.button124.TabIndex = 84;
             this.button124.Text = "日間學制學士班(含副學士)一年級入學新生來源表";
             this.button124.UseVisualStyleBackColor = false;
@@ -2125,7 +2127,7 @@
             // 
             this.button99.Location = new System.Drawing.Point(0, 227);
             this.button99.Name = "button99";
-            this.button99.Size = new System.Drawing.Size(227, 50);
+            this.button99.Size = new System.Drawing.Size(230, 50);
             this.button99.TabIndex = 64;
             this.button99.Text = "日間學士班以下申請延長修業年限之延修生數-以「系(所)」統計";
             this.button99.UseVisualStyleBackColor = true;
@@ -2696,6 +2698,16 @@
             this.tabPage16.Text = "學生基本資料庫";
             this.tabPage16.UseVisualStyleBackColor = true;
             // 
+            // button140
+            // 
+            this.button140.Location = new System.Drawing.Point(3, 171);
+            this.button140.Name = "button140";
+            this.button140.Size = new System.Drawing.Size(227, 50);
+            this.button140.TabIndex = 83;
+            this.button140.Text = "正式學籍學生數";
+            this.button140.UseVisualStyleBackColor = true;
+            this.button140.Click += new System.EventHandler(this.button140_Click);
+            // 
             // button139
             // 
             this.button139.Location = new System.Drawing.Point(3, 115);
@@ -2726,15 +2738,15 @@
             this.button131.UseVisualStyleBackColor = true;
             this.button131.Click += new System.EventHandler(this.button131_Click_1);
             // 
-            // button140
+            // button141
             // 
-            this.button140.Location = new System.Drawing.Point(3, 171);
-            this.button140.Name = "button140";
-            this.button140.Size = new System.Drawing.Size(227, 50);
-            this.button140.TabIndex = 83;
-            this.button140.Text = "正式學籍學生數";
-            this.button140.UseVisualStyleBackColor = true;
-            this.button140.Click += new System.EventHandler(this.button140_Click);
+            this.button141.Location = new System.Drawing.Point(3, 562);
+            this.button141.Name = "button141";
+            this.button141.Size = new System.Drawing.Size(227, 50);
+            this.button141.TabIndex = 97;
+            this.button141.Text = "109新增畢業碩、博士學位論文資料-以「系(所)」統計";
+            this.button141.UseVisualStyleBackColor = true;
+            this.button141.Click += new System.EventHandler(this.button141_Click);
             // 
             // AgentMain
             // 
@@ -2991,5 +3003,6 @@
         private System.Windows.Forms.Button button138;
         private System.Windows.Forms.Button button139;
         private System.Windows.Forms.Button button140;
+        private System.Windows.Forms.Button button141;
     }
 }
