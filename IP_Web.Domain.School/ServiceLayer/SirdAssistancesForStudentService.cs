@@ -34,7 +34,7 @@ namespace IP_Web.Domain.School.ServiceLayer
                         , "獲弱勢學生助學計畫補助之受惠學生人數-小計"
                         , "獲弱勢學生助學計畫補助之受惠學生人數-男"
                         , "獲弱勢學生助學計畫補助之受惠學生人數-女"
-                        , "每千名學生獲弱勢學生助學計畫補助之受惠學生人數比率(%)"
+                        , "每千名學生獲弱勢學生助學計畫補助之受惠學生人數比率(‰)"
                      };
         }
 
@@ -88,7 +88,7 @@ namespace IP_Web.Domain.School.ServiceLayer
             card.ReportName = "獲弱勢學生助學計畫補助之受惠學生人數比率";
             card.UnitOfMeasurement = "人";
             //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("beneficiary")), objectId, "受惠人數", "人");
-            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Ratio")), objectId, "每千名學生獲弱勢學生助學計畫補助之受惠學生人數比率", "%");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Ratio")), objectId, "每千名學生獲弱勢學生助學計畫補助之受惠學生人數比率", "‰");
             return card;
         }
     }
