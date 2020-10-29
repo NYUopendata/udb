@@ -29,9 +29,10 @@ namespace OpenData.Areas.Backend.Controllers.System
         public override string BaseLayoutPage => "";
 
         public UserController(ISysUserService sysUserService
-            ,ISysUserGroupService sysUserGroupService
+            , ISysSequenceService sysSeqService
+            , ISysUserGroupService sysUserGroupService
             , ISysUserGroupMatchService sysUserGroupMatchService
-            , IPasswordGenerator passwordGenerator) : base(sysUserService)
+            , IPasswordGenerator passwordGenerator) : base(sysUserService, sysSeqService)
         {
             _sysUserService = sysUserService;
             _passwordGenerator = passwordGenerator;

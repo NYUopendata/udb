@@ -12,27 +12,37 @@ using Infrastructure.Helper.Result;
 using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.MemoryCache;
 using System.Collections.Generic;
+using Infrastructure.Helper.Result.Interface;
+using IP_Web.Domain.Common;
+using IP_Web.Service.System.Interface;
+using Infrastructure.UI.Pagination;
+using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.Report.PageParameter;
 
 namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 {
     [Authorize]
-    public class ReportDisplayController : MasterBaseController<ReportDisplayViewModel, SBR_REPORT_DISPLAY, IReportDisplay>
+    public class ReportDisplayController : MasterFormBaseController<ReportDisplayViewModel, SBR_REPORT_DISPLAY, IReportDisplay>
     {
         private readonly IReportDisplayService _service;
-        public override string AddNewForm => "ReportDisplayAddNew";
-        public override string DeleteForm => "ReportDisplayDelete";
-        public override string EditForm => "ReportDisplayEdit";
+        private readonly IReportGroupService _reportGroup;
         public override bool IsDetialEditForm => true;
 
-        public ReportDisplayController(IReportDisplayService reportDisplayService)
-        : base(reportDisplayService)
+        public override string BaseLayoutPage => "";
+
+        public ReportDisplayController(IReportDisplayService reportDisplayService, IReportGroupService reportGroup, ISysSequenceService sysSeqService)
+        : base(reportDisplayService, sysSeqService)
         {
             _service = reportDisplayService;
+            _reportGroup = reportGroup;
             FormModel.FormName = "表冊設定";
             FormModel.ControllerName = "ReportDisplay";
             FormModel.DisplayForm = "_ReportDisplayList";
             FormModel.FilterForm = "_ReportDisplayFilter";
             FormModel.RptType = "ReportDisplay";
+            FormModel.AddNewForm = "ReportDisplayAddNew";
+            FormModel.EditForm = "ReportDisplayDelete";
+            FormModel.DeleteForm = "ReportDisplayEdit";
         }
 
         public override Result AfterConfirm(ReportDisplayViewModel obj, FormMode mode)
@@ -62,11 +72,37 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
             return BeforeAddorUpdateResult;
         }
 
-        public override Result Initial(FormDataRequest Parameter)
+        public override IResult Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
             ///Check
             ///
+
+            var reportGroupList = _reportGroup.GetAll(x => x.ACTIVE == "Y").Select(x => new { x.REPORT_GROUP_KEY, Name=$"{x.GROUP_TYPE}-{x.GROUP_NAME}" });
+            reportGroupList.ToList().Insert(0, new { REPORT_GROUP_KEY = "請選擇", Name = "" });
+            ViewBag.ReportGroupList = new SelectList(reportGroupList, "REPORT_GROUP_KEY", "Name");
+
+            var collectPeriod = new SelectList(new List<SelectListItem>()
+            {
+                new SelectListItem {    Text ="請選擇", Value="" },
+                new SelectListItem {    Text ="3月", Value="3" },
+                new SelectListItem {    Text ="10月", Value="10" },
+            }, "Value", "Text");
+            ViewBag.CollectPeriodList = collectPeriod;
+
+            var status = new SelectList(new List<SelectListItem>()
+            {
+                new SelectListItem {    Text ="請選擇", Value="" },
+                new SelectListItem {    Text ="使用中", Value="Current" },
+                new SelectListItem {    Text ="測試", Value="Test" },
+                new SelectListItem {    Text ="暫存", Value="Temp" }
+            }, "Value", "Text");
+            ViewBag.StatusList = status;
+
+
+            if (FormModel.DataList == null)
+                FormModel.DataList = Service.GetAll().AsPagination(FormModel.PageNumber);
+
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;
@@ -80,16 +116,17 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
             return RedirectToAction("Index", Parameter.PageNumber);
         }
 
-        //[HttpPost]
-        //public ActionResult Filter(string PrimaryKey)
-        //{
-        //    ReportDisplayParameters Parameter = new ReportDisplayParameters();
-        //    Parameter.ReportName = PrimaryKey;
-        //    FormModel.DataList = _service.Filter(Parameter).AsPagination(1, 10);
-        //    FormModel.PageNumber = 1;
-        //    FormModel.PageSize = 10;
-        //    //var query = accountingWebService.Filter(Parameters);
-        //    return PartialView(DisplayForm, FormModel);
-        //}
+        public override IEnumerable<ReportDisplayViewModel> FilterExecuting(string Parameter)
+        {
+            ReportDisplayParameters parameters = ParameterTranslate.Deserialize<ReportDisplayParameters>(Parameter);
+            IEnumerable < ReportDisplayViewModel > dataList= _service.GetAll();
+            if (!string.IsNullOrEmpty(parameters.ReportGroup))
+                dataList=dataList.Where(x => x.REPORT_GROUP_KEY == parameters.ReportGroup);
+            if (!string.IsNullOrEmpty(parameters.CollectPeriod))
+                dataList=dataList.Where(x => x.COLLECTION_TIME.Contains(parameters.CollectPeriod));
+            if (!string.IsNullOrEmpty(parameters.Status))
+                dataList=dataList.Where(x => x.DISPLAY_ON_OPENDATA == parameters.Status);
+            return dataList;
+        }
     }
 }

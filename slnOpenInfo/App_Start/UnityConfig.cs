@@ -50,6 +50,9 @@ namespace OpenData
             container.RegisterType<IReportOperatorService, ReportOperatorService>(TypeLifetime.Scoped);
             container.RegisterType<IReportDisplayService, ReportDisplayService>(TypeLifetime.Scoped);
             container.RegisterType<IPasswordGenerator, PasswordGenerator>(TypeLifetime.Scoped);
+            container.RegisterType<ISysSequenceService, SysSequenceService>(TypeLifetime.Scoped);
+
+            
 
             #region ���x
 

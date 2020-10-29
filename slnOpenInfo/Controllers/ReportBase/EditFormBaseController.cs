@@ -19,6 +19,7 @@ using System.Reflection;
 using OpenData.Models;
 using System.ComponentModel.DataAnnotations;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Domain.Common;
 
 namespace OpenData.Controllers.ReportBase
 {
@@ -31,9 +32,11 @@ namespace OpenData.Controllers.ReportBase
 
         private ISysSequenceService ISysSeqService { get; set; }
 
-        public EditFormBaseController(IService<TViewModel, TEntity, TRepository> service):base(service)
+        public EditFormBaseController(IService<TViewModel, TEntity, TRepository> service, ISysSequenceService sysSeqService) :base(service)
         {
+
             Service = service;
+            ISysSeqService = sysSeqService;
             FormModel = new FormModel<TViewModel>();
             result = new Result(true);
         }

@@ -9,8 +9,8 @@ namespace IP_Web.Service.Report.PageParameter
 {
     public class ReportDisplayParameters : ParameterRequest
     {
-        public string ReportID;
-        public string ReportName;
+        public string ReportGroup;
+        public string CollectPeriod;
         public string Status;
     }
 }

@@ -10,41 +10,41 @@
 }
 @section FilterContent
 {
-        <div class="form-horizontal">
-            <div class="form-group">
-                <label class="control-label col-sm-2" for="ddluserGroupList">報表類別：</label>
-                <div class="col-sm-10">
+    <div class="form-horizontal">
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="ddluserGroupList">報表類別：</label>
+            <div class="col-sm-10">
 
-                    @Html.DropDownList("ddlReportGroupList", ViewBag.ReportGroupList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "請選擇" })
+                @Html.DropDownList("ddlReportGroupList", ViewBag.ReportGroupList as SelectList, new { @class = "selectpicker", @title = "請選擇" })
 
-                </div>
             </div>
-            <hr />
-            <div class="form-group">
-                <label class="control-label col-sm-2" for="ddlauthorityList">收集時間：</label>
-                <div class="col-sm-10">
-                    @Html.DropDownList("ddlCollectPeriodList", ViewBag.CollectPeriodList as SelectList, new { @class = "selectpicker", @title = "請選擇" })
+        </div>
+        <hr />
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="ddlauthorityList">收集時間：</label>
+            <div class="col-sm-10">
+                @Html.DropDownList("ddlCollectPeriodList", ViewBag.CollectPeriodList as SelectList, new { @class = "selectpicker", @title = "請選擇" })
 
-                </div>
             </div>
-            <hr />
-            <div class="form-group">
-                <label class="control-label col-sm-2" for="ddlauthorityList">使用權限：</label>
-                <div class="col-sm-10">
-                    @Html.DropDownList("ddlStatusList", ViewBag.StatusList as SelectList, new { @class = "selectpicker", @title = "請選擇" })
+        </div>
+        <hr />
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="ddlauthorityList">表冊狀態：</label>
+            <div class="col-sm-10">
+                @Html.DropDownList("ddlStatusList", ViewBag.StatusList as SelectList, new { @class = "selectpicker", @title = "請選擇" })
 
-                </div>
             </div>
+        </div>
 
-            <hr />
-            <div class="form-group">
-                <div class="col-sm-10 pull-right">
-                    <div class="submit">
-                        <a href="#" class="btn btn-primary" id="QueryData" title="查詢" onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </a>
-                    </div>
+        <hr />
+        <div class="form-group">
+            <div class="col-sm-10 pull-right">
+                <div class="submit">
+                    <a href="#" class="btn btn-primary" id="QueryData" title="查詢" onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </a>
                 </div>
             </div>
         </div>
+    </div>
 }
 @section FilterScriptContent
 {
