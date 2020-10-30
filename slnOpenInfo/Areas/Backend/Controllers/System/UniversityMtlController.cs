@@ -11,6 +11,9 @@ using Infrastructure.Helper.Result.Interface;
 using Infrastructure.UI.Pagination;
 using System.Collections.Generic;
 using OpenData.Models.ComBoBoxList;
+using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.System.PageParameter;
+using System.Linq;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
@@ -63,7 +66,17 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public override IEnumerable<UniversityMtlViewModel> FilterExecuting(string Parameter)
         {
-            return Service.GetAll();
+            UniversityMtlParameterRequest parameter = ParameterTranslate.Deserialize<UniversityMtlParameterRequest>(Parameter);
+            IEnumerable<UniversityMtlViewModel> universityTable = Service.GetAll();
+            if (parameter.UniversityType != null && parameter.UniversityType.Length > 0)
+                universityTable = universityTable.Where(x => parameter.UniversityType.Contains(x.UNIVERSITY_TYPE));
+            if (!string.IsNullOrEmpty(parameter.BuildType))
+                universityTable = universityTable.Where(x => x.BUILD_TYPE == parameter.BuildType);
+            if (!string.IsNullOrEmpty(parameter.UniversityState))
+                universityTable = universityTable.Where(x => x.UNIVERSITY_STATE == parameter.UniversityState);
+            if (!string.IsNullOrEmpty(parameter.StatUniversityId))
+                universityTable = universityTable.Where(x => x.STAT_UNIVERSITY_ID == parameter.StatUniversityId);
+                return universityTable;
         }
 
         public override IResult Initial(FormDataRequest Parameter)
@@ -71,11 +84,19 @@ namespace OpenData.Areas.Backend.Controllers.System
             Result InitialResult = new Result();
             ///Check
 
-            ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.UniversityTypeList = SystemComboBoxList.GetUniversityTypeList();
+
+            var buildTypeList = new SelectList(new List<SelectListItem>()
+            {
+                new SelectListItem {    Text ="請選擇", Value="" },
+                new SelectListItem {    Text ="公立", Value="Public" },
+                new SelectListItem {    Text ="私立", Value="Private" },
+            }, "Value", "Text");
+            ViewBag.BuildTypeList = buildTypeList;
 
             var UniversityStateList = new SelectList(new List<SelectListItem>()
             {
+                new SelectListItem {    Text ="請選擇", Value="" },
                 new SelectListItem {    Text ="現存", Value="Current" },
                 new SelectListItem {    Text ="改制", Value="Reorganized" },
                 new SelectListItem {    Text ="重新編碼", Value="Recode" },
