@@ -51,6 +51,7 @@
     <Compile Include="Interface\IDownloadLogService.cs" />
     <Compile Include="Interface\IUniversitybyISCEDService.cs" />
     <Compile Include="PageParameter\AccoutingWebParameterRequest.cs" />
+    <Compile Include="PageParameter\NoticeParameterRequest.cs" />
     <Compile Include="PageParameter\SystemDetailParameterRequest.cs" />
     <Compile Include="PageParameter\UniversityMtlParameterRequest.cs" />
     <Compile Include="PageParameter\UserParameterRequest.cs" />
