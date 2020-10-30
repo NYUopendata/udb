@@ -305,6 +305,12 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdGraudatedMasterAndDoctorateThesisViewModel>), typeof(ReadOnlyAppReportService<SirdGraudatedMasterAndDoctorateThesisViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdGraudatedMasterAndDoctorateThesisViewModel>), typeof(SirdGraudatedMasterAndDoctorateThesisService));
 
+            container.RegisterType<IReadOnlyReportModel<SirdUniversityGraudatedMasterAndDoctorateThesisViewModel>, ReadOnlyReportModel<SirdUniversityGraudatedMasterAndDoctorateThesisViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<ISirdUniversityGraudatedMasterAndDoctorateThesis, SirdUniversityGraudatedMasterAndDoctorateThesis>();
+            container.RegisterType<ISirdUniversityGraudatedMasterAndDoctorateThesisService, SirdUniversityGraudatedMasterAndDoctorateThesisService>();
+            container.RegisterType<SirdUniversityGraudatedMasterAndDoctorateThesisDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdUniversityGraudatedMasterAndDoctorateThesisViewModel>), typeof(ReadOnlyAppReportService<SirdUniversityGraudatedMasterAndDoctorateThesisViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityGraudatedMasterAndDoctorateThesisViewModel>), typeof(SirdUniversityGraudatedMasterAndDoctorateThesisService));
         }
     }
 }
