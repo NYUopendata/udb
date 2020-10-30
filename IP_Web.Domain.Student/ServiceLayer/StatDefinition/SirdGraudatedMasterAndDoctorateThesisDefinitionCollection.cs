@@ -21,7 +21,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Sub,"學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Sub,"學院名稱：",OpenDataShardDefinition.CollegeDescription),
                 new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Sub,"系所名稱：",OpenDataShardDefinition.DepartmentNameDescription),
-                new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Sub,"學制班別：",OpenDataShardDefinition.EduSystemDescription),
+                new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Sub,"學制班別：","係指【碩士班(日間)、碩士在職專班、博士班】等學制班別。"),
                 new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Sub,"學籍分組：","係指教育部核定各校依增設、調整系所班組審核作業規定並報部核定之學籍分組名稱。"),
 
                 new OpenDataDefinition().BuildRootNode(9, DefinitionNodeType.Root, "畢業總人數：", "係指前一學年度之【碩士班(日間)、碩士在職專班、博士班】畢業學生總人數。"),
