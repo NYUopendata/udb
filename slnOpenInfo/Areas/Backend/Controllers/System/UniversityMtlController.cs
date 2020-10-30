@@ -7,28 +7,31 @@ using OpenData.Controllers.ReportBase;
 using IP_Web.Service.System.Interface;
 using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result;
+using Infrastructure.Helper.Result.Interface;
+using Infrastructure.UI.Pagination;
+using System.Collections.Generic;
+using OpenData.Models.ComBoBoxList;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
     [Authorize]
-    public class UniversityMtlController : EditBaseController<UniversityMtlViewModel, SBRD_UNIVERSITY_MTL, IUniversityMtl>
+    public class UniversityMtlController : EditFormBaseController<UniversityMtlViewModel, SBRD_UNIVERSITY_MTL, IUniversityMtl>
     {
         // GET: UniversityMtl
-        public UniversityMtlController(IUniversityMtlService universityMtlService)
-            : base(universityMtlService)
+        public UniversityMtlController(IUniversityMtlService universityMtlService, ISysSequenceService sysSeqService)
+            : base(universityMtlService, sysSeqService)
         {
             FormModel.FormName = "學校基本資料設定";
             FormModel.ControllerName = "UniversityMtl";
             FormModel.DisplayForm = "_UniversityMtlList";
-            FormModel.FilterForm = "";
+            FormModel.FilterForm = "_PartialUniversityMtlFilter";
             FormModel.RptType = "";
+            FormModel.AddNewForm = "UniversityMtlAddNew";
+            FormModel.EditForm = "_UniversityMtlDelete";
+            FormModel.DeleteForm = "_UniversityMtlEdit";
         }
 
-        public override string AddNewForm => "UniversityMtlAddNew";
-
-        public override string DeleteForm => "_UniversityMtlDelete";
-
-        public override string EditForm => "_UniversityMtlEdit";
+        public override string BaseLayoutPage => "";
 
         public override Result AfterConfirm(UniversityMtlViewModel obj, FormMode mode)
         {
@@ -58,11 +61,32 @@ namespace OpenData.Areas.Backend.Controllers.System
             return BeforeAddorUpdateResult;
         }
 
-        public override Result Initial(FormDataRequest Parameter)
+        public override IEnumerable<UniversityMtlViewModel> FilterExecuting(string Parameter)
+        {
+            return Service.GetAll();
+        }
+
+        public override IResult Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
             ///Check
-            ///
+
+            ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
+            ViewBag.UniversityTypeList = SystemComboBoxList.GetUniversityTypeList();
+
+            var UniversityStateList = new SelectList(new List<SelectListItem>()
+            {
+                new SelectListItem {    Text ="現存", Value="Current" },
+                new SelectListItem {    Text ="改制", Value="Reorganized" },
+                new SelectListItem {    Text ="重新編碼", Value="Recode" },
+                new SelectListItem {    Text ="整併", Value="Mergered" },
+                new SelectListItem {    Text ="停辦", Value="Close" },
+            }, "Value", "Text");
+            ViewBag.UniversityStateList = UniversityStateList;
+
+            if (FormModel.DataList == null)
+                FormModel.DataList = Service.GetAll().AsPagination(FormModel.PageNumber);
+
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;
