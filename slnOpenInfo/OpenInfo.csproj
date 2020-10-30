@@ -2079,6 +2079,7 @@
     <Content Include="Areas\Backend\Views\ReportBaseSet\ReportDisplay\_ReportDisplayTeacherList.cshtml" />
     <Content Include="Areas\Backend\Views\System\User\_PartialUserFilter.cshtml" />
     <Content Include="Areas\Backend\Views\System\UniversityMtl\_PartialUniversityMtlFilter.cshtml" />
+    <Content Include="Areas\Backend\Views\System\SystemDetail\_PartialEduSystemFilter.cshtml" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Scripts\jquery-3.5.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.5.1.js" />

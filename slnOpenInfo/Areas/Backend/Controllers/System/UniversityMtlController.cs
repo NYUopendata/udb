@@ -30,8 +30,8 @@ namespace OpenData.Areas.Backend.Controllers.System
             FormModel.FilterForm = "_PartialUniversityMtlFilter";
             FormModel.RptType = "";
             FormModel.AddNewForm = "UniversityMtlAddNew";
-            FormModel.EditForm = "_UniversityMtlDelete";
-            FormModel.DeleteForm = "_UniversityMtlEdit";
+            FormModel.EditForm = "_UniversityMtlEdit";
+            FormModel.DeleteForm = "_UniversityMtlDelete";
         }
 
         public override string BaseLayoutPage => "";
