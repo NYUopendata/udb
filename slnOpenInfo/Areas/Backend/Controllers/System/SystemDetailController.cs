@@ -93,7 +93,7 @@ namespace OpenData.Areas.Backend.Controllers.System
             {
                 new SelectListItem {    Text ="請選擇", Value="" },
                 new SelectListItem {    Text ="一般大學", Value="Reg" },
-                new SelectListItem {    Text ="技職校院", Value="Tech" },
+                new SelectListItem {    Text ="技職校院", Value="Tec" },
             }, "Value", "Text");
             ViewBag.UniversityTypeList = universityTypeList;
 
