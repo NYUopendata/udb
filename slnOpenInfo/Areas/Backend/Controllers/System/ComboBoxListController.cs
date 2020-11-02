@@ -69,6 +69,8 @@ namespace OpenData.Areas.Backend.Controllers.System
                 if (Request.QueryString.AllKeys.Contains("PrimaryKey"))
                     ViewData["PrimaryKey"] = Request.QueryString["PrimaryKey"];
             }
+            if (!string.IsNullOrEmpty(FormModel.MasterPrimaryKey))
+                ViewData["PrimaryKey"] = FormModel.MasterPrimaryKey;
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             //FormModel.ControllerName = "ComboBoxList";

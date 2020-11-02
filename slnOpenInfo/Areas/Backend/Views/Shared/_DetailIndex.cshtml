@@ -121,7 +121,8 @@
             data: {
                 //Filter: 1,
                 PrimaryKey: key,
-                PageIndex: page[1]
+                PageIndex: page[1],
+                FilterParameters: GetFilterValue(page[1])
 
             },
             type: "POST",
