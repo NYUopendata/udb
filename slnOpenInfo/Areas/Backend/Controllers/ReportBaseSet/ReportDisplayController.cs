@@ -41,8 +41,8 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
             FormModel.FilterForm = "_ReportDisplayFilter";
             FormModel.RptType = "ReportDisplay";
             FormModel.AddNewForm = "ReportDisplayAddNew";
-            FormModel.EditForm = "ReportDisplayDelete";
-            FormModel.DeleteForm = "ReportDisplayEdit";
+            FormModel.EditForm = "ReportDisplayEdit";
+            FormModel.DeleteForm = "ReportDisplayDelete";
         }
 
         public override Result AfterConfirm(ReportDisplayViewModel obj, FormMode mode)
