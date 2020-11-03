@@ -32,7 +32,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "COLLEGE_NAME", "EDU_SYSTEM_NAME",
+            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_NAME", "COLLEGE_NAME", "EDU_SYSTEM_NAME",
                 "GRAUDATED_COUNT", "COMPULSORY_COUNT", "ELECTIVE_COUNT", "NONE_STUDY_COUNT", "STUDY_RATE", "OPEN_COUNT", "DELAY_COUNT", "HIDE_COUNT",
                 "DELAY_AND_HIDE_RATE", "MEET_RANK_COUNT", "DOCTOR_COUNT", "SPECIAL_COUNT", "SPECIAL_RATE"};
             return columnList;
