@@ -382,6 +382,7 @@ namespace ImportExcel
             Area.THIRD_DISTRICT = GetCellValue(datarow, headerRow, "第三級行政區");
             Area.Area_id = GetCellValue(datarow, headerRow, "郵遞區號");
             Area.County = GetCellValue(datarow, headerRow, "縣市別代碼");
+            Area.County = Public.GetCountID(GetCellValue(datarow, headerRow, "縣市別名稱").Trim());
             Area.Address = GetCellValue(datarow, headerRow, "地址");
             Area.WebAddress = GetCellValue(datarow, headerRow, "網址");
             Area.Area_Phone = GetCellValue(datarow, headerRow, "電話區碼").GetNumber().Trim().Replace("'", "''");
@@ -393,6 +394,9 @@ namespace ImportExcel
                 Area.EXTENSION = strExtension.Replace("'", "''");
             Area.Area_Fax = GetCellValue(datarow, headerRow, "傳真區碼").GetNumber().Trim().Replace("'", "''");
             Area.Fax = GetCellValue(datarow, headerRow, "傳真號碼").TransferPhoneAddDash();
+            string faxExtension = GetCellValue(datarow, headerRow, "傳真分機");
+            if(!faxExtension.Contains("無"))
+                Area.Fax = $"{Area.Fax }#{faxExtension}"; 
             Area.Col_of_Leeter = GetCellValue(datarow, headerRow, "公函發送地");
 
             if (string.IsNullOrEmpty(Area.ID))
@@ -421,8 +425,8 @@ namespace ImportExcel
             {
                 if (UniversityList[objcollege.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(x => x.Key.Equals(objcollege.CUSTOMIEZ_COLLEGE_ID)))
                 {
-                    objcollege.ErrorMessage = "重覆資料列";
-                    AddErrorCollegeRow(objcollege);
+                    //objcollege.ErrorMessage = "重覆資料列";
+                    //AddErrorCollegeRow(objcollege);
                 }
                 else
                     UniversityList[objcollege.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Add(objcollege.CUSTOMIEZ_COLLEGE_ID, objcollege);
@@ -492,6 +496,9 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')"
                 objUnit.EXTENSION = strExtension.Replace("'", "''");
             objUnit.AREA_FAX = GetCellValue(datarow, headerRow, "傳真區碼").GetNumber();
             objUnit.FAX = GetCellValue(datarow, headerRow, "傳真號碼").TransferPhoneAddDash();
+            string faxExtension = GetCellValue(datarow, headerRow, "傳真分機");
+            if (!faxExtension.Contains("無"))
+                objUnit.FAX = $"{ objUnit.FAX }#{faxExtension}";
             objUnit.E_MAIL = GetCellValue(datarow, headerRow, "電子郵件");
             string strIndependentEngage = GetCellValue(datarow, headerRow, "是否獨立聘任教師");
             switch (strIndependentEngage.Replace("'", "''"))
@@ -545,6 +552,7 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')"
         /// <param name="headerRow"></param>
         private void AddDeppartment(IRow datarow, IRow headerRow)
         {
+            AddCollege(datarow, headerRow);
             Department objDep = new Department();
             objDep.Year = GetCellValue(datarow, headerRow, "學年度");
             objDep.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "系統定義學校PK");
@@ -559,6 +567,9 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')"
             string strFax = GetCellValue(datarow, headerRow, "傳真號碼");
             if (!string.IsNullOrEmpty(strFax))
                 objDep.Fax = strFax.TransferPhoneAddDash();
+            string faxExtension = GetCellValue(datarow, headerRow, "傳真分機");
+            if (!faxExtension.Contains("無"))
+                objDep.Fax = $"{objDep.Fax }#{faxExtension}";
 
             objDep.Area_Phone = GetCellValue(datarow, headerRow, "電話區碼").GetNumber();
             string strPhone = GetCellValue(datarow, headerRow, "電話號碼");
@@ -572,11 +583,18 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')"
             bool IsAdded = false;
             if (UniversityList.Any(x => x.Key.Equals(objDep.CUSTOMIEZ_UNIVERSITY_ID)))
             {
-                if (UniversityList[objDep.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(c => c.Key.Equals(objDep.CUSTOMIEZ_COLLEGE_ID)))
+                if (!UniversityList[objDep.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objDep.CUSTOMIEZ_COLLEGE_ID].DepartmentList.Any(c => c.Key.Equals(objDep.CUSTOMIEZ_DEPARTMENT_ID)))
                 {
                     UniversityList[objDep.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objDep.CUSTOMIEZ_COLLEGE_ID].DepartmentList.Add(objDep.CUSTOMIEZ_DEPARTMENT_ID, objDep);
                     IsAdded = true;
                 }
+                else
+                {
+                    objDep.ErrorMessage = "重覆資料列";
+                    AddErrorDepartmentRow(objDep);
+                    IsAdded = true;
+                }
+                    
             }
             if (!IsAdded)
             {
@@ -791,6 +809,10 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
             string strfax = GetCellValue(datarow, headerRow, "傳真號碼");
             if (!string.IsNullOrEmpty(strphone))
                 objTeacher.Fax = strfax.TransferPhoneAddDash();
+
+            string faxExtension = GetCellValue(datarow, headerRow, "傳真分機");
+            if (!faxExtension.Contains("無"))
+                objTeacher.Fax = $"{objTeacher.Fax }#{faxExtension}";
 
             objTeacher.Email = GetCellValue(datarow, headerRow, "電子郵件信箱");
 
@@ -1119,7 +1141,7 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
                 case "專科學校":
                     objuniversity.Uuniverty_Type = "Tech";
                     break;
-                case "大學":
+                case "一般大學":
                     objuniversity.Uuniverty_Type = "Reg";
                     break;
             }
@@ -1644,7 +1666,7 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
                             }
 
                             ///行政主管傳真格式
-                            if (!CheckPhoneNumber(uniTea.Area_Fax, uniTea.Fax))
+                            if (!CheckPhoneNumber(uniTea.Area_Fax, uniTea.Fax.Contains("#")==true?uniTea.Fax.Split('#')[0]:uniTea.Fax))
                             {
                                 AddErrorMessageRow(UniversityKey, uniTea.TeacherKey, "SYS_B_UNI_TEA", "U_MANAGER", "ERROR_FAX", "行政主管傳真格式");
                             }
@@ -1703,7 +1725,7 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
                             AddErrorMessageRow(UniversityKey, objArea.Area_key, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_PHONE", "校區電話格式錯誤");
 
                         ///校區傳真格式錯誤
-                        if (!CheckPhoneNumber(objArea.Area_Fax, objArea.Fax))
+                        if (!CheckPhoneNumber(objArea.Area_Fax, objArea.Fax.Contains("#") == true ? objArea.Fax.Split('#')[0]: objArea.Fax))
                             AddErrorMessageRow(UniversityKey, objArea.Area_key, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_FAX", "校區傳真格式錯誤");
 
                         ///校區地址亂碼
@@ -1726,7 +1748,7 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
                             AddErrorMessageRow(UniversityKey, objunit.UnitKey, "SYS_B_UNIT", "U_UNIT", "ERROR_PHONE", "單位電話格式");
 
                         ///單位傳真格式
-                        if (!CheckPhoneNumber(objunit.AREA_FAX, objunit.FAX))
+                        if (!CheckPhoneNumber(objunit.AREA_FAX, objunit.FAX.Contains("#")==true?objunit.FAX.Split('#')[0]:objunit.FAX))
                             AddErrorMessageRow(UniversityKey, objunit.UnitKey, "SYS_B_UNIT", "U_UNIT", "ERROR_FAX", "單位傳真格式");
 
                         ///單位電子郵件格式
@@ -1771,7 +1793,7 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
                                     AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_PHONE", "學院主管電話格式");
 
                                 ///學院主管傳真格式
-                                if (!CheckPhoneNumber(colTea.Area_Fax, colTea.Fax))
+                                if (!CheckPhoneNumber(colTea.Area_Fax, colTea.Fax.Contains("#")==true?colTea.Fax.Split('#')[0]:colTea.Fax))
                                     AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_FAX", "學院主管傳真格式");
 
                                 ///學院主管電子郵件格式
@@ -1831,7 +1853,7 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
                                 AddErrorMessageRow(UniversityKey, dep.DepartmentKey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_PHONE", "學系電話格式");
 
                             ///學系傳真格式
-                            if (!CheckPhoneNumber(dep.Area_Fax, dep.Fax))
+                            if (!CheckPhoneNumber(dep.Area_Fax, dep.Fax.Contains("#")==true?dep.Fax.Split('#')[0]:dep.Fax))
                                 AddErrorMessageRow(UniversityKey, dep.DepartmentKey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_FAX", "學系傳真格式");
 
                             ///學系電子郵件格式
@@ -1857,7 +1879,7 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
                                         AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_PHONE", "學系主管電話格式");
 
                                     ///學系主管傳真格式
-                                    if (!CheckPhoneNumber(tea.Area_Fax, tea.Fax))
+                                    if (!CheckPhoneNumber(tea.Area_Fax, tea.Fax.Contains("#")==true?tea.Fax.Split('#')[0]:tea.Fax))
                                         AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_FAX", "學系主管傳真格式");
 
                                     ///學系主管電子郵件格式
