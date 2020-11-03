@@ -6046,7 +6046,7 @@
             <PropertyRef Name="COLLEGE_NAME" />
             <PropertyRef Name="DEPARTMENT_ID" />
             <PropertyRef Name="DEPARTMENT_NAME" />
-            <PropertyRef Name="EDU_SYSTEM_ID" />
+            <PropertyRef Name="EDU_SYSTEM_NAME" />
             <PropertyRef Name="GROUPING" />
             <PropertyRef Name="UNIVERSITY_KEY" />
             <PropertyRef Name="ACTIVE" />
@@ -6060,8 +6060,7 @@
           <Property Name="COLLEGE_NAME" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="DEPARTMENT_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="DEPARTMENT_NAME" Type="nvarchar" MaxLength="100" Nullable="false" />
-          <Property Name="EDU_SYSTEM_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="EDU_SYSTEM_NAME" Type="nvarchar" MaxLength="12" />
+          <Property Name="EDU_SYSTEM_NAME" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="GROUPING" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="GRAUDATED_COUNT" Type="decimal" Precision="10" Scale="3" />
           <Property Name="COMPULSORY_COUNT" Type="decimal" Precision="10" Scale="3" />
@@ -6071,7 +6070,7 @@
           <Property Name="OPEN_COUNT" Type="decimal" Precision="10" Scale="3" />
           <Property Name="DELAY_COUNT" Type="decimal" Precision="10" Scale="3" />
           <Property Name="HIDE_COUNT" Type="decimal" Precision="10" Scale="3" />
-          <Property Name="DELYA_AND_HIDE_RATE" Type="decimal" Precision="10" Scale="3" />
+          <Property Name="DELAY_AND_HIDE_RATE" Type="decimal" Precision="10" Scale="3" />
           <Property Name="MEET_RANK_COUNT" Type="decimal" Precision="10" Scale="3" />
           <Property Name="DOCTOR_COUNT" Type="decimal" Precision="10" Scale="3" />
           <Property Name="SPECIAL_COUNT" Type="decimal" Precision="10" Scale="3" />
@@ -6353,7 +6352,7 @@
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="COLLEGE_NAME" />
-            <PropertyRef Name="EDU_SYSTEM_ID" />
+            <PropertyRef Name="EDU_SYSTEM_NAME" />
             <PropertyRef Name="UNIVERSITY_KEY" />
             <PropertyRef Name="ACTIVE" />
           </Key>
@@ -6364,8 +6363,7 @@
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
           <Property Name="COLLEGE_NAME" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="EDU_SYSTEM_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="EDU_SYSTEM_NAME" Type="nvarchar" MaxLength="12" />
+          <Property Name="EDU_SYSTEM_NAME" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="GRAUDATED_COUNT" Type="decimal" Precision="38" Scale="3" />
           <Property Name="COMPULSORY_COUNT" Type="decimal" Precision="38" Scale="3" />
           <Property Name="ELECTIVE_COUNT" Type="decimal" Precision="38" Scale="3" />
@@ -6374,7 +6372,7 @@
           <Property Name="OPEN_COUNT" Type="decimal" Precision="38" Scale="3" />
           <Property Name="DELAY_COUNT" Type="decimal" Precision="38" Scale="3" />
           <Property Name="HIDE_COUNT" Type="decimal" Precision="38" Scale="3" />
-          <Property Name="DELYA_AND_HIDE_RATE" Type="decimal" Precision="38" Scale="6" />
+          <Property Name="DELAY_AND_HIDE_RATE" Type="decimal" Precision="38" Scale="6" />
           <Property Name="MEET_RANK_COUNT" Type="decimal" Precision="38" Scale="3" />
           <Property Name="DOCTOR_COUNT" Type="decimal" Precision="38" Scale="3" />
           <Property Name="SPECIAL_COUNT" Type="decimal" Precision="38" Scale="3" />
@@ -11397,7 +11395,6 @@
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[COLLEGE_NAME] AS [COLLEGE_NAME], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[DEPARTMENT_ID] AS [DEPARTMENT_ID], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[DEPARTMENT_NAME] AS [DEPARTMENT_NAME], 
-    [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[EDU_SYSTEM_ID] AS [EDU_SYSTEM_ID], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[EDU_SYSTEM_NAME] AS [EDU_SYSTEM_NAME], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[GROUPING] AS [GROUPING], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[GRAUDATED_COUNT] AS [GRAUDATED_COUNT], 
@@ -11408,7 +11405,7 @@
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[OPEN_COUNT] AS [OPEN_COUNT], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[DELAY_COUNT] AS [DELAY_COUNT], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[HIDE_COUNT] AS [HIDE_COUNT], 
-    [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[DELYA_AND_HIDE_RATE] AS [DELYA_AND_HIDE_RATE], 
+    [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[DELAY_AND_HIDE_RATE] AS [DELAY_AND_HIDE_RATE], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[MEET_RANK_COUNT] AS [MEET_RANK_COUNT], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[DOCTOR_COUNT] AS [DOCTOR_COUNT], 
     [OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[SPECIAL_COUNT] AS [SPECIAL_COUNT], 
@@ -11577,7 +11574,6 @@
     [OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
     [OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[COLLEGE_NAME] AS [COLLEGE_NAME], 
-    [OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[EDU_SYSTEM_ID] AS [EDU_SYSTEM_ID], 
     [OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[EDU_SYSTEM_NAME] AS [EDU_SYSTEM_NAME], 
     [OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[GRAUDATED_COUNT] AS [GRAUDATED_COUNT], 
     [OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[COMPULSORY_COUNT] AS [COMPULSORY_COUNT], 
@@ -11587,7 +11583,7 @@
     [OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[OPEN_COUNT] AS [OPEN_COUNT], 
     [OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[DELAY_COUNT] AS [DELAY_COUNT], 
     [OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[HIDE_COUNT] AS [HIDE_COUNT], 
-    [OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[DELYA_AND_HIDE_RATE] AS [DELYA_AND_HIDE_RATE], 
+    [OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[DELAY_AND_HIDE_RATE] AS [DELAY_AND_HIDE_RATE], 
     [OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[MEET_RANK_COUNT] AS [MEET_RANK_COUNT], 
     [OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[DOCTOR_COUNT] AS [DOCTOR_COUNT], 
     [OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW].[SPECIAL_COUNT] AS [SPECIAL_COUNT], 
@@ -20232,8 +20228,8 @@
           <EntitySet Name="OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" />
           <EntitySet Name="SYS_DOWNLOAD_LOG" EntityType="HEIPModel.SYS_DOWNLOAD_LOG" />
-          <EntitySet Name="OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" />
           <EntitySet Name="OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" />
           <EntitySet Name="OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" />
         </EntityContainer>
         <EntityType Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT">
@@ -24355,50 +24351,6 @@
           <Property Name="EVENT_NAME" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
           <Property Name="EVENT_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="COLLEGE_NAME" />
-            <PropertyRef Name="DEPARTMENT_ID" />
-            <PropertyRef Name="DEPARTMENT_NAME" />
-            <PropertyRef Name="EDU_SYSTEM_ID" />
-            <PropertyRef Name="GROUPING" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-            <PropertyRef Name="ACTIVE" />
-          </Key>
-          <Property Name="YEAR" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="COLLEGE_NAME" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="DEPARTMENT_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="DEPARTMENT_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EDU_SYSTEM_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="EDU_SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="GROUPING" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="GRAUDATED_COUNT" Type="Decimal" Precision="10" Scale="3" />
-          <Property Name="COMPULSORY_COUNT" Type="Decimal" Precision="10" Scale="3" />
-          <Property Name="ELECTIVE_COUNT" Type="Decimal" Precision="10" Scale="3" />
-          <Property Name="NONE_STUDY_COUNT" Type="Decimal" Precision="10" Scale="3" />
-          <Property Name="STUDY_RATE" Type="Decimal" Precision="10" Scale="3" />
-          <Property Name="OPEN_COUNT" Type="Decimal" Precision="10" Scale="3" />
-          <Property Name="DELAY_COUNT" Type="Decimal" Precision="10" Scale="3" />
-          <Property Name="HIDE_COUNT" Type="Decimal" Precision="10" Scale="3" />
-          <Property Name="DELYA_AND_HIDE_RATE" Type="Decimal" Precision="10" Scale="3" />
-          <Property Name="MEET_RANK_COUNT" Type="Decimal" Precision="10" Scale="3" />
-          <Property Name="DOCTOR_COUNT" Type="Decimal" Precision="10" Scale="3" />
-          <Property Name="SPECIAL_COUNT" Type="Decimal" Precision="10" Scale="3" />
-          <Property Name="SPECIAL_RATE" Type="Decimal" Precision="10" Scale="3" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="Year" />
@@ -24423,7 +24375,7 @@
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="Active" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
+        <EntityType Name="OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
             <PropertyRef Name="BUILD_TYPE_ID" />
@@ -24432,7 +24384,10 @@
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="COLLEGE_NAME" />
-            <PropertyRef Name="EDU_SYSTEM_ID" />
+            <PropertyRef Name="DEPARTMENT_ID" />
+            <PropertyRef Name="DEPARTMENT_NAME" />
+            <PropertyRef Name="EDU_SYSTEM_NAME" />
+            <PropertyRef Name="GROUPING" />
             <PropertyRef Name="UNIVERSITY_KEY" />
             <PropertyRef Name="ACTIVE" />
           </Key>
@@ -24443,8 +24398,47 @@
           <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
           <Property Name="COLLEGE_NAME" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="EDU_SYSTEM_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="EDU_SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="DEPARTMENT_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="DEPARTMENT_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EDU_SYSTEM_NAME" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="GROUPING" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="GRAUDATED_COUNT" Type="Decimal" Precision="10" Scale="3" />
+          <Property Name="COMPULSORY_COUNT" Type="Decimal" Precision="10" Scale="3" />
+          <Property Name="ELECTIVE_COUNT" Type="Decimal" Precision="10" Scale="3" />
+          <Property Name="NONE_STUDY_COUNT" Type="Decimal" Precision="10" Scale="3" />
+          <Property Name="STUDY_RATE" Type="Decimal" Precision="10" Scale="3" />
+          <Property Name="OPEN_COUNT" Type="Decimal" Precision="10" Scale="3" />
+          <Property Name="DELAY_COUNT" Type="Decimal" Precision="10" Scale="3" />
+          <Property Name="HIDE_COUNT" Type="Decimal" Precision="10" Scale="3" />
+          <Property Name="DELAY_AND_HIDE_RATE" Type="Decimal" Precision="10" Scale="3" />
+          <Property Name="MEET_RANK_COUNT" Type="Decimal" Precision="10" Scale="3" />
+          <Property Name="DOCTOR_COUNT" Type="Decimal" Precision="10" Scale="3" />
+          <Property Name="SPECIAL_COUNT" Type="Decimal" Precision="10" Scale="3" />
+          <Property Name="SPECIAL_RATE" Type="Decimal" Precision="10" Scale="3" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="COLLEGE_NAME" />
+            <PropertyRef Name="EDU_SYSTEM_NAME" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="COLLEGE_NAME" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="EDU_SYSTEM_NAME" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="GRAUDATED_COUNT" Type="Decimal" Precision="38" Scale="3" />
           <Property Name="COMPULSORY_COUNT" Type="Decimal" Precision="38" Scale="3" />
           <Property Name="ELECTIVE_COUNT" Type="Decimal" Precision="38" Scale="3" />
@@ -24453,7 +24447,7 @@
           <Property Name="OPEN_COUNT" Type="Decimal" Precision="38" Scale="3" />
           <Property Name="DELAY_COUNT" Type="Decimal" Precision="38" Scale="3" />
           <Property Name="HIDE_COUNT" Type="Decimal" Precision="38" Scale="3" />
-          <Property Name="DELYA_AND_HIDE_RATE" Type="Decimal" Precision="38" Scale="6" />
+          <Property Name="DELAY_AND_HIDE_RATE" Type="Decimal" Precision="38" Scale="6" />
           <Property Name="MEET_RANK_COUNT" Type="Decimal" Precision="38" Scale="3" />
           <Property Name="DOCTOR_COUNT" Type="Decimal" Precision="38" Scale="3" />
           <Property Name="SPECIAL_COUNT" Type="Decimal" Precision="38" Scale="3" />
@@ -32973,39 +32967,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="SPECIAL_RATE" ColumnName="SPECIAL_RATE" />
-                <ScalarProperty Name="SPECIAL_COUNT" ColumnName="SPECIAL_COUNT" />
-                <ScalarProperty Name="DOCTOR_COUNT" ColumnName="DOCTOR_COUNT" />
-                <ScalarProperty Name="MEET_RANK_COUNT" ColumnName="MEET_RANK_COUNT" />
-                <ScalarProperty Name="DELYA_AND_HIDE_RATE" ColumnName="DELYA_AND_HIDE_RATE" />
-                <ScalarProperty Name="HIDE_COUNT" ColumnName="HIDE_COUNT" />
-                <ScalarProperty Name="DELAY_COUNT" ColumnName="DELAY_COUNT" />
-                <ScalarProperty Name="OPEN_COUNT" ColumnName="OPEN_COUNT" />
-                <ScalarProperty Name="STUDY_RATE" ColumnName="STUDY_RATE" />
-                <ScalarProperty Name="NONE_STUDY_COUNT" ColumnName="NONE_STUDY_COUNT" />
-                <ScalarProperty Name="ELECTIVE_COUNT" ColumnName="ELECTIVE_COUNT" />
-                <ScalarProperty Name="COMPULSORY_COUNT" ColumnName="COMPULSORY_COUNT" />
-                <ScalarProperty Name="GRAUDATED_COUNT" ColumnName="GRAUDATED_COUNT" />
-                <ScalarProperty Name="GROUPING" ColumnName="GROUPING" />
-                <ScalarProperty Name="EDU_SYSTEM_NAME" ColumnName="EDU_SYSTEM_NAME" />
-                <ScalarProperty Name="EDU_SYSTEM_ID" ColumnName="EDU_SYSTEM_ID" />
-                <ScalarProperty Name="DEPARTMENT_NAME" ColumnName="DEPARTMENT_NAME" />
-                <ScalarProperty Name="DEPARTMENT_ID" ColumnName="DEPARTMENT_ID" />
-                <ScalarProperty Name="COLLEGE_NAME" ColumnName="COLLEGE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW">
@@ -33023,6 +32984,38 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="SPECIAL_RATE" ColumnName="SPECIAL_RATE" />
+                <ScalarProperty Name="SPECIAL_COUNT" ColumnName="SPECIAL_COUNT" />
+                <ScalarProperty Name="DOCTOR_COUNT" ColumnName="DOCTOR_COUNT" />
+                <ScalarProperty Name="MEET_RANK_COUNT" ColumnName="MEET_RANK_COUNT" />
+                <ScalarProperty Name="DELAY_AND_HIDE_RATE" ColumnName="DELAY_AND_HIDE_RATE" />
+                <ScalarProperty Name="HIDE_COUNT" ColumnName="HIDE_COUNT" />
+                <ScalarProperty Name="DELAY_COUNT" ColumnName="DELAY_COUNT" />
+                <ScalarProperty Name="OPEN_COUNT" ColumnName="OPEN_COUNT" />
+                <ScalarProperty Name="STUDY_RATE" ColumnName="STUDY_RATE" />
+                <ScalarProperty Name="NONE_STUDY_COUNT" ColumnName="NONE_STUDY_COUNT" />
+                <ScalarProperty Name="ELECTIVE_COUNT" ColumnName="ELECTIVE_COUNT" />
+                <ScalarProperty Name="COMPULSORY_COUNT" ColumnName="COMPULSORY_COUNT" />
+                <ScalarProperty Name="GRAUDATED_COUNT" ColumnName="GRAUDATED_COUNT" />
+                <ScalarProperty Name="GROUPING" ColumnName="GROUPING" />
+                <ScalarProperty Name="EDU_SYSTEM_NAME" ColumnName="EDU_SYSTEM_NAME" />
+                <ScalarProperty Name="DEPARTMENT_NAME" ColumnName="DEPARTMENT_NAME" />
+                <ScalarProperty Name="DEPARTMENT_ID" ColumnName="DEPARTMENT_ID" />
+                <ScalarProperty Name="COLLEGE_NAME" ColumnName="COLLEGE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
@@ -33032,7 +33025,7 @@
                 <ScalarProperty Name="SPECIAL_COUNT" ColumnName="SPECIAL_COUNT" />
                 <ScalarProperty Name="DOCTOR_COUNT" ColumnName="DOCTOR_COUNT" />
                 <ScalarProperty Name="MEET_RANK_COUNT" ColumnName="MEET_RANK_COUNT" />
-                <ScalarProperty Name="DELYA_AND_HIDE_RATE" ColumnName="DELYA_AND_HIDE_RATE" />
+                <ScalarProperty Name="DELAY_AND_HIDE_RATE" ColumnName="DELAY_AND_HIDE_RATE" />
                 <ScalarProperty Name="HIDE_COUNT" ColumnName="HIDE_COUNT" />
                 <ScalarProperty Name="DELAY_COUNT" ColumnName="DELAY_COUNT" />
                 <ScalarProperty Name="OPEN_COUNT" ColumnName="OPEN_COUNT" />
@@ -33042,7 +33035,6 @@
                 <ScalarProperty Name="COMPULSORY_COUNT" ColumnName="COMPULSORY_COUNT" />
                 <ScalarProperty Name="GRAUDATED_COUNT" ColumnName="GRAUDATED_COUNT" />
                 <ScalarProperty Name="EDU_SYSTEM_NAME" ColumnName="EDU_SYSTEM_NAME" />
-                <ScalarProperty Name="EDU_SYSTEM_ID" ColumnName="EDU_SYSTEM_ID" />
                 <ScalarProperty Name="COLLEGE_NAME" ColumnName="COLLEGE_NAME" />
                 <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
                 <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />

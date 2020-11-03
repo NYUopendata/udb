@@ -21,7 +21,6 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
         public string COLLEGE_NAME { get; set; }
-        public string EDU_SYSTEM_ID { get; set; }
         public string EDU_SYSTEM_NAME { get; set; }
         public Nullable<decimal> GRAUDATED_COUNT { get; set; }
         public Nullable<decimal> COMPULSORY_COUNT { get; set; }
@@ -31,7 +30,7 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<decimal> OPEN_COUNT { get; set; }
         public Nullable<decimal> DELAY_COUNT { get; set; }
         public Nullable<decimal> HIDE_COUNT { get; set; }
-        public Nullable<decimal> DELYA_AND_HIDE_RATE { get; set; }
+        public Nullable<decimal> DELAY_AND_HIDE_RATE { get; set; }
         public Nullable<decimal> MEET_RANK_COUNT { get; set; }
         public Nullable<decimal> DOCTOR_COUNT { get; set; }
         public Nullable<decimal> SPECIAL_COUNT { get; set; }
