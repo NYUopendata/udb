@@ -24,9 +24,67 @@ namespace ExportExcel.Stage
         public FirstStage()
         {
             path = ConfigurationSettings.AppSettings["ExportPath"];
-
-
         }
+
+        /* 第一階段檢核清單-表冊名稱
+          學1-1.正式學籍在學學生人數-以「系(所)」統計	StatStudent
+          學1-2.正式學籍在學學生人數-以「校(含學制班別)」統計	StatUniversityStudent
+          學2-1.畢業生-以「系(所)」統計	StatGraduateStudent
+          學2-2.畢業生數-以「校(含學制班別)」統計	StatUniversityGraduateStudent
+          學2-3. 畢業授予學位之中英文名稱及人數表-以「系(所)」統計(每年10月)	SirdCollegeGrandPeople
+          學2-4.畢業碩、博士學位論文資料-以「系(所)」統計(每年10月)	"SirdGraudatedMasterAndDoctorateThesis
+          學3-1.境外學位生數及其在學比率-以「系(所)」統計	StatOutlandStudent
+          學3-2.外國學生數及其在學比率-以「系(所)」統計	StatForeignStudent
+          學3-3.僑生、港澳生數及其在學比率-以「系(所)」統計	StatStudentOverseasHK
+          學3-4.大陸學位生數及其在學比率-以「系(所)」統計	StatStudentChina
+          學3-5.境外畢業生數-以「系(所)」統計(每年10月) 	StatForeignGraduateStudent108
+          學3-6.境外畢業生數-以「校(含學制班別)」統計(每年10月)	StatUniversityForeignGraduateStudent108
+          學3-7.境外學位生數(依身份類別呈現)- 以「校(含學制班別)」統計	StatForeignStudentGroupByIdentity
+          學5.日間學制本國學生出國進修交流人數-以「系(所)」統計	SirdContinuingEducationAndExchangeStudent108
+          學6.修讀校際選課人次-以「系(所)」統計	SirdStudySituationInterscholastic
+          學7.修讀輔系人次-以「系(所)」統計	SirdStudySituationMinor
+          學8.修讀雙主修人次-以「系(所)」統計	SirdStudySituationDoubleMajor
+          學12-1.新生註冊率-以「系(所)」統計	StatDepartmentRegistrationRate
+          學12-2.新生註冊率-以「校、學制」統計	StatSystemRegistrationRate
+          學12-3.新生註冊率-以「校」統計	StatUniversityRegistrationRate
+          學13-1.休學人數-以「系(所)」統計	StatSuspendStudent
+          學13-2.休學人數-以「校」統計	StatUniversitySuspendStudent
+          學13-3.日間學士班以下本國籍休學學生後續狀態-以「校(含學制班別)」統計	StudbChineseDegreeSuspensionStatus
+          學14-1.退學人數-以「系(所)」統計	StatDropOutStudent
+          學14-2.退學人數-以「校」統計	StatUniversityDropOutStudent
+
+          -------------------------------------------------------------------------------------------------------------
+          教1-1.專任教師數-以「系(所)」統計	StatRegularTeacher
+          教1-2.專任教師數-以「校」統計	StatUniversityRegularTeacher
+          教2-1.兼任教師數-以「系(所)」統計	StatPartTimeTeacher
+          教2-2.兼任教師數-以「校」統計	StatUniversityPartTimeTeacher
+          教3-1.外籍專任教師數-以「系(所)」統計	StatForeignTeacher
+          教3-2.外籍專任教師數-以「校」統計	StatForeignTeacherUniversity
+          教4-1.專任教師每週授課時數-以「系(所)」統計	SirdRegularTeacherClassHour
+          教4-2.專任教師每週授課時數-以「校」統計	SirdUniversityRegularTeacherClassHour
+          教8.專、兼任輔導人員數-以「校」統計	SirdEmplotmentCounselor
+          教9. 私立學校編制內專任教師平均支給數額與公立學校支給數額比較表-以「校」統計	
+          MoePrivateUniversityInsideRegularTeacherPayAndRate
+          教10.公私立大專校院編制外專任教師平均支給數額與公立學校支給數額比較表-以「校」統計(每年10月)	MoeUniversityOutsideRegularTeacherPayAndRate
+          教11. 編制外專任教師數及其比率-以「校」統計	SirdUniversityOutsideTeacherAndRate
+          教12. 學校學術主管不符合聘任資格統計表-以「校」統計	SirdUniversityUnqualifiedAcadDirector
+          -------------------------------------------------------------------------------------------------------------
+
+          研1.學校承接各單位資助「各類計畫經費」及其每師平均承接金額-以「校」統計	SirdIndustryCooperativeResearchProjectRatio
+          研2.學校承接各單位資助「產學合作」計畫經費及其每師平均承接金額-以「校」統計	SirdIndustryCooperativeResearchProject
+          -------------------------------------------------------------------------------------------------------------
+          財1-1.國立學校可用資金、本年度現金增減情形-以「校」統計	AccountingCashFlowsStatement
+          財1-2.國立學校學雜費收入占總收入比率-以「校」統計	AccountingTuitionsFeesIncome
+          財1-3.國立學校負債占總資產比率-以「校」統計	AccountingBalanceSheet
+          財2-1.私立學校可用資金、本學年現金增減情形-以「校」統計	AccountingPrivateCashFlowsStatement
+          財2-2.私立學校學雜費收入占總收入比率-以「校」統計	AccountingPrivateTuitionsFeesIncome
+          財2-3.私立學校負債占總資產比率-以「校」統計	AccountingPrivateBalanceSheet
+          -------------------------------------------------------------------------------------------------------------
+          校8.提供學生住宿人數及其比率-以「校」統計	StatStudentDormitory
+          校9.提供一年級學生住宿人數及其比率-以「校」統計	StatAccommodationStatus
+          校11.學校以「自籌經費」提供學生之助學金額-以「校」統計	SirdAssistancesForStudentResource
+          */
+
         public List<string> FirstStageReportList()
         {
             List<string> ReportList = new List<string>() {
