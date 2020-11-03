@@ -51,8 +51,7 @@ namespace ExportExcel.Stage
             "StatUniversitySuspendStudent",
             "StudbChineseDegreeSuspensionStatus",
             "StatDropOutStudent",
-            "StatUniversityDropOutStudent",
-            "StudbChineseDegreeDropOutStatus",
+            "StatUniversityDropOutStudent",         
             "StudbUniversityStudentSchoolAttendanceRate",
             "SirdGraudatedMasterAndDoctorateThesis", //2020 新表
 
