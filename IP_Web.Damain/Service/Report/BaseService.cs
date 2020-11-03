@@ -307,7 +307,13 @@ namespace IP_Web.Domain.Service.Report
                     {
                         foreach (var validationError in validationErrors.ValidationErrors)
                         {
-                            System.Console.WriteLine("Property: {0} Error: {1}", validationError.PropertyName, validationError.ErrorMessage);
+                            result.InnerResults.Add(
+                                new Infrastructure.Helper.Result.Result(validationErrors.IsValid) 
+                                { 
+                                    Messages = validationError.ErrorMessage,
+                                    Title = validationError.PropertyName,
+                                    Level = ResultLevel.Danger }
+                                );
                         }
                     }
                     result.Exception = ex;
@@ -375,6 +381,16 @@ namespace IP_Web.Domain.Service.Report
                 {
                     result.Exception = ex;
                     result.Messages = ex.Message;
+                    if(ex.EntityValidationErrors.Count()>0)
+                    {
+                        foreach(var item in ex.EntityValidationErrors)
+                        {
+                            foreach(var error in item.ValidationErrors)
+                            {
+                                result.InnerResults.Add(new Infrastructure.Helper.Result.Result(item.IsValid) { Messages = error.ErrorMessage,Title=error.PropertyName,Level=ResultLevel.Danger });                           
+                            }
+                        }
+                    }
                     result.Success = false;
                 }
                 finally
