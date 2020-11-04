@@ -48,8 +48,7 @@ namespace ExportExcel.Stage
           學12-2.新生註冊率-以「校、學制」統計	StatSystemRegistrationRate
           學12-3.新生註冊率-以「校」統計	StatUniversityRegistrationRate
           學13-1.休學人數-以「系(所)」統計	StatSuspendStudent
-          學13-2.休學人數-以「校」統計	StatUniversitySuspendStudent
-          學13-3.日間學士班以下本國籍休學學生後續狀態-以「校(含學制班別)」統計	StudbChineseDegreeSuspensionStatus
+          學13-2.休學人數-以「校」統計	StatUniversitySuspendStudent          
           學14-1.退學人數-以「系(所)」統計	StatDropOutStudent
           學14-2.退學人數-以「校」統計	StatUniversityDropOutStudent
 
@@ -89,28 +88,27 @@ namespace ExportExcel.Stage
         {
             List<string> ReportList = new List<string>() {
              //學生
-            //"StatStudent",
-            //"StatUniversityStudent",
-            //"StatGraduateStudent" ,
-            //"StatUniversityGraduateStudent",
-            //"SirdCollegeGrandPeople",
-            //"StatOutlandStudent",
-            //"StatForeignGraduateStudent108",
-            //"StatUniversityForeignGraduateStudent108",
-            //"StatForeignStudentGroupByIdentity",
-            //"SirdContinuingEducationAndExchangeStudent108",
-            //"SirdStudySituationInterscholastic",
-            //"SirdStudySituationMinor",
-            //"SirdStudySituationDoubleMajor",
-            //"StatDepartmentRegistrationRate",
-            //"StatSystemRegistrationRate",
-            //"StatUniversityRegistrationRate",
-            //"StatSuspendStudent",
-            //"StatUniversitySuspendStudent",
-            //"StudbChineseDegreeSuspensionStatus",
-            //"StatDropOutStudent",
-            //"StatUniversityDropOutStudent",         
-            //"StudbUniversityStudentSchoolAttendanceRate",
+            "StatStudent",
+            "StatUniversityStudent",
+            "StatGraduateStudent" ,
+            "StatUniversityGraduateStudent",
+            "SirdCollegeGrandPeople",
+            "StatOutlandStudent",
+            "StatForeignGraduateStudent108",
+            "StatUniversityForeignGraduateStudent108",
+            "StatForeignStudentGroupByIdentity",
+            "SirdContinuingEducationAndExchangeStudent108",
+            "SirdStudySituationInterscholastic",
+            "SirdStudySituationMinor",
+            "SirdStudySituationDoubleMajor",
+            "StatDepartmentRegistrationRate",
+            "StatSystemRegistrationRate",
+            "StatUniversityRegistrationRate",
+            "StatSuspendStudent",
+            "StatUniversitySuspendStudent",
+            "StatDropOutStudent",
+            "StatUniversityDropOutStudent",
+            "StudbUniversityStudentSchoolAttendanceRate",
             "SirdGraudatedMasterAndDoctorateThesis", //2020 新表
 
 
