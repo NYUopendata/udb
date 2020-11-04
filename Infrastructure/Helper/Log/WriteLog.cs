@@ -46,11 +46,11 @@ namespace Infrastructure.Helper.Log
                 {
                     if (isWriteTime)
                     {
-                        System.IO.File.AppendAllText(path + @"\" + today + ".txt", "\r\n" + todaytime + ":" + message);
+                        System.IO.File.AppendAllText(path + @"\" + today + ".txt", $"\r\n  {todaytime} : {message}");
                     }
                     else
                     {
-                        System.IO.File.AppendAllText(path + @"\" + today + ".txt", "\r\n" + message);
+                        System.IO.File.AppendAllText(path + @"\" + today + ".txt", $"\r\n  {todaytime} : {message}");
                     }
                     //File.AppendAllText(@"H:\Log\" + "1" + ".txt", "\r\n" + todaytime + ":" + " " + " 下載:" + downloadcount);
                    
@@ -85,7 +85,7 @@ namespace Infrastructure.Helper.Log
                 lock (lockLog)
                 {
                     //File.AppendAllText(@"H:\Log\" + "1" + ".txt", "\r\n" + todaytime + ":" + " " + " 下載:" + downloadcount);
-                    System.IO.File.AppendAllText(path + @"\" + today + ".txt", "\r\n" + todaytime + ":" + message);
+                    System.IO.File.AppendAllText(path + @"\" + today + ".txt", $"\r\n  {todaytime} : {message}");
                 }
             }
             
