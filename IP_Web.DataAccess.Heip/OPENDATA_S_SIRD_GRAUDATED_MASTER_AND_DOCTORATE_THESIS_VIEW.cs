@@ -23,6 +23,7 @@ namespace IP_Web.DataAccess.Heip
         public string COLLEGE_NAME { get; set; }
         public string DEPARTMENT_ID { get; set; }
         public string DEPARTMENT_NAME { get; set; }
+        public string EDU_SYSTEM_ID { get; set; }
         public string EDU_SYSTEM_NAME { get; set; }
         public string GROUPING { get; set; }
         public Nullable<decimal> GRAUDATED_COUNT { get; set; }
@@ -39,6 +40,7 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<decimal> SPECIAL_COUNT { get; set; }
         public Nullable<decimal> SPECIAL_RATE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
+        public string UNIVERSITY_ID { get; set; }
         public string ACTIVE { get; set; }
     }
 }
