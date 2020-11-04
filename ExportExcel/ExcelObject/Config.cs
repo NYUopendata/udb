@@ -21,11 +21,17 @@ namespace ExportExcel.ExcelObject
             //var path = zipPath + @"\zip\";
 
             path = path + $@"\Zip\";
+            var zipfile = $"{path + @"\" + zipName}.zip";
+
             if (!Directory.Exists(path))
                 Directory.CreateDirectory(path);
 
+            if (File.Exists(zipfile))
+                File.Delete(zipfile);
+                
+            ZipFile.CreateFromDirectory(zipPath, zipfile);
 
-            ZipFile.CreateFromDirectory(zipPath, $"{path + @"\" + zipName}.zip");
+
 
             System.Threading.Thread.Sleep(500);
 

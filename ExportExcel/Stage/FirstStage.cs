@@ -48,8 +48,7 @@ namespace ExportExcel.Stage
           學12-2.新生註冊率-以「校、學制」統計	StatSystemRegistrationRate
           學12-3.新生註冊率-以「校」統計	StatUniversityRegistrationRate
           學13-1.休學人數-以「系(所)」統計	StatSuspendStudent
-          學13-2.休學人數-以「校」統計	StatUniversitySuspendStudent
-          學13-3.日間學士班以下本國籍休學學生後續狀態-以「校(含學制班別)」統計	StudbChineseDegreeSuspensionStatus
+          學13-2.休學人數-以「校」統計	StatUniversitySuspendStudent          
           學14-1.退學人數-以「系(所)」統計	StatDropOutStudent
           學14-2.退學人數-以「校」統計	StatUniversityDropOutStudent
 
@@ -107,9 +106,8 @@ namespace ExportExcel.Stage
             "StatUniversityRegistrationRate",
             "StatSuspendStudent",
             "StatUniversitySuspendStudent",
-            "StudbChineseDegreeSuspensionStatus",
             "StatDropOutStudent",
-            "StatUniversityDropOutStudent",         
+            "StatUniversityDropOutStudent",
             "StudbUniversityStudentSchoolAttendanceRate",
             "SirdGraudatedMasterAndDoctorateThesis", //2020 新表
 
@@ -161,12 +159,12 @@ namespace ExportExcel.Stage
                 unitKey = university.UNIVERSITY_KEY;
                 folder = university.STAT_UNIVERSITY_ID + "-" + university.UNIVERSITY_CHT_NAME;
 
-                writeLog.Log("第一階段表冊匯出...");
+                writeLog.Log("第一階段表冊匯出...", path);
                 FirstStageReportExport();
 
                 var zipPath = $@"{path}\{folder}";
-                writeLog.Log($"壓縮打包…{ university.UNIVERSITY_CHT_NAME}");
-                writeLog.Log($"壓縮路徑：{zipPath}");
+                writeLog.Log($"壓縮打包…{ university.UNIVERSITY_CHT_NAME}",path);
+                writeLog.Log($"壓縮路徑：{zipPath}", path);
                 Config.CreateZipFile(zipPath, university.UNIVERSITY_CHT_NAME);
             }
             writeLog.Log("壓縮完成");
