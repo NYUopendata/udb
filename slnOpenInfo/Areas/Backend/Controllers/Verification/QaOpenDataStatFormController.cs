@@ -19,6 +19,7 @@ using System.ComponentModel.Composition.Hosting;
 using IP_Web.Domain.Entities.Report;
 using IP_Web.Domain.Research.ServiceLayer.StatDefinition;
 using System.IO;
+using OpenData.ActionFilter;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
 {
@@ -188,11 +189,13 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             ViewData["Definition"] = result;
         }
 
+        [LogActionFilter(UserID = "DataValidation")]
         public ActionResult Download(string user, string fileType)
         {
             string fileName = $"{ user }.{fileType}";
             string filePath = Server.MapPath($"~/Download/University/{ user }.{fileType}");
             string contentType = "application/zip, application/octet-stream";
+            ViewData["fileName"] = $"{ user }.{ fileType}" ;
 
             if (!user.Equals(User.Identity.Name))
             {
