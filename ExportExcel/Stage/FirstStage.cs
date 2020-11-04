@@ -89,28 +89,28 @@ namespace ExportExcel.Stage
         {
             List<string> ReportList = new List<string>() {
              //學生
-            "StatStudent",
-            "StatUniversityStudent",
-            "StatGraduateStudent" ,
-            "StatUniversityGraduateStudent",
-            "SirdCollegeGrandPeople",
-            "StatOutlandStudent",
-            "StatForeignGraduateStudent108",
-            "StatUniversityForeignGraduateStudent108",
-            "StatForeignStudentGroupByIdentity",
-            "SirdContinuingEducationAndExchangeStudent108",
-            "SirdStudySituationInterscholastic",
-            "SirdStudySituationMinor",
-            "SirdStudySituationDoubleMajor",
-            "StatDepartmentRegistrationRate",
-            "StatSystemRegistrationRate",
-            "StatUniversityRegistrationRate",
-            "StatSuspendStudent",
-            "StatUniversitySuspendStudent",
-            "StudbChineseDegreeSuspensionStatus",
-            "StatDropOutStudent",
-            "StatUniversityDropOutStudent",         
-            "StudbUniversityStudentSchoolAttendanceRate",
+            //"StatStudent",
+            //"StatUniversityStudent",
+            //"StatGraduateStudent" ,
+            //"StatUniversityGraduateStudent",
+            //"SirdCollegeGrandPeople",
+            //"StatOutlandStudent",
+            //"StatForeignGraduateStudent108",
+            //"StatUniversityForeignGraduateStudent108",
+            //"StatForeignStudentGroupByIdentity",
+            //"SirdContinuingEducationAndExchangeStudent108",
+            //"SirdStudySituationInterscholastic",
+            //"SirdStudySituationMinor",
+            //"SirdStudySituationDoubleMajor",
+            //"StatDepartmentRegistrationRate",
+            //"StatSystemRegistrationRate",
+            //"StatUniversityRegistrationRate",
+            //"StatSuspendStudent",
+            //"StatUniversitySuspendStudent",
+            //"StudbChineseDegreeSuspensionStatus",
+            //"StatDropOutStudent",
+            //"StatUniversityDropOutStudent",         
+            //"StudbUniversityStudentSchoolAttendanceRate",
             "SirdGraudatedMasterAndDoctorateThesis", //2020 新表
 
 
@@ -161,12 +161,12 @@ namespace ExportExcel.Stage
                 unitKey = university.UNIVERSITY_KEY;
                 folder = university.STAT_UNIVERSITY_ID + "-" + university.UNIVERSITY_CHT_NAME;
 
-                writeLog.Log("第一階段表冊匯出...");
+                writeLog.Log("第一階段表冊匯出...", path);
                 FirstStageReportExport();
 
                 var zipPath = $@"{path}\{folder}";
-                writeLog.Log($"壓縮打包…{ university.UNIVERSITY_CHT_NAME}");
-                writeLog.Log($"壓縮路徑：{zipPath}");
+                writeLog.Log($"壓縮打包…{ university.UNIVERSITY_CHT_NAME}",path);
+                writeLog.Log($"壓縮路徑：{zipPath}", path);
                 Config.CreateZipFile(zipPath, university.UNIVERSITY_CHT_NAME);
             }
             writeLog.Log("壓縮完成");
