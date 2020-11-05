@@ -1,4 +1,5 @@
 ﻿using IP_Web.DataAccess.Heip;
+using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Student.ServiceLayer.ViewModel;
@@ -12,30 +13,35 @@ using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.Student.OpenData.Interface;
 using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
     public class StatDepartmentRegistrationRateService : ReadOnlyReportService<StatDepartmentRegistrationRateViewModel, OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW>, IStatDepartmentRegistrationRateService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
         public StatDepartmentRegistrationRateService(
             IStatDepartmentRegistrationRate statDepartmentRegistrationRate
-        , StatDepartmentRegistrationRateDefinitionCollection statDepartmentRegistrationRateDefinitionCollection
+            ,IReportDisplayFormService reportDisplayFormService
+            ,StatDepartmentRegistrationRateDefinitionCollection statDepartmentRegistrationRateDefinitionCollection
             ) : base(statDepartmentRegistrationRate, statDepartmentRegistrationRateDefinitionCollection)
         {
-        }
+            _reportDisplayFormService = reportDisplayFormService;
+        }   
 
         public override string[] ExportSheetHeader(string FormName,bool IsAuthenticated)
-        {           
-            return
-            new string[]  {FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "日間/進修", "學制班別"
-                    , "當學年度總量內核定新生招生名額(A)", "當學年度新生保留入學資格人數(B)","當學年度總量內新生招生核定名額之實際註冊人數(C)"
-                ,"當學年度新生註冊率(%)D=〔C/(A-B)〕＊100％","系所招生特色說明","招生特色說明資訊網" };
+        {
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x=>x.REPORT_ID.Equals(ServiceName)).Select(x=> x.SHEET_HEADER).ToList();
+            reportDisplayFormList.Insert(0, FormName);
+            return reportDisplayFormList.ToArray();
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "ISCED_ID", "ISCED_NAME", "DNS_NAME", "HEIP_SYSTEM_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT" };
-            return columnList;
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
+            
+            return reportDisplayFormList.ToArray();
         }
 
 

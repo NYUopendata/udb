@@ -49,6 +49,7 @@ namespace OpenData
             container.RegisterSingleton<IUniversitybyISCEDService, UniversitybyISCEDService>();
             container.RegisterType<IReportOperatorService, ReportOperatorService>(TypeLifetime.Scoped);
             container.RegisterType<IReportDisplayService, ReportDisplayService>(TypeLifetime.Scoped);
+            container.RegisterType<IReportDisplayFormService, ReportDisplayFormService>(TypeLifetime.Scoped);
             container.RegisterType<IPasswordGenerator, PasswordGenerator>(TypeLifetime.Scoped);
             container.RegisterType<ISysSequenceService, SysSequenceService>(TypeLifetime.Scoped);
 

@@ -7,6 +7,8 @@ using IP_Web.Domain.Student.OpenData;
 using IP_Web.Domain.Student.OpenData.Interface;
 using IP_Web.Domain.Student.ServiceLayer;
 using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
+using IP_Web.Service.ReportBase;
+using IP_Web.Service.ReportBase.Interface;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -482,10 +484,11 @@ namespace ExportExcel.Report
         public void StatDepartmentRegistrationRate()
         {
             ReportID = "StatDepartmentRegistrationRate";
-            IStatDepartmentRegistrationRate IServcie = new StatDepartmentRegistrationRate();
+            IStatDepartmentRegistrationRate IServcie = new StatDepartmentRegistrationRate();           
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             StatDepartmentRegistrationRateDefinitionCollection DefinitionCollection = new StatDepartmentRegistrationRateDefinitionCollection();
 
-            var DataService = new StatDepartmentRegistrationRateService(IServcie, DefinitionCollection);
+            var DataService = new StatDepartmentRegistrationRateService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 

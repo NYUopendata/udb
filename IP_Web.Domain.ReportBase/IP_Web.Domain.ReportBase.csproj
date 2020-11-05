@@ -46,11 +46,13 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Interface\IReportDisplayForm.cs" />
     <Compile Include="Interface\IReportDisplay.cs" />
     <Compile Include="Interface\IReportDisplayContact.cs" />
     <Compile Include="Interface\IReportImport.cs" />
     <Compile Include="Interface\IReportOperator.cs" />
     <Compile Include="Interface\IUniversity.cs" />
+    <Compile Include="ReportDisplayForm.cs" />
     <Compile Include="ReportDisplay.cs" />
     <Compile Include="ReportDisplayContact.cs" />
     <Compile Include="ReportGroups.cs" />

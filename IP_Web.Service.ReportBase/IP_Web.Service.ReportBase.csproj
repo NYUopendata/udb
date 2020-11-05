@@ -47,18 +47,21 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Interface\IReportDisplayCantactService.cs" />
+    <Compile Include="Interface\IReportDisplayFormService.cs" />
     <Compile Include="Interface\IReportDisplayService.cs" />
     <Compile Include="Interface\IReportGroupService.cs" />
     <Compile Include="Interface\IReportImportService.cs" />
     <Compile Include="Interface\IReportOperatorService.cs" />
     <Compile Include="PageParameter\ReportDisplayParameters.cs" />
     <Compile Include="ReportDisplayContactService.cs" />
+    <Compile Include="ReportDisplayFormService.cs" />
     <Compile Include="ReportDisplayService.cs" />
     <Compile Include="ReportImportService.cs" />
     <Compile Include="ReportOperatorService.cs" />
     <Compile Include="RptGeoupService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ViewModel\ReportDisplayContactViewModel.cs" />
+    <Compile Include="ViewModel\ReportDisplayFormViewModel.cs" />
     <Compile Include="ViewModel\ReportDisplayViewModel.cs" />
     <Compile Include="ViewModel\ReportImportViewModel.cs" />
     <Compile Include="ViewModel\ReportOperatorViewModel.cs" />
