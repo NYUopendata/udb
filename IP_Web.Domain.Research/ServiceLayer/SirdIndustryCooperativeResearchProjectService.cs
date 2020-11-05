@@ -25,7 +25,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
         {
         }
 
-        public override string[] ExportSheetHeader(string FormName)
+        public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
             return new string[]  { FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "專任教師數", "學校承接產學合作計畫經費小計", "政府部門資助"
                     , "企業部門資助", "其他單位資助","專任教師每師平均承接產學合作計畫經費" };

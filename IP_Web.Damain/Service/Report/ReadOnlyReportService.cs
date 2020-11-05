@@ -15,7 +15,7 @@ namespace IP_Web.Domain.Service.Report
     {
         public string ServiceName => GetType().Name.Replace("Service", "").Trim();
 
-        public abstract string[] ExportSheetHeader(string FormName);
+        public abstract string[] ExportSheetHeader(string FormName, bool IsAuthenticated);
 
         public abstract string ExportSheetFormName { get; }
         public abstract bool IsReportAuditOperator { get; }
@@ -58,7 +58,7 @@ namespace IP_Web.Domain.Service.Report
 
         public abstract bool IsReportAuditOperator { get; }
 
-        public abstract string[] ExportSheetHeader(string FormName);
+        public abstract string[] ExportSheetHeader(string FormName,bool IsAuthenticated);
 
         public abstract string ExportSheetFormName { get; }
 

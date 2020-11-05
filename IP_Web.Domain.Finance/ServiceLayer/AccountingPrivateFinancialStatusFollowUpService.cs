@@ -25,7 +25,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         {
         }
 
-        public override string[] ExportSheetHeader(string FormName)
+        public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
             return new string[] { FormName, "查核年度","設立別","學校類別" , "學校統計處代碼","學校名稱"
                         , "受查範圍(學年度)" , "未發現重大異常情形"

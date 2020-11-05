@@ -33,7 +33,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(string FormName)
+        public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
             return new string[]  { FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
 					/*, "展演活動辦理洲別"*/, "展演活動辦理國家(地區)區域別","展演活動數" };

@@ -21,7 +21,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         {
         }
 
-        public override string[] ExportSheetHeader(string FormName)
+        public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
             int Year = base.GetAllbyMemory(string.Format("{0}-{1}", "Audit", FormName), x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().Max();
             if (IsReportAuditOperator)

@@ -24,7 +24,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         {
         }
 
-        public override string[] ExportSheetHeader(string FormName)
+        public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
             return new string[] {FormName,"學年度", "學期", "設立別", "學校類別","學校統計處代碼", "學校名稱"
                         ,"小計","低收入戶學生","中低收入戶學生","身心障礙學生及身心障礙人士子女","特殊境遇家庭之子女","原住民學生"

@@ -63,6 +63,10 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         /// </summary>
         [Display(Name = "實際註冊人數")]
         public int D_7_COUNT { get; set; }
+
+        [Display(Name = "各學系境外(新生)學生實際註冊人數 (E)")]
+        public int FOREIGN_REGISTER_COUNT { get; set; }
+
         [Display(Name = "新生註冊率")]
         public decimal D_8_COUNT { get; set; }
 

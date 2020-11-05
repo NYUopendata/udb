@@ -25,7 +25,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
         {
         }
 
-        public override string[] ExportSheetHeader(string FormName)
+        public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
             return new string[]  { FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "專任教師數", "學校承接「學術研究」計畫經費(單位：元)-小計", "學校承接「學術研究」計畫經費(單位：元)-政府部門資助"
                     , "學校承接「學術研究」計畫經費(單位：元)-企業部門資助", "學校承接「學術研究」計畫經費(單位：元)-其他單位資助","學校承接「學術研究」計畫經費(單位：元)-學校自籌經費","專任教師每師平均-承接政府、企業及其他部門資助學術研究計畫經費(單位：元)","專任教師每師平均-承接學校自籌補助學術研究計畫經費(單位：元)" };

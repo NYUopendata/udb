@@ -228,7 +228,7 @@ namespace ExportExcel
         {
             IReportExport export = _reportService as IReportExport;
             StatisticalDefinition = export.ExportStatisticalDefinition(true);
-            SheetHeader = export.ExportSheetHeader(ReportName);
+            SheetHeader = export.ExportSheetHeader(ReportName,true);
             SheetColumn = export.ExportSheetColumn(true);
         }
     }

@@ -73,7 +73,7 @@ namespace OpenInfoIntegrationTest
             SirdCollegeGrandPeopleDefinitionCollection sirdCollegeGrandPeopleDefinitionCollection = new SirdCollegeGrandPeopleDefinitionCollection();
 
             //Act
-            var Actual = new SirdCollegeGrandPeopleService(sirdCollegeGrand, sirdCollegeGrandPeopleDefinitionCollection).ExportSheetHeader("");
+            var Actual = new SirdCollegeGrandPeopleService(sirdCollegeGrand, sirdCollegeGrandPeopleDefinitionCollection).ExportSheetHeader("",true);
 
             //Assert       
             for (int i = 0; i < checkdata.Count(); i++)

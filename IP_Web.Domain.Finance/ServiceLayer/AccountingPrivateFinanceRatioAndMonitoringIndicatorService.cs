@@ -21,7 +21,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         {
         }
 
-        public override string[] ExportSheetHeader(string FormName)
+        public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
             return new string[] { FormName, "學年度","設立別","學校類別" ,"學校統計處代碼", "學校名稱"
                 ,"營運能力-學雜費收入變動率燈號","營運能力-學雜費收入變動率(%)數值"

@@ -22,7 +22,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         {
         }
 
-        public override string[] ExportSheetHeader(string FormName)
+        public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
             return new string[]  {FormName, "學年度", "設立別", "學校類別", "學校名稱", "學院名稱", "學制班別",
                 "畢業總人數", "課程必修或畢業條件", "自主修讀", "無修讀",  "修習比率", "公開件數", "延後公開件數", "不公開件數", "延後及不公開比率",

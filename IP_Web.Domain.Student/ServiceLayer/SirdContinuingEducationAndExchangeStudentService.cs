@@ -24,7 +24,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         {
         }
 
-        public override string[] ExportSheetHeader(string FormName)
+        public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
             return new string[]  {FormName
                     ,"學年度","學期"

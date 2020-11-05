@@ -71,11 +71,27 @@
                         @*@Html.DisplayNameFor(model => model.Entity.D_7_COUNT)*@
                         總量內新生招生核定名額之實際註冊人數(C)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @*@Html.DisplayNameFor(model => model.Entity.D_8_COUNT)*@
-                        新生註冊率(%)<br />
-                        D=〔C/(A-B)〕＊100%
-                    </th>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <th class="text-center" style="vertical-align:middle">                           
+                           各學系境外(新生)學生實際註冊人數 (E)
+                        </th>
+                        <th class="text-center" style="vertical-align:middle">
+                            @*@Html.DisplayNameFor(model => model.Entity.D_8_COUNT)*@
+                            新生註冊率(%)<br />
+                            D=〔(C+E)/(A-B+E)〕＊100％
+                        </th>
+                    }
+                    else
+                    {
+                        <th class="text-center" style="vertical-align:middle">
+                            @*@Html.DisplayNameFor(model => model.Entity.D_8_COUNT)*@
+                            新生註冊率(%)<br />
+                            D=〔C/(A-B)〕＊100%
+                        </th>
+                    }
+
+
                     <th class="text-center" style="vertical-align:middle;width:60px">
                         @Html.DisplayNameFor(model => model.Entity.D_9_COUNT)
                     </th>
@@ -90,7 +106,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-center" colspan="13">無相關統計資料</td>
+                            <td class="text-center" colspan="14">無相關統計資料</td>
                         </tr>
                     }
                     else
@@ -128,6 +144,10 @@
                                 <td class="text-right">
                                     @Html.DisplayFor(modelItem => item.D_7_COUNT)
                                 </td>
+                                @if (User.Identity.IsAuthenticated)
+                                {
+                                    @Html.DisplayFor(modelItem => item.FOREIGN_REGISTER_COUNT)                                    
+                                }
                                 <td class="text-right">
                                     @*@String.Format("{0:#,##0.#####}", item.D_8_COUNT)*@
                                     @Html.DisplayFor(modelItem => item.D_8_COUNT)

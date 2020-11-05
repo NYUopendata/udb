@@ -40,7 +40,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(string FormName)
+        public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
             return new string[]  { FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
                         , "政府部門-產學合作計畫", "政府部門-委訓計畫"

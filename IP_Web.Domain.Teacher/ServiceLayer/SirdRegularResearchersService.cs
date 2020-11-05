@@ -51,7 +51,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             return arStats_Items;
         }
 
-        public override string[] ExportSheetHeader(string FormName)
+        public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
             return new string[]  { FormName, "學年度", "學期", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "單位名稱", "國籍/地區別"
             , "等級", "有支領彈性薪資之專任研究人員及博士後研究人員數-男", "有支領彈性薪資之專任研究人員及博士後研究人員數-女"

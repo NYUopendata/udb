@@ -10,7 +10,7 @@ namespace IP_Web.Domain.Service.Interface
     {
         string[] ExportStatisticalDefinition(bool IsAuthenticated);
 
-        string[] ExportSheetHeader(string FormName);
+        string[] ExportSheetHeader(string FormName, bool IsAuthenticated);
 
         string[] ExportSheetColumn(bool IsAuthenticated);
 

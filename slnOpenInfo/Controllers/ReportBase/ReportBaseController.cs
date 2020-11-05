@@ -43,7 +43,7 @@ namespace OpenData.Controllers.ReportBase
         /// <summary>
         /// 匯出檔案表頭
         /// </summary>
-        public string[] SheetHeader => ReportExport.ExportSheetHeader(FormName);
+        public string[] SheetHeader => ReportExport.ExportSheetHeader(FormName, User.Identity.IsAuthenticated);
 
         /// <summary>
         /// 匯出檔案欄位

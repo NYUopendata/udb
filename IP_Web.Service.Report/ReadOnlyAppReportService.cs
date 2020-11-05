@@ -22,7 +22,7 @@ namespace IP_Web.Service.Report
         private IReportDisplayService _ReportDisplay;
         public string ServiceName => _ReportBaseSetting.ServiceName;
 
-        public string[] ExportSheetHeader(string FormName) => _IReportExport.ExportSheetHeader(ExportSheetFormName);
+        public string[] ExportSheetHeader(string FormName, bool IsAuthenticated) => _IReportExport.ExportSheetHeader(ExportSheetFormName,true);
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated) => _IReportExport.ExportStatisticalDefinition(true);
 

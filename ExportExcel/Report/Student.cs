@@ -57,7 +57,7 @@ namespace ExportExcel.Report
             ReportName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault();
             TableName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_DESC).FirstOrDefault();
             StatisticalDefinition = export.ExportStatisticalDefinition(true);
-            SheetHeader = export.ExportSheetHeader(ReportName);
+            SheetHeader = export.ExportSheetHeader(ReportName,true);
             SheetColumn = export.ExportSheetColumn(true);
             
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("geust");
@@ -182,7 +182,7 @@ namespace ExportExcel.Report
             ReportName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault();
 
             StatisticalDefinition = DataService.ExportStatisticalDefinition(true);
-            SheetHeader = DataService.ExportSheetHeader(ReportName);
+            SheetHeader = DataService.ExportSheetHeader(ReportName,true);
             SheetColumn = DataService.ExportSheetColumn(true);
 
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("geust");
