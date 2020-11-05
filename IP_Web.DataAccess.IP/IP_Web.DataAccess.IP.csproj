@@ -160,6 +160,9 @@
     <Compile Include="SBR_REPORT_DISPLAY_CONTACT_LOG.cs">
       <DependentUpon>IP.tt</DependentUpon>
     </Compile>
+    <Compile Include="SBR_REPORT_DISPLAY_FORM.cs">
+      <DependentUpon>IP.tt</DependentUpon>
+    </Compile>
     <Compile Include="SBR_REPORT_DISPLAY_LOG.cs">
       <DependentUpon>IP.tt</DependentUpon>
     </Compile>
