@@ -7,5 +7,6 @@ namespace IP_Web.Domain.Student.ServiceLayer.PageParameter
 {
     public class SirdGraudatedMasterAndDoctorateThesisParameterRequest : OpenDataParameterRequest
     {
+        public string CollegeName { get; set; }
     }
 }
