@@ -399,6 +399,7 @@
           <Property Name="SHEET_SEQ" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" />
           <Property Name="TRX_DATE" Type="varchar" MaxLength="19" />
+          <Property Name="STATUS" Type="varchar" MaxLength="20" />
         </EntityType>
         <EntityType Name="SBR_REPORT_DISPLAY_LOG">
           <Key>
@@ -2545,7 +2546,8 @@
     [SBR_REPORT_DISPLAY_FORM].[SHEET_HEADER] AS [SHEET_HEADER], 
     [SBR_REPORT_DISPLAY_FORM].[SHEET_SEQ] AS [SHEET_SEQ], 
     [SBR_REPORT_DISPLAY_FORM].[ACTIVE] AS [ACTIVE], 
-    [SBR_REPORT_DISPLAY_FORM].[TRX_DATE] AS [TRX_DATE]
+    [SBR_REPORT_DISPLAY_FORM].[TRX_DATE] AS [TRX_DATE], 
+    [SBR_REPORT_DISPLAY_FORM].[STATUS] AS [STATUS]
     FROM [dbo].[SBR_REPORT_DISPLAY_FORM] AS [SBR_REPORT_DISPLAY_FORM]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="STAT_ISCED" EntityType="Self.STAT_ISCED" store:Type="Tables" store:Schema="dbo">
@@ -5199,6 +5201,7 @@
           <Property Name="SHEET_SEQ" Type="Int32" />
           <Property Name="ACTIVE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="TRX_DATE" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="STATUS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -7648,6 +7651,7 @@
           <EntitySetMapping Name="SBR_REPORT_DISPLAY_FORM">
             <EntityTypeMapping TypeName="IPModel.SBR_REPORT_DISPLAY_FORM">
               <MappingFragment StoreEntitySet="SBR_REPORT_DISPLAY_FORM">
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
                 <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
                 <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
                 <ScalarProperty Name="SHEET_SEQ" ColumnName="SHEET_SEQ" />

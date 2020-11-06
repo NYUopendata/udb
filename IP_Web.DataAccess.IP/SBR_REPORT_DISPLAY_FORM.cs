@@ -23,5 +23,6 @@ namespace IP_Web.DataAccess.IP
         public Nullable<int> SHEET_SEQ { get; set; }
         public string ACTIVE { get; set; }
         public string TRX_DATE { get; set; }
+        public string STATUS { get; set; }
     }
 }

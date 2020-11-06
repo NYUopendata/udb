@@ -57,6 +57,7 @@ namespace IP_Web.Service.ReportBase
                                  SHEET_HEADER = ReportDisplayForm.SHEET_HEADER,
                                  SHEET_SEQ = (int)ReportDisplayForm.SHEET_SEQ,
                                  ACTIVE = ReportDisplayForm.ACTIVE,
+                                 STATUS= ReportDisplayForm.STATUS,
                              }).AsNoTracking();
                 resultTable = query.ToList();
                 db.Dispose();
