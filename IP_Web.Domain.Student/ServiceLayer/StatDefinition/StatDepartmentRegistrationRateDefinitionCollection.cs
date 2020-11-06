@@ -56,13 +56,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
 
         }
 
-        protected IStatDefinition TestNewStudentRegisterQuota
-        {
-            get {
-                NewStudentRegistrationQuota.Content = "係指經教育部總量內核定當學年度各科系所【新生招生名額】，不包括各類外加名額及各類擴充名額。";
-                return NewStudentRegistrationQuota;
-            }
-        }
+        protected IStatDefinition TestNewStudentRegisterQuota => new OpenDataDefinition().BuildRootNode(800, DefinitionNodeType.Root, "當學年度總量內核定新生招生名額(A)：", "係指經教育部總量內核定當學年度各科系所【新生招生名額】，不包括各類外加名額及各類擴充名額。");
 
         protected IStatDefinition TestNewStudentActualRegisterQuota => NewStudentActualRegistrationQuota
                .AddSubDefinition(1201, DefinitionNodeType.Sub, "3.	109學年實際註冊人數含資通訊擴充名額之實際註冊人數。");
@@ -80,10 +74,10 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSubDefinition(1401, DefinitionNodeType.Sub, "2.	109學年新生註冊率：係指學校【新生實際註冊人數(含資通訊擴充，不含各類外加名額人數、保留入學資格者及退學者)+境外生實際註冊人數(D)／核定招生名額(不含各類外加名額人數、保留入學資格人數)+境外生實際註冊人數(D)】；另不論分組或分部資料，均合併計算。")
                 .AddSubDefinition(1500, DefinitionNodeType.Sub, "3.  若學校因「增額錄取」或「資通訊擴充」等因素造成學校實際註冊人數高於核定招生名額，其註冊率超過100％者，將以100％呈現。");
 
-        protected IStatDefinition TestComment
-            {
-                get{ Comment.AddSubDefinition(1901, DefinitionNodeType.Sub, "3.	本表自109學年各學系新生註冊率納入實際註冊之境外新生人數進行統計計算。");return Comment; }
-            }
+        protected IStatDefinition TestComment => new OpenDataDefinition().BuildRootNode(1700, DefinitionNodeType.Root, "備註：", "")
+                .AddSubDefinition(1800, DefinitionNodeType.Sub, "1.	本表104學年度前以【各校日間部各學制之系科所】為公開對象；105學年度起將調整為【各校各學制之系科所】及【各校各學制】為公開對象。")
+                .AddSubDefinition(1900, DefinitionNodeType.Sub, "2.  103學年度技專校院部分系科所開放高中生申請入學，系統分別計算2種註冊率，1為不含高中生申請入學，2僅含高中生申請入學；104學年度起將不再呈現僅含高中生申請入學之註冊率；105學年度技專校院增納「附設進修學院」及「附設進修專校」註冊情形。")
+                .AddSubDefinition(1901, DefinitionNodeType.Sub, "3.	本表自109學年各學系新生註冊率納入實際註冊之境外新生人數進行統計計算。");       
 
         private List<IStatDefinition> CreateTestVersionDefinition()
         {
