@@ -55,12 +55,25 @@
                         在學學生數
                     </th>
 
-                    <th class="text-center" colspan="15" style="vertical-align:middle">
-                        學期內新辦理休學人數
-                    </th>
-                    <th class="text-center" colspan="15" style="vertical-align:middle">
-                        至學期底總休學人數
-                    </th>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <th class="text-center" colspan="16" style="vertical-align:middle">
+                            學期內新辦理休學人數
+                        </th>
+                        <th class="text-center" colspan="16" style="vertical-align:middle">
+                            截至學期底休學人數
+                        </th>
+                    }
+                    else
+                    {
+                        <th class="text-center" colspan="15" style="vertical-align:middle">
+                            學期內新辦理休學人數
+                        </th>
+                        <th class="text-center" colspan="15" style="vertical-align:middle">
+                            截至學期底休學人數
+                        </th>
+                    }
+
                 </tr>
                 @*小計	男	女*@
                 <tr>
@@ -108,6 +121,13 @@
                         @Html.DisplayNameFor(model => model.Entity.D_31_COUNT)
                     </th>
 
+                       @if (User.Identity.IsAuthenticated)
+                    {                        
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_38_COUNT)
+                    </th>
+                    } 
+
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_16_COUNT)
                     </th>
@@ -154,6 +174,13 @@
                         @Html.DisplayNameFor(model => model.Entity.D_37_COUNT)
                     </th>
 
+                    @if (User.Identity.IsAuthenticated)
+                    {                        
+                    <th class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_39_COUNT)
+                    </th>
+                    }                  
+
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_25_COUNT)
                     </th>
@@ -164,9 +191,17 @@
                 {
                     if (Model.DataList.Count() == 0)
                     {
-                        <tr role="row">
-                            <td class="text-center" colspan="39">無相關統計資料</td>
-                        </tr>
+                <tr role="row">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <td class="text-center" colspan="41">無相關統計資料</td>
+                    }
+                    else
+                    {
+                        <td class="text-center" colspan="39">無相關統計資料</td>
+                    }
+
+                </tr>
                     }
                     else
                     {
@@ -252,6 +287,12 @@
                                 <td class="text-right">
                                     @String.Format("{0:#,##0}", item.D_31_COUNT)
                                 </td>
+                                  @if (User.Identity.IsAuthenticated)
+                                {
+                                    <td class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_38_COUNT)                                    
+                                    </td>
+                                }
 
                                 <td class="text-right">
                                     @String.Format("{0:#,##0}", item.D_16_COUNT)
@@ -307,6 +348,12 @@
                                 <td class="text-right">
                                     @String.Format("{0:#,##0}", item.D_37_COUNT)
                                 </td>
+                                @if (User.Identity.IsAuthenticated)
+                                {
+                                    <td class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_39_COUNT)                                    
+                                    </td>
+                                }
 
                                 <td class="text-right">
                                     @String.Format("{0:#,##0}", item.D_25_COUNT)

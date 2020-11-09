@@ -56,7 +56,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         /// <summary>
         /// 學期內新辦理休學人數-因病
         /// </summary>
-        [Display(Name = "因病")]
+        [Display(Name = "因傷病")]
         public int D_9_COUNT { get; set; }
         /// <summary>
         /// 學期內新辦理休學人數-因經濟困難
@@ -138,7 +138,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         /// <summary>
         /// 至學期底總休學人數-因病
         /// </summary>
-        [Display(Name = "因病")]
+        [Display(Name = "因傷病")]
         public int D_18_COUNT { get; set; }
         /// <summary>
         /// 至學期底總休學人數-因經濟困難
@@ -212,9 +212,20 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 		[Display(Name = "因考試訓練")]
 		public string D_37_COUNT { get; set; }
 
+        /// <summary>
+		/// 至學期底總休學人數-因考試訓練
+		/// </summary>
+		[Display(Name = "因逾期未註冊、繳費、選課")]
+        public string D_38_COUNT { get; set; }
+
+        /// <summary>
+		/// 至學期底總休學人數-因考試訓練
+		/// </summary>
+		[Display(Name = "因逾期未註冊、繳費、選課")]
+        public string D_39_COUNT { get; set; }
 
 
-		[Display(Name = "有效資料")]
+        [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
         [Display(Name = "排序")]
         public int SORTING_CODE { get; set; }

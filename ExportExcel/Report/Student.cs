@@ -603,8 +603,8 @@ namespace ExportExcel.Report
             ReportID = "StatSuspendStudent";
             IStatSuspendStudent IServcie = new StatSuspendStudent();
             StatSuspendStudentDefinitionCollection DefinitionCollection = new StatSuspendStudentDefinitionCollection();
-
-            var DataService = new StatSuspendStudentService(IServcie, DefinitionCollection);
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+            var DataService = new StatSuspendStudentService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 

@@ -39,6 +39,6 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<int> SORTING_CODE { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
-        public Nullable<int> FOREIGN_REGISTER_COUNT { get; set; }
+        public int FOREIGN_REGISTER_COUNT { get; set; }
     }
 }
