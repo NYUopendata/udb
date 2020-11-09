@@ -261,7 +261,11 @@ namespace ImportExcel.OpenData.Student
             }
             if (headerValue.Trim() == "學籍分組")
             {
-                objRequirement.DEPARTMENT_GROUP = cellValue.ToString();
+                if (string.IsNullOrEmpty(cellValue.ToString()))
+                    objRequirement.DEPARTMENT_GROUP = "-";
+                else
+                    objRequirement.DEPARTMENT_GROUP = cellValue.ToString();
+
             }
 
             //類別 國別代碼    國別名稱
