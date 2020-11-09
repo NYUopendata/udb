@@ -102,15 +102,15 @@ namespace ImportExcel.OpenData
 
         private void SetOrganizeData(SIRD_INTELLECTUAL_PROPERTY_STATISTICS objRequirement,IReadOnlyCollection<SIRD_INTELLECTUAL_PROPERTY_STATISTICS> requirementList,string organize, string cellvalue)
         {
-            Console.WriteLine($"年度：{objRequirement.YEAR},學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},方式：{objRequirement.Kind},單位：{organize},欄位值：{cellvalue},執行中");
+            //Console.WriteLine($"年度：{objRequirement.YEAR},學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},方式：{objRequirement.Kind},單位：{organize},欄位值：{cellvalue},執行中");
             bool OtherDataisExist = requirementList.Any(x => x.UNIVERSITY_ID == objRequirement.UNIVERSITY_ID && x.KindId == "Other");
             string itemType = string.Empty;
             if (objRequirement.Kind == "其他項目說明"|| objRequirement.Kind == "其他-項目說明")
                 itemType = "otherComment";
             if (objRequirement.Kind == "其他項目金額"|| objRequirement.Kind == "其他-合計金額")
                 itemType = "otherDollar";
-                switch (itemType)
-                {
+            switch (itemType)
+            {
                     case "otherComment":
                         if(OtherDataisExist)
                             requirementList.Where(x => x.UNIVERSITY_ID == objRequirement.UNIVERSITY_ID && x.KindId == "Other").FirstOrDefault().SetComment(organize, cellvalue);
@@ -126,7 +126,7 @@ namespace ImportExcel.OpenData
                     default:
                         objRequirement.AddOrganize(organize, decimal.Parse(cellvalue));
                         break;
-                }
+            }
         }
 
         public bool StudentImport(ISheet Sheet)
@@ -134,7 +134,6 @@ namespace ImportExcel.OpenData
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            List<SIRD_INTELLECTUAL_PROPERTY_STATISTICS> requirementList = new List<SIRD_INTELLECTUAL_PROPERTY_STATISTICS>();
             while (rows.MoveNext())
             {
                 //DataRow dr = dt.NewRow();
@@ -247,9 +246,9 @@ namespace ImportExcel.OpenData
                 #endregion Cell填值
                 report.AddDataRow(objRequirement);
             }
-            if(report.DataList.Where(x=>x.Kind == "Other").Any(x =>x.OrganizeList.Any(other=> other.DOLLAR>0 && (other.Comment=="-" || string.IsNullOrEmpty(other.Comment)))))
+            if(report.DataList.Where(x=>x.KindId == "Other").Any(x =>x.OrganizeList.Any(other=> other.DOLLAR>0 && (other.Comment=="-" || string.IsNullOrEmpty(other.Comment)))))
             {
-                IEnumerable<SIRD_INTELLECTUAL_PROPERTY_STATISTICS> selectedData = report.DataList.Where(x => x.Kind == "Other").Where(x => x.OrganizeList.Any(other => other.DOLLAR > 0 && (other.Comment == "-" || string.IsNullOrEmpty(other.Comment))));
+                IEnumerable<SIRD_INTELLECTUAL_PROPERTY_STATISTICS> selectedData = report.DataList.Where(x => x.KindId == "Other").Where(x => x.OrganizeList.Any(other => other.DOLLAR > 0 && (other.Comment == "-" || string.IsNullOrEmpty(other.Comment))));
                 foreach(var item in selectedData)
                 {
                     Console.WriteLine($"年度：{item.YEAR},學校代碼：{item.UNIVERSITY_ID},學校名稱：{item.UniversityName},方式{item.Kind},其他合計金,錯誤原因：{"其他合計金額大於0時其他項目說明不可空白"}");
@@ -257,7 +256,7 @@ namespace ImportExcel.OpenData
             }
             var stocks = report.DataList.Where(x => x.KindId == "Shares")
                 .Join(
-                    requirementList.Where(x => x.KindId == "Price of shares"),
+                    report.DataList.Where(x => x.KindId == "Price of shares"),
                     share => share.UNIVERSITY_KEY, 
                     price => price.UNIVERSITY_KEY, 
                     (share, price) => 
@@ -310,7 +309,7 @@ namespace ImportExcel.OpenData
                     dr["KIND"] = data.KindId;
                     dr["ORGANIZE"] = item.ORGANIZE;
                     dr["DOLLAR"] = item.DOLLAR;
-                    dr["COMMENT"] = item.Comment;
+                    dr["COMMENT"] = item.Comment??"-";
                     dr["HAVE_DATA"] = Public.YN.Y.ToString();
                     dr["ACTIVE"] = Public.YN.N.ToString();
                     dr["TRX_DATE"] = IPEntities.GetSysDateTime();
