@@ -722,7 +722,7 @@ key
                 dr["BIRTH_DATE"] = data.BIRTH_DATE;
                 dr["NATION"] = data.NATION;
                 dr["POSITION"] = data.POSITION;
-                dr["ISCED_ID"] = data.ISCED_ID;
+                dr["ISCED_ID"] = data.ISCED_ID ?? "-" ;
                 dr["EXTERNAL_DEPARTMENT_ID"] = data.EXTERNAL_DEPARTMENT_ID ?? "N";
                 dr["HOST_HIRES_ID"] = data.HOST_HIRES_ID;
                 dr["HOST_HIRES"] = data.HOST_HIRES;
