@@ -33,7 +33,7 @@ namespace ImportExcel.OpenData
         public Dictionary<string, string> DynamicArgList;
         private XSSFWorkbook workbook;
         private ISheet ISheet;
-        private SirdIntellectualPropertyStatisticsReport report;
+        private SirdIntellectualPropertyOperationReport report;
         public FrmSirdIntellectualProperty()
         {
             InitializeComponent();
@@ -53,7 +53,6 @@ namespace ImportExcel.OpenData
                 DataSource = "TVEDB";
             if (FileName.Contains("統計處"))
                 DataSource = "STAT";
-            report = new SirdIntellectualPropertyStatisticsReport();
             return true;
         }
 
@@ -136,7 +135,7 @@ namespace ImportExcel.OpenData
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
             string[] contentHeader = iheaderRow.Cells.Select(x => x.StringCellValue).ToArray();
-            SirdIntellectualPropertyOperationReport report = new SirdIntellectualPropertyOperationReport();
+            report = new SirdIntellectualPropertyOperationReport();
             report.GetContentHeader(contentHeader);
             while (rows.MoveNext())
             {
