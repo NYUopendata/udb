@@ -125,6 +125,10 @@ namespace ImportExcel.OpenData
                         objRequirement.UNIVERSITY_ID = cellValue.ToString().PadLeft(4, '0');
                         objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID.ToString());
                     }
+                    if (HeaderValue == "學校名稱")
+                    {
+                        objRequirement.UniversityName = cellValue.ToString();
+                    }
                     //FUND_CATEGORY
                     //G:政府部分資助
                     //E: 企業部門資助
@@ -147,60 +151,42 @@ namespace ImportExcel.OpenData
                     //政府部門資助其他計畫
                     if (HeaderValue.Trim() == "全校總經費")
                     {
-                        decimal count = 0;
-                        count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.DetailProject.Add(new ResearchProject { FUND_CATEGORY = "T", PROJECT_CATEGORY = "N", NT = Math.Round(count, 0, MidpointRounding.AwayFromZero) });
+                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
                     }
                     if (HeaderValue.Trim() == "政府部門資助產學合作計畫")
                     {
-                        decimal.TryParse(cellValue.ToString(), out decimal count);
-                        count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.DetailProject.Add(new ResearchProject { FUND_CATEGORY = "G", PROJECT_CATEGORY = "A", NT = Math.Round(count, 0, MidpointRounding.AwayFromZero) });
+                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
                     }
                     if (HeaderValue.Trim() == "政府部門資助產學合作基礎/環境建構之補助計畫")
                     {
-                        decimal count = 0;
-                        count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.DetailProject.Add(new ResearchProject { FUND_CATEGORY = "G", PROJECT_CATEGORY = "B", NT = Math.Round(count, 0, MidpointRounding.AwayFromZero) });
+                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
                     }
                     if (HeaderValue.Trim() == "政府部門資助學術研究計畫")
                     {
-                        decimal count = 0;
-                        count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.DetailProject.Add(new ResearchProject { FUND_CATEGORY = "G", PROJECT_CATEGORY = "C", NT = Math.Round(count, 0, MidpointRounding.AwayFromZero) });
+                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
                     }
                     if (HeaderValue.Trim() == "政府部門資助委訓計畫")
                     {
-                        decimal count = 0;
-                        count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.DetailProject.Add(new ResearchProject { FUND_CATEGORY = "G", PROJECT_CATEGORY = "D", NT = Math.Round(count, 0, MidpointRounding.AwayFromZero) });
+                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
                     }
                     if (HeaderValue.Trim() == "政府部門資助其他計畫")
                     {
-                        decimal count = 0;
-                        count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.DetailProject.Add(new ResearchProject { FUND_CATEGORY = "G", PROJECT_CATEGORY = "E1", NT = Math.Round(count, 0, MidpointRounding.AwayFromZero) });
+                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
                     }
                     //企業部門資助產學合作計畫
                     //企業部門資助產學合作基礎/環境建構之補助計畫
                     //企業部門資助委訓計畫
                     if (HeaderValue.Trim() == "企業部門資助產學合作計畫")
                     {
-                        decimal count = 0;
-                        count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.DetailProject.Add(new ResearchProject { FUND_CATEGORY = "E", PROJECT_CATEGORY = "A", NT = Math.Round(count, 0, MidpointRounding.AwayFromZero) });
+                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
                     }
                     if (HeaderValue.Trim() == "企業部門資助產學合作基礎/環境建構之補助計畫")
                     {
-                        decimal count = 0;
-                        count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.DetailProject.Add(new ResearchProject { FUND_CATEGORY = "E", PROJECT_CATEGORY = "B", NT = Math.Round(count, 0, MidpointRounding.AwayFromZero) });
+                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
                     }
                     if (HeaderValue.Trim() == "企業部門資助委訓計畫")
                     {
-                        decimal count = 0;
-                        count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.DetailProject.Add(new ResearchProject { FUND_CATEGORY = "E", PROJECT_CATEGORY = "D", NT = Math.Round(count, 0, MidpointRounding.AwayFromZero) });
+                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
                     }
 
                     //其他單位資助產學合作計畫
@@ -208,26 +194,27 @@ namespace ImportExcel.OpenData
                     //其他單位資助委訓計畫
                     if (HeaderValue.Trim() == "其他單位資助產學合作計畫")
                     {
-                        decimal count = 0;
-                        count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.DetailProject.Add(new ResearchProject { FUND_CATEGORY = "O", PROJECT_CATEGORY = "A", NT = Math.Round(count, 0, MidpointRounding.AwayFromZero) });
+                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
                     }
                     if (HeaderValue.Trim() == "其他單位資助產學合作基礎/環境建構之補助計畫")
                     {
-                        decimal count = 0;
-                        count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.DetailProject.Add(new ResearchProject { FUND_CATEGORY = "O", PROJECT_CATEGORY = "B", NT = Math.Round(count, 0, MidpointRounding.AwayFromZero) });
+                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
                     }
                     if (HeaderValue.Trim() == "其他單位資助委訓計畫")
                     {
-                        decimal count = 0;
-                        count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.DetailProject.Add(new ResearchProject { FUND_CATEGORY = "O", PROJECT_CATEGORY = "D", NT = Math.Round(count, 0, MidpointRounding.AwayFromZero) });
+                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
                     }
                 }
 
                 #endregion Cell填值
-
+                var negativeNumberData = objRequirement.DetailProject.Where(XmlReadMode => XmlReadMode.NT < 0).ToList();
+                if (negativeNumberData.Count>0)
+                {
+                    foreach(var error in negativeNumberData)
+                    {
+                        Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},資助單位與計畫類型：{error.FundCategroy},,金額：{error.NT}");
+                    }
+                }
                 requirementList.Add(objRequirement);
             }
             Execute(requirementList);
@@ -260,8 +247,8 @@ key
 , obj.DATA_SOURCE
 , obj.YEAR
 , obj.UNIVERSITY_KEY
-, detial.FUND_CATEGORY
-, detial.PROJECT_CATEGORY
+, detial.FundCategoryId
+, detial.ProjectCategoryId
 , detial.NT
 , 'Y'
 , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
