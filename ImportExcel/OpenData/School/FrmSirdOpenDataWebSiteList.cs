@@ -182,7 +182,7 @@ namespace ImportExcel.OpenData.School
         {
             dataList.ToList().ForEach(x => x.DataSource = DataSource);
             List<string> lstsql = new List<string>();
-            int dataRowCount = dataList.FirstOrDefault().WebSiteList.Count();
+            int dataRowCount = dataList.Max(x => x.WebSiteList.Count());
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
             int i = 0;
             DataTable insertDataTable = Data();
