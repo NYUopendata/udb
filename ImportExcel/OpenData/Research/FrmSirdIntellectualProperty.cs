@@ -146,7 +146,7 @@ namespace ImportExcel.OpenData
 
                 #region Cell填值
                 string[] contentValue = row.Cells.Select(x => x.StringCellValue).ToArray();
-                report.CreateData(contentHeader, contentValue);
+                report.CreateDataFormFile(contentHeader, contentValue);
                 //    ///科技部	經濟部	農委會	內政部	衛生福利部	原子能委員會	勞動部	中研院	故宮博物院	其他部會	不須繳交科發基金之金額
                 //    ///A:科技部
                 //    //B: 經濟部

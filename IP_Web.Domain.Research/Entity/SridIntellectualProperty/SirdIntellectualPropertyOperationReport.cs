@@ -53,7 +53,7 @@ namespace IP_Web.Domain.Research.Entity.SridIntellectualProperty
             return contentHeader.ToArray();
         }
 
-        public void CreateData(string[] contentHeaders,string[] columnValues)
+        public void CreateDataFormFile(string[] contentHeaders,string[] columnValues)
         {
             string[] headers = GetContentHeader(contentHeaders);
             SirdIntellectualPropertyOperation data = new SirdIntellectualPropertyOperation(
@@ -72,13 +72,13 @@ namespace IP_Web.Domain.Research.Entity.SridIntellectualProperty
             foreach (string header in OptionalHeaders)
             {
                 string colValue = columnValues[Array.IndexOf(OptionalHeaders, header) + RequireHeaders.Length].Trim();
-                CreateOrganize(data, otherDataisExist, itemType, header, colValue);
+                CreateOrganizeFormFile(data, otherDataisExist, itemType, header, colValue);
             }
             if(!otherDataisExist)
                 _dataList.Add(data);
         }
 
-        private SirdIntellectualPropertyOperation CreateOrganize(SirdIntellectualPropertyOperation entity,bool otherDataIsExist,string itemType,string organize,string value)
+        private SirdIntellectualPropertyOperation CreateOrganizeFormFile(SirdIntellectualPropertyOperation entity,bool otherDataIsExist,string itemType,string organize,string value)
         {
             switch (itemType)
             {

@@ -270,7 +270,6 @@
     <Compile Include="OpenDataInputModel\Student\SirdStudentOutSideSchoolTraining.cs" />
     <Compile Include="OpenDataInputModel\Student\SIRD_DELAY_GRADUATION_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\School\SIRD_GRADUATE_CREDIT_STRUCTURE.cs" />
-    <Compile Include="OpenDataInputModel\Research\SIRD_INTELLECTUAL_PROPERTY_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\Student\SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION.cs" />
     <Compile Include="OpenDataInputModel\Research\SIRD_RESEARCH_AUTHORIZATION_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\Research\SIRD_TEACHER_RESEARCH_SPONSOR.cs" />
