@@ -29,15 +29,34 @@ namespace ImportExcel.OpenDataInputModel.Student
 
         public string Grouping { get; set; }
 
-        public List<SirdGraudatedMasterAndDoctorateThesisDetail> GraudatedMasterAndDoctorateThesisDetailList { get; set; }
+        public IReadOnlyCollection<SirdGraudatedMasterAndDoctorateThesisDetail> GraudatedMasterAndDoctorateThesisDetailList => _GraudatedMasterAndDoctorateThesisDetailList;
+
+        private List<SirdGraudatedMasterAndDoctorateThesisDetail> _GraudatedMasterAndDoctorateThesisDetailList { get; set; }
+
+        public SirdGraudatedMasterAndDoctorateThesisMaster()
+        {
+            _GraudatedMasterAndDoctorateThesisDetailList = new List<SirdGraudatedMasterAndDoctorateThesisDetail>();
+        }
 
         public void AddThesisDetail(string dataType,string dataItem,string cellValue)
         {
             decimal graduateCount;
+            bool alreadyCalc = false;
+            if (cellValue.Contains("%"))
+            {
+                cellValue = cellValue.Substring(0, cellValue.IndexOf("%"));
+                alreadyCalc = true;
+            }
+
             decimal.TryParse(cellValue, out graduateCount);
-            if (GraudatedMasterAndDoctorateThesisDetailList.Any(x => x.DataType.Equals(dataType) && x.DataItem.Equals(dataItem)))
-                GraudatedMasterAndDoctorateThesisDetailList.Add(new SirdGraudatedMasterAndDoctorateThesisDetail
+            string[] percentCol = { "B","D","H"};
+            if (!_GraudatedMasterAndDoctorateThesisDetailList.Any(x => x.DataType.Equals(dataType) && x.DataItem.Equals(dataItem)))
+            {
+                if(percentCol .Contains(dataItem))
+                    graduateCount = alreadyCalc == true ? graduateCount : graduateCount *= 100;
+                _GraudatedMasterAndDoctorateThesisDetailList.Add(new SirdGraudatedMasterAndDoctorateThesisDetail
                 { DataType = dataType, DataItem = dataItem, Value = graduateCount });
+            }
         }
     }
 

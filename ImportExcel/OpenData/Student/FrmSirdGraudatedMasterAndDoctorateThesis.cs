@@ -73,7 +73,7 @@ namespace ImportExcel.OpenData.Student
                 masterdr["DepartmentId"] = data.DepartmentId;
                 masterdr["DepartmentName"] = data.DepartmentName;
                 masterdr["EduSystemId"] = data.EduSystemId;
-                masterdr["Grouping"] = data.Grouping;
+                masterdr["Grouping"] = data.Grouping ==null ?"-": data.Grouping;
                 masterdr["HAVE_DATA"] = Public.YN.Y.ToString();
                 masterdr["ACTIVE"] = Public.YN.N.ToString();
                 masterdr["TRX_DATE"] = IPEntities.GetSysDateTime();
@@ -184,6 +184,11 @@ namespace ImportExcel.OpenData.Student
                         objRequirement.UniversityKey = Public.GetUniversityKey(objRequirement.UniversityId.ToString());
                         continue;
                     }
+                    if (HeaderValue.Trim() == "學院名稱")
+                    {
+                        objRequirement.CollegeName = cellValue.ToString();
+                        continue;
+                    }
                     if (HeaderValue.Trim() == "學系代碼")
                     {
                         objRequirement.DepartmentId = cellValue.ToString();
@@ -199,6 +204,12 @@ namespace ImportExcel.OpenData.Student
                         objRequirement.EduSystemId = Public.GetSchoolSystembyID(cellValue); ;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學制名稱"))
                         objRequirement.EduSystemId = Public.GetSchoolSystembyName(cellValue);
+
+                    if (HeaderValue.Trim() == "學籍分組")
+                    {
+                        objRequirement.Grouping = cellValue.ToString();
+                        continue;
+                    }
 
                     if (HeaderValue.Trim() == "畢業生總人數")
                     {
@@ -226,7 +237,7 @@ namespace ImportExcel.OpenData.Student
 
                     if (HeaderValue.Trim() == "修習比率(%)(B) =[(A1 + A2) / A] * 100 %")
                     {
-                        objRequirement.AddThesisDetail("AcademicResearchEthicsEducation", "[(A1+A2)/A]*100%", cellValue);
+                        objRequirement.AddThesisDetail("AcademicResearchEthicsEducation", "B", cellValue);
                         continue;
                     }
 
@@ -249,7 +260,7 @@ namespace ImportExcel.OpenData.Student
                     }
                     if (HeaderValue.Trim() == "延後及不公開比率(%)(D) =[(C2 + C3) / A] * 100 %")
                     {
-                        objRequirement.AddThesisDetail("Thesis", "[(C2+C3)/A]*100%", cellValue);
+                        objRequirement.AddThesisDetail("Thesis", "D", cellValue);
                         continue;
                     }
 
@@ -300,6 +311,7 @@ namespace ImportExcel.OpenData.Student
             obj.Columns.Add("DepartmentId");
             obj.Columns.Add("DepartmentName");
             obj.Columns.Add("EduSystemId");
+            obj.Columns.Add("Grouping");
             obj.Columns.Add("HAVE_DATA");
             obj.Columns.Add("ACTIVE");
             obj.Columns.Add("TRX_DATE");
