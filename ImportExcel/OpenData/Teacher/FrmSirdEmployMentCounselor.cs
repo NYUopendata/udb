@@ -193,6 +193,8 @@ key
                         objRequirement.UNIVERSITY_ID = cellValue;
                         objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID);
                     }
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學校名稱"))
+                        objRequirement.UniversityName = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專兼任"))
                     {
                         switch (cellValue.Trim())
@@ -241,7 +243,10 @@ key
                 }
 
                 #endregion Cell填值
-
+                if(objRequirement.COUNSELOR<0 || objRequirement.EMPLOYMENT_COUNSELOR<0)
+                {
+                    Console.WriteLine($"學年度：{objRequirement.YEAR},學期：{objRequirement.SEMESTER},學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},專兼任：{objRequirement.SERVICE_KIND},是否具有專業證照：{objRequirement.HAVE_LICENSE},輔導人員：{objRequirement.COUNSELOR},就業輔導人員數：{objRequirement.EMPLOYMENT_COUNSELOR}");
+                }
                 requirementList.Add(objRequirement);
             }
             Execute(requirementList);
