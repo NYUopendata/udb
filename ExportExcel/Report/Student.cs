@@ -979,9 +979,10 @@ namespace ExportExcel.Report
         {
             ReportID = "StatUniversitySuspendStudent";
             IStatUniversitySuspendStudent IServcie = new StatUniversitySuspendStudent();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             StatUniversitySuspendStudentDefinitionCollection DefinitionCollection = new StatUniversitySuspendStudentDefinitionCollection();
 
-            var DataService = new StatUniversitySuspendStudentService(IServcie, DefinitionCollection);
+            var DataService = new StatUniversitySuspendStudentService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 

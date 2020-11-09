@@ -56,121 +56,160 @@
                     <th class="text-center" rowspan="2" style="vertical-align:middle">
                         在學學生數
                     </th>
-                    <th class="text-center" colspan="15" style="vertical-align:middle">
-                        學期內新辦理休學人數
-                    </th>
-                    <th class="text-center" colspan="15" style="vertical-align:middle">
-                        至學期底總休學人數
-                    </th>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <th class="text-center" colspan="16" style="vertical-align:middle">
+                            學期內新辦理休學人數
+                        </th>
+                        <th class="text-center" colspan="16" style="vertical-align:middle">
+                            至學期底總休學人數
+                        </th>
+                    }
+                    else
+                    {
+                        <th class="text-center" colspan="15" style="vertical-align:middle">
+                            學期內新辦理休學人數
+                        </th>
+                        <th class="text-center" colspan="15" style="vertical-align:middle">
+                            至學期底總休學人數
+                        </th>
+                    }
+
+
                 </tr>
                 @*小計	男	女*@
-                <tr>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_8_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_9_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_10_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_11_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_12_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_13_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_14_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_15_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_26_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_27_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_28_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_29_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_30_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_31_COUNT)
-                    </th>
+            <tr>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_8_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_9_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_10_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_11_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_12_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_13_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_14_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_15_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_26_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_27_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_28_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_29_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_30_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_31_COUNT)
+                </th>
 
+                @if (User.Identity.IsAuthenticated)
+                {
                     <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_16_COUNT)
+                        @Html.DisplayNameFor(model => model.Entity.D_38_COUNT)
                     </th>
+                }
 
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_17_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_18_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_19_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_20_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_21_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_22_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_23_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_24_COUNT)
-                    </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_16_COUNT)
+                </th>
 
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_32_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_33_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_34_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_35_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_36_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_37_COUNT)
-                    </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_17_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_18_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_19_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_20_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_21_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_22_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_23_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_24_COUNT)
+                </th>
 
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_32_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_33_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_34_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_35_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_36_COUNT)
+                </th>
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_37_COUNT)
+                </th>
+                @if (User.Identity.IsAuthenticated)
+                {
                     <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_25_COUNT)
+                        @Html.DisplayNameFor(model => model.Entity.D_39_COUNT)
                     </th>
-                </tr>
+                }
+
+                <th class="text-center" style="vertical-align:middle">
+                    @Html.DisplayNameFor(model => model.Entity.D_25_COUNT)
+                </th>
+            </tr>
             </thead>
             <tbody>
                 @if (Model.DataList != null)
                 {
                     if (Model.DataList.Count() == 0)
                     {
-                        <tr role="row">
-                            <td class="text-center" colspan="38">
-                                無相關統計資料
-                            </td>
-                        </tr>
+                        if (User.Identity.IsAuthenticated)
+                        {
+                            <tr role="row">
+                                <td class="text-center" colspan="40">
+                                    無相關統計資料
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            <tr role="row">
+                                <td class="text-center" colspan="38">
+                                    無相關統計資料
+                                </td>
+                            </tr>
+                        }
+
                     }
                     else
                     {
@@ -253,6 +292,13 @@
                                 <td class="text-right">
                                     @String.Format("{0:#,##0}", item.D_31_COUNT)
                                 </td>
+                                @if (User.Identity.IsAuthenticated)
+                                {
+                                    <td class="text-right">
+                                        @String.Format("{0:#,##0}", item.D_38_COUNT)
+                                    </td>
+                                }
+
                                 <td class="text-right">
                                     @String.Format("{0:#,##0}", item.D_16_COUNT)
                                     @*@Html.DisplayFor(modelItem => item.D_16_COUNT)*@
@@ -309,6 +355,13 @@
                                 <td class="text-right">
                                     @String.Format("{0:#,##0}", item.D_37_COUNT)
                                 </td>
+
+                                @if (User.Identity.IsAuthenticated)
+                                {
+                                    <td class="text-right">
+                                        @String.Format("{0:#,##0}", item.D_39_COUNT)
+                                    </td>
+                                }
 
                                 <td class="text-right">
                                     @String.Format("{0:#,##0}", item.D_25_COUNT)

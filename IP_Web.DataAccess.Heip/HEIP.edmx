@@ -8398,14 +8398,13 @@
             <PropertyRef Name="HEIP_SYSTEM_ID" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
           </Key>
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="SEMESTER" Type="int" Nullable="false" />
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="4" Nullable="false" />
           <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="12" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
           <Property Name="GENDER_ID" Type="varchar" MaxLength="40" Nullable="false" />
@@ -8428,6 +8427,7 @@
           <Property Name="D_29_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="D_30_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="D_31_COUNT" Type="varchar" MaxLength="30" />
+          <Property Name="D_38_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="D_17_COUNT" Type="int" />
           <Property Name="D_18_COUNT" Type="int" />
           <Property Name="D_19_COUNT" Type="int" />
@@ -8443,6 +8443,7 @@
           <Property Name="D_35_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="D_36_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="D_37_COUNT" Type="varchar" MaxLength="30" />
+          <Property Name="D_39_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
@@ -12914,6 +12915,7 @@
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_29_COUNT] AS [D_29_COUNT], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_30_COUNT] AS [D_30_COUNT], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_31_COUNT] AS [D_31_COUNT], 
+    [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_38_COUNT] AS [D_38_COUNT], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_17_COUNT] AS [D_17_COUNT], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_18_COUNT] AS [D_18_COUNT], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_19_COUNT] AS [D_19_COUNT], 
@@ -12929,6 +12931,7 @@
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_35_COUNT] AS [D_35_COUNT], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_36_COUNT] AS [D_36_COUNT], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_37_COUNT] AS [D_37_COUNT], 
+    [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_39_COUNT] AS [D_39_COUNT], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
@@ -20165,7 +20168,6 @@
           <EntitySet Name="OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" />
@@ -20245,6 +20247,7 @@
           <EntitySet Name="OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" />
           <EntitySet Name="OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" />
           <EntitySet Name="OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" />
         </EntityContainer>
         <EntityType Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT">
           <Key>
@@ -21735,69 +21738,6 @@
           <Property Name="D_20_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="SORTING_CODE" Type="Int32" />
-        </EntityType>
-        <EntityType Name="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="SEMESTER" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="GENDER_ID" />
-            <PropertyRef Name="GENDER_NAME" />
-            <PropertyRef Name="HEIP_SYSTEM_ID" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="SEMESTER" Type="Int32" Nullable="false" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="GENDER_ID" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
-          <Property Name="GENDER_NAME" Type="String" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
-          <Property Name="HEIP_SYSTEM_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="HEIP_SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="D_7_COUNT" Type="Int32" />
-          <Property Name="D_8_COUNT" Type="Int32" />
-          <Property Name="D_9_COUNT" Type="Int32" />
-          <Property Name="D_10_COUNT" Type="Int32" />
-          <Property Name="D_11_COUNT" Type="Int32" />
-          <Property Name="D_12_COUNT" Type="Int32" />
-          <Property Name="D_13_COUNT" Type="Int32" />
-          <Property Name="D_14_COUNT" Type="Int32" />
-          <Property Name="D_15_COUNT" Type="Int32" />
-          <Property Name="D_16_COUNT" Type="Int32" />
-          <Property Name="D_26_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
-          <Property Name="D_27_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
-          <Property Name="D_28_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
-          <Property Name="D_29_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
-          <Property Name="D_30_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
-          <Property Name="D_31_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
-          <Property Name="D_17_COUNT" Type="Int32" />
-          <Property Name="D_18_COUNT" Type="Int32" />
-          <Property Name="D_19_COUNT" Type="Int32" />
-          <Property Name="D_20_COUNT" Type="Int32" />
-          <Property Name="D_21_COUNT" Type="Int32" />
-          <Property Name="D_22_COUNT" Type="Int32" />
-          <Property Name="D_23_COUNT" Type="Int32" />
-          <Property Name="D_24_COUNT" Type="Int32" />
-          <Property Name="D_25_COUNT" Type="Int32" />
-          <Property Name="D_32_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
-          <Property Name="D_33_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
-          <Property Name="D_34_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
-          <Property Name="D_35_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
-          <Property Name="D_36_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
-          <Property Name="D_37_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="SORTING_CODE" Type="Int32" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW">
           <Key>
@@ -24438,6 +24378,70 @@
           <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
           <Property Name="ISCED_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="GENDER_NAME" Type="String" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="HEIP_SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="D_7_COUNT" Type="Int32" />
+          <Property Name="D_8_COUNT" Type="Int32" />
+          <Property Name="D_9_COUNT" Type="Int32" />
+          <Property Name="D_10_COUNT" Type="Int32" />
+          <Property Name="D_11_COUNT" Type="Int32" />
+          <Property Name="D_12_COUNT" Type="Int32" />
+          <Property Name="D_13_COUNT" Type="Int32" />
+          <Property Name="D_14_COUNT" Type="Int32" />
+          <Property Name="D_15_COUNT" Type="Int32" />
+          <Property Name="D_16_COUNT" Type="Int32" />
+          <Property Name="D_26_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="D_27_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="D_28_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="D_29_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="D_30_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="D_31_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="D_38_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="D_17_COUNT" Type="Int32" />
+          <Property Name="D_18_COUNT" Type="Int32" />
+          <Property Name="D_19_COUNT" Type="Int32" />
+          <Property Name="D_20_COUNT" Type="Int32" />
+          <Property Name="D_21_COUNT" Type="Int32" />
+          <Property Name="D_22_COUNT" Type="Int32" />
+          <Property Name="D_23_COUNT" Type="Int32" />
+          <Property Name="D_24_COUNT" Type="Int32" />
+          <Property Name="D_25_COUNT" Type="Int32" />
+          <Property Name="D_32_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="D_33_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="D_34_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="D_35_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="D_36_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="D_37_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="D_39_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="SORTING_CODE" Type="Int32" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="SEMESTER" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="GENDER_ID" />
+            <PropertyRef Name="GENDER_NAME" />
+            <PropertyRef Name="HEIP_SYSTEM_ID" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="SEMESTER" Type="Int32" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="GENDER_ID" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="GENDER_NAME" Type="String" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="HEIP_SYSTEM_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="HEIP_SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="D_7_COUNT" Type="Int32" />
           <Property Name="D_8_COUNT" Type="Int32" />
@@ -31071,58 +31075,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="D_37_COUNT" ColumnName="D_37_COUNT" />
-                <ScalarProperty Name="D_36_COUNT" ColumnName="D_36_COUNT" />
-                <ScalarProperty Name="D_35_COUNT" ColumnName="D_35_COUNT" />
-                <ScalarProperty Name="D_34_COUNT" ColumnName="D_34_COUNT" />
-                <ScalarProperty Name="D_33_COUNT" ColumnName="D_33_COUNT" />
-                <ScalarProperty Name="D_32_COUNT" ColumnName="D_32_COUNT" />
-                <ScalarProperty Name="D_25_COUNT" ColumnName="D_25_COUNT" />
-                <ScalarProperty Name="D_24_COUNT" ColumnName="D_24_COUNT" />
-                <ScalarProperty Name="D_23_COUNT" ColumnName="D_23_COUNT" />
-                <ScalarProperty Name="D_22_COUNT" ColumnName="D_22_COUNT" />
-                <ScalarProperty Name="D_21_COUNT" ColumnName="D_21_COUNT" />
-                <ScalarProperty Name="D_20_COUNT" ColumnName="D_20_COUNT" />
-                <ScalarProperty Name="D_19_COUNT" ColumnName="D_19_COUNT" />
-                <ScalarProperty Name="D_18_COUNT" ColumnName="D_18_COUNT" />
-                <ScalarProperty Name="D_17_COUNT" ColumnName="D_17_COUNT" />
-                <ScalarProperty Name="D_31_COUNT" ColumnName="D_31_COUNT" />
-                <ScalarProperty Name="D_30_COUNT" ColumnName="D_30_COUNT" />
-                <ScalarProperty Name="D_29_COUNT" ColumnName="D_29_COUNT" />
-                <ScalarProperty Name="D_28_COUNT" ColumnName="D_28_COUNT" />
-                <ScalarProperty Name="D_27_COUNT" ColumnName="D_27_COUNT" />
-                <ScalarProperty Name="D_26_COUNT" ColumnName="D_26_COUNT" />
-                <ScalarProperty Name="D_16_COUNT" ColumnName="D_16_COUNT" />
-                <ScalarProperty Name="D_15_COUNT" ColumnName="D_15_COUNT" />
-                <ScalarProperty Name="D_14_COUNT" ColumnName="D_14_COUNT" />
-                <ScalarProperty Name="D_13_COUNT" ColumnName="D_13_COUNT" />
-                <ScalarProperty Name="D_12_COUNT" ColumnName="D_12_COUNT" />
-                <ScalarProperty Name="D_11_COUNT" ColumnName="D_11_COUNT" />
-                <ScalarProperty Name="D_10_COUNT" ColumnName="D_10_COUNT" />
-                <ScalarProperty Name="D_9_COUNT" ColumnName="D_9_COUNT" />
-                <ScalarProperty Name="D_8_COUNT" ColumnName="D_8_COUNT" />
-                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
-                <ScalarProperty Name="HEIP_SYSTEM_NAME" ColumnName="HEIP_SYSTEM_NAME" />
-                <ScalarProperty Name="HEIP_SYSTEM_ID" ColumnName="HEIP_SYSTEM_ID" />
-                <ScalarProperty Name="GENDER_NAME" ColumnName="GENDER_NAME" />
-                <ScalarProperty Name="GENDER_ID" ColumnName="GENDER_ID" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW">
@@ -33067,6 +33019,60 @@
                 <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
                 <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
                 <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="D_39_COUNT" ColumnName="D_39_COUNT" />
+                <ScalarProperty Name="D_37_COUNT" ColumnName="D_37_COUNT" />
+                <ScalarProperty Name="D_36_COUNT" ColumnName="D_36_COUNT" />
+                <ScalarProperty Name="D_35_COUNT" ColumnName="D_35_COUNT" />
+                <ScalarProperty Name="D_34_COUNT" ColumnName="D_34_COUNT" />
+                <ScalarProperty Name="D_33_COUNT" ColumnName="D_33_COUNT" />
+                <ScalarProperty Name="D_32_COUNT" ColumnName="D_32_COUNT" />
+                <ScalarProperty Name="D_25_COUNT" ColumnName="D_25_COUNT" />
+                <ScalarProperty Name="D_24_COUNT" ColumnName="D_24_COUNT" />
+                <ScalarProperty Name="D_23_COUNT" ColumnName="D_23_COUNT" />
+                <ScalarProperty Name="D_22_COUNT" ColumnName="D_22_COUNT" />
+                <ScalarProperty Name="D_21_COUNT" ColumnName="D_21_COUNT" />
+                <ScalarProperty Name="D_20_COUNT" ColumnName="D_20_COUNT" />
+                <ScalarProperty Name="D_19_COUNT" ColumnName="D_19_COUNT" />
+                <ScalarProperty Name="D_18_COUNT" ColumnName="D_18_COUNT" />
+                <ScalarProperty Name="D_17_COUNT" ColumnName="D_17_COUNT" />
+                <ScalarProperty Name="D_38_COUNT" ColumnName="D_38_COUNT" />
+                <ScalarProperty Name="D_31_COUNT" ColumnName="D_31_COUNT" />
+                <ScalarProperty Name="D_30_COUNT" ColumnName="D_30_COUNT" />
+                <ScalarProperty Name="D_29_COUNT" ColumnName="D_29_COUNT" />
+                <ScalarProperty Name="D_28_COUNT" ColumnName="D_28_COUNT" />
+                <ScalarProperty Name="D_27_COUNT" ColumnName="D_27_COUNT" />
+                <ScalarProperty Name="D_26_COUNT" ColumnName="D_26_COUNT" />
+                <ScalarProperty Name="D_16_COUNT" ColumnName="D_16_COUNT" />
+                <ScalarProperty Name="D_15_COUNT" ColumnName="D_15_COUNT" />
+                <ScalarProperty Name="D_14_COUNT" ColumnName="D_14_COUNT" />
+                <ScalarProperty Name="D_13_COUNT" ColumnName="D_13_COUNT" />
+                <ScalarProperty Name="D_12_COUNT" ColumnName="D_12_COUNT" />
+                <ScalarProperty Name="D_11_COUNT" ColumnName="D_11_COUNT" />
+                <ScalarProperty Name="D_10_COUNT" ColumnName="D_10_COUNT" />
+                <ScalarProperty Name="D_9_COUNT" ColumnName="D_9_COUNT" />
+                <ScalarProperty Name="D_8_COUNT" ColumnName="D_8_COUNT" />
+                <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
+                <ScalarProperty Name="HEIP_SYSTEM_NAME" ColumnName="HEIP_SYSTEM_NAME" />
+                <ScalarProperty Name="HEIP_SYSTEM_ID" ColumnName="HEIP_SYSTEM_ID" />
+                <ScalarProperty Name="GENDER_NAME" ColumnName="GENDER_NAME" />
+                <ScalarProperty Name="GENDER_ID" ColumnName="GENDER_ID" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
                 <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
               </MappingFragment>
