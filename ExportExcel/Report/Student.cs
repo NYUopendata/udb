@@ -574,8 +574,8 @@ namespace ExportExcel.Report
             ReportID = "StatDropOutStudent";
             IStatDropOutStudent IServcie = new StatDropOutStudent();
             StatDropOutStudentDefinitionCollection DefinitionCollection = new StatDropOutStudentDefinitionCollection();
-
-            var DataService = new StatDropOutStudentService(IServcie, DefinitionCollection);
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+            var DataService = new StatDropOutStudentService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -632,8 +632,8 @@ namespace ExportExcel.Report
             ReportID = "StatUniversityDropOutStudent";
             IStatUniversityDropOutStudent IServcie = new StatUniversityDropOutStudent();
             StatUniversityDropOutStudentDefinitionCollection DefinitionCollection = new StatUniversityDropOutStudentDefinitionCollection();
-
-            var DataService = new StatUniversityDropOutStudentService(IServcie, DefinitionCollection);
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+            var DataService = new StatUniversityDropOutStudentService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 

@@ -91,7 +91,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         /// <summary>
         /// 退學人數-因病
         /// </summary>
-        [Display(Name = "因病")]
+        [Display(Name = "因傷病")]
         public int D_16_COUNT { get; set; }
         /// <summary>
         /// 退學人數-因工作需求

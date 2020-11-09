@@ -10,39 +10,41 @@ using System.Web;
 using IP_Web.Domain.Student.OpenData.Interface;
 using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
     public class StatUniversityDropOutStudentService : ReadOnlyReportService<StatUniversityDropOutStudentViewModel, OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW>, IStatUniversityDropOutStudentService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
         public StatUniversityDropOutStudentService(
             IStatUniversityDropOutStudent statUniversityDropOutStudent
+           , IReportDisplayFormService reportDisplayFormService
         , StatUniversityDropOutStudentDefinitionCollection statUniversityDropOutStudentDefinitionCollection
             ) : base(statUniversityDropOutStudent, statUniversityDropOutStudentDefinitionCollection)
         {
+            _reportDisplayFormService = new ReportDisplayFormService();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            return new string[] {FormName
-                    ,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱", "學制班別", "性別", "在學學生數"
-                  , "退學人數小計"
-                    ,"因學業成績退學人數","因操行成績退學人數","因志趣不合退學人數"
-                    ,"因逾期未註冊退學人數","因休學逾期未復學退學人數","因懷孕退學人數"
-                    ,"因育嬰退學人數","因病退學人數","因工作需求退學人數"
-                    ,"因經濟困難退學人數","因生涯規劃退學人數"
-                    ,"其他(不含死亡)退學人數" };
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
+            if (IsAuthenticated)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
+
+            reportDisplayFormList.Insert(0, FormName);
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = {"YEAR","SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-                        , "HEIP_SYSTEM_NAME", "GENDER_NAME"
-                        , "D_7_COUNT", "D_8_COUNT", "D_9_COUNT", "D_10_COUNT", "D_11_COUNT", "D_12_COUNT"
-                         , "D_13_COUNT", "D_14_COUNT", "D_15_COUNT", "D_16_COUNT", "D_17_COUNT"
-                         ,"D_19_COUNT","D_20_COUNT"
-                         , "D_18_COUNT"};
-            return columnList;
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
+            if (IsAuthenticated)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string ExportSheetFormName => string.Empty;
