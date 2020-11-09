@@ -1916,6 +1916,10 @@
       <Project>{761bd119-d31f-4c43-8841-07c9b2230baf}</Project>
       <Name>IP_Web.Domain.ReportVerification</Name>
     </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain.Research\IP_Web.Domain.Research.csproj">
+      <Project>{FF5CC8F8-153F-4697-9B88-6ECBF5465F89}</Project>
+      <Name>IP_Web.Domain.Research</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.Domain.System\IP_Web.Domain.System.csproj">
       <Project>{be47fb33-f35c-47fd-81b4-c0771b100d53}</Project>
       <Name>IP_Web.Domain.System</Name>
