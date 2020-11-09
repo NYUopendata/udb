@@ -923,6 +923,8 @@ namespace ImportExcel
             set { _CUSTOMIEZ_UNIVERSITY_ID = value; }
         }
 
+        public string UniversityName { get; set; }
+
         /// <summary>
         /// 自定義學院識別碼
         /// </summary>
@@ -934,6 +936,8 @@ namespace ImportExcel
             set { _CUSTOMIEZ_COLLEGE_ID = value; }
         }
 
+        public string CollegeName { get; set; }
+
         /// <summary>
         /// 自定義學系識別碼
         /// </summary>
@@ -944,6 +948,8 @@ namespace ImportExcel
             get { return _CUSTOMIEZ_DEPARTMENT_ID; }
             set { _CUSTOMIEZ_DEPARTMENT_ID = value; }
         }
+
+        public string DepartmentName { get; set; }
 
         #region 學制欄位
 

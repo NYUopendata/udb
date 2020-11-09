@@ -232,7 +232,7 @@ namespace ImportExcel
             //UniversityViewModel uni = new UniversityViewModel();
 
             un.Year = GetCellValue(datarow, headerRow, "學年度");
-            un.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "系統定義學校PK");
+            un.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼");
             un.Univerty_ID = GetCellValue(datarow, headerRow, "學校代碼");
             un.Univerty_Name = GetCellValue(datarow, headerRow, "學校中文名稱");
             un.Eng_Univerty_Name = GetCellValue(datarow, headerRow, "學校英文名稱");
@@ -282,7 +282,7 @@ namespace ImportExcel
             Detail obj = new Detail();
 
             string UniversityKey = string.Empty;
-            UniversityKey = GetCellValue(datarow, headerRow, "系統定義學校PK");
+            UniversityKey = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼");
             obj.UNIVERSITY_ID = GetCellValue(datarow, headerRow, "學校代碼");
 
             string strModify = GetCellValue(datarow, headerRow, "學校沿革");
@@ -345,8 +345,8 @@ namespace ImportExcel
         {
             Univerty_Area Area = new Univerty_Area();
 
-            Area.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "系統定義學校PK");
-            Area.ID = GetCellValue(datarow, headerRow, "系統定義校區PK");
+            Area.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼");
+            Area.ID = GetCellValue(datarow, headerRow, "校庫校區唯一識別碼");
             Area.Name = GetCellValue(datarow, headerRow, "校區名稱");
             string strType = GetCellValue(datarow, headerRow, "校區分類");
             switch (strType)
@@ -417,8 +417,8 @@ namespace ImportExcel
         private void AddCollege(IRow datarow, IRow headerRow)
         {
             College objcollege = new College();
-            objcollege.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "系統定義學校PK");
-            objcollege.CUSTOMIEZ_COLLEGE_ID = GetCellValue(datarow, headerRow, "系統定義學院PK");
+            objcollege.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼");
+            objcollege.CUSTOMIEZ_COLLEGE_ID = GetCellValue(datarow, headerRow, "校庫學院唯一識別碼");
             objcollege.Name = GetCellValue(datarow, headerRow, "學院名稱");
 
             if (UniversityList.Any(x => x.Key.Equals(objcollege.CUSTOMIEZ_UNIVERSITY_ID)))
@@ -438,25 +438,6 @@ namespace ImportExcel
         }
 
         /// <summary>
-        /// 新增學院無法匯入資料紀錄
-        /// </summary>
-        /// <param name="obj"></param>
-        /// <returns></returns>
-        private string AddWrongCollege(College obj)
-        {
-            string Sql = string.Format(@"INSERT INTO SYS_B_COLLEGE_WRONG
-(COLLEGE_KEY,COLLEGE_SERIAL_KEY
-,CUSTOMIEZ_UNIVERSITY_ID,DATA_SOURCE,CUSTOMIEZ_COLLEGE_ID,COLLEGE_NAME
-,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
-VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')"
-                , Seq.GetsysKey("SEQ_RPT"), 1
-                , DATA_SOURCE, obj.CUSTOMIEZ_UNIVERSITY_ID, obj.CUSTOMIEZ_COLLEGE_ID, obj.Name
-                , "Y", Seq.GetSysDateTime(), "Robot", 1);
-            string Error = string.Empty;
-            return Sql;
-        }
-
-        /// <summary>
         /// 行政單位、其他學術單位、各類中心
         /// </summary>
         /// <param name="datarow"></param>
@@ -464,8 +445,8 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')"
         private void AddUnit(IRow datarow, IRow headerRow)
         {
             Unit objUnit = new Unit();
-            objUnit.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "系統定義學校PK");
-            objUnit.CUSTOMIEZ_UNIT_ID = GetCellValue(datarow, headerRow, "系統定義單位PK");
+            objUnit.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼");
+            objUnit.CUSTOMIEZ_UNIT_ID = GetCellValue(datarow, headerRow, "校庫單位唯一識別碼");
             objUnit.Name = GetCellValue(datarow, headerRow, "單位名稱");
             string strUnitType = GetCellValue(datarow, headerRow, "單位類型");
             switch (strUnitType.Replace("'", "''"))
@@ -555,9 +536,9 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')"
             AddCollege(datarow, headerRow);
             Department objDep = new Department();
             objDep.Year = GetCellValue(datarow, headerRow, "學年度");
-            objDep.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "系統定義學校PK");
-            objDep.CUSTOMIEZ_COLLEGE_ID = GetCellValue(datarow, headerRow, "系統定義學院PK");
-            objDep.CUSTOMIEZ_DEPARTMENT_ID = GetCellValue(datarow, headerRow, "系統定義學系PK");
+            objDep.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼");
+            objDep.CUSTOMIEZ_COLLEGE_ID = GetCellValue(datarow, headerRow, "校庫學院唯一識別碼");
+            objDep.CUSTOMIEZ_DEPARTMENT_ID = GetCellValue(datarow, headerRow, "校庫學系唯一識別碼");
             objDep.ISCED_ID = GetCellValue(datarow, headerRow, "學系代碼");
             objDep.Department_id = GetCellValue(datarow, headerRow, "舊制學系代碼");
             objDep.Department_Name = GetCellValue(datarow, headerRow, "學系名稱");
@@ -603,29 +584,6 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')"
         }
 
         /// <summary>
-        /// 新增學系無法匯入資料紀錄
-        /// </summary>
-        /// <param name="obj">Department</param>
-        /// <returns></returns>
-        private string AddWrongDepartment(Department obj)
-        {
-            string Sql = string.Format(@"INSERT INTO SYS_B_DEPARTMENT_WRONG
-(DEPARTMENT_KEY,DEPARTMENT_SERIAL_KEY
-,DATA_SOURCE
-,CUSTOMIEZ_UNIVERSITY_ID,CUSTOMIEZ_COLLEGE_ID,CUSTOMIEZ_DEPARTMENT_ID
-,DEPARTMENT_ID,DEPARTMENT_NAME
-,E_MAIL,AREA_FAX_NUMBER,FAX,AREA_PHONE_NUMBER,PHONE,EXTENSION,WEB_ADDRESS,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
-VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}','{12}','{13}','{14}','{15}','{16}','{17}','{18}')"
-                , Seq.GetsysKey("SEQ_RPT"), 1
-                , DATA_SOURCE
-                , obj.CUSTOMIEZ_UNIVERSITY_ID, obj.CUSTOMIEZ_COLLEGE_ID, obj.CUSTOMIEZ_DEPARTMENT_ID
-                , obj.Department_id, obj.Department_Name
-                , obj.Email, obj.Area_Fax, obj.Fax, obj.Area_Phone, obj.Phone, obj.EXTENSION, obj.Web_Address
-                , "Y", Seq.GetSysDateTime(), "Robot", 1);
-            return Sql;
-        }
-
-        /// <summary>
         /// 新增學制
         /// </summary>
         /// <param name="datarow"></param>
@@ -634,14 +592,15 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
         {
             Educationalsystem objedu = new Educationalsystem();
             string School = string.Empty;
-            string Area = string.Empty;
             string Collegeid = string.Empty;
             string Departmentid = string.Empty;
-            objedu.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "系統定義學校PK");
-            Area = GetCellValue(datarow, headerRow, "系統定義校區PK");
-            objedu.CUSTOMIEZ_COLLEGE_ID = GetCellValue(datarow, headerRow, "系統定義學院PK");
-            objedu.CUSTOMIEZ_DEPARTMENT_ID = GetCellValue(datarow, headerRow, "系統定義學系PK");
-            if(DATA_SOURCE=="HEDB")
+            objedu.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼");
+            objedu.UniversityName= GetCellValue(datarow, headerRow, "學校名稱");
+            objedu.CUSTOMIEZ_COLLEGE_ID = GetCellValue(datarow, headerRow, "校庫學院唯一識別碼");
+            objedu.CollegeName = GetCellValue(datarow, headerRow, "學院名稱");
+            objedu.CUSTOMIEZ_DEPARTMENT_ID = GetCellValue(datarow, headerRow, "校庫學系唯一識別碼");
+            objedu.DepartmentName = GetCellValue(datarow, headerRow, "學系名稱");
+            if (DATA_SOURCE=="HEDB")
                 objedu.System_id = Public.GetSchoolSystembyID(GetCellValue(datarow, headerRow, "學制代碼"));
             else
                 objedu.System_id = Public.GetSchoolSystembyDataBaseCode(GetCellValue(datarow, headerRow, "資料來源學制代碼"));
@@ -685,7 +644,8 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
                             if (UniversityList[objedu.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objedu.CUSTOMIEZ_COLLEGE_ID].DepartmentList[objedu.CUSTOMIEZ_DEPARTMENT_ID]
                         .SystemList.Any(system => system.System_id.Equals(objedu.System_id) && system.Class_Name.Equals(objedu.Class_Name)))
                             {
-                                AddWrongSystem(objedu, "重複資料列");
+                                objedu.Comment = "重複資料列";
+                                AddErrorSchoolSystemRow(objedu);
                                 SystemNotFind = true;
                             }
                             else
@@ -705,30 +665,6 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
         }
 
         /// <summary>
-        /// 新增學制資料無法匯入
-        /// </summary>
-        /// <param name="objedu"></param>
-        /// <param name="ErrorMessage"></param>
-        /// <returns></returns>
-        private string AddWrongSystem(Educationalsystem objedu, string ErrorMessage)
-        {
-            string Sql = string.Format(@"INSERT INTO SYS_B_DEP_DET_WRONG
-(DET_WRONG_KEY,DET_WRONG_SERIAL_KEY
-,DATA_SOURCE
-,CUSTOMIEZ_UNIVERSITY_ID,CUSTOMIEZ_COLLEGE_ID,CUSTOMIEZ_DEPARTMENT_ID
-,DEP_DET_ID,DEP_CLASS_NAME,DEP_DET_NAME
-,STATUS,DEGREE,TOTAL_CLASS,MAX_REQUIRED_CREDIT,REQUIRED_CREDIT,MAX_REQUIRED_YEAR,REQUIRED_YEAR,COMMENT,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
-VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}','{12}','{13}','{14}','{15}','{16}','{17}','{18}','{19}','{20}')"
-                , Seq.GetsysKey("SEQ_RPT"), 1
-                , DATA_SOURCE
-                , objedu.CUSTOMIEZ_UNIVERSITY_ID, objedu.CUSTOMIEZ_COLLEGE_ID, objedu.CUSTOMIEZ_DEPARTMENT_ID
-                , objedu.System_id, objedu.Class_Name, objedu.System_Name
-                , objedu.Stop, objedu.System_id, 0, objedu.Required_Credit, objedu.Required_Credit, objedu.Max_Required_Year, objedu.Required_Year, ErrorMessage
-                , "Y", Seq.GetSysDateTime(), "Robot", 1);
-            return Sql;
-        }
-
-        /// <summary>
         ///教師
         /// </summary>
         /// <param name="datarow"></param>
@@ -743,19 +679,21 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
             string Departmentid = string.Empty;
 
             objTeacher.YEAR = GetCellValue(datarow, headerRow, "學年度");
-            objTeacher.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "系統定義學校PK");
-            objTeacher.CUSTOMIEZ_COLLEGE_ID = GetCellValue(datarow, headerRow, "系統定義學院PK");
+            objTeacher.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼");
+            objTeacher.CUSTOMIEZ_COLLEGE_ID = GetCellValue(datarow, headerRow, "校庫學院唯一識別碼");
             objTeacher.CUSTOMIEZ_COLLEGE_NAME = GetCellValue(datarow, headerRow, "學院名稱");
 
-            objTeacher.Office = GetCellValue(datarow, headerRow, "系統定義行政單位PK");
-            objTeacher.CUSTOMIEZ_UNIT_ID = GetCellValue(datarow, headerRow, "系統定義行政單位PK");
-            objTeacher.CUSTOMIEZ_UNIT_NAME = GetCellValue(datarow, headerRow, "系統定義行政單位PK");
+            objTeacher.CUSTOMIEZ_UNIT_ID = GetCellValue(datarow, headerRow, "校庫單位唯一識別碼");
+            objTeacher.Office = GetCellValue(datarow, headerRow, "單位名稱");
 
-            objTeacher.CUSTOMIEZ_DEPARTMENT_ID = GetCellValue(datarow, headerRow, "系統定義學系PK");
+            objTeacher.CUSTOMIEZ_DEPARTMENT_ID = GetCellValue(datarow, headerRow, "校庫學系唯一識別碼");
             objTeacher.CUSTOMIEZ_DEPARTMENT_NAME = GetCellValue(datarow, headerRow, "學系名稱");
 
             objTeacher.Type = TeacherType;
-            objTeacher.CUSTOMIEZ_TEACHER_ID = GetCellValue(datarow, headerRow, "系統定義教師PK");
+            objTeacher.CUSTOMIEZ_TEACHER_ID = GetCellValue(datarow, headerRow, "校庫行政主管唯一識別碼");
+            objTeacher.CUSTOMIEZ_TEACHER_ID = GetCellValue(datarow, headerRow, "校庫學術主管唯一識別碼");
+            objTeacher.CUSTOMIEZ_TEACHER_ID = GetCellValue(datarow, headerRow, "校庫學術主管唯一識別碼");
+            objTeacher.CUSTOMIEZ_TEACHER_ID = GetCellValue(datarow, headerRow, "校庫教師唯一識別碼");
             string TeacherName = GetCellValue(datarow, headerRow, "教師姓名");
             if (TeacherName.IsChinese())
             {
@@ -1417,8 +1355,11 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
             drnew["DET_WRONG_SERIAL_KEY"] = 1;
             drnew["DATA_SOURCE"] = DATA_SOURCE;
             drnew["CUSTOMIEZ_UNIVERSITY_ID"] = System.CUSTOMIEZ_UNIVERSITY_ID;
+            drnew["UniversityName"] = System.UniversityName;
             drnew["CUSTOMIEZ_COLLEGE_ID"] = System.CUSTOMIEZ_COLLEGE_ID;
+            drnew["CollegeName"] = System.CollegeName;
             drnew["CUSTOMIEZ_DEPARTMENT_ID"] = System.CUSTOMIEZ_DEPARTMENT_ID;
+            drnew["DepartmentName"] = System.DepartmentName;
             drnew["DEP_DET_ID"] = System.System_id;
             drnew["DEP_CLASS_NAME"] = System.Class_Name;
             drnew["DEP_DET_NAME"] = System.System_Name;
@@ -1490,8 +1431,8 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
             drnew["DATA_SOURCE"] = DATA_SOURCE;
             drnew["CUSTOMIEZ_UNIVERSITY_ID"] = objTeacher.CUSTOMIEZ_UNIVERSITY_ID;
             drnew["CUSTOMIEZ_COLLEGE_ID"] = objTeacher.CUSTOMIEZ_COLLEGE_ID;
-            drnew["CUSTOMIEZ_DEPARTMENT_ID"] = objTeacher.CUSTOMIEZ_DEPARTMENT_ID;
             drnew["CUSTOMIEZ_COLLEGE_NAME"] = objTeacher.CUSTOMIEZ_COLLEGE_NAME;
+            drnew["CUSTOMIEZ_DEPARTMENT_ID"] = objTeacher.CUSTOMIEZ_DEPARTMENT_ID;
             drnew["CUSTOMIEZ_DEPARTMENT_NAME"] = objTeacher.CUSTOMIEZ_DEPARTMENT_NAME;
             drnew["CUSTOMIEZ_UNIT_ID"] = objTeacher.CUSTOMIEZ_UNIT_ID;
             drnew["CUSTOMIEZ_UNIT_NAME"] = objTeacher.CUSTOMIEZ_UNIT_NAME;
@@ -1638,11 +1579,6 @@ VALUES('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}'
                         AddUniversityDetailRow(uniDet, UniversityKey, GetKey(DatakeyList));
                         if (uniDet.MODFIY_TYPE == "Build")
                             NonDate = true;
-                    }
-                    ///無創校沿革
-                    if (!NonDate)
-                    {
-                        AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_DETAIL", "U_DATE", "ERROR_DATE", "無創校沿革");
                     }
 
                     #endregion 創校沿革
@@ -2220,38 +2156,32 @@ UPDATE SET U.DETAIL_SERIAL_KEY=U.DETAIL_SERIAL_KEY+1,U.DATE='{1}'", Dt.Rows[0]["
             if (UNI.Comment.Contains("#") || UNI.Comment.Contains("&") || UNI.Comment.Contains("?"))
             {
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY", "U_DATA", "ERROR_STRING", "含有不知名字元");
-                //InsertImportError(UniversityKey, string.Empty, "SYS_B_UNIVERSITY", "U_DATA", "ERROR_STRING", "含有不知名字元");
             }
 
             if (UNI.Comment.Contains("<br>"))
             {
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY", "U_DATA", "ERROR_WEBSITE", "網址錯誤");
-                //InsertImportError(UniversityKey, string.Empty, "SYS_B_UNIVERSITY", "U_DATA", "ERROR_WEBSITE", "網址錯誤");
             }
 
             if (UNI.Details.Count == 0)
             {
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_DETAIL", "U_DATE", "ERROR_DATE", "無任何沿革");
-                //InsertImportError(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_DETAIL", "U_DATE", "ERROR_DATE", "無任何沿革");
             }
 
             if (!UNI.Details.Any(x => x.MODFIY_TYPE == "Build"))
             {
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_DETAIL", "U_DATE", "ERROR_DATE", "無創校沿革");
-                //InsertImportError(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_DETAIL", "U_DATE", "ERROR_DATE", "無創校沿革");
             }
 
             if (UNI.UnivertyArea.Count == 0)
             {
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_ADDRESS", "無校區資料");
-                //InsertImportError(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_ADDRESS", "無校區資料");
             }
 
             var Area = UNI.UnivertyArea.Values.Where(x => x.Type == "0");
             if (Area == null)
             {
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_ADDRESS", "無校本部");
-                //InsertImportError(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_ADDRESS", "無校本部");
             }
         }
 
