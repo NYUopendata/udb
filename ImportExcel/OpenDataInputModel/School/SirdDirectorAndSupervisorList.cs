@@ -24,6 +24,8 @@ namespace ImportExcel.OpenDataInputModel.School
 
         public string Status { get; set; }
 
+        public string JobTitle { get; set; }
+
         public string Gender { get; set; }
 
         public string Name { get; set; }

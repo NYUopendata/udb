@@ -131,6 +131,10 @@ namespace ImportExcel.OpenData.School
                         objRequirement.UniversityId = cellValue.ToString().PadLeft(4, '0');
                         objRequirement.UniversityKey = Public.GetUniversityKey(objRequirement.UniversityId.ToString());
                     }
+                    if (HeaderValue == "學校名稱")
+                    {
+                        objRequirement.UniversityName = cellValue.ToString();
+                    }
                     if (HeaderValue.Trim() == "學校財團法人名稱")
                     {
                         objRequirement.CorporateName = cellValue.ToString();
@@ -140,7 +144,7 @@ namespace ImportExcel.OpenData.School
                         //董事：Director
                         //監察人：Controller
                         //公益監察人：PublicController
-
+                        objRequirement.JobTitle = cellValue.ToString();
                         switch (cellValue)
                         {
                             case "董事長":
@@ -232,30 +236,30 @@ namespace ImportExcel.OpenData.School
                 #endregion Cell填值
 
                 if (string.IsNullOrEmpty(objRequirement.CorporateName))
-                    Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；學校財團法人名稱：{ "空白"}");
+                    Console.WriteLine($"姓名：{objRequirement.Name},類別：{objRequirement.JobTitle},學校代碼：{objRequirement.UniversityId},學校名稱:{objRequirement.UniversityName},學校財團法人名稱：{ "空白"}");
                 if (string.IsNullOrEmpty(objRequirement.Gender))
-                    Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；性別：{ "空白"}");
+                    Console.WriteLine($"姓名：{objRequirement.Name},類別：{objRequirement.JobTitle},學校代碼：{objRequirement.UniversityId},學校名稱:{objRequirement.UniversityName},性別：{ "空白"}");
                 if (string.IsNullOrEmpty(objRequirement.BeginDate) || string.IsNullOrEmpty(objRequirement.EndDate))
-                    Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起日{objRequirement.BeginDate}；" +
+                    Console.WriteLine($"姓名：{objRequirement.Name},類別：{objRequirement.JobTitle},學校代碼：{objRequirement.UniversityId},學校名稱:{objRequirement.UniversityName},本屆任期起日{objRequirement.BeginDate}," +
                         $"本屆任期迄日：{objRequirement.EndDate}，本屆任期起日或本屆任期迄日：{ "空白"}");
                 else
                 {
                     if (DateTime.Parse(objRequirement.EndDate.ToString()) < DateTime.Parse(objRequirement.BeginDate.ToString()))
-                        Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起日{objRequirement.BeginDate}；" +
+                        Console.WriteLine($"姓名：{objRequirement.Name},類別：{objRequirement.JobTitle},學校代碼：{objRequirement.UniversityId},學校名稱:{objRequirement.UniversityName},本屆任期起日{objRequirement.BeginDate}," +
                             $"本屆任期迄日：{objRequirement.EndDate}，本屆任期迄日<本屆任期起日");
                     if (DateTime.Parse(objRequirement.BeginDate.ToString()) < DateTime.Now.AddYears(-4))
-                        Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起日{objRequirement.BeginDate}；" +
+                        Console.WriteLine($"姓名：{objRequirement.Name},類別：{objRequirement.JobTitle},學校代碼：{objRequirement.UniversityId},學校名稱:{objRequirement.UniversityName},本屆任期起日{objRequirement.BeginDate}," +
                             $"本屆任期迄日：{objRequirement.EndDate},本屆任期起日超過現在日期4年前以上");
 
                     if (DateTime.Parse(objRequirement.EndDate.ToString()) > DateTime.Now.AddYears(4))
-                        Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起日{objRequirement.BeginDate}；" +
+                        Console.WriteLine($"姓名：{objRequirement.Name},類別：{objRequirement.JobTitle},學校代碼：{objRequirement.UniversityId},學校名稱:{objRequirement.UniversityName},本屆任期起日{objRequirement.BeginDate}," +
                             $"本屆任期迄日：{objRequirement.EndDate},本屆任期迄日超過現在日期4年後以上");
                     bool TodayIsBetweenBeginDateAndEndDate = false;
-                    if (DateTime.Parse("2019/10/15") > DateTime.Parse(objRequirement.BeginDate.ToString()))
-                        if (DateTime.Parse("2019/10/15") < DateTime.Parse(objRequirement.EndDate.ToString()))
+                    if (DateTime.Parse("2020/10/15") > DateTime.Parse(objRequirement.BeginDate.ToString()))
+                        if (DateTime.Parse("2020/10/15") < DateTime.Parse(objRequirement.EndDate.ToString()))
                             TodayIsBetweenBeginDateAndEndDate = true;
                     if (!TodayIsBetweenBeginDateAndEndDate)
-                        Console.WriteLine($"姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起日{objRequirement.BeginDate}；" +
+                        Console.WriteLine($"姓名：{objRequirement.Name},類別：{objRequirement.JobTitle},學校代碼：{objRequirement.UniversityId},學校名稱:{objRequirement.UniversityName},本屆任期起日{objRequirement.BeginDate}," +
                             $"本屆任期迄日：{objRequirement.EndDate},本屆任期起迄日未包含現在日期");
                 }
                 //if (objRequirement.Status.Equals("Controller") || objRequirement.Status.Equals("PublicController"))
@@ -264,7 +268,7 @@ namespace ImportExcel.OpenData.School
                 if (requirementList.Any(x => x.UniversityId.Equals(objRequirement.UniversityId) && x.Name.Equals(objRequirement.Name)
                 && x.Status.Equals(objRequirement.Status) && x.Gender.Equals(objRequirement.Gender) && x.Period.Equals(objRequirement.Period)))
                 {
-                    string ErrorMsg = $"資料行：{row.RowNum + 1}行重覆；姓名：{objRequirement.Name}；類別{objRequirement.Status}；學校代碼：{objRequirement.UniversityId}；本屆任期起日{objRequirement.BeginDate}；本屆任期迄日：{objRequirement.EndDate},本屆任期迄日超過現在日期4年後以上";
+                    string ErrorMsg = $"資料行：{row.RowNum + 1}行重覆,姓名：{objRequirement.Name},類別：{objRequirement.JobTitle},學校代碼：{objRequirement.UniversityId},學校名稱:{objRequirement.UniversityName},本屆任期起日{objRequirement.BeginDate},本屆任期迄日：{objRequirement.EndDate},本屆任期迄日超過現在日期4年後以上";
                     Console.WriteLine(ErrorMsg);
                     Agent_Conn.ActiveucClient.SetErrMsg(ErrorMsg);
                     Agent_Conn.ActiveucClient.WriteLog();
