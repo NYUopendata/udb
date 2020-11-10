@@ -48,6 +48,7 @@
   <ItemGroup>
     <Compile Include="Entity\AbstractFileMapping.cs" />
     <Compile Include="Entity\IFileMapping.cs" />
+    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\DomainEventHandlers\CreateDataFromFileVerfied\NegativeNumberVerfiedDomainEventHandler.cs" />
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\IndustryCooperativeResearchProject.cs" />
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\IndustryCooperativeResearchProjectFileMapping.cs" />
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\IndustryCooperativeResearchProjectReport.cs" />

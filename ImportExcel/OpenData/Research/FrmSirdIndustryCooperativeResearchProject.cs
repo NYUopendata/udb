@@ -2,6 +2,7 @@
 using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Research.Entity;
 using IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject;
+using IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject.DomainEventHandlers.CreateDataVerfied;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
@@ -89,7 +90,7 @@ namespace ImportExcel.OpenData
                     {
                         Initial();
                         timer.Start();
-                        Console.WriteLine($"file data begin  {timer.ElapsedMilliseconds}ms");
+                        Console.WriteLine($"file datas start to read begin  {timer.ElapsedMilliseconds}ms");
                         StudentImport(ISheet);
                     }
                     catch (Exception ex)
@@ -115,31 +116,24 @@ namespace ImportExcel.OpenData
            fileColumnMapping.GetContentHeader(contentHeader);
             while (rows.MoveNext())
             {
-                //DataRow dr = dt.NewRow();
                 IRow row = (IRow)rows.Current;
                 if (row.RowNum.Equals(0))
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
-
                 #region Cell填值
                 fileColumnMapping.CreateDataFormFile(contentHeader, row.Cells.Select(x => x.StringCellValue).ToArray());
-
-
-
                 #endregion Cell填值
-                report.AddDataRowRange(fileColumnMapping.DataList);
-                //var negativeNumberData = objRequirement.DetailProject.Where(XmlReadMode => XmlReadMode.NT < 0).ToList();
-                //if (negativeNumberData.Count>0)
-                //{
-                //    foreach(var error in negativeNumberData)
-                //    {
-                //        Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},資助單位與計畫類型：{error.FundCategroy},,金額：{error.NT}");
-                //    }
-                //}
-                //requirementList.Add(objRequirement);
             }
-            Console.WriteLine($"file data readed  {timer.ElapsedMilliseconds}ms");
-            Console.WriteLine($"data start insert into datatable  {timer.ElapsedMilliseconds}ms");
+            Console.WriteLine($"file datas have readed  {timer.ElapsedMilliseconds}ms");
+            report.AddDataRowRange(fileColumnMapping.DataList);
+            Console.WriteLine($"file datas are validate begin  {timer.ElapsedMilliseconds}ms");
+            NegativeNumberVerfiedDomainEventHandler negativeNumber = new NegativeNumberVerfiedDomainEventHandler(report.DataList);
+            foreach (var errorSpec in negativeNumber.ErrorList.Errors)
+            {
+                Console.WriteLine($"{errorSpec.Message}");
+            }
+            Console.WriteLine($"file datas have validated   {timer.ElapsedMilliseconds}ms");
+            Console.WriteLine($"datas start insert into datatable  {timer.ElapsedMilliseconds}ms");
             Execute(report.DataList);
             return true;
         }

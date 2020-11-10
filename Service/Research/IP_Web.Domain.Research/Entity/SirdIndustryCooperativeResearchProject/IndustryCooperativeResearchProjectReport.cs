@@ -15,10 +15,6 @@ namespace IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject
         public IReadOnlyCollection<IndustryCooperativeResearchProject> DataList => _dataList.AsReadOnly();
         private List<IndustryCooperativeResearchProject> _dataList { get; set; }
 
-        public IReadOnlyCollection<ValidationResult> ErrorList => _errorList;
-
-        private List<ValidationResult> _errorList { get; set; }
-
         public IndustryCooperativeResearchProjectReport()
         {
             _dataList = new List<IndustryCooperativeResearchProject>();
@@ -26,15 +22,6 @@ namespace IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject
 
         public void AddDataRow(IndustryCooperativeResearchProject data)
         {
-            var negativeNumberData = data.ResearchProjects.Where(x => x.Dollar < 0).ToList();
-            if(negativeNumberData.Count>0)
-            {
-                foreach(var errorData in negativeNumberData)
-                {
-                    //export error message
-                }
-            }
-
             if (!_dataList.Any(x=>x.Year==data.Year && x.UniversityId==data.UniversityId))
             {
                 _dataList.Add(data);
