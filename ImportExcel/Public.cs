@@ -9,15 +9,22 @@ namespace ImportExcel
 {
     public class Public
     {
-        public static string GetUniversityKey(string University_ID)
+        public static string GetUniversityKey(string universityId)
         {
             string Key = string.Empty;
-            string SQL = string.Format(@"SELECT UNIVERSITY_KEY,UNIVERSITY_NAME
-FROM SYS_B_UNIVERSITY WHERE RIGHT('00'+CAST(UNIVERSITY_ID AS VARCHAR),4)='{0}'", University_ID);
+            string SQL = $@"SELECT UNIVERSITY_KEY,UNIVERSITY_NAME
+FROM SYS_B_UNIVERSITY WHERE RIGHT('00'+CAST(UNIVERSITY_ID AS VARCHAR),4)='{universityId}'";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
             if (dt.Rows.Count > 0)
                 Key = dt.Rows[0]["UNIVERSITY_KEY"].ToString().Trim();
             return Key;
+        }
+
+        public static DataTable GetUniversity()
+        {
+            string SQL = $@"SELECT UNIVERSITY_ID,UNIVERSITY_KEY,UNIVERSITY_NAME FROM SYS_B_UNIVERSITY";
+            DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
+            return dt;
         }
 
         public static string GetUniversityKeybyCustomiezUniversityId(string CustomiezUniversityId)
