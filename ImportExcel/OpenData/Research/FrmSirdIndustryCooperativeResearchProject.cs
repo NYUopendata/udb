@@ -1,6 +1,6 @@
 ﻿using ImportExcel.Interface;
-using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
+using IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
@@ -8,6 +8,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
@@ -18,7 +19,7 @@ using System.Windows.Forms;
 
 namespace ImportExcel.OpenData
 {
-    public partial class FrmSirdIndustryCooperativeResearchProject : BaseForm, InputDataAction<SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT>
+    public partial class FrmSirdIndustryCooperativeResearchProject : BaseForm, InputDataAction<IndustryCooperativeResearchProject>
     {
         public string strYear = string.Empty;
         public string strSemester = string.Empty;
@@ -31,7 +32,10 @@ namespace ImportExcel.OpenData
         public Dictionary<string, string> DynamicArgList;
         private XSSFWorkbook workbook;
         private ISheet ISheet;
-
+        private bool IsTest = false;
+        private Stopwatch timer;
+        private IndustryCooperativeResearchProjectReport report;
+        private IndustryCooperativeResearchProjectFileMapping fileColumnMapping;
         public FrmSirdIndustryCooperativeResearchProject()
         {
             InitializeComponent();
@@ -45,6 +49,9 @@ namespace ImportExcel.OpenData
                 DataSource = "TVEDB";
             if (FileName.Contains("統計處"))
                 DataSource = "STAT";
+            if (FileName.Contains("測試"))
+                IsTest = true;
+            timer = new Stopwatch();
             return true;
         }
 
@@ -80,13 +87,16 @@ namespace ImportExcel.OpenData
                     try
                     {
                         Initial();
+                        timer.Start();
+                        Console.WriteLine($"file data begin  {timer.ElapsedMilliseconds}ms");
                         StudentImport(ISheet);
                     }
                     catch (Exception ex)
                     {
                     }
                 }
-
+                timer.Stop();
+                Console.WriteLine($"total time  {timer.ElapsedMilliseconds}ms");
                 workbook = null;
                 ISheet = null;
             }
@@ -98,7 +108,11 @@ namespace ImportExcel.OpenData
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            List<SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT> requirementList = new List<SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT>();
+            report = new IndustryCooperativeResearchProjectReport();
+            fileColumnMapping = new IndustryCooperativeResearchProjectFileMapping();
+            string[] contentHeader = iheaderRow.Cells.Select(x => x.StringCellValue).ToArray();
+           fileColumnMapping.GetContentHeader(contentHeader);
+
             while (rows.MoveNext())
             {
                 //DataRow dr = dt.NewRow();
@@ -108,121 +122,32 @@ namespace ImportExcel.OpenData
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
 
                 #region Cell填值
+                fileColumnMapping.CreateDataFormFile(contentHeader, row.Cells.Select(x => x.StringCellValue).ToArray());
 
-                SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT objRequirement = new SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT();
-                foreach (ICell cell in row.Cells)
-                {
-                    if (cell.CellType.Equals(CellType.Blank) && cell.ColumnIndex > row.Cells.Count)
-                        break;
-                    string cellValue = dataFormatter.FormatCellValue(cell).Trim();
-                    string HeaderValue = iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim();
-                    if (HeaderValue == "年度")
-                    {
-                        objRequirement.YEAR = cellValue.ToString();
-                    }
-                    if (HeaderValue.Trim() == "學校代碼")
-                    {
-                        objRequirement.UNIVERSITY_ID = cellValue.ToString().PadLeft(4, '0');
-                        objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID.ToString());
-                    }
-                    if (HeaderValue == "學校名稱")
-                    {
-                        objRequirement.UniversityName = cellValue.ToString();
-                    }
-                    //FUND_CATEGORY
-                    //G:政府部分資助
-                    //E: 企業部門資助
-                    //O:其他單位資助
-                    // T:全校總經費
 
-                    //PROJECT_CATEGORY
-                    //A:產學合作計畫
-                    //B: 產學合作基礎／環境建構之補助計畫
-                    //C:學術研究計畫
-                    //D:委訓計畫
-                    //E1:其他計畫
-                    //N:全校總經費
-
-                    //全校總經費
-                    //政府部門資助產學合作計畫
-                    //政府部門資助產學合作基礎/環境建構之補助計畫
-                    //政府部門資助學術研究計畫
-                    //政府部門資助委訓計畫
-                    //政府部門資助其他計畫
-                    if (HeaderValue.Trim() == "全校總經費")
-                    {
-                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
-                    }
-                    if (HeaderValue.Trim() == "政府部門資助產學合作計畫")
-                    {
-                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
-                    }
-                    if (HeaderValue.Trim() == "政府部門資助產學合作基礎/環境建構之補助計畫")
-                    {
-                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
-                    }
-                    if (HeaderValue.Trim() == "政府部門資助學術研究計畫")
-                    {
-                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
-                    }
-                    if (HeaderValue.Trim() == "政府部門資助委訓計畫")
-                    {
-                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
-                    }
-                    if (HeaderValue.Trim() == "政府部門資助其他計畫")
-                    {
-                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
-                    }
-                    //企業部門資助產學合作計畫
-                    //企業部門資助產學合作基礎/環境建構之補助計畫
-                    //企業部門資助委訓計畫
-                    if (HeaderValue.Trim() == "企業部門資助產學合作計畫")
-                    {
-                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
-                    }
-                    if (HeaderValue.Trim() == "企業部門資助產學合作基礎/環境建構之補助計畫")
-                    {
-                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
-                    }
-                    if (HeaderValue.Trim() == "企業部門資助委訓計畫")
-                    {
-                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
-                    }
-
-                    //其他單位資助產學合作計畫
-                    //其他單位資助產學合作基礎/環境建構之補助計畫
-                    //其他單位資助委訓計畫
-                    if (HeaderValue.Trim() == "其他單位資助產學合作計畫")
-                    {
-                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
-                    }
-                    if (HeaderValue.Trim() == "其他單位資助產學合作基礎/環境建構之補助計畫")
-                    {
-                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
-                    }
-                    if (HeaderValue.Trim() == "其他單位資助委訓計畫")
-                    {
-                        objRequirement.AddProjectDetail(HeaderValue, cellValue);
-                    }
-                }
 
                 #endregion Cell填值
-                var negativeNumberData = objRequirement.DetailProject.Where(XmlReadMode => XmlReadMode.NT < 0).ToList();
-                if (negativeNumberData.Count>0)
-                {
-                    foreach(var error in negativeNumberData)
-                    {
-                        Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},資助單位與計畫類型：{error.FundCategroy},,金額：{error.NT}");
-                    }
-                }
-                requirementList.Add(objRequirement);
+                report.AddDataRowRange(fileColumnMapping.DataList);
+                //var negativeNumberData = objRequirement.DetailProject.Where(XmlReadMode => XmlReadMode.NT < 0).ToList();
+                //if (negativeNumberData.Count>0)
+                //{
+                //    foreach(var error in negativeNumberData)
+                //    {
+                //        Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},資助單位與計畫類型：{error.FundCategroy},,金額：{error.NT}");
+                //    }
+                //}
+                //requirementList.Add(objRequirement);
             }
-            Execute(requirementList);
+            Console.WriteLine($"file data readed  {timer.ElapsedMilliseconds}ms");
+            Console.WriteLine($"data start insert into datatable  {timer.ElapsedMilliseconds}ms");
+            Execute(report.DataList);
             return true;
         }
 
-        public string CreateSql(SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT obj, ResearchProject detial, string key)
+        public string CreateSql(IndustryCooperativeResearchProject obj, ResearchProject detial, string key)
         {
+            
+            
             string ExecuteSql = string.Format(@"INSERT INTO SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT
             (
             RESEARCH_PROJECT_KEY
@@ -244,35 +169,39 @@ namespace ImportExcel.OpenData
             ,'{9}','{10}','{11}','{12}')",
 key
 , 1
-, obj.DATA_SOURCE
-, obj.YEAR
-, obj.UNIVERSITY_KEY
+, obj.DataSource
+, obj.Year
+, obj.UniversityKey
 , detial.FundCategoryId
 , detial.ProjectCategoryId
-, detial.NT
+, detial.Dollar
 , 'Y'
 , 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return ExecuteSql;
         }
 
-        public void Execute(IEnumerable<SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT> dataList)
+        public void Execute(IEnumerable<IndustryCooperativeResearchProject> dataList)
         {
-            dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
+            dataList.ToList().ForEach(x => x.DataSource = DataSource);
             List<string> lstsql = new List<string>();
             //SysSeq api = new SysSeq();
-            int dataRowCount = dataList.FirstOrDefault().DetailProject.Count();
+            int dataRowCount = dataList.FirstOrDefault().ResearchProjects.Count();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
+            DataTable univeristyData = Public.GetUniversity();
             int i = 0;
             foreach (var data in dataList)
             {
-                foreach (var project in data.DetailProject)
+                DataRow[] drKey = univeristyData.Select($"UNIVERSITY_ID = '{data.UniversityId}'");
+                data.UniversityKey = drKey.Length == 0 ? "-" : drKey[0]["UNIVERSITY_KEY"].ToString();
+                foreach (var project in data.ResearchProjects)
                 {
                     lstsql.Add(CreateSql(data, project, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
                     i++;
                 }
             }
             string Error = string.Empty;
-            Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
+            if (!IsTest)
+                Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
     }
 }
