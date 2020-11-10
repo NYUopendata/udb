@@ -88,15 +88,61 @@ namespace IP_Web.Domain.Research.Entity.SridIntellectualProperty
         {
             if (GetOrganize(organ) == null)
             {
-                AddOrganize(new Organize(organ, dollar));
+                AddOrganize(new Organize(SwitchOrganizeId(organ),organ, dollar));
             }
         }
         public void AddOrganize(string organ, string comment)
         {
             if (GetOrganize(organ) == null)
             {
-                AddOrganize(new Organize(organ, comment));
+                AddOrganize(new Organize(SwitchOrganizeId(organ),organ, comment));
             }
+        }
+
+        private string SwitchOrganizeId(string organ)
+        {
+            string _Id = "-";
+            if (string.IsNullOrEmpty(organ))
+                return _Id;
+            switch (organ)
+            {
+                case "科技部":
+                    _Id = "A";
+                    break;
+                case "經濟部":
+                    _Id = "B";
+                    break;
+                case "農委會":
+                    _Id = "C";
+                    break;
+                case "內政部":
+                    _Id = "D";
+                    break;
+                case "衛生福利部":
+                    _Id = "E";
+                    break;
+                case "原子能委員會":
+                    _Id = "H";
+                    break;
+                case "勞動部":
+                    _Id = "I";
+                    break;
+                case "中研院":
+                    _Id = "J";
+                    break;
+                case "故宮博物院":
+                    _Id = "K";
+                    break;
+                case "其他部會":
+                    _Id = "L";
+                    break;
+                case "不須繳交科發基金之金額":
+                    _Id = "M";
+                    break;
+                default:
+                    break;
+            }
+            return _Id;
         }
 
         public void SetComment(string organ, string comment)
