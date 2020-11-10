@@ -46,7 +46,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdminLTE1", "AdminLTE1\Admi
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IP_Web.DataAccess.Heip", "IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj", "{98C4BAC8-A4CF-4CFB-8641-CC021FB997B4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IP_Web.Domain.Research", "IP_Web.Domain.Research\IP_Web.Domain.Research.csproj", "{FF5CC8F8-153F-4697-9B88-6ECBF5465F89}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IP_Web.Domain.Research", "Service\Research\IP_Web.Domain.Research\IP_Web.Domain.Research.csproj", "{FF5CC8F8-153F-4697-9B88-6ECBF5465F89}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IP_Web.Service.Ulist", "IP_Web.Service.Ulist\IP_Web.Service.Ulist.csproj", "{120CAA5D-52DC-4DF7-B024-1F0B37A30B0E}"
 EndProject
