@@ -107,35 +107,6 @@ namespace ImportExcel.OpenData
             return true;
         }
 
-        private void SetOrganizeData(SirdIntellectualPropertyOperation objRequirement,IReadOnlyCollection<SirdIntellectualPropertyOperation> requirementList,string organize, string cellvalue)
-        {
-            //Console.WriteLine($"年度：{objRequirement.YEAR},學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},方式：{objRequirement.Kind},單位：{organize},欄位值：{cellvalue},執行中");
-            bool OtherDataisExist = requirementList.Any(x => x.UniversityId == objRequirement.UniversityId && x.KindId == "Other");
-            string itemType = string.Empty;
-            if (objRequirement.Kind == "其他項目說明"|| objRequirement.Kind == "其他-項目說明")
-                itemType = "otherComment";
-            if (objRequirement.Kind == "其他項目金額"|| objRequirement.Kind == "其他-合計金額")
-                itemType = "otherDollar";
-            switch (itemType)
-            {
-                    case "otherComment":
-                        if(OtherDataisExist)
-                            requirementList.Where(x => x.UniversityId == objRequirement.UniversityId && x.KindId == "Other").FirstOrDefault().SetComment(organize, cellvalue);
-                        else
-                            objRequirement.SetComment(organize, cellvalue);
-                        break;
-                    case "otherDollar":
-                        if (OtherDataisExist)
-                            requirementList.Where(x => x.UniversityId == objRequirement.UniversityId && x.KindId == "Other").FirstOrDefault().SetOtherDollar(organize, decimal.Parse(cellvalue));
-                        else
-                            objRequirement.SetOtherDollar(organize, decimal.Parse(cellvalue));
-                        break;
-                    default:
-                        objRequirement.AddOrganize(organize, decimal.Parse(cellvalue));
-                        break;
-            }
-        }
-
         public bool StudentImport(ISheet Sheet)
         {
             Console.WriteLine($"file data begin  {timer.ElapsedMilliseconds}ms");
