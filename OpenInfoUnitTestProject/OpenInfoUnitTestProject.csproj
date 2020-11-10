@@ -153,7 +153,7 @@
       <Project>{761bd119-d31f-4c43-8841-07c9b2230baf}</Project>
       <Name>IP_Web.Domain.ReportVerification</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Domain.Research\IP_Web.Domain.Research.csproj">
+    <ProjectReference Include="..\Service\Research\IP_Web.Domain.Research\IP_Web.Domain.Research.csproj">
       <Project>{ff5cc8f8-153f-4697-9b88-6ecbf5465f89}</Project>
       <Name>IP_Web.Domain.Research</Name>
     </ProjectReference>

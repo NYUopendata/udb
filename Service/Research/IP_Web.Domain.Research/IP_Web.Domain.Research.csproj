@@ -128,19 +128,19 @@
     <Compile Include="ServiceLayer\ViewModel\SirdUniversityRegularTeacherActivitiesViewModel.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Infrastructure\Infrastructure.csproj">
+    <ProjectReference Include="..\..\..\Infrastructure\Infrastructure.csproj">
       <Project>{F1D92ECE-48C3-44FA-B402-67DACC6373BB}</Project>
       <Name>Infrastructure</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
+    <ProjectReference Include="..\..\..\IP_Web.Damain\IP_Web.Domain.csproj">
       <Project>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</Project>
       <Name>IP_Web.Domain</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">
+    <ProjectReference Include="..\..\..\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">
       <Project>{98c4bac8-a4cf-4cfb-8641-cc021fb997b4}</Project>
       <Name>IP_Web.DataAccess.Heip</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
+    <ProjectReference Include="..\..\..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
       <Project>{a32342b1-dff9-4467-a2ef-f9801ea84f86}</Project>
       <Name>IP_Web.DataAccess.Repository</Name>
     </ProjectReference>

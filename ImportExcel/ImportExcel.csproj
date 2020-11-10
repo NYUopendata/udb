@@ -1915,15 +1915,11 @@
       <Project>{761bd119-d31f-4c43-8841-07c9b2230baf}</Project>
       <Name>IP_Web.Domain.ReportVerification</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Domain.Research\IP_Web.Domain.Research.csproj">
-      <Project>{FF5CC8F8-153F-4697-9B88-6ECBF5465F89}</Project>
-      <Name>IP_Web.Domain.Research</Name>
-    </ProjectReference>
     <ProjectReference Include="..\IP_Web.Domain.System\IP_Web.Domain.System.csproj">
       <Project>{be47fb33-f35c-47fd-81b4-c0771b100d53}</Project>
       <Name>IP_Web.Domain.System</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Domain\IP_Web.Domain.Ulist.csproj">
+    <ProjectReference Include="..\IP_Web.Domain.Ulist\IP_Web.Domain.Ulist.csproj">
       <Project>{d3e38e5e-a0c0-42e3-bf7a-ff283e5652d8}</Project>
       <Name>IP_Web.Domain.Ulist</Name>
     </ProjectReference>
@@ -1934,6 +1930,10 @@
     <ProjectReference Include="..\IP_Web.Service.System\IP_Web.Service.System.csproj">
       <Project>{4746898b-e2aa-4486-906e-239c4017e4c0}</Project>
       <Name>IP_Web.Service.System</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Service\Research\IP_Web.Domain.Research\IP_Web.Domain.Research.csproj">
+      <Project>{ff5cc8f8-153f-4697-9b88-6ecbf5465f89}</Project>
+      <Name>IP_Web.Domain.Research</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup />
