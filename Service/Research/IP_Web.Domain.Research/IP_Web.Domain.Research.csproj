@@ -52,6 +52,7 @@
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\IndustryCooperativeResearchProjectFileMapping.cs" />
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\IndustryCooperativeResearchProjectReport.cs" />
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\ResearchProject.cs" />
+    <Compile Include="Entity\SridIntellectualProperty\IntellectualPropertyOperationFileMapping.cs" />
     <Compile Include="Entity\SridIntellectualProperty\Organize.cs" />
     <Compile Include="Entity\SridIntellectualProperty\SirdIntellectualPropertyOperation.cs" />
     <Compile Include="Entity\SridIntellectualProperty\SirdIntellectualPropertyOperationReport.cs" />

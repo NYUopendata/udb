@@ -2,6 +2,7 @@
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.Heip;
 using IP_Web.DataAccess.IP;
+using IP_Web.Domain.Research.Entity;
 using IP_Web.Domain.Research.Entity.SridIntellectualProperty;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -35,6 +36,7 @@ namespace ImportExcel.OpenData
         private XSSFWorkbook workbook;
         private ISheet ISheet;
         private SirdIntellectualPropertyOperationReport report;
+        private IFileMapping<SirdIntellectualPropertyOperation> fileColumnMapping;
         private bool IsTest = false;
         private Stopwatch timer;
         public FrmSirdIntellectualProperty()
@@ -116,7 +118,8 @@ namespace ImportExcel.OpenData
             IEnumerator rows = ISheet.GetRowEnumerator();
             string[] contentHeader = iheaderRow.Cells.Select(x => x.StringCellValue).ToArray();
             report = new SirdIntellectualPropertyOperationReport();
-            report.GetContentHeader(contentHeader);
+            fileColumnMapping = new IntellectualPropertyOperationFileMapping();
+            fileColumnMapping.GetContentHeader(contentHeader);
             while (rows.MoveNext())
             {
                 IRow row = (IRow)rows.Current;
@@ -126,7 +129,7 @@ namespace ImportExcel.OpenData
 
                 #region Cell填值
                 string[] contentValue = row.Cells.Select(x => x.StringCellValue).ToArray();
-                report.CreateDataFormFile(contentHeader, contentValue);
+                fileColumnMapping.CreateDataFormFile(contentHeader, contentValue);
                 //    ///科技部	經濟部	農委會	內政部	衛生福利部	原子能委員會	勞動部	中研院	故宮博物院	其他部會	不須繳交科發基金之金額
                 //    ///A:科技部
                 //    //B: 經濟部
@@ -141,6 +144,7 @@ namespace ImportExcel.OpenData
                 //    // M:不須繳交科發基金之金額
                 #endregion Cell填值
             }
+            report.AddDataRowRange(fileColumnMapping.DataList);
             Console.WriteLine($"file data readed  {timer.ElapsedMilliseconds}ms");
             Console.WriteLine($"file validate if other dollar bigger then zero then comment must be have value begin  {timer.ElapsedMilliseconds}ms");
             if (report.DataList.Where(x=>x.KindId == "Other").Any(x =>x.OrganizeList.Any(other=> other.Dollar>0 && (other.Comment=="-" || string.IsNullOrEmpty(other.Comment)))))
