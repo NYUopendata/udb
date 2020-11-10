@@ -1,5 +1,6 @@
 ﻿using ImportExcel.Interface;
 using IP_Web.DataAccess.IP;
+using IP_Web.Domain.Research.Entity;
 using IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -35,7 +36,7 @@ namespace ImportExcel.OpenData
         private bool IsTest = false;
         private Stopwatch timer;
         private IndustryCooperativeResearchProjectReport report;
-        private IndustryCooperativeResearchProjectFileMapping fileColumnMapping;
+        private IFileMapping<IndustryCooperativeResearchProject> fileColumnMapping;
         public FrmSirdIndustryCooperativeResearchProject()
         {
             InitializeComponent();
@@ -112,7 +113,6 @@ namespace ImportExcel.OpenData
             fileColumnMapping = new IndustryCooperativeResearchProjectFileMapping();
             string[] contentHeader = iheaderRow.Cells.Select(x => x.StringCellValue).ToArray();
            fileColumnMapping.GetContentHeader(contentHeader);
-
             while (rows.MoveNext())
             {
                 //DataRow dr = dt.NewRow();
