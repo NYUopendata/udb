@@ -89,7 +89,7 @@
       <Project>{F1D92ECE-48C3-44FA-B402-67DACC6373BB}</Project>
       <Name>Infrastructure</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
+    <ProjectReference Include="..\IP_Web.Domain\IP_Web.Domain.csproj">
       <Project>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</Project>
       <Name>IP_Web.Domain</Name>
     </ProjectReference>
@@ -105,7 +105,7 @@
       <Project>{69E26F9F-FA45-4B9E-BBB6-E0FD55989496}</Project>
       <Name>IP_Web.Domain.Common</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Domain\IP_Web.Domain.Ulist.csproj">
+    <ProjectReference Include="..\IP_Web.Domain.Ulist\IP_Web.Domain.Ulist.csproj">
       <Project>{d3e38e5e-a0c0-42e3-bf7a-ff283e5652d8}</Project>
       <Name>IP_Web.Domain.Ulist</Name>
     </ProjectReference>

@@ -134,7 +134,7 @@
       <Project>{F1D92ECE-48C3-44FA-B402-67DACC6373BB}</Project>
       <Name>Infrastructure</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
+    <ProjectReference Include="..\IP_Web.Domain\IP_Web.Domain.csproj">
       <Project>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</Project>
       <Name>IP_Web.Domain</Name>
     </ProjectReference>

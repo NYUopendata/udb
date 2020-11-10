@@ -43,9 +43,6 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="IP_Web.Domain.Fakes">
-      <HintPath>FakesAssemblies\IP_Web.Domain.Fakes.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.QualityTools.Testing.Fakes, Version=12.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
     </Reference>
@@ -113,13 +110,13 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
-      <Project>{ee515ae5-d5ed-4d31-851f-6ad7291d625d}</Project>
-      <Name>IP_Web.Domain</Name>
-    </ProjectReference>
     <ProjectReference Include="..\IP_Web.DataAccess.Heip_Test\IP_Web.DataAccess.Heip_Test.csproj">
       <Project>{a999656d-c629-4de8-9b77-f199fc6199f8}</Project>
       <Name>IP_Web.DataAccess.Heip_Test</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain\IP_Web.Domain.csproj">
+      <Project>{ee515ae5-d5ed-4d31-851f-6ad7291d625d}</Project>
+      <Name>IP_Web.Domain</Name>
     </ProjectReference>
     <ProjectReference Include="..\slnOpenInfo\OpenInfo.csproj">
       <Project>{49b762c1-ffe6-43e1-9a2a-a38b5939bde5}</Project>

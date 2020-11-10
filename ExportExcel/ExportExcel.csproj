@@ -128,10 +128,6 @@
       <Project>{F1D92ECE-48C3-44FA-B402-67DACC6373BB}</Project>
       <Name>Infrastructure</Name>
     </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Damain\IP_Web.Domain.csproj">
-      <Project>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</Project>
-      <Name>IP_Web.Domain</Name>
-    </ProjectReference>
     <ProjectReference Include="..\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">
       <Project>{98C4BAC8-A4CF-4CFB-8641-CC021FB997B4}</Project>
       <Name>IP_Web.DataAccess.Heip</Name>
@@ -147,10 +143,6 @@
     <ProjectReference Include="..\IP_Web.Domain.Finance\IP_Web.Domain.Finance.csproj">
       <Project>{a8fed459-840f-4edb-9504-117a2eb6dfd9}</Project>
       <Name>IP_Web.Domain.Finance</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\IP_Web.Domain.Research\IP_Web.Domain.Research.csproj">
-      <Project>{ff5cc8f8-153f-4697-9b88-6ecbf5465f89}</Project>
-      <Name>IP_Web.Domain.Research</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Domain.School\IP_Web.Domain.School.csproj">
       <Project>{1b89ab9e-653c-472c-ac93-995aa566fb10}</Project>
@@ -168,6 +160,10 @@
       <Project>{03e62058-9db5-4fc5-ab98-aa1973a8308a}</Project>
       <Name>IP_Web.Domain.Teacher</Name>
     </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain\IP_Web.Domain.csproj">
+      <Project>{ee515ae5-d5ed-4d31-851f-6ad7291d625d}</Project>
+      <Name>IP_Web.Domain</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.Service.ReportBase\IP_Web.Service.ReportBase.csproj">
       <Project>{87E5C060-8968-44E1-8117-40F646558157}</Project>
       <Name>IP_Web.Service.ReportBase</Name>
@@ -175,6 +171,10 @@
     <ProjectReference Include="..\IP_Web.Service.Report\IP_Web.Service.Report.csproj">
       <Project>{DF0EB843-FD23-4AA7-BEC3-B3FB5002F86D}</Project>
       <Name>IP_Web.Service.Report</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Service\Research\IP_Web.Domain.Research\IP_Web.Domain.Research.csproj">
+      <Project>{ff5cc8f8-153f-4697-9b88-6ecbf5465f89}</Project>
+      <Name>IP_Web.Domain.Research</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
