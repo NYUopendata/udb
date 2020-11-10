@@ -1,0 +1,42 @@
+{
+	"folders": [
+		{
+			"name": "IP_Web.Domain.Research",
+			"path": "..\\..\\Git\\IP_Web.Git\\Service\\Research\\IP_Web.Domain.Research"
+		},
+		{
+			"name": "Service",
+			"path": "..\\..\\Git\\IP_Web.Git\\Service"
+		},
+	],
+	"settings": {
+		"window.zoomLevel": 1,
+		"files.autoSave": "afterDelay",
+		"dotnet-test-explorer.autoExpandTree": true,
+		"dotnet-test-explorer.autoWatch": true
+
+	},
+	"extensions": {
+		"recommendations": [
+			"hookyqr.beautify",
+			"ms-dotnettools.csharp",
+			"visualstudioexptteam.vscodeintellicode",
+			"jchannon.csharpextensions",
+			"formulahendry.code-runner",
+			"streetsidesoftware.code-spell-checker",
+			"editorconfig.editorconfig",
+			"mhutchie.git-graph",
+			"codezombiech.gitignore",
+			"eamodio.gitlens",
+			"ritwickdey.liveserver",
+			"ms-vsliveshare.vsliveshare",
+			"ms-vsliveshare.vsliveshare-audio",
+			"karigari.chat",
+			"ms-vsliveshare.vsliveshare-pack",
+			"patcx.vscode-nuget-gallery",
+			"christian-kohler.path-intellisense",
+			"esbenp.prettier-vscode",
+
+		]
+	}
+}
