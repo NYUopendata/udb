@@ -10,6 +10,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
@@ -34,6 +35,8 @@ namespace ImportExcel.OpenData
         private XSSFWorkbook workbook;
         private ISheet ISheet;
         private SirdIntellectualPropertyOperationReport report;
+        private bool IsTest = false;
+        private Stopwatch timer;
         public FrmSirdIntellectualProperty()
         {
             InitializeComponent();
@@ -53,6 +56,8 @@ namespace ImportExcel.OpenData
                 DataSource = "TVEDB";
             if (FileName.Contains("統計處"))
                 DataSource = "STAT";
+            timer = new Stopwatch();
+            IsTest = true;
             return true;
         }
 
@@ -87,13 +92,15 @@ namespace ImportExcel.OpenData
                         continue;
                     try
                     {
+                        timer.Start();
                         StudentImport(ISheet);
                     }
                     catch (Exception ex)
                     {
                     }
                 }
-
+                timer.Stop();
+                Console.WriteLine($"total time  {timer.ElapsedMilliseconds}ms");
                 workbook = null;
                 ISheet = null;
             }
@@ -131,6 +138,7 @@ namespace ImportExcel.OpenData
 
         public bool StudentImport(ISheet Sheet)
         {
+            Console.WriteLine($"file data begin  {timer.ElapsedMilliseconds}ms");
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
@@ -161,7 +169,9 @@ namespace ImportExcel.OpenData
                 //    // M:不須繳交科發基金之金額
                 #endregion Cell填值
             }
-            if(report.DataList.Where(x=>x.KindId == "Other").Any(x =>x.OrganizeList.Any(other=> other.Dollar>0 && (other.Comment=="-" || string.IsNullOrEmpty(other.Comment)))))
+            Console.WriteLine($"file data readed  {timer.ElapsedMilliseconds}ms");
+            Console.WriteLine($"file validate if other dollar bigger then zero then comment must be have value begin  {timer.ElapsedMilliseconds}ms");
+            if (report.DataList.Where(x=>x.KindId == "Other").Any(x =>x.OrganizeList.Any(other=> other.Dollar>0 && (other.Comment=="-" || string.IsNullOrEmpty(other.Comment)))))
             {
                 IEnumerable<SirdIntellectualPropertyOperation> selectedData = report.DataList.Where(x => x.KindId == "Other").Where(x => x.OrganizeList.Any(other => other.Dollar > 0 && (other.Comment == "-" || string.IsNullOrEmpty(other.Comment))));
                 foreach(var item in selectedData)
@@ -169,6 +179,9 @@ namespace ImportExcel.OpenData
                     Console.WriteLine($"年度：{item.Year},學校代碼：{item.UniversityId},學校名稱：{item.UniversityName},方式{item.Kind},其他合計金,錯誤原因：{"其他合計金額大於0時其他項目說明不可空白"}");
                 }
             }
+            Console.WriteLine($"file validate if other dollar bigger then zero then comment must be have value end  {timer.ElapsedMilliseconds}ms");
+
+            Console.WriteLine($"file validate if  shares bigger than zero then price of shares must be bigger than zero begin  {timer.ElapsedMilliseconds}ms");
             var stocks = report.DataList.Where(x => x.KindId == "Shares")
                 .Join(
                     report.DataList.Where(x => x.KindId == "Price of shares"),
@@ -198,12 +211,14 @@ namespace ImportExcel.OpenData
                     Console.WriteLine($"年度：{item.Year},學校代碼：{item.UniversityId},學校名稱：{item.UniversityName},股票股數：{sharesException.Shares},股票股價：{sharesException.Price},錯誤原因：{"股價大於0時股數不可等於0"}");
                 }
             }
+            Console.WriteLine($"file validate if  shares bigger than zero then price of shares must be bigger than zero end  {timer.ElapsedMilliseconds}ms");
             Execute(report.DataList);
             return true;
         }
 
         public void Execute(IEnumerable<SirdIntellectualPropertyOperation> dataList)
         {
+            Console.WriteLine($"data start insert into datatable  {timer.ElapsedMilliseconds}ms");
             dataList.ToList().ForEach(x => x.DataSource = DataSource);
             int dataRowCount = dataList.FirstOrDefault().OrganizeList.Count();
             List<string> lstsql = new List<string>();
@@ -211,6 +226,8 @@ namespace ImportExcel.OpenData
             int i = 0;
             DataTable insertDataTable = Data();
             insertDataTable.TableName = "SIRD_INTELLECTUAL_PROPERTY_STATISTICS";
+            DataTable univeristyData = Public.GetUniversity();
+            
             foreach (var data in dataList)
             {
                 foreach (var item in data.OrganizeList)
@@ -220,7 +237,8 @@ namespace ImportExcel.OpenData
                     dr["INTELLECTUAL_SERIAL_KEY"] = 1;
                     dr["YEAR"] = data.Year;
                     dr["DATA_SOURCE"] = data.DataSource;
-                    dr["UNIVERSITY_KEY"] = Public.GetUniversityKey(data.UniversityId.ToString());
+                    DataRow[] drKey = univeristyData.Select($"UNIVERSITY_ID = '{data.UniversityId}'");
+                    dr["UNIVERSITY_KEY"] = drKey.Length==0?"-": drKey[0]["UNIVERSITY_KEY"];
                     dr["KIND"] = data.KindId;
                     dr["ORGANIZE"] = item.Id;
                     dr["DOLLAR"] = item.Dollar;
@@ -234,8 +252,10 @@ namespace ImportExcel.OpenData
                     i++;
                 }
             }
+            Console.WriteLine($"data finish insert  {timer.ElapsedMilliseconds}ms");
             string Error = string.Empty;
-            Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
+            if(!IsTest)
+                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
         }
 
         public DataTable Data()
