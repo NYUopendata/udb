@@ -56,8 +56,9 @@ namespace ImportExcel.OpenData
                 DataSource = "TVEDB";
             if (FileName.Contains("統計處"))
                 DataSource = "STAT";
+            if (FileName.Contains("測試"))
+                IsTest = true;
             timer = new Stopwatch();
-            IsTest = true;
             return true;
         }
 
