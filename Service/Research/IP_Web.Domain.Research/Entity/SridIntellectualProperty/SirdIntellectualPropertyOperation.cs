@@ -8,75 +8,36 @@ namespace IP_Web.Domain.Research.Entity.SridIntellectualProperty
 {
     public class SirdIntellectualPropertyOperation
     {
-        public string Year { get; set; }
+        public string Year { get;}
         public string IntellectualKey { get; set; }
-
         public int IntellectualSerialKey { get; set; }
-
         public string DataSource { get; set; }
-        public string UniversityId { get; set; }
-        public string UniversityName { get; set; }
+        public string UniversityId { get; }
+        public string UniversityName { get;}
         public string UniversityKey { get; set; }
-        public string KindId
-        {
-            get
-            {
-                if (Kind.Contains("其他"))
-                {
-                    _kindId = "Other";
-                }
-                else
-                {
-                    switch (Kind)
-                    {
-                        case "現金金額":
-                            _kindId = "Cash";
-                            break;
-                        case "股票股數":
-                            _kindId = "Shares";
-                            break;
-                        case "股票-股數":
-                            _kindId = "Shares";
-                            break;
-                        case "股票股價":
-                            _kindId = "Price of shares";
-                            break;
-                        case "股票-股價":
-                            _kindId = "Price of shares";
-                            break;
-                    }
-                }
-
-                return _kindId;
-            }
-        }
+        public string KindId => _kindId;
         private string _kindId { get; set; }
-        public string Kind { get; set; }
-
+        public string Kind { get; }
         public IReadOnlyCollection<Organize> OrganizeList => organizes.AsReadOnly();
         private List<Organize> organizes { get; set; }
-
         public SirdIntellectualPropertyOperation()
         {
             organizes = new List<Organize>();
         }
-
         public SirdIntellectualPropertyOperation(string year,string universityId,string universityName,string kind,@Organize organize =null):this()
         {
             Year = year;
             UniversityId = universityId;
             UniversityName = universityName;
             Kind = kind;
-
+            _kindId = SwitchKindId(kind);
             if (organize != null)
                 AddOrganize(organize);
         }
-
         public Organize GetOrganize(string organ)
         {
             return organizes.Where(x => x.Name == organ).FirstOrDefault();
         }
-
         public void AddOrganize(Organize organize)
         {
             if (GetOrganize(organize.Name) == null)
@@ -98,7 +59,36 @@ namespace IP_Web.Domain.Research.Entity.SridIntellectualProperty
                 AddOrganize(new Organize(SwitchOrganizeId(organ),organ, comment));
             }
         }
-
+        private string SwitchKindId(string kind)
+        {
+            string id = string.Empty;
+            if (kind.Contains("其他"))
+            {
+                id = "Other";
+            }
+            else
+            {
+                switch (kind)
+                {
+                    case "現金金額":
+                        id = "Cash";
+                        break;
+                    case "股票股數":
+                        id = "Shares";
+                        break;
+                    case "股票-股數":
+                        id = "Shares";
+                        break;
+                    case "股票股價":
+                        id = "Price of shares";
+                        break;
+                    case "股票-股價":
+                        id = "Price of shares";
+                        break;
+                }
+            }
+            return id;
+        }
         private string SwitchOrganizeId(string organ)
         {
             string _Id = "-";
@@ -144,7 +134,6 @@ namespace IP_Web.Domain.Research.Entity.SridIntellectualProperty
             }
             return _Id;
         }
-
         public void SetComment(string organ, string comment)
         {
             Organize org = GetOrganize(organ);
@@ -157,7 +146,6 @@ namespace IP_Web.Domain.Research.Entity.SridIntellectualProperty
                 AddOrganize(organ, comment);
             }
         }
-
         public void SetOtherDollar(string organ, decimal dollar)
         {
             Organize org = GetOrganize(organ);
