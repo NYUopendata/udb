@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Research.FileOperation.SridIntellectualProperty
 {
-    public class IntellectualPropertyOperationFileMapping : AbstractFileMapping<SirdIntellectualPropertyOperation>
+    public class IntellectualPropertyOperationFileMapping : AbstractFileMapping<IntellectualPropertyOperation>
     {
         public IntellectualPropertyOperationFileMapping() : base()
         {
@@ -16,7 +16,7 @@ namespace IP_Web.Domain.Research.FileOperation.SridIntellectualProperty
         public override void CreateDataFormFile(string[] contentHeaders, string[] columnValues)
         {
             string[] headers = GetContentHeader(contentHeaders);
-            SirdIntellectualPropertyOperation data = new SirdIntellectualPropertyOperation(
+            IntellectualPropertyOperation data = new IntellectualPropertyOperation(
                 columnValues[Array.IndexOf(headers, "年度")].Trim(),
                 columnValues[Array.IndexOf(headers, "學校代碼")].Trim(),
                 columnValues[Array.IndexOf(headers, "學校名稱")].Trim(),
@@ -38,7 +38,7 @@ namespace IP_Web.Domain.Research.FileOperation.SridIntellectualProperty
                 _dataList.Add(data);
         }
 
-        private SirdIntellectualPropertyOperation CreateOrganizeFormFile(SirdIntellectualPropertyOperation entity, bool otherDataIsExist, string itemType, string organize, string value)
+        private IntellectualPropertyOperation CreateOrganizeFormFile(IntellectualPropertyOperation entity, bool otherDataIsExist, string itemType, string organize, string value)
         {
             switch (itemType)
             {

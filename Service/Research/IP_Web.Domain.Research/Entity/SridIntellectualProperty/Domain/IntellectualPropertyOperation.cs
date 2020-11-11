@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Research.Entity.SridIntellectualProperty.Domain
 {
-    public class SirdIntellectualPropertyOperation
+    public class IntellectualPropertyOperation
     {
         public string Year { get;}
         public string IntellectualKey { get; set; }
@@ -20,11 +20,11 @@ namespace IP_Web.Domain.Research.Entity.SridIntellectualProperty.Domain
         public string Kind { get; }
         public IReadOnlyCollection<Organize> OrganizeList => organizes.AsReadOnly();
         private List<Organize> organizes { get; set; }
-        public SirdIntellectualPropertyOperation()
+        public IntellectualPropertyOperation()
         {
             organizes = new List<Organize>();
         }
-        public SirdIntellectualPropertyOperation(string year,string universityId,string universityName,string kind,@Organize organize =null):this()
+        public IntellectualPropertyOperation(string year,string universityId,string universityName,string kind,@Organize organize =null):this()
         {
             Year = year;
             UniversityId = universityId;
