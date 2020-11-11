@@ -1,10 +1,12 @@
-﻿using System;
+﻿using IP_Web.Domain.Research.Entity;
+using IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject.Domain;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject
+namespace IP_Web.Domain.Research.FileOperation.SirdIndustryCooperativeResearchProject
 {
     
     public class IndustryCooperativeResearchProjectFileMapping : AbstractFileMapping<IndustryCooperativeResearchProject>

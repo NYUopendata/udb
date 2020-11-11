@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Web.Mvc;
 
-namespace IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject
+namespace IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject.Domain
 {
     public class IndustryCooperativeResearchProjectReport
     {

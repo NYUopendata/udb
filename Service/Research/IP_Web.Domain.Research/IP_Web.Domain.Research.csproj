@@ -46,13 +46,17 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Entity\AbstractFileMapping.cs" />
-    <Compile Include="Entity\IFileMapping.cs" />
-    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\DomainEventHandlers\CreateDataFromFileVerfied\NegativeNumberVerfiedDomainEventHandler.cs" />
-    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\IndustryCooperativeResearchProject.cs" />
-    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\IndustryCooperativeResearchProjectFileMapping.cs" />
-    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\IndustryCooperativeResearchProjectReport.cs" />
-    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\ResearchProject.cs" />
+    <Compile Include="FileOperation\AbstractFileMapping.cs" />
+    <Compile Include="FileOperation\IFileMapping.cs" />
+    <Compile Include="Entity\INotification.cs" />
+    <Compile Include="Entity\INotificationHandler.cs" />
+    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\API\DomainEventHandlers\CreateDataFromFileVerfied\NegativeNumberVerfiedDomainEventHandler.cs" />
+    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\Event\IndustryCooperativeResearchProjectPublishingDomainEvent.cs" />
+    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\Event\NegativeNumberVerfiedDomainEvent.cs" />
+    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\IndustryCooperativeResearchProject.cs" />
+    <Compile Include="FileOperation\SirdIndustryCooperativeResearchProject\IndustryCooperativeResearchProjectFileMapping.cs" />
+    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\IndustryCooperativeResearchProjectReport.cs" />
+    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\ResearchProject.cs" />
     <Compile Include="Entity\SridIntellectualProperty\IntellectualPropertyOperationFileMapping.cs" />
     <Compile Include="Entity\SridIntellectualProperty\Organize.cs" />
     <Compile Include="Entity\SridIntellectualProperty\SirdIntellectualPropertyOperation.cs" />

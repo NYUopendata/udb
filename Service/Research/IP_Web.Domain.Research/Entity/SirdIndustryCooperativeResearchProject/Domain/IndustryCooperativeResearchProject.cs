@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject
+namespace IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject.Domain
 {
     public class IndustryCooperativeResearchProject
     {

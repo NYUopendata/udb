@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Domain.Research.Entity
+namespace IP_Web.Domain.Research.FileOperation
 {
     public abstract class AbstractFileMapping<TEntity> : IFileMapping<TEntity>
     where TEntity:class
