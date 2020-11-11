@@ -58,11 +58,12 @@
     <Compile Include="FileOperation\IFileMapping.cs" />
     <Compile Include="FileOperation\SirdResearchAuthorizationItem\ResearchAuthorizationFileMapping.cs" />
     <Compile Include="FileOperation\SirdTeacherResearchSponsor\TeacherResearchSponsorFileMapping.cs" />
+    <Compile Include="Kernal\Event\AbstractRequestHandler.cs" />
     <Compile Include="Kernal\Event\INotification.cs" />
     <Compile Include="Kernal\Event\INotificationHandler.cs" />
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\API\DomainEventHandlers\CreateDataFromFileVerfied\NegativeNumberVerfiedDomainEventHandler.cs" />
-    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\Event\IndustryCooperativeResearchProjectPublishingDomainEvent.cs" />
-    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\Event\NegativeNumberVerfiedDomainEvent.cs" />
+    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\Events\IndustryCooperativeResearchProjectPublishingDomainEvent.cs" />
+    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\Events\NegativeNumberVerfiedDomainEvent.cs" />
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\IndustryCooperativeResearchProject.cs" />
     <Compile Include="FileOperation\SirdIndustryCooperativeResearchProject\IndustryCooperativeResearchProjectFileMapping.cs" />
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\IndustryCooperativeResearchProjectReport.cs" />
@@ -183,7 +184,10 @@
   <ItemGroup>
     <Folder Include="Entity\SirdResearchAuthorization\API\" />
     <Folder Include="Entity\SirdTeacherResearchSponsor\API\" />
-    <Folder Include="Entity\SridIntellectualProperty\API\" />
+    <Folder Include="Entity\SridIntellectualProperty\API\Commands\" />
+    <Folder Include="Entity\SridIntellectualProperty\API\DomainEventHandlers\" />
+    <Folder Include="Entity\SridIntellectualProperty\API\Queries\" />
+    <Folder Include="Entity\SridIntellectualProperty\Domain\Events\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

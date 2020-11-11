@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject.Domain.Event
+namespace IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject.Domain.Events
 {
     public class NegativeNumberVerfiedDomainEvent: INotification
     {

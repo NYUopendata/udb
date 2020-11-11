@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject.Event
+namespace IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject.Events
 {
     public class IndustryCooperativeResearchProjectPublishingDomainEvent:INotification
     {
