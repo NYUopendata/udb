@@ -58,8 +58,8 @@
     <Compile Include="FileOperation\IFileMapping.cs" />
     <Compile Include="FileOperation\SirdResearchAuthorizationItem\ResearchAuthorizationFileMapping.cs" />
     <Compile Include="FileOperation\SirdTeacherResearchSponsor\TeacherResearchSponsorFileMapping.cs" />
-    <Compile Include="kernal\INotification.cs" />
-    <Compile Include="kernal\INotificationHandler.cs" />
+    <Compile Include="Kernal\Event\INotification.cs" />
+    <Compile Include="Kernal\Event\INotificationHandler.cs" />
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\API\DomainEventHandlers\CreateDataFromFileVerfied\NegativeNumberVerfiedDomainEventHandler.cs" />
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\Event\IndustryCooperativeResearchProjectPublishingDomainEvent.cs" />
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\Event\NegativeNumberVerfiedDomainEvent.cs" />

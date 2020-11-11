@@ -1,6 +1,7 @@
 ﻿using Infrastructure.Helper.Validation;
 using IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject.Domain.Event;
-using IP_Web.Domain.Research.kernal;
+using IP_Web.Domain.Research.Kernal;
+using IP_Web.Domain.Research.Kernal.Kernal.Event;
 using System;
 using System.Linq;
 using System.Threading;

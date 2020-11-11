@@ -1,4 +1,4 @@
-﻿using IP_Web.Domain.Research.kernal;
+﻿using IP_Web.Domain.Research.Kernal.Event;
 using System;
 using System.Collections.Generic;
 using System.Linq;
