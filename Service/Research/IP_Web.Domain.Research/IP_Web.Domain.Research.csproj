@@ -57,6 +57,7 @@
     <Compile Include="FileOperation\AbstractFileMapping.cs" />
     <Compile Include="FileOperation\IFileMapping.cs" />
     <Compile Include="FileOperation\SirdResearchAuthorizationItem\ResearchAuthorizationFileMapping.cs" />
+    <Compile Include="FileOperation\SirdTeacherResearchSponsor\TeacherResearchSponsorFileMapping.cs" />
     <Compile Include="kernal\INotification.cs" />
     <Compile Include="kernal\INotificationHandler.cs" />
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\API\DomainEventHandlers\CreateDataFromFileVerfied\NegativeNumberVerfiedDomainEventHandler.cs" />
@@ -179,6 +180,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Entity\SirdResearchAuthorization\API\" />
+    <Folder Include="Entity\SirdTeacherResearchSponsor\API\" />
     <Folder Include="Entity\SridIntellectualProperty\API\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
