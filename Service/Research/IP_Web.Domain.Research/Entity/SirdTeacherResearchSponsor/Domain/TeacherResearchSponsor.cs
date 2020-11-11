@@ -62,7 +62,7 @@ namespace IP_Web.Domain.Research.Entity.SirdTeacherResearchSponsor.Domain
 
         public void AddSponsor (Sponsor sponsor)
         {
-            if (_sponsors.Any(x => x.Name == sponsor.Name))
+            if (!_sponsors.Any(x => x.Name == sponsor.Name))
             {
                 _sponsors.Add(sponsor);
             }
