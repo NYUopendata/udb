@@ -71,6 +71,8 @@
     <Compile Include="Entity\SridIntellectualProperty\Domain\Organize.cs" />
     <Compile Include="Entity\SridIntellectualProperty\Domain\IntellectualPropertyOperation.cs" />
     <Compile Include="Entity\SridIntellectualProperty\Domain\IntellectualPropertyOperationReport.cs" />
+    <Compile Include="Kernal\Event\IRequest.cs" />
+    <Compile Include="Kernal\Event\IRequestHandler.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\Interface\ISirdFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityRegularTeacherActivities.cs" />
