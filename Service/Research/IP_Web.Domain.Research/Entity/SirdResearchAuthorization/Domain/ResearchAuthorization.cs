@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Research.Entity.SirdResearchAuthorization.Domain
 {
-    public class SirdResearchAuthorization
+    public class ResearchAuthorization
     {
         public string Year { get; private set; }
         public string ResearchAuthKey { get; set; }
@@ -22,12 +22,12 @@ namespace IP_Web.Domain.Research.Entity.SirdResearchAuthorization.Domain
         public IReadOnlyCollection<AuthorizationItem> AuthorizationItems=> authorizationItems.AsReadOnly();
         private List<AuthorizationItem> authorizationItems { get; set; }
 
-        public SirdResearchAuthorization()
+        public ResearchAuthorization()
         {
             authorizationItems = new List<AuthorizationItem>();
         }
 
-        public SirdResearchAuthorization(string year,string universityId,string univsersityName, @AuthorizationItem item=null):this()
+        public ResearchAuthorization(string year,string universityId,string univsersityName, @AuthorizationItem item=null):this()
         {
             Year = year;
             UniversityId = universityId;

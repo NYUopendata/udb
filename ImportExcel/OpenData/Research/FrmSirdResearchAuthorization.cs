@@ -3,7 +3,7 @@ using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Research.Entity.SirdResearchAuthorization.Domain;
 using IP_Web.Domain.Research.FileOperation;
-using IP_Web.Domain.Research.FileOperation.SirdResearchAuthorizationItem;
+using IP_Web.Domain.Research.FileOperation.ResearchAuthorizationItem;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
@@ -23,7 +23,7 @@ using System.Windows.Forms;
 
 namespace ImportExcel.OpenData
 {
-    public partial class FrmSirdResearchAuthorization : BaseForm, InputDataAction<SirdResearchAuthorization>
+    public partial class FrmSirdResearchAuthorization : BaseForm, InputDataAction<ResearchAuthorization>
     {
         public string strYear = string.Empty;
         public string strSemester = string.Empty;
@@ -38,8 +38,8 @@ namespace ImportExcel.OpenData
         ISheet ISheet;
         private bool IsTest = false;
         private Stopwatch timer;
-        private SirdResearchAuthorizationReport report;
-        private IFileMapping<SirdResearchAuthorization> fileColumnMapping;
+        private ResearchAuthorizationReport report;
+        private IFileMapping<ResearchAuthorization> fileColumnMapping;
 
         public FrmSirdResearchAuthorization()
         {
@@ -119,8 +119,8 @@ namespace ImportExcel.OpenData
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
             string[] contentHeader = iheaderRow.Cells.Select(x => x.ToString()).ToArray();
-            report = new SirdResearchAuthorizationReport();
-            fileColumnMapping = new SirdResearchAuthorizationFileMapping();
+            report = new ResearchAuthorizationReport();
+            fileColumnMapping = new ResearchAuthorizationFileMapping();
             fileColumnMapping.GetContentHeader(contentHeader);
             while (rows.MoveNext())
             {
@@ -142,7 +142,7 @@ namespace ImportExcel.OpenData
             return true;
         }
 
-        public void Execute(IEnumerable<SirdResearchAuthorization> dataList)
+        public void Execute(IEnumerable<ResearchAuthorization> dataList)
         {
             dataList.ToList().ForEach(x => x.DataSource = DataSource);
             int dataRowCount = dataList.FirstOrDefault().AuthorizationItems.Count();

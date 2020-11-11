@@ -5,25 +5,25 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Domain.Research.FileOperation.SirdResearchAuthorizationItem
+namespace IP_Web.Domain.Research.FileOperation.ResearchAuthorizationItem
 {
-    public class SirdResearchAuthorizationFileMapping : AbstractFileMapping<SirdResearchAuthorization>
+    public class ResearchAuthorizationFileMapping : AbstractFileMapping<ResearchAuthorization>
     {
-        public SirdResearchAuthorizationFileMapping() : base()
+        public ResearchAuthorizationFileMapping() : base()
         {
         }
 
         public override void CreateDataFormFile(string[] contentHeaders, string[] columnValues)
         {
             string[] headers = GetContentHeader(contentHeaders);
-            SirdResearchAuthorization data = new SirdResearchAuthorization(
+            ResearchAuthorization data = new ResearchAuthorization(
                 columnValues[Array.IndexOf(headers, "年度")].Trim(),
                 columnValues[Array.IndexOf(headers, "學校代碼")].Trim(),
                 columnValues[Array.IndexOf(headers, "學校名稱")].Trim());
             foreach (string header in OptionalHeaders)
             {
                 string colValue = columnValues[Array.IndexOf(OptionalHeaders, header) + RequireHeaders.Length-1].Trim();
-                data.AddAuthorizationItem(SirdResearchAuthorization.CreateAuthorizationItem(header, colValue));
+                data.AddAuthorizationItem(ResearchAuthorization.CreateAuthorizationItem(header, colValue));
             }
             _dataList.Add(data);
         }
