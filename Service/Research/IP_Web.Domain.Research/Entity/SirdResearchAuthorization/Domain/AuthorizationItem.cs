@@ -21,7 +21,7 @@ namespace IP_Web.Domain.Research.Entity.SirdResearchAuthorization.Domain
                 string other when other.Contains("其他國家") => "OTHER",
                 string oversea when oversea.Contains("國外") => "OTHER",
                 string authorised when authorised.Contains("授權") => "AUTHORISED",
-                _ => "-"
+                _ => throw new ArgumentException(nameof(Investigate))
             };
 
             Item = investigate switch
@@ -31,7 +31,7 @@ namespace IP_Web.Domain.Research.Entity.SirdResearchAuthorization.Domain
                 string rocTotal when rocTotal == "中華民國專利" => "TOTAL",
                 string overseaTotal when overseaTotal == "國外專利" => "TOTAL",
                 string authorisedTotal when authorisedTotal == "授權數" => "TOTAL",
-                _ => "-"
+                _ => throw new ArgumentException(nameof(Item))
             };
             Count = count;
         }

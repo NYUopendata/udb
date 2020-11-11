@@ -13,12 +13,11 @@ namespace IP_Web.Domain.Research.Entity.SirdResearchAuthorization.Domain
         public string ResearchAuthKey { get; set; }
         public int ResearchAuthSerialKey { get; set; }
         public string DataSource { get; set; }
+        public string UniversityKey { get; set; }
 
         public string UniversityId { get; private set; }
 
         public string UniversityName { get; private set; }
-
-        public string UniversityKey { get; set; }
 
         public IReadOnlyCollection<AuthorizationItem> AuthorizationItems=> authorizationItems.AsReadOnly();
         private List<AuthorizationItem> authorizationItems { get; set; }
@@ -37,9 +36,15 @@ namespace IP_Web.Domain.Research.Entity.SirdResearchAuthorization.Domain
                 AddAuthorizationItem(item);
         }
 
-        public void AddAuthorizationItem(string investigate,int count)
+        public static AuthorizationItem CreateAuthorizationItem(string investigate, string count)
         {
-            AddAuthorizationItem(new AuthorizationItem(investigate,count));
+            int.TryParse(count, out int parseCount);
+            return new AuthorizationItem(investigate, parseCount);
+        }
+
+        public void AddAuthorizationItem(string investigate,string count)
+        {
+            AddAuthorizationItem(CreateAuthorizationItem(investigate,count));
         }
 
         public void AddAuthorizationItem(AuthorizationItem data)

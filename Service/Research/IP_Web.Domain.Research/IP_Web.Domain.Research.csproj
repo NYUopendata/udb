@@ -50,8 +50,10 @@
   <ItemGroup>
     <Compile Include="Entity\SirdResearchAuthorization\Domain\AuthorizationItem.cs" />
     <Compile Include="Entity\SirdResearchAuthorization\Domain\SirdResearchAuthorization.cs" />
+    <Compile Include="Entity\SirdResearchAuthorization\Domain\SirdResearchAuthorizationReport.cs" />
     <Compile Include="FileOperation\AbstractFileMapping.cs" />
     <Compile Include="FileOperation\IFileMapping.cs" />
+    <Compile Include="FileOperation\SirdResearchAuthorizationItem\SirdResearchAuthorizationFileMapping.cs" />
     <Compile Include="kernal\INotification.cs" />
     <Compile Include="kernal\INotificationHandler.cs" />
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\API\DomainEventHandlers\CreateDataFromFileVerfied\NegativeNumberVerfiedDomainEventHandler.cs" />
