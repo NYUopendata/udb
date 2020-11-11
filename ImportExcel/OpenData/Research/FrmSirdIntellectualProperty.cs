@@ -206,6 +206,7 @@ namespace ImportExcel.OpenData
             
             foreach (var data in dataList)
             {
+                DataRow[] drKey = univeristyData.Select($"UNIVERSITY_ID = '{data.UniversityId}'");
                 foreach (var item in data.OrganizeList)
                 {
                     DataRow dr = insertDataTable.NewRow();
@@ -213,7 +214,6 @@ namespace ImportExcel.OpenData
                     dr["INTELLECTUAL_SERIAL_KEY"] = 1;
                     dr["YEAR"] = data.Year;
                     dr["DATA_SOURCE"] = data.DataSource;
-                    DataRow[] drKey = univeristyData.Select($"UNIVERSITY_ID = '{data.UniversityId}'");
                     dr["UNIVERSITY_KEY"] = drKey.Length==0?"-": drKey[0]["UNIVERSITY_KEY"];
                     dr["KIND"] = data.KindId;
                     dr["ORGANIZE"] = item.Id;
