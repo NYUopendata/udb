@@ -68,7 +68,7 @@ namespace IP_Web.Domain.Research.Entity.SirdTeacherResearchSponsor.Domain
             }
         }
 
-        public Sponsor CreateSponsor(string name,string value)
+        public static Sponsor CreateSponsor(string name,string value)
         {
             int.TryParse(value, out int parseValue);
             return new Sponsor(name, parseValue);
