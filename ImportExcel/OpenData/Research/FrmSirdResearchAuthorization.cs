@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
+using System.Diagnostics;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
@@ -32,7 +33,8 @@ namespace ImportExcel.OpenData
         public Dictionary<string, string> DynamicArgList;
         XSSFWorkbook workbook;
         ISheet ISheet;
-
+        private bool IsTest = false;
+        private Stopwatch timer;
         public FrmSirdResearchAuthorization()
         {
             InitializeComponent();
@@ -52,6 +54,9 @@ namespace ImportExcel.OpenData
                 DataSource = "TVEDB";
             if (FileName.Contains("統計處"))
                 DataSource = "STAT";
+            if (FileName.Contains("測試"))
+                IsTest = true;
+            timer = new Stopwatch();
             return true;
         }
 
@@ -86,13 +91,16 @@ namespace ImportExcel.OpenData
                         continue;
                     try
                     {
+                        timer.Start();
+                        Console.WriteLine($"file datas start to read begin  {timer.ElapsedMilliseconds}ms");
                         StudentImport(ISheet);
                     }
                     catch (SqlException ex)
                     {
                     }
                 }
-
+                timer.Stop();
+                Console.WriteLine($"total time  {timer.ElapsedMilliseconds}ms");
                 workbook = null;
                 ISheet = null;
             }
@@ -107,7 +115,6 @@ namespace ImportExcel.OpenData
             List<SIRD_RESEARCH_AUTHORIZATION_STATISTICS> requirementList = new List<SIRD_RESEARCH_AUTHORIZATION_STATISTICS>();
             while (rows.MoveNext())
             {
-                //DataRow dr = dt.NewRow();
                 IRow row = (IRow)rows.Current;
                 if (row.RowNum.Equals(0))
                     continue;
@@ -203,6 +210,10 @@ namespace ImportExcel.OpenData
                 requirementList.Add(objRequirement);
 
             }
+            Console.WriteLine($"file datas have readed  {timer.ElapsedMilliseconds}ms");
+            Console.WriteLine($"file datas are validate begin  {timer.ElapsedMilliseconds}ms");
+            Console.WriteLine($"file datas have validated   {timer.ElapsedMilliseconds}ms");
+            Console.WriteLine($"datas start insert into datatable  {timer.ElapsedMilliseconds}ms");
             Execute(requirementList);
             return true;
         }
@@ -241,9 +252,10 @@ namespace ImportExcel.OpenData
                     i++;
                 }
             }
+            Console.WriteLine($"data finish insert  {timer.ElapsedMilliseconds}ms");
             string Error = string.Empty;
-            //Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
-            Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
+            if (!IsTest)
+                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
         }
 
         public DataTable Data()
