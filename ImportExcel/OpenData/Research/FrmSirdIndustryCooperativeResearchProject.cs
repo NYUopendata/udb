@@ -94,7 +94,7 @@ namespace ImportExcel.OpenData
                         Initial();
                         timer.Start();
                         Console.WriteLine($"file datas start to read begin  {timer.ElapsedMilliseconds}ms");
-                        StudentImportAsync(ISheet);
+                        StudentImport(ISheet);
                     }
                     catch (Exception ex)
                     {
@@ -108,7 +108,7 @@ namespace ImportExcel.OpenData
             return true;
         }
 
-        public  bool StudentImportAsync(ISheet Sheet)
+        public  bool StudentImport(ISheet Sheet)
         {
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
