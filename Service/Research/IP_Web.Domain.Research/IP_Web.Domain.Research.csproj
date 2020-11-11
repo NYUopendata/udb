@@ -51,6 +51,9 @@
     <Compile Include="Entity\SirdResearchAuthorization\Domain\AuthorizationItem.cs" />
     <Compile Include="Entity\SirdResearchAuthorization\Domain\ResearchAuthorization.cs" />
     <Compile Include="Entity\SirdResearchAuthorization\Domain\ResearchAuthorizationReport.cs" />
+    <Compile Include="Entity\SirdTeacherResearchSponsor\Domain\Sponsor.cs" />
+    <Compile Include="Entity\SirdTeacherResearchSponsor\Domain\TeacherResearchSponsor.cs" />
+    <Compile Include="Entity\SirdTeacherResearchSponsor\Domain\TeacherResearchSponsorReport.cs" />
     <Compile Include="FileOperation\AbstractFileMapping.cs" />
     <Compile Include="FileOperation\IFileMapping.cs" />
     <Compile Include="FileOperation\SirdResearchAuthorizationItem\ResearchAuthorizationFileMapping.cs" />
@@ -176,7 +179,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Entity\SirdResearchAuthorization\API\" />
-    <Folder Include="Entity\SirdTeacherResearchSponsor\" />
     <Folder Include="Entity\SridIntellectualProperty\API\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
