@@ -115,7 +115,7 @@ namespace ImportExcel.OpenData
             IEnumerator rows = ISheet.GetRowEnumerator();
             report = new IndustryCooperativeResearchProjectReport();
             fileColumnMapping = new IndustryCooperativeResearchProjectFileMapping();
-            string[] contentHeader = iheaderRow.Cells.Select(x => x.StringCellValue).ToArray();
+            string[] contentHeader = iheaderRow.Cells.Select(x => x.ToString()).ToArray();
            fileColumnMapping.GetContentHeader(contentHeader);
             while (rows.MoveNext())
             {
@@ -124,7 +124,7 @@ namespace ImportExcel.OpenData
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
                 #region Cell填值
-                fileColumnMapping.CreateDataFormFile(contentHeader, row.Cells.Select(x => x.StringCellValue).ToArray());
+                fileColumnMapping.CreateDataFormFile(contentHeader, row.Cells.Select(x => x.ToString()).ToArray());
                 #endregion Cell填值
             }
             Console.WriteLine($"file datas have readed  {timer.ElapsedMilliseconds}ms");

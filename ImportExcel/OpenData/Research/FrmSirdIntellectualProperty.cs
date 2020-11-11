@@ -116,7 +116,7 @@ namespace ImportExcel.OpenData
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            string[] contentHeader = iheaderRow.Cells.Select(x => x.StringCellValue).ToArray();
+            string[] contentHeader = iheaderRow.Cells.Select(x => x.ToString()).ToArray();
             report = new SirdIntellectualPropertyOperationReport();
             fileColumnMapping = new IntellectualPropertyOperationFileMapping();
             fileColumnMapping.GetContentHeader(contentHeader);
@@ -128,7 +128,7 @@ namespace ImportExcel.OpenData
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
 
                 #region Cell填值
-                string[] contentValue = row.Cells.Select(x => x.StringCellValue).ToArray();
+                string[] contentValue = row.Cells.Select(x => x.ToString()).ToArray();
                 fileColumnMapping.CreateDataFormFile(contentHeader, contentValue);
                 //    ///科技部	經濟部	農委會	內政部	衛生福利部	原子能委員會	勞動部	中研院	故宮博物院	其他部會	不須繳交科發基金之金額
                 //    ///A:科技部

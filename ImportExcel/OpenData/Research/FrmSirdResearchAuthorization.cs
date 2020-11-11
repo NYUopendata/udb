@@ -1,6 +1,9 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
+using IP_Web.Domain.Research.Entity.SirdResearchAuthorization.Domain;
+using IP_Web.Domain.Research.FileOperation;
+using IP_Web.Domain.Research.FileOperation.SirdResearchAuthorizationItem;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
@@ -20,7 +23,7 @@ using System.Windows.Forms;
 
 namespace ImportExcel.OpenData
 {
-    public partial class FrmSirdResearchAuthorization : BaseForm, InputDataAction<SIRD_RESEARCH_AUTHORIZATION_STATISTICS>
+    public partial class FrmSirdResearchAuthorization : BaseForm, InputDataAction<SirdResearchAuthorization>
     {
         public string strYear = string.Empty;
         public string strSemester = string.Empty;
@@ -35,6 +38,9 @@ namespace ImportExcel.OpenData
         ISheet ISheet;
         private bool IsTest = false;
         private Stopwatch timer;
+        private SirdResearchAuthorizationReport report;
+        private IFileMapping<SirdResearchAuthorization> fileColumnMapping;
+
         public FrmSirdResearchAuthorization()
         {
             InitializeComponent();
@@ -112,116 +118,34 @@ namespace ImportExcel.OpenData
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            List<SIRD_RESEARCH_AUTHORIZATION_STATISTICS> requirementList = new List<SIRD_RESEARCH_AUTHORIZATION_STATISTICS>();
+            string[] contentHeader = iheaderRow.Cells.Select(x => x.ToString()).ToArray();
+            report = new SirdResearchAuthorizationReport();
+            fileColumnMapping = new SirdResearchAuthorizationFileMapping();
+            fileColumnMapping.GetContentHeader(contentHeader);
             while (rows.MoveNext())
             {
                 IRow row = (IRow)rows.Current;
                 if (row.RowNum.Equals(0))
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
-
-
                 #region Cell填值
-
-                SIRD_RESEARCH_AUTHORIZATION_STATISTICS objRequirement = new SIRD_RESEARCH_AUTHORIZATION_STATISTICS();
-                foreach (ICell cell in row.Cells)
-                {
-                    if (cell.CellType.Equals(CellType.Blank) && cell.ColumnIndex > row.Cells.Count)
-                        break;
-                    string cellValue = dataFormatter.FormatCellValue(cell).Trim();
-                    string HeaderValue = iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim();
-                    if (HeaderValue == "年度")
-                    {
-                        objRequirement.YEAR = int.Parse(cellValue.ToString());
-                        continue;
-                    }
-                    if (HeaderValue.Trim() == "學校代碼")
-                    {
-                        objRequirement.UNIVERSITY_ID = cellValue.ToString().PadLeft(4, '0');
-                        objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID.ToString());
-                        continue;
-                    }
-                    // 中華民國:ROC
-                    //美國: US
-                    // 其他國家:OTHER
-                    // 已授權:AUTHORISED
-                    //專利權：PATENT
-                    //新品種：NEW_ITEM
-                    //專利權、新品種：TOTAL
-
-                    ///高教 中華民國有實體審查專利公告數	中華民國有實體審查新品種數	
-                    ///美國專利公告數	
-                    ///其他國家有實體審查專利公告數	其他國家有實體審查新品種數	
-                    ///已授權專利公告數	已授權新品種數
-
-                    if (HeaderValue.Trim() == "中華民國有實體審查專利公告數")
-                    {
-                        objRequirement.AuthorizationList.Add(new Authorization { INVESTIGATE = "ROC", TYPE= "PATENT", COUNT = int.Parse(cellValue) });
-                        continue;
-                    }
-                    if (HeaderValue.Trim() == "中華民國有實體審查新品種數")
-                    {
-                        objRequirement.AuthorizationList.Add(new Authorization { INVESTIGATE = "ROC", TYPE = "NEW_ITEM", COUNT = int.Parse(cellValue) });
-                        continue;
-                    }
-                    if (HeaderValue.Trim() == "中華民國專利")
-                    {
-                        objRequirement.AuthorizationList.Add(new Authorization { INVESTIGATE = "ROC", TYPE = "TOTAL", COUNT = int.Parse(cellValue) });
-                        continue;
-                    }
-                    if (HeaderValue.Trim() == "美國專利公告數")
-                    {
-                        objRequirement.AuthorizationList.Add(new Authorization { INVESTIGATE = "US", TYPE = "PATENT", COUNT = int.Parse(cellValue) });
-                        continue;
-                    }
-                    if (HeaderValue.Trim() == "其他國家有實體審查專利公告數")
-                    {
-                        objRequirement.AuthorizationList.Add(new Authorization { INVESTIGATE = "OTHER", TYPE = "PATENT", COUNT = int.Parse(cellValue) });
-                        continue;
-                    }
-                    if (HeaderValue.Trim() == "其他國家有實體審查新品種數")
-                    {
-                        objRequirement.AuthorizationList.Add(new Authorization { INVESTIGATE = "OTHER", TYPE = "NEW_ITEM", COUNT = int.Parse(cellValue) });
-                        continue;
-                    }
-                    if (HeaderValue.Trim() == "國外專利")
-                    {
-                        objRequirement.AuthorizationList.Add(new Authorization { INVESTIGATE = "OTHER", TYPE = "TOTAL", COUNT = int.Parse(cellValue) });
-                        continue;
-                    }
-                    if (HeaderValue.Trim() == "已授權專利公告數")
-                    {
-                        objRequirement.AuthorizationList.Add(new Authorization { INVESTIGATE = "AUTHORISED", TYPE = "PATENT", COUNT = int.Parse(cellValue) });
-                        continue;
-                    }
-                    if (HeaderValue.Trim() == "已授權新品種數")
-                    {
-                        objRequirement.AuthorizationList.Add(new Authorization { INVESTIGATE = "AUTHORISED", TYPE = "NEW_ITEM", COUNT = int.Parse(cellValue) });
-                        continue;
-                    }
-                    if (HeaderValue.Trim() == "授權數")
-                    {
-                        objRequirement.AuthorizationList.Add(new Authorization { INVESTIGATE = "AUTHORISED", TYPE = "TOTAL", COUNT = int.Parse(cellValue) });
-                        continue;
-                    }
-                }
+                string[] contentValue = row.Cells.Select(x => x.ToString()).ToArray();
+                fileColumnMapping.CreateDataFormFile(contentHeader, contentValue);
                 #endregion Cell填值
-
-                requirementList.Add(objRequirement);
-
             }
+            report.AddDataRowRange(fileColumnMapping.DataList);
             Console.WriteLine($"file datas have readed  {timer.ElapsedMilliseconds}ms");
             Console.WriteLine($"file datas are validate begin  {timer.ElapsedMilliseconds}ms");
             Console.WriteLine($"file datas have validated   {timer.ElapsedMilliseconds}ms");
             Console.WriteLine($"datas start insert into datatable  {timer.ElapsedMilliseconds}ms");
-            Execute(requirementList);
+            Execute(report.DataList);
             return true;
         }
 
-        public void Execute(IEnumerable<SIRD_RESEARCH_AUTHORIZATION_STATISTICS> dataList)
+        public void Execute(IEnumerable<SirdResearchAuthorization> dataList)
         {
-            dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
-            int dataRowCount = dataList.FirstOrDefault().AuthorizationList.Count();
+            dataList.ToList().ForEach(x => x.DataSource = DataSource);
+            int dataRowCount = dataList.FirstOrDefault().AuthorizationItems.Count();
             List<string> lstsql = new List<string>();
             //SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
@@ -229,26 +153,27 @@ namespace ImportExcel.OpenData
 
             DataTable insertDataTable = Data();
             insertDataTable.TableName = "SIRD_RESEARCH_AUTHORIZATION_STATISTICS";
+            DataTable univeristyData = Public.GetUniversity();
             foreach (var data in dataList)
             {
-                foreach (var item in data.AuthorizationList)
+                DataRow[] drKey = univeristyData.Select($"UNIVERSITY_ID = '{data.UniversityId}'");
+                foreach (var item in data.AuthorizationItems)
                 {
                     DataRow dr = insertDataTable.NewRow();
                     dr["RESEARCH_AUTH_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
                     dr["RESEARCH_AUTH_SERIAL_KEY"] = 1;
-                    dr["YEAR"] = data.YEAR;
-                    dr["DATA_SOURCE"] = data.DATA_SOURCE;
-                    dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
-                    dr["INVESTIGATE"] = item.INVESTIGATE;
-                    dr["TYPE"] = item.TYPE;
-                    dr["COUNT"] = item.COUNT;
+                    dr["YEAR"] = data.Year;
+                    dr["DATA_SOURCE"] = data.DataSource;
+                    dr["UNIVERSITY_KEY"] = drKey.Length == 0 ? "-" : drKey[0]["UNIVERSITY_KEY"];
+                    dr["INVESTIGATE"] = item.Investigate;
+                    dr["TYPE"] = item.Item;
+                    dr["COUNT"] = item.Count;
                     dr["HAVE_DATA"] = Public.YN.Y.ToString();
                     dr["ACTIVE"] = Public.YN.N.ToString();
                     dr["TRX_DATE"] = IPEntities.GetSysDateTime();
                     dr["TRX_USER_KEY"] = "Robot";
                     dr["TRX_USER_SERIAL_KEY"] = 1;
                     insertDataTable.Rows.Add(dr);
-                    //lstsql.Add(CreateSql(data, student, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
                     i++;
                 }
             }
