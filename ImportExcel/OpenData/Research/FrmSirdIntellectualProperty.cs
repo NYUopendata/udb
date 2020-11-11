@@ -22,7 +22,7 @@ using System.Windows.Forms;
 
 namespace ImportExcel.OpenData
 {
-    public partial class FrmSirdIntellectualProperty : BaseForm, InputDataAction<SirdIntellectualPropertyOperation>
+    public partial class FrmSirdIntellectualProperty : BaseForm, InputDataAction<IntellectualPropertyOperation>
     {
         public string strYear = string.Empty;
         public string strSemester = string.Empty;
@@ -35,8 +35,8 @@ namespace ImportExcel.OpenData
         public Dictionary<string, string> DynamicArgList;
         private XSSFWorkbook workbook;
         private ISheet ISheet;
-        private SirdIntellectualPropertyOperationReport report;
-        private IFileMapping<SirdIntellectualPropertyOperation> fileColumnMapping;
+        private IntellectualPropertyOperationReport report;
+        private IFileMapping<IntellectualPropertyOperation> fileColumnMapping;
         private bool IsTest = false;
         private Stopwatch timer;
         public FrmSirdIntellectualProperty()
@@ -117,7 +117,7 @@ namespace ImportExcel.OpenData
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
             string[] contentHeader = iheaderRow.Cells.Select(x => x.ToString()).ToArray();
-            report = new SirdIntellectualPropertyOperationReport();
+            report = new IntellectualPropertyOperationReport();
             fileColumnMapping = new IntellectualPropertyOperationFileMapping();
             fileColumnMapping.GetContentHeader(contentHeader);
             while (rows.MoveNext())
@@ -149,7 +149,7 @@ namespace ImportExcel.OpenData
             Console.WriteLine($"file validate if other dollar bigger then zero then comment must be have value begin  {timer.ElapsedMilliseconds}ms");
             if (report.DataList.Where(x=>x.KindId == "Other").Any(x =>x.OrganizeList.Any(other=> other.Dollar>0 && (other.Comment=="-" || string.IsNullOrEmpty(other.Comment)))))
             {
-                IEnumerable<SirdIntellectualPropertyOperation> selectedData = report.DataList.Where(x => x.KindId == "Other").Where(x => x.OrganizeList.Any(other => other.Dollar > 0 && (other.Comment == "-" || string.IsNullOrEmpty(other.Comment))));
+                IEnumerable<IntellectualPropertyOperation> selectedData = report.DataList.Where(x => x.KindId == "Other").Where(x => x.OrganizeList.Any(other => other.Dollar > 0 && (other.Comment == "-" || string.IsNullOrEmpty(other.Comment))));
                 foreach(var item in selectedData)
                 {
                     Console.WriteLine($"年度：{item.Year},學校代碼：{item.UniversityId},學校名稱：{item.UniversityName},方式{item.Kind},其他合計金,錯誤原因：{"其他合計金額大於0時其他項目說明不可空白"}");
@@ -192,7 +192,7 @@ namespace ImportExcel.OpenData
             return true;
         }
 
-        public void Execute(IEnumerable<SirdIntellectualPropertyOperation> dataList)
+        public void Execute(IEnumerable<IntellectualPropertyOperation> dataList)
         {
             Console.WriteLine($"data start insert into datatable  {timer.ElapsedMilliseconds}ms");
             dataList.ToList().ForEach(x => x.DataSource = DataSource);

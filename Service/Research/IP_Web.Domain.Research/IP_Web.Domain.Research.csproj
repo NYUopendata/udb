@@ -65,8 +65,8 @@
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\ResearchProject.cs" />
     <Compile Include="FileOperation\SridIntellectualProperty\IntellectualPropertyOperationFileMapping.cs" />
     <Compile Include="Entity\SridIntellectualProperty\Domain\Organize.cs" />
-    <Compile Include="Entity\SridIntellectualProperty\Domain\SirdIntellectualPropertyOperation.cs" />
-    <Compile Include="Entity\SridIntellectualProperty\Domain\SirdIntellectualPropertyOperationReport.cs" />
+    <Compile Include="Entity\SridIntellectualProperty\Domain\IntellectualPropertyOperation.cs" />
+    <Compile Include="Entity\SridIntellectualProperty\Domain\IntellectualPropertyOperationReport.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\Interface\ISirdFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityRegularTeacherActivities.cs" />
