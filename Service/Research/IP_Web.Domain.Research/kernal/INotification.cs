@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Domain.Research.Entity
+namespace IP_Web.Domain.Research.kernal
 {
     public interface INotification
     {

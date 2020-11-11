@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Domain.Research.Entity.SridIntellectualProperty
+namespace IP_Web.Domain.Research.Entity.SridIntellectualProperty.Domain
 {
     public class Organize
     {

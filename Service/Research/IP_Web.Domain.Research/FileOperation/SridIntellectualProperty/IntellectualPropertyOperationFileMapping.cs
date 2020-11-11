@@ -1,11 +1,11 @@
-﻿using IP_Web.Domain.Research.FileOperation;
+﻿using IP_Web.Domain.Research.Entity.SridIntellectualProperty.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IP_Web.Domain.Research.Entity.SridIntellectualProperty
+namespace IP_Web.Domain.Research.FileOperation.SridIntellectualProperty
 {
     public class IntellectualPropertyOperationFileMapping : AbstractFileMapping<SirdIntellectualPropertyOperation>
     {

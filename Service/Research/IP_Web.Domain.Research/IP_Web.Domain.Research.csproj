@@ -48,8 +48,8 @@
   <ItemGroup>
     <Compile Include="FileOperation\AbstractFileMapping.cs" />
     <Compile Include="FileOperation\IFileMapping.cs" />
-    <Compile Include="Entity\INotification.cs" />
-    <Compile Include="Entity\INotificationHandler.cs" />
+    <Compile Include="kernal\INotification.cs" />
+    <Compile Include="kernal\INotificationHandler.cs" />
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\API\DomainEventHandlers\CreateDataFromFileVerfied\NegativeNumberVerfiedDomainEventHandler.cs" />
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\Event\IndustryCooperativeResearchProjectPublishingDomainEvent.cs" />
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\Event\NegativeNumberVerfiedDomainEvent.cs" />
@@ -57,10 +57,10 @@
     <Compile Include="FileOperation\SirdIndustryCooperativeResearchProject\IndustryCooperativeResearchProjectFileMapping.cs" />
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\IndustryCooperativeResearchProjectReport.cs" />
     <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\ResearchProject.cs" />
-    <Compile Include="Entity\SridIntellectualProperty\IntellectualPropertyOperationFileMapping.cs" />
-    <Compile Include="Entity\SridIntellectualProperty\Organize.cs" />
-    <Compile Include="Entity\SridIntellectualProperty\SirdIntellectualPropertyOperation.cs" />
-    <Compile Include="Entity\SridIntellectualProperty\SirdIntellectualPropertyOperationReport.cs" />
+    <Compile Include="FileOperation\SridIntellectualProperty\IntellectualPropertyOperationFileMapping.cs" />
+    <Compile Include="Entity\SridIntellectualProperty\Domain\Organize.cs" />
+    <Compile Include="Entity\SridIntellectualProperty\Domain\SirdIntellectualPropertyOperation.cs" />
+    <Compile Include="Entity\SridIntellectualProperty\Domain\SirdIntellectualPropertyOperationReport.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\Interface\ISirdFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityRegularTeacherActivities.cs" />
@@ -168,7 +168,9 @@
       <Version>4.5.0</Version>
     </PackageReference>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Entity\SridIntellectualProperty\API\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

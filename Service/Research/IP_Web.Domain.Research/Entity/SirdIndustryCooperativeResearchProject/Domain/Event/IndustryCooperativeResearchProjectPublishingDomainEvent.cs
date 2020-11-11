@@ -1,4 +1,5 @@
-﻿using System;
+﻿using IP_Web.Domain.Research.kernal;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject.Event
 {
-    public class IndustryCooperativeResearchProjectPublishingDomainEvent
+    public class IndustryCooperativeResearchProjectPublishingDomainEvent:INotification
     {
         public string Year { get; private set; }
         public string DataSource { get; private set; }

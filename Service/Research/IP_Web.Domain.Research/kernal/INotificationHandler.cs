@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace IP_Web.Domain.Research.Entity
+namespace IP_Web.Domain.Research.kernal
 {
     public interface INotificationHandler<in TNotification> where TNotification : INotification
     {

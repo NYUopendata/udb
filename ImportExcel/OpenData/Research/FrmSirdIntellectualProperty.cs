@@ -1,7 +1,9 @@
 ﻿using ImportExcel.Interface;
 using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Research.Entity.SridIntellectualProperty;
+using IP_Web.Domain.Research.Entity.SridIntellectualProperty.Domain;
 using IP_Web.Domain.Research.FileOperation;
+using IP_Web.Domain.Research.FileOperation.SridIntellectualProperty;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
