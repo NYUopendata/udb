@@ -1,8 +1,10 @@
 ﻿using ImportExcel.Interface;
 using IP_Web.DataAccess.IP;
-using IP_Web.Domain.Research.Entity;
-using IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject;
-using IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject.DomainEventHandlers.CreateDataVerfied;
+using IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject.API.DomainEventHandlers.CreateDataVerfied;
+using IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject.Domain;
+using IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject.Domain.Event;
+using IP_Web.Domain.Research.FileOperation;
+using IP_Web.Domain.Research.FileOperation.SirdIndustryCooperativeResearchProject;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
@@ -16,6 +18,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -91,7 +94,7 @@ namespace ImportExcel.OpenData
                         Initial();
                         timer.Start();
                         Console.WriteLine($"file datas start to read begin  {timer.ElapsedMilliseconds}ms");
-                        StudentImport(ISheet);
+                        StudentImportAsync(ISheet);
                     }
                     catch (Exception ex)
                     {
@@ -105,7 +108,7 @@ namespace ImportExcel.OpenData
             return true;
         }
 
-        public bool StudentImport(ISheet Sheet)
+        public  bool StudentImportAsync(ISheet Sheet)
         {
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
@@ -127,7 +130,10 @@ namespace ImportExcel.OpenData
             Console.WriteLine($"file datas have readed  {timer.ElapsedMilliseconds}ms");
             report.AddDataRowRange(fileColumnMapping.DataList);
             Console.WriteLine($"file datas are validate begin  {timer.ElapsedMilliseconds}ms");
-            NegativeNumberVerfiedDomainEventHandler negativeNumber = new NegativeNumberVerfiedDomainEventHandler(report.DataList);
+
+            NegativeNumberVerfiedDomainEvent negativeNumberEvent= new NegativeNumberVerfiedDomainEvent(DataSource, report.DataList.ToList());
+            NegativeNumberVerfiedDomainEventHandler negativeNumber = new NegativeNumberVerfiedDomainEventHandler();
+            negativeNumber.Handle(negativeNumberEvent, CancellationToken.None).GetAwaiter();
             foreach (var errorSpec in negativeNumber.ErrorList.Errors)
             {
                 Console.WriteLine($"{errorSpec.Message}");

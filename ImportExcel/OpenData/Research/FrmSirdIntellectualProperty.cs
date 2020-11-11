@@ -1,9 +1,7 @@
 ﻿using ImportExcel.Interface;
-using ImportExcel.OpenDataInputModel;
-using IP_Web.DataAccess.Heip;
 using IP_Web.DataAccess.IP;
-using IP_Web.Domain.Research.Entity;
 using IP_Web.Domain.Research.Entity.SridIntellectualProperty;
+using IP_Web.Domain.Research.FileOperation;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
@@ -96,7 +94,7 @@ namespace ImportExcel.OpenData
                     try
                     {
                         timer.Start();
-                        StudentImport(ISheet);
+                        StudentImportAsync(ISheet);
                     }
                     catch (Exception ex)
                     {
@@ -110,7 +108,7 @@ namespace ImportExcel.OpenData
             return true;
         }
 
-        public bool StudentImport(ISheet Sheet)
+        public bool StudentImportAsync(ISheet Sheet)
         {
             Console.WriteLine($"file data begin  {timer.ElapsedMilliseconds}ms");
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
