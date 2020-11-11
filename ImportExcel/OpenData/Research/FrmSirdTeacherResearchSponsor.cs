@@ -182,7 +182,8 @@ namespace ImportExcel.OpenData
                 }
             }
             string Error = string.Empty;
-            Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
+            if (!IsTest)
+                Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
         }
 
         public DataTable Data()
