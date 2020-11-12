@@ -83,6 +83,8 @@
     <Compile Include="Kernal\Event\IRequest.cs" />
     <Compile Include="Kernal\Event\IRequestHandler.cs" />
     <Compile Include="Kernal\IAggregateRoot.cs" />
+    <Compile Include="Kernal\IRepository.cs" />
+    <Compile Include="Kernal\IUnitOfWork.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\Interface\ISirdFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityRegularTeacherActivities.cs" />
