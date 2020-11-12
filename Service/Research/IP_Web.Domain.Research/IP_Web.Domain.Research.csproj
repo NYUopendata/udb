@@ -58,6 +58,7 @@
     <Compile Include="FileOperation\IFileMapping.cs" />
     <Compile Include="FileOperation\SirdResearchAuthorizationItem\ResearchAuthorizationFileMapping.cs" />
     <Compile Include="FileOperation\SirdTeacherResearchSponsor\TeacherResearchSponsorFileMapping.cs" />
+    <Compile Include="Kernal\Entity.cs" />
     <Compile Include="Kernal\Event\AbstractRequestHandler.cs" />
     <Compile Include="Kernal\Event\INotification.cs" />
     <Compile Include="Kernal\Event\INotificationHandler.cs" />
@@ -74,6 +75,7 @@
     <Compile Include="Entity\SridIntellectualProperty\Domain\IntellectualPropertyOperationReport.cs" />
     <Compile Include="Kernal\Event\IRequest.cs" />
     <Compile Include="Kernal\Event\IRequestHandler.cs" />
+    <Compile Include="Kernal\IAggregateRoot.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\Interface\ISirdFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityRegularTeacherActivities.cs" />
