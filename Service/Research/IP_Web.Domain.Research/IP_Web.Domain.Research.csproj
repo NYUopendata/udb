@@ -40,6 +40,7 @@
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -54,6 +55,9 @@
     <Compile Include="Entity\SirdTeacherResearchSponsor\Domain\Sponsor.cs" />
     <Compile Include="Entity\SirdTeacherResearchSponsor\Domain\TeacherResearchSponsor.cs" />
     <Compile Include="Entity\SirdTeacherResearchSponsor\Domain\TeacherResearchSponsorReport.cs" />
+    <Compile Include="Entity\SridIntellectualProperty\API\Commands\CreateIntellectualPropertyCommand.cs" />
+    <Compile Include="Entity\SridIntellectualProperty\API\Commands\CreateIntellectualPropertyCommandHandler.cs" />
+    <Compile Include="Entity\SridIntellectualProperty\API\Model\OrganizeItemDto.cs" />
     <Compile Include="FileOperation\AbstractFileMapping.cs" />
     <Compile Include="FileOperation\IFileMapping.cs" />
     <Compile Include="FileOperation\SirdResearchAuthorizationItem\ResearchAuthorizationFileMapping.cs" />
@@ -186,9 +190,6 @@
   <ItemGroup>
     <Folder Include="Entity\SirdResearchAuthorization\API\" />
     <Folder Include="Entity\SirdTeacherResearchSponsor\API\" />
-    <Folder Include="Entity\SridIntellectualProperty\API\Commands\" />
-    <Folder Include="Entity\SridIntellectualProperty\API\DomainEventHandlers\" />
-    <Folder Include="Entity\SridIntellectualProperty\API\Queries\" />
     <Folder Include="Entity\SridIntellectualProperty\Domain\Events\" />
     <Folder Include="Entity\SridIntellectualProperty\Domain\Specifications\" />
   </ItemGroup>
