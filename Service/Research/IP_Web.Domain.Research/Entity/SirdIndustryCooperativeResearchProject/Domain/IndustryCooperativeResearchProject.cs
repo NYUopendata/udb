@@ -7,6 +7,9 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject.Domain
 {
+    /// <summary>
+    /// 學校承接各單位資助「產學合作」計畫經費
+    /// </summary>
     public class IndustryCooperativeResearchProject
     {
         public string Year { get; }

@@ -188,6 +188,7 @@
     <Folder Include="Entity\SridIntellectualProperty\API\DomainEventHandlers\" />
     <Folder Include="Entity\SridIntellectualProperty\API\Queries\" />
     <Folder Include="Entity\SridIntellectualProperty\Domain\Events\" />
+    <Folder Include="Entity\SridIntellectualProperty\Domain\Specifications\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

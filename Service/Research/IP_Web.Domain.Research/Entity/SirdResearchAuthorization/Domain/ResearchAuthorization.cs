@@ -7,6 +7,9 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Research.Entity.SirdResearchAuthorization.Domain
 {
+    /// <summary>
+    /// 專利、新品種、授權件數表
+    /// </summary>
     public class ResearchAuthorization
     {
         public string Year { get; private set; }

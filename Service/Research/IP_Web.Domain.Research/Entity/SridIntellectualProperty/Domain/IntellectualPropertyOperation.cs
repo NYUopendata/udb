@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Research.Entity.SridIntellectualProperty.Domain
 {
+    /// <summary>
+    /// 各種智慧財產權衍生運用總金額表
+    /// </summary>
     public class IntellectualPropertyOperation
     {
         public string Year { get;}

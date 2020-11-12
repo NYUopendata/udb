@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Research.Entity.SirdTeacherResearchSponsor.Domain
 {
+    /// <summary>
+    /// 專任教師承接學術研究計畫成效統計表
+    /// </summary>
     public class TeacherResearchSponsor
     {
         public string Year { get; private set; }
