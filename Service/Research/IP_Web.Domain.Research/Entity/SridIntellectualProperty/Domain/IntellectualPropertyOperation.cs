@@ -21,6 +21,12 @@ namespace IP_Web.Domain.Research.Entity.SridIntellectualProperty.Domain
         public string KindId => _kindId;
         private string _kindId { get; set; }
         public string Kind { get; }
+        public string HaveData { get; private set; }
+        public string Active { get; private set; }
+        public string TrxDate { get; private set; }
+        public string TrxUserKey { get; private set; }
+        public int TrxUserSerialKey { get; private set; }
+
         public IReadOnlyCollection<Organize> OrganizeList => organizes.AsReadOnly();
         private List<Organize> organizes { get; set; }
         public IntellectualPropertyOperation()
@@ -160,6 +166,11 @@ namespace IP_Web.Domain.Research.Entity.SridIntellectualProperty.Domain
             {
                 AddOrganize(organ, dollar);
             }
+        }
+
+        public  void SetPublishStatus()
+        {
+
         }
     }
 }
