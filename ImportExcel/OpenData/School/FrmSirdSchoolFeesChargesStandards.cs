@@ -146,6 +146,11 @@ namespace ImportExcel.OpenData.School
 
                 #endregion Cell填值
 
+                if(objRequirement.SchoolFee =="NULL" || objRequirement.MiscellaneousFees=="NULL")
+                {
+                    Console.WriteLine($"學校代碼：{ objRequirement.UniversityId},學系代碼：{objRequirement.IscedId},學系名稱：{objRequirement.DepartmentName},學制代碼：{objRequirement.SystemId},學費收費基準：{objRequirement.SchoolFee},雜費收費基準：{objRequirement.MiscellaneousFees},備註：{objRequirement.Remark},錯誤原因：收費基準不可為NULL");
+                }
+
                 if (requirementList.Any(x => x.Year.Equals(objRequirement.Year) &&
                  x.UniversityKey.Equals(objRequirement.UniversityKey) && x.IscedId.Equals(objRequirement.IscedId) &&
                  x.DepartmentName.Equals(objRequirement.DepartmentName) && x.SystemId.Equals(objRequirement.SystemId)))
