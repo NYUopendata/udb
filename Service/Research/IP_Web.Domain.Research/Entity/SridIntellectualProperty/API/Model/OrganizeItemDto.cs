@@ -9,7 +9,6 @@ namespace IP_Web.Domain.Research.Entity.SridIntellectualProperty.API.Model
     public class OrganizeItemDto
     {
         public string Name { get; set; }
-        public string Dollar { get; set; }
-        public string Comment { get; set; }
+        public string Value { get; set; }
     }
 }

@@ -43,6 +43,11 @@ namespace IP_Web.Domain.Research.Entity.SridIntellectualProperty.Domain
             if (organize != null)
                 AddOrganize(organize);
         }
+
+        public static IntellectualPropertyOperation New(string year, string universityId, string universityName, string kind)
+        {
+            return new IntellectualPropertyOperation(year, universityId, universityName, kind);
+        }
         public Organize GetOrganize(string organ)
         {
             return organizes.Where(x => x.Name == organ).FirstOrDefault();

@@ -1,6 +1,8 @@
 ﻿using ImportExcel.Interface;
 using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Research.Entity.SridIntellectualProperty;
+using IP_Web.Domain.Research.Entity.SridIntellectualProperty.API.Commands;
+using IP_Web.Domain.Research.Entity.SridIntellectualProperty.API.Model;
 using IP_Web.Domain.Research.Entity.SridIntellectualProperty.Domain;
 using IP_Web.Domain.Research.FileOperation;
 using IP_Web.Domain.Research.FileOperation.SridIntellectualProperty;
@@ -17,6 +19,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -36,7 +39,7 @@ namespace ImportExcel.OpenData
         private XSSFWorkbook workbook;
         private ISheet ISheet;
         private IntellectualPropertyOperationReport report;
-        private IFileMapping<IntellectualPropertyOperation> fileColumnMapping;
+        private IFileMapping<IntellectualPropertyDto> fileColumnMapping;
         private bool IsTest = false;
         private Stopwatch timer;
         public FrmSirdIntellectualProperty()
@@ -144,7 +147,12 @@ namespace ImportExcel.OpenData
                 //    // M:不須繳交科發基金之金額
                 #endregion Cell填值
             }
-            report.AddDataRowRange(fileColumnMapping.DataList);
+            //report.AddDataRowRange(fileColumnMapping.DataList);
+
+            CreateIntellectualPropertyFromFileCommand command = new CreateIntellectualPropertyFromFileCommand(DataSource, fileColumnMapping.DataList.ToList());
+            CreateIntellectualPropertyFromFileCommandHandler handler = new CreateIntellectualPropertyFromFileCommandHandler();
+            handler.Handle(command, CancellationToken.None);
+
             Console.WriteLine($"file data readed  {timer.ElapsedMilliseconds}ms");
             Console.WriteLine($"file validate if other dollar bigger then zero then comment must be have value begin  {timer.ElapsedMilliseconds}ms");
             if (report.DataList.Where(x=>x.KindId == "Other").Any(x =>x.OrganizeList.Any(other=> other.Dollar>0 && (other.Comment=="-" || string.IsNullOrEmpty(other.Comment)))))

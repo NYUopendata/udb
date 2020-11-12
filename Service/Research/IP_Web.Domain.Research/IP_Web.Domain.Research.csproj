@@ -57,6 +57,9 @@
     <Compile Include="Entity\SirdTeacherResearchSponsor\Domain\TeacherResearchSponsorReport.cs" />
     <Compile Include="Entity\SridIntellectualProperty\API\Commands\CreateIntellectualPropertyCommand.cs" />
     <Compile Include="Entity\SridIntellectualProperty\API\Commands\CreateIntellectualPropertyCommandHandler.cs" />
+    <Compile Include="Entity\SridIntellectualProperty\API\Commands\CreateIntellectualPropertyFromFileCommand.cs" />
+    <Compile Include="Entity\SridIntellectualProperty\API\Commands\CreateIntellectualPropertyFromFileCommandHandler.cs" />
+    <Compile Include="Entity\SridIntellectualProperty\API\Model\IntellectualPropertyDto.cs" />
     <Compile Include="Entity\SridIntellectualProperty\API\Model\OrganizeItemDto.cs" />
     <Compile Include="FileOperation\AbstractFileMapping.cs" />
     <Compile Include="FileOperation\IFileMapping.cs" />
