@@ -549,6 +549,9 @@
     <Compile Include="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
+    <Compile Include="SIRD_INTELLECTUAL_PROPERTY_STATISTICS.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
     <Compile Include="SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>

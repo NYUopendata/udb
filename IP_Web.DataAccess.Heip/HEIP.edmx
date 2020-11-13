@@ -792,6 +792,26 @@
           <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
         </EntityType>
+        <EntityType Name="SIRD_INTELLECTUAL_PROPERTY_STATISTICS">
+          <Key>
+            <PropertyRef Name="RPT_SEQ" />
+          </Key>
+          <Property Name="RPT_SEQ" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="INTELLECTUAL_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="INTELLECTUAL_SERIAL_KEY" Type="int" Nullable="false" />
+          <Property Name="DATA_SOURCE" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="YEAR" Type="int" Nullable="false" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="ORGANIZE" Type="varchar" MaxLength="12" />
+          <Property Name="DOLLAR" Type="numeric" Precision="20" Scale="2" Nullable="false" />
+          <Property Name="HAVE_DATA" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="TRX_DATE" Type="varchar" MaxLength="19" Nullable="false" />
+          <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
+          <Property Name="KIND" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="COMMENT" Type="varchar" MaxLength="400" />
+        </EntityType>
         <EntityType Name="SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
@@ -10378,6 +10398,7 @@
           <EntitySet Name="SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS" EntityType="Self.SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SIRD_EMPLOYMENT_COUNSELOR" EntityType="Self.SIRD_EMPLOYMENT_COUNSELOR" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT" EntityType="Self.SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SIRD_INTELLECTUAL_PROPERTY_STATISTICS" EntityType="Self.SIRD_INTELLECTUAL_PROPERTY_STATISTICS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS" EntityType="Self.SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SIRD_STUDY_SITUATION_STATISTICS" EntityType="Self.SIRD_STUDY_SITUATION_STATISTICS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SIRD_TEACHER_STATISTICS" EntityType="Self.SIRD_TEACHER_STATISTICS" Schema="dbo" store:Type="Tables" />
@@ -20248,6 +20269,7 @@
           <EntitySet Name="OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" />
           <EntitySet Name="OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" />
+          <EntitySet Name="SIRD_INTELLECTUAL_PROPERTY_STATISTICS" EntityType="HEIPModel.SIRD_INTELLECTUAL_PROPERTY_STATISTICS" />
         </EntityContainer>
         <EntityType Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT">
           <Key>
@@ -24479,6 +24501,26 @@
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="SORTING_CODE" Type="Int32" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="SIRD_INTELLECTUAL_PROPERTY_STATISTICS">
+          <Key>
+            <PropertyRef Name="RPT_SEQ" />
+          </Key>
+          <Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="INTELLECTUAL_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="INTELLECTUAL_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="DATA_SOURCE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="ORGANIZE" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="DOLLAR" Type="Decimal" Nullable="false" Precision="20" Scale="2" />
+          <Property Name="HAVE_DATA" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="KIND" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="COMMENT" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -33075,6 +33117,27 @@
                 <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
                 <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SIRD_INTELLECTUAL_PROPERTY_STATISTICS">
+            <EntityTypeMapping TypeName="HEIPModel.SIRD_INTELLECTUAL_PROPERTY_STATISTICS">
+              <MappingFragment StoreEntitySet="SIRD_INTELLECTUAL_PROPERTY_STATISTICS">
+                <ScalarProperty Name="COMMENT" ColumnName="COMMENT" />
+                <ScalarProperty Name="KIND" ColumnName="KIND" />
+                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
+                <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
+                <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="HAVE_DATA" ColumnName="HAVE_DATA" />
+                <ScalarProperty Name="DOLLAR" ColumnName="DOLLAR" />
+                <ScalarProperty Name="ORGANIZE" ColumnName="ORGANIZE" />
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+                <ScalarProperty Name="DATA_SOURCE" ColumnName="DATA_SOURCE" />
+                <ScalarProperty Name="INTELLECTUAL_SERIAL_KEY" ColumnName="INTELLECTUAL_SERIAL_KEY" />
+                <ScalarProperty Name="INTELLECTUAL_KEY" ColumnName="INTELLECTUAL_KEY" />
+                <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
