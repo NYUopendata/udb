@@ -7,6 +7,7 @@ using System.Web;
 namespace IP_Web.Domain.Student.ServiceLayer.PageParameter
 {
     public class StatForeignStudentGroupByIdentityParameterRequest : OpenDataParameterRequest
-    {      
+    {
+        public string[] AreaNation { get; set; }
     }
 }
