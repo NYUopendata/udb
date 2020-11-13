@@ -42,10 +42,11 @@ namespace IntellectualProperty.Domain.AggregatesModel
                 AddOrganize(organize);
         }
 
-        public static IntellectualPropertyOperation New(string year, string universityId, string universityName, string kind)
+        public static IntellectualPropertyOperation New(string year, string universityId, string universityName, string kind,@Organize organize =null)
         {
-            return new IntellectualPropertyOperation(year, universityId, universityName, kind);
+            return new IntellectualPropertyOperation(year, universityId, universityName, kind,organize);
         }
+
         public Organize GetOrganize(string organ)
         {
             return organizes.Where(x => x.Name == organ).FirstOrDefault();
@@ -105,18 +106,11 @@ namespace IntellectualProperty.Domain.AggregatesModel
             "不須繳交科發基金之金額"=>"M",
             _ => throw new ArgumentException("無法辨識單位名稱",nameof(organ))
         };
-        
-        public void SetComment(string organ, string comment)
+
+        public void SetPublishStatus()
         {
-            Organize org = GetOrganize(organ);
-            if (org != null)
-            {
-                org.Comment = comment;
-            }
-            else
-            {
-                AddOrganize(organ, comment);
-            }
+            if(this.Active=="N")
+                this.Active = "Y";
         }
     }
 }
