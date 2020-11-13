@@ -1,5 +1,5 @@
-﻿using IP_Web.Domain.Research.Entity;
-using IP_Web.Domain.Research.Entity.SirdIndustryCooperativeResearchProject.Domain;
+﻿using IP_Web.Domain.Research.Entities;
+using IP_Web.Domain.Research.Entities.SirdIndustryCooperativeResearchProject.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;

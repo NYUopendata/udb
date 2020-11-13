@@ -49,18 +49,19 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Entity\SirdResearchAuthorization\Domain\AuthorizationItem.cs" />
-    <Compile Include="Entity\SirdResearchAuthorization\Domain\ResearchAuthorization.cs" />
-    <Compile Include="Entity\SirdResearchAuthorization\Domain\ResearchAuthorizationReport.cs" />
-    <Compile Include="Entity\SirdTeacherResearchSponsor\Domain\Sponsor.cs" />
-    <Compile Include="Entity\SirdTeacherResearchSponsor\Domain\TeacherResearchSponsor.cs" />
-    <Compile Include="Entity\SirdTeacherResearchSponsor\Domain\TeacherResearchSponsorReport.cs" />
-    <Compile Include="Entity\SridIntellectualProperty\API\Commands\CreateIntellectualPropertyCommand.cs" />
-    <Compile Include="Entity\SridIntellectualProperty\API\Commands\CreateIntellectualPropertyCommandHandler.cs" />
-    <Compile Include="Entity\SridIntellectualProperty\API\Commands\CreateIntellectualPropertyFromFileCommand.cs" />
-    <Compile Include="Entity\SridIntellectualProperty\API\Commands\CreateIntellectualPropertyFromFileCommandHandler.cs" />
-    <Compile Include="Entity\SridIntellectualProperty\API\Model\IntellectualPropertyDto.cs" />
-    <Compile Include="Entity\SridIntellectualProperty\API\Model\OrganizeItemDto.cs" />
+    <Compile Include="Entities\SirdResearchAuthorization\Domain\AuthorizationItem.cs" />
+    <Compile Include="Entities\SirdResearchAuthorization\Domain\ResearchAuthorization.cs" />
+    <Compile Include="Entities\SirdResearchAuthorization\Domain\ResearchAuthorizationReport.cs" />
+    <Compile Include="Entities\SirdTeacherResearchSponsor\Domain\Sponsor.cs" />
+    <Compile Include="Entities\SirdTeacherResearchSponsor\Domain\TeacherResearchSponsor.cs" />
+    <Compile Include="Entities\SirdTeacherResearchSponsor\Domain\TeacherResearchSponsorReport.cs" />
+    <Compile Include="Entities\SridIntellectualProperty\API\Commands\CreateIntellectualPropertyCommand.cs" />
+    <Compile Include="Entities\SridIntellectualProperty\API\Commands\CreateIntellectualPropertyCommandHandler.cs" />
+    <Compile Include="Entities\SridIntellectualProperty\API\Commands\CreateIntellectualPropertyFromFileCommand.cs" />
+    <Compile Include="Entities\SridIntellectualProperty\API\Commands\CreateIntellectualPropertyFromFileCommandHandler.cs" />
+    <Compile Include="Entities\SridIntellectualProperty\API\Model\IntellectualPropertyDto.cs" />
+    <Compile Include="Entities\SridIntellectualProperty\API\Model\OrganizeItemDto.cs" />
+    <Compile Include="Entities\SridIntellectualProperty\Domain\IintellectualPropertyRepository.cs" />
     <Compile Include="FileOperation\AbstractFileMapping.cs" />
     <Compile Include="FileOperation\IFileMapping.cs" />
     <Compile Include="FileOperation\SirdResearchAuthorizationItem\ResearchAuthorizationFileMapping.cs" />
@@ -69,17 +70,17 @@
     <Compile Include="Kernal\Event\AbstractRequestHandler.cs" />
     <Compile Include="Kernal\Event\INotification.cs" />
     <Compile Include="Kernal\Event\INotificationHandler.cs" />
-    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\API\DomainEventHandlers\CreateDataFromFileVerfied\NegativeNumberVerfiedDomainEventHandler.cs" />
-    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\Events\IndustryCooperativeResearchProjectPublishingDomainEvent.cs" />
-    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\Events\NegativeNumberVerfiedDomainEvent.cs" />
-    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\IndustryCooperativeResearchProject.cs" />
+    <Compile Include="Entities\SirdIndustryCooperativeResearchProject\API\DomainEventHandlers\CreateDataFromFileVerfied\NegativeNumberVerfiedDomainEventHandler.cs" />
+    <Compile Include="Entities\SirdIndustryCooperativeResearchProject\Domain\Events\IndustryCooperativeResearchProjectPublishingDomainEvent.cs" />
+    <Compile Include="Entities\SirdIndustryCooperativeResearchProject\Domain\Events\NegativeNumberVerfiedDomainEvent.cs" />
+    <Compile Include="Entities\SirdIndustryCooperativeResearchProject\Domain\IndustryCooperativeResearchProject.cs" />
     <Compile Include="FileOperation\SirdIndustryCooperativeResearchProject\IndustryCooperativeResearchProjectFileMapping.cs" />
-    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\IndustryCooperativeResearchProjectReport.cs" />
-    <Compile Include="Entity\SirdIndustryCooperativeResearchProject\Domain\ResearchProject.cs" />
+    <Compile Include="Entities\SirdIndustryCooperativeResearchProject\Domain\IndustryCooperativeResearchProjectReport.cs" />
+    <Compile Include="Entities\SirdIndustryCooperativeResearchProject\Domain\ResearchProject.cs" />
     <Compile Include="FileOperation\SridIntellectualProperty\IntellectualPropertyOperationFileMapping.cs" />
-    <Compile Include="Entity\SridIntellectualProperty\Domain\Organize.cs" />
-    <Compile Include="Entity\SridIntellectualProperty\Domain\IntellectualPropertyOperation.cs" />
-    <Compile Include="Entity\SridIntellectualProperty\Domain\IntellectualPropertyOperationReport.cs" />
+    <Compile Include="Entities\SridIntellectualProperty\Domain\Organize.cs" />
+    <Compile Include="Entities\SridIntellectualProperty\Domain\IntellectualPropertyOperation.cs" />
+    <Compile Include="Entities\SridIntellectualProperty\Domain\IntellectualPropertyOperationReport.cs" />
     <Compile Include="Kernal\Event\IRequest.cs" />
     <Compile Include="Kernal\Event\IRequestHandler.cs" />
     <Compile Include="Kernal\IAggregateRoot.cs" />
@@ -193,10 +194,10 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Entity\SirdResearchAuthorization\API\" />
-    <Folder Include="Entity\SirdTeacherResearchSponsor\API\" />
-    <Folder Include="Entity\SridIntellectualProperty\Domain\Events\" />
-    <Folder Include="Entity\SridIntellectualProperty\Domain\Specifications\" />
+    <Folder Include="Entities\SirdResearchAuthorization\API\" />
+    <Folder Include="Entities\SirdTeacherResearchSponsor\API\" />
+    <Folder Include="Entities\SridIntellectualProperty\Domain\Events\" />
+    <Folder Include="Entities\SridIntellectualProperty\Domain\Specifications\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

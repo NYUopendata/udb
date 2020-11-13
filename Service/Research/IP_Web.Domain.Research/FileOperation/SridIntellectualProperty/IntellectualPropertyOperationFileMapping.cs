@@ -1,5 +1,5 @@
-﻿using IP_Web.Domain.Research.Entity.SridIntellectualProperty.API.Model;
-using IP_Web.Domain.Research.Entity.SridIntellectualProperty.Domain;
+﻿using IP_Web.Domain.Research.Entities.SridIntellectualProperty.API.Model;
+using IP_Web.Domain.Research.Entities.SridIntellectualProperty.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
