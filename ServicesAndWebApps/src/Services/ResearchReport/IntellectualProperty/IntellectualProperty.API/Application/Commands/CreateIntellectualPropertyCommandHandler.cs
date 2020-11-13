@@ -7,14 +7,14 @@ using IntellectualProperty.Domain.SeedWork.Event;
 
 namespace IntellectualProperty.API.Application.Commands
 {
-    public class CreateIntellectualPropertyCommandHandler: IRequestHandler<CreateIntellectualPropertyCommand, bool>
+    public class CreateIntellectualPropertyFromFileCommandHandler : IRequestHandler<CreateIntellectualPropertyFromFileCommand, bool>
     {
           public List<IntellectualPropertyOperation> Report { get; set; }
-        public CreateIntellectualPropertyCommandHandler()
+        public CreateIntellectualPropertyFromFileCommandHandler()
         {
 
         }
-        public Task<bool> Handle(CreateIntellectualPropertyCommand request, CancellationToken cancellationToken)
+        public Task<bool> Handle(CreateIntellectualPropertyFromFileCommand request, CancellationToken cancellationToken)
         {
             Report = new List<IntellectualPropertyOperation>();
             IntellectualPropertyOperation insertData;

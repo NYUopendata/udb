@@ -6,7 +6,7 @@ using IntellectualProperty.Domain.SeedWork.Event;
 namespace IntellectualProperty.API.Application.Commands
 {
     [DataContract]
-    public class CreateIntellectualPropertyCommand : IRequest<bool>
+    public class CreateIntellectualPropertyFromFileCommand : IRequest<bool>
     {
         [DataMember]
         public string DataSource { get; set; }
@@ -15,7 +15,7 @@ namespace IntellectualProperty.API.Application.Commands
         public List<IntellectualPropertyDto> IntellectualProperties => _intellectualProperties;
 
         private List<IntellectualPropertyDto> _intellectualProperties { get; set; }
-        public CreateIntellectualPropertyCommand(string dataSource,List<IntellectualPropertyDto> intellectualProperties)
+        public CreateIntellectualPropertyFromFileCommand(string dataSource,List<IntellectualPropertyDto> intellectualProperties)
         {
             DataSource = dataSource;
             _intellectualProperties = intellectualProperties;
