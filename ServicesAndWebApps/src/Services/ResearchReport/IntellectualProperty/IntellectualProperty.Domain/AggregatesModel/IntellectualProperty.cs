@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using IntellectualProperty.Domain.SeedWork;
@@ -58,93 +59,53 @@ namespace IntellectualProperty.Domain.AggregatesModel
         }
         public void AddOrganize(string organ, decimal dollar)
         {
-            if (GetOrganize(organ) == null)
+            Organize org = GetOrganize(organ);
+            if (org == null)
             {
                 AddOrganize(new Organize(SwitchOrganizeId(organ),organ, dollar));
+            }
+            else
+            {
+                org.Dollar = dollar;
             }
         }
         public void AddOrganize(string organ, string comment)
         {
-            if (GetOrganize(organ) == null)
+            Organize org = GetOrganize(organ);
+            if (org == null)
             {
                 AddOrganize(new Organize(SwitchOrganizeId(organ),organ, comment));
             }
-        }
-        private string SwitchKindId(string kind)
-        {
-            string id = string.Empty;
-            if (kind.Contains("其他"))
-            {
-                id = "Other";
-            }
             else
             {
-                switch (kind)
-                {
-                    case "現金金額":
-                        id = "Cash";
-                        break;
-                    case "股票股數":
-                        id = "Shares";
-                        break;
-                    case "股票-股數":
-                        id = "Shares";
-                        break;
-                    case "股票股價":
-                        id = "Price of shares";
-                        break;
-                    case "股票-股價":
-                        id = "Price of shares";
-                        break;
-                }
+                org.Comment = comment;
             }
-            return id;
         }
-        private string SwitchOrganizeId(string organ)
-        {
-            string _Id = "-";
-            if (string.IsNullOrEmpty(organ))
-                return _Id;
-            switch (organ)
+        private string SwitchKindId(string kind)=> kind switch
             {
-                case "科技部":
-                    _Id = "A";
-                    break;
-                case "經濟部":
-                    _Id = "B";
-                    break;
-                case "農委會":
-                    _Id = "C";
-                    break;
-                case "內政部":
-                    _Id = "D";
-                    break;
-                case "衛生福利部":
-                    _Id = "E";
-                    break;
-                case "原子能委員會":
-                    _Id = "H";
-                    break;
-                case "勞動部":
-                    _Id = "I";
-                    break;
-                case "中研院":
-                    _Id = "J";
-                    break;
-                case "故宮博物院":
-                    _Id = "K";
-                    break;
-                case "其他部會":
-                    _Id = "L";
-                    break;
-                case "不須繳交科發基金之金額":
-                    _Id = "M";
-                    break;
-                default:
-                    break;
-            }
-            return _Id;
-        }
+                string cash when cash== "現金金額" => "Cash",
+                string shares when shares == "股票股數" || shares == "股票-股數" => "Shares",
+                string priceofshares when priceofshares == "股票股價" || priceofshares == "股票-股價" => "Price of shares",
+                string other when other.Contains("其他") => "Other",
+                _ => throw new ArgumentException("無法辨識運用方式",nameof(kind))
+            };
+
+        private string SwitchOrganizeId(string organ) => organ switch
+        {
+            "科技部" => "A",
+            "經濟部"=>"B",
+            "農委會"=>"C",
+            "內政部"=>"D",
+            "衛生福利部"=>"E",
+            "原子能委員會"=>"H",
+            "勞動部"=>"I",
+            "中研院"=>"J",
+            "故宮博物院"=>"K",
+            "其他部會"=>"L",
+            "不須繳交科發基金之金額"=>"M",
+            _ => throw new ArgumentException("無法辨識單位名稱",nameof(organ))
+        };
+        
         public void SetComment(string organ, string comment)
         {
             Organize org = GetOrganize(organ);
@@ -156,23 +117,6 @@ namespace IntellectualProperty.Domain.AggregatesModel
             {
                 AddOrganize(organ, comment);
             }
-        }
-        public void SetOtherDollar(string organ, decimal dollar)
-        {
-            Organize org = GetOrganize(organ);
-            if (org != null)
-            {
-                org.Dollar = dollar;
-            }
-            else
-            {
-                AddOrganize(organ, dollar);
-            }
-        }
-
-        public  void SetPublishStatus()
-        {
-
         }
     }
 }

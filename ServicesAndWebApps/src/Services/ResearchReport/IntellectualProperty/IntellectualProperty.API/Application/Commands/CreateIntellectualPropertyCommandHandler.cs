@@ -36,10 +36,10 @@ namespace IntellectualProperty.API.Application.Commands
                     switch (itemType)
                     {
                         case "otherComment":
-                            insertData.SetComment(item.Name, item.Value);
+                            insertData.AddOrganize(item.Name, item.Value);
                             break;
                         case "otherDollar":
-                            insertData.SetOtherDollar(item.Name, decimal.Parse(item.Value));
+                            insertData.AddOrganize(item.Name, decimal.Parse(item.Value));
                             break;
                     }
                 }
