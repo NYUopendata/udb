@@ -6,7 +6,7 @@ namespace IntellectualProperty.Domain.AggregatesModel
     /// <summary>
     /// 各種智慧財產權衍生運用總金額表
     /// </summary>
-    public class IntellectualProperty:Entity,IAggregateRoot
+    public class IntellectualPropertyOperation:Entity,IAggregateRoot
     {
         public string Year { get;}
         public string IntellectualKey { get; set; }
@@ -26,11 +26,11 @@ namespace IntellectualProperty.Domain.AggregatesModel
 
         public IReadOnlyCollection<Organize> OrganizeList => organizes.AsReadOnly();
         private List<Organize> organizes { get; set; }
-        public IntellectualProperty()
+        public IntellectualPropertyOperation()
         {
             organizes = new List<Organize>();
         }
-        public IntellectualProperty(string year,string universityId,string universityName,string kind,@Organize organize =null):this()
+        public IntellectualPropertyOperation(string year,string universityId,string universityName,string kind,@Organize organize =null):this()
         {
             Year = year;
             UniversityId = universityId;
@@ -41,9 +41,9 @@ namespace IntellectualProperty.Domain.AggregatesModel
                 AddOrganize(organize);
         }
 
-        public static IntellectualProperty New(string year, string universityId, string universityName, string kind)
+        public static IntellectualPropertyOperation New(string year, string universityId, string universityName, string kind)
         {
-            return new IntellectualProperty(year, universityId, universityName, kind);
+            return new IntellectualPropertyOperation(year, universityId, universityName, kind);
         }
         public Organize GetOrganize(string organ)
         {
