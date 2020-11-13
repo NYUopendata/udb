@@ -38,7 +38,6 @@ namespace ImportExcel.OpenData
         public Dictionary<string, string> DynamicArgList;
         private XSSFWorkbook workbook;
         private ISheet ISheet;
-        private IntellectualPropertyOperationReport report;
         private IFileMapping<IntellectualPropertyDto> fileColumnMapping;
         private bool IsTest = false;
         private Stopwatch timer;
@@ -120,7 +119,6 @@ namespace ImportExcel.OpenData
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
             string[] contentHeader = iheaderRow.Cells.Select(x => x.ToString()).ToArray();
-            report = new IntellectualPropertyOperationReport();
             fileColumnMapping = new IntellectualPropertyOperationFileMapping();
             fileColumnMapping.GetContentHeader(contentHeader);
             while (rows.MoveNext())
@@ -155,9 +153,9 @@ namespace ImportExcel.OpenData
 
             Console.WriteLine($"file data readed  {timer.ElapsedMilliseconds}ms");
             Console.WriteLine($"file validate if other dollar bigger then zero then comment must be have value begin  {timer.ElapsedMilliseconds}ms");
-            if (report.DataList.Where(x=>x.KindId == "Other").Any(x =>x.OrganizeList.Any(other=> other.Dollar>0 && (other.Comment=="-" || string.IsNullOrEmpty(other.Comment)))))
+            if (handler.Report.Where(x=>x.KindId == "Other").Any(x =>x.OrganizeList.Any(other=> other.Dollar>0 && (other.Comment=="-" || string.IsNullOrEmpty(other.Comment)))))
             {
-                IEnumerable<IntellectualPropertyOperation> selectedData = report.DataList.Where(x => x.KindId == "Other").Where(x => x.OrganizeList.Any(other => other.Dollar > 0 && (other.Comment == "-" || string.IsNullOrEmpty(other.Comment))));
+                IEnumerable<IntellectualPropertyOperation> selectedData = handler.Report.Where(x => x.KindId == "Other").Where(x => x.OrganizeList.Any(other => other.Dollar > 0 && (other.Comment == "-" || string.IsNullOrEmpty(other.Comment))));
                 foreach(var item in selectedData)
                 {
                     Console.WriteLine($"年度：{item.Year},學校代碼：{item.UniversityId},學校名稱：{item.UniversityName},方式{item.Kind},其他合計金,錯誤原因：{"其他合計金額大於0時其他項目說明不可空白"}");
@@ -166,9 +164,9 @@ namespace ImportExcel.OpenData
             Console.WriteLine($"file validate if other dollar bigger then zero then comment must be have value end  {timer.ElapsedMilliseconds}ms");
 
             Console.WriteLine($"file validate if  shares bigger than zero then price of shares must be bigger than zero begin  {timer.ElapsedMilliseconds}ms");
-            var stocks = report.DataList.Where(x => x.KindId == "Shares")
+            var stocks = handler.Report.Where(x => x.KindId == "Shares")
                 .Join(
-                    report.DataList.Where(x => x.KindId == "Price of shares"),
+                    handler.Report.Where(x => x.KindId == "Price of shares"),
                     share => share.UniversityId, 
                     price => price.UniversityId, 
                     (share, price) => 
@@ -196,7 +194,7 @@ namespace ImportExcel.OpenData
                 }
             }
             Console.WriteLine($"file validate if  shares bigger than zero then price of shares must be bigger than zero end  {timer.ElapsedMilliseconds}ms");
-            Execute(report.DataList);
+            Execute(handler.Report);
             return true;
         }
 
