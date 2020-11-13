@@ -1,9 +1,9 @@
 ﻿using ImportExcel.Interface;
 using IP_Web.DataAccess.IP;
-using IP_Web.Domain.Research.Entity.SridIntellectualProperty;
-using IP_Web.Domain.Research.Entity.SridIntellectualProperty.API.Commands;
-using IP_Web.Domain.Research.Entity.SridIntellectualProperty.API.Model;
-using IP_Web.Domain.Research.Entity.SridIntellectualProperty.Domain;
+using IP_Web.Domain.Research.Entities.SridIntellectualProperty;
+using IP_Web.Domain.Research.Entities.SridIntellectualProperty.API.Commands;
+using IP_Web.Domain.Research.Entities.SridIntellectualProperty.API.Model;
+using IP_Web.Domain.Research.Entities.SridIntellectualProperty.Domain;
 using IP_Web.Domain.Research.FileOperation;
 using IP_Web.Domain.Research.FileOperation.SridIntellectualProperty;
 using NPOI.SS.UserModel;
