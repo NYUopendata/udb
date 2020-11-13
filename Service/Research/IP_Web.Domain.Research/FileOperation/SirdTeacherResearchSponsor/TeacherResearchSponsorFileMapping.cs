@@ -1,4 +1,4 @@
-﻿using IP_Web.Domain.Research.Entity.SirdTeacherResearchSponsor.Domain;
+﻿using IP_Web.Domain.Research.Entities.SirdTeacherResearchSponsor.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;

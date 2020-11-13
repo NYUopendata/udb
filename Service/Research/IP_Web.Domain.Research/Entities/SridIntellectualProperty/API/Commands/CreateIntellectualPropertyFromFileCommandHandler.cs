@@ -3,6 +3,7 @@ using IP_Web.Domain.Research.Kernal.Event;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Policy;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -12,18 +13,19 @@ namespace IP_Web.Domain.Research.Entities.SridIntellectualProperty.API.Commands
     public class CreateIntellectualPropertyFromFileCommandHandler : IRequestHandler<CreateIntellectualPropertyFromFileCommand, bool>
     {
 
+        public List<IntellectualPropertyOperation> Report { get; set; }
         public CreateIntellectualPropertyFromFileCommandHandler()
         {
 
         }
         public Task<bool> Handle(CreateIntellectualPropertyFromFileCommand request, CancellationToken cancellationToken)
         {
-            List<IntellectualPropertyOperation> report = new List<IntellectualPropertyOperation>();
+            Report = new List<IntellectualPropertyOperation>();
             IntellectualPropertyOperation insertData;
             bool otherDataisExist = false;
             foreach (var data in request.IntellectualPropertys)
             {
-                insertData = report.Where(x => x.UniversityId == data.UniversityId && x.KindId == "Other").FirstOrDefault();
+                insertData = Report.Where(x => x.UniversityId == data.UniversityId && x.KindId == "Other").FirstOrDefault();
                 otherDataisExist = insertData != null;
                 if(!otherDataisExist)
                     insertData = IntellectualPropertyOperation.New(data.Year, data.UniversityId, data.UniversityName, data.Kind);
@@ -46,10 +48,10 @@ namespace IP_Web.Domain.Research.Entities.SridIntellectualProperty.API.Commands
                     }
                 }
                 if (!otherDataisExist)
-                    report.Add(insertData);
+                    Report.Add(insertData);
             }
 
-            throw new NotImplementedException();
+            return Task.FromResult(true);
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using IP_Web.Domain.Research.Entity.SirdResearchAuthorization.Domain;
+﻿using IP_Web.Domain.Research.Entities.SirdResearchAuthorization.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
