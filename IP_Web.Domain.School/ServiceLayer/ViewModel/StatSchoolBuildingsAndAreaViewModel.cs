@@ -28,6 +28,9 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
         [Display(Name = "學校名稱")]
         public string UNIVERSITY_NAME { get; set; }
 
+        [Display(Name = "縣市別代碼")]
+        public string CITY_ID { get; set; }
+
         [Display(Name = "縣市別")]
         public string CITY { get; set; }
                
