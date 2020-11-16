@@ -38,6 +38,15 @@ namespace OpenData.Models.ComBoBoxList
             return new SelectList(universityTypeList, "DATA_ID", "DATA_NAME");
         }
 
+        public static SelectList GetCountyList()
+        {
+            HashSet<string> countyId = new HashSet<string>() { "N1", "N2", "N3", "N4", "N5", "N6", "N7", "M1", "M2", "M3", "M4", "S1", "S2", "S3", "S4" , "S5" , "E2" ,"E1", "E4" ,"O1","O2","O3"};
+            ISysComboBoxListService ComboBoxList = new SysComboBoxListService();
+            var countyList = ComboBoxList.GetDataTypeList("CITY").Where(x=> countyId.Contains(x.DATA_ID)).OrderBy(x=>x.SORTING_CODE)
+                .Select(c => new { c.DATA_ID, c.DATA_NAME }).ToList();
+            return new SelectList(countyList, "DATA_ID", "DATA_NAME");
+        }
+
 		public static SelectList GetAreaNationList()
 		{
 			List<AreaNationViewModel> AreaNationList;
