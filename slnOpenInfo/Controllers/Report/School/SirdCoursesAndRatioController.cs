@@ -11,6 +11,7 @@ using IP_Web.Domain.Report.WebExtension.Interface;
 using Infrastructure.Helper.Result;
 using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result.Interface;
+using System.Collections.Generic;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -55,6 +56,15 @@ namespace OpenData.Controllers.Report.School
             ViewBag.heipEduSystemList = new SelectList(heipEduSystemList.ToList(), "HEIP_EDU_SYSTEM", "HEIP_EDU_SYSTEM_NAME");
 
             ViewBag.semesterList = DropDownList.GetSemesterList();
+            var subjectCategory = new SelectList(new List<SelectListItem>()
+            {
+                new SelectListItem {    Text ="請選擇", Value="" },
+                new SelectListItem {    Text ="專業科目", Value="專業科目" },
+                new SelectListItem {    Text ="共同科目", Value="共同科目" },
+                new SelectListItem {    Text ="通識科目", Value="通識科目" },
+            }, "Value", "Text");
+            ViewBag.SubjectCategory = subjectCategory;
+
 
             FormModel.Entity = new SirdCoursesAndRatioViewModel();
             if (InitialResult.InnerResults.Count == 0)
