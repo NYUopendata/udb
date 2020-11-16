@@ -75,6 +75,8 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     AddCondition(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
                     AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+                if (parameters.Area != null && parameters.Area.Length > 0)
+                    AddCondition(x => parameters.Area.Contains(x.AREA_ID));
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.SORTING_CODE);
