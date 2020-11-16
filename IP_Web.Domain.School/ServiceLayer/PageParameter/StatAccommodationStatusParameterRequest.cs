@@ -15,5 +15,7 @@ namespace IP_Web.Domain.School.ServiceLayer.PageParameter
 
         public string UniversityKey { get; set; }
         public string UniversityId { get; set; }
+
+        public string[] County { get; set; } 
     }
 }
