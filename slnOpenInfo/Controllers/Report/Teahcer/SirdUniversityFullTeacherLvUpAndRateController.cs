@@ -11,6 +11,7 @@ using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result.Interface;
 using Infrastructure.Helper.Result;
 using System.Linq;
+using System.Collections.Generic;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
@@ -44,6 +45,30 @@ namespace OpenData.Controllers.Report.Teahcer
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetCurrentUniversityList();
+
+            //when ac.PROMOTION_TYPE = 'AcademicWork' then '專門著作'
+
+            //when ac.PROMOTION_TYPE = 'Pedagogical' then'教學實務(技術報告)'
+
+            //when ac.PROMOTION_TYPE = 'Thesis' then'學位論文(文憑送審)'
+
+            //when ac.PROMOTION_TYPE = 'AppliedTech' then '應用科技(技術報告)'
+
+            //when ac.PROMOTION_TYPE = 'ArtWork' then '藝術作品(作品及成就)'
+
+            //when ac.PROMOTION_TYPE = 'Sports' then '體育成就(作品及成就)'
+
+            var promotionType = new SelectList(new List<SelectListItem>()
+            {
+                new SelectListItem {    Text ="請選擇", Value="" },
+                new SelectListItem {    Text ="專門著作", Value="AcademicWork" },
+                new SelectListItem {    Text ="教學實務(技術報告)", Value="Pedagogical" },
+                new SelectListItem {    Text ="學位論文(文憑送審)", Value="Thesis" },
+                new SelectListItem {    Text ="應用科技(技術報告)", Value="AppliedTech" },
+                new SelectListItem {    Text ="藝術作品(作品及成就)", Value="ArtWork" },
+                new SelectListItem {    Text ="體育成就(作品及成就)", Value="Sports" },
+            }, "Value", "Text");
+            ViewBag.PromotionType = promotionType;
 
             FormModel.Entity = new SirdUniversityFullTeacherLvUpAndRateViewModel();
             if (InitialResult.InnerResults.Count == 0)

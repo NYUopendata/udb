@@ -31,5 +31,6 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<decimal> D_12_COUNT { get; set; }
         public string UNIVERSITY_KEY { get; set; }
         public string ACTIVE { get; set; }
+        public string PROMOTION_TYPE_ID { get; set; }
     }
 }
