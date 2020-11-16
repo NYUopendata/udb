@@ -23,5 +23,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.PageParameter
         public string EduSystemId { get; set; }
         public string DepartmentName { get; set; }
         public string[] EduSystem { get; set; }
+
+        public string[] Area { get; set; }
     }
 }
