@@ -1002,6 +1002,7 @@
           <Property Name="TRX_DATE" Type="varchar" MaxLength="19" Nullable="false" />
           <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
+          <Property Name="FOREIGN_REGISTER_COUNT" Type="int" />
         </EntityType>
         <EntityType Name="STAT_DROP_OUT_STUDENT_STATISTICS">
           <Key>
@@ -7265,6 +7266,7 @@
             <PropertyRef Name="D_5_COUNT" />
             <PropertyRef Name="D_6_COUNT" />
             <PropertyRef Name="D_7_COUNT" />
+            <PropertyRef Name="FOREIGN_REGISTER_COUNT" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
             <PropertyRef Name="D_9_COUNT" />
@@ -7289,6 +7291,7 @@
           <Property Name="D_5_COUNT" Type="int" Nullable="false" />
           <Property Name="D_6_COUNT" Type="int" Nullable="false" />
           <Property Name="D_7_COUNT" Type="int" Nullable="false" />
+          <Property Name="FOREIGN_REGISTER_COUNT" Type="int" Nullable="false" />
           <Property Name="D_8_COUNT" Type="decimal" Precision="5" Scale="2" />
           <Property Name="D_9_COUNT" Type="nvarchar" MaxLength="800" Nullable="false" />
           <Property Name="D_10_COUNT" Type="nvarchar" MaxLength="807" Nullable="false" />
@@ -7760,6 +7763,7 @@
           <Property Name="D_29_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="D_30_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="D_31_COUNT" Type="varchar" MaxLength="30" />
+          <Property Name="D_38_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="D_17_COUNT" Type="int" />
           <Property Name="D_18_COUNT" Type="int" />
           <Property Name="D_19_COUNT" Type="int" />
@@ -7775,6 +7779,7 @@
           <Property Name="D_35_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="D_36_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="D_37_COUNT" Type="varchar" MaxLength="30" />
+          <Property Name="D_39_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
@@ -8334,6 +8339,7 @@
           <Property Name="D_29_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="D_30_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="D_31_COUNT" Type="varchar" MaxLength="30" />
+          <Property Name="D_38_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="D_17_COUNT" Type="int" />
           <Property Name="D_18_COUNT" Type="int" />
           <Property Name="D_19_COUNT" Type="int" />
@@ -8349,6 +8355,7 @@
           <Property Name="D_35_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="D_36_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="D_37_COUNT" Type="varchar" MaxLength="30" />
+          <Property Name="D_39_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
@@ -8985,6 +8992,7 @@
             <PropertyRef Name="UNIVERSITY_ID" />
             <PropertyRef Name="BUILD_TYPE_ID" />
             <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="CITY_ID" />
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_NAME" />
@@ -8997,6 +9005,7 @@
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="CITY_ID" Type="varchar" MaxLength="80" Nullable="false" />
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
@@ -12038,6 +12047,7 @@
     [OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW].[D_5_COUNT] AS [D_5_COUNT], 
     [OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
     [OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
+    [OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW].[FOREIGN_REGISTER_COUNT] AS [FOREIGN_REGISTER_COUNT], 
     [OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW].[D_8_COUNT] AS [D_8_COUNT], 
     [OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW].[D_9_COUNT] AS [D_9_COUNT], 
     [OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW].[D_10_COUNT] AS [D_10_COUNT], 
@@ -12347,6 +12357,7 @@
     [OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_29_COUNT] AS [D_29_COUNT], 
     [OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_30_COUNT] AS [D_30_COUNT], 
     [OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_31_COUNT] AS [D_31_COUNT], 
+    [OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_38_COUNT] AS [D_38_COUNT], 
     [OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_17_COUNT] AS [D_17_COUNT], 
     [OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_18_COUNT] AS [D_18_COUNT], 
     [OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_19_COUNT] AS [D_19_COUNT], 
@@ -12362,6 +12373,7 @@
     [OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_35_COUNT] AS [D_35_COUNT], 
     [OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_36_COUNT] AS [D_36_COUNT], 
     [OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_37_COUNT] AS [D_37_COUNT], 
+    [OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_39_COUNT] AS [D_39_COUNT], 
     [OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE], 
     [OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
@@ -12730,6 +12742,7 @@
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_29_COUNT] AS [D_29_COUNT], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_30_COUNT] AS [D_30_COUNT], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_31_COUNT] AS [D_31_COUNT], 
+    [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_38_COUNT] AS [D_38_COUNT], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_17_COUNT] AS [D_17_COUNT], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_18_COUNT] AS [D_18_COUNT], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_19_COUNT] AS [D_19_COUNT], 
@@ -12745,6 +12758,7 @@
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_35_COUNT] AS [D_35_COUNT], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_36_COUNT] AS [D_36_COUNT], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_37_COUNT] AS [D_37_COUNT], 
+    [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[D_39_COUNT] AS [D_39_COUNT], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE], 
     [OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
@@ -13134,6 +13148,7 @@
     [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
     [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
     [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
+    [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[CITY_ID] AS [CITY_ID], 
     [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
     [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
@@ -14693,6 +14708,7 @@
           <Property Name="TRX_DATE" Type="String" MaxLength="19" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="TRX_USER_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="FOREIGN_REGISTER_COUNT" Type="Int32" />
         </EntityType>
         <EntityType Name="STAT_DROP_OUT_STUDENT_STATISTICS">
           <Key>
@@ -20644,6 +20660,7 @@
             <PropertyRef Name="D_10_COUNT" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="FOREIGN_REGISTER_COUNT" />
           </Key>
           <Property Name="YEAR" Type="Int32" Nullable="false" />
           <Property Name="SEMESTER" Type="Int32" Nullable="false" />
@@ -20670,6 +20687,7 @@
           <Property Name="SORTING_CODE" Type="Int32" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="FOREIGN_REGISTER_COUNT" Type="Int32" Nullable="false" />
         </EntityType>
         <EntityType Name="OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW">
           <Key>
@@ -21597,6 +21615,8 @@
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="SORTING_CODE" Type="Int32" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="D_38_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="D_39_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
@@ -21660,6 +21680,8 @@
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="SORTING_CODE" Type="Int32" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="D_38_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="D_39_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW">
           <Key>
@@ -23151,6 +23173,7 @@
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="SORTING_CODE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="CITY_ID" />
           </Key>
           <Property Name="YEAR" Type="Int32" Nullable="false" />
           <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
@@ -23170,6 +23193,7 @@
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="CITY_ID" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW">
           <Key>
@@ -24939,6 +24963,7 @@
           <EntitySetMapping Name="STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS">
             <EntityTypeMapping TypeName="HEIPModel.STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS">
               <MappingFragment StoreEntitySet="STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS">
+                <ScalarProperty Name="FOREIGN_REGISTER_COUNT" ColumnName="FOREIGN_REGISTER_COUNT" />
                 <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
                 <ScalarProperty Name="DEPARTMENT_REGISTRATION_KEY" ColumnName="DEPARTMENT_REGISTRATION_KEY" />
                 <ScalarProperty Name="DEPARTMENT_REGISTRATION_SERIAL_KEY" ColumnName="DEPARTMENT_REGISTRATION_SERIAL_KEY" />
@@ -30080,6 +30105,7 @@
           <EntitySetMapping Name="OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW">
+                <ScalarProperty Name="FOREIGN_REGISTER_COUNT" ColumnName="FOREIGN_REGISTER_COUNT" />
                 <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
                 <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
                 <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
@@ -30757,6 +30783,8 @@
           <EntitySetMapping Name="OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW">
+                <ScalarProperty Name="D_39_COUNT" ColumnName="D_39_COUNT" />
+                <ScalarProperty Name="D_38_COUNT" ColumnName="D_38_COUNT" />
                 <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
                 <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
                 <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
@@ -30811,6 +30839,8 @@
           <EntitySetMapping Name="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW">
+                <ScalarProperty Name="D_39_COUNT" ColumnName="D_39_COUNT" />
+                <ScalarProperty Name="D_38_COUNT" ColumnName="D_38_COUNT" />
                 <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
                 <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
                 <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
@@ -31935,6 +31965,7 @@
           <EntitySetMapping Name="OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW">
+                <ScalarProperty Name="CITY_ID" ColumnName="CITY_ID" />
                 <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
                 <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
                 <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />

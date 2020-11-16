@@ -35,5 +35,6 @@ namespace IP_Web.DataAccess.Heip
         public string TRX_DATE { get; set; }
         public string TRX_USER_KEY { get; set; }
         public int TRX_USER_SERIAL_KEY { get; set; }
+        public Nullable<int> FOREIGN_REGISTER_COUNT { get; set; }
     }
 }

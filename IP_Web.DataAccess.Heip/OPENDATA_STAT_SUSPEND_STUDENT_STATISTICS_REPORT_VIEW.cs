@@ -62,5 +62,7 @@ namespace IP_Web.DataAccess.Heip
         public string ACTIVE { get; set; }
         public Nullable<int> SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
+        public string D_38_COUNT { get; set; }
+        public string D_39_COUNT { get; set; }
     }
 }
