@@ -71,8 +71,6 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                     AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                if (parameters.PromotionType != null && parameters.PromotionType.Length > 0)
-                    AddCondition(x => parameters.PromotionType.Contains(x.PROMOTION_TYPE_ID));
                 //if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
                 //    AddCondition(x => x.ISCED_ID.StartsWith(parameters.IscedId));
                 //if (!string.IsNullOrEmpty(parameters.DepartmentName))

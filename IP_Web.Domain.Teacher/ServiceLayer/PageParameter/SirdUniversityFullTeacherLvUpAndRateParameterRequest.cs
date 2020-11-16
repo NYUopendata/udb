@@ -21,7 +21,5 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.PageParameter
 
         public string EduSystemId { get; set; }
         public string DepartmentName { get; set; }
-
-        public string[] PromotionType { get; set; }
     }
 }
