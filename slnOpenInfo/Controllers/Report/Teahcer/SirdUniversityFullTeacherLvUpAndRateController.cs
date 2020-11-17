@@ -60,7 +60,6 @@ namespace OpenData.Controllers.Report.Teahcer
 
             var promotionType = new SelectList(new List<SelectListItem>()
             {
-                new SelectListItem {    Text ="請選擇", Value="" },
                 new SelectListItem {    Text ="專門著作", Value="AcademicWork" },
                 new SelectListItem {    Text ="教學實務(技術報告)", Value="Pedagogical" },
                 new SelectListItem {    Text ="學位論文(文憑送審)", Value="Thesis" },

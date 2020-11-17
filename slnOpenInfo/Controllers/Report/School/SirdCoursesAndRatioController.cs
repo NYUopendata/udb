@@ -58,7 +58,6 @@ namespace OpenData.Controllers.Report.School
             ViewBag.semesterList = DropDownList.GetSemesterList();
             var subjectCategory = new SelectList(new List<SelectListItem>()
             {
-                new SelectListItem {    Text ="請選擇", Value="" },
                 new SelectListItem {    Text ="專業科目", Value="專業科目" },
                 new SelectListItem {    Text ="共同科目", Value="共同科目" },
                 new SelectListItem {    Text ="通識科目", Value="通識科目" },

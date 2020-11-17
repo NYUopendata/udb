@@ -47,7 +47,6 @@ namespace OpenData.Controllers.Report.School
 
             var genderList = new SelectList(new List<SelectListItem>()
             {
-                new SelectListItem {    Text ="請選擇", Value="" },
                 new SelectListItem {    Text ="男", Value="男" },
                 new SelectListItem {    Text ="女", Value="女" },
             }, "Value", "Text");

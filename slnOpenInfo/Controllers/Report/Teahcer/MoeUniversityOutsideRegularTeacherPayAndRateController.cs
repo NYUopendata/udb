@@ -49,7 +49,6 @@ namespace OpenData.Controllers.Report.Teahcer
 
             var teacherType = new SelectList(new List<SelectListItem>()
             {
-                new SelectListItem {    Text ="請選擇", Value="" },
                 new SelectListItem {    Text ="專案教學人員", Value="專案教學人員" },
                 new SelectListItem {    Text ="專業技術人員", Value="專業技術人員" },
                 new SelectListItem {    Text ="專業技術教師", Value="專業技術教師" },
