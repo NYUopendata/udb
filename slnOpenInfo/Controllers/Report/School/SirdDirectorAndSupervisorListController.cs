@@ -38,20 +38,7 @@ namespace OpenData.Controllers.Report.School
         public override IResult Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
-            ///Check
-            ///
-
-            //   var heipEduSystemList = DropDownList.GetHeipEduSystemList()
-            //.Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList()
-            // .Where(x => !x.HEIP_EDU_SYSTEM.Contains("T") && !x.HEIP_EDU_SYSTEM.Contains("M") && !x.HEIP_EDU_SYSTEM.Contains("D"));
-
-            var genderList = new SelectList(new List<SelectListItem>()
-            {
-                new SelectListItem {    Text ="男", Value="男" },
-                new SelectListItem {    Text ="女", Value="女" },
-            }, "Value", "Text");
-            ViewBag.GenderList = genderList;
-
+            ViewBag.GenderList = SystemComboBoxList.GetGenderList(true);
             var PeriodList = ReadOnlyAppReportService.GetAll(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
             ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();

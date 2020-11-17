@@ -31,11 +31,11 @@ namespace OpenData.Models.ComBoBoxList
             return new SelectList(universityTypeList, "DATA_ID", "DATA_NAME");
         }
 
-        public static SelectList GetGenderList()
+        public static SelectList GetGenderList(bool isKeySameName = false)
         {
             ISysComboBoxListService ComboBoxList = new SysComboBoxListService();
             var universityTypeList = ComboBoxList.GetDataTypeList("GENDER").Select(c => new { c.DATA_ID, c.DATA_NAME }).ToList();
-            return new SelectList(universityTypeList, "DATA_ID", "DATA_NAME");
+            return new SelectList(universityTypeList, isKeySameName ? "DATA_NAME" : "DATA_ID", "DATA_NAME");
         }
 
         public static SelectList GetCountyList()
