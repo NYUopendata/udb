@@ -46,7 +46,7 @@ namespace IntellectualProperty.Infrastructure.EntityConfigurations
 
             builder.Ignore(x => x.UniversityName);
 
-            builder.Property<string>(x => x.KindId)
+            builder.Property<string>("_kindId")
             .UsePropertyAccessMode(PropertyAccessMode.Field)
             .HasColumnName("KIND")
             .HasMaxLength(50)

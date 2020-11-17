@@ -19,11 +19,11 @@ namespace IntellectualProperty.Domain.AggregatesModel
         public string KindId => _kindId;
         private string _kindId { get; set; }
         public string Kind { get; }
-        public string HaveData { get; private set; }
-        public string Active { get; private set; }
-        public string TrxDate { get; private set; }
-        public string TrxUserKey { get; private set; }
-        public int TrxUserSerialKey { get; private set; }
+        public string HaveData { get; set; }
+        public string Active { get; set; }
+        public string TrxDate { get; set; }
+        public string TrxUserKey { get; set; }
+        public int TrxUserSerialKey { get; set; }
 
         public IReadOnlyCollection<Organize> OrganizeList => organizes.AsReadOnly();
         private List<Organize> organizes { get; set; }
@@ -58,6 +58,15 @@ namespace IntellectualProperty.Domain.AggregatesModel
                 organizes.Add(organize);
             }
         }
+
+        public void AddOrganizeRange(IEnumerable<Organize> organizes)
+        {
+            foreach(var data in organizes)
+            {
+                AddOrganize(data);
+            }
+        }
+
         public void AddOrganize(string organ, decimal dollar)
         {
             Organize org = GetOrganize(organ);
