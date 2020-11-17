@@ -24,7 +24,7 @@ namespace IntellectualProperty.API.Application.Commands
                 insertData = Report.Where(x => x.UniversityId == data.UniversityId && x.KindId == "Other").FirstOrDefault();
                 otherDataisExist = insertData != null;
                 if(!otherDataisExist)
-                    insertData = IntellectualPropertyOperation.New(data.Year, data.UniversityId, data.UniversityName, data.Kind);
+                    insertData = IntellectualPropertyOperation.New(int.Parse(data.Year), data.UniversityId, data.UniversityName, data.Kind);
                 insertData.DataSource = request.DataSource;
                 string itemType = string.Empty;
                 if (data.Kind == "其他項目說明" || data.Kind == "其他-項目說明")

@@ -9,7 +9,7 @@ namespace IntellectualProperty.Domain.AggregatesModel
     /// </summary>
     public class IntellectualPropertyOperation:Entity,IAggregateRoot
     {
-        public string Year { get;}
+        public int Year { get;}
         public string IntellectualKey { get; set; }
         public int IntellectualSerialKey { get; set; }
         public string DataSource { get; set; }
@@ -31,7 +31,7 @@ namespace IntellectualProperty.Domain.AggregatesModel
         {
             organizes = new List<Organize>();
         }
-        public IntellectualPropertyOperation(string year,string universityId,string universityName,string kind,@Organize organize =null):this()
+        public IntellectualPropertyOperation(int year,string universityId,string universityName,string kind,@Organize organize =null):this()
         {
             Year = year;
             UniversityId = universityId;
@@ -42,7 +42,7 @@ namespace IntellectualProperty.Domain.AggregatesModel
                 AddOrganize(organize);
         }
 
-        public static IntellectualPropertyOperation New(string year, string universityId, string universityName, string kind,@Organize organize =null)
+        public static IntellectualPropertyOperation New(int year, string universityId, string universityName, string kind,@Organize organize =null)
         {
             return new IntellectualPropertyOperation(year, universityId, universityName, kind,organize);
         }

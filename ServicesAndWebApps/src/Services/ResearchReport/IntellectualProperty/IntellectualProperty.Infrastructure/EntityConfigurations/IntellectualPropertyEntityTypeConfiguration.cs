@@ -1,0 +1,91 @@
+using System.Security.Cryptography.X509Certificates;
+using System.Numerics;
+using IntellectualProperty.Domain.AggregatesModel;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using System.Collections.Generic;
+
+namespace IntellectualProperty.Infrastructure.EntityConfigurations
+{
+    public class IntellectualPropertyEntityTypeConfiguration : IEntityTypeConfiguration<IntellectualPropertyOperation>
+    {
+        public void Configure(EntityTypeBuilder<IntellectualPropertyOperation> builder)
+        {
+            builder.HasKey(i=>i.Id);
+
+            builder.Property<string>(x=>x.IntellectualKey)
+            .UsePropertyAccessMode(PropertyAccessMode.Field)
+            .HasColumnName("INTELLECTUAL_KEY")
+            .HasMaxLength(12)
+            .IsRequired();
+
+            builder.Property<int>(x=>x.IntellectualSerialKey)
+            .UsePropertyAccessMode(PropertyAccessMode.Field)
+            .HasColumnName("INTELLECTUAL_SERIAL_KEY")
+            .IsRequired();
+
+            builder.Property<string>(x => x.DataSource)
+            .UsePropertyAccessMode(PropertyAccessMode.Field)
+            .HasColumnName("DATA_SOURCE")
+            .HasMaxLength(12)
+            .IsRequired();
+
+            builder.Property<int>(x => x.Year)
+            .UsePropertyAccessMode(PropertyAccessMode.Field)
+            .HasColumnName("YEAR")
+            .IsRequired();
+
+            builder.Ignore(x => x.UniversityId);
+
+            builder.Property<string>(x => x.UniversityKey)
+            .UsePropertyAccessMode(PropertyAccessMode.Field)
+            .HasColumnName("UNIVERSITY_KEY")
+            .HasMaxLength(12)
+            .IsRequired();
+
+            builder.Ignore(x => x.UniversityName);
+
+            builder.Property<string>(x => x.KindId)
+            .UsePropertyAccessMode(PropertyAccessMode.Field)
+            .HasColumnName("KIND")
+            .HasMaxLength(50)
+            .IsRequired();
+
+            builder.OwnsMany(x => x.OrganizeList, o => 
+            { 
+                o.Property(p => p.Id).HasColumnName("ORGANIZE").HasMaxLength(12);
+                o.Property<decimal>(p => p.Dollar).HasColumnName("DOLLAR").HasColumnType($"decimal(20,2)");
+                o.Property(p => p.Comment).HasColumnName("COMMENT").HasMaxLength(400);
+            });
+
+            builder.Property<string>(x => x.HaveData)
+            .UsePropertyAccessMode(PropertyAccessMode.Field)
+            .HasColumnName("HAVE_DATA")
+            .HasMaxLength(1)
+            .IsRequired();
+
+            builder.Property<string>(x => x.Active)
+            .UsePropertyAccessMode(PropertyAccessMode.Field)
+            .HasColumnName("ACTIVE")
+            .HasMaxLength(1)
+            .IsRequired();
+
+            builder.Property<string>(x => x.TrxDate)
+            .UsePropertyAccessMode(PropertyAccessMode.Field)
+            .HasColumnName("TRX_DATE")
+            .HasMaxLength(19)
+            .IsRequired();
+
+            builder.Property<string>(x => x.TrxUserKey)
+            .UsePropertyAccessMode(PropertyAccessMode.Field)
+            .HasColumnName("TRX_USER_KEY")
+            .HasMaxLength(12)
+            .IsRequired();
+
+            builder.Property<int>(x => x.TrxUserSerialKey)
+            .UsePropertyAccessMode(PropertyAccessMode.Field)
+            .HasColumnName("TRX_USER_SERIAL_KEY")
+            .IsRequired();
+        }
+    }
+}

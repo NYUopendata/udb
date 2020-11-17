@@ -17,7 +17,7 @@ namespace IntellectualProperty.Unittests.Domain
         public void Create_new_Intellectualproperty_success()
         {
             //Arrange 
-            string year="109";
+            int year=109;
             string universityId ="0001";
             string universityName="國立測試大學";
             string kind = "現金金額";
@@ -30,16 +30,16 @@ namespace IntellectualProperty.Unittests.Domain
 
         [Trait("IntellectualProperty","SwitchKindId")]
         [Theory]
-        [InlineData("109", "0001", "國立測試大學", "現金金額","Cash")]
-        [InlineData("109", "0001", "國立測試大學", "股票股數","Shares")]
-        [InlineData("109", "0001", "國立測試大學", "股票-股數","Shares")]
-        [InlineData("109", "0001", "國立測試大學", "股票股價","Price of shares")]
-        [InlineData("109", "0001", "國立測試大學", "股票-股價","Price of shares")]
-        [InlineData("109", "0001", "國立測試大學", "其他項目說明","Other")]
-        [InlineData("109", "0001", "國立測試大學", "其他-項目說明","Other")]
-        [InlineData("109", "0001", "國立測試大學", "其他合計金額","Other")]
-        [InlineData("109", "0001", "國立測試大學", "其他-合計金額","Other")]
-        public void Switch_kind_to_kindId_thenSuccess(string year,string universityId,string universityName,string kind,string kindId)
+        [InlineData(109, "0001", "國立測試大學", "現金金額","Cash")]
+        [InlineData(109, "0001", "國立測試大學", "股票股數","Shares")]
+        [InlineData(109, "0001", "國立測試大學", "股票-股數","Shares")]
+        [InlineData(109, "0001", "國立測試大學", "股票股價","Price of shares")]
+        [InlineData(109, "0001", "國立測試大學", "股票-股價","Price of shares")]
+        [InlineData(109, "0001", "國立測試大學", "其他項目說明","Other")]
+        [InlineData(109, "0001", "國立測試大學", "其他-項目說明","Other")]
+        [InlineData(109, "0001", "國立測試大學", "其他合計金額","Other")]
+        [InlineData(109, "0001", "國立測試大學", "其他-合計金額","Other")]
+        public void Switch_kind_to_kindId_thenSuccess(int year,string universityId,string universityName,string kind,string kindId)
         {
             //Arrange 
 
@@ -65,7 +65,7 @@ namespace IntellectualProperty.Unittests.Domain
         public void Switch_Organize_to_organizeId_thenSuccess(string name,string dollar,string id)
         {
             //Arrange 
-            string year="109";
+            int year=109;
             string universityId ="0001";
             string universityName="國立測試大學";
             string kind = "現金金額";
