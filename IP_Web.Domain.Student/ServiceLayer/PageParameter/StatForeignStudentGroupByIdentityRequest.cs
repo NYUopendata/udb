@@ -8,6 +8,5 @@ namespace IP_Web.Domain.Student.ServiceLayer.PageParameter
 {
     public class StatForeignStudentGroupByIdentityParameterRequest : OpenDataParameterRequest
     {      
-        public string[] Area { get; set; }
     }
 }

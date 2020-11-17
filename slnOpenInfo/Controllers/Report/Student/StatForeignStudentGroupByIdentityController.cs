@@ -47,7 +47,6 @@ namespace OpenData.Controllers.Report.Student
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetCurrentUniversityList();
             ViewBag.heipEduSystemList = new SelectList(heipEduSystemList, "HEIP_EDU_SYSTEM", "HEIP_EDU_SYSTEM_NAME");
-            ViewBag.Area = SystemComboBoxList.GetAreaNationList();
 
             FormModel.Entity = new StatForeignStudentGroupByIdentityViewModel();
             if (InitialResult.InnerResults.Count == 0)
