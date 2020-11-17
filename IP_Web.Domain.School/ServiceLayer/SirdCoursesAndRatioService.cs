@@ -79,6 +79,8 @@ namespace IP_Web.Domain.School.ServiceLayer
                     AddCondition(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
                 if (parameters.SubjectCategory != null && parameters.SubjectCategory.Length > 0)
                     AddCondition(x => parameters.SubjectCategory.Contains(x.D_5_COUNT));
+                if (parameters.CourseCategory != null && parameters.CourseCategory.Length > 0)
+                    AddCondition(x => parameters.CourseCategory.Contains(x.D_6_COUNT));
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID).ThenBy(x => x.ISCED_ID).ThenBy(x => x.SORTING_CODE);
             return _FilterResult;
