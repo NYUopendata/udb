@@ -11,6 +11,7 @@ namespace IntellectualProperty.Infrastructure.EntityConfigurations
     {
         public void Configure(EntityTypeBuilder<IntellectualPropertyOperation> builder)
         {
+            builder.ToTable("SIRD_INTELLECTUAL_PROPERTY_STATISTICS", IntellectualPropertyContext.DefaultSchema);
             builder.HasKey(i=>i.Id);
 
             builder.Property<string>(x=>x.IntellectualKey)
@@ -73,6 +74,8 @@ namespace IntellectualProperty.Infrastructure.EntityConfigurations
             builder.Property<string>(x => x.TrxDate)
             .UsePropertyAccessMode(PropertyAccessMode.Field)
             .HasColumnName("TRX_DATE")
+            .ValueGeneratedOnAdd()
+            .HasDefaultValueSql("convert(varchar, getdate(), 111)+' '+ convert(varchar, getdate(), 114)")
             .HasMaxLength(19)
             .IsRequired();
 
