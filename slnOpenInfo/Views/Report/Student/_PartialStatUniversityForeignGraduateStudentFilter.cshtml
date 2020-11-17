@@ -59,13 +59,6 @@
         </div>
         <hr />
         <div class="form-group">
-            <label class="control-label col-sm-2" for="lblArea">區域別：</label>
-            <div class="col-sm-10">
-                @Html.DropDownList("ddlArea", ViewBag.Area as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
-            </div>
-        </div>
-        <hr />
-        <div class="form-group">
             <div class="col-sm-10 pull-right">
                 <div class="submit">
                     @*<button type="button" class="btn btn-primary" id="QueryData" onclick="QueryData()" title="查詢" value="查詢" />*@
@@ -171,7 +164,6 @@
         var universityType = $('#ddlUniversityType').selectpicker('val');
         var universityList = $('#ddluniversityList').selectpicker('val');
         var departmentName = $("#DepartmentName").val();
-        var area = $("#ddlArea").val();
         var eduSystemList = $('#ddlEduSystem').selectpicker('val');
         var pageSize = $("#PageSize").val();
         parameters = JSON.stringify({
@@ -183,7 +175,6 @@
             , EduSystem: eduSystemList
             , PageSize: pageSize
             , PageNumber: pagenumber
-            ,Area:area
         });
         return parameters;
     }
