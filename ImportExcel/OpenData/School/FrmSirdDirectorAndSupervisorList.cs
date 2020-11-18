@@ -234,7 +234,7 @@ namespace ImportExcel.OpenData.School
                 }
 
                 #endregion Cell填值
-
+                DateTime validateTime = DateTime.Parse($"{int.Parse(objRequirement.Year)+1911}/10/15");
                 if (string.IsNullOrEmpty(objRequirement.CorporateName))
                     Console.WriteLine($"姓名：{objRequirement.Name},類別：{objRequirement.JobTitle},學校代碼：{objRequirement.UniversityId},學校名稱:{objRequirement.UniversityName},學校財團法人名稱：{ "空白"}");
                 if (string.IsNullOrEmpty(objRequirement.Gender))
@@ -247,16 +247,16 @@ namespace ImportExcel.OpenData.School
                     if (DateTime.Parse(objRequirement.EndDate.ToString()) < DateTime.Parse(objRequirement.BeginDate.ToString()))
                         Console.WriteLine($"姓名：{objRequirement.Name},類別：{objRequirement.JobTitle},學校代碼：{objRequirement.UniversityId},學校名稱:{objRequirement.UniversityName},本屆任期起日{objRequirement.BeginDate}," +
                             $"本屆任期迄日：{objRequirement.EndDate}，本屆任期迄日<本屆任期起日");
-                    if (DateTime.Parse(objRequirement.BeginDate.ToString()) < DateTime.Now.AddYears(-4))
+                    if (DateTime.Parse(objRequirement.BeginDate.ToString()) < validateTime.AddYears(-4))
                         Console.WriteLine($"姓名：{objRequirement.Name},類別：{objRequirement.JobTitle},學校代碼：{objRequirement.UniversityId},學校名稱:{objRequirement.UniversityName},本屆任期起日{objRequirement.BeginDate}," +
                             $"本屆任期迄日：{objRequirement.EndDate},本屆任期起日超過現在日期4年前以上");
 
-                    if (DateTime.Parse(objRequirement.EndDate.ToString()) > DateTime.Now.AddYears(4))
+                    if (DateTime.Parse(objRequirement.EndDate.ToString()) > validateTime.AddYears(4))
                         Console.WriteLine($"姓名：{objRequirement.Name},類別：{objRequirement.JobTitle},學校代碼：{objRequirement.UniversityId},學校名稱:{objRequirement.UniversityName},本屆任期起日{objRequirement.BeginDate}," +
                             $"本屆任期迄日：{objRequirement.EndDate},本屆任期迄日超過現在日期4年後以上");
                     bool TodayIsBetweenBeginDateAndEndDate = false;
-                    if (DateTime.Parse("2020/10/15") > DateTime.Parse(objRequirement.BeginDate.ToString()))
-                        if (DateTime.Parse("2020/10/15") < DateTime.Parse(objRequirement.EndDate.ToString()))
+                    if (validateTime > DateTime.Parse(objRequirement.BeginDate.ToString()))
+                        if (validateTime < DateTime.Parse(objRequirement.EndDate.ToString()))
                             TodayIsBetweenBeginDateAndEndDate = true;
                     if (!TodayIsBetweenBeginDateAndEndDate)
                         Console.WriteLine($"姓名：{objRequirement.Name},類別：{objRequirement.JobTitle},學校代碼：{objRequirement.UniversityId},學校名稱:{objRequirement.UniversityName},本屆任期起日{objRequirement.BeginDate}," +
@@ -308,8 +308,8 @@ namespace ImportExcel.OpenData.School
                 dr["GENDER"] = data.Gender;
                 dr["NAME"] = data.Name;
                 dr["PERIOD"] = data.Period;
-                dr["BEGIN_DATE"] = data.BeginDate;
-                dr["END_DATE"] = data.EndDate;
+                dr["BEGIN_DATE"] = data.BeginDate??"-";
+                dr["END_DATE"] = data.EndDate ?? "-";
                 dr["HAVE_DATA"] = Public.YN.Y.ToString();
                 dr["ACTIVE"] = Public.YN.N.ToString();
                 dr["TRX_DATE"] = IPEntities.GetSysDateTime();
