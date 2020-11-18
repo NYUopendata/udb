@@ -1,7 +1,7 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
-using IP_Web.Domain.Research.Entity.SirdResearchAuthorization.Domain;
+using IP_Web.Domain.Research.Entities.SirdResearchAuthorization.Domain;
 using IP_Web.Domain.Research.FileOperation;
 using IP_Web.Domain.Research.FileOperation.ResearchAuthorizationItem;
 using NPOI.SS.UserModel;
