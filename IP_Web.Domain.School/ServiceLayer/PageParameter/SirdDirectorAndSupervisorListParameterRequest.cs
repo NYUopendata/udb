@@ -22,6 +22,6 @@ namespace IP_Web.Domain.School.ServiceLayer.PageParameter
         public string DepartmentName { get; set; }
         public string[] EduSystem { get; set; }
 
-        public string Gender { get; set; }
+        public string[] Gender { get; set; }
     }
 }
