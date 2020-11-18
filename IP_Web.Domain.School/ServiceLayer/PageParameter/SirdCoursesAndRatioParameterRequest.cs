@@ -22,5 +22,8 @@ namespace IP_Web.Domain.School.ServiceLayer.PageParameter
         public string EduSystemId { get; set; }
         public string DepartmentName { get; set; }
         public string[] EduSystem { get; set; }
+
+        public string[] SubjectCategory { get; set; }
+        public string[] CourseCategory { get; set; }
     }
 }

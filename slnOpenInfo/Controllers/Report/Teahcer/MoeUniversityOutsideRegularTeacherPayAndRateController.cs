@@ -11,6 +11,7 @@ using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result;
 using Infrastructure.Helper.Result.Interface;
 using System.Linq;
+using System.Collections.Generic;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
@@ -45,6 +46,14 @@ namespace OpenData.Controllers.Report.Teahcer
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetCurrentUniversityList();
+
+            var teacherType = new SelectList(new List<SelectListItem>()
+            {
+                new SelectListItem {    Text ="專案教學人員", Value="專案教學人員" },
+                new SelectListItem {    Text ="專業技術人員", Value="專業技術人員" },
+                new SelectListItem {    Text ="專業技術教師", Value="專業技術教師" },
+            }, "Value", "Text");
+            ViewBag.TeacherType = teacherType;
 
             FormModel.Entity = new MoeUniversityOutsideRegularTeacherPayAndRateViewModel();
             if (InitialResult.InnerResults.Count == 0)

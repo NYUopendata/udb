@@ -13,5 +13,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.PageParameter
         public string[] UniversityType { get; set; }
         public string[] UniversityList { get; set; }
         public string UniversityKey { get; set; }
+
+        public string[] TeacherType { get; set; }
     }
 }

@@ -11,6 +11,7 @@ using Infrastructure.Helper.Result;
 using Infrastructure.Helper.Result.Interface;
 using System.Linq;
 using System.Web.Mvc;
+using System.Collections.Generic;
 
 namespace OpenData.Controllers.Report.School
 {
@@ -37,13 +38,7 @@ namespace OpenData.Controllers.Report.School
         public override IResult Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
-            ///Check
-            ///
-          
-            //   var heipEduSystemList = DropDownList.GetHeipEduSystemList()
-            //.Select(c => new { c.HEIP_EDU_SYSTEM, c.HEIP_EDU_SYSTEM_NAME }).ToList()
-            // .Where(x => !x.HEIP_EDU_SYSTEM.Contains("T") && !x.HEIP_EDU_SYSTEM.Contains("M") && !x.HEIP_EDU_SYSTEM.Contains("D"));
-
+            ViewBag.GenderList = SystemComboBoxList.GetGenderList(true);
             var PeriodList = ReadOnlyAppReportService.GetAll(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
             ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();

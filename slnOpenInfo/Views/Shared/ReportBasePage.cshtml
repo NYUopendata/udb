@@ -91,27 +91,24 @@
         });
     }
 
-    $('#ddluniversityList').selectpicker(
-         {
-             selectAllText: "全選", deselectAllText: "取消全選",
-             countSelectedText: function (num) {
-                 if (num == 1) {
-                     return "{0} 間學校";
-                 } else {
-                     return "{0} 間學校";
-                 }
-             }
-         });
-    $('#ddlEduSystem').selectpicker({
-        selectAllText: "全選", deselectAllText: "取消全選",
-        countSelectedText: function (num) {
-            if (num == 1) {
-                return "{0} 個學制";
-            } else {
-                return "{0} 個學制";
-            }
-        }
-    });
+        $('.selectpicker').selectpicker({
+            selectAllText: "全選", deselectAllText: "取消全選"
+        })
+        $('#ddluniversityList').selectpicker({
+            countSelectedText: function (num) {return '{0} 間學校';}
+        });
+        $('#ddlEduSystem').selectpicker({
+            countSelectedText: function (num) { return "{0} 種學制"; }
+        });
+        $('#ddlAreaNation').selectpicker({
+            countSelectedText: function (num) { return "{0} 個區域"; }
+        });
+        $('#ddlPromotionType').selectpicker({
+            countSelectedText: function (num) { return "{0} 種升等方式"; }
+        });
+        $('#ddlCountyList').selectpicker({
+            countSelectedText: function (num) { return "{0} 個縣市"; }
+        });
 
     function AjaxPaging(page) {
         page = page.split("&");

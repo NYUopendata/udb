@@ -41,10 +41,11 @@ namespace OpenData.Controllers.Report.School
             ///
             var PeriodList = ReadOnlyAppReportService.GetAll(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
             ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
-
+            
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetCurrentUniversityList();
+            ViewBag.CountyList = SystemComboBoxList.GetCountyList();
 
             FormModel.Entity = new StatStudentDormitoryViewModel();
             if (InitialResult.InnerResults.Count == 0)

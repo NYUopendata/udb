@@ -66,6 +66,8 @@ namespace IP_Web.Domain.School.ServiceLayer
                     AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                if (!string.IsNullOrEmpty(parameters.DepartmentName))
+                    AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;

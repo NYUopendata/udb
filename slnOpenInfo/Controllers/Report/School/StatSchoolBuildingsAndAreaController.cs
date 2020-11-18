@@ -46,6 +46,7 @@ namespace OpenData.Controllers.Report.School
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetCurrentUniversityList();
+            ViewBag.CountyList = SystemComboBoxList.GetCountyList();
 
             FormModel.Entity = new StatSchoolBuildingsAndAreaViewModel();
             if (InitialResult.InnerResults.Count == 0)

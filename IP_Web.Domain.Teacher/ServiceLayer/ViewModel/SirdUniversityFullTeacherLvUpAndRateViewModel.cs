@@ -31,7 +31,11 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
         public string UNIVERSITY_NAME { get; set; }
 
         [Display(Name = "是否為教育部全部授權自審學校")]
-        public string D_5_COUNT { get; set; }				
+        public string D_5_COUNT { get; set; }		
+		
+		public string PROMOTION_TYPE_ID { get; set; }
+
+
 		[Display(Name = "專任教師升等方式")]
         public string D_6_COUNT { get; set; }
 				
