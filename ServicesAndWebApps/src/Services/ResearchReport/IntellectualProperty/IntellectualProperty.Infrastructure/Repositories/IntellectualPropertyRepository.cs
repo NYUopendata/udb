@@ -10,7 +10,7 @@ using System.Linq;
 
 namespace IntellectualProperty.Infrastructure.Repositories
 {
-    public class IntellectualPropertyRepository : IIntellectuallPropertyRepository
+    public class IntellectualPropertyRepository : IIntellectualPropertyRepository
     {
         public IUnitOfWork UnitOfWork => _context;
 
@@ -33,7 +33,7 @@ namespace IntellectualProperty.Infrastructure.Repositories
             return intellectualProperty;
         }
 
-        public async Task<List<IntellectualPropertyOperation>> GetLocationListAsync()
+        public async Task<List<IntellectualPropertyOperation>> GetListAsync()
         {
             var intellectualProperties = await _context.intellectualProperties.ToListAsync();
 

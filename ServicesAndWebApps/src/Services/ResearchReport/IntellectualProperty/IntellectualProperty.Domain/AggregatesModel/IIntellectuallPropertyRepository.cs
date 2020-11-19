@@ -5,7 +5,7 @@ using IntellectualProperty.Domain.SeedWork;
 
 namespace IntellectualProperty.Domain.AggregatesModel
 {
-    public interface IIntellectuallPropertyRepository:IRepository<IntellectualPropertyOperation>
+    public interface IIntellectualPropertyRepository:IRepository<IntellectualPropertyOperation>
     {
         IntellectualPropertyOperation Add(IntellectualPropertyOperation data);
         
@@ -13,6 +13,6 @@ namespace IntellectualProperty.Domain.AggregatesModel
 
         Task<IntellectualPropertyOperation> GetAsync(string id);
         
-        Task<List<IntellectualPropertyOperation>> GetLocationListAsync();
+        Task<List<IntellectualPropertyOperation>> GetListAsync();
     }
 }
