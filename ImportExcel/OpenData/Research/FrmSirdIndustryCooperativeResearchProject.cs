@@ -134,9 +134,12 @@ namespace ImportExcel.OpenData
             NegativeNumberVerfiedDomainEvent negativeNumberEvent= new NegativeNumberVerfiedDomainEvent(DataSource, report.DataList.ToList());
             NegativeNumberVerfiedDomainEventHandler negativeNumber = new NegativeNumberVerfiedDomainEventHandler();
             negativeNumber.Handle(negativeNumberEvent, CancellationToken.None).GetAwaiter();
-            foreach (var errorSpec in negativeNumber.ErrorList.Errors)
+            if(negativeNumber.ErrorList!=null)
             {
-                Console.WriteLine($"{errorSpec.Message}");
+                foreach (var errorSpec in negativeNumber.ErrorList.Errors)
+                {
+                    Console.WriteLine($"{errorSpec.Message}");
+                }
             }
             Console.WriteLine($"file datas have validated   {timer.ElapsedMilliseconds}ms");
             Console.WriteLine($"datas start insert into datatable  {timer.ElapsedMilliseconds}ms");
