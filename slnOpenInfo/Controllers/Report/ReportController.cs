@@ -3,6 +3,8 @@ using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.Service.ReportBase;
 using IP_Web.Service.ReportBase.Interface;
 using OpenData.Models.ViewModel;
+using System;
+using System.Configuration;
 using System.Data.Entity;
 using System.Linq;
 using System.Web.Mvc;
@@ -11,12 +13,15 @@ namespace OpenData.Controllers.Report
 {
     public class ReportController : Controller
     {
+        private string ReportDisplayStatus = ConfigurationSettings.AppSettings["ReportDisplayStatus"];
         // GET: Report
         public ActionResult ReportCategories()
         {
             IReportGroupService ReportGroups = new RptGeoupService();
             return View(ReportGroups.GetReportGroupList("OpenData"));
         }
+       
+
 
         [Route("DetailReportList/{RptType}")]
 		//[ValidateAntiForgeryToken]
@@ -29,9 +34,12 @@ namespace OpenData.Controllers.Report
             var reportDisplayTable = ContextManager.GetObjectSet(new SBR_REPORT_DISPLAY(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).OrderBy(x => x.REPORT_DISPLAY_KEY).AsNoTracking().ToList();
             var reportGroupTable = ContextManager.GetObjectSet(new SBR_REPORT_GROUP(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")).OrderBy(x => x.REPORT_GROUP_KEY).AsNoTracking().ToList();
 
+            if(ReportDisplayStatus.Equals("Current"))
+                reportDisplayTable = ContextManager.GetObjectSet(new SBR_REPORT_DISPLAY(), ContextManager.DataAccessIP).Where(x => x.ACTIVE.Equals("Y")&&x.DISPLAY_ON_OPENDATA.Contains("Current")).OrderBy(x => x.REPORT_DISPLAY_KEY).AsNoTracking().ToList();
+
             detailReport.ReportList = (from reportdisplay in reportDisplayTable
                                        join reportgroup in reportGroupTable on reportdisplay.REPORT_GROUP_KEY equals reportgroup.REPORT_GROUP_KEY
-                                       where reportgroup.GROUP_TYPE.Contains("OpenData") && reportgroup.GROUP_NAME.Contains(RptType)&& reportdisplay.DISPLAY_ON_OPENDATA.Contains("Current")
+                                       where reportgroup.GROUP_TYPE.Contains("OpenData") && reportgroup.GROUP_NAME.Contains(RptType)
                                        orderby reportdisplay.REPORT_SEQ
                                        select new ReportViewModel
                                        {
