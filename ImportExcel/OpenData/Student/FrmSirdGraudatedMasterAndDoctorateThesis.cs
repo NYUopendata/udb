@@ -184,6 +184,11 @@ namespace ImportExcel.OpenData.Student
                         objRequirement.UniversityKey = Public.GetUniversityKey(objRequirement.UniversityId.ToString());
                         continue;
                     }
+                    if (HeaderValue.Trim() == "學校名稱")
+                    {
+                        objRequirement.UniversityName = cellValue.ToString();
+                        continue;
+                    }
                     if (HeaderValue.Trim() == "學院名稱")
                     {
                         objRequirement.CollegeName = cellValue.ToString();
@@ -203,7 +208,11 @@ namespace ImportExcel.OpenData.Student
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學制代碼"))
                         objRequirement.EduSystemId = Public.GetSchoolSystembyID(cellValue); ;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學制名稱"))
+                    {
                         objRequirement.EduSystemId = Public.GetSchoolSystembyName(cellValue);
+                        objRequirement.EdusystemName = cellValue;
+                    }
+
 
                     if (HeaderValue.Trim() == "學籍分組")
                     {
@@ -292,6 +301,22 @@ namespace ImportExcel.OpenData.Student
                 #endregion Cell填值
 
                 requirementList.Add(objRequirement);
+                string[] GraudatedCount = { "A"};
+                string[] AcademicResearchEthicsEducation = {  "A1", "A2", "A3" };
+                string[] Thesis = { "C1", "C2", "C3" };
+                decimal GraudatedTotal, AcademicResearchEthicsEducationTotal, ThesisTotal;
+                GraudatedTotal = objRequirement.GraudatedMasterAndDoctorateThesisDetailList.Where(a => GraudatedCount.Contains(a.DataItem)).FirstOrDefault().Value;
+                AcademicResearchEthicsEducationTotal = objRequirement.GraudatedMasterAndDoctorateThesisDetailList.Where(x => AcademicResearchEthicsEducation.Contains(x.DataItem)).Sum(x => x.Value);
+                ThesisTotal = objRequirement.GraudatedMasterAndDoctorateThesisDetailList.Where(x => Thesis.Contains(x.DataItem)).Sum(x => x.Value);
+                if(GraudatedTotal!= AcademicResearchEthicsEducationTotal)
+                {
+                    Console.WriteLine($"學年度：{objRequirement.Year},學校代碼：{objRequirement.UniversityId},學校名稱：{objRequirement.UniversityName},單位代碼：{objRequirement.DepartmentId},單位名稱：{objRequirement.DepartmentName},學制代碼：{objRequirement.EduSystemId},學制班別：{objRequirement.EdusystemName},學籍分組：{objRequirement.Grouping},錯誤原因：{"A系列加總與畢業總人數不符"}");
+                }
+                if (GraudatedTotal != ThesisTotal)
+                {
+                    Console.WriteLine($"學年度：{objRequirement.Year},學校代碼：{objRequirement.UniversityId},學校名稱：{objRequirement.UniversityName},單位代碼：{objRequirement.DepartmentId},單位名稱：{objRequirement.DepartmentName},學制代碼：{objRequirement.EduSystemId},學制班別：{objRequirement.EdusystemName},學籍分組：{objRequirement.Grouping},錯誤原因：{"C系列加總與畢業總人數不符"}");
+                }
+
             }
             Execute(requirementList);
             return true;
