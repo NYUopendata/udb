@@ -251,7 +251,7 @@ key
 , obj.T_NATIVE_COUNT
 , obj.T_OPPOSITE_COUNT
 , 'Y'
-, '-', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
+, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return ExecuteSql;
         }
 
