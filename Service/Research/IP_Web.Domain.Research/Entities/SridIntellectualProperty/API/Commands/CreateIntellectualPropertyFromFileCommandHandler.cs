@@ -45,6 +45,9 @@ namespace IP_Web.Domain.Research.Entities.SridIntellectualProperty.API.Commands
                         case "otherDollar":
                             insertData.SetOtherDollar(item.Name, decimal.Parse(item.Value));
                             break;
+                        default:
+                            insertData.AddOrganize(item.Name, decimal.Parse(item.Value));
+                            break;
                     }
                 }
                 if (!otherDataisExist)
