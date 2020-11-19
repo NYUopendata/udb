@@ -16,9 +16,9 @@ namespace IntellectualProperty.Unittests.API
         private CreateIntellectualPropertyFromFileCommand FakeCreateIntellectualPropertyFromFileRequest(List<IntellectualPropertyDto> datas = null)
         {
             return new CreateIntellectualPropertyFromFileCommand("hedb",new List<IntellectualPropertyDto> { 
-            new IntellectualPropertyDto("109","hedb","0001","¬Fªv¤j¾Ç","²{ª÷ª÷ÃB",new List<OrganizeItemDto>()
+            new IntellectualPropertyDto("109","hedb","0001","åœ‹ç«‹æ¸¬è©¦å¤§å­¸","ç¾é‡‘é‡‘é¡",new List<OrganizeItemDto>()
             {
-                new OrganizeItemDto(){Name="¬ì§Ş³¡",Value="1"},
+                new OrganizeItemDto(){Name="ç§‘æŠ€éƒ¨",Value="1"},
             }),
 
 
