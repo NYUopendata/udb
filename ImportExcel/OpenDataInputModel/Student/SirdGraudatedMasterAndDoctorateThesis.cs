@@ -27,6 +27,8 @@ namespace ImportExcel.OpenDataInputModel.Student
 
         public string EduSystemId { get; set; }
 
+        public string EdusystemName { get; set; }
+
         public string Grouping { get; set; }
 
         public IReadOnlyCollection<SirdGraudatedMasterAndDoctorateThesisDetail> GraudatedMasterAndDoctorateThesisDetailList => _GraudatedMasterAndDoctorateThesisDetailList;
