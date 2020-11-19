@@ -29,7 +29,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         public int ELECTIVE_COUNT { get; set; }
         [Display(Name = "無修讀")]
         public int NONE_STUDY_COUNT { get; set; }
-        [Display(Name = "修習比率")]
+        [Display(Name = "修習比率(%)")]
         public double STUDY_RATE { get; set; }
 
         /// <summary>
@@ -41,7 +41,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         public int DELAY_COUNT { get; set; }
         [Display(Name = "不公開件數")]
         public int HIDE_COUNT { get; set; }
-        [Display(Name = "延後及不公開比率")]
+        [Display(Name = "延後及不公開比率(%)")]
         public double DELAY_AND_HIDE_RATE { get; set; }
 
         /// <summary>
@@ -53,7 +53,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         public int DOCTOR_COUNT { get; set; }
         [Display(Name = "屬稀少或特殊性考試委員")]
         public int SPECIAL_COUNT { get; set; }
-        [Display(Name = "遴聘稀少或特殊條件之考試委員人次比率")]
+        [Display(Name = "遴聘稀少或特殊條件之考試委員人次比率(%)")]
         public double SPECIAL_RATE { get; set; }
     }
 }
