@@ -9,30 +9,42 @@ using System.Web;
 using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 using IP_Web.Domain.Student.OpenData.Interface;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
     public class SirdFreshmanSourceService : ReadOnlyReportService<SirdFreshmanSourceViewModel, OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW>
         , ISirdFreshmanSourceService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
         public SirdFreshmanSourceService(
             ISirdFreshmanSource sirdFreshmanSource
+             , IReportDisplayFormService reportDisplayFormService
             , SirdFreshmanSourceDefinitionCollection sirdFreshmanSourceDefinitionCollection
             ) : base(sirdFreshmanSource, sirdFreshmanSourceDefinitionCollection)
         {
+            _reportDisplayFormService = reportDisplayFormService;
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            return new string[]  {FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","學制班別", "縣市別", "區/鄉/鎮/市", "日間學制學士班(含副學士)一年級入學新生人數小計"
-                    , "日間學制學士班(含副學士)一年級入學新生人數男", "日間學制學士班(含副學士)一年級入學新生人數女" };
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
+            if (IsAuthenticated)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
+
+            reportDisplayFormList.Insert(0, FormName);
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","HEIP_SYSTEM_NAME", "CITY", "TOWN"
-                        , "D_6_COUNT", "D_7_COUNT", "D_8_COUNT" };
-            return columnList;
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
+            if (IsAuthenticated)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string ExportSheetFormName => string.Empty;

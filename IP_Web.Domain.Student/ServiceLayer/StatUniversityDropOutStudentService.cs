@@ -24,7 +24,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         , StatUniversityDropOutStudentDefinitionCollection statUniversityDropOutStudentDefinitionCollection
             ) : base(statUniversityDropOutStudent, statUniversityDropOutStudentDefinitionCollection)
         {
-            _reportDisplayFormService = new ReportDisplayFormService();
+            _reportDisplayFormService = reportDisplayFormService;
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)

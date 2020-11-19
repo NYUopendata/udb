@@ -26,7 +26,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
              , StatSuspendStudentDefinitionCollection statSuspendStudentDefinitionCollection
             ) : base(statSuspendStudent, statSuspendStudentDefinitionCollection)
         {
-            _reportDisplayFormService = new ReportDisplayFormService();
+            _reportDisplayFormService = reportDisplayFormService;
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)

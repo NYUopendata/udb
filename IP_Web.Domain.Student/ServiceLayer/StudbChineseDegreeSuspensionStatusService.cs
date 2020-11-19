@@ -8,34 +8,42 @@ using IP_Web.Domain.Student.ServiceLayer.PageParameter;
 using IP_Web.Domain.Student.OpenData.Interface;
 using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
     public class StudbChineseDegreeSuspensionStatusService : ReadOnlyReportService<StudbChineseDegreeSuspensionStatusViewModel, OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT_VIEW>
         , IStudbChineseDegreeSuspensionStatusService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
         public StudbChineseDegreeSuspensionStatusService(
             IStudbChineseDegreeSuspensionStatus studbChineseDegreeSuspensionStatus
+             , IReportDisplayFormService reportDisplayFormService
         , StudbChineseDegreeSuspensionStatusDefinitionCollection studbChineseDegreeSuspensionStatusDefinitionCollection
             ) : base(studbChineseDegreeSuspensionStatus, studbChineseDegreeSuspensionStatusDefinitionCollection)
         {
+            _reportDisplayFormService = reportDisplayFormService;
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            return new string[]{FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "學制班別(日間)"
-                    , "該學年度至學期底總休學人數"
-                    , "次學年度第1學期-原校在學", "次學年度第1學期-他校在學", "次學年度第1學期-未在學者"
-            };
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
+            if (IsAuthenticated)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
+
+            reportDisplayFormList.Insert(0, FormName);
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "SYSTEM_NAME"
-                       ,"TOTAL_SUSPENSION_BY_YEAR"
-                       , "STUDY_IN_ORIGINAL_SCHOOL", "STUDY_IN_OTHER_SCHOOL","NOT_STUDY"
-            };
-            return columnList;
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
+            if (IsAuthenticated)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string ExportSheetFormName => string.Empty;

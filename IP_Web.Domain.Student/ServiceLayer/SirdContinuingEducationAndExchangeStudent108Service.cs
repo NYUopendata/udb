@@ -12,47 +12,41 @@ using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.Student.OpenData.Interface;
 using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
     public class SirdContinuingEducationAndExchangeStudent108Service : ReadOnlyReportService<SirdContinuingEducationAndExchangeStudentViewModel, OPENDATA_S_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_108_STATISTICS_REPORT_VIEW>, ISirdContinuingEducationAndExchangeStudent108Service
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
         public SirdContinuingEducationAndExchangeStudent108Service(
             ISirdContinuingEducationAndExchangeStudent108 sirdContinuingEducationAndExchangeStudent
+              , IReportDisplayFormService reportDisplayFormService
         , SirdContinuingEducationAndExchangeStudentDefinitionCollection sirdContinuingEducationAndExchangeStudentDefinitionCollection
             ) : base(sirdContinuingEducationAndExchangeStudent, sirdContinuingEducationAndExchangeStudentDefinitionCollection)
         {
+            _reportDisplayFormService = reportDisplayFormService;
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            return new string[]  {FormName
-                    ,"學年度","學期"
-                    , "設立別", "學校類別"
-                    ,"學校統計處代碼",  "學校名稱","系所代碼", "系所名稱", "學制班別(日間)"
-                    ,"進修交流國家(地區)別"
-                    //,"在學學生數(日間)"
-					, "進修交流國家(地區)區域別"
-                    , "本國學生出國進修交流至少1學期(修讀學分)以上人數小計"
-                    ,"本國學生出國進修交流至少1學期(修讀學分)以上人數男"
-                    ,"本國學生出國進修交流至少1學期(修讀學分)以上人數女"
-                    ,"本國學生出國進修交流未滿1學期(修讀學分)人數小計"
-                    ,"本國學生出國進修交流未滿1學期(修讀學分)人數男"
-                    ,"本國學生出國進修交流未滿1學期(修讀學分)人數女"
-                };
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
+            if (IsAuthenticated)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
+
+            reportDisplayFormList.Insert(0, FormName);
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "SEMESTER"
-                        , "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME"
-                        , "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME"
-						,"NATION_CHT_NAME"
-                        //,"D_6_COUNT"
-						, "AREA_NAME"
-                        , "D_7_COUNT", "D_8_COUNT", "D_9_COUNT"
-                        , "D_10_COUNT", "D_11_COUNT", "D_12_COUNT" };
-            return columnList;
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
+            if (IsAuthenticated)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string ExportSheetFormName => string.Empty;

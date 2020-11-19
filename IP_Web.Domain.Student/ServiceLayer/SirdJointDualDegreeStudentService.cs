@@ -12,40 +12,42 @@ using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
     public class SirdJointDualDegreeStudentService : ReadOnlyReportService<SirdJointDualDegreeStudentViewModel, OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW>, ISirdJointDualDegreeStudentService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
         public SirdJointDualDegreeStudentService(
             ISirdJointDualDegreeStudent sirdJointDualDegreeStudent
+             , IReportDisplayFormService reportDisplayFormService
         , SirdJointDualDegreeStudentDefinitionCollection sirdJointDualDegreeStudentDefinitionCollection
             ) : base(sirdJointDualDegreeStudent, sirdJointDualDegreeStudentDefinitionCollection)
         {
+            _reportDisplayFormService = reportDisplayFormService;
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            return new string[] {FormName,"學年度","學期", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別(日間)"
-                    //,"在學學生數"
-                    , "合作學校國家(地區)別(109.02新增)"
-                    , "合作學校國家(地區)區域別"
-                    , "修讀雙聯學制學生人數本國學生小計","修讀雙聯學制學生人數本國學生男","修讀雙聯學制學生人數本國學生女"
-                    , "修讀雙聯學制學生人數外國學生小計","修讀雙聯學制學生人數外國學生男","修讀雙聯學制學生人數外國學生女"};
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
+            if (IsAuthenticated)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
+
+            reportDisplayFormList.Insert(0, FormName);
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR","SEMESTER", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID", "ISCED_NAME", "HEIP_SYSTEM_NAME"
-                        //,"SubTotal"
-                        ,"NATION_CHT_NAME"
-                        , "AREA"
-                        , "L_SubTotal","L_Male","L_Female"
-                        ,"F_SubTotal","F_Male","F_Female"
-                };
-            return columnList;
-        }
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
+            if (IsAuthenticated)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
 
+            return reportDisplayFormList.ToArray();
+        }
         public override string ExportSheetFormName => string.Empty;
 
         public override bool IsReportAuditOperator => true;

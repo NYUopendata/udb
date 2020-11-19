@@ -178,8 +178,9 @@ namespace ExportExcel.Report
             ReportID = "StatStudent";            
             IStatStudent statStudent = new StatStudent();
             StatStudentDefinitionCollection statStudentDefinitionCollection = new StatStudentDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new StatStudentService(statStudent, statStudentDefinitionCollection);
+            var DataService = new StatStudentService(statStudent, reportDisplayFormService, statStudentDefinitionCollection);
             TableName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_DESC).FirstOrDefault();
             ReportName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault();
 
@@ -218,8 +219,9 @@ namespace ExportExcel.Report
             ReportID = "StatUniversityStudent";
             IStatUniversityStudent statUniversityStudent = new StatUniversityStudent();
             StatUniversityStudentDefinitionCollection DefinitionCollection = new StatUniversityStudentDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new StatUniversityStudentService(statUniversityStudent, DefinitionCollection);
+            var DataService = new StatUniversityStudentService(statUniversityStudent, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -248,8 +250,9 @@ namespace ExportExcel.Report
             ReportID = "StatGraduateStudent";
             IStatGraduateStudent IServcie = new StatGraduateStudent();
             StatGraduateStudentDefinitionCollection DefinitionCollection = new StatGraduateStudentDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new StatGraduateStudentService(IServcie, DefinitionCollection);
+            var DataService = new StatGraduateStudentService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -277,8 +280,9 @@ namespace ExportExcel.Report
             ReportID = "StatUniversityGraduateStudent";
             IStatUniversityGraduateStudent IServcie = new StatUniversityGraduateStudent();
             StatUniversityGraduateStudentDefinitionCollection DefinitionCollection = new StatUniversityGraduateStudentDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new StatUniversityGraduateStudentService(IServcie, DefinitionCollection);
+            var DataService = new StatUniversityGraduateStudentService(IServcie, reportDisplayFormService, DefinitionCollection);
             ReportName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault();
 
             ExportBase(DataService);
@@ -307,8 +311,9 @@ namespace ExportExcel.Report
             ReportID = "StatStudentOverseasHK";
             IStatStudentOverseasHK IServcie = new StatStudentOverseasHK();
             StatStudentOverseasHKDefinitionCollection DefinitionCollection = new StatStudentOverseasHKDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new StatStudentOverseasHKService(IServcie, DefinitionCollection);
+            var DataService = new StatStudentOverseasHKService(IServcie, reportDisplayFormService, DefinitionCollection);
             ReportName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault();
 
             ExportBase(DataService);
@@ -337,8 +342,9 @@ namespace ExportExcel.Report
             ReportID = "StatStudentChina";
             IStatStudentChina IServcie = new StatStudentChina();
             StatStudentChinaDefinitionCollection DefinitionCollection = new StatStudentChinaDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new StatStudentChinaService(IServcie, DefinitionCollection);
+            var DataService = new StatStudentChinaService(IServcie, reportDisplayFormService, DefinitionCollection);
             ReportName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault();
 
             ExportBase(DataService);
@@ -366,8 +372,9 @@ namespace ExportExcel.Report
             ReportID = "SirdProlongedStudyStudent";
             ISirdProlongedStudyStudent IServcie = new SirdProlongedStudyStudent();
             SirdProlongedStudyStudentDefinitionCollection DefinitionCollection = new SirdProlongedStudyStudentDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new SirdProlongedStudyStudentService(IServcie, DefinitionCollection);
+            var DataService = new SirdProlongedStudyStudentService(IServcie, reportDisplayFormService, DefinitionCollection);
             ReportName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault();
 
             ExportBase(DataService);
@@ -396,8 +403,9 @@ namespace ExportExcel.Report
             ReportID = "SirdStudySituationInterscholastic";
             ISirdStudySituationInterscholastic IServcie = new SirdStudySituationInterscholastic();
             SirdStudySituationInterscholasticDefinitionCollection DefinitionCollection = new SirdStudySituationInterscholasticDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new SirdStudySituationInterscholasticService(IServcie, DefinitionCollection);
+            var DataService = new SirdStudySituationInterscholasticService(IServcie, reportDisplayFormService, DefinitionCollection);
             ReportName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault();
 
             ExportBase(DataService);
@@ -426,8 +434,9 @@ namespace ExportExcel.Report
             ReportID = "SirdStudySituationMinor";
             ISirdStudySituationMinor IServcie = new SirdStudySituationMinor();
             SirdStudySituationMinorDefinitionCollection DefinitionCollection = new SirdStudySituationMinorDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new SirdStudySituationMinorService(IServcie, DefinitionCollection);
+            var DataService = new SirdStudySituationMinorService(IServcie, reportDisplayFormService, DefinitionCollection);
             ReportName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault();
 
             ExportBase(DataService);
@@ -456,8 +465,9 @@ namespace ExportExcel.Report
             ReportID = "SirdStudySituationDoubleMajor";
             ISirdStudySituationDoubleMajor IServcie = new SirdStudySituationDoubleMajor();
             SirdStudySituationDoubleMajorDefinitionCollection DefinitionCollection = new SirdStudySituationDoubleMajorDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new SirdStudySituationDoubleMajorService(IServcie, DefinitionCollection);
+            var DataService = new SirdStudySituationDoubleMajorService(IServcie, reportDisplayFormService, DefinitionCollection);
             ReportName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault();
 
             ExportBase(DataService);
@@ -516,8 +526,9 @@ namespace ExportExcel.Report
             ReportID = "StatSystemRegistrationRate";
             IStatSystemRegistrationRate IServcie = new StatSystemRegistrationRate();
             StatSystemRegistrationRateDefinitionCollection DefinitionCollection = new StatSystemRegistrationRateDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new StatSystemRegistrationRateService(IServcie, DefinitionCollection);
+            var DataService = new StatSystemRegistrationRateService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -545,8 +556,9 @@ namespace ExportExcel.Report
             ReportID = "StatUniversityRegistrationRate";
             IStatUniversityRegistrationRate IServcie = new StatUniversityRegistrationRate();
             StatUniversityRegistrationRateDefinitionCollection DefinitionCollection = new StatUniversityRegistrationRateDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new StatUniversityRegistrationRateService(IServcie, DefinitionCollection);
+            var DataService = new StatUniversityRegistrationRateService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -661,8 +673,9 @@ namespace ExportExcel.Report
             ReportID = "SirdUniversityParticipation";
             ISirdUniversityParticipation IServcie = new SirdUniversityParticipation();
             SirdUniversityParticipationDefinitionCollection DefinitionCollection = new SirdUniversityParticipationDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new SirdUniversityParticipationService(IServcie, DefinitionCollection);
+            var DataService = new SirdUniversityParticipationService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -690,8 +703,9 @@ namespace ExportExcel.Report
             ReportID = "StudbUniversityStudentSchoolAttendanceRate";
             IStudbUniversityStudentSchoolAttendanceRate IServcie = new StudbUniversityStudentSchoolAttendanceRate();
             StudbUniversityStudentSchoolAttendanceRateDefinitionCollection DefinitionCollection = new StudbUniversityStudentSchoolAttendanceRateDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new StudbUniversityStudentSchoolAttendanceRateService(IServcie, DefinitionCollection);
+            var DataService = new StudbUniversityStudentSchoolAttendanceRateService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -719,8 +733,9 @@ namespace ExportExcel.Report
             ReportID = "SirdCollegeGrandPeople";
             ISirdCollegeGrandPeople IServcie = new SirdCollegeGrandPeople();
             SirdCollegeGrandPeopleDefinitionCollection DefinitionCollection = new SirdCollegeGrandPeopleDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new SirdCollegeGrandPeopleService(IServcie, DefinitionCollection);
+            var DataService = new SirdCollegeGrandPeopleService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -748,8 +763,9 @@ namespace ExportExcel.Report
             ReportID = "StatForeignStudentGroupByIdentity";
             IStatForeignStudentGroupByIdentity IServcie = new StatForeignStudentGroupByIdentity();
             StatForeignStudentGroupByIdentityDefinitionCollection DefinitionCollection = new StatForeignStudentGroupByIdentityDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new StatForeignStudentGroupByIdentityService(IServcie, DefinitionCollection);
+            var DataService = new StatForeignStudentGroupByIdentityService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -777,8 +793,9 @@ namespace ExportExcel.Report
             ReportID = "StatOutlandStudent";
             IStatOutlandStudent IServcie = new StatOutlandStudent();
             StatOutlandStudentDefinitionCollection DefinitionCollection = new StatOutlandStudentDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new StatOutlandStudentService(IServcie, DefinitionCollection);
+            var DataService = new StatOutlandStudentService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -806,8 +823,9 @@ namespace ExportExcel.Report
             ReportID = "StatForeignStudent";
             IStatForeignStudent IServcie = new StatForeignStudent();
             StatForeignStudentDefinitionCollection DefinitionCollection = new StatForeignStudentDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new StatForeignStudentService(IServcie, DefinitionCollection);
+            var DataService = new StatForeignStudentService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -835,8 +853,9 @@ namespace ExportExcel.Report
             ReportID = "StatForeignGraduateStudent108";
             IStatForeignGraduateStudent108 IServcie = new StatForeignGraduateStudent108();
             StatForeignGraduateStudent108DefinitionCollection DefinitionCollection = new StatForeignGraduateStudent108DefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new StatForeignGraduateStudent108Service(IServcie, DefinitionCollection);
+            var DataService = new StatForeignGraduateStudent108Service(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -864,8 +883,9 @@ namespace ExportExcel.Report
             ReportID = "StatUniversityForeignGraduateStudent108";
             IStatUniversityForeignGraduateStudent108 IServcie = new StatUniversityForeignGraduateStudent108();
             StatUniversityForeignGraduateStudent108DefinitionCollection DefinitionCollection = new StatUniversityForeignGraduateStudent108DefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new StatUniversityForeignGraduateStudent108Service(IServcie, DefinitionCollection);
+            var DataService = new StatUniversityForeignGraduateStudent108Service(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -893,8 +913,9 @@ namespace ExportExcel.Report
             ReportID = "SirdJointDualDegreeStudent108";
             ISirdJointDualDegreeStudent108 IServcie = new SirdJointDualDegreeStudent108();
             SirdJointDualDegreeStudent108DefinitionCollection DefinitionCollection = new SirdJointDualDegreeStudent108DefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new SirdJointDualDegreeStudent108Service(IServcie, DefinitionCollection);
+            var DataService = new SirdJointDualDegreeStudent108Service(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -922,8 +943,9 @@ namespace ExportExcel.Report
             ReportID = "SirdJointDualTransnationalDegree108";
             ISirdJointDualTransnationalDegree108 IServcie = new SirdJointDualTransnationalDegree108();
             SirdJointDualTransnationalDegree108DefinitionCollection DefinitionCollection = new SirdJointDualTransnationalDegree108DefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new SirdJointDualTransnationalDegree108Service(IServcie, DefinitionCollection);
+            var DataService = new SirdJointDualTransnationalDegree108Service(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -951,8 +973,9 @@ namespace ExportExcel.Report
             ReportID = "SirdJointDualDegreeCase108";
             ISirdJointDualDegreeCase108 IServcie = new SirdJointDualDegreeCase108();
             SirdJointDualDegreeCase108DefinitionCollection DefinitionCollection = new SirdJointDualDegreeCase108DefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new SirdJointDualDegreeCase108Service(IServcie, DefinitionCollection);
+            var DataService = new SirdJointDualDegreeCase108Service(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -1009,8 +1032,9 @@ namespace ExportExcel.Report
             ReportID = "SirdGraudatedMasterAndDoctorateThesis";
             ISirdGraudatedMasterAndDoctorateThesis IServcie = new SirdGraudatedMasterAndDoctorateThesis();
             SirdGraudatedMasterAndDoctorateThesisDefinitionCollection DefinitionCollection = new SirdGraudatedMasterAndDoctorateThesisDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
-            var DataService = new SirdGraudatedMasterAndDoctorateThesisService(IServcie, DefinitionCollection);
+            var DataService = new SirdGraudatedMasterAndDoctorateThesisService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 

@@ -12,41 +12,41 @@ using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
     public class SirdProlongedStudyStudentService : ReadOnlyReportService<SirdProlongedStudyStudentViewModel, OPENDATA_S_SIRD_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW>, ISirdProlongedStudyStudentService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
         public SirdProlongedStudyStudentService(
             ISirdProlongedStudyStudent sirdProlongedStudyStudent
+             , IReportDisplayFormService reportDisplayFormService
         , SirdProlongedStudyStudentDefinitionCollection sirdProlongedStudyStudentDefinitionCollection
             ) : base(sirdProlongedStudyStudent, sirdProlongedStudyStudentDefinitionCollection)
         {
+            _reportDisplayFormService = reportDisplayFormService;
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            return new string[] {FormName
-                    ,"學年度"/*,"學期"*/, "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼", "系所名稱", "學制班別", "性別"
-                    , "申請延長修業年限因素之學生人數-小計"
-                    ,"申請延長修業年限因素之學生人數-因畢業學分未修滿因素"
-                    ,"申請延長修業年限因素之學生人數-因未通過畢業門檻(條件)因素"
-                    ,"申請延長修業年限因素之學生人數-因修讀雙主修因素"
-                    ,"申請延長修業年限因素之學生人數-因修讀輔系因素"
-                    ,"申請延長修業年限因素之學生人數-因修讀跨校學位因素"
-                    ,"申請延長修業年限因素之學生人數-因出國學習因素"
-                    ,"申請延長修業年限因素之學生人數-因修讀教育學程(學分學程)因素"
-                    ,"申請延長修業年限因素之學生人數-其他因素"};
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
+            if (IsAuthenticated)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
+
+            reportDisplayFormList.Insert(0, FormName);
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "Year"/*,"Semester"*/, "University_Kind", "University_Type","University_ID", "University_Name"
-                        ,"Department_ID", "Department_Name", "System_Name", "Gender"
-                        , "Factor_count", "Factor1", "Factor2", "Factor3", "Factor4", "Factor5"
-                         , "Factor6", "Factor8", "Factor7"
-                };
-            return columnList;
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
+            if (IsAuthenticated)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string ExportSheetFormName => string.Empty;

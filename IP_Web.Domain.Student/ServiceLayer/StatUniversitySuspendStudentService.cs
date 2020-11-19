@@ -22,7 +22,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         , StatUniversitySuspendStudentDefinitionCollection statUniversitySuspendStudentDefinitionCollection
             ) : base(statUniversitySuspendStudent, statUniversitySuspendStudentDefinitionCollection)
         {
-            _reportDisplayFormService = new ReportDisplayFormService();
+            _reportDisplayFormService = reportDisplayFormService;
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
