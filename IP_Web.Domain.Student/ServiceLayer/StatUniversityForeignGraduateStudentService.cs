@@ -19,6 +19,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         , IStatUniversityForeignGraduateStudentService
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
         public StatUniversityForeignGraduateStudentService(
             IStatUniversityForeignGraduateStudent statUniversityForeignGraduateStudent
              , IReportDisplayFormService reportDisplayFormService
@@ -26,12 +27,13 @@ namespace IP_Web.Domain.Student.ServiceLayer
             ) : base(statUniversityForeignGraduateStudent, statUniversityForeignGraduateStudentDefinitionCollection)
         {
             _reportDisplayFormService = reportDisplayFormService;
+            isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
             var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
-            if (IsAuthenticated)
+            if (IsAuthenticated & isNextVersionField)
                 reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
 
             reportDisplayFormList.Insert(0, FormName);
@@ -42,7 +44,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
             var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
-            if (IsAuthenticated)
+            if (IsAuthenticated & isNextVersionField)
                 reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
 
             return reportDisplayFormList.ToArray();
