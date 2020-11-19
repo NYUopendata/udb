@@ -31,7 +31,7 @@ namespace OpenData.Controllers.Report
 
             detailReport.ReportList = (from reportdisplay in reportDisplayTable
                                        join reportgroup in reportGroupTable on reportdisplay.REPORT_GROUP_KEY equals reportgroup.REPORT_GROUP_KEY
-                                       where reportgroup.GROUP_TYPE.Contains("OpenData") && reportgroup.GROUP_NAME.Contains(RptType)
+                                       where reportgroup.GROUP_TYPE.Contains("OpenData") && reportgroup.GROUP_NAME.Contains(RptType)&& reportdisplay.DISPLAY_ON_OPENDATA.Contains("Current")
                                        orderby reportdisplay.REPORT_SEQ
                                        select new ReportViewModel
                                        {
