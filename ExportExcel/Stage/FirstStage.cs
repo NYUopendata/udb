@@ -94,6 +94,9 @@ namespace ExportExcel.Stage
             "StatUniversityGraduateStudent",
             "SirdCollegeGrandPeople",
             "StatOutlandStudent",
+            "StatForeignStudent",
+            "StatStudentOverseasHK",
+            "StatStudentChina",
             "StatForeignGraduateStudent108",
             "StatUniversityForeignGraduateStudent108",
             "StatForeignStudentGroupByIdentity",
@@ -144,13 +147,30 @@ namespace ExportExcel.Stage
             "StatAccommodationStatus",
             "SirdAssistancesForStudentResource",
 
-
             };
 
             return ReportList;
         }
       
-        public void ExportUniversity()
+        public List<string> FirstStagePublicReportList()
+        {
+            var ReportList = FirstStageReportList();
+            ReportList.Remove("MoePrivateUniversityInsideRegularTeacherPayAndRate");
+            ReportList.Remove("AccountingPrivateCashFlowsStatement");
+            ReportList.Remove("AccountingPrivateTuitionsFeesIncome");
+            ReportList.Remove("AccountingPrivateBalanceSheet");
+            return ReportList;
+        }
+        public List<string> FirstStagePrivateReportList()
+        {
+            var ReportList = FirstStageReportList();
+            ReportList.Remove("AccountingCashFlowsStatement");
+            ReportList.Remove("AccountingTuitionsFeesIncome");
+            ReportList.Remove("AccountingBalanceSheet");           
+            return ReportList;
+        }
+
+        public async void ExportUniversity()
         {            
             var Universitylist = IPContext.SBRD_UNIVERSITY_MTL.Where(x => x.UNIVERSITY_STATE.Equals("Current")).ToList();
             foreach (var university in Universitylist)
@@ -160,17 +180,26 @@ namespace ExportExcel.Stage
                 folder = university.STAT_UNIVERSITY_ID + "-" + university.UNIVERSITY_CHT_NAME;
 
                 writeLog.Log("第一階段表冊匯出...", path);
-                FirstStageReportExport();
+                //FirstStageReportExport(university.BUILD_TYPE);
+                Task FirstStageReportExportTask = Task.Run(() => FirstStageReportExport(university.BUILD_TYPE));
+
+                await Task.WhenAll(FirstStageReportExportTask);
+              
 
                 var zipPath = $@"{path}\{folder}";
                 writeLog.Log($"壓縮打包…{ university.UNIVERSITY_CHT_NAME}",path);
-                writeLog.Log($"壓縮路徑：{zipPath}", path);
-                Config.CreateZipFile(zipPath, university.UNIVERSITY_CHT_NAME);
+                writeLog.Log($"壓縮路徑：{zipPath}", path);              
+                
+                Task CreateZip =Task.Run(()=>Config.CreateZipFile(zipPath, university.UNIVERSITY_CHT_NAME));
+
+                await CreateZip;
             }
             writeLog.Log("壓縮完成");
         }
+   
+    
 
-        public void FirstStageReportExport()
+        public void FirstStageReportExport(string BuildType)
         {
             var student = new Student(false);
             var teacher = new Teacher(false);
@@ -178,32 +207,37 @@ namespace ExportExcel.Stage
             var school = new School(false);
             var finance = new Finance(false);
 
+            var FirstStageReportList = FirstStagePublicReportList();
+            if (BuildType.Equals("Private"))
+                FirstStageReportList = FirstStagePrivateReportList();
+
             writeLog.Log("第一階段表冊匯出...", path);
             writeLog.Log("學生類...",path);
             student.unit = unit;
-            student.folder = folder;
-            student.ListExport(FirstStageReportList(), false);
+            student.folder = folder;           
+            student.ListExport(FirstStageReportList, false);
 
             writeLog.Log("教職類...", path);
             teacher.unit = unit;
             teacher.folder = folder;
-            teacher.ListExport(FirstStageReportList(), false);
+            teacher.ListExport(FirstStageReportList, false);
 
             writeLog.Log("校務類...", path);
             school.unit = unit;
             school.folder = folder;
-            school.ListExport(FirstStageReportList(), false);
+            school.ListExport(FirstStageReportList, false);
 
             writeLog.Log("研究類...", path);
             research.unit = unit;
             research.folder = folder;
-            research.ListExport(FirstStageReportList(), false);
+            research.ListExport(FirstStageReportList, false);
 
             writeLog.Log("財務類...", path);
             finance.unit = unit;
             finance.folder = folder;
-            finance.ListExport(FirstStageReportList(), false);
-         
+            finance.ListExport(FirstStageReportList, false);
+
+            writeLog.Log("FirstStageReportExport結束", path);
         }
 
        
