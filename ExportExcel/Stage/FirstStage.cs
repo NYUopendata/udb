@@ -237,7 +237,7 @@ namespace ExportExcel.Stage
             finance.folder = folder;
             finance.ListExport(FirstStageReportList, false);
 
-            writeLog.Log("FirstStageReportExport結束", path);
+            writeLog.Log("=========================================================================================================================FirstStageReportExport結束", path);
         }
 
        

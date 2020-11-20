@@ -28,9 +28,23 @@ namespace ExportExcel.ExcelObject
 
             if (File.Exists(zipfile))
                 File.Delete(zipfile);
-                
-            ZipFile.CreateFromDirectory(zipPath, zipfile);
 
+          ZipFile.CreateFromDirectory(zipPath, zipfile, CompressionLevel.Fastest, true);
+
+            //using (FileStream zipToOpen = new FileStream(zipfile, FileMode.OpenOrCreate))
+            //{
+            //    using (ZipArchive archive = new ZipArchive(zipToOpen, ZipArchiveMode.Update))
+            //    {
+            //        ZipArchiveEntry readmeEntry;
+
+                   
+            //        readmeEntry = archive.CreateEntryFromFile(zipPath, zipfile + "/" + Path.GetFileName(zipPath));
+                
+
+                   
+            //    }
+            
+            //}
 
 
             System.Threading.Thread.Sleep(500);
@@ -40,7 +54,7 @@ namespace ExportExcel.ExcelObject
         public static void ProcessingThread(Thread thread)
         {
             WriteLog writeLog = new WriteLog();
-            writeLog.Log($"開啟執行緒...id:{thread.ManagedThreadId}");
+           // writeLog.Log($"開啟執行緒...id:{thread.ManagedThreadId}");
             ThreadList = new List<int>();
             ThreadList.Add(thread.ManagedThreadId);
             if (thread.IsAlive)
