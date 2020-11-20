@@ -361,10 +361,10 @@
         <EntityTypeShape EntityType="HEIPModel.SYS_DOWNLOAD_LOG" Width="1.5" PointX="49.375" PointY="41.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW" Width="1.5" PointX="34.375" PointY="59.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" Width="1.5" PointX="70.375" PointY="29.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" Width="1.5" PointX="70.375" PointY="36.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="65.375" PointY="25.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="62.375" PointY="65.75" />
         <EntityTypeShape EntityType="HEIPModel.SIRD_INTELLECTUAL_PROPERTY_STATISTICS" Width="1.5" PointX="63.375" PointY="37.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" Width="1.5" PointX="64.375" PointY="65.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

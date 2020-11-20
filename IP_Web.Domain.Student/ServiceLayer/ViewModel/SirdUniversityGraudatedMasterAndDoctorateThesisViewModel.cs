@@ -11,8 +11,6 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
     public class SirdUniversityGraudatedMasterAndDoctorateThesisViewModel : BaseOpenDataViewModel
     {
 
-        [Display(Name = "學院名稱")]
-        public string COLLEGE_NAME { get; set; }
         [Display(Name = "學制代碼")]
         public string EDU_SYSTEM_ID { get; set; }
         [Display(Name = "學制班別")]

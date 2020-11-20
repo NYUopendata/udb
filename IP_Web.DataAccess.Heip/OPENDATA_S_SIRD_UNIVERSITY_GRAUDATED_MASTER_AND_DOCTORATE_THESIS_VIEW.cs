@@ -20,7 +20,6 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public string COLLEGE_NAME { get; set; }
         public string EDU_SYSTEM_ID { get; set; }
         public string EDU_SYSTEM_NAME { get; set; }
         public Nullable<decimal> GRAUDATED_COUNT { get; set; }

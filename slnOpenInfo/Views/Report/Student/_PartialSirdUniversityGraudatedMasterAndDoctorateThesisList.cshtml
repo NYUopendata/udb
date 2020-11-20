@@ -37,9 +37,6 @@
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
                     <th class="text-center" rowspan="2" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.COLLEGE_NAME)
-                    </th>
-                    <th class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.EDU_SYSTEM_NAME)
                     </th>
                     <th class="text-center" rowspan="2" style="vertical-align:middle">
@@ -100,7 +97,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-center" colspan="19">無相關統計資料</td>
+                            <td class="text-center" colspan="18">無相關統計資料</td>
                         </tr>
                     }
                     else
@@ -119,9 +116,6 @@
                                 </td>
                                 <td class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
-                                </td>
-                                <td class="text-left">
-                                    @Html.DisplayFor(modelItem => item.COLLEGE_NAME)
                                 </td>
                                 <td class="text-left">
                                     @Html.DisplayFor(modelItem => item.EDU_SYSTEM_NAME)
