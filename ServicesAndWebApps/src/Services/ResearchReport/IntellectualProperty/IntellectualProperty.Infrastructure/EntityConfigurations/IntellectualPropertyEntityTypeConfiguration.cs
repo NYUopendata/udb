@@ -12,7 +12,9 @@ namespace IntellectualProperty.Infrastructure.EntityConfigurations
         public void Configure(EntityTypeBuilder<IntellectualPropertyOperation> builder)
         {
             builder.ToTable("SIRD_INTELLECTUAL_PROPERTY_STATISTICS", IntellectualPropertyContext.DefaultSchema);
-            builder.HasKey(i=>i.Id);
+            builder.HasKey(x=>x.Id);
+
+            builder.Property(x=>x.Id).ValueGeneratedOnAdd().IsRequired();
 
             builder.Property<string>(x=>x.IntellectualKey)
             .UsePropertyAccessMode(PropertyAccessMode.Field)
@@ -45,19 +47,19 @@ namespace IntellectualProperty.Infrastructure.EntityConfigurations
             .IsRequired();
 
             builder.Ignore(x => x.UniversityName);
-
+            builder.Ignore(x => x.Kind);
             builder.Property<string>("_kindId")
             .UsePropertyAccessMode(PropertyAccessMode.Field)
             .HasColumnName("KIND")
             .HasMaxLength(50)
             .IsRequired();
 
-            builder.OwnsMany(x => x.OrganizeList, o => 
-            { 
-                o.Property(p => p.Id).HasColumnName("ORGANIZE").HasMaxLength(12);
-                o.Property<decimal>(p => p.Dollar).HasColumnName("DOLLAR").HasColumnType($"decimal(20,2)");
-                o.Property(p => p.Comment).HasColumnName("COMMENT").HasMaxLength(400);
-            });
+            builder.Ignore(x => x.OrganizeList);
+            builder.OwnsMany(typeof(Organize), "organizes", o => {
+                o.Property("Id").HasColumnName("ORGANIZE").HasMaxLength(12);
+                o.Property<decimal>("Dollar").HasColumnName("DOLLAR").HasColumnType($"decimal(20,2)");
+                o.Property("Comment").HasColumnName("COMMENT").HasMaxLength(400);
+            });     
 
             builder.Property<string>(x => x.HaveData)
             .UsePropertyAccessMode(PropertyAccessMode.Field)
