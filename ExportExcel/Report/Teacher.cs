@@ -60,6 +60,17 @@ namespace ExportExcel.Report
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("geust");
         }
 
+        public async void DataExportToExcel<T>(IEnumerable<T> FilterData, bool isExportAll)
+        {
+            if (isExportAll)
+                await Task.Run(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
+
+            else
+                await Task.Run(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
+
+         //   WriteLog(Thread.CurrentThread.ManagedThreadId)
+
+        }
 
         public void ListExport(List<string> ReportList, bool isAll)
         {
@@ -136,17 +147,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.FilterExecuting("", IsAudit);
             var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll && isData)
-            {
-                Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                Config.ProcessingThread(thread);
-            }
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
-                Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                Config.ProcessingThread(thread);
+                DataExportToExcel(FilterData, isExportAll);
             }
             else
                 writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
@@ -165,17 +170,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.FilterExecuting("", IsAudit);
             var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll && isData)
-            {
-                Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                Config.ProcessingThread(thread);
-            }
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
-                Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                Config.ProcessingThread(thread);
+                DataExportToExcel(FilterData, isExportAll);
             }
             else
                 writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
@@ -194,17 +193,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.FilterExecuting("", IsAudit);
             var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll && isData)
-            {
-                Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                Config.ProcessingThread(thread);
-            }
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
-                Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                Config.ProcessingThread(thread);
+                DataExportToExcel(FilterData, isExportAll);
             }
             else
                 writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
@@ -223,17 +216,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.FilterExecuting("", IsAudit);
             var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll && isData)
-            {
-                Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                Config.ProcessingThread(thread);
-            }
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
-                Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                Config.ProcessingThread(thread);
+                DataExportToExcel(FilterData, isExportAll);
             }
             else
                 writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
@@ -252,17 +239,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.FilterExecuting("", IsAudit);
             var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll && isData)
-            {
-                Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                Config.ProcessingThread(thread);
-            }
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
-                Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                Config.ProcessingThread(thread);
+                DataExportToExcel(FilterData, isExportAll);
             }
             else
                 writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
@@ -281,17 +262,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.FilterExecuting("", IsAudit);
             var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll && isData)
-            {
-                Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                Config.ProcessingThread(thread);
-            }
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
-                Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                Config.ProcessingThread(thread);
+                DataExportToExcel(FilterData, isExportAll);
             }
             else
                 writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
@@ -310,17 +285,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.FilterExecuting("", IsAudit);
             var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll && isData)
-            {
-                Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                Config.ProcessingThread(thread);
-            }
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
-                Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                Config.ProcessingThread(thread);
+                DataExportToExcel(FilterData, isExportAll);
             }
             else
                 writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
@@ -339,17 +308,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.FilterExecuting("", IsAudit);
             var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll && isData)
-            {
-                Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                Config.ProcessingThread(thread);
-            }
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
-                Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                Config.ProcessingThread(thread);
+                DataExportToExcel(FilterData, isExportAll);
             }
             else
                 writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
@@ -368,17 +331,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.FilterExecuting("", IsAudit);
             var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll && isData)
-            {
-                Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                Config.ProcessingThread(thread);
-            }
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
-                Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                Config.ProcessingThread(thread);
+                DataExportToExcel(FilterData, isExportAll);
             }
             else
                 writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
@@ -397,17 +354,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.FilterExecuting("", IsAudit);
             var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll && isData)
-            {
-                Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                Config.ProcessingThread(thread);
-            }
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
-                Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                Config.ProcessingThread(thread);
+                DataExportToExcel(FilterData, isExportAll);
             }
             else
                 writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
@@ -426,17 +377,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.FilterExecuting("", IsAudit);
             var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll && isData)
-            {
-                Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                Config.ProcessingThread(thread);
-            }
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
-                Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                Config.ProcessingThread(thread);
+                DataExportToExcel(FilterData, isExportAll);
             }
             else
                 writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
@@ -455,17 +400,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.FilterExecuting("", IsAudit);
             var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll && isData)
-            {
-                Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                Config.ProcessingThread(thread);
-            }
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
-                Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                Config.ProcessingThread(thread);
+                DataExportToExcel(FilterData, isExportAll);
             }
             else
                 writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
@@ -484,17 +423,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.FilterExecuting("", IsAudit);
             var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll && isData)
-            {
-                Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                Config.ProcessingThread(thread);
-            }
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
-                Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                Config.ProcessingThread(thread);
+                DataExportToExcel(FilterData, isExportAll);
             }
             else
                 writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
@@ -513,17 +446,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.FilterExecuting("", IsAudit);
             var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll && isData)
-            {
-                Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                Config.ProcessingThread(thread);
-            }
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
-                Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                Config.ProcessingThread(thread);
+                DataExportToExcel(FilterData, isExportAll);
             }
             else
                 writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
@@ -542,17 +469,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.FilterExecuting("", IsAudit);
             var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll && isData)
-            {
-                Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                Config.ProcessingThread(thread);
-            }
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
-                Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                Config.ProcessingThread(thread);
+                DataExportToExcel(FilterData, isExportAll);
             }
             else
                 writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
@@ -571,17 +492,11 @@ namespace ExportExcel.Report
             var FilterData = DataService.FilterExecuting("", IsAudit);
             var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
-            if (isExportAll && isData)
-            {
-                Thread thread = new Thread(() => ExportFile = GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-                Config.ProcessingThread(thread);
-            }
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
-                Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-                Config.ProcessingThread(thread);
+                DataExportToExcel(FilterData, isExportAll);
             }
             else
                 writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
