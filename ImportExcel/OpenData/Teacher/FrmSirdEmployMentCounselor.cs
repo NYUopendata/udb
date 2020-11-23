@@ -245,7 +245,13 @@ key
                 #endregion Cell填值
                 if(objRequirement.COUNSELOR<0 || objRequirement.EMPLOYMENT_COUNSELOR<0)
                 {
-                    Console.WriteLine($"學年度：{objRequirement.YEAR},學期：{objRequirement.SEMESTER},學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},專兼任：{objRequirement.SERVICE_KIND},是否具有專業證照：{objRequirement.HAVE_LICENSE},輔導人員：{objRequirement.COUNSELOR},就業輔導人員數：{objRequirement.EMPLOYMENT_COUNSELOR}");
+                    Console.WriteLine($"學年度：{objRequirement.YEAR},學期：{objRequirement.SEMESTER},學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},專兼任：{objRequirement.SERVICE_KIND},是否具有專業證照：{objRequirement.HAVE_LICENSE},輔導人員：{objRequirement.COUNSELOR},就業輔導人員數：{objRequirement.EMPLOYMENT_COUNSELOR},錯誤原因：人數<0");
+                }
+                if(requirementList.Any(x=>x.YEAR==objRequirement.YEAR 
+                && x.SEMESTER==objRequirement.SEMESTER
+                && x.UNIVERSITY_ID==objRequirement.UNIVERSITY_ID && x.SERVICE_KIND==objRequirement.SERVICE_KIND && x.HAVE_LICENSE==objRequirement.HAVE_LICENSE))
+                {
+                    Console.WriteLine($"學年度：{objRequirement.YEAR},學期：{objRequirement.SEMESTER},學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},專兼任：{objRequirement.SERVICE_KIND},是否具有專業證照：{objRequirement.HAVE_LICENSE},輔導人員：{objRequirement.COUNSELOR},就業輔導人員數：{objRequirement.EMPLOYMENT_COUNSELOR},錯誤原因：資料列重覆");
                 }
                 requirementList.Add(objRequirement);
             }
