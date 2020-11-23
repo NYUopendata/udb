@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace ExportExcel.Stage
@@ -183,14 +184,16 @@ namespace ExportExcel.Stage
                 //FirstStageReportExport(university.BUILD_TYPE);
                 Task FirstStageReportExportTask = Task.Run(() => FirstStageReportExport(university.BUILD_TYPE));
 
-                await Task.WhenAll(FirstStageReportExportTask);
-              
+                var taskWhenAll= Task.WhenAll(FirstStageReportExportTask);
+
+                taskWhenAll.Wait();
+                Thread.Sleep(15000);
 
                 var zipPath = $@"{path}\{folder}";
                 writeLog.Log($"壓縮打包…{ university.UNIVERSITY_CHT_NAME}",path);
-                writeLog.Log($"壓縮路徑：{zipPath}", path);              
-                
-                Task CreateZip =Task.Run(()=>Config.CreateZipFile(zipPath, university.UNIVERSITY_CHT_NAME));
+                writeLog.Log($"壓縮路徑：{zipPath}", path);
+
+                Task CreateZip = Task.Run(() => Config.CreateZipFile(zipPath, university.UNIVERSITY_CHT_NAME));
 
                 await CreateZip;
             }
@@ -238,6 +241,7 @@ namespace ExportExcel.Stage
             finance.ListExport(FirstStageReportList, false);
 
             writeLog.Log("=========================================================================================================================FirstStageReportExport結束", path);
+        
         }
 
        
