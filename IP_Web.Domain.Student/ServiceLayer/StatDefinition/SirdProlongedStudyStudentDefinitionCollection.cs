@@ -20,7 +20,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root,"學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"系所名稱：","係指【學校系、所、學位學程】之名稱。"),
-                new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root,"學制班別：","係指日間【二專(日間)、五專、學士班(日間)】等學制班別；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"),
+                new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root,"學制班別(日間)：","係指日間【二專(日間)、五專、學士班(日間)】等學制班別；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"),
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root,"性別：","係指學生性別【男、女】。"),
                 new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root,"申請延長修業年限因素之學生人數：","")
                 .AddSubDefinition(10,DefinitionNodeType.Sub,"1.	本表「申請延長修業年限之學生數」係指具正式學籍在學學生人數經學校依校內學則與相關教務章則規定核准得超過「一般修業期限」之延長修業年限主，將列計為延修生數。")
