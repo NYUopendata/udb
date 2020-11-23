@@ -633,7 +633,10 @@ namespace ImportExcel.OpenData
                 }
 
                 #endregion Cell填值
-
+                if(objRequirement.HIGHEST_DEPARTMENT.Equals("-")|| string.IsNullOrEmpty(objRequirement.HIGHEST_DEPARTMENT))
+                {
+                    Console.WriteLine($"{objRequirement.EXTERNAL_TEACHER_ID}");
+                }
                 requirementList.Add(objRequirement);
             }
             Execute(requirementList);
@@ -736,7 +739,7 @@ key
                 dr["IN_OUT"] = data.IN_OUT;
                 dr["TEMPORARILY"] = data.TEMPORARILY ?? "-";
                 dr["HIGHEST_BACKGROUND"] = data.HIGHEST_BACKGROUND;
-                dr["HIGHEST_DEPARTMENT"] = data.HIGHEST_DEPARTMENT;
+                dr["HIGHEST_DEPARTMENT"] = data.HIGHEST_DEPARTMENT??"-";
                 dr["HIGHEST_DEGREE"] = data.HIGHEST_DEGREE;
                 dr["CLASS_HOUR"] = decimal.Parse(data.CLASS_HOUR);
                 dr["ELASTICITY_PAY"] = data.ELASTICITY_PAY;
