@@ -20236,7 +20236,6 @@
           <EntitySet Name="OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW" />
@@ -20273,6 +20272,7 @@
           <EntitySet Name="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="SIRD_INTELLECTUAL_PROPERTY_STATISTICS" EntityType="HEIPModel.SIRD_INTELLECTUAL_PROPERTY_STATISTICS" />
           <EntitySet Name="OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" />
+          <EntitySet Name="OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW" />
         </EntityContainer>
         <EntityType Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT">
           <Key>
@@ -23125,27 +23125,6 @@
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-            <PropertyRef Name="ACTIVE" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="BUILD_TYPE_ID" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_NAME" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="Tech_Dollar" Type="Int32" />
-          <Property Name="Economic_Dollar" Type="Int32" />
-          <Property Name="Research_Total" Type="Int32" />
-          <Property Name="Other_Total" Type="Int32" />
-          <Property Name="Non_Total" Type="Int32" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -24526,6 +24505,27 @@
           <Property Name="SPECIAL_RATE" Type="Decimal" Precision="38" Scale="6" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="BUILD_TYPE_ID" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="Tech_Dollar" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="Economic_Dollar" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="Research_Total" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="Other_Total" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="Non_Total" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
@@ -32101,26 +32101,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="Non_Total" ColumnName="Non_Total" />
-                <ScalarProperty Name="Other_Total" ColumnName="Other_Total" />
-                <ScalarProperty Name="Research_Total" ColumnName="Research_Total" />
-                <ScalarProperty Name="Economic_Dollar" ColumnName="Economic_Dollar" />
-                <ScalarProperty Name="Tech_Dollar" ColumnName="Tech_Dollar" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_TYPE" ColumnName="UNIVERSITY_TYPE" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
@@ -33144,6 +33124,26 @@
                 <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
                 <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
                 <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="Non_Total" ColumnName="Non_Total" />
+                <ScalarProperty Name="Other_Total" ColumnName="Other_Total" />
+                <ScalarProperty Name="Research_Total" ColumnName="Research_Total" />
+                <ScalarProperty Name="Economic_Dollar" ColumnName="Economic_Dollar" />
+                <ScalarProperty Name="Tech_Dollar" ColumnName="Tech_Dollar" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE" ColumnName="UNIVERSITY_TYPE" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
               </MappingFragment>
             </EntityTypeMapping>

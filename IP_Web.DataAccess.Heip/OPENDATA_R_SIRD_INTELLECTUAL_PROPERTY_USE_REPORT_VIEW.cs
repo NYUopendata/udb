@@ -21,11 +21,11 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_TYPE_ID { get; set; }
         public string UNIVERSITY_ID { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public Nullable<int> Tech_Dollar { get; set; }
-        public Nullable<int> Economic_Dollar { get; set; }
-        public Nullable<int> Research_Total { get; set; }
-        public Nullable<int> Other_Total { get; set; }
-        public Nullable<int> Non_Total { get; set; }
+        public Nullable<decimal> Tech_Dollar { get; set; }
+        public Nullable<decimal> Economic_Dollar { get; set; }
+        public Nullable<decimal> Research_Total { get; set; }
+        public Nullable<decimal> Other_Total { get; set; }
+        public Nullable<decimal> Non_Total { get; set; }
         public string UNIVERSITY_KEY { get; set; }
         public string ACTIVE { get; set; }
     }
