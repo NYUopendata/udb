@@ -15,7 +15,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
             List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
             {
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
-                new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"學年度：",OpenDataShardDefinition.AcademicYearDescription),
+                new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"學年度[歷史資料]：",OpenDataShardDefinition.AcademicYearDescription),
                 new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription) ,
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root,"學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
@@ -26,7 +26,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSubDefinition(9,DefinitionNodeType.Sub,"2.	本表105學年度畢業生數不包括「附設進修專校及附設進修學院」人數，惟自106學年度起將增列「附設進修專校及附設進修學院」等二類學制班別之畢業生人數(不包括國立臺北商業大學附設空中進修學院及國立臺中科技大學附設空中進修學院)。"),
                 new OpenDataDefinition().BuildRootNode(10,DefinitionNodeType.Root,"畢業生取得輔系資格人數(107.12公布)：","係指畢業生依據學校修讀輔系辦法等相關教務章則規定，完成修讀輔系資格條件，並於學位證書加註輔系名稱(資格)之男、女生人數。"),
                 new OpenDataDefinition().BuildRootNode(11,DefinitionNodeType.Root,"畢業生取得雙主修資格人數(107.12公布)：","係指畢業生依據學校修讀雙主修辦法等相關教務章則規定，完成修讀雙主修資格條件，並於學位證書加註雙主修名稱(資格)之男、女生人數。"),
-                new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學20-1.畢業總學生人數表」、【教育部技職司技專校院校務資料庫】之「表4-1.畢業人數資料表」、「4-1-4畢業學生取得輔系/雙主修資格資料統計表」產出，並由【教育部統計處】彙整提供，並以每年10月統計前一學年度畢業生資訊。"),
+                new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學20-1.畢業總學生人數表」、【教育部技職司技專校院校務資料庫】之「表4-1.畢業人數資料表」、「表4-1-4.畢業學生取得輔系/雙主修資格資料統計表」產出，並由【教育部統計處】彙整提供，並以每年10月統計前一學年度畢業生資訊。"),
             };
             AddVersion("Current", currentDefinitionList);
         }
