@@ -33,7 +33,7 @@ namespace IP_Web.Domain.Research.Entities.SridIntellectualProperty.API.Commands
                 string itemType = string.Empty;
                 if (data.Kind == "其他項目說明" || data.Kind == "其他-項目說明")
                     itemType = "otherComment";
-                if (data.Kind == "其他項目金額" || data.Kind == "其他-合計金額")
+                if (data.Kind == "其他合計金額" || data.Kind == "其他-合計金額")
                     itemType = "otherDollar";
                 foreach (var item in data.OrganizeList)
                 {
