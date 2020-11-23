@@ -44,7 +44,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSubDefinition(33,DefinitionNodeType.Sub,"1.  使用者如欲引用本表數據逕行計算各校各學制退學比率時，遇有下列情形可能造成退學比率失真，應予注意：")
                 .AddSelectedSubDefinition("備註：-33",34,DefinitionNodeType.Sub,"(1) 該學制之在學人數甚少，可能產生退學人數高於在學學生人數的情形。")
                 .AddSelectedSubDefinition("備註：-33",35,DefinitionNodeType.Sub,"(2) 休學生逾期未註冊遭致退學，又註冊期限大都在10月15日之前(學生統計標準日)，以致退學人數可能產生高於學生人數情形，例如某校日間部二專共有10位學生，其中9人因休學逾期未註冊遭致退學，依定義學生數計為1人，退學人數計為9人。"),
-                new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學13. 學生退學人數統計表」、【教育部技職司技專校院校務資料庫】之「表4-4-1 休、退學人數暨原因資料表」產出，並由【教育部統計處】彙整提供，以每年3月及10月統計前一學期資料為基準。"),
+                new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學13. 學生退學人數統計表」、【教育部技職司技專校院校務資料庫】之「表4-4-1 休、退學人數暨原因資料表」產出，並由【教育部統計處】彙整提供，以每年3月及10月統計前一學期資料為基準。")
             };
             List<IStatDefinition> current109DefinitionList = new List<IStatDefinition>
             {
@@ -62,23 +62,23 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root,"學期內退學人數：","")
                 .AddSubDefinition(13,DefinitionNodeType.Sub,"1.	退學人數：係指學校該學期自請退學及勒令退學之退學人數。")
                 .AddSubDefinition(14,DefinitionNodeType.Sub,"2.  各退學因素如下：")
-                .AddSelectedSubDefinition("至學期底總退學人數：-14",15,DefinitionNodeType.Sub,"(1) 因學業成績：係指學業成績達退學標準、學業成績不佳、曠課逾規定時間、延長修業期限屆滿等原因。")
-                .AddSelectedSubDefinition("至學期底總退學人數：-14",16,DefinitionNodeType.Sub,"(2) 因操行成績：係指考試作弊、賭博、犯法、操行不及格等原因。")
-                .AddSelectedSubDefinition("至學期底總退學人數：-14",17,DefinitionNodeType.Sub,"(3) 因志趣不合：係指因志趣不合（含就讀科系不符期待）、重考、轉學等原因而辦理退學者。")
-                .AddSelectedSubDefinition("至學期底總退學人數：-14",18,DefinitionNodeType.Sub,"(4) 因逾期未註冊：係指逾期未完成學校規定註冊程序、未繳學分費等原因。")
-                .AddSelectedSubDefinition("至學期底總退學人數：-14",19,DefinitionNodeType.Sub,"(5) 因休學逾期未復學。")
-                .AddSelectedSubDefinition("至學期底總退學人數：-14",20,DefinitionNodeType.Sub,"(6) 因懷孕：係指女性因懷孕相關原因而辦理退學。")
-                .AddSelectedSubDefinition("至學期底總退學人數：-14",21,DefinitionNodeType.Sub,"(7) 因育嬰。")
-                .AddSelectedSubDefinition("至學期底總退學人數：-14",22,DefinitionNodeType.Sub,"(8) 因傷病因素：係指因受傷、生病、身心狀況不佳等因素而退學者。（106年3月開始增蒐、109年3月開始納入因受傷因素）。")
-                .AddSelectedSubDefinition("至學期底總退學人數：-14",23,DefinitionNodeType.Sub,"(9) 因工作需求：係指因工作而辦理退學者（106年3月開始增蒐）。")
-                .AddSelectedSubDefinition("至學期底總退學人數：-14",24,DefinitionNodeType.Sub,"(10)因經濟困難：係指考量經濟狀況而辦理退學者。(107年3月開始增蒐)")
-                .AddSelectedSubDefinition("至學期底總退學人數：-14",25,DefinitionNodeType.Sub,"(11)因生涯規劃：係指因個人職涯規劃、服兵役、出國(如留學、遊學、工作、海外志工、移民…等）而辦理退學者。(107年3月開始增蒐)")
-                .AddSelectedSubDefinition("至學期底總退學人數：-14",26,DefinitionNodeType.Sub,"(12)其他(不含死亡)：係指非屬上述原因者歸之。"),
+                .AddSelectedSubDefinition("學期內退學人數：-14",15,DefinitionNodeType.Sub,"(1) 因學業成績：係指學業成績達退學標準、學業成績不佳、曠課逾規定時間、延長修業期限屆滿等原因。")
+                .AddSelectedSubDefinition("學期內退學人數：-14",16,DefinitionNodeType.Sub,"(2) 因操行成績：係指考試作弊、賭博、犯法、操行不及格等原因。")
+                .AddSelectedSubDefinition("學期內退學人數：-14",17,DefinitionNodeType.Sub,"(3) 因志趣不合：係指因志趣不合（含就讀科系不符期待）、重考、轉學等原因而辦理退學者。")
+                .AddSelectedSubDefinition("學期內退學人數：-14",18,DefinitionNodeType.Sub,"(4) 因逾期未註冊：係指逾期未完成學校規定註冊程序、未繳學分費等原因。")
+                .AddSelectedSubDefinition("學期內退學人數：-14",19,DefinitionNodeType.Sub,"(5) 因休學逾期未復學。")
+                .AddSelectedSubDefinition("學期內退學人數：-14",20,DefinitionNodeType.Sub,"(6) 因懷孕：係指女性因懷孕相關原因而辦理退學。")
+                .AddSelectedSubDefinition("學期內退學人數：-14",21,DefinitionNodeType.Sub,"(7) 因育嬰。")
+                .AddSelectedSubDefinition("學期內退學人數：-14",22,DefinitionNodeType.Sub,"(8) 因傷病因素：係指因受傷、生病、身心狀況不佳等因素而退學者。（106年3月開始增蒐、109年3月開始納入因受傷因素）。")
+                .AddSelectedSubDefinition("學期內退學人數：-14",23,DefinitionNodeType.Sub,"(9) 因工作需求：係指因工作而辦理退學者（106年3月開始增蒐）。")
+                .AddSelectedSubDefinition("學期內退學人數：-14",24,DefinitionNodeType.Sub,"(10)因經濟困難：係指考量經濟狀況而辦理退學者。(107年3月開始增蒐)")
+                .AddSelectedSubDefinition("學期內退學人數：-14",25,DefinitionNodeType.Sub,"(11)因生涯規劃：係指因個人職涯規劃、服兵役、出國(如留學、遊學、工作、海外志工、移民…等）而辦理退學者。(107年3月開始增蒐)")
+                .AddSelectedSubDefinition("學期內退學人數：-14",26,DefinitionNodeType.Sub,"(12)其他(不含死亡)：係指非屬上述原因者歸之。"),
                 new OpenDataDefinition().BuildRootNode(32,DefinitionNodeType.Root,"備註：","")
                 .AddSubDefinition(33,DefinitionNodeType.Sub,"1.  使用者如欲引用本表數據逕行計算各校各學制退學比率時，遇有下列情形可能造成退學比率失真，應予注意：")
                 .AddSelectedSubDefinition("備註：-33",34,DefinitionNodeType.Sub,"(1) 該學制之在學人數甚少，可能產生退學人數高於在學學生人數的情形。")
                 .AddSelectedSubDefinition("備註：-33",35,DefinitionNodeType.Sub,"(2) 休學生逾期未註冊遭致退學，又註冊期限大都在10月15日之前(學生統計標準日)，以致退學人數可能產生高於學生人數情形，例如某校日間部二專共有10位學生，其中9人因休學逾期未註冊遭致退學，依定義學生數計為1人，退學人數計為9人。"),
-                new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學13. 學生退學人數統計表」、【教育部技職司技專校院校務資料庫】之「表4-4-1 休、退學人數暨原因資料表」產出，並由【教育部統計處】彙整提供，以每年3月及10月統計前一學期資料為基準。"),
+                new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學13. 學生退學人數統計表」、【教育部技職司技專校院校務資料庫】之「表4-4-1 休、退學人數暨原因資料表」產出，並由【教育部統計處】彙整提供，以每年3月及10月統計前一學期資料為基準。")
             };
             AddVersion("Current", currentDefinitionList);
             AddVersion("Test", current109DefinitionList);
