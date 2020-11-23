@@ -20,7 +20,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root,"學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
                 new OpenDataDefinition().BuildRootNode(7, DefinitionNodeType.Root, "學制班別：", "係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"),
-                new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root,"參與競獲獎人次：","係指【在學學生】以學校名義參加主辦方【臺灣地區(含臺澎金馬)；大陸、港、澳地區；其他地區】等競賽之獲獎人次，每場競賽至少3間學校(含)以上參與，並以獲獎日期落於統計時間內為計算基準。"),
+                new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root,"參與競賽獲獎人次：","係指【在學學生】以學校名義參加主辦方【臺灣地區(含臺澎金馬)；大陸、港、澳地區；其他地區】等競賽之獲獎人次，每場競賽至少3間學校(含)以上參與，並以獲獎日期落於統計時間內為計算基準。"),
                 new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root,"學生論文出版及展演活動：","係指【在學學生】論文以專書出版或出版在具匿名審查制度之期刊、研討會發表(壁報)論文篇數及人次或校外展演活動數及人次，並以出版日期或實際展演日期落於統計時間內為計算基準。本表項目不包含學位論文、畢業展覽、系所自辦之研究生論文研討會。"),
                 new OpenDataDefinition().BuildRootNode(10,DefinitionNodeType.Root,"在學學生出席國際會議人次：","係指【在學學生】出席國際會議之學生人次，主辦方為【臺灣地區(含臺澎金馬)；大陸、港、澳地區；其他地區】等，並以實際出席會議日期落於統計時間內為計算基準。"),
                 new OpenDataDefinition()
