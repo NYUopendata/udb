@@ -22,7 +22,7 @@ namespace IP_Web.Domain.Research.FileOperation.ResearchAuthorizationItem
                 columnValues[Array.IndexOf(headers, "學校名稱")].Trim());
             foreach (string header in OptionalHeaders)
             {
-                string colValue = columnValues[Array.IndexOf(OptionalHeaders, header) + RequireHeaders.Length-1].Trim();
+                string colValue = columnValues[Array.IndexOf(OptionalHeaders, header) + RequireHeaders.Length].Trim();
                 data.AddAuthorizationItem(ResearchAuthorization.CreateAuthorizationItem(header, colValue));
             }
             _dataList.Add(data);
@@ -30,7 +30,7 @@ namespace IP_Web.Domain.Research.FileOperation.ResearchAuthorizationItem
 
         public override void CreateOptionalHeaders()
         {
-            _optionalHeaders = new string[] { "中華民國有實體審查專利公告數","中華民國有實體審查新品種數","中華民國專利",
+            _optionalHeaders = new string[] { "中華民國有實體審查專利公告數","中華民國有實體審查新品種數",
             "美國專利公告數",
             "其他國家有實體審查專利公告數","其他國家有實體審查新品種數",
             "已授權專利公告數","已授權新品種數"};
