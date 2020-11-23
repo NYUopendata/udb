@@ -26,7 +26,7 @@ namespace IP_Web.Domain.Research.FileOperation.SirdTeacherResearchSponsor
                 columnValues[Array.IndexOf(headers, "計畫名稱")].Trim());
             foreach (string header in OptionalHeaders)
             {
-                string colValue = columnValues[Array.IndexOf(OptionalHeaders, header) + RequireHeaders.Length - 1].Trim();
+                string colValue = columnValues[Array.IndexOf(OptionalHeaders, header) + RequireHeaders.Length ].Trim();
                 data.AddSponsor(TeacherResearchSponsor.CreateSponsor(header, colValue));
             }
             _dataList.Add(data);
