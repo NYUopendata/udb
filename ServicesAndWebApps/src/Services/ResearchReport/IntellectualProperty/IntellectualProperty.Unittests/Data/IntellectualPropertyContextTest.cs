@@ -70,7 +70,7 @@ namespace IntellectualProperty.Unittests.Data
             Assert.True(data.IntellectualSerialKey == 1);
             Assert.True(data.DataSource == "Test");
             Assert.True(data.UniversityKey == "12345678");
-            Assert.True(data.Kind == "現金金額");
+            //Assert.True(data.Kind == "現金金額");
             Assert.True(data.KindId == "Cash");
             Assert.True(data.OrganizeList.Count == 11);
             //Assert.True(data.OrganizeList.Where(x => x.Id==string.Empty&&x.Name==string.Empty&&x.Dollar==0).Count()==0);
