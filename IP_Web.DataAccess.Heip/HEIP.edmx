@@ -5752,11 +5752,11 @@
           <Property Name="UNIVERSITY_TYPE_ID" Type="varchar" MaxLength="80" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" />
-          <Property Name="Tech_Dollar" Type="int" />
-          <Property Name="Economic_Dollar" Type="int" />
-          <Property Name="Research_Total" Type="int" />
-          <Property Name="Other_Total" Type="int" />
-          <Property Name="Non_Total" Type="int" />
+          <Property Name="Tech_Dollar" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="Economic_Dollar" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="Research_Total" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="Other_Total" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="Non_Total" Type="decimal" Precision="18" Scale="0" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
