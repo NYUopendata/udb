@@ -22,7 +22,7 @@ namespace IP_Web.Domain.Research.Entities.SirdTeacherResearchSponsor.Domain
                 "科技部"=> "G2",
                 "經濟部" => "G3",
                 "勞動部" => "G4",
-                "農委會" => "G4",
+                "農委會" => "G5",
                 "其他政府部門" => "G6",
                 "企業資助金額(B)" => "E",
                 "其他單位資助金額(C)" => "O",
