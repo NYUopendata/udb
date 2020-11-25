@@ -72,8 +72,6 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0 )
                     AddCondition(x => parameters.EduSystem.Contains(x.EDU_SYSTEM_ID));
-                if (!string.IsNullOrEmpty(parameters.CollegeName))
-                    AddCondition(x => x.COLLEGE_NAME.Contains(parameters.CollegeName));
                 if (!string.IsNullOrEmpty(parameters.DepartmentName))
                     AddCondition(x => x.DEPARTMENT_NAME.Contains(parameters.DepartmentName));
             }
