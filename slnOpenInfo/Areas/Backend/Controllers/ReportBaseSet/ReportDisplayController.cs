@@ -30,6 +30,10 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
 
         public override string BaseLayoutPage => "";
 
+        public override bool UsePartialEditPage => false;
+
+        public override bool UsePartialDeletePage => false;
+
         public ReportDisplayController(IReportDisplayService reportDisplayService, IReportGroupService reportGroup, ISysSequenceService sysSeqService)
         : base(reportDisplayService, sysSeqService)
         {

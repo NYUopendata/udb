@@ -30,6 +30,10 @@ namespace OpenData.Controllers.ReportBase
          where TEntity : class
     {
 
+        public virtual bool UsePartialEditPage => true;
+
+        public virtual bool UsePartialDeletePage => true;
+
         private ISysSequenceService ISysSeqService { get; set; }
 
         public EditFormBaseController(IService<TViewModel, TEntity, TRepository> service, ISysSequenceService sysSeqService) :base(service)
@@ -97,7 +101,10 @@ namespace OpenData.Controllers.ReportBase
             {
                 return HttpNotFound();
             }
-            return PartialView("Edit", FormModel);
+            if (UsePartialEditPage)
+                return PartialView("Edit", FormModel);
+            else
+                return View(FormModel.EditForm, FormModel);
         }
 
         [HttpPost, ActionName("Edit")]
@@ -118,7 +125,11 @@ namespace OpenData.Controllers.ReportBase
                 {
                     BeforeAddorUpdate(Parameter);
                     result.InnerResults.Add(result);
-                    return PartialView(model.EditForm, model);
+                    if (UsePartialEditPage)
+                        return PartialView(model.EditForm, model);
+                    else
+                        return View(FormModel.EditForm, model);
+                    
                 }
             }
             else
@@ -144,7 +155,10 @@ namespace OpenData.Controllers.ReportBase
             {
                 return HttpNotFound();
             }
-            return PartialView("Delete", FormModel);
+            if (UsePartialDeletePage)
+                return PartialView("Delete", FormModel);
+            else
+                return View(FormModel.DeleteForm, FormModel);
         }
 
         [HttpPost, ActionName("Delete")]
@@ -162,7 +176,10 @@ namespace OpenData.Controllers.ReportBase
             {
                 BeforeAddorUpdate(Parameter);
                 result.InnerResults.Add(result);
-                return PartialView(model.DeleteForm, model);
+                if (UsePartialDeletePage)
+                    return PartialView(model.DeleteForm, FormModel);
+                else
+                    return View(FormModel.DeleteForm, FormModel);
             }
         }
 

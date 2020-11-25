@@ -36,6 +36,10 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public override string BaseLayoutPage => string.Empty;
 
+        public override bool UsePartialEditPage => false;
+
+        public override bool UsePartialDeletePage => false;
+
         public override Result AfterConfirm(SysComboBoxTypeViewModel obj, FormMode mode)
         {
             Result AfterConfirmResult = new Result();
