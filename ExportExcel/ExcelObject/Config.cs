@@ -60,20 +60,32 @@ namespace ExportExcel.ExcelObject
             if (thread.IsAlive)
                 writeLog.Log($"執行緒已存在：{thread.ManagedThreadId}");
             else
+            {
                 thread.Start();
+                //writeLog.Log($"執行緒：{thread.ManagedThreadId} 開始執行");                
+            }
+              
+            
+
             //isThreadActive = true;
             //Thread.Sleep(5000);
+
+
             //while (!isThreadActive)
-            //{               
+            //{
             //    AbrotThread(thread);
             //}
-        }  
-        
+        }
+
         public static void AbrotThread(Thread thread)
         {
             foreach (var threadId in ThreadList)
             {
-                
+                //writeLog.Log($"線程  {Thread.CurrentThread.ManagedThreadId.ToString()}開始執行", path);
+                Console.WriteLine("線程" + Thread.CurrentThread.ManagedThreadId.ToString() + "開始執行");
+                //Thread.Sleep(2000);
+                //writeLog.Log($"線程  {Thread.CurrentThread.ManagedThreadId.ToString()}執行完畢", path);
+               // semLim.Release();
             }
             thread.Abort();
         }

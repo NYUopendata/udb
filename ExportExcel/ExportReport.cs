@@ -46,7 +46,8 @@ namespace ExportExcel
         public ExportReport()
         {          
             new Initial().VirtualContext();
-            path = ConfigurationSettings.AppSettings["ExportPath"];
+            var ConifgPath = ConfigurationSettings.AppSettings["ExportPath"];
+            path = $@"{ConifgPath}\全表冊匯出\2020";
         }
                
         public void ExportAll()
@@ -95,6 +96,11 @@ namespace ExportExcel
             Task ResearchReportTask = Task.Run(() => Research(isAll));
             Task FinanceTask = Task.Run(() => Finance(isAll));
 
+            var taskBag=new List<Task>{ StudentReportTask,TeacherReportTask,SchoolReportTask,ResearchReportTask,FinanceTask};
+
+            var taskWhenAll = Task.WhenAll(taskBag);
+
+            taskWhenAll.Wait();          
             //StudentReport(isAll);
             //TeacherReport(isAll);
             //SchoolReport(isAll);
@@ -108,35 +114,64 @@ namespace ExportExcel
             student.unit = unit;
             student.folder = folder;
             writeLog.Log($"StudentReport ,{folder} Start Export...", path);
-              
-            Task StatStudentTask=Task.Run(()=> student.StatStudent());
-             Task StatUniversityStudent = Task.Run(() => student.StatUniversityStudent());
-             Task StatGraduateStudent = Task.Run(()=> student.StatGraduateStudent());
-             Task StatUniversityGraduateStudent = Task.Run(()=> student.StatUniversityGraduateStudent());
-             Task StatStudentOverseasHK = Task.Run(()=> student.StatStudentOverseasHK());
-             Task StatStudentChina = Task.Run(()=> student.StatStudentChina());
-             Task SirdProlongedStudyStudent = Task.Run(()=> student.SirdProlongedStudyStudent());
-             Task SirdStudySituationInterscholastic = Task.Run(()=> student.SirdStudySituationInterscholastic());
-             Task SirdStudySituationMinor = Task.Run(()=> student.SirdStudySituationMinor());
-             Task SirdStudySituationDoubleMajor = Task.Run(()=> student.SirdStudySituationDoubleMajor());
-             Task StatDepartmentRegistrationRate = Task.Run(()=> student.StatDepartmentRegistrationRate());
-             Task StatSystemRegistrationRate = Task.Run(()=> student.StatSystemRegistrationRate());
-             Task StatUniversityRegistrationRate = Task.Run(()=> student.StatUniversityRegistrationRate());
-             Task StatDropOutStudent = Task.Run(()=> student.StatDropOutStudent());
-             Task StatSuspendStudent = Task.Run(()=> student.StatSuspendStudent());
-             Task StatUniversityDropOutStudent = Task.Run(()=> student.StatUniversityDropOutStudent());
-             Task SirdUniversityParticipation = Task.Run(()=> student.SirdUniversityParticipation());
-             Task StudbUniversityStudentSchoolAttendanceRate = Task.Run(()=> student.StudbUniversityStudentSchoolAttendanceRate());
-             Task SirdCollegeGrandPeople = Task.Run(()=> student.SirdCollegeGrandPeople());
-             Task StatForeignStudentGroupByIdentity = Task.Run(()=> student.StatForeignStudentGroupByIdentity());
-             Task StatOutlandStudent = Task.Run(()=> student.StatOutlandStudent());
-             Task StatForeignStudent = Task.Run(()=> student.StatForeignStudent());
-             Task StatForeignGraduateStudent108 = Task.Run(()=> student.StatForeignGraduateStudent108());
-             Task StatUniversityForeignGraduateStudent108 = Task.Run(()=> student.StatUniversityForeignGraduateStudent108());
-             Task SirdJointDualDegreeStudent108 = Task.Run(()=> student.SirdJointDualDegreeStudent108());
-             Task SirdJointDualTransnationalDegree108 = Task.Run(()=> student.SirdJointDualTransnationalDegree108());
-             Task SirdJointDualDegreeCase108 = Task.Run(()=> student.SirdJointDualDegreeCase108());
-            Task StatUniversitySuspendStudent = Task.Run(() => student.StatUniversitySuspendStudent());
+            student.StatStudent();
+            student.StatUniversityStudent();
+            student.StatGraduateStudent();
+            student.StatUniversityGraduateStudent();
+            student.StatStudentOverseasHK();
+            student.StatStudentChina();
+            student.SirdProlongedStudyStudent();
+            student.SirdStudySituationInterscholastic();
+            student.SirdStudySituationMinor();
+            student.SirdStudySituationDoubleMajor();
+            student.StatDepartmentRegistrationRate();
+            student.StatSystemRegistrationRate();
+            student.StatUniversityRegistrationRate();
+            student.StatDropOutStudent();
+            student.StatSuspendStudent();
+            student.StatUniversityDropOutStudent();
+            student.SirdUniversityParticipation();
+            student.StudbUniversityStudentSchoolAttendanceRate();
+            student.SirdCollegeGrandPeople();
+            student.StatForeignStudentGroupByIdentity();
+            student.StatOutlandStudent();
+            student.StatForeignStudent();
+            student.StatForeignGraduateStudent108();
+            student.StatUniversityForeignGraduateStudent108();
+            student.SirdJointDualDegreeStudent108();
+            student.SirdJointDualTransnationalDegree108();
+            student.SirdJointDualDegreeCase108();
+            student.StatUniversitySuspendStudent();
+
+
+            //Task StatStudentTask=Task.Run(()=> student.StatStudent());
+            // Task StatUniversityStudent = Task.Run(() => student.StatUniversityStudent());
+            // Task StatGraduateStudent = Task.Run(()=> student.StatGraduateStudent());
+            // Task StatUniversityGraduateStudent = Task.Run(()=> student.StatUniversityGraduateStudent());
+            // Task StatStudentOverseasHK = Task.Run(()=> student.StatStudentOverseasHK());
+            // Task StatStudentChina = Task.Run(()=> student.StatStudentChina());
+            // Task SirdProlongedStudyStudent = Task.Run(()=> student.SirdProlongedStudyStudent());
+            // Task SirdStudySituationInterscholastic = Task.Run(()=> student.SirdStudySituationInterscholastic());
+            // Task SirdStudySituationMinor = Task.Run(()=> student.SirdStudySituationMinor());
+            // Task SirdStudySituationDoubleMajor = Task.Run(()=> student.SirdStudySituationDoubleMajor());
+            // Task StatDepartmentRegistrationRate = Task.Run(()=> student.StatDepartmentRegistrationRate());
+            // Task StatSystemRegistrationRate = Task.Run(()=> student.StatSystemRegistrationRate());
+            // Task StatUniversityRegistrationRate = Task.Run(()=> student.StatUniversityRegistrationRate());
+            // Task StatDropOutStudent = Task.Run(()=> student.StatDropOutStudent());
+            // Task StatSuspendStudent = Task.Run(()=> student.StatSuspendStudent());
+            // Task StatUniversityDropOutStudent = Task.Run(()=> student.StatUniversityDropOutStudent());
+            // Task SirdUniversityParticipation = Task.Run(()=> student.SirdUniversityParticipation());
+            // Task StudbUniversityStudentSchoolAttendanceRate = Task.Run(()=> student.StudbUniversityStudentSchoolAttendanceRate());
+            // Task SirdCollegeGrandPeople = Task.Run(()=> student.SirdCollegeGrandPeople());
+            // Task StatForeignStudentGroupByIdentity = Task.Run(()=> student.StatForeignStudentGroupByIdentity());
+            // Task StatOutlandStudent = Task.Run(()=> student.StatOutlandStudent());
+            // Task StatForeignStudent = Task.Run(()=> student.StatForeignStudent());
+            // Task StatForeignGraduateStudent108 = Task.Run(()=> student.StatForeignGraduateStudent108());
+            // Task StatUniversityForeignGraduateStudent108 = Task.Run(()=> student.StatUniversityForeignGraduateStudent108());
+            // Task SirdJointDualDegreeStudent108 = Task.Run(()=> student.SirdJointDualDegreeStudent108());
+            // Task SirdJointDualTransnationalDegree108 = Task.Run(()=> student.SirdJointDualTransnationalDegree108());
+            // Task SirdJointDualDegreeCase108 = Task.Run(()=> student.SirdJointDualDegreeCase108());
+            //Task StatUniversitySuspendStudent = Task.Run(() => student.StatUniversitySuspendStudent());
         }
        
         public void TeacherReport(bool isAll)

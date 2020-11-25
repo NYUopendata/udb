@@ -120,7 +120,7 @@ namespace ExportExcel
 
 		public void Export_AuditList()
 		{
-
+		
 			ExcelFile ExportFile;
 			string[] ReportHeader = {" ","年度"
 					,"設立別"
@@ -146,9 +146,12 @@ namespace ExportExcel
 
 			};
 
-            //var Exportpath = @"\\140.125.235.232\OpenInfo\整合平台暨一覽表\★整合平台行政相關資料\資訊公開\107年度\107.10期核章總表(更新時間：20181219)\10702";
-            var Exportpath = @"\\140.125.235.233\OpenInfo\03_每年檢核用\test\2020";
-            var Logpath = @"\\140.125.235.233\OpenInfo\03_每年檢核用\test\Log";
+			//var Exportpath = @"\\140.125.235.232\OpenInfo\整合平台暨一覽表\★整合平台行政相關資料\資訊公開\107年度\107.10期核章總表(更新時間：20181219)\10702";
+			var configPath = ConfigurationSettings.AppSettings["ExportPath"];
+			var Exportpath = $@"{configPath}\核章總表\2020";
+			var Logpath = Exportpath + @"\Log";
+			//var Exportpath = @"\\140.125.235.233\OpenInfo\03_每年檢核用\test\2020";			
+			//var Logpath = @"\\140.125.235.233\OpenInfo\03_每年檢核用\test\Log";
             //var Exportpath = @"H:\Export";
             //var Logpath = @"H:\Log";
 

@@ -62,10 +62,16 @@ namespace ExportExcel.Report
         }
         public async void DataExportToExcel<T>(IEnumerable<T> FilterData, bool isExportAll)
         {
+            Thread thread;
             if (isExportAll)
-                await Task.Run(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
+                thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
             else
-                await Task.Run(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
+                thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
+            Config.ProcessingThread(thread);
+            //if (isExportAll)
+            //    await Task.Run(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
+            //else
+            //    await Task.Run(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
         }
 
         public void ListExport(List<string> ReportList, bool isAll)
@@ -193,7 +199,8 @@ namespace ExportExcel.Report
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
-                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else
@@ -216,7 +223,8 @@ namespace ExportExcel.Report
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
-                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else
@@ -239,7 +247,8 @@ namespace ExportExcel.Report
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
-                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else
@@ -262,7 +271,8 @@ namespace ExportExcel.Report
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
-                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else
@@ -285,7 +295,8 @@ namespace ExportExcel.Report
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
-                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else
@@ -308,7 +319,8 @@ namespace ExportExcel.Report
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
-                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else
@@ -331,7 +343,8 @@ namespace ExportExcel.Report
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
-                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else
@@ -354,7 +367,8 @@ namespace ExportExcel.Report
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
-                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else
@@ -377,7 +391,8 @@ namespace ExportExcel.Report
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
-                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else
@@ -400,7 +415,8 @@ namespace ExportExcel.Report
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
-                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else
@@ -423,7 +439,8 @@ namespace ExportExcel.Report
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => Convert.ToInt32(x.YEAR));
-                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else
@@ -446,7 +463,8 @@ namespace ExportExcel.Report
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
-                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else
@@ -469,7 +487,8 @@ namespace ExportExcel.Report
             if (isData)
             {
                 int CurrentYear = FilterData.Max( x =>Convert.ToInt32(x.YEAR));
-                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else
@@ -492,7 +511,8 @@ namespace ExportExcel.Report
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
-                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else
@@ -515,7 +535,8 @@ namespace ExportExcel.Report
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
-                FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else
