@@ -153,6 +153,7 @@ namespace ImportExcel.OpenData
                     if (HeaderValue.Trim() == "學制名稱")
                     {
                         objRequirement.SYSTEM_ID = Public.GetSchoolSystembyName(cellValue);
+                        objRequirement.EduSystemName = cellValue;
                     }
                     if (HeaderValue.Trim() == "學制代碼")
                     {
@@ -239,7 +240,7 @@ namespace ImportExcel.OpenData
                 if(requirementList.Any(x=>x.UNIVERSITY_ID==objRequirement.UNIVERSITY_ID && x.DEPARTMENT_ID==objRequirement.DEPARTMENT_ID && x.DEPARTMENT_NAME==objRequirement.DEPARTMENT_NAME&&x.SYSTEM_ID==objRequirement.SYSTEM_ID)
                     {
                     Console.WriteLine($"學年度：{objRequirement.YEAR},學校代碼：{objRequirement.UNIVERSITY_ID},學院名稱：{objRequirement.COLLAGE_NAME}" +
-                        $",學系代碼(新制統計處代碼)：{ objRequirement.DEPARTMENT_ID},學系名稱：{objRequirement.DEPARTMENT_NAME},學制代碼：{objRequirement.SYSTEM_ID}");
+                        $",學系代碼(新制統計處代碼)：{ objRequirement.DEPARTMENT_ID},學系名稱：{objRequirement.DEPARTMENT_NAME},學制名稱：{objRequirement.EduSystemName},學制代碼：{objRequirement.SYSTEM_ID}");
                 }
 
                 requirementList.Add(objRequirement);
