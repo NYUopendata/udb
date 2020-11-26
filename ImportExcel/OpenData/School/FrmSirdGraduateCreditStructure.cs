@@ -104,6 +104,7 @@ namespace ImportExcel.OpenData
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
             List<SIRD_GRADUATE_CREDIT_STRUCTURE> requirementList = new List<SIRD_GRADUATE_CREDIT_STRUCTURE>();
+            int rowIndex = 1;
             while (rows.MoveNext())
             {
                 //DataRow dr = dt.NewRow();
@@ -130,7 +131,10 @@ namespace ImportExcel.OpenData
                         objRequirement.UNIVERSITY_ID = cellValue.ToString().PadLeft(4, '0');
                         objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID.ToString());
                     }
-
+                    if (HeaderValue == "學校名稱")
+                    {
+                        objRequirement.UniversityName = cellValue.ToString();
+                    }
                     ///學院	學系代碼(舊制統計處)	學系代碼(新制統計處代碼)
                     ///學系名稱	學制名稱	專業必修學分數	專業選修學分數
 
@@ -233,17 +237,18 @@ namespace ImportExcel.OpenData
                     objRequirement.DEPARTMENT_ID = "-";
                 if (objRequirement.SubjectTypeList.Where(x => x.CLASS.Equals("Total")).FirstOrDefault().CREDITS.Equals(0))
                 {
-                    Console.WriteLine($"學年度：{objRequirement.YEAR},學校代碼：{objRequirement.UNIVERSITY_ID},學院名稱：{objRequirement.COLLAGE_NAME}" +
-                        $",學系代碼(新制統計處代碼)：{ objRequirement.DEPARTMENT_ID},學系名稱：{objRequirement.DEPARTMENT_NAME},學制代碼：{objRequirement.SYSTEM_ID}");
+                    Console.WriteLine($"資料列：{rowIndex},學年度：{objRequirement.YEAR},學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},學院名稱：{objRequirement.COLLAGE_NAME}" +
+                        $",學系代碼(新制統計處代碼)：{ objRequirement.DEPARTMENT_ID},學系名稱：{objRequirement.DEPARTMENT_NAME},學制代碼：{objRequirement.SYSTEM_ID},錯誤原因：畢業總學分等於0");
                 }
 
                 if(requirementList.Any(x=>x.UNIVERSITY_ID==objRequirement.UNIVERSITY_ID && x.DEPARTMENT_ID==objRequirement.DEPARTMENT_ID && x.DEPARTMENT_NAME==objRequirement.DEPARTMENT_NAME&&x.SYSTEM_ID==objRequirement.SYSTEM_ID))
                     {
-                    Console.WriteLine($"學年度：{objRequirement.YEAR},學校代碼：{objRequirement.UNIVERSITY_ID},學院名稱：{objRequirement.COLLAGE_NAME}" +
-                        $",學系代碼(新制統計處代碼)：{ objRequirement.DEPARTMENT_ID},學系名稱：{objRequirement.DEPARTMENT_NAME},學制名稱：{objRequirement.EduSystemName},學制代碼：{objRequirement.SYSTEM_ID}");
+                    Console.WriteLine($"資料列：{rowIndex},學年度：{objRequirement.YEAR},學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},學院名稱：{objRequirement.COLLAGE_NAME}" +
+                        $",學系代碼(新制統計處代碼)：{ objRequirement.DEPARTMENT_ID},學系名稱：{objRequirement.DEPARTMENT_NAME},學制名稱：{objRequirement.EduSystemName},學制代碼：{objRequirement.SYSTEM_ID},資料列重覆");
                 }
 
                 requirementList.Add(objRequirement);
+                rowIndex++;
             }
             Execute(requirementList);
             return true;
