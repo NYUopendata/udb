@@ -42,6 +42,8 @@ namespace ImportExcel.OpenDataInputModel
         [Display(Name = "學制代碼")]
         public string SYSTEM_ID;
 
+        public string EduSystemName { get; set; }
+
         
         public List<SubjectType> SubjectTypeList { get; set; }
 
