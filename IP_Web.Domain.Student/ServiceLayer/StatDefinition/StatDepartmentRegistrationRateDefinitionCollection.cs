@@ -69,7 +69,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
             .AddSelectedSubDefinition("各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)-1203", 1207, DefinitionNodeType.Root, "(4)	大陸地區來臺學生：係指依「大陸地區人民來臺就讀專科以上學校辦法」入學並具正式學籍之大陸地區學生。")
             .AddSubDefinition(1208, DefinitionNodeType.Sub, "2.	本欄資訊自109學年起新增公布「境外學生之實際註冊人數」，但不包括以「一般升學管道」就學之境外學生(外國學生、僑生、港澳生、大陸地區學生)，因其名額屬「總量內新生招生名額」者。");
 
-        protected IStatDefinition TestNewStudentRegistrationRate => new OpenDataDefinition().BuildRootNode(1300, DefinitionNodeType.Root, "當學年度新生註冊率(%)&D=〔C/(A-B)〕＊100％：", "")
+        protected IStatDefinition TestNewStudentRegistrationRate => new OpenDataDefinition().BuildRootNode(1300, DefinitionNodeType.Root, "當學年度新生註冊率(%)&D=〔(C+E)/(A-B+E)〕＊100％：", "")
                 .AddSubDefinition(1400, DefinitionNodeType.Sub, "1.  108學年以前新生註冊率係指學校【新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)／核定招生名額(不含各類外加名額人數、保留入學資格人數)】，同一系科所，不論分組或分部資料，均合併計算。")
                 .AddSubDefinition(1401, DefinitionNodeType.Sub, "2.	109學年新生註冊率：係指學校【新生實際註冊人數(含資通訊擴充，不含各類外加名額人數、保留入學資格者及退學者)+境外生實際註冊人數(D)／核定招生名額(不含各類外加名額人數、保留入學資格人數)+境外生實際註冊人數(D)】；另不論分組或分部資料，均合併計算。")
                 .AddSubDefinition(1500, DefinitionNodeType.Sub, "3.  若學校因「增額錄取」或「資通訊擴充」等因素造成學校實際註冊人數高於核定招生名額，其註冊率超過100％者，將以100％呈現。");
