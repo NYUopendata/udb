@@ -61,12 +61,12 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
         protected IStatDefinition TestNewStudentActualRegisterQuota => NewStudentActualRegistrationQuota
                .AddSubDefinition(1201, DefinitionNodeType.Sub, "3.	109學年實際註冊人數含資通訊擴充名額之實際註冊人數。");
 
-        protected IStatDefinition ForeignRegisterQuota => new OpenDataDefinition().BuildRootNode(1202, DefinitionNodeType.Root, "各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)", "")
+        protected IStatDefinition ForeignRegisterQuota => new OpenDataDefinition().BuildRootNode(1202, DefinitionNodeType.Root, "當學年度各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)", "")
             .AddSubDefinition(1203, DefinitionNodeType.Sub, "1.	係指學校每年10月15日完成實際註冊之正式學籍之各學系【外國學生；僑生；港澳生；大陸地區學生】等境外(新生)學生人數。")
-            .AddSelectedSubDefinition("各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)-1203", 1204, DefinitionNodeType.Root, "(1) 	外國學生：係指符合「外國學生來臺就學辦法」入學並具正式學籍之外國學生。")
-            .AddSelectedSubDefinition("各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)-1203", 1205, DefinitionNodeType.Root, "(2)	僑生：係指符合「僑生回國就學及輔導辦法」入學並具正式學籍之僑生。")
-            .AddSelectedSubDefinition("各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)-1203", 1206, DefinitionNodeType.Root, "(3)	港澳生：係指依「香港澳門居民來臺就學辦法」入學並具正式學籍之港澳學生。")
-            .AddSelectedSubDefinition("各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)-1203", 1207, DefinitionNodeType.Root, "(4)	大陸地區來臺學生：係指依「大陸地區人民來臺就讀專科以上學校辦法」入學並具正式學籍之大陸地區學生。")
+            .AddSelectedSubDefinition("當學年度各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)-1203", 1204, DefinitionNodeType.Root, "(1) 	外國學生：係指符合「外國學生來臺就學辦法」入學並具正式學籍之外國學生。")
+            .AddSelectedSubDefinition("當學年度各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)-1203", 1205, DefinitionNodeType.Root, "(2)	僑生：係指符合「僑生回國就學及輔導辦法」入學並具正式學籍之僑生。")
+            .AddSelectedSubDefinition("當學年度各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)-1203", 1206, DefinitionNodeType.Root, "(3)	港澳生：係指依「香港澳門居民來臺就學辦法」入學並具正式學籍之港澳學生。")
+            .AddSelectedSubDefinition("當學年度各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)-1203", 1207, DefinitionNodeType.Root, "(4)	大陸地區來臺學生：係指依「大陸地區人民來臺就讀專科以上學校辦法」入學並具正式學籍之大陸地區學生。")
             .AddSubDefinition(1208, DefinitionNodeType.Sub, "2.	本欄資訊自109學年起新增公布「境外學生之實際註冊人數」，但不包括以「一般升學管道」就學之境外學生(外國學生、僑生、港澳生、大陸地區學生)，因其名額屬「總量內新生招生名額」者。");
 
         protected IStatDefinition TestNewStudentRegistrationRate => new OpenDataDefinition().BuildRootNode(1300, DefinitionNodeType.Root, "當學年度新生註冊率(%)&D=〔(C+E)/(A-B+E)〕＊100％：", "")
