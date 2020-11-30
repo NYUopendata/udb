@@ -24,7 +24,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         public SirdContinuingEducationAndExchangeStudent108Service(
             ISirdContinuingEducationAndExchangeStudent108 sirdContinuingEducationAndExchangeStudent
               , IReportDisplayFormService reportDisplayFormService
-        , SirdContinuingEducationAndExchangeStudentDefinitionCollection sirdContinuingEducationAndExchangeStudentDefinitionCollection
+        , SirdContinuingEducationAndExchangeStudent108DefinitionCollection sirdContinuingEducationAndExchangeStudentDefinitionCollection
             ) : base(sirdContinuingEducationAndExchangeStudent, sirdContinuingEducationAndExchangeStudentDefinitionCollection)
         {
             _reportDisplayFormService = reportDisplayFormService;
