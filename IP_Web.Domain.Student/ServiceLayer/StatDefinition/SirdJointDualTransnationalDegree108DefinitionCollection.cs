@@ -20,7 +20,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription) ,
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root,"學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
-                new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"合作學校國家(地區)別：","係指學校辦理國際及兩岸學術交流之【合作學校國家(地區)區域別】之中文名稱。"),
+                new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"合作學校國家(地區)別：","係指學校辦理國際及兩岸學術交流之【合作學校國家(地區)別】之中文名稱。"),
                 new OpenDataDefinition().BuildRootNode(new OpenDataDefinition{Seq = 6,  NodeType=DefinitionNodeType.Root, Title="合作學校國家(地區)區域別：", Content="係指學校辦理國際及兩岸學術交流之【合作學校國家(地區)區域別】，包括【東協；南亞；大陸地區；港澳；其他亞洲地區；北美洲；中南美洲；歐洲；非洲】等。詳細國家之區域別，請參閱後", AttachedName="附件。" ,AttachedLink =OpenDataShardDefinition.NactionListPdf}),
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root,"與國外及兩岸大學建立姊妹校數(109.02新增)：","係指學校與國外及兩岸大學簽訂締結姊妹校協議書，進行交流合作或學術研究之外國學校數。"),
                 new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root,"建立跨國學位合作(雙聯學制)學校數：","係指統計期間內仍有合約效益之學校與國外及兩岸大學「建立跨國學位合作(雙聯學制) 」之外國學校數。"),
