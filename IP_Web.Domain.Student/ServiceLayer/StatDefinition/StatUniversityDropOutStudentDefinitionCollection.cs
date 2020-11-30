@@ -69,7 +69,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSelectedSubDefinition("學期內退學人數：-14",19,DefinitionNodeType.Sub,"(5) 因休學逾期未復學。")
                 .AddSelectedSubDefinition("學期內退學人數：-14",20,DefinitionNodeType.Sub,"(6) 因懷孕：係指女性因懷孕相關原因而辦理退學。")
                 .AddSelectedSubDefinition("學期內退學人數：-14",21,DefinitionNodeType.Sub,"(7) 因育嬰。")
-                .AddSelectedSubDefinition("學期內退學人數：-14",22,DefinitionNodeType.Sub,"(8) 因傷病因素：係指因受傷、生病、身心狀況不佳等因素而退學者。（106年3月開始增蒐、109年3月開始納入因受傷因素）。")
+                .AddSelectedSubDefinition("學期內退學人數：-14",22,DefinitionNodeType.Sub,"(8) 因傷病：係指因受傷、生病、身心狀況不佳等因素而退學者。（106年3月開始增蒐、109年3月開始納入因受傷因素）。")
                 .AddSelectedSubDefinition("學期內退學人數：-14",23,DefinitionNodeType.Sub,"(9) 因工作需求：係指因工作而辦理退學者（106年3月開始增蒐）。")
                 .AddSelectedSubDefinition("學期內退學人數：-14",24,DefinitionNodeType.Sub,"(10)因經濟困難：係指考量經濟狀況而辦理退學者。(107年3月開始增蒐)")
                 .AddSelectedSubDefinition("學期內退學人數：-14",25,DefinitionNodeType.Sub,"(11)因生涯規劃：係指因個人職涯規劃、服兵役、出國(如留學、遊學、工作、海外志工、移民…等）而辦理退學者。(107年3月開始增蒐)")
